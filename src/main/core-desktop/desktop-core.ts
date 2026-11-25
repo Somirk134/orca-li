@@ -9,7 +9,6 @@ import type { OrcaAccountService } from '../orca-profiles/orca-account-service'
 import type { OrcaRuntimeService } from '../runtime/orca-runtime'
 import type { RateLimitService } from '../rate-limits/service/rate-limit-service'
 import type { OrcaRuntimeRpcServer } from '../runtime/rpc/server/runtime-rpc'
-import type { StarNagService } from '../star-nag/service'
 import type { AutomationService } from '../automations/automation-service'
 import type { KeybindingService } from '../keybindings/keybinding-service'
 import type { createCodexSessionMigrationScheduler } from '../codex/history/backfill/codex-session-migration-scheduler'
@@ -36,7 +35,6 @@ export class DesktopCore {
   runtimeRpc: OrcaRuntimeRpcServer | null = null
   readonly serveReadinessPublisher = new ServeReadinessPublisher()
   pendingUnpairedDeviceAuthFailure = false
-  starNag: StarNagService | null = null
   uninstallRepoMaintenanceIdleGate: (() => Promise<void>) | null = null
   uninstallHookStatusRepublish: (() => void) | null = null
   repoMaintenanceShutdown: Promise<void> = Promise.resolve()

@@ -8,7 +8,6 @@ import type { RuntimeDesktopWindowStatus } from '../../shared/remote-runtime/ses
 import type { OrcaRuntimeService } from '../runtime/orca-runtime'
 import type { AgentBrowserBridge } from '../browser/agent-browser/agent-browser-bridge'
 import type { BrowserClientPageAutomationRpc } from '../browser/client-pages/execution/browser-client-page-automation-runtime'
-import { StarNagService } from '../star-nag/service'
 import { RpcDispatcher } from '../runtime/rpc/dispatcher'
 import {
   DESKTOP_RPC_CALLER,
@@ -249,9 +248,6 @@ export async function composeDesktopCore(
   })
   configureRuntimeServices(core, runtime, { store, userDataPath: paths.userData })
   installFirstWorkRenameHookSubscription(firstWorkRenameDeps(store, runtime))
-  core.starNag = new StarNagService(store, core.stats!)
-  core.starNag.start()
-  core.starNag.registerIpcHandlers()
   startBrowserAutomation(runtime, native)
   let releaseProviderMaintenance: () => void = () => {}
   const providerMaintenanceReady = new Promise<void>((resolve) => {

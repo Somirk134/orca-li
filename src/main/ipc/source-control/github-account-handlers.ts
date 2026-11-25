@@ -1,7 +1,6 @@
 import { ipcMain } from 'electron'
 import { resolveGhAccountRequiredHost } from '../../github/accounts/account-binding-required-host'
 import { diagnoseGhAuth } from '../../github/accounts/auth-diagnose'
-import { checkOrcaStarred, starOrca } from '../../github/client/fetch/orca-star'
 import { getAuthenticatedViewer } from '../../github/client/fetch/authenticated-viewer'
 import {
   listGhAccountBindingInventory,
@@ -14,8 +13,6 @@ import { assertRegisteredGitHubRepo, getGitHubLocalGitOptionArgs } from './githu
 
 export function registerGitHubAccountHandlers(store: Store): void {
   ipcMain.handle('gh:viewer', () => getAuthenticatedViewer())
-  ipcMain.handle('gh:checkOrcaStarred', () => checkOrcaStarred())
-  ipcMain.handle('gh:starOrca', () => starOrca())
 
   ipcMain.handle('gh:rateLimit', (_event, args?: { force?: boolean }) =>
     getRateLimit(args?.force ? { force: true } : undefined)

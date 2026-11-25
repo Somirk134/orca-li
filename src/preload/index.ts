@@ -32,7 +32,6 @@ import { glApi } from './api/gitlab/gitlab'
 import { bitbucketApi } from './api/hosted-review/bitbucket-bridge'
 import { linearApi } from './api/work-items/linear-bridge'
 import { jiraApi } from './api/work-items/jira-bridge'
-import { starNagApi } from './api/onboarding/star-nag-bridge'
 import { diagnosticsApi } from './api/diagnostics/diagnostics-bridge'
 import { settingsApi } from './api/preferences/settings-bridge'
 import { agentAwakeApi } from './api/agent-status/agent-awake-bridge'
@@ -56,7 +55,6 @@ import { shellApi } from './api/terminal/shell-bridge'
 import { googleSetupApi } from './api/google-setup-bridge'
 import { avatarGenerationApi } from './api/avatar-generation-bridge'
 import { skillsApi } from './api/skills/skills-bridge'
-import { petApi } from './api/pets/pet-bridge'
 import { appIconApi } from './api/window-ui/app-icon-bridge'
 import { browserPasswordsApi } from './api/browser/browser-passwords-bridge'
 import { browserApi } from './api/browser/browser-bridge'
@@ -127,7 +125,6 @@ const api = {
   bitbucket: bitbucketApi,
   linear: linearApi,
   jira: jiraApi,
-  starNag: starNagApi,
   browserExtensionsAssignBanner: browserExtensionsAssignBannerApi,
   diagnostics: diagnosticsApi,
   settings: settingsApi,
@@ -152,7 +149,6 @@ const api = {
   googleSetup: googleSetupApi,
   avatarGeneration: avatarGenerationApi,
   skills: skillsApi,
-  pet: petApi,
   appIcon: appIconApi,
   browser: browserApi,
   browserPasswords: browserPasswordsApi,

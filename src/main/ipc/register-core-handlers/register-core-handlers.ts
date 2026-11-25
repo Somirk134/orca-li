@@ -54,7 +54,6 @@ import { registerLocalhostWorktreeLabelHandlers } from '../ports/localhost-workt
 import { registerAutomationHandlers } from '../automations'
 import { registerKeybindingHandlers } from '../keybindings'
 import { registerShellHandlers } from '../shell/shell'
-import { registerPetHandlers } from '../pets/pet'
 import { registerUIHandlers, setTrustedUIRendererWebContentsId } from '../ui'
 import { registerTerminalRenderDesyncEvidenceHandler } from '../terminal-views/terminal-render-desync-evidence'
 import { registerOrcaProfileHandlers } from '../profiles/orca-profiles'
@@ -190,7 +189,6 @@ export async function registerCoreHandlers(
     registerBrowserHandlers(store)
     registerBrowserServerDownloadCopyHandlers()
     registerShellHandlers(store)
-    registerPetHandlers()
     registerSessionHandlers(store, runtime)
     registerUIHandlers(store, { isDashboardPopoutRenderer })
     registerWorkspaceSpaceHandlers(store)

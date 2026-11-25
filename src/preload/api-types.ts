@@ -39,7 +39,7 @@ import type { JiraApi } from './api/work-items/jira-api'
 import type { LinearApi } from './api/work-items/linear-api'
 import type { RuntimePairingApi } from './api/runtime-pairing/runtime-pairing-api'
 import type { NativeChatApi } from './api/native-chat/native-chat-api'
-import type { OnboardingApi, StarNagApi } from './api/onboarding/onboarding-api'
+import type { OnboardingApi } from './api/onboarding/onboarding-api'
 import type { OrcaProfileApi } from './api/profiles/orca-profile-api'
 import type {
   ComputerUsePermissionsApi,
@@ -47,7 +47,6 @@ import type {
   MacosTccPromptsApi,
   NotificationsApi
 } from './api/desktop-permissions/os-permission-api'
-import type { PetApi } from './api/pets/pet-api'
 import type { AppIconApi } from './api/window-ui/app-icon-api'
 import type { BrowserPasswordsApi } from './api/browser/browser-passwords-api'
 import type { PreflightApi } from './api/preflight/preflight-api'
@@ -112,7 +111,6 @@ export type PreloadApi = {
   bitbucket: BitbucketApi
   linear: LinearApi
   jira: JiraApi
-  starNag: StarNagApi
   diagnostics: DiagnosticsApi
   browserExtensionsAssignBanner: () => Promise<BrowserExtensionsBannerAssignmentReply>
   settings: SettingsApi
@@ -136,7 +134,6 @@ export type PreloadApi = {
   googleSetup: GoogleSetupApi
   avatarGeneration: AvatarGenerationApi
   skills: SkillsApi
-  pet: PetApi
   appIcon: AppIconApi
   browser: BrowserApi
   browserPasswords: BrowserPasswordsApi
