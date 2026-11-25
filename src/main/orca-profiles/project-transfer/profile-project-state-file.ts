@@ -1,11 +1,10 @@
 import { stripRetiredGlobalSettings } from '../../persistence/applying-settings/terminal-settings-migrations'
+import { parseWorkspaceSessionSalvaging } from '../../../shared/workspace-session/workspace-session-salvage'
+import { parseWorkspaceSessionsByHostId } from '../../persistence/loading-store/workspace-sessions/workspace-session-partitions'
 import { stripRetiredInteractionStateFromUI } from '../../persistence/applying-settings/ui-interaction-merge'
 import { existsSync, readFileSync } from 'node:fs'
 import { homedir } from 'node:os'
-import {
-  getDefaultPersistedState,
-  getDefaultWorkspaceSession
-} from '../../../shared/orca-profiles/constants'
+import { getDefaultPersistedState } from '../../../shared/orca-profiles/constants'
 import { projectHostSetupProjectionFromRepos } from '../../../shared/project/host-setup/project-host-setup-projection'
 import {
   normalizeProjectHostSetupRows,
@@ -15,7 +14,6 @@ import { carryProjectStateThroughIdentityChange } from '../../../shared/project/
 import type { PersistedState } from '../../../shared/orca-profiles/persisted-state-types'
 import type { Project, ProjectHostSetup } from '../../../shared/project/project-types'
 import type { Repo } from '../../../shared/repository/repo-types'
-import type { WorkspaceSessionState } from '../../../shared/workspace-session/workspace-session-state-types'
 import type { SparsePreset } from '../../../shared/worktree/create-types'
 import type { RetiredNameRegistry } from '../../../shared/worktree/naming/retired-name-registry'
 import '../profile-index-store'
@@ -120,6 +118,10 @@ function parseProfileState(rawJson: string | undefined): PersistedState {
 
 export function normalizeProfileProjectState(parsed: Partial<PersistedState>): PersistedState {
   const defaults = getDefaultPersistedState(homedir())
+  const sessionResult = parseWorkspaceSessionSalvaging(parsed.workspaceSession)
+  const workspaceSession = sessionResult.ok
+    ? { ...defaults.workspaceSession, ...sessionResult.value }
+    : defaults.workspaceSession
   const {
     uiLanguagePortugueseMigrationApplied: _migrationApplied,
     nestedWorkerMaxDepthDefaultedToFour: _depthMigrated,
@@ -165,12 +167,12 @@ export function normalizeProfileProjectState(parsed: Partial<PersistedState>): P
           issue: recordOrEmpty(parsed.githubCache.issue)
         }
       : defaults.githubCache,
-    workspaceSession: isRecord(parsed.workspaceSession)
-      ? { ...getDefaultWorkspaceSession(), ...parsed.workspaceSession }
-      : defaults.workspaceSession,
-    workspaceSessionsByHostId: isRecord<WorkspaceSessionState>(parsed.workspaceSessionsByHostId)
-      ? parsed.workspaceSessionsByHostId
-      : {},
+    workspaceSession,
+    workspaceSessionsByHostId: parseWorkspaceSessionsByHostId(
+      parsed.workspaceSessionsByHostId,
+      defaults.workspaceSession,
+      workspaceSession
+    ).partitions,
     sshTargets: arrayOrEmpty(parsed.sshTargets),
     sshRemotePtyLeases: arrayOrEmpty(parsed.sshRemotePtyLeases),
     migrationUnsupportedPtyEntries: arrayOrEmpty(parsed.migrationUnsupportedPtyEntries),

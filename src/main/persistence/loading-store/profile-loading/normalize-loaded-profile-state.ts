@@ -47,6 +47,20 @@ export function normalizeLoadedProfileState(
   markNeedsSave: () => void
 ): PersistedState {
   const { defaults, migratedExternalVisibility, osc52ClipboardNoticePending } = terminal
+  if (
+    [
+      'mobileEmulatorEnabled',
+      'mobileEmulatorDefaultDeviceUdid',
+      'mobileEmulatorOpeningMode',
+      'mobileEmulatorRecentDevices',
+      'androidSdkPath'
+    ].some((key) => Object.hasOwn(parsed.settings ?? {}, key)) ||
+    ['mobileEmulatorTabIntroDismissed', 'mobileEmulatorAgentSetupDismissed'].some((key) =>
+      Object.hasOwn(parsed.ui ?? {}, key)
+    )
+  ) {
+    markNeedsSave()
+  }
   const { normalizedOnboarding, normalizedProjectGroups, loadedCompactWorktreeCards } = profile
   const projectCatalog = normalizeLoadedProjectCatalog(parsed, markNeedsSave)
   // Normalize local first; host partitions drop global fields already owned here.

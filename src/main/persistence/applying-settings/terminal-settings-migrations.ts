@@ -93,6 +93,11 @@ export function readLegacyTerminalScrollbackSettings(
 }
 
 type RetiredGlobalSettings = {
+  mobileEmulatorEnabled?: unknown
+  mobileEmulatorDefaultDeviceUdid?: unknown
+  mobileEmulatorOpeningMode?: unknown
+  mobileEmulatorRecentDevices?: unknown
+  androidSdkPath?: unknown
   telemetry?: unknown
   voice?: unknown
   voiceDictationModeDefaultedToAuto?: unknown
@@ -128,6 +133,11 @@ export function stripRetiredGlobalSettings(
   settings: Partial<GlobalSettings> | undefined
 ): Partial<GlobalSettings> {
   const {
+    mobileEmulatorEnabled: _retiredEmulatorEnabled,
+    mobileEmulatorDefaultDeviceUdid: _retiredEmulatorDefaultDevice,
+    mobileEmulatorOpeningMode: _retiredEmulatorOpeningMode,
+    mobileEmulatorRecentDevices: _retiredEmulatorRecentDevices,
+    androidSdkPath: _retiredAndroidSdkPath,
     telemetry: retiredTelemetry,
     agentNativeChatPermissionModes: _retiredChatPermissionCopies,
     setupScriptLaunchMode: _legacySetupScriptLaunchMode,
@@ -154,6 +164,11 @@ export function stripRetiredGlobalSettings(
     featureEducation: rawEducation,
     ...rest
   } = (settings ?? {}) as Partial<GlobalSettings> & RetiredGlobalSettings
+  void _retiredEmulatorEnabled
+  void _retiredEmulatorDefaultDevice
+  void _retiredEmulatorOpeningMode
+  void _retiredEmulatorRecentDevices
+  void _retiredAndroidSdkPath
   void _retiredVoice
   void _retiredVoiceDefault
   void _retiredShowMobileButton

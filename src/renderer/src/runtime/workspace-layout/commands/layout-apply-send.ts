@@ -143,15 +143,6 @@ export type WindowLayoutCommand =
       split?: NewGroupSplit
     }
   | {
-      type: 'openSimulatorTab'
-      tabId: string
-      groupId: string
-      afterTabId?: string
-      index?: number
-      createdAt?: number
-      split?: NewGroupSplit
-    }
-  | {
       type: 'moveTabToWorkspace'
       toWorkspace: string
       tabs: { tabId: string; newTabId: string; newEntityId: string; view?: LayoutEditorView }[]
@@ -204,14 +195,12 @@ function drawnTabHolds(worktreeId: string, command: WindowLayoutCommand): DrawnT
       return [{ workspace: worktreeId, ids: [command.tabId] }]
     case 'setGroupRatios':
       return [{ workspace: worktreeId, ids: [], groupLayout: true }]
-    // Pane commands hold their drawn tree; records are not frame-drawn. Editor/browser/chat/simulator opens and page changes send before drawing.
     case 'openBrowserTab':
     case 'openBrowserPage':
     case 'closeBrowserPage':
     case 'replaceTabContent':
     case 'setBrowserTabProfile':
     case 'openAgentSessionTab':
-    case 'openSimulatorTab':
     case 'openRoomTab':
     case 'openEditorTab':
     case 'promotePreviewTab':

@@ -1,4 +1,3 @@
-import { shallow } from 'zustand/shallow'
 import { useAppStoreWithHostStatuses } from '@/store/slices/runtime-status/views/use-runtime-status-view'
 import { useSupportedGroupHookSettings } from '../repository/hooks/use-supported-group-hook-settings'
 import type { ProjectGroupSettingsEntry } from '../repository/hooks/use-supported-group-hook-settings'
@@ -62,7 +61,6 @@ export function buildSettingsNavigationMetadata(
     hostQueuesMessages = false,
     typedChatPermissions = false,
     managedBrowserCreationEnabled = !isWebClient,
-    mobileEmulatorCreationEnabled = !isWebClient,
     isDev = import.meta.env.DEV,
     isLinearConnected = false,
     repos,
@@ -79,7 +77,6 @@ export function buildSettingsNavigationMetadata(
     hostQueuesMessages?: boolean
     typedChatPermissions?: boolean
     managedBrowserCreationEnabled?: boolean
-    mobileEmulatorCreationEnabled?: boolean
     isDev?: boolean
     isLinearConnected?: boolean
     projectGroups?: readonly ProjectGroupSettingsEntry[]
@@ -116,7 +113,6 @@ export function buildSettingsNavigationMetadata(
     hostQueuesMessages,
     typedChatPermissions,
     managedBrowserCreationEnabled,
-    mobileEmulatorCreationEnabled,
     isDev,
     isLinearConnected,
     repos,
@@ -149,14 +145,10 @@ export function useSettingsNavigationMetadata(): SettingsNavSection[] {
   const bots = useBots(botsEnabled)
   const projectHostSetupProjection = useProjectHostSetupProjection()
   const settings = useAppStore((state) => state.settings)
-  const [managedBrowserCreationEnabled, mobileEmulatorCreationEnabled] =
-    useAppStoreWithHostStatuses((state, statuses) => {
-      const policy = getClientCreationActionPolicy(state, state.activeWorktreeId, statuses)
-      return [
-        policy['managed-browser'].state === 'enabled',
-        policy['mobile-emulator'].state === 'enabled'
-      ] as const
-    }, shallow)
+  const managedBrowserCreationEnabled = useAppStoreWithHostStatuses((state, statuses) => {
+    const policy = getClientCreationActionPolicy(state, state.activeWorktreeId, statuses)
+    return policy['managed-browser'].state === 'enabled'
+  })
   const typedChatPermissions = useChatSettingsOwnPermissions()
   const hostQueuesMessages = useStructuredAgentSessionHostQueuesMessages({ kind: 'local' })
   const isMac = isMacUserAgent()
@@ -204,7 +196,6 @@ export function useSettingsNavigationMetadata(): SettingsNavSection[] {
           hostQueuesMessages,
           typedChatPermissions,
           managedBrowserCreationEnabled,
-          mobileEmulatorCreationEnabled,
           isDev: import.meta.env.DEV,
           isLinearConnected,
           repos,
@@ -228,7 +219,6 @@ export function useSettingsNavigationMetadata(): SettingsNavSection[] {
       hostQueuesMessages,
       typedChatPermissions,
       managedBrowserCreationEnabled,
-      mobileEmulatorCreationEnabled,
       isLinearConnected,
       repos,
       bots,

@@ -19,7 +19,7 @@ import type { StructuredChatTabNames } from '@/runtime/native-chat/naming/struct
 import './workspace-tab-palette-entry-builder'
 import './workspace-tab-palette-results'
 
-export type WorkspaceTabContentType = Exclude<TabContentType, 'browser' | 'simulator'>
+export type WorkspaceTabContentType = Exclude<TabContentType, 'browser'>
 
 export type SearchableWorkspaceTab = {
   tab: Tab & { contentType: WorkspaceTabContentType }

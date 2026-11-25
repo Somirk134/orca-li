@@ -17,8 +17,7 @@ import { consumeRecentGuestWheelZoom } from '../browser-guest-wheel-zoom'
 import {
   forwardGuestShortcutInput,
   type GuestShortcutForwardContext,
-  type GuestShortcutInput,
-  type IsMobileEmulatorEnabled
+  type GuestShortcutInput
 } from './browser-guest-shortcut-dispatch'
 
 // Focused guest key events do not reach renderer shortcut handlers.
@@ -28,7 +27,6 @@ export function setupGuestShortcutForwarding(args: {
   guest: Electron.WebContents
   resolveRenderer: ResolveRenderer
   isLocalRenderer?: (renderer: Electron.WebContents) => boolean
-  isMobileEmulatorEnabled?: IsMobileEmulatorEnabled
   getKeybindings?: () => KeybindingOverrides | undefined
   resolveWorktreeId?: (browserTabId: string) => string | null
   resolveWorkspaceId?: (browserTabId: string) => string | null
@@ -40,7 +38,6 @@ export function setupGuestShortcutForwarding(args: {
     guest,
     resolveRenderer,
     isLocalRenderer,
-    isMobileEmulatorEnabled,
     getKeybindings,
     resolveWorktreeId,
     resolveWorkspaceId,
@@ -55,7 +52,6 @@ export function setupGuestShortcutForwarding(args: {
     browserTabId,
     resolveRenderer,
     isLocalRenderer,
-    isMobileEmulatorEnabled,
     getKeybindings,
     resolveWorktreeId,
     resolveWorkspaceId,

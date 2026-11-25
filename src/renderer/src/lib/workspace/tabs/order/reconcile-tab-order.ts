@@ -4,14 +4,14 @@ export function reconcileTabOrder(
   terminalIds: string[],
   editorIds: string[],
   browserIds: string[] = [],
-  simulatorIds: string[] = [],
+  roomIds: string[] = [],
   agentSessionIds: string[] = []
 ): string[] {
   const validIds = new Set([
     ...terminalIds,
     ...editorIds,
     ...browserIds,
-    ...simulatorIds,
+    ...roomIds,
     ...agentSessionIds
   ])
   // Deduplicate at the render boundary because persisted drop/move/hydration races can leave repeated React keys.
@@ -23,13 +23,7 @@ export function reconcileTabOrder(
       inResult.add(id)
     }
   }
-  for (const id of [
-    ...terminalIds,
-    ...editorIds,
-    ...browserIds,
-    ...simulatorIds,
-    ...agentSessionIds
-  ]) {
+  for (const id of [...terminalIds, ...editorIds, ...browserIds, ...roomIds, ...agentSessionIds]) {
     if (!inResult.has(id)) {
       result.push(id)
       inResult.add(id)

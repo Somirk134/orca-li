@@ -53,12 +53,20 @@ export function stripRetiredInteractionStateFromUI(
   if (!value || typeof value !== 'object') {
     return {}
   }
-  const { featureInteractionTelemetryBuckets: _reserved, ...ui } = value as Partial<
-    PersistedState['ui']
-  > & {
+  const legacyUI: Partial<PersistedState['ui']> & {
     featureInteractionTelemetryBuckets?: unknown
-  }
+    mobileEmulatorTabIntroDismissed?: unknown
+    mobileEmulatorAgentSetupDismissed?: unknown
+  } = value
+  const {
+    featureInteractionTelemetryBuckets: _reserved,
+    mobileEmulatorTabIntroDismissed: _retiredEmulatorIntro,
+    mobileEmulatorAgentSetupDismissed: _retiredEmulatorSetup,
+    ...ui
+  } = legacyUI
   void _reserved
+  void _retiredEmulatorIntro
+  void _retiredEmulatorSetup
   return ui.featureInteractions === undefined
     ? ui
     : { ...ui, featureInteractions: normalizeFeatureInteractions(ui.featureInteractions) }

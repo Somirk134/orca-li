@@ -29,7 +29,6 @@ export const CLI_COMMAND_NAMES = [
   'download',
   'drag',
   'drive',
-  'emulator',
   'environment',
   'eval',
   'exec',

@@ -111,7 +111,6 @@ export const LOCALE_PHRASE_FIXES = {
     { pattern: /풀이/g, replacement: '제거 중', whenEnIncludes: 'Removing' },
     { pattern: /풀 중/g, replacement: '가져오는 중', whenEnIncludes: 'pulling' },
     { pattern: /보풀/g, replacement: 'lint', whenEnIncludes: 'lint' },
-    { pattern: /모의 실험 장치/g, replacement: '시뮬레이터', whenEnIncludes: 'simulator' },
     { pattern: /재방송/g, replacement: '재실행', whenEnIncludes: 'Rerun' },
     {
       pattern: /재방송 요청 확인/g,

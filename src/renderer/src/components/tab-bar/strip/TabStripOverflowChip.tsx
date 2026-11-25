@@ -1,5 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { Check, Laptop, Smartphone } from 'lucide-react'
+import { Check, Laptop } from 'lucide-react'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import {
@@ -73,8 +73,6 @@ function EntryIcon({ entry }: { entry: TabStripEntry }): React.JSX.Element {
           fallbackClassName="text-callout-note"
         />
       )
-    case 'simulator':
-      return <Smartphone className="size-3 shrink-0" aria-hidden />
     case 'editor':
       return <FileTypeIcon filePath={item.data.filePath} className="size-3 shrink-0" />
   }

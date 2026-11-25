@@ -351,20 +351,14 @@ function CustomizerRow({
         <span
           className="flex h-5 min-w-5 items-center justify-center text-muted-foreground"
           title={
-            item.enable
-              ? t('tabBar.createRow.turnOn', 'Turned off. Show it to turn it back on.')
-              : item.locked
-                ? t('tabBar.createRow.locked', 'Always shown')
-                : isVisible
-                  ? t('tabBar.createRow.hide', 'Hide')
-                  : t('tabBar.createRow.show', 'Show')
+            item.locked
+              ? t('tabBar.createRow.locked', 'Always shown')
+              : isVisible
+                ? t('tabBar.createRow.hide', 'Hide')
+                : t('tabBar.createRow.show', 'Show')
           }
         >
-          {item.enable ? (
-            <span className="rounded border border-border px-1 text-2xs leading-4">
-              {t('tabBar.createRow.featureOff', 'Off')}
-            </span>
-          ) : item.locked ? (
+          {item.locked ? (
             <Lock className="size-3.5" />
           ) : isVisible ? (
             <Eye className="size-3.5" />

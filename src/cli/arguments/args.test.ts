@@ -42,28 +42,20 @@ describe('parseArgs', () => {
     const parsed = normalizeCommandPositionals(
       [
         {
-          path: ['emulator', 'permissions'],
-          summary: 'Permissions',
-          usage: 'orca emulator permissions <op> <package> [permission]',
-          allowedFlags: ['op', 'package', 'permission'],
-          positionalArgs: ['op', 'package', 'permission']
+          path: ['document', 'grant'],
+          summary: 'Grant access',
+          usage: 'orca document grant <op> <document> [permission]',
+          allowedFlags: ['op', 'document', 'permission'],
+          positionalArgs: ['op', 'document', 'permission']
         }
       ],
-      parseArgs([
-        'emulator',
-        'permissions',
-        'grant',
-        '--package',
-        'com.example.app',
-        '--permission',
-        'android.permission.CAMERA'
-      ])
+      parseArgs(['document', 'grant', 'grant', '--document', 'notes.md', '--permission', 'read'])
     )
 
-    expect(parsed.commandPath).toEqual(['emulator', 'permissions'])
+    expect(parsed.commandPath).toEqual(['document', 'grant'])
     expect(parsed.flags.get('op')).toBe('grant')
-    expect(parsed.flags.get('package')).toBe('com.example.app')
-    expect(parsed.flags.get('permission')).toBe('android.permission.CAMERA')
+    expect(parsed.flags.get('document')).toBe('notes.md')
+    expect(parsed.flags.get('permission')).toBe('read')
     expect(parsed.positionalFlagConflicts).toEqual([])
   })
 })

@@ -36,7 +36,7 @@ The catalog lives at `src/renderer/src/i18n/locales/zh-Hant.json` and is maintai
 | shortcut / prompt / context    | 快速鍵 / 提示詞 / 上下文            |
 | access token / model tokens    | 權杖 / token                        |
 | credential / notification      | 憑證 / 通知                         |
-| thread / schedule / emulator   | 討論串 / 排程 / 模擬器              |
+| thread / schedule              | 討論串 / 排程                       |
 
 ## Style
 

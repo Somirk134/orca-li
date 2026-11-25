@@ -3,7 +3,6 @@ import {
   AgentPickerListFitContext,
   type AgentPickerListFit
 } from '@/components/agent/AgentPickerResultsScroller'
-import { NewTabMenuTipRoomContext, type NewTabMenuTipRoom } from './new-tab-menu-tip-room'
 import {
   NEW_TAB_MENU_LIST_MAX_ROWS,
   fadeScrollPadding,
@@ -46,7 +45,7 @@ function scrollerFor(
 
 /**
  * Lives inside the + menu's content, so it mounts on open and unmounts on the real close:
- * everything it learns (tip height, placed side) lasts one menu session.
+ * the placed side lasts one menu session.
  */
 export function NewTabMenuFitProvider({
   onPlacedSide,
@@ -58,9 +57,6 @@ export function NewTabMenuFitProvider({
 }): React.JSX.Element {
   const [box, setBox] = useState<HTMLDivElement | null>(null)
   const [list, setList] = useState<HTMLDivElement | null>(null)
-  const [tip, setTip] = useState<HTMLElement | null>(null)
-  // Once the tip gives its room to the list it stays hidden until the menu next opens.
-  const [tipYielded, setTipYielded] = useState(false)
   const [layout, setLayout] = useState<FitLayout | null>(null)
   const [fadeVisible, setFadeVisible] = useState(false)
   const placedSide = useRef<string | null>(null)
@@ -81,25 +77,19 @@ export function NewTabMenuFitProvider({
       wrapper.style.getPropertyValue('--radix-popper-available-height')
     )
     if (list && Number.isFinite(available)) {
-      // The slot is a flow-root box, so its height includes the tip's own margin.
-      const tipHeight = tip?.isConnected ? tip.offsetHeight : 0
       const row = list.querySelector<HTMLElement>('[role="menuitem"]')?.offsetHeight || FALLBACK_ROW
-      const chrome = box.offsetHeight + verticalFrame(content) - list.offsetHeight - tipHeight
+      const chrome = box.offsetHeight + verticalFrame(content) - list.offsetHeight
       const next: FitLayout = {
         row,
         plan: planNewTabMenuFit({
           // Why floor and -1: offsetHeight rounds, and a 1px overshoot would make the menu scroll too.
           available: Math.floor(available) - 1,
           chrome,
-          tip: tipHeight,
           natural: list.scrollHeight,
           row
         })
       }
       planMode = next.plan.mode
-      if (next.plan.tipHidden && tipHeight > 0) {
-        setTipYielded(true)
-      }
       setLayout((current) => (sameLayout(current, next) ? current : next))
     }
     // Content can grow or shrink without a scroll event, so the fade is re-checked on every pass.
@@ -108,7 +98,7 @@ export function NewTabMenuFitProvider({
     setFadeVisible((current) => (current === more ? current : more))
   })
 
-  // Observers follow the nodes' real lifetime: the list and tip unmount while a search shows results.
+  // The list unmounts while a search shows results.
   useEffect(() => {
     const wrapper = box?.parentElement?.parentElement
     if (!box || !wrapper) {
@@ -124,7 +114,7 @@ export function NewTabMenuFitProvider({
       }
     }
     const resize = new ResizeObserver(schedule)
-    for (const node of [box, list, list?.firstElementChild, tip]) {
+    for (const node of [box, list, list?.firstElementChild]) {
       if (node) {
         resize.observe(node)
       }
@@ -140,7 +130,7 @@ export function NewTabMenuFitProvider({
         cancelAnimationFrame(frame)
       }
     }
-  }, [box, list, tip])
+  }, [box, list])
 
   useEffect(() => {
     const scroller = scrollerFor(mode, box, list)
@@ -166,16 +156,10 @@ export function NewTabMenuFitProvider({
     }),
     [layout, fadeVisible]
   )
-  const tipRoom = useMemo<NewTabMenuTipRoom>(
-    () => ({ tipHidden: tipYielded, registerTip: setTip }),
-    [tipYielded]
-  )
 
   return (
     <div ref={setBox} className="flow-root" data-new-tab-menu-fit={mode ?? undefined}>
-      <NewTabMenuTipRoomContext value={tipRoom}>
-        <AgentPickerListFitContext value={listFit}>{children}</AgentPickerListFitContext>
-      </NewTabMenuTipRoomContext>
+      <AgentPickerListFitContext value={listFit}>{children}</AgentPickerListFitContext>
       {mode === 'menu' && fadeVisible ? (
         <div
           aria-hidden

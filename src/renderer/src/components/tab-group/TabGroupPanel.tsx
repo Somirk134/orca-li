@@ -195,7 +195,6 @@ export default function TabGroupPanel({
       onNewTerminalTab={commands.newTerminalTab}
       onNewTerminalWithShell={commands.newTerminalWithShell}
       onNewBrowserTab={commands.newBrowserTab}
-      onNewSimulatorTab={commands.newSimulatorTab}
       onOpenEntry={commands.openEntry}
       onNewFileTab={commands.newFileTab}
       onSetCustomTitle={commands.setTabCustomTitle}
@@ -212,7 +211,6 @@ export default function TabGroupPanel({
         activeTab && toVisibleTabType(activeTab.contentType) !== 'editor' ? null : activeTab?.id
       }
       activeBrowserTabId={activeTab?.contentType === 'browser' ? activeTab.entityId : null}
-      activeSimulatorTabId={activeTab?.contentType === 'simulator' ? activeTab.id : null}
       activeTabType={activeTab ? toVisibleTabType(activeTab.contentType) : 'editor'}
       onActivateFile={commands.activateEditor}
       onCloseFile={commands.closeItem}
@@ -394,7 +392,7 @@ export default function TabGroupPanel({
           />
         ) : null}
 
-        {/* Why: terminal/browser/simulator/structured-chat panes render at the worktree level; tab activation only changes overlay visibility and never remounts a live surface. */}
+        {/* Why: terminal/browser/structured-chat panes render at the worktree level; tab activation only changes overlay visibility and never remounts a live surface. */}
       </div>
     </div>
   )

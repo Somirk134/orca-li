@@ -150,8 +150,6 @@ export const UI_STATE_GLOBAL_FIELDS = [
   'setupGuideBrowserMilestoneLegacyComplete',
   'browserImportHintHidden',
   'trayMinimizeNoticeShown',
-  'mobileEmulatorTabIntroDismissed',
-  'mobileEmulatorAgentSetupDismissed',
   'projectOrderManualDefaultNoticeDismissed',
   'usagePercentageDisplayChangeNoticeDismissed',
   'statusBarCompactChangeNoticeDismissed',
@@ -230,7 +228,6 @@ export const SETTINGS_KEYS_NAMING_A_PATH = {
   floatingTerminalTrustedCwds: 'Same as floatingTerminalCwd.',
   devPluginPaths: 'Desktop plugin paths.',
   agentStateRulesPath: 'Desktop file.',
-  androidSdkPath: 'Desktop SDK.',
   codexSessionSourceHome:
     "Per-distro Codex history home; the host's own history scan needs it (Track E), the mover does not."
 } as const satisfies Partial<Record<keyof GlobalSettings, string>>
