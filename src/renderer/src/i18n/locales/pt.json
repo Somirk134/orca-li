@@ -2684,8 +2684,8 @@
         "225071c560": "Experimental",
         "e338c507c1": "Configurações de compatibilidade de baixo nível para solução de problemas.",
         "580a04cd81": "Avançado",
-        "8400cfe1c1": "Controles de dados de uso anônimos e telemetria.",
-        "3618579df6": "Privacidade e Telemetria",
+        "8400cfe1c1": "Diagnósticos locais e pacotes de suporte.",
+        "3618579df6": "Privacidade e diagnóstico",
         "65ec7d1968": "Acesso de privacidade do macOS para ferramentas de desenvolvedor iniciadas pelo terminal.",
         "d91ae31fbd": "Permissões do macOS",
         "31e57d1c70": "Use máquinas existentes via SSH para arquivos, terminais, Git e espaços de trabalho.",
@@ -5570,7 +5570,7 @@
           "8b017f2506": "Experimental",
           "499c1cd7f9": "Configurações de compatibilidade de baixo nível para solução de problemas.",
           "1c87f8d024": "Avançado",
-          "c1b43dc4e2": "Controles de dados de uso anônimos e telemetria.",
+          "c1b43dc4e2": "Diagnósticos locais e pacotes de suporte.",
           "9b83cc62c2": "Acesso de privacidade do macOS para ferramentas de desenvolvedor iniciadas pelo terminal.",
           "65660d4548": "Permissões do macOS",
           "c2ee313198": "Use máquinas existentes via SSH para arquivos, terminais, Git e espaços de trabalho.",
@@ -5629,7 +5629,7 @@
           "4198aae333": "Contas de Provedores de IA",
           "3f3e11cb5d": "Uso do Computador",
           "084f34826d": "Estatísticas e Uso",
-          "742ca66ea6": "Privacidade e Telemetria",
+          "742ca66ea6": "Privacidade e diagnóstico",
           "c2bb9fc528": "Espaço de Trabalho Flutuante",
           "f1fddf7764": "Entrada e Edição",
           "d60b7f0e58": "Comandos Rápidos"
@@ -7003,34 +7003,11 @@
         },
         "privacy": {
           "search": {
-            "3922051573": "dados",
-            "e8bc614a18": "desativar",
-            "d8191ae5ca": "variável de ambiente",
-            "94e04427f6": "env",
-            "664f1a8984": "integração contínua",
-            "5854a5c752": "ci",
-            "69637f4dc4": "orca_telemetry_disabled",
-            "058550f6bc": "do_not_track",
-            "83a6cd79b3": "não rastrear",
-            "f7a2d9f137": "Variáveis de ambiente que desativam a transmissão de telemetria.",
-            "e058a3c98d": "Variáveis de ambiente de telemetria",
             "1686c07fee": "suporte",
             "c0494ff48a": "diagnósticos",
             "8b08f32366": "Controles de compartilhamento de diagnósticos e suporte do aplicativo.",
             "6d258d2ed6": "Diagnósticos",
-            "ead1deded2": "compartilhar",
-            "27a27b2f63": "sair",
-            "4d4bb76bf4": "aderir",
-            "b021b9cb81": "anônimo",
-            "79c319948b": "uso",
-            "77d3180def": "telemetria",
-            "b707cc3981": "Ajude a melhorar o Orca enviando eventos anônimos de uso de recursos.",
-            "2b5a5c312f": "posthog",
-            "4104f6f0f3": "análises",
-            "10124159f1": "privacidade",
-            "aa3b794c17": "Controles de dados de uso anônimos do produto, diagnósticos e telemetria.",
-            "a966af0840": "Privacidade e Telemetria",
-            "6776226be7": "Compartilhar Dados de Uso Anônimos"
+            "ead1deded2": "compartilhar"
           }
         },
         "PluginSettingsRow": {
@@ -8657,14 +8634,6 @@
           "confirm_running_work_close": "Confirmar antes de fechar chats ou terminais ativos",
           "5cb5475664": "Confirmar antes de fechar abas fixadas",
           "editor_preview_tabs": "Reutilizar uma aba de prévia ao navegar pelos arquivos"
-        },
-        "PrivacyPane": {
-          "36e0e2e63b": "variável de ambiente. Remova-a e reinicie para reativar.",
-          "79a0f3c16c": "A telemetria está desativada pela",
-          "e3970bbbf5": "A telemetria está desativada porque uma variável de ambiente de CI está definida. Remova-a e reinicie.",
-          "fe904ac984": "Compartilhar dados de uso anônimos",
-          "77410e0566": "Política de privacidade",
-          "8bfdd23a88": "Ajude-nos a descobrir o que construir a seguir. O Orca envia contagens anônimas de quais recursos você usa e onde as coisas quebram."
         },
         "RepositorySourceControlAiSection": {
           "112f3b934f": "IA de Controle de Versão"
@@ -19677,15 +19646,6 @@
           "50cdb57c03": "Gerencie agentes de IA, defina um padrão, e personalize comandos.",
           "fc0268e4ed": "Agentes"
         }
-      },
-      "FirstLaunchBanner": {
-        "b9e1b966c7": "Descartar aviso",
-        "94cc673726": "Entendi",
-        "fc5cc29955": "Recusar",
-        "d1deebb050": "Política de privacidade",
-        "958d2cc31b": "Contagens anônimas de quais recursos você usa nos ajudam a priorizar o que construir. Nenhum conteúdo de arquivo, prompt, saída de terminal, ou qualquer coisa que o identifique. Altere isso a qualquer momento em Configurações -> Privacidade e Telemetria.",
-        "9784b4d7bc": "Ajude-nos a decidir o que construir a seguir",
-        "fcbee32f08": "Aviso de telemetria"
       },
       "TerminalSearch": {
         "db234b7519": "Fechar",

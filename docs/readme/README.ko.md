@@ -226,7 +226,7 @@ yay -S stably-orca-bin
   <img src="../assets/wechat-qr.jpg" alt="Orca 커뮤니티 WeChat 그룹 QR 코드" width="160" />
 
 - **피드백과 아이디어:** 우리는 빠르게 출시합니다. 필요한 기능이 있나요? [새 기능을 요청](https://gitee.com/lancemorii-git/orca-li/issues)하세요.
-- **개인정보 보호:** Orca가 수집하는 익명 사용 데이터와 수집 거부 방법은 [개인정보 및 텔레메트리 문서](https://orca.dev/docs/telemetry)를 참고하세요.
+- **개인정보 보호** — 로컬 진단 로그와 내용을 검토한 뒤 지원팀에 보낼 수 있는 보고서를 설명합니다. [개인정보 및 진단 문서](https://orca.dev/docs/telemetry)
 - **응원하기:** 이 리포지토리에 [Star](https://gitee.com/lancemorii-git/orca-li)를 눌러 매일 공개되는 릴리스 소식을 확인해 주세요.
 
 ---

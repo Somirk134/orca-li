@@ -1,9 +1,4 @@
 import type { StartupCommandDelivery } from '../../agent-launch/startup/codex-startup-delivery'
-import type {
-  AgentKind,
-  LaunchSource,
-  RequestKind
-} from '../../telemetry/schemas/telemetry-property-schemas'
 import type { SleepingAgentLaunchConfig } from '../../agent-session/lifecycle/agent-session-resume'
 import type { SetupRunnerShell } from '../../agent-launch/startup/setup-runner-command'
 import type { OrcaDefaultTabTemplate } from '../../workspace-setup/orca-yaml-hook-types'
@@ -26,7 +21,6 @@ export type WorktreeStartupLaunch = {
   launchAgent?: TuiAgent
   viewMode?: 'terminal' | 'chat'
   startupCommandDelivery?: StartupCommandDelivery
-  telemetry?: { agent_kind: AgentKind; launch_source: LaunchSource; request_kind: RequestKind }
 }
 
 export type WorktreeDefaultTabsLaunch = {

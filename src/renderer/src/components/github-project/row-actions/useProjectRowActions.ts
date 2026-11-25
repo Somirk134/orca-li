@@ -215,7 +215,7 @@ export function useProjectRowActions({
         item: workItem,
         repoId: resolution.repo.id,
         launchSource: 'task_page',
-        telemetrySource: 'sidebar',
+        creationSource: 'sidebar',
         openModalFallback: () => {
           if (row.content.url) {
             openAppHttpLink(row.content.url)

@@ -1,10 +1,11 @@
-import { useEffect, useRef } from 'react'
-import { useTranslation } from 'react-i18next'
-import { toast } from 'sonner'
 import type {
   PtyManagementFolderAccessMismatch,
   PtyManagementMacTccAttributionHealth
 } from '../../../../preload/api/terminal/pty-management-api'
+import { useEffect, useRef } from 'react'
+import { useTranslation } from 'react-i18next'
+import { toast } from 'sonner'
+
 import { isPluginUiLanguage } from '../../../../shared/i18n/ui-language'
 import { useAppStore } from '@/store/index'
 import {
@@ -12,7 +13,7 @@ import {
   usePluginLanguagePacks
 } from '@/store/plugins/localization/plugin-language-packs'
 import { translate } from '@/i18n/i18n'
-import { track } from '@/diagnostics/telemetry/telemetry'
+
 import { resolveUiLocale } from '@/i18n/supported-languages'
 import { MANAGE_SESSIONS_SECTION_ID } from '@/components/settings/terminal/session-management/open-terminal-manage-sessions'
 import { macFolderAccessFolderName } from '@/components/shared/mac-folder-access-folder-name'
@@ -121,10 +122,6 @@ export function useMacTccAttributionSeveredNotice(): void {
         return
       }
       showNotice(daemonScope)
-      // Count once per evidence scope; re-raising after reconnect is not another affected user.
-      if (phase === undefined) {
-        track('daemon_folder_access_notice', { action: 'shown', cwd_class: cwdClass })
-      }
       toast.warning(
         translate(
           'auto.hooks.useMacTccAttributionSeveredNotice.folderAccessTitle',
@@ -143,7 +140,7 @@ export function useMacTccAttributionSeveredNotice(): void {
             onClick: (event) => {
               // Prevent Sonner’s silent action deletion so canceling the dialog still leaves the unresolved remedy visible.
               event.preventDefault()
-              track('daemon_folder_access_notice', { action: 'fix_opened', cwd_class: cwdClass })
+
               // No captured verdict: the dialog opens on whatever the latest poll reported.
               openFix()
             }
@@ -155,7 +152,6 @@ export function useMacTccAttributionSeveredNotice(): void {
               return
             }
             store.dismissNotice(daemonScope)
-            track('daemon_folder_access_notice', { action: 'dismissed', cwd_class: cwdClass })
           }
         }
       )

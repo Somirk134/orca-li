@@ -12,10 +12,10 @@ import { journalDatabasePath } from '../../../native-chat/agent-session-journal/
 import { openJournalDatabase } from '../../../native-chat/agent-session-journal/database/journal-database'
 import { acquireOrcadInstanceLock } from '../../../orcad/instance-lock/orcad-instance-lock'
 import {
-  setLegacyJournalRetirementHost,
-  type LegacyJournalRetirementEvent
-} from '../../../native-chat/agent-session-journal/journal-legacy-retirement-outcome'
-import { retireAgentSessionRecordStore } from './agent-session-record-store-slot'
+  openAgentSessionRecordStoreOnce,
+  peekOpenedAgentSessionRecordStore,
+  retireAgentSessionRecordStore
+} from './agent-session-record-store-slot'
 import * as startupOpen from './local-agent-session-record-store-startup-open'
 import { chatJournalHostServing } from '../../../startup/runtime-startup/chat-journal-startup'
 import { mainProcessState } from '../../../startup/main-process-state'
@@ -33,15 +33,36 @@ vi.mock('../../rpc/methods/host-management/managed-runtime-install', () => ({
   startManagedRuntimeAutoUpdates: () => {}
 }))
 
+vi.mock('../../../native-chat/agent-session-journal/journal-legacy-retirement-deletion', () => ({
+  LEGACY_JOURNAL_RETIREMENT_DELETES: true
+}))
+
+// The native helper has separate lock tests; serving uses its real filesystem deletion outcome.
+vi.mock('../../../native-chat/agent-session-journal/journal-legacy-file-lock', () => ({
+  acquireJournalLegacyFileLock: async (filename: string) => ({
+    held: () => true,
+    close: async () => {},
+    retire: async () => {
+      for (const name of [filename, `${filename}-wal`, `${filename}-shm`]) {
+        rmSync(name, { force: true })
+      }
+      return true
+    }
+  }),
+  createJournalLegacyFileEligibility: () => ({
+    present: () => {},
+    check: async () => {}
+  })
+}))
+
 afterEach(async () => {
   mainProcessState.core.runtime = null
   await retireAgentSessionRecordStore(async (opened) => opened?.journalDatabase.close())
-  setLegacyJournalRetirementHost(undefined)
   vi.unstubAllEnvs()
   vi.restoreAllMocks()
 })
 
-it('reaches old-history retirement at serving on empty profiles through both hosts, unless shutting down', async () => {
+it('retires converted history at serving through both hosts, preserves same-version history and stops at shutdown', async () => {
   vi.stubEnv('ORCA_APP_VERSION', '1.0.1')
   const location = startupOpen.localAgentSessionRecordStoreLocation
   vi.spyOn(startupOpen, 'localAgentSessionRecordStoreLocation').mockImplementation((ids) => ({
@@ -82,23 +103,25 @@ it('reaches old-history retirement at serving on empty profiles through both hos
   }
   for (const serve of hosts) {
     await withProfile(async (filename) => {
+      openJournalDatabase(filename).db.close()
+      vi.stubEnv('ORCA_APP_VERSION', '1.0.0')
       await initializeJournalDomainDatabase(profile.directory)
-      const events: LegacyJournalRetirementEvent[] = []
-      setLegacyJournalRetirementHost({ report: async (event) => events.push(event) > 0 })
+      vi.stubEnv('ORCA_APP_VERSION', '1.0.1')
       await serve()
-      await vi.waitFor(() => expect(events).toHaveLength(1), { timeout: 10_000 })
-      expect(events).toMatchObject([{ outcome: 'absent', defer: 'none' }])
-      expect(existsSync(filename)).toBe(false)
+      await vi.waitFor(() => expect(existsSync(filename)).toBe(false), { timeout: 10_000 })
     })
   }
   await withProfile(async (filename) => {
     openJournalDatabase(filename).db.close()
     await initializeJournalDomainDatabase(profile.directory)
-    const events: LegacyJournalRetirementEvent[] = []
-    setLegacyJournalRetirementHost({ report: async (event) => events.push(event) > 0 })
     chatJournalHostServing()
-    await vi.waitFor(() => expect(events).toHaveLength(1), { timeout: 10_000 })
-    expect(events).toMatchObject([{ outcome: 'deferred', defer: 'same_version' }])
+    await vi.waitFor(() => expect(peekOpenedAgentSessionRecordStore()).not.toBeNull(), {
+      timeout: 10_000
+    })
+    const opened = await openAgentSessionRecordStoreOnce(
+      startupOpen.localAgentSessionRecordStoreLocation([])
+    )
+    await opened.journalDatabase.startMaintenance()
     expect(existsSync(filename)).toBe(true)
   })
 

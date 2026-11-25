@@ -25,12 +25,6 @@ export type CodexGrantedHookTrust = {
   trustedHash: string
 }
 
-/** Stable telemetry categories independent of free-form diagnostics. */
-export type CodexTrustGrantSessionVerifyClass =
-  | 'list-mismatch'
-  | 'post-grant-untrusted'
-  | 'post-grant-mismatch'
-
 export type CodexHookTrustGrantSessionResult =
   | {
       outcome: 'granted'
@@ -38,7 +32,7 @@ export type CodexHookTrustGrantSessionResult =
       /** False when every expected entry was already trusted (no write). */
       wroteTrust: boolean
     }
-  | { outcome: 'verify-failed'; reason: string; reasonClass: CodexTrustGrantSessionVerifyClass }
+  | { outcome: 'verify-failed'; reason: string }
 
 type CodexHookListing = {
   key: string
@@ -119,8 +113,7 @@ export async function runCodexHookTrustGrantSession(
       ) {
         return {
           outcome: 'verify-failed',
-          reason: `hooks/list reported ${managedListings.length} entries covering ${managedKeyCoverage.size} of ${expectedKeys.size} expected managed entries`,
-          reasonClass: 'list-mismatch'
+          reason: `hooks/list reported ${managedListings.length} entries covering ${managedKeyCoverage.size} of ${expectedKeys.size} expected managed entries`
         }
       }
 
@@ -149,13 +142,11 @@ export async function runCodexHookTrustGrantSession(
         return untrusted.length > 0
           ? {
               outcome: 'verify-failed',
-              reason: `post-grant verify left ${untrusted.length} entries ${untrusted[0].trustStatus}`,
-              reasonClass: 'post-grant-untrusted'
+              reason: `post-grant verify left ${untrusted.length} entries ${untrusted[0].trustStatus}`
             }
           : {
               outcome: 'verify-failed',
-              reason: `post-grant verify reported ${verifiedListings.length} entries covering ${verifiedKeyCoverage.size} of ${expectedKeys.size} expected entries`,
-              reasonClass: 'post-grant-mismatch'
+              reason: `post-grant verify reported ${verifiedListings.length} entries covering ${verifiedKeyCoverage.size} of ${expectedKeys.size} expected entries`
             }
       }
       return {

@@ -70,7 +70,7 @@ export async function startFixChecksFromDialog(args: {
     item: { ...args.item, repoId: args.targetRepoId, pasteContent: args.commandInput },
     repoId: args.targetRepoId,
     launchSource: 'task_page',
-    telemetrySource: 'sidebar',
+    creationSource: 'sidebar',
     promptDelivery: 'submit-after-ready',
     agentOverride: args.agent,
     agentLaunchPreferences: args.agentLaunchPreferences,
@@ -141,7 +141,7 @@ export async function fixBrokenPullRequestChecks(args: {
       repoId: args.targetRepoId,
       basePrompt,
       launchSource: 'task_page',
-      telemetrySource: 'sidebar',
+      creationSource: 'sidebar',
       onSetupRequired: () => args.setFixChecksComposerPrompt(basePrompt),
       openModalFallback: () => {
         args.setFixChecksComposerPrompt(basePrompt)

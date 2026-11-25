@@ -1,20 +1,17 @@
-import { useCallback, useRef } from 'react'
-import { toast } from 'sonner'
-import { track } from '@/diagnostics/telemetry/telemetry'
-import { useAppStore } from '@/store/index'
-import { getSelectedNestedRepoPathsInScanOrder } from '@/lib/workspace/creation/nested-repo-selected-paths'
-import {
-  buildNestedRepoImportActionTelemetry,
-  buildNestedRepoImportResultTelemetry,
-  shouldEmitNestedRepoImportSubmitTelemetry,
-  type NestedRepoTelemetryRuntimeKind
-} from '../../../../../../shared/telemetry/nested-repo-telemetry'
-import type { AddRepoExistingWorkspaceSource } from '../../../../../../shared/telemetry/schemas/telemetry-property-schemas'
+import type { AddRepoExistingWorkspaceSource } from '../../../../../../shared/repository/project-admission-source'
 import type {
   NestedRepoScanResult,
   ProjectGroupImportResult
 } from '../../../../../../shared/project/groups/project-group-types'
 import type { WorktreeFetchOptions } from '@/store/slices/worktrees/listing/worktree-fetch-options'
+import type { CompleteGitRepoAdd } from '../completion/use-complete-git-repo-add'
+import type { NestedProjectReporter } from './useAddRepoNestedReviewState'
+import { useCallback, useRef } from 'react'
+import { toast } from 'sonner'
+
+import { useAppStore } from '@/store/index'
+import { getSelectedNestedRepoPathsInScanOrder } from '@/lib/workspace/creation/nested-repo-selected-paths'
+
 import { worktreeRefreshOptions } from '../host-selection/add-repo-runtime-owner'
 import { completeNestedFolderOpen } from './complete-nested-folder-open'
 import {
@@ -22,15 +19,12 @@ import {
   toastSomeNestedRepositoriesFailed
 } from './nested-import-result-toasts'
 import { defaultProjectGroupNameForPath } from '../dialog/add-repo-dialog-types'
-import type { CompleteGitRepoAdd } from '../completion/use-complete-git-repo-add'
-import type { NestedProjectReporter } from './useAddRepoNestedReviewState'
+
 import { reportAfterGitRepoReady } from './report-after-git-repo-ready'
 
 export function useAddRepoNestedImportFlow({
-  nestedAttemptId,
   nestedScan,
   nestedSelectedPaths,
-  nestedRuntimeKind,
   nestedConnectionId,
   nestedGroupName,
   nestedImportScanId,
@@ -39,15 +33,12 @@ export function useAddRepoNestedImportFlow({
   closeModal,
   fetchWorktrees,
   importNestedRepos,
-  getNestedRepoRuntimeKind,
   onGitRepoReady,
   setIsAdding,
   takeNestedProjectReporter
 }: {
-  nestedAttemptId: string | null
   nestedScan: NestedRepoScanResult | null
   nestedSelectedPaths: Set<string>
-  nestedRuntimeKind: NestedRepoTelemetryRuntimeKind | null
   nestedConnectionId: string | null
   nestedGroupName: string
   nestedImportScanId: string | null
@@ -64,7 +55,6 @@ export function useAddRepoNestedImportFlow({
     runtimeEnvironmentId: string | null
     mode: 'group' | 'separate'
   }) => Promise<ProjectGroupImportResult | null>
-  getNestedRepoRuntimeKind: (connectionId: string | null) => NestedRepoTelemetryRuntimeKind
   onGitRepoReady: CompleteGitRepoAdd
   setIsAdding: (isAdding: boolean) => void
   takeNestedProjectReporter: () => NestedProjectReporter | null
@@ -72,70 +62,24 @@ export function useAddRepoNestedImportFlow({
   handleImportNestedRepos: (mode: 'group' | 'separate') => Promise<void>
   handleOpenNestedRootFolder: () => Promise<void>
   resetNestedImportFlow: () => void
-  trackNestedBackAction: () => void
 } {
   const nestedImportGenRef = useRef(0)
   const resetNestedImportFlow = useCallback((): void => {
     nestedImportGenRef.current++
   }, [])
-  const trackNestedBackAction = useCallback((): void => {
-    if (!nestedScan || !nestedAttemptId) {
-      return
-    }
-    track(
-      'add_repo_nested_import_action',
-      buildNestedRepoImportActionTelemetry({
-        attemptId: nestedAttemptId,
-        surface: 'sidebar',
-        runtimeKind: nestedRuntimeKind ?? getNestedRepoRuntimeKind(nestedConnectionId),
-        action: 'back',
-        foundCount: nestedScan.repos.length,
-        selectedCount: nestedSelectedPaths.size
-      })
-    )
-  }, [
-    getNestedRepoRuntimeKind,
-    nestedAttemptId,
-    nestedConnectionId,
-    nestedRuntimeKind,
-    nestedScan,
-    nestedSelectedPaths.size
-  ])
 
   const handleImportNestedRepos = useCallback(
     async (mode: 'group' | 'separate'): Promise<void> => {
-      const attemptId = nestedAttemptId
-      if (
-        !nestedScan ||
-        !attemptId ||
-        !shouldEmitNestedRepoImportSubmitTelemetry({
-          attemptId,
-          selectedCount: nestedSelectedPaths.size
-        })
-      ) {
+      if (!nestedScan || nestedSelectedPaths.size === 0) {
         return
       }
-      const foundCount = nestedScan.repos.length
-      const selectedCount = nestedSelectedPaths.size
       const selectedProjectPaths = getSelectedNestedRepoPathsInScanOrder(
         nestedScan,
         nestedSelectedPaths
       )
-      const runtimeKind = nestedRuntimeKind ?? getNestedRepoRuntimeKind(nestedConnectionId)
       const gen = ++nestedImportGenRef.current
       setIsAdding(true)
-      track(
-        'add_repo_nested_import_action',
-        buildNestedRepoImportActionTelemetry({
-          attemptId,
-          surface: 'sidebar',
-          runtimeKind,
-          action: mode === 'group' ? 'import_group' : 'import_separate',
-          foundCount,
-          selectedCount
-        })
-      )
-      let resultTracked = false
+
       try {
         const result = await importNestedRepos({
           parentPath: nestedScan.selectedPath,
@@ -146,19 +90,7 @@ export function useAddRepoNestedImportFlow({
           runtimeEnvironmentId: nestedRuntimeEnvironmentId,
           mode
         })
-        track(
-          'add_repo_nested_import_result',
-          buildNestedRepoImportResultTelemetry({
-            attemptId,
-            surface: 'sidebar',
-            runtimeKind,
-            mode,
-            foundCount,
-            selectedCount,
-            result
-          })
-        )
-        resultTracked = true
+
         if (!result) {
           return
         }
@@ -214,20 +146,6 @@ export function useAddRepoNestedImportFlow({
           toast.error(err instanceof Error ? err.message : String(err))
         }
       } finally {
-        if (!resultTracked) {
-          track(
-            'add_repo_nested_import_result',
-            buildNestedRepoImportResultTelemetry({
-              attemptId,
-              surface: 'sidebar',
-              runtimeKind,
-              mode,
-              foundCount,
-              selectedCount,
-              result: null
-            })
-          )
-        }
         if (gen === nestedImportGenRef.current) {
           setIsAdding(false)
         }
@@ -237,15 +155,12 @@ export function useAddRepoNestedImportFlow({
       activeRuntimeEnvironmentId,
       fetchWorktrees,
       importNestedRepos,
-      nestedAttemptId,
       nestedConnectionId,
       nestedGroupName,
       nestedImportScanId,
       nestedRuntimeEnvironmentId,
-      nestedRuntimeKind,
       nestedScan,
       nestedSelectedPaths,
-      getNestedRepoRuntimeKind,
       onGitRepoReady,
       setIsAdding,
       takeNestedProjectReporter
@@ -266,11 +181,7 @@ export function useAddRepoNestedImportFlow({
       scan: nestedScan,
       generation,
       currentGeneration: () => nestedImportGenRef.current,
-      attemptId: nestedAttemptId,
-      runtimeKind: nestedRuntimeKind,
       connectionId: nestedConnectionId,
-      selectedCount: nestedSelectedPaths.size,
-      getRuntimeKind: getNestedRepoRuntimeKind,
       owner: nestedRuntimeEnvironmentId,
       ...(displayName ? { displayName } : {}),
       closeModal,
@@ -279,21 +190,16 @@ export function useAddRepoNestedImportFlow({
     })
   }, [
     closeModal,
-    getNestedRepoRuntimeKind,
-    nestedAttemptId,
     nestedConnectionId,
     nestedGroupName,
-    nestedRuntimeKind,
     nestedRuntimeEnvironmentId,
     nestedScan,
-    nestedSelectedPaths.size,
     setIsAdding,
     takeNestedProjectReporter
   ])
   return {
     handleImportNestedRepos,
     handleOpenNestedRootFolder,
-    resetNestedImportFlow,
-    trackNestedBackAction
+    resetNestedImportFlow
   }
 }

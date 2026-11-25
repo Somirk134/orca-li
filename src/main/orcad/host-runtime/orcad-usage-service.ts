@@ -41,9 +41,7 @@ export function installOrcadUsageService(
         signal: abort.signal,
         userDataPath,
         readCatalog: () => readUsageWorktreeCatalog(worktrees),
-        claudeProfileDirs: async () => claudeProfileTranscriptDirs(),
-        // Product telemetry is reported by desktops, not by the hosts they pair with.
-        telemetry: { isEnabled: async () => false, capture: async () => false }
+        claudeProfileDirs: async () => claudeProfileTranscriptDirs()
       })
     )
     service = starting

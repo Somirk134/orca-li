@@ -91,7 +91,7 @@ export async function spawnIpcPty(
     projectRuntime,
     terminalColorQueryReplies,
     terminalKittyKeyboardProtocol,
-    telemetry,
+
     agentLaunch
   } = transportOptions
   const resumesAgent = Boolean(connectOptions.resumeProviderSession ?? resumeProviderSession)
@@ -149,7 +149,7 @@ export async function spawnIpcPty(
     ...(projectRuntime ? { projectRuntime } : {}),
     ...(terminalColorQueryReplies ? { terminalColorQueryReplies } : {}),
     ...(terminalKittyKeyboardProtocol === true ? { terminalKittyKeyboardProtocol: true } : {}),
-    ...(telemetry ? { telemetry } : {}),
+
     ...(agentLaunch && !admittedSessionId ? { agentLaunch } : {})
   })
 }

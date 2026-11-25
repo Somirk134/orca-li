@@ -15,7 +15,7 @@ import type {
 } from '../../../../shared/agent-session/lifecycle/agent-session-resume'
 import type { StartupCommandDelivery } from '../../../../shared/agent-launch/startup/codex-startup-delivery'
 import type { SessionOptionValue } from '../../../../shared/native-chat/input/native-chat-session-options'
-import type { AgentStartedTelemetry } from '../../lib/workspace/creation/worktree-startup-payload'
+
 import type { AiVaultSessionTitle } from '../../../../shared/ai-vault/contracts/ai-vault-session-title'
 import type {
   GeneratedTabTitleUpdate,
@@ -92,6 +92,7 @@ export type TerminalActions = {
       /** `id` is a mirrored host tab's `web-terminal-` id, minted here and never taken from IPC. */
       mirroredHostTab?: boolean
       launchAgent?: TuiAgent
+      resumedFromSidebar?: true
       /** The pane a host `agent.launch` laid out before its agent existed, while its fate is open. */
       agentLaunchPane?: TerminalTab['agentLaunchPane']
       quickCommandLabel?: string | null
@@ -230,6 +231,7 @@ export type TerminalActions = {
       resumeOrigin?: 'saved'
       launchToken?: string
       launchAgent?: TuiAgent
+      resumedFromSidebar?: true
       freshAgentLaunch?: FreshWorkspaceAgentLaunch
       agentArgsOverride?: string | null
       draftPrompt?: string
@@ -239,7 +241,6 @@ export type TerminalActions = {
         prompt: string
       }
       showSessionRestoredBanner?: boolean
-      telemetry?: AgentStartedTelemetry
     }
   ) => void
   queueTabInitialCwd: (tabId: string, cwd: string) => void
@@ -258,6 +259,7 @@ export type TerminalActions = {
     resumeOrigin?: 'saved'
     launchToken?: string
     launchAgent?: TuiAgent
+    resumedFromSidebar?: true
     freshAgentLaunch?: FreshWorkspaceAgentLaunch
     agentArgsOverride?: string | null
     draftPrompt?: string
@@ -267,7 +269,6 @@ export type TerminalActions = {
       prompt: string
     }
     showSessionRestoredBanner?: boolean
-    telemetry?: AgentStartedTelemetry
   } | null
   queueTabIssueCommandSplit: (
     tabId: string,

@@ -13,7 +13,6 @@ import { bindShellProbeLifetime } from './shell-probe-lifetime'
 // Loaded profiles measured 6-7s, exceeding 5s. Ten seconds extends Windows terminal/Git gating only for already-slow profiles; POSIX startup remains fire-and-forget.
 const SPAWN_TIMEOUT_MS = 10_000
 
-// Share the telemetry failure taxonomy so resolve sites and schema cannot drift.
 export type HydrationResult =
   | { ok: true; segments: string[]; failureReason: 'none' }
   | {

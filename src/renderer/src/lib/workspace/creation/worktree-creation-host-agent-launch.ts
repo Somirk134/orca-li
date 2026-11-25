@@ -28,7 +28,7 @@ export function hostPlannableAgentLaunch(
   ) {
     return undefined
   }
-  const launchSource = request.quickTelemetry?.launch_source
+  const launchSource = request.quickLaunchSource ?? undefined
   return {
     agent: request.agent,
     ...(request.quickPrompt.trim() ? { prompt: request.quickPrompt } : {}),
@@ -113,7 +113,7 @@ export function worktreeCreationAgentLaunchOptions(
       prompt: request.quickPrompt,
       draft: request.launchDraftPrompt,
       inputs: request.launchInputs,
-      launchSource: request.quickTelemetry?.launch_source
+      launchSource: request.quickLaunchSource ?? undefined
     },
     ...(intent
       ? {

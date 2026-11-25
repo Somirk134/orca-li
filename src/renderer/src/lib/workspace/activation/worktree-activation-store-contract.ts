@@ -6,7 +6,7 @@ import type {
   SleepingAgentLaunchConfig
 } from '../../../../../shared/agent-session/lifecycle/agent-session-resume'
 import type { WorktreeRuntimeOwnerState } from '@/lib/workspace/ownership/worktree-runtime-owner-state'
-import type { AgentStartedTelemetry } from '@/lib/workspace/creation/worktree-startup-payload'
+
 import type { ClosedTerminalTabTombstonesByTabId } from '../../../../../shared/workspace-layout/terminal-surfaces/closed-terminal-tab-tombstones'
 import type { PendingWorktreeCreation } from '../creation/pending-worktree-creation'
 
@@ -35,7 +35,6 @@ export type WorktreeActivationStore = Partial<WorktreeRuntimeOwnerState> & {
         draftPrompt?: string
         initialAgentStatus?: { agent: TuiAgent; prompt: string }
         showSessionRestoredBanner?: boolean
-        telemetry?: AgentStartedTelemetry
       }
     }
   ) => { id: string }

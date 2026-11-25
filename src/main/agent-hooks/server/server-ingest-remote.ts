@@ -1,6 +1,5 @@
 import { normalizeHostTurnRevision } from '../../../shared/agent-hook-listener/transport/agent-hook-interrupt-reconciliation'
 import { readAgentProcessPresence } from '../../../shared/agent-status/process/agent-process-presence'
-import { trackEmptyPaneKeyHook } from './server-transport-rules'
 import { normalizeAgentStatusPayload } from '../../../shared/agent-status/contracts/agent-status-types'
 import { restoreShedStatusFields } from '../../../shared/agent-hook-listener/transport/agent-hook-relay'
 import {
@@ -62,7 +61,6 @@ export abstract class AgentHookServerIngestRemote extends AgentHookServerIngestS
     let paneKey = this.resolvePaneKeyAlias(physicalPaneKey)
     const parsedPaneKey = parsePaneKey(paneKey)
     if (paneKey.length === 0) {
-      trackEmptyPaneKeyHook(envelope, this.attributionDiagnostics)
       return
     }
     if (paneKey.length > MAX_PANE_KEY_LEN || !parsedPaneKey) {

@@ -1,30 +1,15 @@
 import type { z } from 'zod'
-import {
+import type {
   LEGACY_JOURNAL_RETIREMENT_COUNT_BUCKETS,
-  type LEGACY_JOURNAL_RETIREMENT_BYTES_BUCKETS,
-  type LEGACY_JOURNAL_RETIREMENT_DURATION_BUCKETS,
-  type legacyJournalRetirementSchema
-} from '../../../shared/telemetry/schemas/telemetry-legacy-journal-retirement-schema'
+  LEGACY_JOURNAL_RETIREMENT_BYTES_BUCKETS,
+  LEGACY_JOURNAL_RETIREMENT_DURATION_BUCKETS,
+  legacyJournalRetirementSchema
+} from './journal-legacy-retirement-outcome-schema'
 import { LEGACY_SOURCE_INVENTORY, type LegacyProofCounts } from './journal-legacy-retirement-state'
 import { isSqliteCorruption, isSqliteStorageFailure } from '../../sqlite/sqlite-read-failure'
 import { JournalLegacyRetentionError } from './journal-legacy-retention-error'
 
 export type LegacyJournalRetirementEvent = z.infer<typeof legacyJournalRetirementSchema>
-
-/**
- * Where the process running the cleanup reports an outcome. The desktop's main process registers
- * it; a host without one (headless orcad) reports to its log only.
- */
-type Host = {
-  report: (event: LegacyJournalRetirementEvent) => Promise<unknown>
-  /** Whether a report would be taken now; a cheap check before resending one that wasn't. */
-  accepting?: () => boolean
-}
-let host: Host | undefined
-
-export function setLegacyJournalRetirementHost(next: Host | undefined): void {
-  host = next
-}
 
 export type LegacyJournalRetirementOutcome = Pick<
   LegacyJournalRetirementEvent,
@@ -86,7 +71,6 @@ export class LegacyJournalRetirementLaunchReport {
     this.reported = true
     const event = legacyJournalRetirementEvent({ defer, deletes })
     logLegacyJournalRetirement(event)
-    await sendLegacyJournalRetirement(event)
   }
 }
 
@@ -99,18 +83,6 @@ function logLegacyJournalRetirement(event: LegacyJournalRetirementEvent): void {
       ` ${event.completeness}${event.resumed ? ', resumed' : ''}, chats ${event.chats_bucket},` +
       ` size ${event.source_bytes_bucket}, took ${event.active_ms_bucket})`
   )
-}
-
-/** True only when the usage client took the event (consent given, under its limits). */
-export async function sendLegacyJournalRetirement(
-  event: LegacyJournalRetirementEvent
-): Promise<boolean> {
-  // Reporting never fails the cleanup.
-  try {
-    return (await host?.report(event)) === true
-  } catch {
-    return false
-  }
 }
 
 function countBucket(
@@ -166,100 +138,19 @@ function durationBucket(
               : 'gte_1h'
 }
 
-/**
- * Logs every launch's outcome; reports it when it, its progress buckets or the app version differ
- * from what this store last reported, so a saved state yields one report per version.
- */
+/** Log each distinct local cleanup outcome once per launch. */
 export class LegacyJournalRetirementReporter {
-  private last: string | null | undefined
   private readonly logged = new Set<string>()
-  /** The latest report the usage client didn't take, sent again once it would. */
-  private unsent: { event: LegacyJournalRetirementEvent; signature: string } | null = null
 
-  constructor(
-    private readonly writer: {
-      maintain(operation: { kind: 'legacy-retirement-reported'; value: string }): Promise<unknown>
-    },
-    private readonly version: string | null,
-    private readonly deletes: boolean
-  ) {}
-
-  /** What the store last recorded; read once per launch, before the first report. */
-  saved(reported: string | null): void {
-    this.last ??= reported
-  }
+  constructor(private readonly deletes: boolean) {}
 
   async report(fields: Partial<LegacyJournalRetirementOutcome>): Promise<void> {
-    const event = legacyJournalRetirementEvent({
-      ...fields,
-      deletes: this.deletes
-    })
-    const outcome = JSON.stringify([
-      event.outcome,
-      event.reason,
-      event.defer,
-      event.artifact,
-      event.error,
-      event.deletes,
-      event.completeness,
-      // A refusal stands whatever the file's size since; only the size of a file still in play is news.
-      event.outcome === 'refused' ? null : event.source_bytes_bucket,
-      this.version
-    ])
-    // Progress by bucket, once counts cover every page: a walk that got further is reported, a few
-    // times at most. Only forward: a launch that restarted below unsaved progress isn't news.
-    const progress = fields.cumulative
-      ? [event.chats_bucket, event.newly_converted_bucket, event.copies_bucket].map((bucket) =>
-          LEGACY_JOURNAL_RETIREMENT_COUNT_BUCKETS.indexOf(bucket)
-        )
-      : []
-    const signature = JSON.stringify([outcome, progress])
-    // Logged once per launch for each distinct outcome, however often a retry repeats it.
+    const event = legacyJournalRetirementEvent({ ...fields, deletes: this.deletes })
+    const signature = JSON.stringify(event)
     if (!this.logged.has(signature)) {
       this.logged.add(signature)
       logLegacyJournalRetirement(event)
     }
-    // Whatever it says, this observation supersedes a refused older one.
-    this.unsent = null
-    if (this.news(outcome, progress)) {
-      await this.deliver(event, signature)
-    }
-  }
-
-  /** A report the usage client refused (no consent yet, say) goes once it would take it. */
-  async resendUnsent(): Promise<void> {
-    if (this.unsent && host?.accepting?.() === true) {
-      await this.deliver(this.unsent.event, this.unsent.signature)
-    }
-  }
-
-  // Marked reported only once the usage client took it, so a dropped event is sent again later.
-  private async deliver(event: LegacyJournalRetirementEvent, signature: string): Promise<void> {
-    if (!(await sendLegacyJournalRetirement(event))) {
-      this.unsent = { event, signature }
-      return
-    }
-    this.unsent = null
-    this.last = signature
-    // A failed note only means the next launch sends it again; it never fails the cleanup.
-    await this.writer
-      .maintain({ kind: 'legacy-retirement-reported', value: signature })
-      .catch(() => {})
-  }
-
-  /** A different outcome than last reported, or the same one further along. */
-  private news(outcome: string, progress: number[]): boolean {
-    let last: unknown
-    try {
-      last = this.last ? JSON.parse(this.last) : null
-    } catch {
-      return true
-    }
-    if (!Array.isArray(last) || last[0] !== outcome || !Array.isArray(last[1])) {
-      return true
-    }
-    const before: unknown[] = last[1]
-    return progress.some((bucket, index) => bucket > Number(before[index] ?? -1))
   }
 }
 

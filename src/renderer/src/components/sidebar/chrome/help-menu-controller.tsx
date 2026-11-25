@@ -161,7 +161,7 @@ export function useHelpMenuController(milestones: SetupMilestones | null): HelpM
   }
 
   const openMilestones = (): void => {
-    openModal('setup-guide', { telemetrySource: 'help_menu' })
+    openModal('setup-guide', { creationSource: 'help_menu' })
   }
 
   return {

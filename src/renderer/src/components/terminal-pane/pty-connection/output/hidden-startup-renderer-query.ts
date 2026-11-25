@@ -6,7 +6,7 @@ export function shouldKeepHiddenStartupRendererQueriesLive(
   startup: PtyConnectionDeps['startup']
 ): boolean {
   return (
-    Boolean(startup?.telemetry?.agent_kind && startup.telemetry.agent_kind !== 'other') ||
+    Boolean(startup?.launchAgent) ||
     Boolean(startup?.agentLaunch) ||
     isKnownTuiAgentTerminalStartupCommand(startup?.command ?? '')
   )

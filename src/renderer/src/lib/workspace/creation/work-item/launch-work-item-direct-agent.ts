@@ -1,22 +1,20 @@
-import { createNonSecureContextUuid as createBrowserUuid } from '../../../../../../shared/identifiers/non-secure-context-uuid'
-import type {
-  AgentStartedTelemetry,
-  FreshWorkspaceAgentLaunch
-} from '@/lib/workspace/creation/worktree-startup-payload'
-import { toast } from 'sonner'
-import { track } from '@/diagnostics/telemetry/telemetry'
-import { tuiAgentToAgentKind } from '../../../../../../shared/agent-status/identity/agent-kind'
-import {
-  buildAgentDraftLaunchPlan,
-  buildAgentStartupPlan,
-  type AgentStartupPlan
-} from '../../../../../../shared/agent-launch/startup/tui-agent-startup'
+import type { FreshWorkspaceAgentLaunch } from '@/lib/workspace/creation/worktree-startup-payload'
+import type { AgentStartupPlan } from '../../../../../../shared/agent-launch/startup/tui-agent-startup'
 import type { SleepingAgentLaunchConfig } from '../../../../../../shared/agent-session/lifecycle/agent-session-resume'
-import type { LaunchSource } from '../../../../../../shared/telemetry/schemas/telemetry-property-schemas'
+
 import type { StartupCommandDelivery } from '../../../../../../shared/agent-launch/startup/codex-startup-delivery'
 import type { TuiAgent } from '../../../../../../shared/agent-launch/catalog/tui-agent'
 import type { AgentStartupShell } from '../../../../../../shared/agent-launch/startup/tui-agent-startup-shell'
 import type { AgentLaunchProfileSettings } from '../../../../../../shared/agent-launch/choices/tui-agent-launch-defaults'
+import { createNonSecureContextUuid as createBrowserUuid } from '../../../../../../shared/identifiers/non-secure-context-uuid'
+
+import { toast } from 'sonner'
+
+import {
+  buildAgentDraftLaunchPlan,
+  buildAgentStartupPlan
+} from '../../../../../../shared/agent-launch/startup/tui-agent-startup'
+
 import { resolveAgentStartupPlanInputs } from '../../../../../../shared/agent-launch/startup/agent-startup-plan-inputs'
 import { translate } from '@/i18n/i18n'
 
@@ -104,7 +102,6 @@ export function buildDirectWorkItemAgentStartupPlan(args: {
 export function buildDirectWorkItemStartupOpts(
   agent: TuiAgent | null,
   plan: AgentStartupPlan | null,
-  launchSource: LaunchSource,
   freshAgentLaunch?: FreshWorkspaceAgentLaunch
 ): {
   startup?: {
@@ -117,16 +114,12 @@ export function buildDirectWorkItemStartupOpts(
     draftPrompt?: string
     sessionOptions?: AgentStartupPlan['sessionOptions']
     startupCommandDelivery?: StartupCommandDelivery
-    telemetry?: AgentStartedTelemetry
   }
 } {
   if (!plan) {
     return {}
   }
-  const telemetry: AgentStartedTelemetry | null =
-    agent === null
-      ? null
-      : { agent_kind: tuiAgentToAgentKind(agent), launch_source: launchSource, request_kind: 'new' }
+
   return {
     startup: {
       command: plan.launchCommand,
@@ -140,14 +133,13 @@ export function buildDirectWorkItemStartupOpts(
       ...(plan.draftPrompt ? { draftPrompt: plan.draftPrompt } : {}),
       ...(plan.startupCommandDelivery
         ? { startupCommandDelivery: plan.startupCommandDelivery }
-        : {}),
-      ...(telemetry ? { telemetry } : {})
+        : {})
     }
   }
 }
 
 /** Timeout notice for the post-launch paste; the workspace itself is ready. */
-export function notifyDirectWorkItemAgentStartTimeout(agent: TuiAgent, submit: boolean): void {
+export function notifyDirectWorkItemAgentStartTimeout(submit: boolean): void {
   toast.message(
     translate(
       'auto.lib.launch.work.item.direct.agent.ceeeb509b5',
@@ -155,6 +147,4 @@ export function notifyDirectWorkItemAgentStartTimeout(agent: TuiAgent, submit: b
       { value0: submit ? 'prompt' : 'work item context' }
     )
   )
-  // Process-startup timeout has no v1 telemetry slot; unknown counts signal when to add one.
-  track('agent_error', { error_class: 'unknown', agent_kind: tuiAgentToAgentKind(agent) })
 }

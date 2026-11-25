@@ -55,14 +55,11 @@ const downloadFailed = (): string =>
 export function usePluginInstallAction({
   fetchPreview,
   onInstalled,
-  isFromInstallLink,
   applyThemes = applyPluginThemesNow
 }: {
   fetchPreview: (listing: PluginMarketplaceHostListing) => Promise<PluginPagePreview>
   /** Reloads installed content; true means this surface already handled success feedback. */
   onInstalled: (pluginKey: string) => Promise<void | boolean>
-  /** Whether this install is on the page an install link opened; only labels telemetry. */
-  isFromInstallLink?: (pluginKey: string) => boolean
   /** Shows an installed theme plugin at once; true when it did. Defaults to all of its themes. */
   applyThemes?: (pluginKey: string) => Promise<boolean>
 }): {
@@ -148,7 +145,6 @@ export function usePluginInstallAction({
           marketplaceCommit: preview.marketplaceCommit,
           pluginKey,
           resolvedCommit: preview.resolvedCommit,
-          ...(isFromInstallLink?.(pluginKey) ? { fromInstallLink: true as const } : {}),
           // Why the fingerprint: main turns on only the exact bytes this preview showed.
           ...(execution === 'data' && !moved
             ? { enableIfData: true as const, expectedFingerprint: preview.consentFingerprint }
@@ -229,7 +225,7 @@ export function usePluginInstallAction({
         setPhase(pluginKey, { kind: 'error', message: catalogInstallErrorMessage(cause) })
       }
     },
-    [applyThemes, confirmTrust, dismiss, fetchPreview, isFromInstallLink, onInstalled, setPhase]
+    [applyThemes, confirmTrust, dismiss, fetchPreview, onInstalled, setPhase]
   )
 
   const phaseOf = useCallback(

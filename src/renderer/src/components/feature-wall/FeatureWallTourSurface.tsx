@@ -14,9 +14,8 @@ import { getWorkbenchSteps } from '../../../../shared/feature-education/explore/
 import type { WorkbenchStepId } from '../../../../shared/feature-education/explore/workbench-steps'
 import { getReviewSteps } from '../../../../shared/feature-education/explore/review-steps'
 import type { ReviewStepId } from '../../../../shared/feature-education/explore/review-steps'
-import type { FeatureWallOpenSourceTelemetry } from '../../../../shared/telemetry/schemas/telemetry-property-schemas'
-import type { FeatureWallTourDepthSummary } from '../../../../shared/feature-education/explore/feature-wall-tour-depth'
-import { track } from '@/diagnostics/telemetry/telemetry'
+import type { FeatureWallOpenSource } from './tour/feature-wall-open-source'
+
 import { useAppStore } from '@/store/index'
 import { useFeatureWallTourSkills } from './tour/use-feature-wall-tour-skills'
 import { useActiveProjectSkillRuntime } from '@/hooks/skills/runtime/useActiveProjectSkillRuntime'
@@ -24,7 +23,7 @@ import { usePrefersReducedMotion } from '../../hooks/theme/usePrefersReducedMoti
 import { toFeatureWallAssetUrl, useFeatureWallAssetBaseUrl } from './tour/feature-wall-assets'
 import { useFeatureWallTaskSourcePresentation } from './setup/integrations/use-feature-wall-task-source-presentation'
 import { useFeatureWallCompletion } from './completion/use-feature-wall-completion'
-import { useFeatureWallTourTelemetry } from './tour/use-feature-wall-tour-telemetry'
+
 import { FeatureWallContinueButton } from './tour/FeatureWallContinueButton'
 import { FeatureWallTourPanel } from './tour/FeatureWallTourPanel'
 import {
@@ -37,8 +36,8 @@ import { useFeatureWallTourRailKeydown } from './tour/use-feature-wall-tour-rail
 
 type FeatureWallTourSurfaceProps = {
   isOpen: boolean
-  source: FeatureWallOpenSourceTelemetry
-  onDone: (markSuccessfulExit?: () => void) => boolean | void | Promise<boolean | void>
+  source: FeatureWallOpenSource
+  onDone: () => boolean | void | Promise<boolean | void>
   className?: string
   panelClassName?: string
   doneLabel?: string
@@ -47,7 +46,6 @@ type FeatureWallTourSurfaceProps = {
   compactRail?: boolean
   detachedFooter?: boolean
   leadingFooterContent?: ReactNode
-  onTourDepthSummaryChange?: (summary: FeatureWallTourDepthSummary) => void
 }
 
 export function FeatureWallTourSurface({
@@ -61,8 +59,7 @@ export function FeatureWallTourSurface({
   enableKeyboardShortcut = true,
   compactRail = false,
   detachedFooter = false,
-  leadingFooterContent,
-  onTourDepthSummaryChange
+  leadingFooterContent
 }: FeatureWallTourSurfaceProps): JSX.Element | null {
   const t = useTranslate()
   const doneLabel =
@@ -129,14 +126,8 @@ export function FeatureWallTourSurface({
     taskSourcePresentation.hasConnectedTaskSource,
     taskSourcePresentation.isCheckingTaskSources,
     orchestrationSkill.installed,
-    browserUseSkill.installed,
-    { onTourDepthSummaryChange }
+    browserUseSkill.installed
   )
-  const { markExitAction } = useFeatureWallTourTelemetry({
-    isOpen,
-    source,
-    getDepthSummary: completion.getTourDepthSummary
-  })
   const {
     markWorkflowVisited,
     markAgentStepVisited,
@@ -170,22 +161,8 @@ export function FeatureWallTourSurface({
   useEffect(() => {
     if (isOpen) {
       markWorkflowVisitedRef.current(DEFAULT_FEATURE_WALL_WORKFLOW_ID)
-      track('feature_wall_group_selected', {
-        group_id: DEFAULT_FEATURE_WALL_WORKFLOW_ID,
-        source
-      })
-      const defaultTile = getFeatureWallMediaTile(FEATURE_WALL_WORKFLOWS[0].primaryTileId)
-      if (defaultTile) {
-        track('feature_wall_feature_selected', {
-          group_id: DEFAULT_FEATURE_WALL_WORKFLOW_ID,
-          tile_id: defaultTile.id,
-          source
-        })
-        // Preserve legacy analytics until dashboards migrate to feature_selected.
-        track('feature_wall_tile_focused', { tile_id: defaultTile.id })
-      }
     }
-  }, [isOpen, source])
+  }, [isOpen])
 
   const handleSelect = useCallback(
     (workflow: FeatureWallWorkflow): void => {
@@ -207,16 +184,6 @@ export function FeatureWallTourSurface({
         markReviewStepVisited(nextStepId)
         setReviewStepId(nextStepId)
       }
-      track('feature_wall_group_selected', { group_id: workflow.id, source })
-      const tile = getFeatureWallMediaTile(workflow.primaryTileId)
-      if (tile) {
-        track('feature_wall_feature_selected', {
-          group_id: workflow.id,
-          tile_id: tile.id,
-          source
-        })
-        track('feature_wall_tile_focused', { tile_id: tile.id })
-      }
     },
     [
       agentsSteps,
@@ -226,7 +193,6 @@ export function FeatureWallTourSurface({
       markWorkflowVisited,
       reviewSteps,
       selectedId,
-      source,
       workbenchSteps
     ]
   )
@@ -311,21 +277,7 @@ export function FeatureWallTourSurface({
       }
     }
     if (isLastWorkflow) {
-      const exitAction = source === 'onboarding' ? 'onboarding_continue' : 'done'
-      let markedSuccessfulExit = false
-      const markSuccessfulExit = (): void => {
-        if (markedSuccessfulExit) {
-          return
-        }
-        markedSuccessfulExit = true
-        markExitAction(exitAction)
-      }
-      const doneResult = onDone(markSuccessfulExit)
-      if (doneResult instanceof Promise) {
-        void doneResult.then((result) => result !== false && markSuccessfulExit())
-      } else if (doneResult !== false) {
-        markSuccessfulExit()
-      }
+      void onDone()
       return
     }
     const nextWorkflow = FEATURE_WALL_WORKFLOWS[selectedIndex + 1]
@@ -340,7 +292,6 @@ export function FeatureWallTourSurface({
     handleSelect,
     isLastWorkflow,
     markAgentStepVisited,
-    markExitAction,
     markReviewStepVisited,
     markWorkbenchStepVisited,
     markWorkflowVisited,
@@ -350,7 +301,6 @@ export function FeatureWallTourSurface({
     reviewSteps,
     selected.id,
     selectedIndex,
-    source,
     workbenchStepId,
     workbenchStepIndex,
     workbenchSteps

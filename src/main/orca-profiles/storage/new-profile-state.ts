@@ -1,7 +1,6 @@
 import { existsSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { getDefaultPersistedState } from '../../../shared/orca-profiles/constants'
-import type { GlobalSettings } from '../../../shared/settings/global-settings-types'
 import { createInitialHomeWorkspaceState } from '../../persistence/loading-store/profile-loading/initial-home-workspace'
 import { LoadedCohortMigrationOperations } from '../../persistence/loading-store/profile-loading/loaded-cohort-migrations'
 import { acquireProfileStateRuntimeAdmission } from '../../persistence/profile-state/access/profile-state-access'
@@ -16,7 +15,6 @@ import {
 
 export function initializeNewOrcaProfileState(
   profileId: string,
-  telemetry: GlobalSettings['telemetry'],
   userDataPath = getProfileUserDataPath()
 ): void {
   if (!isSqliteAvailable()) {
@@ -31,22 +29,7 @@ export function initializeNewOrcaProfileState(
     }
     const defaults = getDefaultPersistedState(homedir())
     const cohorts = new LoadedCohortMigrationOperations({ loadNeedsSave: false })
-    // Inherited consent belongs to an install that already existed, so its milestone cohort is not fresh.
-    const initial = cohorts.migrateCohortSeeds(
-      telemetry
-        ? cohorts.migrateTelemetry(
-            {
-              ...defaults,
-              settings: {
-                ...defaults.settings,
-                telemetry: { ...telemetry, protectedMilestones: { installCohort: 'existing' } }
-              }
-            },
-            true
-          )
-        : cohorts.migrateTelemetry(defaults, false),
-      false
-    )
+    const initial = cohorts.migrateCohortSeeds(defaults, false)
     const initialState = createInitialHomeWorkspaceState(initial)
     const migrated = migrateProfileStateToSqlite({
       dataFile,

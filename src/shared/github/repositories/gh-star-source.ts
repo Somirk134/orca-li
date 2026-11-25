@@ -8,6 +8,6 @@ const APP_STAR_SOURCE_VALUES = [
   'landing'
 ] as const
 
-// Main validates untrusted renderer sources against this closed enum before attaching star telemetry.
+// Validate the originating UI surface before handling a star action.
 export const appStarSourceSchema = z.enum(APP_STAR_SOURCE_VALUES)
 export type AppStarSource = z.infer<typeof appStarSourceSchema>

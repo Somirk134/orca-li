@@ -112,8 +112,7 @@ export function createWebUiApi(): NonNullable<Partial<PreloadApi>['ui']> {
         featureInteractions: {
           ...featureInteractions,
           [id]: {
-            firstInteractedAt: existing?.firstInteractedAt ?? Date.now(),
-            interactionCount: (existing?.interactionCount ?? 0) + 1
+            firstInteractedAt: existing?.firstInteractedAt ?? Date.now()
           }
         }
       })

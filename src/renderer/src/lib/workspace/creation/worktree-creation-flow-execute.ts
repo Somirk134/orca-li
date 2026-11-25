@@ -70,7 +70,7 @@ export async function executeWorktreeCreation(
         preparedRequest.baseBranch,
         preparedRequest.setupDecision,
         preparedRequest.sparseCheckout,
-        preparedRequest.telemetrySource,
+        preparedRequest.creationSource,
         preparedRequest.displayName,
         preparedRequest.linkedIssue,
         preparedRequest.linkedPR,

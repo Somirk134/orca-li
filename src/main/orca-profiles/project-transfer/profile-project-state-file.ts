@@ -1,3 +1,5 @@
+import { stripRetiredGlobalSettings } from '../../persistence/applying-settings/terminal-settings-migrations'
+import { stripRetiredInteractionStateFromUI } from '../../persistence/applying-settings/ui-interaction-merge'
 import { existsSync, readFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import {
@@ -125,9 +127,14 @@ export function normalizeProfileProjectState(parsed: Partial<PersistedState>): P
     artifactSharingEnabled: _artifactSharingEnabled,
     ...settingsDefaults
   } = defaults.settings
+  const {
+    featureInteractionTelemetryBuckets: _retiredTrackingBuckets,
+    ...current
+  }: Partial<PersistedState> & { featureInteractionTelemetryBuckets?: unknown } = parsed
+  void _retiredTrackingBuckets
   return rebuildRepoBackedProjectState({
     ...defaults,
-    ...parsed,
+    ...current,
     repos: arrayOrEmpty<Repo>(parsed.repos),
     // Inactive-profile JSON is untrusted; normalize rows before importing them.
     projects: normalizeProjectRows(arrayOrEmpty<Project>(parsed.projects)),
@@ -147,9 +154,11 @@ export function normalizeProfileProjectState(parsed: Partial<PersistedState>): P
     worktreeLineageById: recordOrEmpty(parsed.worktreeLineageById),
     workspaceLineageByChildKey: recordOrEmpty(parsed.workspaceLineageByChildKey),
     settings: isRecord(parsed.settings)
-      ? { ...settingsDefaults, ...parsed.settings }
+      ? { ...settingsDefaults, ...stripRetiredGlobalSettings(parsed.settings) }
       : settingsDefaults,
-    ui: isRecord(parsed.ui) ? { ...defaults.ui, ...parsed.ui } : defaults.ui,
+    ui: isRecord(parsed.ui)
+      ? { ...defaults.ui, ...stripRetiredInteractionStateFromUI(parsed.ui) }
+      : defaults.ui,
     githubCache: isRecord(parsed.githubCache)
       ? {
           pr: recordOrEmpty(parsed.githubCache.pr),
@@ -170,10 +179,7 @@ export function normalizeProfileProjectState(parsed: Partial<PersistedState>): P
     automationRuns: arrayOrEmpty(parsed.automationRuns),
     onboarding: isRecord(parsed.onboarding)
       ? { ...defaults.onboarding, ...parsed.onboarding }
-      : defaults.onboarding,
-    featureInteractionTelemetryBuckets: isRecord(parsed.featureInteractionTelemetryBuckets)
-      ? parsed.featureInteractionTelemetryBuckets
-      : defaults.featureInteractionTelemetryBuckets
+      : defaults.onboarding
   })
 }
 

@@ -46,6 +46,7 @@ import { setTrustedBrowserRendererWebContentsId } from '../browser/browser-rende
 import { registerSessionHandlers } from '../session'
 import { registerSettingsHandlers } from '../settings/settings'
 import { registerDiagnosticsHandlers } from '../diagnostics'
+import { registerBrowserExtensionsBannerHandlers } from '../browser/browser-extensions-banner'
 import { registerSkillsHandlers } from '../skills/skills'
 import { registerSkillDeleteIpcHandlers } from '../skill-delete/handlers'
 import { registerWorkspaceSpaceHandlers } from '../workspace-space/workspace-space'
@@ -54,7 +55,6 @@ import { registerLinkPreviewHandlers } from '../link-preview'
 import { registerLocalhostWorktreeLabelHandlers } from '../ports/localhost-worktree-labels'
 import { registerAutomationHandlers } from '../automations'
 import { registerKeybindingHandlers } from '../keybindings'
-import { registerTelemetryHandlers } from '../telemetry'
 import { registerShellHandlers } from '../shell/shell'
 import { registerPetHandlers } from '../pets/pet'
 import { registerPluginHandlers } from '../plugins/plugins'
@@ -180,8 +180,8 @@ export async function registerCoreHandlers(
     registerWorkspaceSpaceWindowHandlers(store)
     registerTerminalPreviewHandlers(runtime)
     registerDeveloperPermissionHandlers()
-    // Diagnostics and telemetry register independent channels and keep separate data paths.
     registerDiagnosticsHandlers()
+    registerBrowserExtensionsBannerHandlers(store)
     registerTerminalRenderDesyncEvidenceHandler()
     registerComputerUsePermissionHandlers()
     registerSettingsHandlers(store, agentAwakeService)
@@ -198,7 +198,6 @@ export async function registerCoreHandlers(
     if (pluginService) {
       registerPluginHandlers(store, pluginService, marketplaceServices)
     }
-    registerTelemetryHandlers(store)
     if (!lifecycleOptions.orcaAccount) {
       throw new Error('Orca account service must be initialized before core handlers')
     }

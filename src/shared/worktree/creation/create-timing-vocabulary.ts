@@ -1,4 +1,4 @@
-/** Closed telemetry phases; never derive these from branch names, refs or paths. */
+/** Bounded phases for local worktree-creation diagnostics. */
 export const WORKTREE_CREATE_PHASES = [
   'resolve_name',
   'refresh_base_ref',
@@ -21,7 +21,7 @@ export const WORKTREE_CREATE_PHASES = [
 
 export type WorktreeCreatePhase = (typeof WORKTREE_CREATE_PHASES)[number]
 
-/** Closed telemetry reasons; never derive these from branch names, refs or paths. */
+/** Bounded reasons for a prepared-checkout miss. */
 export const PREPARED_CHECKOUT_MISS_REASONS = [
   'none_armed',
   /** Other repos have preparations; distinguish an unwarmed/evicted repo from an empty pool to expose multi-project cap thrashing. */

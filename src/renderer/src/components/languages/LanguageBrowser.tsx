@@ -49,7 +49,7 @@ export function LanguageBrowser({
   const catalogSupported = !isWebClientLocation()
   const catalog = useLanguagePackCatalog()
   // Why no toast: the picker stays open above the toast layer, and its check and footer confirm it.
-  const selection = useLanguagePackSelection(onboarding, { announce: false })
+  const selection = useLanguagePackSelection({ announce: false })
   const [query, setQuery] = useState(initialQuery)
   // Why: hook errors aren't tied to a language, so remember which row asked to attach them there.
   const [lastAttempt, setLastAttempt] = useState<{

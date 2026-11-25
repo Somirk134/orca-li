@@ -78,7 +78,7 @@ export class LoadedStateParsingOperations {
   }
 
   private loadInternal(serialized?: string, parsedInput?: Record<string, unknown>): PersistedState {
-    // Pre-telemetry profiles lack cohort fields, so source existence determines upgrade status.
+    // Older profiles lack cohort fields, so source existence determines upgrade status.
     const fileExistedOnLoad = serialized !== undefined || parsedInput !== undefined
     logStartupMilestone('persistence-load-start', {
       fileExists: fileExistedOnLoad
@@ -108,6 +108,9 @@ export class LoadedStateParsingOperations {
           throw new Error('Profile state startup snapshot is missing')
         }
         rawSavedProfile = parsed
+        if (parsed.settings && Object.hasOwn(parsed.settings, 'telemetry')) {
+          this.runtime.loadNeedsSave = true
+        }
         parsed = this.cohorts.migrateCohortSeeds(parsed, true)
         // Freeze audience before defaults or migrations alter the saved Chat UI state.
         chatUiLaunchTipAudience = this.cohorts.captureChatUiLaunchTipAudience(parsed)
@@ -255,10 +258,7 @@ export class LoadedStateParsingOperations {
       ...this.cohorts.carryChatUiChoices(
         this.cohorts.keepAppRailOffForExistingProfiles(
           this.cohorts.seedWorktreeCardStyle(
-            this.cohorts.keepResumeOnRestartOffForExistingProfiles(
-              this.cohorts.migrateTelemetry(current, fileExistedOnLoad),
-              parsed
-            ),
+            this.cohorts.keepResumeOnRestartOffForExistingProfiles(current, parsed),
             parsed
           ),
           rawSavedProfile

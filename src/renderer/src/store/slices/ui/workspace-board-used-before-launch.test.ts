@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { createUIStore, makePersistedUI } from './ui-slice-test-harness'
 
-const BOARD_USED = { 'workspace-board': { firstInteractedAt: 1, interactionCount: 1 } }
+const BOARD_USED = { 'workspace-board': { firstInteractedAt: 1 } }
 
 beforeEach(() => {
   vi.stubGlobal('window', { api: { ui: { set: vi.fn().mockResolvedValue(undefined) } } })

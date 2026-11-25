@@ -46,10 +46,7 @@ export function createDaemonInitModuleFactories(state: DaemonInitMockState) {
     getLocalPtyProviderMock,
     setLocalPtyProviderMock,
     unbindLocalProviderListenersMock,
-    rebindLocalProviderListenersMock,
-    trackDaemonReplacedMock,
-    trackDaemonRetiredMock,
-    trackDaemonAdoptedMock
+    rebindLocalProviderListenersMock
   } = state
 
   // Explicit constructor types keep private fake fields out of exported declarations.
@@ -210,13 +207,6 @@ export function createDaemonInitModuleFactories(state: DaemonInitMockState) {
     }),
     client: () => ({
       DaemonClient: daemonClientMock
-    }),
-    daemonLifecycleEvent: () => ({
-      trackDaemonReplaced: trackDaemonReplacedMock,
-      trackDaemonRetired: trackDaemonRetiredMock
-    }),
-    daemonAdoptionTelemetryEvent: () => ({
-      trackDaemonAdopted: trackDaemonAdoptedMock
     }),
     daemonSpawner: () => ({
       DaemonSpawner: MockDaemonSpawner,

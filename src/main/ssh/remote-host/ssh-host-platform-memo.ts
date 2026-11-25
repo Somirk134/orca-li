@@ -1,4 +1,4 @@
-/** Memoize session host facts for connect telemetry without extra probes; keys are local target ids. */
+/** Memoize session host facts for connection guidance without extra probes; keys are local target ids. */
 import type { NodeRuntimeTarget } from '../../../shared/node-runtime/node-runtime-pin'
 import type { RemoteHostPlatform } from './ssh-remote-platform'
 

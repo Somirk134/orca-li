@@ -50,7 +50,6 @@ import { webRuntimeState } from './runtime/client/web-runtime-session'
 import { createWebSettingsApi } from './preload-api/preferences/web-settings-api'
 import { createShellApi } from './preload-api/browser/web-shell-api'
 import { createWebStarNagApi } from './preload-api/app/web-star-nag-api'
-import { createWebTelemetryApi } from './preload-api/diagnostics/web-telemetry-api'
 import { createPtyApi, createSshApi } from './preload-api/host-capabilities/web-terminal-api'
 import { createWebUiApi } from './preload-api/preferences/web-ui-api'
 import { createUpdaterApi } from './preload-api/app/web-updater-api'
@@ -72,6 +71,7 @@ function createWebPreloadApi(): Omit<Partial<PreloadApi>, 'settings' | 'plugins'
   plugins: Partial<PreloadApi['plugins']>
 } {
   return {
+    browserExtensionsAssignBanner: () => Promise.resolve({ status: 'not_enrolled' as const }),
     ...createWebAppApi(),
     ...createWebStarNagApi(),
     ...createWebPlatformApi(),
@@ -185,7 +185,6 @@ function createWebPreloadApi(): Omit<Partial<PreloadApi>, 'settings' | 'plugins'
       isAvailable: () => callRuntimeResult<boolean>('host.gitBash.isAvailable').catch(() => false)
     },
     ...createWebAgentStatusApi(),
-    ...createWebMobileApi(),
-    ...createWebTelemetryApi()
+    ...createWebMobileApi()
   }
 }

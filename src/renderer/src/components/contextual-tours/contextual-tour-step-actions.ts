@@ -1,6 +1,5 @@
 import type { ContextualTourStepAction } from '../../../../shared/feature-education/contextual-tours/contextual-tours'
 import type { RequestActiveTerminalPaneSplitDetail } from '@/constants/terminal'
-import { trackBrowserExtensionsWebStoreOpened } from '@/diagnostics/telemetry/browser-extensions-telemetry'
 
 export function performContextualTourStepAction(args: {
   action: ContextualTourStepAction
@@ -62,7 +61,7 @@ export function performContextualTourStepAction(args: {
     case 'open-getting-started':
       args.finishTour()
       args.schedule(() => {
-        args.openModal('setup-guide', { telemetrySource: 'contextual_tour' })
+        args.openModal('setup-guide', { creationSource: 'contextual_tour' })
       })
       return
     case 'open-client-hosted-browser-settings':
@@ -76,7 +75,7 @@ export function performContextualTourStepAction(args: {
       void args.openChromeWebStore().then((opened) => {
         if (opened) {
           // Only the extensions banner offers this action.
-          trackBrowserExtensionsWebStoreOpened('banner')
+
           args.finishTour()
         } else {
           args.reportChromeWebStoreOpenFailure()

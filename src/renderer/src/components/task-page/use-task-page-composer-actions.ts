@@ -68,7 +68,7 @@ export function useTaskPageComposerActions(model: TaskPageJiraListEffectsModel) 
         linkedWorkItem,
         taskSourceContext: linearTaskSourceContext,
         prefilledName: getLinearIssueWorkspaceName(issue),
-        telemetrySource: 'sidebar'
+        creationSource: 'sidebar'
       })
     },
     [linearTaskSourceContext, openModal]
@@ -224,7 +224,7 @@ export function useTaskPageComposerActions(model: TaskPageJiraListEffectsModel) 
           ? getRepoWorkspaceCreationTargetHint(mappedRepo, useAppStore.getState().projectHostSetups)
           : undefined,
         prefilledName: getJiraIssueWorkspaceSeed(issue),
-        telemetrySource: 'sidebar'
+        creationSource: 'sidebar'
       })
     },
     [jiraSites, jiraTaskSourceContext, model.repos, openModal]

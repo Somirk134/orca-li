@@ -23,9 +23,8 @@ import {
 } from './runtime-local-worktree-setup'
 import { invalidateAuthorizedRootsCacheForRepo } from '../../../ipc/worktrees/removal/registered-worktree-roots-scoped-invalidation'
 import { startRuntimeLocalWorktreeTerminals } from '../startup/runtime-local-worktree-terminal-startup'
-import { trackRuntimeWorkspaceCreate } from '../../../workspaces/creation/workspace-create-telemetry'
-import type { RuntimeWorkspaceCreateEvents } from '../../../workspaces/creation/workspace-create-telemetry'
 
+import { createWorktreeCreateTimingRecorder } from '../../../workspaces/creation/worktree-create-timing'
 import { createdWorkspaceActivationCallbacks } from '../startup/workspace-create-activation'
 import { assertWslMoveRepoWritable } from '../../../persistence/moving-wsl-projects/quiescence/wsl-move-scope-guard'
 import { resolveManagedWorktreeCreateStartup } from '../startup/managed-worktree-create-startup'
@@ -48,9 +47,7 @@ export abstract class OrcaRuntimeWithCreateManagedWorktree extends OrcaRuntimeWi
     // Re-arm a consumed checkout after terminal startup, including failed creates.
     const rearm: PreparationRearmHolder = { fire: () => {} }
     try {
-      return await trackRuntimeWorkspaceCreate(args, (events) =>
-        this.performManagedWorktreeCreate(args, rearm, events)
-      )
+      return await this.performManagedWorktreeCreate(args, rearm)
     } finally {
       rearm.fire()
     }
@@ -58,8 +55,7 @@ export abstract class OrcaRuntimeWithCreateManagedWorktree extends OrcaRuntimeWi
 
   private async performManagedWorktreeCreate(
     args: RuntimeManagedWorktreeCreateArgs,
-    rearm: PreparationRearmHolder,
-    events: RuntimeWorkspaceCreateEvents
+    rearm: PreparationRearmHolder
   ): Promise<CreateWorktreeResult> {
     this.requireStore()
 
@@ -77,7 +73,7 @@ export abstract class OrcaRuntimeWithCreateManagedWorktree extends OrcaRuntimeWi
         repoId: repo.id,
         keyOf: (worktreeId) => workspaceLifecycleKey(getRepoExecutionHostId(repo), worktreeId)
       })
-      return this.createInResolvedProject(request, repo, creation, rearm, events).finally(() =>
+      return this.createInResolvedProject(request, repo, creation, rearm).finally(() =>
         creation?.close()
       )
     })
@@ -87,8 +83,7 @@ export abstract class OrcaRuntimeWithCreateManagedWorktree extends OrcaRuntimeWi
     args: RuntimeManagedWorktreeCreateArgs,
     repo: Repo,
     creation: WorkspaceCreationHandle | undefined,
-    rearm: PreparationRearmHolder,
-    events: RuntimeWorkspaceCreateEvents
+    rearm: PreparationRearmHolder
   ): Promise<CreateWorktreeResult> {
     const store = this.requireStore()
     const onWorkspaceCreated = (worktreeId: string): void => {
@@ -155,9 +150,8 @@ export abstract class OrcaRuntimeWithCreateManagedWorktree extends OrcaRuntimeWi
     if (createRoute.kind === 'runtime') {
       throw new ExecutionHostNotDispatchableError(createRoute.hostId)
     }
-    const timing = events.begin(repo.path)
+    const timing = createWorktreeCreateTimingRecorder()
     if (createRoute.kind === 'ssh') {
-      // Tagged before the refusal so the failed-create event keeps naming its host.
       timing.recordExecutionHost('ssh')
       throw new SshHostNotServedError(createRoute.connectionId)
     }

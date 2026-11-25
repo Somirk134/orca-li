@@ -1,22 +1,19 @@
-import { useAppStore } from '@/store/index'
-import { activateAndRevealWorktree } from '@/lib/workspace/activation/worktree-activation'
-import { track } from '@/diagnostics/telemetry/telemetry'
-import type { AddRepoDefaultCheckoutHandoffSource } from '../../../../../../shared/telemetry/schemas/telemetry-property-schemas'
-import type { EventProps } from '../../../../../../shared/telemetry/telemetry-event-classification'
+import type { AddRepoDefaultCheckoutHandoffSource } from '../../../../../../shared/repository/project-admission-source'
 import type { DetectedWorktreeListResult, Worktree } from '../../../../../../shared/worktree/types'
-import { relativePathInsideRoot } from '../../../../../../shared/file-access/cross-platform-path'
-import { markOnboardingProjectAdded } from '@/components/onboarding/onboarding-project-checklist'
-import { finalizeImportedRepoAfterSkip } from './add-repo-skip-finalization'
 import {
   parseExecutionHostId,
   type ExecutionHostId
 } from '../../../../../../shared/execution-host/execution-host'
+import { useAppStore } from '@/store/index'
+import { activateAndRevealWorktree } from '@/lib/workspace/activation/worktree-activation'
+
+import { relativePathInsideRoot } from '../../../../../../shared/file-access/cross-platform-path'
+import { markOnboardingProjectAdded } from '@/components/onboarding/onboarding-project-checklist'
+import { finalizeImportedRepoAfterSkip } from './add-repo-skip-finalization'
 import {
   selectDetectedWorktreesByRepo,
   selectWorktreesByRepo
 } from '@/store/workspaces/catalog/workspace-record-fields'
-
-type DefaultCheckoutHandoffReason = EventProps<'add_repo_default_checkout_handoff'>['reason']
 
 export function getProjectDefaultCheckout(worktrees: readonly Worktree[]): Worktree | null {
   return worktrees.find((worktree) => worktree.isMainWorktree) ?? null
@@ -75,19 +72,12 @@ function getDetectedProjectDefaultCheckout(
 async function findDetectedDefaultCheckout(
   repoId: string,
   executionHostId?: ExecutionHostId
-): Promise<{
-  worktree: Worktree | null
-  reason: DefaultCheckoutHandoffReason
-}> {
+): Promise<Worktree | null> {
   const state = useAppStore.getState()
   const detected = selectDetectedWorktreesByRepo(state)[repoId]
   const detectedDefaultCheckout = getDetectedProjectDefaultCheckout(detected, executionHostId)
   if (!detectedDefaultCheckout) {
-    return {
-      worktree: null,
-      reason:
-        detected?.authoritative === true ? 'no_default_checkout' : 'no_authoritative_detection'
-    }
+    return null
   }
   if (!detectedDefaultCheckout.visible) {
     // Projects saved through a symlinked path by older builds or hosts don't recognise their own
@@ -100,24 +90,21 @@ async function findDetectedDefaultCheckout(
         )
       : await state.updateRepo(repoId, { externalWorktreeVisibility: 'show' })
     if (!updated) {
-      return { worktree: null, reason: 'show_detected_default_failed' }
+      return null
     }
   }
   const refreshed = await useAppStore
     .getState()
     .fetchWorktrees(repoId, ownerRefreshOptions(executionHostId))
   if (!refreshed) {
-    return { worktree: null, reason: 'authoritative_refresh_failed' }
+    return null
   }
   const worktree =
     getProjectWorktreesForHost(
       selectWorktreesByRepo(useAppStore.getState())[repoId] ?? [],
       executionHostId
     ).find((candidate) => candidate.id === detectedDefaultCheckout.id) ?? null
-  return {
-    worktree,
-    reason: worktree ? 'detected_default_checkout' : 'refreshed_default_missing'
-  }
+  return worktree
 }
 
 function resolveInitialCwdForDefaultCheckout(
@@ -133,7 +120,6 @@ function resolveInitialCwdForDefaultCheckout(
 
 export async function openProjectDefaultCheckout({
   repoId,
-  source,
   selectedPath,
   executionHostId
 }: {
@@ -148,19 +134,12 @@ export async function openProjectDefaultCheckout({
       executionHostId
     )
   )
-  let reason: DefaultCheckoutHandoffReason = 'loaded_default_checkout'
   if (!defaultCheckout) {
     const detectedDefaultCheckout = await findDetectedDefaultCheckout(repoId, executionHostId)
-    defaultCheckout = detectedDefaultCheckout.worktree
-    reason = detectedDefaultCheckout.reason
+    defaultCheckout = detectedDefaultCheckout
   }
 
   if (defaultCheckout) {
-    track('add_repo_default_checkout_handoff', {
-      source,
-      result: 'opened_default_checkout',
-      reason
-    })
     const initialCwd = resolveInitialCwdForDefaultCheckout(defaultCheckout, selectedPath)
     // Why user-open: adding the project is the user's open, so its first tab follows their Chat UI/Terminal choice.
     activateAndRevealWorktree(defaultCheckout.id, {
@@ -171,11 +150,6 @@ export async function openProjectDefaultCheckout({
     return
   }
 
-  track('add_repo_default_checkout_handoff', {
-    source,
-    result: 'revealed_project',
-    reason
-  })
   finalizeImportedRepoAfterSkip(useAppStore.getState(), repoId)
 }
 

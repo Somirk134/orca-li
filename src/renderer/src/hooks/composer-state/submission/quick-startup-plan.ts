@@ -12,13 +12,12 @@ import { ensureAgentLaunchPreferences } from '@/runtime/agent-launch-settings/us
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import type { TuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent'
 import type { AgentStartupShell } from '../../../../../shared/agent-launch/startup/tui-agent-startup-shell'
-import type { AgentStartedTelemetry } from '@/lib/workspace/creation/worktree-startup-payload'
+import type { LaunchSource } from '../../../../../shared/agent-launch/launch-source'
 import type { WorktreeCreationRequest } from '@/lib/workspace/creation/pending-worktree-creation'
 import type { AgentStartupPlan } from '../../../../../shared/agent-launch/startup/tui-agent-startup'
 
 import { resolveAgentStartupPlanInputs } from '../../../../../shared/agent-launch/startup/agent-startup-plan-inputs'
-import '@/diagnostics/telemetry/telemetry'
-import { tuiAgentToAgentKind } from '../../../../../shared/agent-status/identity/agent-kind'
+
 import { getAgentLabel } from '@/lib/agent-catalog/agent-catalog'
 import { translate } from '@/i18n/i18n'
 import { requireExecutionHostPlatform } from '@/runtime/hosts/platform/execution-host-facts'
@@ -33,7 +32,7 @@ export type QuickComposerStartupInput = {
   launchHost: ExecutionHostPlatformFact
   shell: AgentStartupShell | null | undefined
   isRemote: boolean
-  telemetrySource: WorktreeCreationRequest['telemetrySource']
+  creationSource: WorktreeCreationRequest['creationSource']
   launchInputs?: WorktreeCreationRequest['launchInputs']
   route?: WorktreeCreationRequest['agentLaunchRoute']
 }
@@ -43,7 +42,7 @@ export type QuickComposerStartup = {
   creationStartup?: WorktreeCreationRequest['creationStartup']
   startupPlan: AgentStartupPlan | null
   backendStartup: WorktreeCreationRequest['startup']
-  telemetry: AgentStartedTelemetry | null
+  launchSource: LaunchSource | null
 }
 
 export function buildQuickComposerStartup(input: QuickComposerStartupInput): QuickComposerStartup {
@@ -86,15 +85,11 @@ export function buildQuickComposerStartup(input: QuickComposerStartupInput): Qui
       )
     )
   }
-  const telemetry: AgentStartedTelemetry | null =
-    agent === null
-      ? null
-      : {
-          agent_kind: tuiAgentToAgentKind(agent),
-          launch_source:
-            input.telemetrySource === 'onboarding' ? 'onboarding' : 'new_workspace_composer',
-          request_kind: 'new'
-        }
+  const launchSource = agent
+    ? input.creationSource === 'onboarding'
+      ? 'onboarding'
+      : 'new_workspace_composer'
+    : null
   const backendStartup =
     startupPlan && !startupPlan.draftPrompt && !startupPlan.followupPrompt
       ? {
@@ -105,11 +100,10 @@ export function buildQuickComposerStartup(input: QuickComposerStartupInput): Qui
           ...(agent ? { launchAgent: agent } : {}),
           ...(startupPlan.startupCommandDelivery
             ? { startupCommandDelivery: startupPlan.startupCommandDelivery }
-            : {}),
-          ...(telemetry ? { telemetry } : {})
+            : {})
         }
       : undefined
-  return { startupPlan, backendStartup, telemetry, promptPlan }
+  return { startupPlan, backendStartup, launchSource, promptPlan }
 }
 
 export async function prepareQuickComposerStartup(
@@ -177,15 +171,10 @@ export async function prepareQuickComposerStartup(
     ...(eager ?? {
       startupPlan: null,
       backendStartup: undefined,
-      telemetry: input.agent
-        ? {
-            agent_kind: tuiAgentToAgentKind(input.agent),
-            launch_source:
-              input.telemetrySource === 'onboarding'
-                ? ('onboarding' as const)
-                : ('new_workspace_composer' as const),
-            request_kind: 'new' as const
-          }
+      launchSource: input.agent
+        ? input.creationSource === 'onboarding'
+          ? 'onboarding'
+          : 'new_workspace_composer'
         : null
     }),
     creationStartup: { legacy, ...(seed ? { sessionOptions: seed } : {}) }

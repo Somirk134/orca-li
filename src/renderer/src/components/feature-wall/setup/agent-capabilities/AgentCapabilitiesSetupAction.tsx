@@ -1,13 +1,35 @@
 import {
-  useBundledSkillInstallAction,
-  type BundledSkillInstallActionState
+  type BundledSkillInstallActionState,
+  useBundledSkillInstallAction
 } from '@/hooks/skills/installation/use-bundled-skill-install-action'
+import type { OnboardingFeatureSetupRuntimeContext } from '../../../onboarding/onboarding-feature-setup-runtime'
+import {
+  type BundledSkillInstall,
+  bundledSkillInstallNeedsAttention,
+  useBundledSkillInstall
+} from '@/hooks/skills/installation/use-bundled-skill-install'
+import {
+  type OnboardingFeatureSetupId,
+  DEFAULT_ONBOARDING_FEATURE_SETUP_SELECTION,
+  hasSelectedOnboardingFeatureSetup,
+  onboardingFeatureSetupSkillNames,
+  runOnboardingFeatureSetup,
+  type OnboardingFeatureSetupSelection
+} from '../../../onboarding/onboarding-feature-setup'
+import {
+  type AgentCapabilityInstallStatus,
+  getDefaultAgentCapabilitySetupSelection,
+  isAgentCapabilityReadinessChecking,
+  isAgentCapabilityReadinessComplete,
+  useAgentCapabilitySetupStatus
+} from './agent-capability-setup-status'
+
 import { bundledSkillSetupActionLabel } from '../../../skills/setup/bundled-skill-setup-copy'
 import { useOnboardingSkillRuntime } from '@/hooks/skills/runtime/use-onboarding-skill-runtime'
 import { FeatureSetupInlineTerminal } from '../../../onboarding/FeatureSetupInlineTerminal'
 import { buildAgentFeatureSkillInstallCommand } from '@/lib/skills/installation/agent-feature-install-commands'
 import { buildSkillCommandForRuntime } from '../../../../lib/skills/runtime/skill-runtime-command'
-import type { OnboardingFeatureSetupRuntimeContext } from '../../../onboarding/onboarding-feature-setup-runtime'
+
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Check, Download, Loader2 } from 'lucide-react'
 import { toast } from 'sonner'
@@ -17,34 +39,14 @@ import { useAppStore } from '@/store/index'
 import { useOrcaTeamFeatureBlocked } from '@/lib/orca-team-policy'
 import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../../../../shared/orca-profiles/orca-cloud-team-policy'
 import { AgentCapabilityStatusNote, AgentCapabilityStatusPill } from './AgentCapabilityStatusBadges'
-import {
-  bundledSkillInstallNeedsAttention,
-  useBundledSkillInstall,
-  type BundledSkillInstall
-} from '@/hooks/skills/installation/use-bundled-skill-install'
+
 import { BundledSkillInstallStatus } from '../../../skills/setup/BundledSkillInstallStatus'
 import { BundledSkillReplaceHint } from '../../../skills/setup/BundledSkillReplaceHint'
-import {
-  DEFAULT_ONBOARDING_FEATURE_SETUP_SELECTION,
-  hasSelectedOnboardingFeatureSetup,
-  onboardingFeatureSetupRunTelemetry,
-  onboardingFeatureSetupSkillNames,
-  runOnboardingFeatureSetup,
-  type OnboardingFeatureSetupId,
-  type OnboardingFeatureSetupSelection
-} from '../../../onboarding/onboarding-feature-setup'
-import {
-  getDefaultAgentCapabilitySetupSelection,
-  isAgentCapabilityReadinessChecking,
-  isAgentCapabilityReadinessComplete,
-  useAgentCapabilitySetupStatus,
-  type AgentCapabilityInstallStatus
-} from './agent-capability-setup-status'
+
 import { translate } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
 import { capabilitiesSetupBusyLabel, capabilityToggleLabel } from './agent-capability-setup-copy'
 import { AGENT_CAPABILITY_SETUP_ROWS } from './agent-capability-setup-rows'
-import { track } from '@/diagnostics/telemetry/telemetry'
 
 type AgentCapabilitiesSetupActionProps = {
   onOrchestrationSkillInstalledChange: (installed: boolean) => void
@@ -160,11 +162,6 @@ function AgentCapabilitiesSetupForRuntime(
         result.skillNames,
         installAction.kind === 'replace' ? installAction.paths : undefined
       )
-      const telemetry =
-        installState && onboardingFeatureSetupRunTelemetry(featureSetup, result, installState)
-      if (telemetry) {
-        track('onboarding_feature_setup_run', telemetry)
-      }
       if (installState?.kind === 'done' && installState.summary.ok) {
         toast.success(
           translate(
@@ -198,11 +195,7 @@ function AgentCapabilitiesSetupForRuntime(
     <div className="space-y-5">
       {/* COMPAT(wsl-bridge): removed when WSL runs as an orcad host. */}
       {wslSetup ? (
-        <FeatureSetupInlineTerminal
-          command={wslSetup.command}
-          runtimeContext={wslSetup.runtime}
-          selection={wslSetup.selection}
-        />
+        <FeatureSetupInlineTerminal command={wslSetup.command} runtimeContext={wslSetup.runtime} />
       ) : (
         <AgentCapabilitySetupControls
           featureSetup={featureSetup}

@@ -1,3 +1,5 @@
+import type { FloatingWorkspacePanelState } from '../components/floating-terminal/workspace/use-floating-workspace-panel'
+import type { OnboardingGate } from './startup/use-onboarding-and-feature-tips'
 import { useTranslation } from 'react-i18next'
 import { ModalBoundary, OverlayBoundary } from './root-surfaces/app-root-surface-boundaries'
 import { OnboardingLanguageLoading } from '../components/onboarding/OnboardingLanguageLoading'
@@ -17,7 +19,6 @@ import { NativeChatResumeToasts } from '../components/native-chat-recovery/toast
 import { StarNagToastHost } from '../components/star-nag/StarNagToastHost'
 import { LanguagePackDiscoveryHost } from '../components/languages/LanguagePackDiscoveryHost'
 import { PluginInstallTrustDialogHost } from '../components/plugins/dialogs/PluginInstallTrustDialog'
-import { TelemetryFirstLaunchSurface } from '../components/onboarding/telemetry/TelemetryFirstLaunchSurface'
 import { ZoomOverlay } from './chrome/ZoomOverlay'
 import { WslMoveDialogHost } from '../components/wsl-move/WslMoveDialog'
 import { AgentCliUpdateFailedDialogHost } from '../components/agent-cli-update/AgentCliUpdateFailedDialogHost'
@@ -34,12 +35,7 @@ import {
 import { AiVaultSessionHistoryDialog } from '../components/right-sidebar/ai-vault/session-list/agent-session-history-dialog-preload'
 import { usePrefetchAvatarCapability } from '../components/bots/avatar-generation-capability-store'
 import { useLocalAgentCliUpdateCheck } from '../components/agent-cli-update/use-local-agent-cli-update-check'
-import {
-  selectAppRootSurfacePetEnabled,
-  selectAppRootSurfaceTelemetryOptedIn
-} from './root-surfaces/app-root-surface-settings'
-import type { FloatingWorkspacePanelState } from '../components/floating-terminal/workspace/use-floating-workspace-panel'
-import type { OnboardingGate } from './startup/use-onboarding-and-feature-tips'
+import { selectAppRootSurfacePetEnabled } from './root-surfaces/app-root-surface-settings'
 
 const QuickOpen = lazy(() => import('../components/file-actions/quick-open/QuickOpen'))
 const WorkspaceCleanupDialog = lazy(
@@ -89,9 +85,9 @@ const ContextualTourOverlay = lazy(() =>
     default: module.ContextualTourOverlay
   }))
 )
-const SetupGuideTelemetryObserver = lazy(() =>
-  import('../components/setup-guide/SetupGuideTelemetryObserver').then((module) => ({
-    default: module.SetupGuideTelemetryObserver
+const SetupGuideProgressObserver = lazy(() =>
+  import('../components/setup-guide/SetupGuideProgressObserver').then((module) => ({
+    default: module.SetupGuideProgressObserver
   }))
 )
 const FloatingTerminalPanel = lazy(() =>
@@ -122,7 +118,6 @@ export const AppRootSurfaces = memo(function AppRootSurfaces(props: {
   const activeModal = useAppStore((s) => s.activeModal)
   // Subscribe only to consumed settings so unrelated preferences cannot rerender every overlay.
   const petEnabled = useAppStore(selectAppRootSurfacePetEnabled)
-  const telemetryOptedIn = useAppStore(selectAppRootSurfaceTelemetryOptedIn)
   const statusBarVisible = useAppStore((s) => s.statusBarVisible)
   const persistedUIReady = useAppStore((s) => s.persistedUIReady)
   const petVisible = useAppStore((s) => s.petVisible)
@@ -130,7 +125,7 @@ export const AppRootSurfaces = memo(function AppRootSurfaces(props: {
   const activeContextualTourId = useAppStore((s) => s.activeContextualTourId)
   const hasSshCredentialRequest = useAppStore((s) => s.sshCredentialQueue.length > 0)
 
-  const shouldMountSetupGuideTelemetryObserver = persistedUIReady
+  const shouldMountSetupGuideProgressObserver = persistedUIReady
   const shouldMountUpdateCard = shouldMountUpdateCardForStatus(updateStatus)
   const renderPetOverlay = shouldRenderPetOverlay({ persistedUIReady, petEnabled, petVisible })
 
@@ -267,9 +262,9 @@ export const AppRootSurfaces = memo(function AppRootSurfaces(props: {
           </ModalBoundary>
         ) : null}
       </Suspense>
-      {shouldMountSetupGuideTelemetryObserver ? (
+      {shouldMountSetupGuideProgressObserver ? (
         <Suspense fallback={null}>
-          <SetupGuideTelemetryObserver />
+          <SetupGuideProgressObserver />
         </Suspense>
       ) : null}
       {activeContextualTourId !== null ? (
@@ -304,10 +299,7 @@ export const AppRootSurfaces = memo(function AppRootSurfaces(props: {
         onboardingVisible={onboardingGate.shouldRender}
       />
       <PluginInstallTrustDialogHost />
-      {/* Mount once per session; the internal gate selects pre-telemetry users (telemetry-plan.md §First-launch experience). */}
-      <OverlayBoundary boundaryId="overlay.telemetry-first-launch" resetKey={telemetryOptedIn}>
-        <TelemetryFirstLaunchSurface />
-      </OverlayBoundary>
+
       <OverlayBoundary boundaryId="overlay.zoom" resetKey={activeView}>
         <ZoomOverlay />
       </OverlayBoundary>

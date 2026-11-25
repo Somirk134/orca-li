@@ -92,7 +92,6 @@ export abstract class OrcaRuntimeWithSplitTerminal extends OrcaRuntimeWithStopEx
       ...(opts.terminalImageViewerSupported !== undefined ? { env: opts.env } : {}),
       worktreeId: leaf.worktreeId,
       sourceLeafId: leaf.leafId,
-      telemetrySource: opts.telemetrySource,
       newLeafId,
       ...(opts.activate === false ? { activate: false } : {})
     })

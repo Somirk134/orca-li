@@ -15,7 +15,7 @@ import {
 } from './use-workspace-board-moved-hint'
 
 const HINT_TEXT = 'Workspace board moved to the bottom bar'
-const BOARD_USED = { 'workspace-board': { firstInteractedAt: 1, interactionCount: 1 } }
+const BOARD_USED = { 'workspace-board': { firstInteractedAt: 1 } }
 
 let windowFocused = true
 

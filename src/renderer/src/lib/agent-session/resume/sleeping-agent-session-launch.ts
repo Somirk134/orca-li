@@ -3,8 +3,7 @@ import { getConnectionIdFromState } from '@/lib/workspace/ownership/connection-o
 import { toast } from 'sonner'
 import { useAppStore } from '@/store/index'
 import { buildAgentResumeStartupPlan } from '../../../../../shared/agent-launch/startup/tui-agent-resume-startup'
-import '@/diagnostics/telemetry/telemetry'
-import { tuiAgentToAgentKind } from '../../../../../shared/agent-status/identity/agent-kind'
+
 import { persistAgentLaunchTabOrder } from '@/lib/agent-session/launch/pane/launch-agent-tab-order'
 import {
   resolveRuntimeHostReportedPlatform,
@@ -113,11 +112,7 @@ export function launchSleepingAgentSession(
         ? { startupCommandDelivery: startupPlan.startupCommandDelivery }
         : {}),
       showSessionRestoredBanner: true,
-      telemetry: {
-        agent_kind: tuiAgentToAgentKind(record.agent),
-        launch_source: 'sidebar',
-        request_kind: 'resume'
-      }
+      resumedFromSidebar: true
     },
     automaticResumeClaim: {
       worktreeId: record.worktreeId,

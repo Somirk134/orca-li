@@ -40,7 +40,7 @@ export function useComposerSubmitOrchestration(
     setCreating: target.asyncComposerState.setCreating,
     settings: target.composerTargetStore.settings,
     taskSourceContext: target.sourceContextState.taskSourceContext,
-    telemetrySource: target.composerTargetStore.telemetrySource
+    creationSource: target.composerTargetStore.creationSource
   })
   const multipleCreateReset = useMultipleCreateReset({
     handleClearSmartNameSelection: source.issueSourceActions.handleClearSmartNameSelection,
@@ -122,7 +122,7 @@ export function useComposerSubmitOrchestration(
     settings: target.composerTargetStore.settings,
     sparseEnabled: target.asyncComposerState.sparseEnabled,
     taskSourceContext: target.sourceContextState.taskSourceContext,
-    telemetrySource: target.composerTargetStore.telemetrySource
+    creationSource: target.composerTargetStore.creationSource
   })
   const quickSubmitAction = useQuickSubmitAction({
     effectiveLinkedPR: target.derivedComposerState.effectiveLinkedPR,
@@ -152,7 +152,7 @@ export function useComposerSubmitOrchestration(
     sparseError: target.derivedComposerState.sparseError,
     submitFolderTarget: folderSubmitOrchestration.submitFolderTarget,
     taskSourceContext: target.sourceContextState.taskSourceContext,
-    telemetrySource: target.composerTargetStore.telemetrySource
+    creationSource: target.composerTargetStore.creationSource
   })
   return {
     folderSubmitOrchestration,

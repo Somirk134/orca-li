@@ -54,7 +54,6 @@ export type PtySpawnCommitState = {
     | 'launchAgent'
     | 'resumeProviderSession'
     | 'onResumeOutcome'
-    | 'telemetry'
   >
   result: PtySpawnResult
   provider: IPtyProvider

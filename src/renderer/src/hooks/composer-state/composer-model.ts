@@ -49,5 +49,5 @@ export type QuickCreationExecutionInput = Pick<
   | 'settings'
   | 'sparseEnabled'
   | 'taskSourceContext'
-  | 'telemetrySource'
+  | 'creationSource'
 >

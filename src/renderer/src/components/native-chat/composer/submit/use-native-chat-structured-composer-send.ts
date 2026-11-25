@@ -225,8 +225,6 @@ export function useNativeChatStructuredComposerSend({
           }
           transferred = true
           completeNativeChatStructuredUserAction(
-            agent,
-            structuredTransport,
             revealsTranscript && (!hostCommand || isCurrent()) ? revealAdmitted : undefined
           )
           consume()

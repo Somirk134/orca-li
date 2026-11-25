@@ -2,11 +2,7 @@ import { randomUUID } from 'node:crypto'
 import { link, lstat, open, readFile, readdir, rm, stat } from 'node:fs/promises'
 import { basename, dirname, join } from 'node:path'
 import { errnoCodeOrUnknown } from '../../../../shared/errors/errno-code'
-import { track } from '../../../telemetry/client'
 import { isHardLinkUnsupportedError } from '../../../codex/history/rollouts/codex-rollout-copy'
-import type { CODEX_LEGACY_HISTORY_IMPORT_OUTCOMES } from '../../../../shared/telemetry/schemas/telemetry-codex-legacy-history-event-schemas'
-
-type LegacyHistoryImportOutcome = (typeof CODEX_LEGACY_HISTORY_IMPORT_OUTCOMES)[number]
 
 /** Stats only: cheap enough to ask at every launch whether the account histories changed. */
 export async function legacyHistoryInputsKey(accountsRoot: string): Promise<string> {
@@ -70,20 +66,15 @@ export async function importLegacyHistoriesIfSharedAbsent(
   if (accountHistoryPaths.length === 0) {
     return
   }
-  let outcome: LegacyHistoryImportOutcome = 'failed'
-  try {
-    outcome = await publishLegacyHistoriesIfAbsent(accountHistoryPaths, runtimeHistoryPath)
-  } finally {
-    trackLegacyHistoryImport(outcome)
-  }
+  await publishLegacyHistoriesIfAbsent(accountHistoryPaths, runtimeHistoryPath)
 }
 
 async function publishLegacyHistoriesIfAbsent(
   accountHistoryPaths: readonly string[],
   runtimeHistoryPath: string
-): Promise<LegacyHistoryImportOutcome> {
+): Promise<void> {
   if (await pathExists(runtimeHistoryPath)) {
-    return 'skipped_existing'
+    return
   }
   const seenLines = new Set<string>()
   for (const accountHistoryPath of accountHistoryPaths) {
@@ -94,15 +85,12 @@ async function publishLegacyHistoriesIfAbsent(
     }
   }
   if (seenLines.size === 0) {
-    return 'nothing_to_import'
+    return
   }
   return publishWithoutOverwrite(`${[...seenLines].join('\n')}\n`, runtimeHistoryPath)
 }
 
-async function publishWithoutOverwrite(
-  contents: string,
-  targetPath: string
-): Promise<LegacyHistoryImportOutcome> {
+async function publishWithoutOverwrite(contents: string, targetPath: string): Promise<void> {
   await removeStaleImportCopies(targetPath)
   const tmpPath = `${targetPath}.${process.pid}.${randomUUID()}${IMPORT_COPY_SUFFIX}`
   try {
@@ -137,36 +125,20 @@ async function removeStaleImportCopies(targetPath: string): Promise<void> {
 }
 
 // A hard link publishes only into a free name: one Codex created meanwhile stays as it is.
-async function linkIntoFreeName(
-  tmpPath: string,
-  targetPath: string
-): Promise<LegacyHistoryImportOutcome> {
+async function linkIntoFreeName(tmpPath: string, targetPath: string): Promise<void> {
   try {
     await link(tmpPath, targetPath)
-    return 'imported'
   } catch (error) {
     const code = errnoCodeOrUnknown(error)
     if (code === 'EEXIST') {
-      return 'skipped_existing'
+      return
     }
     // No safe way to publish without replacing: every other way leaves a name Codex can append
     // into mid-write. The account histories stay in their homes, so nothing is lost, and the import
     // settles rather than retry on a filesystem that won't change.
     if (isHardLinkUnsupportedError(error)) {
-      return 'skipped_no_hard_links'
+      return
     }
     throw error
-  }
-}
-
-function trackLegacyHistoryImport(outcome: LegacyHistoryImportOutcome): void {
-  try {
-    track('codex_legacy_history_import', {
-      outcome,
-      platform:
-        process.platform === 'win32' || process.platform === 'linux' ? process.platform : 'darwin'
-    })
-  } catch {
-    // Telemetry never costs the migration.
   }
 }

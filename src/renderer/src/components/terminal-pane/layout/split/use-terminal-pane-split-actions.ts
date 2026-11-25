@@ -8,7 +8,6 @@ import {
   type RequestActiveTerminalPaneSplitDetail
 } from '@/constants/terminal'
 import { splitTerminalPaneWithInheritedCwd } from './terminal-pane-split-with-inherited-cwd'
-import { useAppStore } from '@/store/index'
 
 type UseTerminalPaneSplitActionsDeps = {
   managerRef: React.RefObject<PaneManager | null>
@@ -37,10 +36,7 @@ export function useTerminalPaneSplitActions({
   resolveMenuPane
 }: UseTerminalPaneSplitActionsDeps): TerminalPaneSplitActions {
   const splitWithInheritedCwd = useCallback(
-    (
-      direction: 'vertical' | 'horizontal',
-      source: 'contextual_tour' | 'context_menu' = 'context_menu'
-    ): void => {
+    (direction: 'vertical' | 'horizontal'): void => {
       const pane = resolveMenuPane()
       const manager = managerRef.current
       if (!pane || !manager) {
@@ -55,8 +51,7 @@ export function useTerminalPaneSplitActions({
         paneCwdMap: paneCwdRef.current,
         fallbackCwd,
         pane,
-        direction,
-        source
+        direction
       })
     },
     [fallbackCwd, managerRef, paneCwdRef, paneTransportsRef, resolveMenuPane, tabId, worktreeId]
@@ -72,7 +67,7 @@ export function useTerminalPaneSplitActions({
         return
       }
       contextPaneIdRef.current = null
-      splitWithInheritedCwd(detail?.direction ?? 'vertical', getRequestedSplitTelemetrySource())
+      splitWithInheritedCwd(detail?.direction ?? 'vertical')
     }
     window.addEventListener(REQUEST_ACTIVE_TERMINAL_PANE_SPLIT_EVENT, onRequestSplit)
     return () =>
@@ -81,10 +76,4 @@ export function useTerminalPaneSplitActions({
   }, [tabId, splitWithInheritedCwd, contextPaneIdRef])
 
   return { onSplitRight, onSplitDown }
-}
-
-function getRequestedSplitTelemetrySource(): 'contextual_tour' | 'context_menu' {
-  return useAppStore.getState().activeContextualTourId === 'workspace-agent-sessions'
-    ? 'contextual_tour'
-    : 'context_menu'
 }

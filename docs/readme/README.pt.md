@@ -222,7 +222,7 @@ yay -S stably-orca-bin
 - **Discord:** Entre na comunidade no **[Discord](https://discord.gg/fzjDKHxv8Q)**.
 - **Twitter / X:** Siga **[@orca_build](https://x.com/orca_build)** para atualizações e anúncios.
 - **Feedback e ideias:** Lançamos rápido. Sentiu falta de algo? [Peça um novo recurso](https://gitee.com/lancemorii-git/orca-li/issues).
-- **Privacidade:** Veja a [documentação de privacidade e telemetria](https://orca.dev/docs/telemetry) para saber quais dados anônimos de uso o Orca coleta e como desativar.
+- **Privacidade** — Informações sobre os registros de diagnóstico locais e os relatórios que você pode revisar e enviar ao suporte. [Documentação de privacidade e diagnóstico](https://orca.dev/docs/telemetry)
 - **Mostre apoio:** Dê uma [estrela](https://gitee.com/lancemorii-git/orca-li) neste repositório para acompanhar nossos lançamentos diários.
 
 ---

@@ -3,7 +3,7 @@ import {
   type FeatureInteractionState
 } from './interactions/feature-interactions'
 import type { FeatureInteractionId } from './interactions/feature-interaction-catalog'
-import type { TelemetrySettings } from '../telemetry/telemetry-settings-types'
+import type { FeatureEducationSettings } from './feature-education-settings'
 
 export type FeatureTipId =
   | 'chat-ui-here'
@@ -17,13 +17,16 @@ const CHAT_UI_HERE_EXTRA_SEEN_IDS = ['chat-ui-here-rollout-v1', 'chat-ui-here-v2
 export type FeatureTipSeenId = FeatureTipId | (typeof CHAT_UI_HERE_EXTRA_SEEN_IDS)[number]
 
 type ChatUiLaunchTipSavedSettings = Pick<
-  TelemetrySettings,
+  FeatureEducationSettings,
   'chatUiLaunchTipCohort' | 'chatUiLaunchTipRolloutCohort' | 'chatUiLaunchTipTargeting'
 >
 
 /** Saved values that keep their own targeting; anything else, including an unknown value, is a default profile. */
-export function isChatUiLaunchTipTargeted(telemetry: ChatUiLaunchTipSavedSettings | undefined) {
-  const saved = telemetry?.chatUiLaunchTipRolloutCohort ?? telemetry?.chatUiLaunchTipCohort
+export function isChatUiLaunchTipTargeted(
+  featureEducation: ChatUiLaunchTipSavedSettings | undefined
+) {
+  const saved =
+    featureEducation?.chatUiLaunchTipRolloutCohort ?? featureEducation?.chatUiLaunchTipCohort
   return (
     saved === 'treatment' ||
     saved === 'treatment-live-switch' ||
@@ -34,12 +37,13 @@ export function isChatUiLaunchTipTargeted(telemetry: ChatUiLaunchTipSavedSetting
 
 /** Not shown the tip earlier for a reason other than being on Chat UI. */
 function wasChatUiLaunchTipHeldBackOffChatUi(
-  telemetry: ChatUiLaunchTipSavedSettings | undefined
+  featureEducation: ChatUiLaunchTipSavedSettings | undefined
 ): boolean {
-  const targeting = telemetry?.chatUiLaunchTipTargeting
+  const targeting = featureEducation?.chatUiLaunchTipTargeting
   return (
-    (telemetry?.chatUiLaunchTipRolloutCohort ?? telemetry?.chatUiLaunchTipCohort) === 'control' ||
-    (isChatUiLaunchTipTargeted(telemetry) &&
+    (featureEducation?.chatUiLaunchTipRolloutCohort ?? featureEducation?.chatUiLaunchTipCohort) ===
+      'control' ||
+    (isChatUiLaunchTipTargeted(featureEducation) &&
       targeting?.mode === 'eligible-harnesses' &&
       targeting.eligible !== true)
   )
@@ -47,17 +51,17 @@ function wasChatUiLaunchTipHeldBackOffChatUi(
 
 export function getFeatureTipSeenId(
   id: FeatureTipId,
-  telemetry: ChatUiLaunchTipSavedSettings | undefined
+  featureEducation: ChatUiLaunchTipSavedSettings | undefined
 ): FeatureTipSeenId {
   if (id !== 'chat-ui-here') {
     return id
   }
   // Why: these profiles already have the older ids without having seen the card, so they need a fresh
   // one; the saved assignment no longer changes, so neither does this id after delivery.
-  if (wasChatUiLaunchTipHeldBackOffChatUi(telemetry)) {
+  if (wasChatUiLaunchTipHeldBackOffChatUi(featureEducation)) {
     return 'chat-ui-here-v2'
   }
-  return telemetry?.chatUiLaunchTipRolloutCohort ? 'chat-ui-here-rollout-v1' : id
+  return featureEducation?.chatUiLaunchTipRolloutCohort ? 'chat-ui-here-rollout-v1' : id
 }
 
 export type FeatureTipPriority = 'new' | 'unseen'
@@ -200,12 +204,12 @@ export function getCompletedFeatureTipIds(state: CompletedFeatureTipState): Set<
 export function getOrderedUnseenFeatureTips(args: {
   seenTipIds: ReadonlySet<FeatureTipSeenId>
   completedTipIds?: ReadonlySet<FeatureTipId>
-  telemetry?: ChatUiLaunchTipSavedSettings
+  featureEducation?: ChatUiLaunchTipSavedSettings
 }): FeatureTip[] {
   const completedTipIds = args.completedTipIds ?? new Set<FeatureTipId>()
   const unseenTips = FEATURE_TIPS.filter(
     (tip) =>
-      !args.seenTipIds.has(getFeatureTipSeenId(tip.id, args.telemetry)) &&
+      !args.seenTipIds.has(getFeatureTipSeenId(tip.id, args.featureEducation)) &&
       !completedTipIds.has(tip.id)
   )
   return [

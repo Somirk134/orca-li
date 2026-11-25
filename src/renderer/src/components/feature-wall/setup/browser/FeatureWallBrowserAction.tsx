@@ -1,3 +1,5 @@
+import type { OnboardingFeatureSetupSelection } from '../../../onboarding/onboarding-feature-setup'
+import type { OnboardingFeatureSetupRuntimeContext } from '../../../onboarding/onboarding-feature-setup-runtime'
 import { useAppStoreWithHostStatuses } from '@/store/slices/runtime-status/views/use-runtime-status-view'
 import { useBundledSkillInstallAction } from '@/hooks/skills/installation/use-bundled-skill-install-action'
 import { bundledSkillSetupActionLabel } from '../../../skills/setup/bundled-skill-setup-copy'
@@ -12,7 +14,7 @@ import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { translate } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
-import { track } from '@/diagnostics/telemetry/telemetry'
+
 import { activateAndRevealWorktree } from '@/lib/workspace/activation/worktree-activation'
 import { useAppStore } from '@/store/index'
 import {
@@ -21,17 +23,13 @@ import {
 } from '@/hooks/skills/installation/use-bundled-skill-install'
 import { BundledSkillInstallStatus } from '../../../skills/setup/BundledSkillInstallStatus'
 import { BundledSkillReplaceHint } from '../../../skills/setup/BundledSkillReplaceHint'
-import {
-  onboardingFeatureSetupRunTelemetry,
-  runOnboardingFeatureSetup
-} from '../../../onboarding/onboarding-feature-setup'
-import type { OnboardingFeatureSetupSelection } from '../../../onboarding/onboarding-feature-setup'
+import { runOnboardingFeatureSetup } from '../../../onboarding/onboarding-feature-setup'
+
 import {
   promptForSetupGuideProject,
   useSetupTargetWorktree
 } from '../FeatureWallSetupWorkflowActions'
 import { getClientCreationActionPolicy } from '@/lib/workspace/creation/surface-policy/client-creation-action-policy'
-import type { OnboardingFeatureSetupRuntimeContext } from '../../../onboarding/onboarding-feature-setup-runtime'
 
 export function BrowserAction(props: { done: boolean }): React.JSX.Element {
   const t = useTranslate()
@@ -147,12 +145,6 @@ function BrowserSkillInstallForRuntime({
         result.skillNames,
         installAction.kind === 'replace' ? installAction.paths : undefined
       )
-      const telemetry =
-        installState &&
-        onboardingFeatureSetupRunTelemetry(BROWSER_ONLY_FEATURE_SETUP, result, installState)
-      if (telemetry) {
-        track('onboarding_feature_setup_run', telemetry)
-      }
       if (installState?.kind !== 'done' || !installState.summary.ok) {
         return
       }
@@ -198,11 +190,7 @@ function BrowserSkillInstallForRuntime({
   // COMPAT(wsl-bridge): removed when WSL runs as an orcad host.
   if (wslSetup) {
     return (
-      <FeatureSetupInlineTerminal
-        command={wslSetup.command}
-        runtimeContext={wslSetup.runtime}
-        selection={BROWSER_ONLY_FEATURE_SETUP}
-      />
+      <FeatureSetupInlineTerminal command={wslSetup.command} runtimeContext={wslSetup.runtime} />
     )
   }
   if (

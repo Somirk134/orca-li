@@ -1,7 +1,7 @@
-import { emitNativeChatToggled } from '@/components/native-chat/telemetry/native-chat-telemetry'
 import type { TuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent'
 import type { AppState } from '../../types'
 import type { TabsSlice, TabsSliceGet, TabsSliceSet } from './tabs-slice-contract'
+
 import { findTabAndWorktree, patchTab, updateGroup } from './tab-group-state'
 import {
   applyTabOrderSortValues,
@@ -56,7 +56,6 @@ export function createTabsLabelActions(
     mirrorTabViewModeToHost(get(), tabId, mode)
   }
 
-  // Why: launchAgent lives on the legacy terminal tab (keyed by entityId); toggle telemetry attributes by it.
   function launchAgentOf(state: AppState, worktreeId: string, entityId: string): TuiAgent | null {
     return (
       (state.tabsByWorktree[worktreeId] ?? []).find((terminal) => terminal.id === entityId)
@@ -97,7 +96,6 @@ export function createTabsLabelActions(
       agent: TuiAgent | null
     } | null
     if (committed) {
-      emitNativeChatToggled(committed)
       mirrorTabViewModeToHost(get(), tabId, committed.to)
     }
   }
@@ -151,12 +149,7 @@ export function createTabsLabelActions(
       tabId,
       to,
       () => toggleTabViewModeHere(tabId, to),
-      () =>
-        emitNativeChatToggled({
-          from,
-          to,
-          agent: found ? launchAgentOf(get(), found.worktreeId, found.tab.entityId) : null
-        })
+      () => {}
     )
   }
 

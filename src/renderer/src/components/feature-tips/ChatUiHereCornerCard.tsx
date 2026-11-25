@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type JSX, type MouseEvent } from 'react'
+import type { JSX, MouseEvent } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { X } from 'lucide-react'
 import { FEATURE_TIPS } from '../../../../shared/feature-education/feature-tips'
 import { Button } from '@/components/ui/button'
@@ -11,7 +12,7 @@ import { getChatUiHereVariantCopy } from './chat-ui-here-copy'
 import { FeatureTipActions } from './FeatureTipActions'
 import { FeatureTipSettingsLine } from './FeatureTipDialogFrame'
 import { ChatUiSwitchedCornerNote } from './ChatUiSwitchedCornerNote'
-import { trackChatUiFeatureTipAction } from './feature-tip-telemetry'
+
 import {
   setAgentDefaultSurfaceFromFeatureTip,
   openChatUiFeatureTipSettings
@@ -78,17 +79,14 @@ export function ChatUiHereCornerCard({ onClose }: { onClose: () => void }): JSX.
   }
 
   const handleStayInTerminal = (): void => {
-    trackChatUiFeatureTipAction('chat-ui-off', 'stay_in_terminal')
     onClose()
   }
 
   const handleDismiss = (): void => {
-    trackChatUiFeatureTipAction('chat-ui-off', 'dismissed')
     onClose()
   }
 
   const handleOpenSettings = (): void => {
-    trackChatUiFeatureTipAction('chat-ui-off', 'open_settings')
     onClose()
     openChatUiFeatureTipSettings()
   }
@@ -142,8 +140,8 @@ export function ChatUiHereCornerCard({ onClose }: { onClose: () => void }): JSX.
               currentTip={tip}
               primaryBusy={state.stage === 'saving'}
               swapButtons={
-                settings?.telemetry?.chatUiLaunchTipButtonEmphasis === 'swapped' ||
-                settings?.telemetry?.chatUiLaunchTipCohort === 'treatment-swapped-buttons'
+                settings?.featureEducation?.chatUiLaunchTipButtonEmphasis === 'swapped' ||
+                settings?.featureEducation?.chatUiLaunchTipCohort === 'treatment-swapped-buttons'
               }
               onPrimaryAction={(event) => void handleUseChatUi(event)}
               onSkip={handleStayInTerminal}

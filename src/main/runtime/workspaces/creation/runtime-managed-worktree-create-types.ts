@@ -11,7 +11,6 @@ import type {
   Worktree
 } from '../../../../shared/worktree/types'
 import type { TuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent'
-import type { WorkspaceSource as WorkspaceCreateTelemetrySource } from '../../../../shared/workspace/creation/workspace-source'
 import type { WorktreeStartupLaunch } from '../../../../shared/worktree/creation/launch-types'
 import type {
   CrossStoreInferredSource,
@@ -49,7 +48,6 @@ export type RuntimeManagedWorktreeCreateArgs = {
   comment?: string
   displayName?: string
   displayNameKind?: CreateWorktreeArgs['displayNameKind']
-  telemetrySource?: WorkspaceCreateTelemetrySource
   workspaceStatus?: string
   manualOrder?: number
   nestWorkspaces?: boolean
@@ -91,8 +89,6 @@ export type RuntimeManagedWorktreeCreateArgs = {
   /** Main-internal: the startup terminal's tab title, such as an automation run's. */
   startupTitle?: string
   startupCwd?: string
-  /** The surface behind a host-built startup agent (`startupAgent` or `startupDraft`). */
-  startupLaunchSource?: string
   /** A caller-minted `tabId:leafId` for the startup terminal's pane. */
   startupPaneKey?: string
   /** Account routing env merged over the startup agent's own env. */

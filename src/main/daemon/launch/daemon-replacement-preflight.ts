@@ -1,5 +1,4 @@
 import { getAppEnvironment } from '../../../shared/app-lifecycle/app-environment'
-import type { DaemonReplaceReason } from '../../../shared/telemetry/daemon-lifecycle-telemetry'
 import { migrateLegacyDaemonScope } from '../process-scopes/daemon-cgroup-scope'
 import { isDaemonStaleForCurrentBundle } from './daemon-bundle-staleness'
 import { DaemonEndpointOwnershipError } from './daemon-endpoint-adoption'
@@ -9,7 +8,6 @@ import {
   getAliveDaemonSessionCount,
   probeDaemonSocket as probeSocket
 } from './daemon-launch-paths'
-import { trackDaemonReplaced } from '../observability/daemon-lifecycle-event'
 import { getDaemonLaunchIdentity } from '../endpoint/identity/daemon-pid-identity'
 import { readDaemonPidRecord } from '../endpoint/identity/daemon-endpoint-incarnation'
 import { cleanupDaemonForProtocol } from './daemon-protocol-cleanup'
@@ -31,7 +29,6 @@ type ReplacementPreflightOptions = {
   entryPath: string
   /** Absolute deadline for the whole adopt-or-replace decision; see DAEMON_RECOVERY_BUDGET_MS. */
   recoveryDeadlineMs: number
-  attributedReason: DaemonReplaceReason | null
   releaseAdoptionClient: () => void
   preserveDaemon: PreserveDaemon
   launchNonce: string
@@ -46,18 +43,10 @@ export async function prepareDaemonReplacement(
     tokenPath,
     entryPath,
     recoveryDeadlineMs,
-    attributedReason,
     releaseAdoptionClient,
     preserveDaemon,
     launchNonce
   } = options
-  let pendingReplacement:
-    | {
-        reason: Parameters<typeof trackDaemonReplaced>[0]
-        liveSessionCount: number | null
-      }
-    | undefined
-  let confirmedReplacement = false
   const health = await checkDaemonHealth(socketPath, tokenPath)
   if (health === 'healthy') {
     const pidRecord = readDaemonPidRecord(getDaemonPidPath(runtimeDir))
@@ -87,8 +76,7 @@ export async function prepareDaemonReplacement(
         return preserveDaemon('degraded-new-pty-fallback')
       }
       console.warn('[daemon] Replacing idle daemon whose AppImage files are gone')
-      pendingReplacement = { reason: 'severed_host_image', liveSessionCount }
-      confirmedReplacement = (await cleanupDaemonForProtocol(runtimeDir, PROTOCOL_VERSION)).cleaned
+      await cleanupDaemonForProtocol(runtimeDir, PROTOCOL_VERSION)
     } else if (resolverHealth === 'unhealthy') {
       const liveSessionCount = await getAliveDaemonSessionCount(
         socketPath,
@@ -104,11 +92,7 @@ export async function prepareDaemonReplacement(
         return preserveDaemon()
       }
       console.warn('[daemon] Replacing daemon with unavailable macOS system resolver')
-      pendingReplacement = {
-        reason: 'unhealthy_resolver',
-        liveSessionCount
-      }
-      confirmedReplacement = (await cleanupDaemonForProtocol(runtimeDir, PROTOCOL_VERSION)).cleaned
+      await cleanupDaemonForProtocol(runtimeDir, PROTOCOL_VERSION)
     } else {
       // Protocol health does not prove the launching app bundle still exists or matches.
       const identity = await getDaemonLaunchIdentity(runtimeDir, socketPath, tokenPath, entryPath)
@@ -140,12 +124,7 @@ export async function prepareDaemonReplacement(
             ? '[daemon] Replacing daemon launched before the current app bundle was installed'
             : '[daemon] Replacing daemon launched from a different app path'
         )
-        pendingReplacement = {
-          reason: stalePackagedBundle ? 'stale_bundle' : 'different_app_path',
-          liveSessionCount: 0
-        }
-        confirmedReplacement = (await cleanupDaemonForProtocol(runtimeDir, PROTOCOL_VERSION))
-          .cleaned
+        await cleanupDaemonForProtocol(runtimeDir, PROTOCOL_VERSION)
       } else {
         const attributionHealth = await getMacDaemonTccAttributionHealth(
           runtimeDir,
@@ -163,9 +142,7 @@ export async function prepareDaemonReplacement(
             console.warn(
               '[daemon] Replacing daemon whose macOS TCC attribution is severed (spawning app binary no longer exists)'
             )
-            pendingReplacement = { reason: 'severed_tcc_attribution', liveSessionCount }
-            confirmedReplacement = (await cleanupDaemonForProtocol(runtimeDir, PROTOCOL_VERSION))
-              .cleaned
+            await cleanupDaemonForProtocol(runtimeDir, PROTOCOL_VERSION)
           } else {
             return preserveDaemon()
           }
@@ -214,11 +191,6 @@ export async function prepareDaemonReplacement(
         `[daemon] Replacing daemon that failed the health check (health=${health}, liveSessions=${liveSessionCount ?? 'unverifiable'}, graceRetries=${graceRetry})`
       )
     }
-    // Replacement telemetry requires confirmation below; a cold start alone is insufficient.
-    pendingReplacement = {
-      reason: 'failed_health_check',
-      liveSessionCount
-    }
   }
 
   // Fence the incumbent by PID before launching a competing session host.
@@ -237,21 +209,6 @@ export async function prepareDaemonReplacement(
         'Daemon replacement aborted: the existing daemon could not be confirmed stopped'
       )
     }
-  }
-  confirmedReplacement = killOutcome.killed || confirmedReplacement
-  // Confirmed specific causes outrank caller attribution, which outranks generic health-check failure.
-  const identifiedReplacement =
-    pendingReplacement &&
-    confirmedReplacement &&
-    pendingReplacement.reason !== 'failed_health_check'
-      ? pendingReplacement
-      : null
-  if (identifiedReplacement) {
-    trackDaemonReplaced(identifiedReplacement.reason, identifiedReplacement.liveSessionCount)
-  } else if (attributedReason) {
-    trackDaemonReplaced(attributedReason, 0)
-  } else if (pendingReplacement && confirmedReplacement) {
-    trackDaemonReplaced(pendingReplacement.reason, pendingReplacement.liveSessionCount)
   }
   return null
 }

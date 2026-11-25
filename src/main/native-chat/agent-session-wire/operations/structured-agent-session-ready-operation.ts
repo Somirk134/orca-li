@@ -230,7 +230,7 @@ export async function runWithReadyStructuredAgentSessionOperation<T>(
       )
       const place = context.deliveryOrder.reserve(envelope.sessionId)
       return {
-        start: child.child ? null : await context.claimAgent(envelope.sessionId, callerKey),
+        start: child.child ? null : await context.claimAgent(envelope.sessionId),
         child: child.child,
         readiness: child.readiness,
         place

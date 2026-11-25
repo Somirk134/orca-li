@@ -1,18 +1,19 @@
-import { useEffect, useRef, useState } from 'react'
 import type { PluginMarketplaceHostListing } from '../../../../preload/api/plugins/plugin-host-api'
+import type { CatalogLanguagePack } from './language-pack-options'
+import { useEffect, useRef, useState } from 'react'
+
 import { pluginExecutionProfile } from '../../../../shared/plugins/contributions/plugin-execution-profile'
 import { isUsablePluginLanguagePack } from '../../../../shared/plugins/languages/plugin-language-pack-coverage'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store'
-import { track } from '@/diagnostics/telemetry/telemetry'
-import { onboardingLanguageMetadata } from '../onboarding/onboarding-language-telemetry'
+
 import { usePluginLanguagePackStore } from '@/store/plugins/localization/plugin-language-packs'
 import { createPluginPagePreviewCache } from '../plugins/state/use-plugin-catalog'
 import {
   usePluginInstallAction,
   type PluginInstallPhase
 } from '../plugins/state/use-plugin-install-action'
-import type { CatalogLanguagePack } from './language-pack-options'
+
 import { languageNames } from './language-pack-options'
 import {
   selectUiLanguage,
@@ -24,7 +25,6 @@ import {
 type LanguagePackInstallPhase = PluginInstallPhase | { kind: 'preparing' }
 
 export function useLanguagePackSelection(
-  onboarding: boolean,
   /** `announce: false` when a modal stays open over the toast layer and confirms the change. */
   { announce = true }: { announce?: boolean } = {}
 ) {
@@ -79,12 +79,6 @@ export function useLanguagePackSelection(
       }
       try {
         if (await selectUiLanguage(pack.id, () => mounted.current && pending.current === request)) {
-          if (onboarding) {
-            track('onboarding_language_changed', {
-              ...onboardingLanguageMetadata(),
-              selected_language: pack.id
-            })
-          }
           if (announce) {
             showLanguageChanged(languageNames(pack.locale).native)
           }

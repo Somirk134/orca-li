@@ -1,4 +1,3 @@
-import type { TerminalPaneSplitSource } from '../../../../../../shared/feature-education/feature-education-telemetry'
 import type { ManagedPane } from '@/lib/pane-manager/pane-manager-types'
 import type { PaneManager } from '@/lib/pane-manager/pane-manager'
 import { splitWebRuntimeTerminal } from '@/runtime/hosted-terminals/actions/web-runtime-terminal-split'
@@ -28,7 +27,6 @@ type SplitArgs = {
   fallbackCwd: string
   pane: ManagedPane
   direction: 'vertical' | 'horizontal'
-  source: TerminalPaneSplitSource
 }
 
 export function splitTerminalPaneWithInheritedCwd(args: SplitArgs): void {
@@ -37,7 +35,7 @@ export function splitTerminalPaneWithInheritedCwd(args: SplitArgs): void {
   const ptyId =
     args.paneTransports.get(args.pane.id)?.getPtyId() ??
     readHostPublishedSplitSourcePtyId(sourcePane)
-  if (splitWebRuntimeTerminal(ptyId, args.direction, args.source, sourcePane)) {
+  if (splitWebRuntimeTerminal(ptyId, args.direction, sourcePane)) {
     return
   }
   // Main starts the split and frames draw it; handle-less server-framed panes use their paired main.
@@ -51,7 +49,7 @@ export function splitTerminalPaneWithInheritedCwd(args: SplitArgs): void {
       direction: args.direction,
       cwd: 'cwd' in cwd ? cwd.cwd : cwd.cwdPromise,
       initialSize: splitPaneFirstSize(args.pane.terminal, args.direction),
-      telemetry: { source: args.source }
+      recordInteraction: true
     }
     if (splitPaneInMain(request, asToday) || splitServerPane(request)) {
       return
@@ -91,8 +89,5 @@ function splitLocally(args: SplitArgs, cwd: () => SplitCwd): void {
     return
   }
   const createdPane = manager.splitPane(args.pane.id, args.direction, cwd())
-  recordCreatedTerminalPaneSplit(createdPane, {
-    source: args.source,
-    direction: args.direction
-  })
+  recordCreatedTerminalPaneSplit(createdPane)
 }

@@ -7,7 +7,7 @@ import { useTranslate } from '@/i18n/use-translate'
 
 import { wslHostDistroForTarget } from '@/runtime/provider-accounts/ownership/wsl-host-account-owner'
 import { useAppStore } from '@/store/index'
-import type { AgentType } from '../../../../../shared/agent-status/contracts/agent-status-types'
+
 import { AGENT_SESSION_SEND_USAGE_LIMIT_CONTINUATION_RUNTIME_CAPABILITY } from '../../../../../shared/agent-session/lifecycle/operations/agent-session-create-capabilities'
 import { completeNativeChatStructuredUserAction } from '@/components/native-chat/composer/submit/native-chat-structured-user-action'
 import {
@@ -49,7 +49,6 @@ export type NativeChatInterruptedContinuation = {
 /** Offer continuation on the latest uncontinued stop cut; older hosts without this operation use ordinary sends. */
 export function useNativeChatInterruptedContinuation(input: {
   target: RuntimeClientTarget
-  agent: AgentType
   sessionId: string
   journalItems: readonly AgentJournalRenderItem[]
   submissions: readonly AgentJournalCardSubmission[]
@@ -64,7 +63,7 @@ export function useNativeChatInterruptedContinuation(input: {
   pending: readonly Pick<StructuredAgentSessionPendingSend, 'phase'>[]
 }): NativeChatInterruptedContinuation {
   const t = useTranslate()
-  const { target, sessionId, reportComposerError, focusComposer, transport, agent } = input
+  const { target, sessionId, reportComposerError, focusComposer, transport } = input
   const latestTransport = useRef(transport)
   useLayoutEffect(() => {
     latestTransport.current = transport
@@ -151,8 +150,6 @@ export function useNativeChatInterruptedContinuation(input: {
         setUsageFailure(turnItemId)
       } else {
         completeNativeChatStructuredUserAction(
-          agent,
-          transport,
           admission === true ? transport.onSubmitted : undefined
         )
         if (hadFocus) {
@@ -160,7 +157,7 @@ export function useNativeChatInterruptedContinuation(input: {
         }
       }
     },
-    [usageLimitTurnItemId, usageCapability, sessionId, reportComposerError, focusComposer, agent]
+    [usageLimitTurnItemId, usageCapability, sessionId, reportComposerError, focusComposer]
   )
   const continueNow = useCallback((): void => {
     if (offered === null) {

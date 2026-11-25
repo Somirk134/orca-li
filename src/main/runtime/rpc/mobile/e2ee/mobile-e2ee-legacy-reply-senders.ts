@@ -13,7 +13,7 @@ import type { RpcBinarySender } from '../../transports/rpc-binary-sender'
 export function createLegacyReplySenders(args: {
   ws: WebSocket
   outbound: MobileE2EEDesktopOutboundOwner
-  /** The request these replies answer; its method names an overflow in telemetry. */
+  /** The request these replies answer; its method identifies a queue overflow. */
   request: string
   getSharedKey: () => Uint8Array | null
   onOversize: (close: MobileE2EEOutboundBudgetClose) => void

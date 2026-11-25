@@ -22,10 +22,6 @@ export function mergeFeatureInteractions(
           firstInteractedAt: Math.min(
             currentRecord.firstInteractedAt,
             incomingRecord.firstInteractedAt
-          ),
-          interactionCount: Math.max(
-            currentRecord.interactionCount,
-            incomingRecord.interactionCount
           )
         }
       : incomingRecord
@@ -51,7 +47,7 @@ export function mergeFeatureTipSeenIds(
   return [...new Set([...normalizeFeatureTipIds(current), ...normalizeFeatureTipIds(incoming)])]
 }
 
-export function stripMainOwnedTelemetryMarkerFromUI(
+export function stripRetiredInteractionStateFromUI(
   value: Partial<PersistedState['ui']> | undefined
 ): Partial<PersistedState['ui']> {
   if (!value || typeof value !== 'object') {
@@ -63,7 +59,9 @@ export function stripMainOwnedTelemetryMarkerFromUI(
     featureInteractionTelemetryBuckets?: unknown
   }
   void _reserved
-  return ui
+  return ui.featureInteractions === undefined
+    ? ui
+    : { ...ui, featureInteractions: normalizeFeatureInteractions(ui.featureInteractions) }
 }
 
 export function normalizeWorkspaceLineageByChildKey(

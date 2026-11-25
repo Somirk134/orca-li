@@ -1,8 +1,7 @@
 import { Dialog, DialogContent } from '@/components/ui/dialog'
 import { useEffect } from 'react'
 import { useAppStore } from '@/store'
-import { track } from '@/diagnostics/telemetry/telemetry'
-import { onboardingLanguageMetadata } from '../onboarding/onboarding-language-telemetry'
+
 import { LanguageBrowser } from './LanguageBrowser'
 
 export function LanguagePickerDialog({
@@ -21,16 +20,13 @@ export function LanguagePickerDialog({
   returnFocus?: () => HTMLElement | null
 }): React.JSX.Element {
   useEffect(() => {
-    if (open && onboarding) {
-      track('onboarding_language_picker_opened', onboardingLanguageMetadata())
-    }
     if (open && !useAppStore.getState().settings?.languagePackSuggestionShown) {
       void useAppStore
         .getState()
         .updateSettings({ languagePackSuggestionShown: true })
         .catch(() => undefined)
     }
-  }, [open, onboarding])
+  }, [open])
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent

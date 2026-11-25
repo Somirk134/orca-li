@@ -15,10 +15,7 @@ export const swappedButtons = defineFixture({
   store: {
     settings: createGlobalSettingsFixture({
       agentDefaultSurface: 'terminal',
-      telemetry: {
-        optedIn: true,
-        installId: 'install',
-        existedBeforeTelemetryRelease: true,
+      featureEducation: {
         chatUiLaunchTipCohort: 'treatment',
         chatUiLaunchTipButtonEmphasis: 'swapped'
       }

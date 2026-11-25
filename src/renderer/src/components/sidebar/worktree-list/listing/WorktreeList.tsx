@@ -241,7 +241,7 @@ const WorktreeList = React.memo(function WorktreeList({
       }
       openModal('new-workspace-composer', {
         initialProjectGroupId: projectGroup.id,
-        telemetrySource: 'sidebar'
+        creationSource: 'sidebar'
       })
     },
     [openModal]

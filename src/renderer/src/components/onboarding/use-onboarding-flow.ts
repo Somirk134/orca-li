@@ -1,3 +1,4 @@
+import type { OnboardingState } from '../../../../shared/onboarding/onboarding-state-types'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { getAgentCatalog } from '@/lib/agent-catalog/agent-catalog'
@@ -5,10 +6,9 @@ import { useAppStore } from '@/store/index'
 import { selectOnboardingWorkspaceId } from './onboarding-workspace-selection'
 import { applyDocumentTheme } from '@/app-shell/appearance/document-theme'
 import { resolvePaintedTheme } from '@/app-shell/appearance/terminal-app-theme'
-import { track } from '@/diagnostics/telemetry/telemetry'
-import { buildAgentPickedPayload } from './agent-picked-payload'
+
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
-import type { OnboardingState } from '../../../../shared/onboarding/onboarding-state-types'
+
 import type { TuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent'
 import { STEPS, stepIndexAfterCompletedStep } from './use-onboarding-flow-types'
 import { useOnboardingAgentSurface } from './use-onboarding-agent-surface'
@@ -25,7 +25,6 @@ import {
   shouldSkipWindowsTerminalStep
 } from './onboarding-flow-state'
 import { useOnboardingFlowActions } from './use-onboarding-flow-actions'
-import { useOnboardingFlowTelemetry } from './use-onboarding-flow-telemetry'
 
 export function useOnboardingFlow(
   onboarding: OnboardingState,
@@ -35,16 +34,11 @@ export function useOnboardingFlow(
   const updateSettingsOrThrow = useAppStore((s) => s.updateSettingsOrThrow)
   const detectedAgentIds = useAppStore((s) => s.detectedAgentIds)
   const isDetectingAgents = useAppStore((s) => s.isDetectingAgents || s.isRefreshingAgents)
-  const pathSource = useAppStore((s) => s.pathSource)
-  const pathFailureReason = useAppStore((s) => s.pathFailureReason)
   const openModal = useAppStore((s) => s.openModal)
   const selectedWorkspaceId = useAppStore(selectOnboardingWorkspaceId)
   const preflightStatus = useAppStore((s) => s.preflightStatus)
   const preflightStatusChecked = useAppStore((s) => s.preflightStatusChecked)
-  const preflightStatusLoading = useAppStore((s) => s.preflightStatusLoading)
   const refreshPreflightStatus = useAppStore((s) => s.refreshPreflightStatus)
-  const linearStatus = useAppStore((s) => s.linearStatus)
-  const linearStatusChecked = useAppStore((s) => s.linearStatusChecked)
   // Why: renderToStaticMarkup uses Zustand's initial snapshot; the sync read keeps tests and the first client render aligned.
   const effectivePreflightStatus = preflightStatus ?? useAppStore.getState().preflightStatus
 
@@ -98,40 +92,12 @@ export function useOnboardingFlow(
     themeInteractedRef.current = true
     setTheme(value)
   }, [])
-  const detectedAgentIdsRef = useRef<readonly TuiAgent[]>(detectedAgentIds ?? [])
-  const isDetectingRef = useRef<boolean>(isDetectingAgents)
   const selectedAgentRef = useRef(selectedAgent)
-  // Stable selection handlers need current hydration evidence at click time.
-  const pathSourceRef = useRef(pathSource)
-  const pathFailureReasonRef = useRef(pathFailureReason)
   selectedAgentRef.current = selectedAgent
-  detectedAgentIdsRef.current = detectedAgentIds ?? []
-  isDetectingRef.current = isDetectingAgents
-  pathSourceRef.current = pathSource
-  pathFailureReasonRef.current = pathFailureReason
-  const setSelectedAgentInteractive = useCallback(
-    (value: TuiAgent | null, fromCollapsedSection = false) => {
-      agentInteractedRef.current = true
-      const prev = selectedAgentRef.current
-      setSelectedAgent(value)
-      if (value === null || value === prev) {
-        return
-      }
-      // Track picks at click time so telemetry captures changes before step completion.
-      track(
-        'onboarding_agent_picked',
-        buildAgentPickedPayload({
-          agent: value,
-          detectedAgentIds: detectedAgentIdsRef.current,
-          isDetecting: isDetectingRef.current,
-          fromCollapsedSection,
-          pathSource: pathSourceRef.current,
-          pathFailureReason: pathFailureReasonRef.current
-        })
-      )
-    },
-    []
-  )
+  const setSelectedAgentInteractive = useCallback((value: TuiAgent | null) => {
+    agentInteractedRef.current = true
+    setSelectedAgent(value)
+  }, [])
 
   const { agentSurface, setAgentSurface, chatAgents, chatDetected, refreshDetectedAgents } =
     useOnboardingAgentSurface({
@@ -159,8 +125,6 @@ export function useOnboardingFlow(
     0,
     progressSteps.findIndex(({ index }) => index === displayedStepIndex)
   )
-  const [initialStartTime] = useState(() => Date.now())
-  const startTimeRef = useRef<number>(initialStartTime)
 
   // Unmount-only restoration needs the latest painted theme without rerunning on settings changes;
   // painted, because Match Terminal can paint the mode the setting doesn't ask for.
@@ -224,16 +188,11 @@ export function useOnboardingFlow(
     stepIndex
   ])
 
-  const { consumeStepDurationMs, setLifecycleRootRef, trackTaskSourcesSnapshot } =
-    useOnboardingFlowTelemetry({
-      remappedLastCompletedStep,
-      currentStep,
-      paintedThemeRef,
-      preflightStatus,
-      preflightStatusLoading,
-      linearStatus,
-      linearStatusChecked
-    })
+  const setLifecycleRootRef = useCallback((node: HTMLElement | null): void => {
+    if (node === null) {
+      applyDocumentTheme(paintedThemeRef.current)
+    }
+  }, [])
 
   // Why: auto-pick only on first mount; otherwise re-running would clobber/race the user's own agent selection.
   const didAutoSelectRef = useRef(false)
@@ -255,7 +214,6 @@ export function useOnboardingFlow(
 
   const closeWith = useCloseWith({
     onOnboardingChange,
-    startTimeRef,
     setError
   })
 
@@ -279,8 +237,6 @@ export function useOnboardingFlow(
     setBusyLabel,
     setError,
     currentStep,
-    consumeStepDurationMs,
-    trackTaskSourcesSnapshot,
     settings,
     persistCurrentStep,
     selectedWorkspaceId,

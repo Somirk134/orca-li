@@ -142,7 +142,7 @@ async function attachMinidumpSignature(
     minidumpPath: captured.filePath,
     minidumpBytes: captured.sizeBytes
   })
-  // Preserve countable signature telemetry beyond the bounded user-facing report store.
+  // Preserve local signature diagnostics beyond the bounded report store.
   const span = startSpan('electron.minidump_signature', {
     attributes: {
       'crash.report_id': reportId,

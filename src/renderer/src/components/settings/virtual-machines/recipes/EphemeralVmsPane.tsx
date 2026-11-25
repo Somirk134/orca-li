@@ -121,7 +121,7 @@ export function EphemeralVmsPane(): React.JSX.Element {
     openModal('new-workspace-composer', {
       initialRepoId: repoId,
       initialEphemeralVmRecipeId: recipeId,
-      telemetrySource: 'settings'
+      creationSource: 'settings'
     })
   }
 

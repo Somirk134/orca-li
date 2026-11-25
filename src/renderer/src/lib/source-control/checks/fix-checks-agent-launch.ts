@@ -278,7 +278,7 @@ async function launchFixChecksAgent(args: StartFixChecksAgentArgs): Promise<bool
     repoId: args.repoId,
     agentLaunchPreferences,
     launchSource: args.launchSource,
-    telemetrySource: args.telemetrySource,
+    creationSource: args.creationSource,
     promptDelivery: 'submit-after-ready',
     resolveLaunchInputs: (agent) =>
       projectSourceControlActionLaunch(recipe, agent, {

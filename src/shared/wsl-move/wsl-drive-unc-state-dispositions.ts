@@ -57,7 +57,6 @@ export const WSL_DRIVE_UNC_STATE_DISPOSITIONS = {
   orcadMigrationEvictedReceipts: 'keep',
   orcadMigrationStagedCatalogs: 'keep',
   onboarding: 'keep',
-  featureInteractionTelemetryBuckets: 'keep',
   codexResetCreditAttemptLedger: 'keep',
   chatUiLaunchTipAudience: 'keep',
   // A bot's home is an Orca-owned folder, never a converted project.

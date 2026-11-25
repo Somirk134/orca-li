@@ -45,17 +45,6 @@ export type WindowLaunchProducer =
 
 /** "+" entry points. Quick Launch items omit launchSource and get `menu`'s source by default. */
 export type PlusEntry = 'menu' | 'shortcut'
-const PRODUCER_LAUNCH_SOURCE = {
-  'quick-command': 'quick_command',
-  continuation: 'terminal_context_menu',
-  'work-item': 'task_page',
-  'folder-composer': 'new_workspace_composer'
-} as const
-const PLUS_LAUNCH_SOURCE: Record<PlusEntry, string> = {
-  menu: 'tab_bar_quick_launch',
-  shortcut: 'shortcut'
-}
-
 type ProjectRuntimeSent =
   | { kind: 'windows-host'; reason: 'global-default' | 'project-override' }
   | { kind: 'wsl'; reason: 'global-default' | 'project-override'; distro: string }
@@ -161,18 +150,7 @@ export function windowSpawnRequest(c: WindowLaunchCase): Record<string, unknown>
     leafId: LAUNCH_LEAF_ID,
     ...(request.shellOverride ? { shellOverride: request.shellOverride } : {}),
     ...(request.projectRuntime ? { projectRuntime: sentRuntime(request.projectRuntime) } : {}),
-    ...(localConpty ? {} : { terminalKittyKeyboardProtocol: true }),
-    telemetry:
-      producer.kind === 'transcript-continue'
-        ? { agent_kind: 'antigravity', launch_source: 'sidebar', request_kind: 'resume' }
-        : {
-            agent_kind: agent === 'claude' ? 'claude-code' : agent,
-            launch_source:
-              producer.kind === 'plus'
-                ? PLUS_LAUNCH_SOURCE[producer.via]
-                : PRODUCER_LAUNCH_SOURCE[producer.kind],
-            request_kind: 'new'
-          }
+    ...(localConpty ? {} : { terminalKittyKeyboardProtocol: true })
   }
 }
 

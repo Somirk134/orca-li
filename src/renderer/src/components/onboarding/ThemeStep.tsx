@@ -1,8 +1,14 @@
+import {
+  type TerminalConfigImportPreview,
+  terminalConfigImportSettingsUpdate
+} from '../../../../shared/terminal/appearance/terminal-config-import-preview'
+import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
+import type { ThemeLook, ThemeLookBase } from './onboarding-theme-looks'
 import { useEffect, useState } from 'react'
 import { ExternalLink, Puzzle, Settings2 } from 'lucide-react'
 import { Trans } from 'react-i18next'
 import { toast } from 'sonner'
-import { track } from '@/diagnostics/telemetry/telemetry'
+
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { GhosttyDiscoveryRow } from './GhosttyDiscoveryRow'
 import { i18n, translate } from '@/i18n/i18n'
@@ -11,13 +17,9 @@ import { ThemeSlotControl, useThemeLooks } from './ThemeLookGallery'
 import { ThemeLookCarousel, openThemePluginDirectory } from './ThemeLookCarousel'
 import { ThemeModeControl } from './ThemeModeControl'
 import { themeLookSettingsUpdate } from './onboarding-theme-look-settings'
-import { terminalConfigImportSettingsUpdate } from '../../../../shared/terminal/appearance/terminal-config-import-preview'
-import type { TerminalConfigImportPreview } from '../../../../shared/terminal/appearance/terminal-config-import-preview'
+
 import { getSystemPrefersDark } from '@/lib/terminal/appearance/terminal-theme'
 import { useSystemPrefersDark } from '@/hooks/theme/use-system-prefers-dark'
-import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
-import type { DiscoveryStatusEmitted } from '../../../../shared/onboarding/onboarding-state-types'
-import type { ThemeLook, ThemeLookBase } from './onboarding-theme-looks'
 
 type ThemeStepProps = {
   theme: GlobalSettings['theme']
@@ -39,35 +41,12 @@ export function applyOnboardingThemeSelection(
   void updateSettings({ theme: id })
 }
 
-// Idle/detecting emit no telemetry; other states match the guarded DiscoveryStatusEmitted schema.
 export type DiscoveryState =
   | { status: 'idle' }
   | { status: 'detecting' }
   | { status: 'found'; preview: TerminalConfigImportPreview; fields: string[] }
   | { status: 'imported'; fields: string[] }
   | { status: 'absent' }
-type _DiscoveryStatusEmittedSync =
-  Exclude<DiscoveryState['status'], 'idle' | 'detecting'> extends DiscoveryStatusEmitted
-    ? DiscoveryStatusEmitted extends Exclude<DiscoveryState['status'], 'idle' | 'detecting'>
-      ? true
-      : never
-    : never
-const _discoveryStatusEmittedSyncCheck: _DiscoveryStatusEmittedSync = true
-void _discoveryStatusEmittedSyncCheck
-
-function fieldGroupCountBucket(count: number): '0' | '1-3' | '4-7' | '8+' {
-  if (count <= 0) {
-    return '0'
-  }
-  if (count <= 3) {
-    return '1-3'
-  }
-  if (count <= 7) {
-    return '4-7'
-  }
-  return '8+'
-}
-
 export function ThemeStep({
   theme,
   onThemeChange,
@@ -83,7 +62,7 @@ export function ThemeStep({
 
   // Preview on mount for discovery; apply settings only after explicit Import.
   useEffect(() => {
-    // Import is macOS-only; skip other platforms’ IPC/telemetry so absence rates reflect eligible hosts.
+    // Ghostty import is available on macOS.
     if (!navigator.userAgent.includes('Mac')) {
       return
     }
@@ -98,28 +77,17 @@ export function ThemeStep({
         // Empty diffs can mean matching settings or unsupported keys; hide without claiming which.
         if (!preview.found || Object.keys(preview.diff).length === 0) {
           setDiscovery({ status: 'absent' })
-          track('onboarding_ghostty_discovered', {
-            state: 'absent',
-            field_group_count_bucket: '0'
-          })
+
           return
         }
         const fields = humanFields(preview.diff)
         setDiscovery({ status: 'found', preview, fields })
-        track('onboarding_ghostty_discovered', {
-          state: 'found',
-          field_group_count_bucket: fieldGroupCountBucket(fields.length)
-        })
       })
       .catch(() => {
         if (cancelled) {
           return
         }
         setDiscovery({ status: 'absent' })
-        track('onboarding_ghostty_discovered', {
-          state: 'absent',
-          field_group_count_bucket: '0'
-        })
       })
     return () => {
       cancelled = true
@@ -130,8 +98,7 @@ export function ThemeStep({
     if (!settings || importing) {
       return
     }
-    // Track after the busy guard so ignored double-clicks cannot inflate import attempts.
-    track('onboarding_ghostty_import_clicked', {})
+
     setImporting(true)
     try {
       const resolved = preview.found ? preview : await window.api.settings.previewGhosttyImport()
@@ -144,7 +111,7 @@ export function ThemeStep({
             )
           )
         }
-        track('onboarding_ghostty_import_failed', { reason: 'empty_diff' })
+
         return
       }
       const imported = terminalConfigImportSettingsUpdate(
@@ -165,10 +132,6 @@ export function ThemeStep({
       if (mountedRef.current) {
         setDiscovery({ status: 'imported', fields: importedFields })
       }
-      track('onboarding_ghostty_discovered', {
-        state: 'imported',
-        field_group_count_bucket: fieldGroupCountBucket(importedFields.length)
-      })
     } catch (err) {
       if (mountedRef.current) {
         toast.error(
@@ -178,7 +141,6 @@ export function ThemeStep({
           }
         )
       }
-      track('onboarding_ghostty_import_failed', { reason: 'unknown' })
     } finally {
       if (mountedRef.current) {
         setImporting(false)

@@ -1,3 +1,4 @@
+import { featureEducationSettingsSchema } from '../../../shared/feature-education/feature-education-settings'
 import { homedir } from 'node:os'
 import type { GlobalSettings } from '../../../shared/settings/global-settings-types'
 import type { OrcaWorkspaceLayout } from '../../../shared/worktree/paths/orca-workspace-layout'
@@ -92,6 +93,7 @@ export function readLegacyTerminalScrollbackSettings(
 }
 
 type RetiredGlobalSettings = {
+  telemetry?: unknown
   voice?: unknown
   voiceDictationModeDefaultedToAuto?: unknown
   showMobileButton?: unknown
@@ -126,6 +128,7 @@ export function stripRetiredGlobalSettings(
   settings: Partial<GlobalSettings> | undefined
 ): Partial<GlobalSettings> {
   const {
+    telemetry: retiredTelemetry,
     agentNativeChatPermissionModes: _retiredChatPermissionCopies,
     setupScriptLaunchMode: _legacySetupScriptLaunchMode,
     terminalScrollbackBytes: _legacyScrollbackBytes,
@@ -148,6 +151,7 @@ export function stripRetiredGlobalSettings(
     mobilePairingConnectionMode: _retiredMobilePairingMode,
     mobilePairingCustomAddress: _retiredMobilePairingAddress,
     mobilePairingCustomAddresses: _retiredMobilePairingAddresses,
+    featureEducation: rawEducation,
     ...rest
   } = (settings ?? {}) as Partial<GlobalSettings> & RetiredGlobalSettings
   void _retiredVoice
@@ -172,6 +176,17 @@ export function stripRetiredGlobalSettings(
   void _retiredPluginFullAccessSwitch
   void _retiredBrowserExtensionsExperiment
   void _retiredGeminiCliOAuth
+  const legacyEducation = featureEducationSettingsSchema.safeParse(retiredTelemetry)
+  const savedEducation = featureEducationSettingsSchema.safeParse(rawEducation)
+  if (legacyEducation.success || savedEducation.success) {
+    return {
+      ...rest,
+      featureEducation: {
+        ...(legacyEducation.success ? legacyEducation.data : {}),
+        ...(savedEducation.success ? savedEducation.data : {})
+      }
+    }
+  }
   return rest
 }
 

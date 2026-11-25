@@ -2,10 +2,6 @@ import { useSyncExternalStore } from 'react'
 import { toast } from 'sonner'
 import { translate } from '@/i18n/i18n'
 import { useAppStore } from '@/store/index'
-import {
-  trackWorktreeCardsIntroAction,
-  trackWorktreeCardStyleChanged
-} from './worktree-card-style-telemetry'
 
 // Why module scope: the note unmounts when the sidebar collapses or switches body, but its Keep
 // write keeps going; a remount must join it, not start a second one or unlock dismissal.
@@ -37,8 +33,6 @@ async function runKeep(): Promise<void> {
   // Why trust only the published store: it is the settings layer's latest ordered answer. Reading
   // main or patching the store here could resurrect New over a newer Classic choice.
   if (store().settings?.experimentalNewWorktreeCardStyle === true) {
-    trackWorktreeCardsIntroAction('kept', 'new')
-    trackWorktreeCardStyleChanged(true, 'intro_note')
     store().setWorktreeCardsIntroKeptHintOpen(true)
     return
   }

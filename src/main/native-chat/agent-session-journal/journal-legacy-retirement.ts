@@ -88,7 +88,7 @@ export class JournalLegacyRetirement {
     private readonly deletes = LEGACY_JOURNAL_RETIREMENT_DELETES
   ) {
     this.filename = journalDatabasePath(directory)
-    this.reporter = new LegacyJournalRetirementReporter(writer, version, deletes)
+    this.reporter = new LegacyJournalRetirementReporter(deletes)
     this.proof = new JournalLegacyProof(
       writer,
       readers,
@@ -135,10 +135,6 @@ export class JournalLegacyRetirement {
   }
 
   private async attempt(): Promise<void> {
-    if (this.done && !this.stopped.signal.aborted) {
-      // Rides the maintenance tick: a report the usage client refused goes once it would take it.
-      return this.reporter.resendUnsent()
-    }
     if (this.done || this.stopped.signal.aborted || performance.now() < this.retryAt) {
       return
     }
@@ -152,8 +148,7 @@ export class JournalLegacyRetirement {
     }
     // No other Orca runs this profile while we hold its lock, so an absent original stays absent.
     if (!present) {
-      const { reported, retirement } = await readRetirementState(this.writer)
-      this.reporter.saved(reported)
+      const { retirement } = await readRetirementState(this.writer)
       if (await legacyCompanionsPresent(this.filename)) {
         // Finishing a removal cut short deletes too, so a build that keeps the file keeps these.
         if (!this.deletes) {
@@ -176,7 +171,6 @@ export class JournalLegacyRetirement {
     }
     this.startedAt ??= performance.now()
     const saved = await readRetirementState(this.writer)
-    this.reporter.saved(saved.reported)
     // Retirement runs on an update: the version that copied the profile, or an older one, keeps it.
     const later = laterVersion(this.version, saved.convertedBy)
     const observation = later
@@ -291,7 +285,7 @@ export class JournalLegacyRetirement {
         this.readers.releaseSourceReaders(recycled)
       }
     }
-    // Reported once the lock and the reader gate are released: reporting waits on the writer.
+    // Log the outcome after releasing the lock and reader gate.
     await this.outcome(removal)
   }
 

@@ -86,7 +86,7 @@ import { estimateStateCollectionKB } from '@/diagnostics/memory/state-collection
 import { registerWindowsPathAccessEnvironments } from '@/lib/files/os-open/windows-path-access'
 import { STORE_OBSERVER_INSTALLERS } from './store-observer-installers'
 
-// Dev-only churn probe cannot be armed in shipped builds; avoid its per-write wrapper. Cascade probe stays enabled for field crash telemetry.
+// Dev-only churn probe cannot be armed in shipped builds; avoid its per-write wrapper. Cascade probe stays enabled for crash diagnostics.
 const withDevelopmentStoreProbes = (createState: StateCreator<AppState, [], []>) =>
   import.meta.env.DEV || e2eConfig.exposeStore
     ? withStoreIdentityChurnProbe(createState)

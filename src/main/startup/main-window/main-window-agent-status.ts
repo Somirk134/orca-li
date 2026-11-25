@@ -61,7 +61,7 @@ export function installMainWindowAgentStatusListeners(options: MainWindowAgentSt
       if (agentPresence?.ended) {
         return
       }
-      // Idle Pi session_start only refreshes resume identity; skip titles, telemetry and status UI.
+      // Idle Pi session_start only refreshes resume identity; skip titles and status UI.
       state.mainWindow?.webContents.send('agentStatus:set', {
         ...payload,
         paneKey,

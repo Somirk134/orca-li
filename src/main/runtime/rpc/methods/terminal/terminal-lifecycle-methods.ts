@@ -176,7 +176,6 @@ export const TERMINAL_LIFECYCLE_METHODS = [
         command: params.command,
         env: params.env,
         ...viewer,
-        telemetrySource: params.telemetrySource,
         retrySplit: params.retrySplit,
         ...(caller?.kind === 'local-cli' ? { activate: false } : {}),
         wslUserAct: true

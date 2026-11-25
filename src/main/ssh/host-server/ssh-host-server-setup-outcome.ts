@@ -8,20 +8,14 @@ import { orcadMigrationConflictGuidance } from '../../managed-server/migration/c
 import { boundedDetail, setupFailure, type SetupFailure } from './ssh-host-server-setup-failure'
 import { isSshSessionStartFailure } from '../connection/ssh-session-start-failure'
 import { classifyOrcadHostUnavailable } from '../../orcad/diagnostics/orcad-host-unavailable'
-import {
-  reportHostServerSetupError,
-  type HostServerDecisionTrace
-} from './ssh-host-server-connect-events'
 
 export function setupFailed(
   target: SshTarget,
   deps: HostServerOnConnectDeps,
-  trace: HostServerDecisionTrace,
   error: unknown,
   empty: boolean
 ): Promise<HostServerOnConnectResult> {
   console.warn('[ssh] Managed Orca server setup failed:', error)
-  reportHostServerSetupError(deps.report, target, trace, error)
   if (isSshSessionStartFailure(error)) {
     return sshSessionStartFailed(target, deps, empty, error)
   }

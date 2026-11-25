@@ -15,8 +15,7 @@ export function emptyTerminalSessionProfile(): string {
     ...state,
     // Avoid random load-minted IDs in persistence comparisons.
     settings: {
-      ...state.settings,
-      telemetry: { existedBeforeTelemetryRelease: true, optedIn: null, installId: 'install-1' }
+      ...state.settings
     },
     workspaceSession: getDefaultWorkspaceSession(),
     workspaceSessionsByHostId: {}

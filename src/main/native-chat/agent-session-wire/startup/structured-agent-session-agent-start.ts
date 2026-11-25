@@ -70,8 +70,7 @@ export type StructuredAgentSessionStartClaim = {
 export async function claimStructuredAgentSessionAgent(
   context: StructuredAgentSessionAttachContext,
   sessionId: string,
-  startedFor?: string,
-  telemetryCallerKey?: string
+  startedFor?: string
 ): Promise<StructuredAgentSessionStartClaim> {
   try {
     context.deps.store.requireWritableRecord(sessionId)
@@ -98,8 +97,7 @@ export async function claimStructuredAgentSessionAgent(
       context,
       sessionId,
       startedFor,
-      (lock, attemptId) =>
-        runStart(context, sessionId, startedFor, lock, attemptId, telemetryCallerKey)
+      (lock, attemptId) => runStart(context, sessionId, startedFor, lock, attemptId)
     )
   }
 }
@@ -126,15 +124,9 @@ export function startStructuredAgentSessionAgentForOperation(
 
 export async function claimOperationStart(
   context: StructuredAgentSessionAttachContext,
-  sessionId: string,
-  telemetryCallerKey?: string
+  sessionId: string
 ): Promise<StructuredAgentSessionStartClaim> {
-  const claim = await claimStructuredAgentSessionAgent(
-    context,
-    sessionId,
-    undefined,
-    telemetryCallerKey
-  )
+  const claim = await claimStructuredAgentSessionAgent(context, sessionId, undefined)
   return {
     outcome: claim.outcome.catch((error: unknown) => {
       context.deps.logger.warn('starting the agent for an operation failed', {
@@ -152,8 +144,7 @@ async function runStart(
   sessionId: string,
   startedFor: string | undefined,
   lock: StructuredAgentSessionAttachLock,
-  attemptId: string,
-  telemetryCallerKey?: string
+  attemptId: string
 ): Promise<StructuredAgentSessionResumeOutcome> {
   // Never start beside a closing child; unverifiable exit refuses the restart.
   const closed = await joinClosingStructuredAgentSessionChild(context, sessionId, lock)
@@ -185,7 +176,6 @@ async function runStart(
     attached = await attachStructuredAgentSessionForStart(context, callerKey, params, {
       lock,
       startupAttemptId: attemptId,
-      ...(telemetryCallerKey ? { telemetryCallerKey } : {}),
       ...(startedFor === undefined ? {} : { startedFor }),
       ...(startupOptions ? { startupOptions } : {}),
       onAcquisitionFailed: (error) => {

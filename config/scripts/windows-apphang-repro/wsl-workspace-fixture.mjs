@@ -93,14 +93,6 @@ export function removeWslFixture(fixture) {
 export function createCompletedOnboardingProfile(userDataDir) {
   mkdirSync(userDataDir, { recursive: true })
   const profile = {
-    settings: {
-      telemetry: {
-        // Disable telemetry/first-launch consent for synthetic benchmark activity with explicit false and new-install marker.
-        optedIn: false,
-        installId: '00000000-0000-4000-8000-000000000000',
-        existedBeforeTelemetryRelease: false
-      }
-    },
     onboarding: {
       flowVersion: 4,
       closedAt: 1,

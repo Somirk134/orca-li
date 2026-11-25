@@ -55,9 +55,7 @@ const installMarketplacePluginSchema = marketplacePluginSchema.extend({
   /** Ask main to approve in the same step if the installed plugin is content only. */
   enableIfData: z.literal(true).optional(),
   /** The preview's consentFingerprint: one-click approves only these exact bytes. */
-  expectedFingerprint: z.string().min(1).max(256).optional(),
-  /** The page was opened from an `orca://plugins/...` link; only labels install telemetry. */
-  fromInstallLink: z.literal(true).optional()
+  expectedFingerprint: z.string().min(1).max(256).optional()
 })
 const installedPluginSchema = z.strictObject({
   pluginKey: z.string().refine(isQualifiedPluginKey, 'invalid qualified plugin key')
@@ -143,15 +141,12 @@ export function registerPluginMarketplaceHandlers(
     return services.installer.preview(parsed.marketplaceSourceId, parsed.pluginKey)
   })
   ipcMain.handle('plugins:installMarketplacePlugin', async (_event, args: unknown) => {
-    const { enableIfData, expectedFingerprint, fromInstallLink, ...identity } =
+    const { enableIfData, expectedFingerprint, ...identity } =
       installMarketplacePluginSchema.parse(args)
     return installCatalogReleaseWithApproval({
       pluginKey: identity.pluginKey,
       pluginService,
-      install: () =>
-        services.installer.install(identity, {
-          trigger: fromInstallLink ? 'deep_link' : 'catalog'
-        }),
+      install: () => services.installer.install(identity),
       approve: approveConsent,
       ...(enableIfData ? { enableIfData: { expectedFingerprint } } : {})
     })

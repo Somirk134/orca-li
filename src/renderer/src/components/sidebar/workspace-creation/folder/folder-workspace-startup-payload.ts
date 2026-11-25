@@ -2,7 +2,7 @@ import { toAgentLaunchPreferences } from '../../../../../../shared/agent-launch/
 import type { FolderWorkspaceCreateInput } from '../../../../../../shared/folder-workspaces/folder-workspace-create'
 import type { SubmitFolderWorkspaceCreateParams } from './folder-workspace-composer-submit-input'
 import type { buildAgentStartupPlan } from '../../../../../../shared/agent-launch/startup/tui-agent-startup'
-import { tuiAgentToAgentKind } from '../../../../../../shared/agent-status/identity/agent-kind'
+
 import type { WorktreeStartupPayload } from '@/lib/workspace/creation/worktree-startup-payload'
 
 type FolderStartupPayloadInput = Pick<
@@ -22,8 +22,7 @@ export function buildFolderWorkspaceStartupPayload({
   requestedAgentArgs,
   sessionOptions,
   launchDraftPrompt,
-  note,
-  launchSource
+  note
 }: FolderStartupPayloadInput): WorktreeStartupPayload | undefined {
   return quickAgent && startupPlan
     ? {
@@ -46,12 +45,7 @@ export function buildFolderWorkspaceStartupPayload({
         ...(startupPlan.draftPrompt ? { draftPrompt: startupPlan.draftPrompt } : {}),
         ...(startupPlan.startupCommandDelivery
           ? { startupCommandDelivery: startupPlan.startupCommandDelivery }
-          : {}),
-        telemetry: {
-          agent_kind: tuiAgentToAgentKind(quickAgent),
-          launch_source: launchSource,
-          request_kind: 'new' as const
-        }
+          : {})
       }
     : undefined
 }

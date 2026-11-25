@@ -1,7 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { getAppEnvironment } from '../../../shared/app-lifecycle/app-environment'
 import { childProcessHasExited } from '@orca/process-host/process-tree-termination'
-import type { DaemonReplaceReason } from '../../../shared/telemetry/daemon-lifecycle-telemetry'
 import { DaemonClient } from '../transport/client/daemon-client'
 import {
   DaemonEndpointOwnershipError,
@@ -43,16 +42,9 @@ import { inspectDaemonHostImage } from '../executable-host/linux/daemon-host-ima
 import { noteSeveredDaemon } from '../providers/lifecycle/daemon-host-image-state'
 import { readDaemonPidRecord } from '../endpoint/identity/daemon-endpoint-incarnation'
 
-// Carry the adapter's cause into launch reporting even if the outgoing daemon self-retires first.
-let attributedReplaceReason: DaemonReplaceReason | null = null
-
 // The fork fallback's readiness wait plus the lease and adapter connects must still fit the gate.
 const MAC_STABLE_LAUNCH_HANDOFF_MS =
   LOCAL_PTY_STARTUP_FAIL_OPEN_TIMEOUT_MS - DAEMON_CHILD_STARTUP_TIMEOUT_MS - 5_000
-
-export function attributeNextDaemonReplacement(reason: DaemonReplaceReason): void {
-  attributedReplaceReason = reason
-}
 
 // Check every adoption: severed AppImage daemons can answer RPCs but must not receive new terminals.
 function createPreservedDaemonHandle(
@@ -101,9 +93,6 @@ export function createOutOfProcessLauncher(
     const recoveryDeadlineMs = launchStartedAtMs + DAEMON_RECOVERY_BUDGET_MS
     const pidPath = suppliedPidPath ?? getDaemonPidPath(runtimeDir)
     const launchNonce = suppliedLaunchNonce ?? randomUUID()
-    // Consume before any await; the respawn closure must write this slot without yielding to another launch.
-    const attributedReason = attributedReplaceReason
-    attributedReplaceReason = null
     // Prove endpoint directories private and ours before adoption or health probes.
     ensureDaemonSocketDir(socketPath)
     let adoptionClient: DaemonClient | null = new DaemonClient({
@@ -155,7 +144,6 @@ export function createOutOfProcessLauncher(
           extractedGeneration?.identityPath ??
           (appImage ? appImageDaemonIdentityPath(appImage) : entryPath),
         recoveryDeadlineMs,
-        attributedReason,
         releaseAdoptionClient,
         preserveDaemon,
         launchNonce

@@ -204,7 +204,6 @@ export async function createRuntimeFolderWorktree(args: {
             : {}),
         ...(args.startup.viewMode ? { viewMode: args.startup.viewMode } : {}),
         startupCommandDelivery: args.startup.startupCommandDelivery,
-        telemetry: args.startup.telemetry,
         // Keep failed main-owned starts visible in their panes.
         ...(ORCA_LAYOUT_OWNER_IS_MAIN ? { keepPaneOnStartFailure: true as const } : {}),
         ...(shouldActivate ? {} : { surfaceOwner: false })

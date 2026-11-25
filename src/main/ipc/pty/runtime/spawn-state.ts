@@ -120,11 +120,7 @@ export type RuntimePtySpawnArgs = {
   launchToken?: string
   commandDelivery?: 'renderer' | 'provider'
   startupCommandDelivery?: StartupCommandDelivery
-  telemetry?: {
-    agent_kind?: unknown
-    launch_source?: unknown
-    request_kind?: unknown
-  }
+
   env?: Record<string, string>
   envToDelete?: string[]
   resumeProviderSession?: AgentProviderSessionMetadata

@@ -1,7 +1,6 @@
 import { useAppStore } from '@/store/index'
 import { persistAgentLaunchTabOrder } from '@/lib/agent-session/launch/pane/launch-agent-tab-order'
-import '@/diagnostics/telemetry/telemetry'
-import { tuiAgentToAgentKind } from '../../../../../../shared/agent-status/identity/agent-kind'
+
 import {
   getKnownExecutionHostIdForWorktree,
   runtimeEnvironmentIdOrLocalUnlessTwin
@@ -93,13 +92,10 @@ export function launchAiVaultSessionInNewTab(args: {
       command: args.command,
       ...(args.env ? { env: args.env } : {}),
       ...(args.envToDelete ? { envToDelete: args.envToDelete } : {}),
-      ...(args.launchConfig ? { launchConfig: args.launchConfig, launchAgent: args.agent } : {}),
+      ...(args.launchConfig ? { launchConfig: args.launchConfig } : {}),
       ...(args.providerSession ? { resumeProviderSession: args.providerSession } : {}),
-      telemetry: {
-        agent_kind: tuiAgentToAgentKind(args.agent),
-        launch_source: 'sidebar',
-        request_kind: 'resume'
-      }
+      resumedFromSidebar: true,
+      launchAgent: args.agent
     }
   })
   if (savedName) {

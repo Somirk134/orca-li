@@ -1,11 +1,13 @@
-import { Check, Clipboard, Eye, FileText, Loader2, Trash2, UploadCloud, X } from 'lucide-react'
 import type {
   DiagnosticsBundlePayload,
   DiagnosticsStatusPayload
-} from '../../../../../preload/api/diagnostics/telemetry-api'
+} from '../../../../../preload/api/diagnostics/diagnostics-api'
+import type { Translate } from '@/i18n/use-translate'
+import { Check, Clipboard, Eye, FileText, Loader2, Trash2, UploadCloud, X } from 'lucide-react'
+
 import { Button } from '../../ui/button'
 import { translate } from '@/i18n/i18n'
-import { useTranslate, type Translate } from '@/i18n/use-translate'
+import { useTranslate } from '@/i18n/use-translate'
 
 export function PrivacyDiagnosticBundleControls({
   status,

@@ -5,7 +5,7 @@ import { initializeTeamCapabilities } from '../../orca-profiles/cloud-auth/initi
 import { initOrcaProfilePaths } from '../../orca-profiles/profile-storage-paths'
 import { initSshHostKeyStoreFile } from '../../ssh/host-keys/ssh-host-key-store'
 import { initOrcadHeldFenceTokenFile } from '../../managed-server/activation/orcad-held-fence-tokens'
-import { emitOrcadProfileStateAuthoritySelected } from './orcad-profile-state-telemetry'
+import { emitOrcadProfileStateAuthoritySelected } from './orcad-profile-state-authority'
 import { isWslHostOrcadProcess } from '../../wsl/filesystem/wsl-guest-windows-drive-path'
 import { recordOrcadServedProfile } from '../orcad-served-profile'
 

@@ -1,10 +1,8 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
 import type { AgentType } from '../../../../../../../shared/agent-status/contracts/agent-status-types'
-import { emitNativeChatMessageSent } from '@/components/native-chat/telemetry/native-chat-telemetry'
-import {
-  nativeChatComposerTargetIsRemote,
-  type NativeChatResolvedTarget
-} from '../../../composer/submit/native-chat-composer-target'
+import type { NativeChatResolvedTarget } from '../../../composer/submit/native-chat-composer-target'
+import type { NativeChatSessionOptionDispatchCommand } from '../../../../../../../shared/native-chat/input/session-options/native-chat-session-option-dispatch'
+import { useCallback, useEffect, useRef, useState } from 'react'
+
 import {
   sendNativeChatMessage,
   typeNativeChatCommand
@@ -18,7 +16,7 @@ import {
   createClaudeModelSwitchConfirmationObserver,
   type ClaudeModelSwitchConfirmationObserver
 } from './claude-model-switch-confirmation'
-import type { NativeChatSessionOptionDispatchCommand } from '../../../../../../../shared/native-chat/input/session-options/native-chat-session-option-dispatch'
+
 import { translate } from '@/i18n/i18n'
 
 export function useNativeChatSessionOptionCommand(args: {
@@ -122,10 +120,7 @@ export function useNativeChatSessionOptionCommand(args: {
         // Start detection after acceptance so remote send latency cannot consume the response window.
         observer?.startDetection()
         onSlashCommand?.(command.trim())
-        emitNativeChatMessageSent({
-          agent,
-          runtime: nativeChatComposerTargetIsRemote(target.ptyId) ? 'remote' : 'local'
-        })
+
         const outcome = observer ? await observer.result : undefined
         return { outcome }
       } finally {

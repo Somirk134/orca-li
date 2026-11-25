@@ -11,7 +11,7 @@ import type {
   ReviewStep,
   ReviewStepId
 } from '../../../../../shared/feature-education/explore/review-steps'
-import type { FeatureWallOpenSourceTelemetry } from '../../../../../shared/telemetry/schemas/telemetry-property-schemas'
+import type { FeatureWallOpenSource } from './feature-wall-open-source'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import type {
   WorkbenchStep,
@@ -57,7 +57,7 @@ export function FeatureWallTourPanel(props: {
   gifUrl: string | null
   showGif: boolean
   prefersReducedMotion: boolean
-  source: FeatureWallOpenSourceTelemetry
+  source: FeatureWallOpenSource
   orchestrationSkill: InstalledAgentSkillState
   browserUseSkill: InstalledAgentSkillState
   settings: GlobalSettings | null

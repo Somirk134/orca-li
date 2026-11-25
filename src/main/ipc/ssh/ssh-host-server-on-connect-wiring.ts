@@ -29,9 +29,6 @@ import {
 import { requireManagedOrcadInfrastructure } from '../../managed-server/lifecycle/orcad-managed-runtime-context'
 import { censusHostRelayTerminalsFor } from '../../ssh/legacy-relay/endpoints/ssh-host-relay-census-for-target'
 import { setSshHostServerStatus } from '../../ssh/host-server/ssh-host-server-status'
-import { trackSshHostServerEvent } from '../../ssh/host-server/ssh-host-server-telemetry'
-import { knownSshHostPlatform } from '../../ssh/remote-host/ssh-host-platform-memo'
-import { knownOrcadTunnelTransport } from '../../managed-server/lifecycle/orcad-tunnel-transport-memo'
 import { getSshTargetRegistryStore } from '../../ssh/targets/ssh-target-registry'
 import { releaseUnreachableOrcadSetup } from '../../managed-server/migration/cutover/orcad-unreachable-setup-release'
 import { broadcastSshState } from './ssh-renderer-broadcast'
@@ -166,13 +163,6 @@ export function hostServerOnConnectDeps(userDataPath: string): HostServerOnConne
       findOrcadMigrationSourceCutoverForTarget(userDataPath, target.id)?.phase === 'source-fenced',
     releaseUnreachableSetup: (target) =>
       releaseUnreachableOrcadSetup({ userDataPath, claims, targetId: target.id }),
-    // Read at report time: a deploy or conversion learns the platform while the decision runs.
-    report: (target, event) =>
-      trackSshHostServerEvent(
-        event,
-        knownSshHostPlatform(target.id),
-        knownOrcadTunnelTransport(target.id)
-      ),
     progress: (target, phase) => {
       // Cancelled decisions keep running; their progress must not revive connection status.
       const attempt = connectInFlight.get(target.id)

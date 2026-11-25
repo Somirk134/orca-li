@@ -21,7 +21,7 @@ import {
 } from '../pane/serializer-state'
 import { seedTerminalRestoreRecordsFromSpawnResult } from '../pane/agent-session-owners'
 import { seedResumeLaunchIdentityFromSpawn } from '../pane/resume-launch-identity'
-import { recordAgentStartTelemetry } from '../pane/spawn-telemetry'
+
 import type { PtySpawnOutcome } from './spawn-outcome'
 import type { PtySpawnCommitInput, PtySpawnCommitState } from './spawn-commit-assembly'
 
@@ -80,10 +80,6 @@ export function publishCommittedPtySpawn(input: PtySpawnCommitInput): PtySpawnOu
   // Arm output detection from the launch command, matching renderer startup behavior.
   if (!state.stablePaneOwner) {
     runtime?.noteTerminalSpawnCommand?.(result.id, state.launchCommand ?? null)
-  }
-  // Emit agent_started only after confirmed spawn, with field validation at the telemetry boundary.
-  if (args.telemetry && !state.stablePaneOwner) {
-    recordAgentStartTelemetry(args.telemetry)
   }
   // Publish reverse pane lookup for hook titles and provider cleanup.
   const rememberedPaneKey = rememberPaneKeyForPty(result.id, input.paneKey)

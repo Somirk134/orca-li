@@ -153,7 +153,7 @@ async function deliverAgentStartupToTerminal(
     })
     // Report dropped follow-ups so users know to open the workspace and paste manually.
     if (!delivered) {
-      showAutomationPromptNotSentToast(startup.agent)
+      showAutomationPromptNotSentToast()
     }
   }
 
@@ -166,7 +166,7 @@ async function deliverAgentStartupToTerminal(
       // draftPrompt exists only without native-prefill delivery, so this paste is the first attempt.
       forcePaste: true,
       // Why: surface a dropped draft instead of silently losing it.
-      onTimeout: () => showAutomationPromptNotSentToast(startup.agent)
+      onTimeout: () => showAutomationPromptNotSentToast()
     })
   }
 }

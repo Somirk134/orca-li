@@ -19,17 +19,11 @@ import {
 } from '../notifications/desktop-presence-reporter'
 import { agentHookServer } from '../agent-hooks/server/agent-hook-server'
 import { startWslHostAgentAwake } from '../ipc/wsl/wsl-host-agent-awake-wiring'
-import { initTelemetry, track } from '../telemetry/client'
-import { setCodexTrustGrantTelemetry } from '../codex/trust/grants/codex-trust-grant-telemetry'
 import { initObservability } from '../observability/index'
 import { recordDurableCrashBreadcrumb } from '../crash-reporting/breadcrumbs/durable-crash-breadcrumb'
 import { reportPreviousHangDetection } from '../hang-watchdog/previous-hang-detection'
-import type { NativeHangTelemetry } from '../hang-watchdog/previous-native-hang-telemetry'
 import { getCanonicalUserDataPath } from '../persistence/loading-store/user-data-path'
 import { mainProcessState as state } from './main-process-state'
-import { runAfterFirstWindowShown } from './main-window/first-window-deferral'
-
-const TELEMETRY_CLIENT_START_FALLBACK_MS = 15_000
 
 function feedWakeSignalClock(): () => void {
   const onResume = (): void => recordWakeSignal('resume')
@@ -45,7 +39,7 @@ function feedWakeSignalClock(): () => void {
   }
 }
 
-/** Main's power, presence, awake, telemetry and hang observers; core observers start in composition. */
+/** Main's power, presence, awake and hang observers; core observers start in composition. */
 export function initializeMainProcessObservers(store: Store): void {
   state.unsubscribeSystemResumeBroadcast = registerSystemResumeBroadcast()
   if (process.platform === 'darwin') {
@@ -85,32 +79,6 @@ export function initializeMainProcessObservers(store: Store): void {
     unsubscribeHookStatus()
     stopWslHostAgentAwake()
   }
-  // Initialize before IPC/renderers can track; the telemetry client gates dev/disabled cases itself.
-  // Load the SDK after first paint (#35752); headless serve and GPU failures never show a window.
-  initTelemetry(store, (start) =>
-    runAfterFirstWindowShown(start, TELEMETRY_CLIENT_START_FALLBACK_MS)
-  )
-  const profileStateStartup = state.profileStateStartup
-  if (profileStateStartup) {
-    track('profile_state_authority_selected', {
-      backend: profileStateStartup.backend,
-      classification: profileStateStartup.classification,
-      authority_mode: 'sqlite-established',
-      runtime: profileStateStartup.runtime,
-      migrated: profileStateStartup.migrated
-    })
-  }
-  // Inject tracking because plain-Node CLI imports cannot load the telemetry client.
-  setCodexTrustGrantTelemetry(({ outcome, hostKind, lane, reason, errorClass, verifyClass }) => {
-    track('codex_trust_grant', {
-      outcome,
-      host_kind: hostKind,
-      lane,
-      ...(reason !== undefined ? { fallback_reason: reason } : {}),
-      ...(errorClass !== undefined ? { error_class: errorClass } : {}),
-      ...(verifyClass !== undefined ? { verify_class: verifyClass } : {})
-    })
-  })
   // Initialize the independent error-tracking sink before any IPC/runtime span; it enforces diagnostics/privacy gates internally.
   initObservability()
   recordDurableCrashBreadcrumb('main_process_lifecycle_started', {
@@ -118,25 +86,6 @@ export function initializeMainProcessObservers(store: Store): void {
     platform: process.platform
   })
   state.hangDetection = reportPreviousHangDetection(getCanonicalUserDataPath())
-  if (state.hangDetection) {
-    const marker = state.hangDetection
-    const report = (details: NativeHangTelemetry): void => {
-      track('main_thread_hang_detected', {
-        unresponsive_ms: Math.round(marker.unresponsiveMs),
-        self_recovered: marker.selfRecovered,
-        ...details
-      })
-    }
-    if (process.platform === 'darwin') {
-      void import('../hang-watchdog/previous-native-hang-telemetry')
-        .then(({ readPreviousNativeHangTelemetry }) =>
-          readPreviousNativeHangTelemetry(getCanonicalUserDataPath(), marker)
-        )
-        .then(report, () => report({}))
-    } else {
-      report({})
-    }
-  }
 }
 
 /** The usage utility process stays a main-owned child; core supplies its worktree history. */

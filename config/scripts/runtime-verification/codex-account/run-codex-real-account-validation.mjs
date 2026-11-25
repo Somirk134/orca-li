@@ -115,15 +115,8 @@ export async function createValidationLayout(options = {}) {
 }
 
 async function seedCompletedProfile(layout) {
-  // Suppress first-run education/telemetry overlays so account controls remain testable.
+  // Suppress first-run education so account controls remain testable.
   const profile = {
-    settings: {
-      telemetry: {
-        optedIn: true,
-        installId: '00000000-0000-4000-8000-000000000000',
-        existedBeforeTelemetryRelease: false
-      }
-    },
     onboarding: { flowVersion: 2, closedAt: 1, outcome: 'completed', lastCompletedStep: 3 },
     ui: { contextualToursAutoEligible: false, projectOrderManualDefaultNoticeDismissed: true }
   }

@@ -206,8 +206,8 @@ export function finishDirectWorkItemPrompt(args: {
       content: draftContent,
       submit,
       forcePaste: submit,
-      onTimeout: () => notifyDirectWorkItemAgentStartTimeout(agent, submit),
-      onAgentExited: () => notifyAgentExitedBeforeLaunchPrompt(agent, draftContent)
+      onTimeout: () => notifyDirectWorkItemAgentStartTimeout(submit),
+      onAgentExited: () => notifyAgentExitedBeforeLaunchPrompt(draftContent)
     })
   }
   return true

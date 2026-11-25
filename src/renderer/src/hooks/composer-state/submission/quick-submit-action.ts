@@ -43,7 +43,7 @@ type QuickSubmitActionInput = Pick<
   | 'sparseError'
   | 'submitFolderTarget'
   | 'taskSourceContext'
-  | 'telemetrySource'
+  | 'creationSource'
 >
 
 export function useQuickSubmitAction(input: QuickSubmitActionInput) {
@@ -74,7 +74,7 @@ export function useQuickSubmitAction(input: QuickSubmitActionInput) {
     sparseError,
     submitFolderTarget,
     taskSourceContext,
-    telemetrySource
+    creationSource
   } = input
 
   const submitQuick = useCallback(
@@ -162,7 +162,7 @@ export function useQuickSubmitAction(input: QuickSubmitActionInput) {
           note: '',
           startupPlan: null,
           quickPrompt: '',
-          quickTelemetry: null
+          quickLaunchSource: null
         },
         // Why: closing (even under "Create more") keeps a later dismiss from cancelling this submit.
         onHandOff: () => onCreated?.(),
@@ -173,7 +173,7 @@ export function useQuickSubmitAction(input: QuickSubmitActionInput) {
             initialRepoId: repoId,
             linkedWorkItem,
             taskSourceContext,
-            telemetrySource
+            creationSource
           })
       })
       try {
@@ -235,7 +235,7 @@ export function useQuickSubmitAction(input: QuickSubmitActionInput) {
       sparseError,
       submitFolderTarget,
       taskSourceContext,
-      telemetrySource
+      creationSource
     ]
   )
 

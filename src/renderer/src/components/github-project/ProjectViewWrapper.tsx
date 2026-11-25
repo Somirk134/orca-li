@@ -142,7 +142,7 @@ function ProjectViewBody({
             item,
             repoId: dialogItem.workItem.repoId,
             launchSource: 'task_page',
-            telemetrySource: 'sidebar',
+            creationSource: 'sidebar',
             openModalFallback: () => {
               if (item.url) {
                 openAppHttpLink(item.url)

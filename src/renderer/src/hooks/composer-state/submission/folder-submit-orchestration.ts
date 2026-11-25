@@ -35,7 +35,7 @@ type FolderSubmitOrchestrationInput = Pick<
   | 'setCreating'
   | 'settings'
   | 'taskSourceContext'
-  | 'telemetrySource'
+  | 'creationSource'
 >
 
 import { useCallback } from 'react'
@@ -75,7 +75,7 @@ export function useFolderSubmitOrchestration(input: FolderSubmitOrchestrationInp
     setCreating,
     settings,
     taskSourceContext,
-    telemetrySource
+    creationSource
   } = input
   const { canResolveFolderSmartGitHubSubmit } = decisions
 
@@ -176,7 +176,7 @@ export function useFolderSubmitOrchestration(input: FolderSubmitOrchestrationInp
           agentCmdOverrides: settings?.agentCmdOverrides,
           terminalWindowsShell: settings?.terminalWindowsShell,
           isRemote: folderTargetIsRemote,
-          launchSource: telemetrySource === 'onboarding' ? 'onboarding' : 'new_workspace_composer',
+          launchSource: creationSource === 'onboarding' ? 'onboarding' : 'new_workspace_composer',
           runtimeEnvironmentId: folderTargetRuntimeEnvironmentId,
           createFolderWorkspace: (input) =>
             createFolderWorkspace(input, {
@@ -235,7 +235,7 @@ export function useFolderSubmitOrchestration(input: FolderSubmitOrchestrationInp
       selectedProjectGroup,
       settings,
       taskSourceContext,
-      telemetrySource,
+      creationSource,
       lastAutoNameRef,
       setCreateError,
       setCreating

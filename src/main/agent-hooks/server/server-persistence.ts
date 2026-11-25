@@ -255,9 +255,7 @@ export abstract class AgentHookServerPersistence extends AgentHookServerStatusFi
     this.statusPersistFailing = true
   }
 
-  _resetPromptSentDedupeForTests(): void {
-    this.promptSentDedupeByPaneKey.clear()
-  }
+  _resetPromptSentDedupeForTests(): void {}
 
   _resetConnectionTimestampWatermarksForTests(): void {
     this.connectionTimestampWatermarkById.clear()

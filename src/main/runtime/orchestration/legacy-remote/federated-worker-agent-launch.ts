@@ -100,7 +100,6 @@ export async function launchFederatedWorkerAgent(args: {
           observeSetupCompletion: true,
           createdWithAgent: agent,
           startupAgent: agent,
-          startupLaunchSource: 'orchestration',
           startupSuppressUpdatePrompt: true,
           ...(args.launchPreferences ? { startupLaunchPreferences: args.launchPreferences } : {}),
           activate: false,
@@ -155,7 +154,6 @@ export async function launchFederatedWorkerAgent(args: {
         const terminal = await runtime.createTerminal(`id:${worktreeId}`, {
           // Resolve agent ids through TUI config: cursor is the desktop app, its CLI is cursor-agent.
           startupAgent: agent,
-          launchSource: 'orchestration',
           suppressStartupUpdatePrompt: true,
           ...(args.launchPreferences ? { launchPreferences: args.launchPreferences } : {}),
           title: `worker-${params.taskId}`,

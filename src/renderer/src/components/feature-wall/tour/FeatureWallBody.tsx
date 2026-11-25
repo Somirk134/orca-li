@@ -1,6 +1,6 @@
 import type { JSX } from 'react'
 import type { FeatureWallWorkflow } from '../../../../../shared/feature-education/explore/feature-wall-workflows'
-import type { FeatureWallOpenSourceTelemetry } from '../../../../../shared/telemetry/schemas/telemetry-property-schemas'
+import type { FeatureWallOpenSource } from './feature-wall-open-source'
 import type { AgentsStep } from '../../../../../shared/feature-education/explore/agents-orchestration-steps'
 import type { WorkbenchStep } from '../../../../../shared/feature-education/explore/workbench-steps'
 import type { ReviewStep } from '../../../../../shared/feature-education/explore/review-steps'
@@ -30,7 +30,7 @@ export function FeatureWallBody(props: {
   gifUrl: string | null
   showGif: boolean
   prefersReducedMotion: boolean
-  source: FeatureWallOpenSourceTelemetry
+  source: FeatureWallOpenSource
   agentsActiveStep: AgentsStep | null
   workbenchActiveStep: WorkbenchStep | null
   reviewActiveStep: ReviewStep | null
@@ -244,9 +244,7 @@ export function FeatureWallBody(props: {
           previewVisualNode
         ) : (
           <aside className="flex flex-col gap-5">
-            {selected.relatedTileIds.length > 0 ? (
-              <RelatedFeatures workflow={selected} source={source} />
-            ) : null}
+            {selected.relatedTileIds.length > 0 ? <RelatedFeatures workflow={selected} /> : null}
           </aside>
         )}
       </div>

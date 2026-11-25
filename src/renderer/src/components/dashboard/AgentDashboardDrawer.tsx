@@ -1,11 +1,13 @@
+import type { AgentSubjectReadIntent } from '@/attention/agent-subject-read-actions'
+import type { DashboardRevealAgentArgs as AgentRevealArgs } from '../../../../shared/agent-status/presentation/dashboard-snapshot'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useAppStore } from '@/store'
-import type { AgentSubjectReadIntent } from '@/attention/agent-subject-read-actions'
+
 import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet'
 import { revealDashboardAgent } from './navigation/reveal-dashboard-agent'
 import { AgentKanbanBoard } from './board/AgentKanbanBoard'
 import { isXtermHelperTextarea } from '../terminal-pane/input/focus/regular-terminal-focus-ownership'
-import type { DashboardRevealAgentArgs as AgentRevealArgs } from '../../../../shared/agent-status/presentation/dashboard-snapshot'
+
 import {
   isWorkspaceBoardKeepOpenTarget,
   useWorkspaceKanbanOutsideDismiss
@@ -16,7 +18,7 @@ import {
 } from '../../app-shell/chrome/workspace-chrome-metrics'
 import { AgentDashboardSettingsMenu } from './settings/AgentDashboardSettingsMenu'
 import { useLiveDashboardSnapshot } from './snapshot/useLiveDashboardSnapshot'
-import { useAgentDashboardTelemetry } from './board/use-agent-dashboard-telemetry'
+
 import { useTranslate } from '@/i18n/use-translate'
 import { trackSidebarLiveWidth } from '@/components/sidebar/chrome/sidebar-live-width'
 import { resolveSidebarDrawerLeftEdge } from '@/components/sidebar/chrome/sidebar-drawer-left-edge'
@@ -44,7 +46,6 @@ function AgentDashboardDrawerBody({
   onMenuOpenChange: (open: boolean) => void
 }): React.JSX.Element {
   const snapshot = useLiveDashboardSnapshot()
-  useAgentDashboardTelemetry('in_window')
 
   // Pop-out IPC rejects this renderer; in-window reads/reveals must use the store directly.
   const handleAckAgent = useCallback((paneKey: string, intent: AgentSubjectReadIntent) => {

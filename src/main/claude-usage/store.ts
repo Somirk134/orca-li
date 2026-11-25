@@ -1,4 +1,3 @@
-import { claudeTokenDays } from '../usage/reporting/token-usage/agent-token-usage'
 import { join } from 'node:path'
 import type {
   ClaudeUsageBreakdownKind,
@@ -70,10 +69,6 @@ export class ClaudeUsageStore extends UsageProviderStoreLifecycle<
 > {
   constructor(host: UsageStoreHost) {
     super(host, {
-      tokenUsage: {
-        provider: 'claude',
-        selectDays: (state) => claudeTokenDays(state.dailyAggregates)
-      },
       logTag: '[claude-usage]',
       resolveCacheFile: () => join(host.userDataPath, 'orca-claude-usage.json'),
       createDefaultState: getDefaultState,

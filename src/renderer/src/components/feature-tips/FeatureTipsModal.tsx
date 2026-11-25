@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type JSX } from 'react'
+import type { JSX } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import {
   ORCHESTRATION_ENABLED_STORAGE_KEY,
@@ -19,13 +20,7 @@ import { CmdJPaletteTipDialog } from './CmdJPaletteTipDialog'
 import { installCliFromFeatureTip } from './feature-tip-cli-install-action'
 import { getFeatureTipForModal } from './feature-tip-modal-state'
 import { localizeFeatureTip } from './feature-tip-copy'
-import {
-  getOrcaCliFeatureTipTelemetrySource,
-  trackChatUiFeatureTipAction,
-  trackCmdJPaletteFeatureTipAcknowledged,
-  trackOrcaCliFeatureTipSetupClicked,
-  trackOrcaCliFeatureTipSetupResult
-} from './feature-tip-telemetry'
+
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import { useTranslate } from '@/i18n/use-translate'
@@ -82,9 +77,6 @@ export default function FeatureTipsModal(): JSX.Element | null {
 
   const handleOpenChange = (open: boolean): void => {
     if (!open) {
-      if (currentTip?.id === 'chat-ui-here') {
-        trackChatUiFeatureTipAction(chatUiLaunchTipVariant, 'dismissed')
-      }
       setupRequestIdRef.current += 1
       markCurrentTipSeen()
       setSkillTerminalOpen(false)
@@ -127,12 +119,11 @@ export default function FeatureTipsModal(): JSX.Element | null {
       await setAgentDefaultSurfaceFromFeatureTip('terminal')
       return
     }
-    trackChatUiFeatureTipAction(chatUiLaunchTipVariant, 'stay_in_terminal')
+
     handleSkip()
   }
 
   const openAgentSettings = (): void => {
-    trackChatUiFeatureTipAction(chatUiLaunchTipVariant, 'open_settings')
     markCurrentTipSeen()
     closeModal()
     openChatUiFeatureTipSettings()
@@ -154,7 +145,6 @@ export default function FeatureTipsModal(): JSX.Element | null {
       case 'use-chat-ui': {
         closeModal()
         if (chatUiLaunchTipVariant !== 'chat-ui-off') {
-          trackChatUiFeatureTipAction(chatUiLaunchTipVariant, 'dismissed')
           break
         }
         await setAgentDefaultSurfaceFromFeatureTip('chat')
@@ -166,9 +156,6 @@ export default function FeatureTipsModal(): JSX.Element | null {
         break
       }
       case 'learn-cmd-j-palette': {
-        trackCmdJPaletteFeatureTipAcknowledged(
-          getOrcaCliFeatureTipTelemetrySource(modalData.source)
-        )
         closeModal()
         break
       }
@@ -194,13 +181,11 @@ export default function FeatureTipsModal(): JSX.Element | null {
           mountedRef.current &&
           activeModalRef.current === 'feature-tips' &&
           setupRequestIdRef.current === setupRequestId
-        const telemetrySource = getOrcaCliFeatureTipTelemetrySource(modalData.source)
-        trackOrcaCliFeatureTipSetupClicked(telemetrySource)
+
         setPrimaryBusy(true)
         try {
           const result = await installCliFromFeatureTip(() => window.api.cli.install())
           if (result.kind === 'installed') {
-            trackOrcaCliFeatureTipSetupResult(telemetrySource, 'installed')
             if (!canApplySetupResult()) {
               return
             }
@@ -215,7 +200,6 @@ export default function FeatureTipsModal(): JSX.Element | null {
             return
           }
 
-          trackOrcaCliFeatureTipSetupResult(telemetrySource, 'needs_attention')
           if (!canApplySetupResult()) {
             return
           }
@@ -247,7 +231,6 @@ export default function FeatureTipsModal(): JSX.Element | null {
             import.meta.env.DEV &&
             message.includes('Development mode uses a generated launcher for validation only')
           ) {
-            trackOrcaCliFeatureTipSetupResult(telemetrySource, 'dev_preview')
             if (!canApplySetupResult()) {
               return
             }
@@ -262,7 +245,6 @@ export default function FeatureTipsModal(): JSX.Element | null {
             return
           }
 
-          trackOrcaCliFeatureTipSetupResult(telemetrySource, 'failed')
           if (canApplySetupResult()) {
             toast.error(formatCliUserFacingDetail(message) || message)
           }
@@ -307,8 +289,8 @@ export default function FeatureTipsModal(): JSX.Element | null {
         tip={currentTip}
         variant={chatUiLaunchTipVariant}
         swapButtons={
-          settings?.telemetry?.chatUiLaunchTipButtonEmphasis === 'swapped' ||
-          settings?.telemetry?.chatUiLaunchTipCohort === 'treatment-swapped-buttons'
+          settings?.featureEducation?.chatUiLaunchTipButtonEmphasis === 'swapped' ||
+          settings?.featureEducation?.chatUiLaunchTipCohort === 'treatment-swapped-buttons'
         }
         onOpenChange={handleOpenChange}
         onPrimaryAction={() => void handlePrimaryAction()}

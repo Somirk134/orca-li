@@ -48,15 +48,12 @@ import { runGatedWslMoveDesktopRewritePass } from '../persistence/moving-wsl-pro
 import { ORCA_LAYOUT_OWNER_IS_MAIN } from '../../shared/workspace-layout/layout-owner-switch'
 import { reapLeftoverMacOSPermissionStatusHelpers } from '../computer/macos-permissions/macos-permission-status-leftover-reap'
 import { repairDuplicatePtyPanesOnStart } from '../runtime/terminal/identity/moved-pane-owner-rekey'
-import { WslUsageReporter } from '../telemetry/wsl-usage-reporter'
 import { ALL_RPC_METHODS } from '../runtime/rpc/methods/rpc-method-registry'
 import { startWorkspaceCleanupRunner } from '../workspaces/cleanup/workspace-cleanup-runner-startup'
 import { agentHookServer } from '../agent-hooks/server/agent-hook-server'
 import { installHookStatusSessionTabsRepublish } from '../agent-hooks/runtime/hook-status-session-tabs-republish'
 import { installRepoMaintenanceIdleGate } from '../workspaces/catalog/repo-maintenance-idle-gate'
 import { recoverPendingSkillTransactions } from '../skills/transaction-state/skill-transaction-startup-recovery'
-import { initCohortClassifier } from '../telemetry/cohort-classifier'
-import { initOnboardingCohortClassifier } from '../telemetry/onboarding-cohort-classifier'
 import { StatsCollector } from '../stats/collector'
 import { UsageWorktreeHistory } from '../usage/worktree-attribution/usage-worktree-history'
 import { feedAgentSessionStats } from '../stats/agent-session-stats-feed'
@@ -78,7 +75,7 @@ export type DesktopCoreNative = {
   isServeMode(): boolean
   servedOrcaProfileId(): string | undefined
   openExternal(url: string): Promise<void>
-  /** Power, presence, awake, telemetry and hang observers, started right after removal records load. */
+  /** Power, presence, awake and hang observers, started right after removal records load. */
   startObservers(): void
   getWorkingAgentCount(): number
   startUsageBackend(history: UsageWorktreeHistory): {
@@ -136,9 +133,6 @@ function startCoreObservers(core: DesktopCore, store: Store, deps: DesktopCoreCo
       }
     })
     .catch((error) => console.warn('[skills] startup transaction recovery failed:', error))
-  // Hydrate repo count before IPC/window tracking; cohort classification reads it synchronously.
-  initCohortClassifier(store)
-  initOnboardingCohortClassifier(store)
   core.stats = new StatsCollector()
   feedAgentSessionStats(core.stats, agentHookServer)
   const usageWorktrees = new UsageWorktreeHistory(
@@ -204,9 +198,6 @@ function scheduleDeferredMaintenance(
   // Defer noncritical plugin-file refresh past first paint.
   afterFirstWindow(() => {
     refreshInstalledOpenCodeStatusPlugins(store.getSettings())
-  })
-  afterFirstWindow(() => {
-    new WslUsageReporter(store, paths.userData).start()
   })
   // Suspended permission probes left by older builds hold LaunchServices slots until every app launch hangs.
   afterFirstWindow(() => {

@@ -72,13 +72,6 @@ export function readSeedReceipt(seedDir) {
 
 export function completedOnboardingProfile() {
   return {
-    settings: {
-      telemetry: {
-        optedIn: false,
-        installId: '00000000-0000-4000-8000-000000000000',
-        existedBeforeTelemetryRelease: false
-      }
-    },
     onboarding: { flowVersion: 2, closedAt: 1, outcome: 'completed', lastCompletedStep: 3 },
     ui: {
       contextualToursSeenIds: [

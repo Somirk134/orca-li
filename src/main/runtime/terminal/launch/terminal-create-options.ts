@@ -65,9 +65,6 @@ export type TerminalCreateOptions = {
   /** Main-internal placement anchor; removed before PTY dispatch. */
   afterTabId?: string
   startupCommandDelivery?: WorktreeStartupLaunch['startupCommandDelivery']
-  telemetry?: WorktreeStartupLaunch['telemetry']
-  /** Attribute host-built startupAgent launches by surface; missing/unknown surface becomes unknown. Ignore without startupAgent. */
-  launchSource?: string
   title?: string
   focus?: boolean
   activate?: boolean

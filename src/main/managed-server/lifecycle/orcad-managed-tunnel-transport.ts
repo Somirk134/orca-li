@@ -1,6 +1,5 @@
 // Fall back to the exec bridge when sshd refuses forwarding or standalone forward login fails.
 import { OrcadStdioBridgePortForwardProvider } from './orcad-stdio-bridge-provider'
-import { rememberOrcadTunnelTransport } from './orcad-tunnel-transport-memo'
 import type { SshConnection } from '../../ssh/connection/ssh-connection'
 import type {
   PortForwardStartOptions,
@@ -70,7 +69,6 @@ export class OrcadManagedTunnelTransportProvider implements SshPortForwardProvid
     await this.reserveFixedLocalPort(conn, options)
     const outcome = await this.startForward(forward, conn, options)
     if (!('failure' in outcome)) {
-      rememberOrcadTunnelTransport(options.connectionId, 'tcp_forward')
       return outcome
     }
     console.warn(`[ssh] Managed Orca server tunnel takes the stdio bridge: ${outcome.failure}`)
@@ -138,7 +136,6 @@ export class OrcadManagedTunnelTransportProvider implements SshPortForwardProvid
     // Closed/orphaned ssh -L processes may still hold the persisted port.
     await this.reserveFixedLocalPort(conn, options)
     const started = await this.dependencies.stdio.start(conn, options)
-    rememberOrcadTunnelTransport(options.connectionId, 'stdio_bridge')
     return started
   }
 

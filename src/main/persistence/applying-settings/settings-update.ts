@@ -218,11 +218,11 @@ export function updateSettings(
   if (historyWithPreviousLayout) {
     sanitizedUpdates.workspaceDirHistory = historyWithPreviousLayout
   }
-  // Partial telemetry updates must preserve siblings such as installId.
-  const mergedTelemetry =
-    sanitizedUpdates.telemetry !== undefined
-      ? { ...operations.state.settings.telemetry, ...sanitizedUpdates.telemetry }
-      : operations.state.settings.telemetry
+  // Partial feature-tip updates preserve other saved presentation choices.
+  const mergedFeatureEducation =
+    sanitizedUpdates.featureEducation !== undefined
+      ? { ...operations.state.settings.featureEducation, ...sanitizedUpdates.featureEducation }
+      : operations.state.settings.featureEducation
   if ('sourceControlAi' in sanitizedUpdates) {
     sanitizedUpdates.sourceControlAi = retireLegacyInstructionsForClearedTextActionRecipes(
       sanitizedUpdates.sourceControlAi,
@@ -251,7 +251,7 @@ export function updateSettings(
       ...operations.state.settings.notifications,
       ...sanitizedUpdates.notifications
     }),
-    ...(mergedTelemetry !== undefined ? { telemetry: mergedTelemetry } : {})
+    ...(mergedFeatureEducation !== undefined ? { featureEducation: mergedFeatureEducation } : {})
   }
   publishSettingsUpdate(operations, updates, sanitizedUpdates, previousSettings, options)
   return operations.state.settings

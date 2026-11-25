@@ -104,7 +104,7 @@ export function SetupGuideSidebarEntry(): React.JSX.Element | null {
             onClick={() =>
               openModal('setup-guide', {
                 setupStepId: firstUnfinishedSetupStepId,
-                telemetrySource: 'sidebar'
+                creationSource: 'sidebar'
               })
             }
             aria-current={setupActive ? 'page' : undefined}

@@ -12,7 +12,7 @@ import {
   getDaemonEndpointFacts,
   readDaemonPidRecord
 } from '../../daemon/providers/lifecycle/daemon-provider-state'
-import type { OrcadProfileStateAuthoritySelection } from '../profile-state/orcad-profile-state-telemetry'
+import type { OrcadProfileStateAuthoritySelection } from '../profile-state/orcad-profile-state-authority'
 import { ORCAD_STOP_REQUESTS_CAPABILITY } from '../../../shared/remote-runtime/orcad-lifecycle/orcad-stop-request'
 import type { OrcadIdleStopRecord } from '../../../shared/remote-runtime/orcad-lifecycle/orcad-idle-exit'
 import type { OrcadUnexpectedExit } from '../../../shared/remote-runtime/orcad-lifecycle/orcad-unexpected-exit'

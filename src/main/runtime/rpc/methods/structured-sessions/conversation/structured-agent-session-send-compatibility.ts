@@ -11,7 +11,7 @@ import {
   structuredCallerFor
 } from '../creation/structured-agent-session-gate'
 import { readsQueuedImageCards } from '../attachments/structured-agent-session-queued-image-capability'
-import { recordMobileChatSend } from '../../../../../telemetry/mobile-client-telemetry'
+
 import { typedByOf } from '../../../callers/rpc-caller-typed-by'
 
 /** Older clients wait past acceptance until handoff/rejection because they cannot show later failure.
@@ -32,7 +32,7 @@ export async function sendStructuredAgentSessionForClient(
     userSend: true,
     queuedImageCards: readsQueuedImageCards(context)
   })
-  recordMobileChatSend(context.clientKind, host.sessionAgent(params.envelope.sessionId), result)
+
   const capabilities = context.clientCapabilities ?? []
   if (
     !result.ok ||

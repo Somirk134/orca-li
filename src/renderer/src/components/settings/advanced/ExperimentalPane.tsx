@@ -1,4 +1,5 @@
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
+
 import { Label } from '../../ui/label'
 import { Switch } from '../../ui/switch'
 import { useAppStore } from '../../../store/index'
@@ -22,7 +23,6 @@ import {
   MIN_AGENT_HIBERNATION_IDLE_MS,
   getEffectiveAgentHibernationIdleMs
 } from '@/lib/agent-session/hibernation/agent-hibernation-planner'
-import { trackWorktreeCardStyleChanged } from '@/components/sidebar/workspace-card/template/worktree-card-style-telemetry'
 
 const MS_PER_MINUTE = 60 * 1000
 
@@ -306,9 +306,6 @@ export function ExperimentalPane({
                       return
                     }
                     state.setWorktreeCardsIntroChoice(null)
-                    if (experimental !== (settings.experimentalNewWorktreeCardStyle === true)) {
-                      trackWorktreeCardStyleChanged(experimental, 'settings')
-                    }
                   })
                 }}
                 ariaLabel={t(

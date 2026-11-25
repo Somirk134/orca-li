@@ -1,13 +1,10 @@
 import { formatOptionalShortcutLabel } from '@/lib/keyboard/useShortcutLabel'
 import type {
   ContextualTour,
-  ContextualTourId,
   ContextualTourStepAction
 } from '../../../../shared/feature-education/contextual-tours/contextual-tours'
-import type { ContextualTourOutcome } from '../../../../shared/feature-education/feature-education-telemetry'
 import { useAppStore } from '@/store'
 import {
-  getContextualTourOutcomeStepTotal,
   getContextualTourPanelHost,
   getContextualTourStepCopy,
   getContextualTourStepProgress,
@@ -32,7 +29,6 @@ export type ContextualTourOverlayMeasurementResult =
   | {
       kind: 'render'
       renderState: ActiveTourRenderState
-      telemetryTotalSteps: number
     }
 
 export function getContextualTourDisplayProgress(args: {
@@ -131,15 +127,10 @@ export function measureContextualTourOverlayRenderState(args: {
   activeStepIndex: number
   sidebarOpen: boolean
   keybindings: Parameters<typeof formatOptionalShortcutLabel>[1]
-  previousTelemetryTotalSteps: number
 }): ContextualTourOverlayMeasurementResult {
   const targetExists = (selector: string): boolean =>
     getMeasurableContextualTourTarget(selector) !== null
   const visibleStepIndexes = getVisibleContextualTourStepIndexes(args.tour, targetExists)
-  const telemetryTotalSteps = Math.max(
-    args.previousTelemetryTotalSteps,
-    getContextualTourOutcomeStepTotal(visibleStepIndexes)
-  )
   const activeStep = args.tour.steps[args.activeStepIndex]
   const target = activeStep ? getMeasurableContextualTourTarget(activeStep.targetSelector) : null
   const progress = getContextualTourDisplayProgress({
@@ -191,7 +182,6 @@ export function measureContextualTourOverlayRenderState(args: {
 
   return {
     kind: 'render',
-    telemetryTotalSteps,
     renderState: {
       rect: target.rect,
       targetElement: target.element,
@@ -274,14 +264,6 @@ function areStepActionsEqual(
     return a === b
   }
   return a.kind === b.kind && a.label === b.label
-}
-
-export function getContextualTourCleanupOutcome(
-  activeTourId: ContextualTourId
-): ContextualTourOutcome {
-  return useAppStore.getState().lastCompletedContextualTourId === activeTourId
-    ? 'completed'
-    : 'cancelled'
 }
 
 function withLocalizedLabel(

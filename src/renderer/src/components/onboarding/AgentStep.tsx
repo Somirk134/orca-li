@@ -33,8 +33,8 @@ type AgentStepProps = {
   /** Pick Chat UI or Terminal on this page, where no earlier page chose it. */
   agentSurfaceSwitchable?: boolean
   selectedAgent: TuiAgent | null
-  // Record whether the click came from the details disclosure for onboarding_agent_picked telemetry.
-  onSelect: (agent: TuiAgent, fromCollapsedSection: boolean) => void
+
+  onSelect: (agent: TuiAgent) => void
   detectedSet: Set<TuiAgent>
   isDetecting: boolean
   chatAgents?: readonly TuiAgent[]
@@ -125,7 +125,7 @@ export function AgentStep({
         defaultValue_one: 'Show {{count}} more agent →'
       })
   const useTerminal = (): void => onAgentSurfaceChange?.('terminal')
-  const renderTile = (agent: AgentCatalogEntry, fromCollapsedSection: boolean) => (
+  const renderTile = (agent: AgentCatalogEntry) => (
     <AgentPickerButton
       key={agent.id}
       agent={agent}
@@ -133,7 +133,7 @@ export function AgentStep({
       detail={
         agentSurface === 'terminal' ? chatAvailableDetail(opensAsChat(agent.id), t) : undefined
       }
-      onClick={() => onSelect(agent.id, fromCollapsedSection)}
+      onClick={() => onSelect(agent.id)}
     />
   )
 
@@ -225,7 +225,7 @@ export function AgentStep({
                   count={primary.length}
                 />
                 <div className="grid grid-cols-2 gap-2.5 md:grid-cols-3">
-                  {primary.map((agent) => renderTile(agent, false))}
+                  {primary.map((agent) => renderTile(agent))}
                 </div>
               </div>
             )}
@@ -240,7 +240,7 @@ export function AgentStep({
                   count={chatSection.length}
                 />
                 <div className="grid grid-cols-2 gap-2.5 md:grid-cols-3">
-                  {chatSection.map((agent) => renderTile(agent, false))}
+                  {chatSection.map((agent) => renderTile(agent))}
                 </div>
               </div>
             )}
@@ -258,7 +258,7 @@ export function AgentStep({
                   count={terminalSection.length}
                 />
                 <div className="grid grid-cols-2 gap-2.5 md:grid-cols-3">
-                  {terminalSection.map((agent) => renderTile(agent, false))}
+                  {terminalSection.map((agent) => renderTile(agent))}
                 </div>
               </div>
             )}
@@ -269,7 +269,7 @@ export function AgentStep({
                 </CollapsibleTrigger>
                 <CollapsibleContent className="collapsible-height-content">
                   <div className="grid grid-cols-2 gap-2.5 md:grid-cols-3">
-                    {fallbackRest.map((agent) => renderTile(agent, true))}
+                    {fallbackRest.map((agent) => renderTile(agent))}
                   </div>
                 </CollapsibleContent>
               </Collapsible>

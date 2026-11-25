@@ -1,31 +1,31 @@
-import { useCallback, useRef } from 'react'
-import { toast } from 'sonner'
-import { track } from '@/diagnostics/telemetry/telemetry'
-import { isGitRepoKind } from '../../../../../../shared/repository/repo-kind'
-import {
-  buildNestedRepoScanTelemetry,
-  createNestedRepoTelemetryAttemptId
-} from '../../../../../../shared/telemetry/nested-repo-telemetry'
-import type { AddRepoExistingWorkspaceSource } from '../../../../../../shared/telemetry/schemas/telemetry-property-schemas'
+import type { AddRepoExistingWorkspaceSource } from '../../../../../../shared/repository/project-admission-source'
 import type { WorktreeFetchOptions } from '@/store/slices/worktrees/listing/worktree-fetch-options'
 import type { RepoSlice } from '@/store/repos/repo-state'
 import type { AppState } from '@/store/types'
 import type { ShowNestedRepoReviewArgs } from '../nested-import/useAddRepoNestedReviewState'
+import type { ExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
+import type {
+  LocalPathAddMode,
+  LocalPathAddResult,
+  OfferWslHost
+} from './add-repo-local-path-batch'
+import { useCallback, useRef } from 'react'
+import { toast } from 'sonner'
+
+import { isGitRepoKind } from '../../../../../../shared/repository/repo-kind'
+
 import { createNestedRepoScanId } from './add-repo-dialog-types'
 import { confirmNonGitFolderAdd } from './non-git-folder-confirmation'
 import { translate } from '@/i18n/i18n'
 import { worktreeRefreshOptions } from '../host-selection/add-repo-runtime-owner'
-import type { ExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
+
 import { addRepoBusyLabels } from './add-repo-busy-labels'
 import {
   addLocalPathsForGeneration,
   heldByWslHostOffer,
   useDroppedLocalPathAutoAdd,
   usePickedLocalPathsAutoAdd,
-  type LocalPathAddMode,
-  type LocalPathAddResult,
-  type PausedLocalPathAdd,
-  type OfferWslHost
+  type PausedLocalPathAdd
 } from './add-repo-local-path-batch'
 
 export function useAddRepoLocalFolderFlow({
@@ -109,7 +109,6 @@ export function useAddRepoLocalFolderFlow({
       }
       setAddProjectBusyLabel(addRepoBusyLabels.scanningRepositories())
       try {
-        const attemptId = createNestedRepoTelemetryAttemptId()
         const scanId = createNestedRepoScanId()
         setActiveNestedScanId(scanId, activeRuntimeEnvironmentId ?? null)
         setNestedScanInProgress(true)
@@ -129,8 +128,6 @@ export function useAddRepoLocalFolderFlow({
               scan: progressScan,
               selectedPath: path,
               connectionId: null,
-              attemptId,
-              runtimeKind: 'local',
               inProgress: true,
               scanId,
               runtimeEnvironmentId: activeRuntimeEnvironmentId
@@ -141,15 +138,7 @@ export function useAddRepoLocalFolderFlow({
           return { status: 'cancelled' }
         }
         clearNestedScanState()
-        track(
-          'add_repo_nested_scan_result',
-          buildNestedRepoScanTelemetry({
-            attemptId,
-            surface: 'sidebar',
-            runtimeKind: 'local',
-            scan
-          })
-        )
+
         if (scan?.selectedPathKind === 'non_git_folder' && mode === 'batch') {
           return { status: 'skipped' }
         }
@@ -161,8 +150,6 @@ export function useAddRepoLocalFolderFlow({
               scan,
               selectedPath: path,
               connectionId: null,
-              attemptId,
-              runtimeKind: 'local',
               inProgress: false,
               scanId,
               runtimeEnvironmentId: activeRuntimeEnvironmentId,

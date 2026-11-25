@@ -71,9 +71,9 @@ const BASE_LOCALE_KEY_OVERRIDES = {
     ja: 'オンボーディングチェックリスト'
   },
   'auto.hooks.useSettingsNavigationMetadata.3618579df6': {
-    ko: '개인정보 및 텔레메트리',
-    zh: '隐私与遥测',
-    ja: 'プライバシーとテレメトリ'
+    ko: '개인정보 보호 및 진단',
+    zh: '隐私与诊断',
+    ja: 'プライバシーと診断'
   },
   'auto.hooks.useSettingsNavigationMetadata.65b19f5bde': {
     ko: '플로팅 워크스페이스',
@@ -114,16 +114,6 @@ const BASE_LOCALE_KEY_OVERRIDES = {
     ko: '단축키 입력 대기 중',
     zh: '正在录制快捷键',
     ja: 'ショートカットを記録中'
-  },
-  'auto.components.FirstLaunchBanner.fc5cc29955': {
-    ko: '거부',
-    zh: '退出',
-    ja: 'オプトアウト'
-  },
-  'auto.components.FirstLaunchBanner.94cc673726': {
-    ko: '확인',
-    zh: '知道了',
-    ja: '了解'
   },
   'auto.components.GitHubItemDialog.726db41722': {
     ko: '워크스페이스 열기',

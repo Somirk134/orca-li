@@ -43,7 +43,6 @@ export type AgentLaunchSurfaceFactory = {
     /** Replaces the settings default for this launch only; `null` means no arguments at all. */
     agentArgs?: string | null
     cwd?: string
-    launchSource?: string
     /** Caller-minted pane; reject with AgentLaunchPaneAlreadyLiveError if live. */
     paneKey?: string
     viewMode?: 'terminal' | 'chat'
@@ -105,7 +104,6 @@ export type AgentLaunchWorkspaceFactory = {
     legacyPrompt?: AgentLaunchPrompt
     agentArgs?: string | null
     cwd?: string
-    launchSource?: string
     paneKey?: string
     options?: Readonly<Record<string, unknown>>
     /** Account routing overrides merged over the startup agent environment. */
@@ -155,7 +153,6 @@ export function terminalLaunchInputs(intent: AgentLaunchIntent) {
     // `null` is a value the caller meant, so this tests for absence rather than falsiness.
     ...(intent.agentArgs !== undefined ? { agentArgs: intent.agentArgs } : {}),
     ...(intent.cwd ? { cwd: intent.cwd } : {}),
-    ...(intent.launchSource ? { launchSource: intent.launchSource } : {}),
     ...(intent.paneKey ? { paneKey: intent.paneKey } : {}),
     ...(intent.accountEnv ? { accountEnv: intent.accountEnv } : {})
   }

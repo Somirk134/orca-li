@@ -14,7 +14,7 @@ export type LanguageOfferProgress = 'switching' | 'preparing' | 'confirming' | '
  */
 export function useLanguageOfferAction(onboarding = false) {
   const uiSelection = useUiLanguageSelection({ onboarding, onClose: () => {}, disabled: false })
-  const packSelection = useLanguagePackSelection(onboarding)
+  const packSelection = useLanguagePackSelection()
   const [accepting, setAccepting] = useState<DeviceLanguageOffer | null>(null)
   // The last offer accepted, so its failure can be shown and retried after it settles.
   const [lastAttempt, setLastAttempt] = useState<DeviceLanguageOffer | null>(null)

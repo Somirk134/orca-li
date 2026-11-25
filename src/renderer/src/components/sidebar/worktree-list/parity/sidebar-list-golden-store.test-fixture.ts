@@ -87,7 +87,7 @@ const pendingCreation: PendingWorktreeCreation = {
     note: '',
     startupPlan: null,
     quickPrompt: '',
-    quickTelemetry: null
+    quickLaunchSource: null
   }
 }
 

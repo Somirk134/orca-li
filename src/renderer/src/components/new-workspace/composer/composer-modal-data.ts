@@ -7,7 +7,7 @@ import type { DirectWorkItemSetupRequest } from '@/lib/workspace/creation/work-i
 import type { LinkedWorkItemSummary } from '@/lib/workspace/creation/new-workspace'
 import type { GitHubWorkItem } from '../../../../../shared/github/work-items/work-item-types'
 import type { TuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent'
-import type { WorkspaceSource as WorkspaceCreateTelemetrySource } from '../../../../../shared/workspace/creation/workspace-source'
+import type { WorkspaceSource as WorkspaceCreateSource } from '../../../../../shared/workspace/creation/workspace-source'
 import type { WorkspaceStatus } from '../../../../../shared/worktree/types'
 import type { TaskSourceContext } from '../../../../../shared/work-items/task-source-context'
 import type { WorkspaceCreationTargetHint } from '@/lib/workspace/creation/project-host-workspace-target'
@@ -34,8 +34,8 @@ export type ComposerModalData = {
   initialParentWorktreeId?: string
   initialWorkspaceStatus?: WorkspaceStatus
   enableIssueAutomation?: boolean
-  /** Creation-surface telemetry; each opener supplies it, otherwise use unknown. */
-  telemetrySource?: WorkspaceCreateTelemetrySource
+  /** The onboarding composer selects its own agent launch context. */
+  creationSource?: WorkspaceCreateSource
   contextualTourSource?: string
   setupGuideTourRequestId?: string
 }

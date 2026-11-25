@@ -12,7 +12,6 @@ type StartupBuilders = {
   draft: (
     draft: string,
     requestedAgent?: TuiAgent,
-    launchSource?: string,
     inputs?: Pick<
       RuntimeManagedWorktreeCreateArgs,
       'createdWithAgent' | 'startupAgentArgs' | 'startupSessionOptions' | 'startupLaunchPreferences'
@@ -44,12 +43,7 @@ export async function resolveManagedWorktreeCreateStartup(
     : await resolveWorktreeCreateAgentStartup(args, build.agent)
   const draftStartup =
     !args.startup && !agentStartup && args.startupDraft
-      ? await build.draft(
-          args.startupDraft,
-          args.startupDraftAgent ?? requestedAgent,
-          args.startupLaunchSource,
-          args
-        )
+      ? await build.draft(args.startupDraft, args.startupDraftAgent ?? requestedAgent, args)
       : null
   const resolvedStartup = args.startup ?? agentStartup?.startup ?? draftStartup?.startup
   const effectiveStartup = resolvedStartup

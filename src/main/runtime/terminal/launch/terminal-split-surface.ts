@@ -1,6 +1,5 @@
 import { OrcaRuntimeWithSplitTerminal } from './terminal-split'
 import type { RuntimePtyWorktreeRecord } from '../records/runtime-terminal-state-records'
-import type { TerminalPaneSplitSource } from '../../../../shared/feature-education/feature-education-telemetry'
 import type { RuntimeTerminalSplit } from '../../../../shared/terminal/runtime/runtime-terminal-contracts'
 import { makePaneKey, parsePaneKey } from '../../../../shared/workspace-layout/stable-pane-id'
 import {
@@ -28,7 +27,6 @@ export type TerminalSplitOptions = Pick<TerminalCreateOptions, 'terminalImageVie
   // Why: same split as createTerminal — adopt the pane without revealing its
   // workspace, for splits the user never asked to see.
   surfaceOwner?: false
-  telemetrySource?: TerminalPaneSplitSource
   /** The user's own act (a CLI or window split); without it a stopped WSL distro holds the start. */
   wslUserAct?: true
   /** The new terminal's handle, drawn by a caller that must know it before the process starts. */
@@ -153,8 +151,7 @@ export abstract class OrcaRuntimeWithSplitPtyBackedTerminal extends OrcaRuntimeW
         tabId: parentTabId,
         leafId,
         splitFromLeafId: parsedPaneKey.leafId,
-        splitDirection: direction,
-        splitTelemetrySource: opts.telemetrySource
+        splitDirection: direction
       })
     }
 

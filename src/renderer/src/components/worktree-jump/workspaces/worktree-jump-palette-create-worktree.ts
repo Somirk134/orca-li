@@ -67,7 +67,7 @@ export function createWorktreeJumpPaletteWorktreeHandler({
       closeModal()
       recordFeatureInteraction('cmd-j-create-workspace')
       queueMicrotask(() =>
-        openModal('new-workspace-composer', { ...data, telemetrySource: 'command_palette' })
+        openModal('new-workspace-composer', { ...data, creationSource: 'command_palette' })
       )
     }
 
@@ -112,7 +112,7 @@ export function createWorktreeJumpPaletteWorktreeHandler({
             )
             closeModal()
             recordFeatureInteraction('cmd-j-create-workspace')
-            openModal('new-workspace-composer', { ...data, telemetrySource: 'command_palette' })
+            openModal('new-workspace-composer', { ...data, creationSource: 'command_palette' })
             return true
           })
         })
@@ -256,7 +256,7 @@ export function createWorktreeJumpPaletteWorktreeHandler({
                       getLinkedWorkItemSuggestedName({ title: linkedWorkItem.title })
                   }
                 : { prefilledName: trimmed }),
-              telemetrySource: 'command_palette'
+              creationSource: 'command_palette'
             })
           )
         })
@@ -266,7 +266,7 @@ export function createWorktreeJumpPaletteWorktreeHandler({
               openModal('new-workspace-composer', {
                 initialRepoId: repo.id,
                 prefilledName: trimmed,
-                telemetrySource: 'command_palette'
+                creationSource: 'command_palette'
               })
             )
           }

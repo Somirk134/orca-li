@@ -152,7 +152,7 @@ export const test = base.extend<OrcaTestFixtures, OrcaWorkerFixtures>({
     const userDataDir = mkdtempSync(path.join(os.tmpdir(), 'orca-e2e-userdata-'))
 
     if (dismissOnboarding) {
-      // Seed completed onboarding; an empty profile implies an existing-user cohort and can show a telemetry overlay.
+      // Seed completed onboarding to suppress first-run overlays.
       writeFileSync(
         path.join(userDataDir, 'orca-data.json'),
         `${JSON.stringify(getE2ECompletedOnboardingProfile(), null, 2)}\n`

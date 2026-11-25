@@ -27,17 +27,6 @@ vi.mock('electron', () => ({
 }))
 beforeEach(() => installFakeAppEnvironment({ getPath: () => testState.userDataDir }))
 
-const trackMock = vi.hoisted(() => vi.fn())
-vi.mock('../../../telemetry/client', () => ({ track: trackMock }))
-
-function trackedImportOutcomes(): string[] {
-  return trackMock.mock.calls
-    .filter(([event]) => event === 'codex_legacy_history_import')
-    .map(([, props]: unknown[]) =>
-      props && typeof props === 'object' && 'outcome' in props ? String(props.outcome) : ''
-    )
-}
-
 function writeHistory(accountId: string, contents: string): string {
   const managedHomePath = createManagedAuth(
     testState.userDataDir,
@@ -58,10 +47,6 @@ function blockSessionCopies(managedHomePath: string): void {
 
 function migrationMarkerPath(): string {
   return join(testState.userDataDir, 'codex-runtime-home', 'migration-v1.json')
-}
-
-async function waitForImportOutcomes(outcomes: string[]): Promise<void> {
-  await vi.waitFor(() => expect(trackedImportOutcomes()).toEqual(outcomes), { timeout: WAIT_MS })
 }
 
 async function constructService(): Promise<void> {
@@ -156,7 +141,6 @@ describe('CodexRuntimeHomeService', () => {
     fsHooks.afterRead.clear()
     fsHooks.linkError = null
     fsHooks.failedCopies.clear()
-    trackMock.mockClear()
     teardownRuntimeHomeTest()
   })
 
@@ -170,7 +154,6 @@ describe('CodexRuntimeHomeService', () => {
     expect(readFileSync(runtimeHistoryPath, 'utf-8')).toBe(
       '{"id":"a-1"}\n{"id":"both"}\n{"id":"b-1"}\n'
     )
-    expect(trackedImportOutcomes()).toEqual(['imported'])
   })
 
   // File symlinks need Developer Mode or elevation on Windows.
@@ -210,7 +193,6 @@ describe('CodexRuntimeHomeService', () => {
     await removeAccountHome(managedHomePath)
 
     expect(readFileSync(runtimeHistoryPath, 'utf-8')).toBe('{"id":"shared-1"}')
-    expect(trackedImportOutcomes()).toEqual(['skipped_existing'])
     expect(readFileSync(join(managedHomePath, 'history.jsonl'), 'utf-8')).toBe(
       '{"id":"legacy-1"}\n'
     )
@@ -225,7 +207,7 @@ describe('CodexRuntimeHomeService', () => {
     writeFileSync(join(managedHomePath, 'sessions', 'session.json'), '{"legacy":1}', 'utf-8')
     blockSessionCopies(writeHistory('account-2', '{"id":"b-1"}\n'))
     await constructService()
-    await waitForImportOutcomes(['imported'])
+    await waitForHistorySettled()
     writeFileSync(join(managedHomePath, 'sessions', 'session.json'), '{"legacy":2}', 'utf-8')
     vi.resetModules()
     await constructService()
@@ -254,7 +236,7 @@ describe('CodexRuntimeHomeService', () => {
     fsHooks.failedCopies.add(join(runtimeSessionsDir, 'b.orca-legacy-account-1.json'))
 
     await constructService()
-    await waitForImportOutcomes(['imported'])
+    await waitForHistorySettled()
 
     expect(readdirSync(runtimeSessionsDir).sort()).toEqual(['a.json', 'b.json'])
     expect(existsSync(migrationMarkerPath())).toBe(false)
@@ -270,7 +252,6 @@ describe('CodexRuntimeHomeService', () => {
     await startService()
 
     expect(readFileSync(runtimeHistoryPath, 'utf-8')).toBe('{"id":"codex-new"}\n')
-    expect(trackedImportOutcomes()).toEqual(['skipped_existing'])
   })
 
   it('writes no shared history where hard links are refused, and keeps the account history', async () => {
@@ -280,7 +261,6 @@ describe('CodexRuntimeHomeService', () => {
     await startService()
 
     expect(existsSync(join(getRuntimeCodexHomePath(), 'history.jsonl'))).toBe(false)
-    expect(trackedImportOutcomes()).toEqual(['skipped_no_hard_links'])
     expect(readFileSync(join(managedHomePath, 'history.jsonl'), 'utf-8')).toBe(
       '{"id":"legacy-1"}\n'
     )

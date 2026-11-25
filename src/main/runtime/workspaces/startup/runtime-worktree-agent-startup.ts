@@ -1,7 +1,6 @@
 import { prepareWorktreeModelStartupInputs } from './runtime-worktree-model-startup'
 import { isWslShellName } from '../../../../shared/shell/launch/local-windows-terminal-runtime'
 import type { SessionOptionValue } from '../../../../shared/native-chat/input/native-chat-session-options'
-import { agentStartedTelemetry } from '../../../agent-launch/agent-started-telemetry'
 import type { AgentLaunchPreferences } from '../../../../shared/agent-session/lifecycle/operations/agent-session-host-authority'
 import type { Repo } from '../../../../shared/repository/repo-types'
 import type { TuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent'
@@ -33,11 +32,6 @@ import type { RuntimeManagedWorktreeCreateArgs } from '../creation/runtime-manag
 export type WorktreeStartupDraftPaste = { agent: TuiAgent; content: string }
 export type WorktreeStartupFollowup = { agent: TuiAgent; prompt: string }
 
-/** Require agent_started attribution on every host-built fresh launch. */
-type AttributedWorktreeStartupLaunch = WorktreeStartupLaunch & {
-  telemetry: NonNullable<WorktreeStartupLaunch['telemetry']>
-}
-
 type StartupEnvironment = {
   repo: Pick<Repo, 'path' | 'connectionId' | 'executionHostId'>
   settings: ReturnType<RuntimeStore['getSettings']>
@@ -50,8 +44,6 @@ type StartupEnvironment = {
   extraAgentArgs?: string
   /** Orca, not a user, types into this agent once it starts. */
   suppressStartupUpdatePrompt?: boolean
-  /** Caller-supplied telemetry attribution, validated leniently at the host boundary. */
-  launchSource?: string
 }
 
 /** Choose requested, default or execution-host-detected agent; null means no agent. */
@@ -94,7 +86,7 @@ export async function buildWorktreeStartupForDraft(
   }
 ): Promise<{
   agent: TuiAgent
-  startup: AttributedWorktreeStartupLaunch
+  startup: WorktreeStartupLaunch
   draftPaste?: WorktreeStartupDraftPaste
   launchRuntime: AgentLaunchRuntime | Error
 } | null> {
@@ -128,7 +120,6 @@ export async function buildWorktreeStartupForDraft(
     isWsl: !(launchRuntime instanceof Error) && isWslShellName(launchRuntime.pty.shellOverride)
   })
   const launchArgs = prepared.inputs
-  const telemetry = agentStartedTelemetry(agent, environment.launchSource)
   const draftPlan = prepared.launchConfig
     ? null
     : buildAgentDraftLaunchPlan({ ...launchArgs, draft: content })
@@ -142,7 +133,7 @@ export async function buildWorktreeStartupForDraft(
           ? { startupCommandDelivery: draftPlan.startupCommandDelivery }
           : {}),
         ...(draftPlan.env ? { env: draftPlan.env } : {}),
-        telemetry
+        launchAgent: agent
       },
       launchRuntime
     }
@@ -164,7 +155,7 @@ export async function buildWorktreeStartupForDraft(
         ? { startupCommandDelivery: startupPlan.startupCommandDelivery }
         : {}),
       ...(startupPlan.env ? { env: startupPlan.env } : {}),
-      telemetry
+      launchAgent: agent
     },
     draftPaste: { agent, content },
     launchRuntime
@@ -184,7 +175,7 @@ export async function buildWorktreeStartupForAgent(
   }
 ): Promise<{
   agent: TuiAgent
-  startup: AttributedWorktreeStartupLaunch
+  startup: WorktreeStartupLaunch
   followup?: WorktreeStartupFollowup
   launchRuntime: AgentLaunchRuntime | Error
 }> {
@@ -245,7 +236,7 @@ export async function buildWorktreeStartupForAgent(
         ? { startupCommandDelivery: startupPlan.startupCommandDelivery }
         : {}),
       ...(startupPlan.env ? { env: startupPlan.env } : {}),
-      telemetry: agentStartedTelemetry(agent, environment.launchSource)
+      launchAgent: agent
     },
     launchRuntime,
     ...(startupPlan.followupPrompt
@@ -267,7 +258,6 @@ export async function resolveWorktreeCreateAgentStartup(
       sessionOptions?: Readonly<Record<string, SessionOptionValue>>
       extraAgentArgs?: string
       suppressStartupUpdatePrompt?: boolean
-      launchSource?: string
       onPromptCarry?: (carried: boolean) => void
     }
   ) =>
@@ -292,7 +282,6 @@ export async function resolveWorktreeCreateAgentStartup(
     ...(args.startupSessionOptions ? { sessionOptions: args.startupSessionOptions } : {}),
     ...(args.startupExtraAgentArgs ? { extraAgentArgs: args.startupExtraAgentArgs } : {}),
     ...(args.startupSuppressUpdatePrompt ? { suppressStartupUpdatePrompt: true } : {}),
-    ...(args.startupLaunchSource ? { launchSource: args.startupLaunchSource } : {}),
     ...(args.onStartupPromptCarry ? { onPromptCarry: args.onStartupPromptCarry } : {})
   })
   return args.startupAccountEnv

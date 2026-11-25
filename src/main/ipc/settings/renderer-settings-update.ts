@@ -21,11 +21,15 @@ export function sanitizeRendererSettingsUpdate(
   delete sanitizedArgs.pluginConsents
   delete sanitizedArgs.disabledPlugins
   delete sanitizedArgs.pluginExternalHostGrants
-  // Only main's assignment writes this; other telemetry fields keep their existing handling.
-  if (sanitizedArgs.telemetry && 'browserExtensionsBanner' in sanitizedArgs.telemetry) {
-    const { browserExtensionsBanner: _mainOwned, ...telemetry } = sanitizedArgs.telemetry
+  // Only main can assign the browser extension banner variant.
+  if (
+    sanitizedArgs.featureEducation &&
+    'browserExtensionsBanner' in sanitizedArgs.featureEducation
+  ) {
+    const { browserExtensionsBanner: _mainOwned, ...featureEducation } =
+      sanitizedArgs.featureEducation
     void _mainOwned
-    sanitizedArgs.telemetry = telemetry
+    sanitizedArgs.featureEducation = featureEducation
   }
   if (
     'browserPasswordsFillRequiresReauth' in sanitizedArgs &&

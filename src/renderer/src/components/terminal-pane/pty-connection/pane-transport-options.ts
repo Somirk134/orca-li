@@ -177,7 +177,7 @@ export function buildPaneTransportOptions(session: ConnectPanePtySession): IpcPt
       ? { trustWorktreeId: session.paneStartup.trustWorktreeId }
       : {}),
     ...(session.paneStartup?.agentLaunch ? { agentLaunch: session.paneStartup.agentLaunch } : {}),
-    ...(session.paneStartup?.telemetry ? { telemetry: session.paneStartup.telemetry } : {}),
+
     onPtyExit: session.onExit,
     onPtySpawn: session.onPtySpawn,
     onPtyRebind: session.onPtyRebind,

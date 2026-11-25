@@ -1,9 +1,17 @@
-import { revealInstalledAgentChoice } from './installed-agent-choice-reveal'
-import { useEffect, useId, type JSX, type ReactNode } from 'react'
-import { Check, ChevronRight } from 'lucide-react'
-import { toast } from 'sonner'
+import type { JSX, ReactNode } from 'react'
 import type { GlobalSettings } from '../../../../../../shared/settings/global-settings-types'
 import type { AgentDefaultSurface } from '../../../../../../shared/native-chat/settings/native-chat-appearance-settings'
+import type { SettingsHostScope } from '../../host-scope/settings-host-scope'
+import type { KeptSurfaceWriter } from './kept-surface-notice'
+
+/** Settings-owned notice: only while mounted, and dismissed when Settings unmounts. */
+
+/** Settings-owned notice: only while mounted, and dismissed when Settings unmounts. */
+import { revealInstalledAgentChoice } from './installed-agent-choice-reveal'
+import { useEffect, useId } from 'react'
+import { Check, ChevronRight } from 'lucide-react'
+import { toast } from 'sonner'
+
 import { normalizeAgentDefaultSurface } from '../../../../../../shared/native-chat/settings/native-chat-providers'
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
 import { useImmediateMutation } from '@/hooks/useImmediateMutation'
@@ -11,7 +19,7 @@ import { useMountedRef } from '@/hooks/useMountedRef'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { useAppStore } from '@/store/index'
-import { trackAgentDefaultSurfaceChanged } from '../../../feature-tips/feature-tip-telemetry'
+
 import {
   ChatSurfacePreview,
   TerminalSurfacePreview
@@ -21,7 +29,7 @@ import { SettingsRow } from '../../form-controls/SettingsFormControls'
 import { SettingsGroup } from '../../section-layout/SettingsGroup'
 import { Button } from '../../../ui/button'
 import { saveAgentDefaultSurface } from '../../../../lib/agent-session/launch/native-chat-provider-choice'
-import type { SettingsHostScope } from '../../host-scope/settings-host-scope'
+
 import { LOCAL_SETTINGS_HOST_SCOPE } from '../../host-scope/settings-host-scope'
 import {
   getHostSettingUnsupportedNote,
@@ -29,11 +37,7 @@ import {
   useHostSetting,
   useSettingsHostLabel
 } from '../../host-scope/use-host-setting'
-import {
-  agentSettingsSaveFailed,
-  showKeptSurfaceNotice,
-  type KeptSurfaceWriter
-} from './kept-surface-notice'
+import { agentSettingsSaveFailed, showKeptSurfaceNotice } from './kept-surface-notice'
 
 /** Settings-owned notice: only while mounted, and dismissed when Settings unmounts. */
 function useKeptSurfaceNotice(): (surface: AgentDefaultSurface, writer: KeptSurfaceWriter) => void {
@@ -160,11 +164,6 @@ export function AgentDefaultSurfaceSection({
     void mutation.run('default-surface', {
       mutate: () => saveAgentDefaultSurface({ surface: next, ...writer }),
       onSuccess: () => {
-        trackAgentDefaultSurfaceChanged({
-          from_mode: normalizeAgentDefaultSurface(settings.agentDefaultSurface),
-          to_mode: next,
-          source: 'settings'
-        })
         notify(next, writer)
       },
       onError: agentSettingsSaveFailed

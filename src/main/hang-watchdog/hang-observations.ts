@@ -292,7 +292,7 @@ export function mergeHangObservations(
 export function latestHangMarker(
   collection: HangObservationCollection
 ): HangDetectionMarker | null {
-  // Short stalls are breadcrumbs only; the hang marker (and its telemetry) keeps meaning >= timeout.
+  // Short stalls are breadcrumbs only; the hang marker keeps meaning >= timeout.
   const record = collection.observations.findLast(isHangTierObservation)
   return record
     ? {

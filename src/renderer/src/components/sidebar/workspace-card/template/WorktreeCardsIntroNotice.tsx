@@ -1,3 +1,4 @@
+import type { WorktreeCardsIntroChoice } from '@/store/slices/ui/ui-slice-contract-contextual'
 import { useEffect } from 'react'
 import { Check, LoaderCircle, RotateCcw, Sparkles, X } from 'lucide-react'
 import { Trans } from 'react-i18next'
@@ -8,9 +9,9 @@ import { i18n } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store/index'
 import { selectFolderWorkspaces } from '@/store/workspaces/catalog/workspace-record-fields'
-import type { WorktreeCardsIntroChoice } from '@/store/slices/ui/ui-slice-contract-contextual'
+
 import { isPairedWebClientWindow } from '@/app-shell/chrome/desktop-window-chrome'
-import { trackWorktreeCardsIntroAction } from './worktree-card-style-telemetry'
+
 import { keepNewWorktreeCards, useWorktreeCardsKeepPending } from './worktree-cards-intro-keep'
 import { WorktreeCardStyleTiles } from './WorktreeCardStyleTiles'
 import { WorktreeCardsIntroPanel } from './WorktreeCardsIntroPanel'
@@ -48,7 +49,6 @@ function useWorktreeCardsIntroNotice(): WorktreeCardsIntroChoice | null {
     }
     store.markWorktreeCardsIntroNoticeSeen()
     store.setWorktreeCardsIntroChoice('new')
-    trackWorktreeCardsIntroAction('shown', 'new')
   }, [seen, saved, hasProjects])
 
   useEffect(() => {
@@ -76,7 +76,7 @@ export function WorktreeCardsIntroNotice(): React.JSX.Element | null {
     if (saving) {
       return
     }
-    trackWorktreeCardsIntroAction('dismissed', choice)
+
     store().setWorktreeCardsIntroChoice(null)
     if (withToast) {
       toast(
@@ -120,7 +120,7 @@ export function WorktreeCardsIntroNotice(): React.JSX.Element | null {
           if (next === choice || saving) {
             return
           }
-          trackWorktreeCardsIntroAction('flipped', next)
+
           store().setWorktreeCardsIntroChoice(next)
         }}
       />

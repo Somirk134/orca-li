@@ -59,7 +59,7 @@ function pendingChat(repoId: string, hostId?: ExecutionHostId): PendingWorktreeC
       note: '',
       startupPlan: null,
       quickPrompt: '',
-      quickTelemetry: null,
+      quickLaunchSource: null,
       ...(hostId
         ? {
             workspaceRunContext: {

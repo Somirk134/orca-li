@@ -19,7 +19,7 @@ import {
   normalizeShowDotfilesByWorktree,
   normalizeSortBy
 } from '../../applying-settings/ui-selection-normalization'
-import { stripMainOwnedTelemetryMarkerFromUI } from '../../applying-settings/ui-interaction-merge'
+import { stripRetiredInteractionStateFromUI } from '../../applying-settings/ui-interaction-merge'
 import {
   readDeprecatedExperimentFlag,
   resolveSetupGuideSidebarDismissedOnLoad
@@ -35,6 +35,16 @@ export function normalizeLoadedUiState(
   osc52ClipboardNoticePending: boolean,
   markNeedsSave: () => void
 ): PersistedState['ui'] {
+  if (
+    parsed.ui &&
+    (Object.hasOwn(parsed.ui, 'featureInteractionTelemetryBuckets') ||
+      Object.values(parsed.ui.featureInteractions ?? {}).some(
+        (record) =>
+          record && typeof record === 'object' && Object.hasOwn(record, 'interactionCount')
+      ))
+  ) {
+    markNeedsSave()
+  }
   const explorerDisplayRootByWorktree = migrateExplorerDisplayRoots(
     parsed.ui?.explorerDisplayRootByWorktree,
     parsed.ui?._explorerDisplayRootMigrated === true,
@@ -212,7 +222,7 @@ export function normalizeLoadedUiState(
     worktreeCardProperties: getWorktreeCardModeProperties(
       loadedCompactWorktreeCards ? 'Compact' : 'Default'
     ),
-    ...stripMainOwnedTelemetryMarkerFromUI(parsed.ui),
+    ...stripRetiredInteractionStateFromUI(parsed.ui),
     // The retired Appearance setting seeds chrome only without an explicit preference.
     rightSidebarOpen,
     rightSidebarTab: normalizeRightSidebarTab(parsed.ui?.rightSidebarTab),

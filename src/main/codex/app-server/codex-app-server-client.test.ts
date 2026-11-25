@@ -228,8 +228,7 @@ describe('runCodexHookTrustGrantSession', () => {
     })
 
     await expect(runCodexHookTrustGrantSession(request)).resolves.toMatchObject({
-      outcome: 'verify-failed',
-      reasonClass: 'list-mismatch'
+      outcome: 'verify-failed'
     })
     expect(existsSync(recordFile)).toBe(false)
   })

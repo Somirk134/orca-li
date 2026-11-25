@@ -54,10 +54,6 @@ export class LegacyRelayTargetBridge {
 
   constructor(private readonly deps: LegacyRelayTargetBridgeDeps) {}
 
-  livePaneCount(): number {
-    return this.snapshot().filter((pane) => pane.state === 'live').length
-  }
-
   snapshot(): LegacyRelayBridgedPane[] {
     return servedBridgedPanes(this.deps.targetId, this.panes, this.deps.leases())
   }
@@ -286,7 +282,7 @@ export class LegacyRelayTargetBridge {
     this.waiters.wake()
   }
 
-  /** Only a terminal this session saw running counts as a bridged exit in telemetry. */
+  /** A terminal observed running can unblock a move after its exit is proven. */
   private emitExit(ptyId: string, code: number, counted = true): void {
     this.attached.delete(ptyId)
     this.deps.onExit(ptyId, code)

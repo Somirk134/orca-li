@@ -32,11 +32,6 @@ import {
   writeWslMoveOrchestratorRecords
 } from '../../persistence/moving-wsl-projects/orchestration/wsl-move-orchestrator-store'
 import type { WslMoveDriverDeps } from '../../persistence/moving-wsl-projects/execution/wsl-move-driver-ports'
-import {
-  trackWslMoveOrchestrator,
-  wslMoveOrchestratorEventProps
-} from '../../telemetry/wsl-move-orchestrator-telemetry'
-import { runTrackedWslMove } from '../../telemetry/wsl-move-telemetry'
 import { readWslDistroRegistrations } from '../../wsl/discovery/wsl-distro-registry-id'
 import {
   wslHostsAcceptNewWork,
@@ -159,9 +154,7 @@ function createOrchestrator(
       if (!stillWanted()) {
         return { outcome: 'refused', code: 'wsl_move_cancelled' }
       }
-      return runTrackedWslMove(driverDeps(), (deps) =>
-        moveProjectsToWslHost(deps, { distro, sleptPanes, ...fromPreview })
-      )
+      return moveProjectsToWslHost(driverDeps(), { distro, sleptPanes, ...fromPreview })
     },
     finishedMove: (distro) => finishedWslMove(userDataPath, distro),
     checkMovedDistro: async (distro, move) =>
@@ -177,8 +170,6 @@ function createOrchestrator(
       timer.unref?.()
       return () => clearTimeout(timer)
     },
-    track: (trigger, record, cause) =>
-      trackWslMoveOrchestrator(wslMoveOrchestratorEventProps(trigger, record, cause)),
     publish,
     runAsUserAct: runAsWslUserAct
   })

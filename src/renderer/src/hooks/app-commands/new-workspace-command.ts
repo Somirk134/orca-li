@@ -4,7 +4,7 @@ import { getLinearIssueWorkspaceName } from '../../../../shared/workspace/naming
 import type { AppState } from '../../store/types'
 
 type NewWorkspaceShortcutModalData = {
-  telemetrySource: 'shortcut'
+  creationSource: 'shortcut'
   prefilledName?: string
   linkedWorkItem?: LinkedWorkItemSummary
 }
@@ -15,11 +15,11 @@ export function buildNewWorkspaceShortcutModalData(
   const linearIssue =
     state.activeView === 'tasks' ? (state.taskPageData.openLinearIssue ?? null) : null
   if (!linearIssue) {
-    return { telemetrySource: 'shortcut' }
+    return { creationSource: 'shortcut' }
   }
 
   return {
-    telemetrySource: 'shortcut',
+    creationSource: 'shortcut',
     prefilledName: getLinearIssueWorkspaceName(linearIssue),
     // Cmd+N from a Linear issue mirrors its Start-workspace action with source context.
     linkedWorkItem: buildLinearWorkspaceSource(linearIssue)

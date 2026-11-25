@@ -3,8 +3,16 @@ import type {
   SshTarget
 } from '../../../shared/remote-runtime/ssh/ssh-types'
 import type { ManagedOrcadAutoUpdateOutcome } from '../../managed-server/lifecycle/orcad-managed-auto-update'
-import type { HostServerUpdateReason } from './ssh-host-server-connect-events'
 import { ORCAD_ACTIVATION_FENCE_BUSY_CODE } from '../../managed-server/activation/orcad-activation-fence-hold'
+
+type HostServerUpdateReason =
+  | 'connected'
+  | 'updated'
+  | 'update_deferred'
+  | 'update_failed'
+  | 'update_host_newer'
+  | 'update_rolled_back'
+  | 'update_check_failed'
 
 export type ManagedServerUpdateDeps = {
   autoUpdate: (
@@ -24,8 +32,6 @@ export type HostServerUpdateOnConnect = {
   /** Recheck soon when another desktop's update holds the fence. */
   fenceBusy?: true
   reason: HostServerUpdateReason
-  /** True when a recorded failure for this app version skipped the update without a try. */
-  recorded: boolean
 }
 
 /** Update failure must leave the host serving and cannot fail the caller. */
@@ -50,8 +56,7 @@ export async function checkManagedServerUpdate(
         state: 'check-failed',
         detail: error instanceof Error ? error.message : String(error)
       },
-      reason: 'update_check_failed',
-      recorded: false
+      reason: 'update_check_failed'
     }
   }
   // An overlapping update may have landed this build or recorded failure while the check waited.
@@ -63,20 +68,18 @@ export async function checkManagedServerUpdate(
   }
   switch (result.outcome) {
     case 'updated':
-      return { note: undefined, reason: 'updated', recorded: false }
+      return { note: undefined, reason: 'updated' }
     case 'deferred':
       return {
         note: { state: 'deferred', detail: result.reason },
         reason: 'update_deferred',
-        recorded: false,
         ...(result.code === ORCAD_ACTIVATION_FENCE_BUSY_CODE ? { fenceBusy: true as const } : {})
       }
     case 'failed':
       deps.recordUpdateFailure(target, result.reason)
       return {
         note: { state: 'failed', detail: result.reason },
-        reason: 'update_failed',
-        recorded: false
+        reason: 'update_failed'
       }
     case 'skipped':
       return skipped(result.reason, deps.recordedUpdateFailure(target))
@@ -89,20 +92,19 @@ function skipped(
 ): HostServerUpdateOnConnect {
   switch (reason) {
     case 'host-newer':
-      return { note: { state: 'host-newer' }, reason: 'update_host_newer', recorded: false }
+      return { note: { state: 'host-newer' }, reason: 'update_host_newer' }
     // Re-offering a just-rolled-back build would make the host flap.
     case 'rolled-back':
-      return { note: { state: 'rolled-back' }, reason: 'update_rolled_back', recorded: false }
+      return { note: { state: 'rolled-back' }, reason: 'update_rolled_back' }
     case 'failed-before':
       return {
         note: failure ? { state: 'failed', detail: failure } : undefined,
-        reason: 'update_failed',
-        recorded: true
+        reason: 'update_failed'
       }
     case 'no-template':
     case 'migrating':
-      return { note: { state: reason }, reason: 'connected', recorded: false }
+      return { note: { state: reason }, reason: 'connected' }
     case 'current':
-      return { note: undefined, reason: 'connected', recorded: false }
+      return { note: undefined, reason: 'connected' }
   }
 }

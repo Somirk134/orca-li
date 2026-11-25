@@ -19,7 +19,7 @@ export function openWorkspaceCreationComposerWithTourHandoff(): void {
   }
 
   state.openModal('new-workspace-composer', {
-    telemetrySource: 'sidebar',
+    creationSource: 'sidebar',
     ...(shouldHandoffFromAgentSessionsTour
       ? { contextualTourSource: 'workspace_creation_modal' }
       : {})

@@ -265,7 +265,6 @@ export async function executePtySpawn(
     throw failPtySpawnExecute(ctx, err, {
       sessionId: facts.sessionId,
       ownsNewSession: ctx.ownsNewIncarnation,
-      telemetry: args.telemetry,
       joinedAnotherStart: awaitingAnotherStart
     })
   } finally {

@@ -1,6 +1,3 @@
-import { recordStructuredChatAgentStart } from '../../../telemetry/structured-chat-dispatch'
-import { tuiAgentToAgentKind } from '../../../../shared/agent-status/identity/agent-kind'
-import { isTuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent-config'
 import { isDeepStrictEqual } from 'node:util'
 import { abortSignalReason } from '../../../../shared/concurrency/abort-signal-reason'
 import type { AgentSessionAccountHome } from '../../../../shared/agent-session/lifecycle/accounts/agent-session-account-home'
@@ -8,7 +5,7 @@ import type {
   AgentSessionProcessIdentity,
   AgentSessionRecord
 } from '../../../../shared/agent-session/lifecycle/agent-session-record'
-import '../providers/structured-agent-session-adapter'
+
 import {
   AgentSessionPreSpawnError,
   isAgentSessionPreSpawnError
@@ -16,7 +13,7 @@ import {
 import { rethrowAfterAgentSessionAcquisitionCleanup } from '../termination/structured-agent-session-provider-exit-proof'
 import { journalIdentityFor } from './structured-agent-session-attach'
 import type { AttachFlowInput } from './structured-agent-session-attach-flow'
-import '../startup/structured-agent-session-startup-attempt'
+
 import { mintStructuredAgentSessionStartupAttempt } from '../startup/structured-agent-session-startup-attempt-mint'
 import { noteAgentProcessChat } from '../../../memory/agent-process-registry'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../shared/execution-host/execution-host'
@@ -123,16 +120,6 @@ export async function acquireOwner(
         : {}),
       now: input.now()
     })
-    if (record.lease.claimStatus !== 'live') {
-      recordStructuredChatAgentStart(
-        {
-          agent_kind: isTuiAgent(record.provider) ? tuiAgentToAgentKind(record.provider) : 'other',
-          launch_source: 'unknown',
-          request_kind: record.providerHandleChain.length > 0 ? 'resume' : 'new'
-        },
-        input.telemetryCaller ?? (() => input.callerKey)
-      )
-    }
     return {
       record: proved,
       acquisitionGeneration: acquired.acquisitionGeneration,

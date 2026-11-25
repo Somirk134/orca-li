@@ -5,7 +5,6 @@
  * the user. A finished move's distro is checked for R38 (unregistered or replaced). It never moves
  * anything itself; the driver and its journal own every move.
  */
-import type { WslMovePreview, WslMoveResult } from '../../../shared/wsl-move/wsl-move-driver-types'
 import type { WslMoveUseLocallyResult } from '../../../shared/wsl-move/wsl-moved-project'
 import type { WslMoveOrchestratorPorts } from './orchestration/wsl-move-orchestrator-ports'
 import {
@@ -158,7 +157,7 @@ export class WslMoveOrchestrator {
     const key = wslMoveJournalKey(distro)
     const current = this.records.get(key)
     if (current) {
-      this.commit(key, 'user', applyWslMoveHostAddedByUser(current, this.ports.now()))
+      this.commit(key, applyWslMoveHostAddedByUser(current, this.ports.now()))
     }
   }
 
@@ -170,7 +169,6 @@ export class WslMoveOrchestrator {
     const key = wslMoveJournalKey(distro)
     this.commit(
       key,
-      'user',
       applyWslMoveReleasedByUser(this.recordFor(key, distro), this.ports.now(), cause)
     )
     await this.prune()
@@ -216,7 +214,7 @@ export class WslMoveOrchestrator {
       return { record: current }
     }
     if (action !== 'restore') {
-      this.commit(key, 'user', this.userActionRecord(current, action))
+      this.commit(key, this.userActionRecord(current, action))
       if (action !== 'not-now') {
         // The reply carries the new state; the move itself reports through status events.
         void this.trigger(distro, 'user')
@@ -240,7 +238,7 @@ export class WslMoveOrchestrator {
       this.busy.delete(key)
     }
     if (release.released) {
-      this.commit(key, 'user', this.userActionRecord(current, action))
+      this.commit(key, this.userActionRecord(current, action))
     }
     // A wake that came in during the release runs now, as after any step, without holding the reply.
     void this.replayQueued(key)
@@ -284,29 +282,20 @@ export class WslMoveOrchestrator {
         ports: this.ports,
         record: this.recordFor(key, distro),
         changedUnder: (seen) => this.changedUnder(key, seen),
-        commit: (next, cause) => this.commit(key, trigger, next, cause)
+        commit: (next) => this.commit(key, next)
       },
       distro,
       trigger
     )
   }
 
-  /** Stores, reports and schedules a record; unchanged records cost nothing. */
-  private commit(
-    key: string,
-    trigger: WslMoveOrchestratorTrigger,
-    next: WslMoveOrchestratorRecord,
-    cause?: WslMovePreview | WslMoveResult
-  ): WslMoveOrchestratorRecord {
+  /** Stores and schedules a record; unchanged records cost nothing. */
+  private commit(key: string, next: WslMoveOrchestratorRecord): WslMoveOrchestratorRecord {
     const previous = this.records.get(key)
     if (previous === next || sameWslMoveOrchestratorRecord(previous, next)) {
       return previous ?? next
     }
     this.records.set(key, next)
-    // Every new attempt is reported too, so a backoff series shows each failure.
-    if (previous?.state.kind !== next.state.kind || previous.attempts !== next.attempts) {
-      this.ports.track(trigger, next, cause)
-    }
     this.saveAndPublish()
     this.scheduleFor(key, next)
     return next

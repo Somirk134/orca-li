@@ -33,17 +33,15 @@ export async function createWorktreeWithStartupAgent(
       intent: {
         agent: launch.agent,
         target: { kind: 'create-worktree', create: args },
-        ...(launch.prompt ? { prompt: launch.prompt } : {}),
-        ...(args.startupLaunchSource ? { launchSource: args.startupLaunchSource } : {})
+        ...(launch.prompt ? { prompt: launch.prompt } : {})
       },
       terminalOnly: true,
       promptPolicy: 'legacy-host',
       workspaces: {
-        createWorktree: async ({ legacyPrompt, launchSource }) => {
+        createWorktree: async ({ legacyPrompt }) => {
           created = await runtime.createManagedWorktree({
             ...withoutStartupAgentFields(args),
-            ...legacyStartupFields(launch.agent, legacyPrompt),
-            ...(launchSource ? { startupLaunchSource: launchSource } : {})
+            ...legacyStartupFields(launch.agent, legacyPrompt)
           })
           return {
             worktreeId: created.worktree.id,
@@ -118,7 +116,6 @@ function withoutStartupAgentFields(
     startupPrompt: _prompt,
     startupDraft: _draft,
     startupDraftAgent: _draftAgent,
-    startupLaunchSource: _source,
     ...rest
   } = args
   return rest

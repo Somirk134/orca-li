@@ -6,13 +6,7 @@ import {
   getFeatureTipsAppOpenDecision,
   isCliFeatureTipCompleted
 } from '../../components/feature-tips/feature-tip-startup-gate'
-import {
-  shouldSuppressAutomaticChatUiLaunchTip,
-  trackChatUiFeatureTipExposure,
-  trackChatUiFeatureTipShown,
-  trackCmdJPaletteFeatureTipShown,
-  trackOrcaCliFeatureTipShown
-} from '../../components/feature-tips/feature-tip-telemetry'
+import { shouldSuppressAutomaticChatUiLaunchTip } from '../../components/feature-tips/chat-ui-launch-tip-targeting'
 import { useAppStore } from '../../store/index'
 import { isWebClientLocation } from '../platform/web-client-location'
 import { useBotsEnabled, useHasBot } from '../../lib/bot-catalog'
@@ -147,7 +141,6 @@ export function useOnboardingAndFeatureTips() {
     }
 
     if (featureTipsDecision.tipId === 'chat-ui-here' && chatUiLaunchTipVariant) {
-      trackChatUiFeatureTipExposure(chatUiLaunchTipVariant, settings ?? null)
       if (shouldSuppressAutomaticChatUiLaunchTip(settings ?? null)) {
         // Suppressed profiles leave this launch available for the next pending tip.
         actions.markFeatureTipsSeen(['chat-ui-here'])
@@ -156,13 +149,6 @@ export function useOnboardingAndFeatureTips() {
     }
 
     promptedThisSessionRef.current = true
-    if (featureTipsDecision.tipId === 'orca-cli') {
-      trackOrcaCliFeatureTipShown('app_open')
-    } else if (featureTipsDecision.tipId === 'cmd-j-palette') {
-      trackCmdJPaletteFeatureTipShown('app_open')
-    } else if (featureTipsDecision.tipId === 'chat-ui-here' && chatUiLaunchTipVariant) {
-      trackChatUiFeatureTipShown(chatUiLaunchTipVariant)
-    }
     // Mark seen when shown so a crash before dismissal cannot repeat the tip.
     actions.markFeatureTipsSeen([featureTipsDecision.tipId])
     if (featureTipsDecision.tipId === 'chat-ui-here' && chatUiLaunchTipVariant === 'chat-ui-off') {

@@ -30,7 +30,7 @@ import {
 import { detectRepoLocalMetadata } from '../../repository-icons/repo-icon-autodetect'
 import { prepareLocalWorktreeRootForRepo } from '../../workspaces/creation/worktree-root-preparation'
 import { invalidateAuthorizedRootsCache } from '../worktrees/removal/registered-worktree-roots-cache'
-import { emitRepoAdded } from './repo-added-telemetry'
+
 import { notifyReposChanged } from './repos-changed-notification'
 import { runWithClonePathLock } from './clone-path-lock'
 import { emitCloneProgressFromText } from './repo-clone-progress'
@@ -153,7 +153,6 @@ export function registerRepoCloneHandlers(
           pendingController.signal
         )
         if (reused) {
-          emitRepoAdded('clone_url', true, true)
           return reused
         }
         // Fresh installs may lack the destination used as the clone process cwd.
@@ -282,7 +281,7 @@ export function registerRepoCloneHandlers(
               invalidateAuthorizedRootsCache()
               notifyReposChanged(mainWindow)
               // Folder-to-Git conversion counts as new Git provisioning.
-              emitRepoAdded('clone_url', false, true)
+
               return updated
             }
           }
@@ -291,7 +290,7 @@ export function registerRepoCloneHandlers(
             await prepareLocalWorktreeRootForRepo(store, current)
             invalidateAuthorizedRootsCache()
             notifyReposChanged(mainWindow)
-            emitRepoAdded('clone_url', true, true)
+
             return current
           }
         }
@@ -319,7 +318,7 @@ export function registerRepoCloneHandlers(
         await prepareLocalWorktreeRootForRepo(store, repo)
         invalidateAuthorizedRootsCache()
         notifyReposChanged(mainWindow)
-        emitRepoAdded('clone_url', false, true)
+
         return repo
       } finally {
         const metadata = cloneMetadataRef.current

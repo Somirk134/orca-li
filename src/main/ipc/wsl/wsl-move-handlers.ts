@@ -28,8 +28,6 @@ import { moveProjectsToWslHost } from '../../persistence/moving-wsl-projects/wsl
 import { previewWslMove } from '../../persistence/moving-wsl-projects/execution/wsl-move-driver-preview'
 import type { WslMoveDriverDeps } from '../../persistence/moving-wsl-projects/execution/wsl-move-driver-ports'
 import { listUnfinishedWslMoves } from '../../persistence/moving-wsl-projects/desktop-state/wsl-move-host-automations-rewrite'
-import { runTrackedWslMove } from '../../telemetry/wsl-move-telemetry'
-import { runTrackedWslMoveUndo } from '../../telemetry/wsl-move-undo-telemetry'
 
 import {
   wslHostsAcceptNewWork,
@@ -143,9 +141,7 @@ function registerWslMoveDriverHandlers(
       const parsed = parseWslMoveRequest(request)
       return (
         refuseNewMove(event) ??
-        (parsed && driverDeps
-          ? runTrackedWslMove(driverDeps(), (deps) => moveProjectsToWslHost(deps, parsed))
-          : invalidRequest())
+        (parsed && driverDeps ? moveProjectsToWslHost(driverDeps(), parsed) : invalidRequest())
       )
     }
   )
@@ -199,10 +195,11 @@ function registerWslMoveUseHereHandler(
         'unsavedWorkspaceIds' in request && Array.isArray(request.unsavedWorkspaceIds)
           ? request.unsavedWorkspaceIds.filter((id): id is string => typeof id === 'string')
           : []
-      return runTrackedWslMoveUndo(
-        () => performance.now(),
-        () =>
-          releaseWslMovedProjectHere(getUserDataPath(), ref, unsavedWorkspaceIds, createUndoPorts)
+      return releaseWslMovedProjectHere(
+        getUserDataPath(),
+        ref,
+        unsavedWorkspaceIds,
+        createUndoPorts
       )
     }
   )

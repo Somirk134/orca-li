@@ -1,11 +1,13 @@
 import type { UISlice, UISliceGet, UISliceSet } from './ui-slice-contract'
+import type { FeatureInteractionState } from '../../../../../shared/feature-education/interactions/feature-interactions'
+
 import {
   mergeFeatureInteractionState,
   mergeContextualTourSeenIds
 } from './ui-slice-hydration-values'
 import { getContextualTourProgressionForFeatureInteraction } from './ui-slice-contextual-tour-progression'
 import { getContextualTourStepIndex } from '../../../../../shared/feature-education/contextual-tours/contextual-tours'
-import type { FeatureInteractionState } from '../../../../../shared/feature-education/interactions/feature-interactions'
+
 import { getFeatureTipSeenId } from '../../../../../shared/feature-education/feature-tips'
 
 export function createUiFeatureActions(set: UISliceSet, get: UISliceGet): Partial<UISlice> {
@@ -19,7 +21,7 @@ export function createUiFeatureActions(set: UISliceSet, get: UISliceGet): Partia
         const current = new Set(s.featureTipsSeenIds)
         let changed = false
         for (const id of ids) {
-          for (const seenId of [id, getFeatureTipSeenId(id, s.settings?.telemetry)]) {
+          for (const seenId of [id, getFeatureTipSeenId(id, s.settings?.featureEducation)]) {
             if (!current.has(seenId)) {
               current.add(seenId)
               changed = true
@@ -50,8 +52,7 @@ export function createUiFeatureActions(set: UISliceSet, get: UISliceGet): Partia
         const next: FeatureInteractionState = {
           ...s.featureInteractions,
           [id]: {
-            firstInteractedAt: existing?.firstInteractedAt ?? Date.now(),
-            interactionCount: (existing?.interactionCount ?? 0) + 1
+            firstInteractedAt: existing?.firstInteractedAt ?? Date.now()
           }
         }
         if (typeof window !== 'undefined') {

@@ -17,7 +17,7 @@ import type {
 import type { ExecutionHostId } from '../../../../shared/execution-host/execution-host'
 import type { StartupCommandDelivery } from '../../../../shared/agent-launch/startup/codex-startup-delivery'
 import type { SessionOptionValue } from '../../../../shared/native-chat/input/native-chat-session-options'
-import type { AgentStartedTelemetry } from '../../lib/workspace/creation/worktree-startup-payload'
+
 import type {
   NativeChatLaunchDraft,
   NativeChatLaunchPrompt
@@ -76,6 +76,7 @@ export type TerminalState = {
       resumeSource?: SavedResumeStartupSource
       launchToken?: string
       launchAgent?: TuiAgent
+      resumedFromSidebar?: true
       trustWorktreeId?: string
       /** The agent launch the pane's own spawn starts, instead of `command`. */
       agentLaunch?: AgentPaneLaunchRequest
@@ -88,7 +89,6 @@ export type TerminalState = {
         prompt: string
       }
       showSessionRestoredBanner?: boolean
-      telemetry?: AgentStartedTelemetry
     }
   >
   pendingInitialCwdByTabId: Record<string, string>

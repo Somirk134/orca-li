@@ -45,7 +45,7 @@ export function BrowserAnnotationSendMenuContent({
         worktreeId={worktreeId}
         groupId={groupId}
         prompt={prompt}
-        // Keep annotation delivery and telemetry stable when shared menu defaults change.
+        // Keep annotation delivery stable when shared menu defaults change.
         promptDelivery="submit-after-ready"
         launchSource="notes_send"
         onPromptDelivered={onPromptDelivered}

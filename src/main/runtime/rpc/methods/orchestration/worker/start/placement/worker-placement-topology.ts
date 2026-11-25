@@ -72,7 +72,6 @@ export async function createExistingWorktreeWorkerTerminal(args: {
   const terminal = await args.runtime.createTerminal(`id:${args.worktreeId}`, {
     // Resolve ids through agent config; cursor alone opens the desktop app, its CLI is cursor-agent.
     startupAgent: args.agent,
-    launchSource: 'orchestration',
     suppressStartupUpdatePrompt: true,
     ...(args.launchPreferences ? { launchPreferences: args.launchPreferences } : {}),
     title: `worker-${args.taskId}`,

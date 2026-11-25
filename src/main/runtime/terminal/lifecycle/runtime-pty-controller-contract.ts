@@ -90,7 +90,6 @@ export type RuntimePtyController = {
     envToDelete?: string[]
     resumeProviderSession?: AgentProviderSessionMetadata
     resumeOrigin?: 'saved'
-    telemetry?: WorktreeStartupLaunch['telemetry']
     connectionId?: string | null
     worktreeId?: string
     preAllocatedHandle?: string

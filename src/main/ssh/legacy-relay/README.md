@@ -1,6 +1,6 @@
 # Legacy relay bridge
 
-`COMPAT(legacy-relay-bridge)` · revisit **2027-01-15**, decided by telemetry.
+`COMPAT(legacy-relay-bridge)` · revisit **2027-01-15**.
 
 Orca 1.4.224 kept SSH terminals alive inside a `relay.js --detached` process on the host.
 1.4.225 runs every SSH host on orcad and has no relay client, so this folder keeps those
@@ -33,6 +33,5 @@ nobody is prompted.
 `legacy-relay-bridge-api.ts`, and the renderer's `pty-input-recovery.ts` and
 `deferred-session-attach.ts`.
 
-**Removal** Watch `ssh_host_server_legacy_relay_bridge` (`connected` with a `terminals` bucket,
-and `terminal_exited`). Once `connected` rows stop, delete this folder, every
-`COMPAT(legacy-relay-bridge)` seam and the `bridged` verdict.
+**Removal** Confirm that retained SSH targets have no legacy relay leases before deleting this
+folder, every `COMPAT(legacy-relay-bridge)` seam and the `bridged` verdict.

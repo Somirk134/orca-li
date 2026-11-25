@@ -1,4 +1,3 @@
-// Share the main/telemetry discriminator without importing main; telemetry’s compile-time guard keeps both enums aligned.
 export type ShellHydrationFailureReason =
   | 'none'
   | 'no_shell'

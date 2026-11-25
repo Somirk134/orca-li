@@ -1,7 +1,6 @@
-import { LEGACY_JOURNAL_RETIREMENT_REASONS } from '../../../shared/telemetry/schemas/telemetry-legacy-journal-retirement-schema'
+import { LEGACY_JOURNAL_RETIREMENT_REASONS } from './journal-legacy-retirement-outcome-schema'
 import { isSqliteCorruption } from '../../sqlite/sqlite-read-failure'
 
-/** Shared with telemetry, which reports a refusal by this reason alone. */
 export const LEGACY_SOURCE_REFUSALS = LEGACY_JOURNAL_RETIREMENT_REASONS
 export type LegacySourceRefusalReason = (typeof LEGACY_SOURCE_REFUSALS)[number]
 

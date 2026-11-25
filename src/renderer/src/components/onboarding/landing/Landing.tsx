@@ -68,7 +68,7 @@ function GitHubStarButton({
       return
     }
     setState('starred')
-    const ok = await window.api.gh.starOrca('landing')
+    const ok = await window.api.gh.starOrca()
     if (!ok) {
       if (mountedRef.current) {
         setState('web-fallback')
@@ -275,7 +275,7 @@ export default function Landing(): React.JSX.Element {
 
             <button
               className={LANDING_ACTION_BUTTON_CLASS}
-              onClick={() => openModal('new-workspace-composer', { telemetrySource: 'unknown' })}
+              onClick={() => openModal('new-workspace-composer', { creationSource: 'unknown' })}
             >
               <GitBranchPlus className="size-3.5" />
               {createActionLabel}

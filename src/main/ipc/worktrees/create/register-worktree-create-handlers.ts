@@ -12,15 +12,11 @@ import {
   addWorktreeCreatePhaseAttributes,
   withWorktreeSpan
 } from '../../../observability/instrumentation'
-import { workspaceSourceSchema } from '../../../../shared/telemetry/schemas/telemetry-property-schemas'
-import type { WorkspaceSource } from '../../../../shared/workspace/creation/workspace-source'
 
 import { isFolderRepo } from '../../../../shared/repository/repo-kind'
 import { createLocalWorktree, notifyWorktreesChanged } from '../worktree-remote'
 import { SshHostNotServedError } from '../../../providers/ssh-host-not-served-error'
-import { track } from '../../../telemetry/client'
-import { classifyWorkspaceCreateError } from '../creation/workspace-create-error-classifier'
-import { getCohortAtEmit } from '../../../telemetry/cohort-classifier'
+
 import { adoptProvisionedRootSshCheckout } from '../../../workspaces/catalog/provisioned-root-ssh-adoption'
 import { normalizeLinkedWorkItemFields } from '../ipc-context-schemas'
 import { createFolderWorkspace } from './folder-workspace-creation'
@@ -29,10 +25,10 @@ import { requireWorktreeCreateRoute } from '../../../workspaces/creation/worktre
 import { getRepoExecutionHostId } from '../../../../shared/execution-host/execution-host'
 import { workspaceLifecycleKey } from '../../../runtime/workspaces/lifecycle/workspace-lifecycle-commands'
 import type { WorktreeIpcContext } from '../worktree-ipc-context'
-import { beginWorkspaceCreateTelemetry } from '../../../workspaces/creation/workspace-create-telemetry'
 import { assertWslMoveRepoWritable } from '../../../persistence/moving-wsl-projects/quiescence/wsl-move-scope-guard'
 import { applyWorkspaceCreatePluginHook } from '../../../plugins/hooks/workspace-create-plugin-hook'
 import { withProjectWorktreeCreate } from '../../../workspaces/creation/worktree-create-in-flight'
+import { createWorktreeCreateTimingRecorder } from '../../../workspaces/creation/worktree-create-timing'
 import { createdWorktreeLifecycleIdentity } from '../../../runtime/workspaces/lifecycle/worktree-lifecycle-event'
 
 export function registerWorktreeCreateHandlers(context: WorktreeIpcContext): void {
@@ -53,21 +49,13 @@ export function registerWorktreeCreateHandlers(context: WorktreeIpcContext): voi
           const createArgs = await applyWorkspaceCreatePluginHook(args, repo)
 
           let result: CreateWorktreeResult
-          // Keep failure telemetry in the handler so rejected creates retain their stage.
-          const telemetry = beginWorkspaceCreateTelemetry({
-            source: args.telemetrySource,
-            entryPoint: 'app',
-            repoPath: repo.path,
-            fromExistingBranch: typeof args.baseBranch === 'string' && args.baseBranch.length > 0,
-            isFolder: isFolderRepo(repo)
-          })
+          const timing = createWorktreeCreateTimingRecorder()
           const creation = runtime.workspaceLifecycle?.openCreate({
             creationId: args.creationId,
             repoId: repo.id,
             keyOf: (worktreeId) => workspaceLifecycleKey(getRepoExecutionHostId(repo), worktreeId)
           })
           try {
-            // Track operational failures; malformed IPC rejected above is outside the creation funnel.
             if (isFolderRepo(repo)) {
               // Folder creation registers metadata; its setup prep checks ownership itself.
               result = await createFolderWorkspace(createArgs, repo, store)
@@ -75,8 +63,7 @@ export function registerWorktreeCreateHandlers(context: WorktreeIpcContext): voi
               // Resolve executionHostId-only SSH ownership before any local Git operation.
               const createRoute = requireWorktreeCreateRoute(repo)
               if (createRoute.kind === 'ssh') {
-                // Record ownership before refusal so failure telemetry retains its host.
-                telemetry.timing.recordExecutionHost('ssh')
+                timing.recordExecutionHost('ssh')
                 throw new SshHostNotServedError(createRoute.connectionId)
               }
               result = await createLocalWorktree(
@@ -85,21 +72,16 @@ export function registerWorktreeCreateHandlers(context: WorktreeIpcContext): voi
                 store,
                 mainWindow,
                 runtime,
-                telemetry.timing,
+                timing,
                 creation?.named
               )
             }
-          } catch (error) {
-            telemetry.failed(error)
-            throw error
           } finally {
             creation?.close()
           }
           if (result.timing) {
             addWorktreeCreatePhaseAttributes(span, result.timing)
           }
-
-          telemetry.succeeded(result.timing)
 
           if (isFolderRepo(repo)) {
             notifyWorktreesChanged(mainWindow, repo.id)
@@ -139,30 +121,14 @@ export function registerWorktreeCreateHandlers(context: WorktreeIpcContext): voi
           throw new Error('Provisioned-root repository ownership is missing or ambiguous.')
         }
         assertWslMoveRepoWritable(store, repo)
-        const sourceParse = workspaceSourceSchema.safeParse(args.telemetrySource)
-        const source: WorkspaceSource = sourceParse.success ? sourceParse.data : 'unknown'
-        let result: CreateWorktreeResult
-        try {
-          result = await adoptProvisionedRootSshCheckout({
-            userDataPath: app.getPath('userData'),
-            request: args,
-            repo,
-            store,
-            isRepoCurrent: () => isCapturedRepoCurrent(store, repo, args.executionHostId)
-          })
-        } catch (error) {
-          track('workspace_create_failed', {
-            source,
-            error_class: classifyWorkspaceCreateError(error),
-            ...getCohortAtEmit()
-          })
-          throw error
-        }
-        track('workspace_created', {
-          source,
-          from_existing_branch: false,
-          ...getCohortAtEmit()
+        const result = await adoptProvisionedRootSshCheckout({
+          userDataPath: app.getPath('userData'),
+          request: args,
+          repo,
+          store,
+          isRepoCurrent: () => isCapturedRepoCurrent(store, repo, args.executionHostId)
         })
+
         notifyWorktreesChanged(mainWindow, repo.id)
         options?.onWorktreeLifecycle?.({
           kind: 'created',

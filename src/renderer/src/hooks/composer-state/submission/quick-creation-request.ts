@@ -1,4 +1,4 @@
-import type { AgentStartedTelemetry } from '@/lib/workspace/creation/worktree-startup-payload'
+import type { LaunchSource } from '../../../../../shared/agent-launch/launch-source'
 import type { WorktreeCreationRequest } from '@/lib/workspace/creation/pending-worktree-creation'
 import type { AgentStartupPlan } from '../../../../../shared/agent-launch/startup/tui-agent-startup'
 import type { LinkedWorkItemSummary } from '@/lib/workspace/creation/new-workspace'
@@ -27,7 +27,7 @@ export type QuickCreationRequestInput = {
   setupDecision: SetupDecision
   sparseDirectories: string[] | null
   sparsePresetId: string | null
-  telemetrySource: WorktreeCreationRequest['telemetrySource']
+  creationSource: WorktreeCreationRequest['creationSource']
   linkedIssue: number | null
   linkedPR: number | null
   pushTarget: GitPushTarget | undefined
@@ -55,7 +55,7 @@ export type QuickCreationRequestInput = {
   quickPrompt: string
   launchDraftPrompt: string | null | undefined
   promptDelivery: 'draft' | 'auto-submit'
-  quickTelemetry: AgentStartedTelemetry | null
+  quickLaunchSource: LaunchSource | null
   suppressTerminalFocusOnCompletion: boolean
   setupOnly: boolean
 }
@@ -96,7 +96,7 @@ export function buildQuickCreationRequest(
           }
         }
       : {}),
-    ...(input.telemetrySource ? { telemetrySource: input.telemetrySource } : {}),
+    ...(input.creationSource ? { creationSource: input.creationSource } : {}),
     ...(input.linkedIssue != null ? { linkedIssue: input.linkedIssue } : {}),
     ...(input.linkedPR != null ? { linkedPR: input.linkedPR } : {}),
     ...(input.pushTarget ? { pushTarget: input.pushTarget } : {}),
@@ -131,7 +131,7 @@ export function buildQuickCreationRequest(
     quickPrompt: input.quickPrompt,
     ...(input.launchDraftPrompt ? { launchDraftPrompt: input.launchDraftPrompt } : {}),
     promptDelivery: input.promptDelivery,
-    quickTelemetry: input.quickTelemetry,
+    quickLaunchSource: input.quickLaunchSource,
     ...(input.suppressTerminalFocusOnCompletion ? { suppressTerminalFocusOnCompletion: true } : {}),
     ...(input.agent === null ? { setupOnly: input.setupOnly } : {})
   }

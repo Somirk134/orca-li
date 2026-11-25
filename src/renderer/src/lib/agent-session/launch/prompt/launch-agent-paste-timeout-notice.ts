@@ -1,9 +1,10 @@
+import type { TuiAgent } from '../../../../../../shared/agent-launch/catalog/tui-agent'
+
+/** Report otherwise-silent lost launch text; wasNotified lets deferred callers suppress duplicate toasts. */
 import { toast } from 'sonner'
 import { useAppStore } from '@/store/index'
-import { track } from '@/diagnostics/telemetry/telemetry'
-import { tuiAgentToAgentKind } from '../../../../../../shared/agent-status/identity/agent-kind'
+
 import { translate } from '@/i18n/i18n'
-import type { TuiAgent } from '../../../../../../shared/agent-launch/catalog/tui-agent'
 
 /** Report otherwise-silent lost launch text; wasNotified lets deferred callers suppress duplicate toasts. */
 export function createPasteReadinessTimeoutNotice(args: {
@@ -23,7 +24,7 @@ export function createPasteReadinessTimeoutNotice(args: {
     wasNotified: () => notified,
     // Why: no worktree-switch suppression; the toast's Copy action holds the only copy of the prompt.
     onAgentExited: (prompt) => {
-      notifyAgentExitedBeforeLaunchPrompt(args.agent, prompt)
+      notifyAgentExitedBeforeLaunchPrompt(prompt)
       notified = true
     },
     onTimeout: () => {
@@ -49,16 +50,12 @@ export function createPasteReadinessTimeoutNotice(args: {
         args.droppedText ? copyDroppedTextAction(args.droppedText) : undefined
       )
       notified = true
-      track('agent_error', {
-        error_class: 'paste_readiness_timeout',
-        agent_kind: tuiAgentToAgentKind(args.agent)
-      })
     }
   }
 }
 
 /** A shell replaced the agent before its launch prompt was sent; the toast offers the prompt back. */
-export function notifyAgentExitedBeforeLaunchPrompt(agent: TuiAgent, prompt: string): void {
+export function notifyAgentExitedBeforeLaunchPrompt(prompt: string): void {
   toast.message(
     translate(
       'auto.lib.launch.agent.in.new.tab.agentExited',
@@ -66,10 +63,6 @@ export function notifyAgentExitedBeforeLaunchPrompt(agent: TuiAgent, prompt: str
     ),
     copyDroppedTextAction(prompt)
   )
-  track('agent_error', {
-    error_class: 'paste_agent_exited',
-    agent_kind: tuiAgentToAgentKind(agent)
-  })
 }
 
 function copyDroppedTextAction(text: string): { action: { label: string; onClick: () => void } } {

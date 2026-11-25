@@ -1,6 +1,6 @@
 import { defineStreamingMethod } from '../../../core'
 import { sendingTextAppends } from '../../../../../../shared/agent-session/view/live-read/agent-session-text-append'
-import { recordMobileViewOpened } from '../../../../../telemetry/mobile-client-telemetry'
+
 import { clientRequestsCommands } from '../structured-agent-session-policy'
 import { clientReadsCurrentRequests } from '../conversation/structured-agent-session-current-requests'
 import { clientSupportsSnapshotCatchUp } from '../history/structured-agent-session-history-capability'
@@ -69,12 +69,6 @@ export const STRUCTURED_AGENT_SESSION_SUBSCRIBE_METHOD = defineStreamingMethod({
     })
     if (stream.isClosed()) {
       dispose()
-      return
     }
-    recordMobileViewOpened(ctx, {
-      surface: 'chat',
-      viewKey: `agentSession:${params.sessionId}`,
-      agent: () => host.sessionAgent(params.sessionId)
-    })
   }
 })

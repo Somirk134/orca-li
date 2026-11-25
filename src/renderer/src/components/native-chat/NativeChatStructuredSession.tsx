@@ -228,7 +228,6 @@ export function NativeChatStructuredSession(props: Omit<NativeChatStructuredView
   const continuation = useNativeChatInterruptedContinuation({
     ...controller,
     target: props.target,
-    agent: props.agent,
     sessionId: props.sessionId,
     isWorking: controller.isWorking || hostHeld,
     reportComposerError,

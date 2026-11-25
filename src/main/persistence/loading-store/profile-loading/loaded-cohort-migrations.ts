@@ -1,4 +1,3 @@
-import { randomUUID } from 'node:crypto'
 import type { PersistedState } from '../../../../shared/orca-profiles/persisted-state-types'
 import {
   parseChatUiLaunchTipAudience,
@@ -16,7 +15,7 @@ export class LoadedCohortMigrationOperations {
 
   /** Freezes each rollout's new-or-existing cohort on first load, before a save makes a fresh install look existing. */
   migrateCohortSeeds(state: PersistedState, fileExistedOnLoad: boolean): PersistedState {
-    const existingProfile = fileExistedOnLoad && !isTelemetryOnlyProfile(state)
+    const existingProfile = fileExistedOnLoad && !isUninitializedProfile(state)
     for (const key of [
       'tabSwitchKeybindingSeed',
       'searchKeybindingSeed',
@@ -114,7 +113,7 @@ export class LoadedCohortMigrationOperations {
 
   /** New cards are the default for new profiles; profiles saved before without a choice keep Classic. */
   seedWorktreeCardStyle(state: PersistedState, savedProfile: unknown): PersistedState {
-    if (!isRecord(savedProfile) || isTelemetryOnlyProfile(savedProfile)) {
+    if (!isRecord(savedProfile) || isUninitializedProfile(savedProfile)) {
       // Why: a new profile starts on the new cards, so there is nothing to try or announce.
       this.runtime.loadNeedsSave = true
       return {
@@ -132,7 +131,7 @@ export class LoadedCohortMigrationOperations {
 
   /** App rail defaults on for new profiles; profiles saved before without a choice keep it off. */
   keepAppRailOffForExistingProfiles(state: PersistedState, savedProfile: unknown): PersistedState {
-    if (!isRecord(savedProfile) || isTelemetryOnlyProfile(savedProfile)) {
+    if (!isRecord(savedProfile) || isUninitializedProfile(savedProfile)) {
       return state
     }
     const saved = isRecord(savedProfile.settings) ? savedProfile.settings : undefined
@@ -142,91 +141,17 @@ export class LoadedCohortMigrationOperations {
     this.runtime.loadNeedsSave = true
     return { ...state, settings: { ...state.settings, experimentalAppRail: false } }
   }
-
-  migrateTelemetry(state: PersistedState, fileExistedOnLoad: boolean): PersistedState {
-    return this.seedMilestoneInstallCohort(
-      this.migrateTelemetryIdentity(state, fileExistedOnLoad),
-      fileExistedOnLoad
-    )
-  }
-
-  /** Freeze once so upgraded profiles' first post-release interaction is never counted as activation. */
-  private seedMilestoneInstallCohort(
-    state: PersistedState,
-    fileExistedOnLoad: boolean
-  ): PersistedState {
-    const telemetry = state.settings?.telemetry
-    if (!telemetry || telemetry.protectedMilestones?.installCohort !== undefined) {
-      return state
-    }
-    this.runtime.loadNeedsSave = true
-    return {
-      ...state,
-      settings: {
-        ...state.settings,
-        telemetry: {
-          ...telemetry,
-          protectedMilestones: {
-            ...telemetry.protectedMilestones,
-            installCohort: fileExistedOnLoad ? 'existing' : 'fresh'
-          }
-        }
-      }
-    }
-  }
-
-  private migrateTelemetryIdentity(
-    state: PersistedState,
-    fileExistedOnLoad: boolean
-  ): PersistedState {
-    const existing = state.settings?.telemetry
-    // Partial telemetry blocks still require migration unless all invariants hold.
-    if (
-      typeof existing?.existedBeforeTelemetryRelease === 'boolean' &&
-      typeof existing.installId === 'string' &&
-      existing.installId.length > 0 &&
-      (existing.optedIn === true || existing.optedIn === false || existing.optedIn === null)
-    ) {
-      return state
-    }
-    const resolvedExistedBefore =
-      typeof existing?.existedBeforeTelemetryRelease === 'boolean'
-        ? existing.existedBeforeTelemetryRelease
-        : fileExistedOnLoad
-    this.runtime.loadNeedsSave = true
-    return {
-      ...state,
-      settings: {
-        ...state.settings,
-        telemetry: {
-          ...existing,
-          existedBeforeTelemetryRelease: resolvedExistedBefore,
-          // Preserve explicit true, false and null; only absence uses the cohort default.
-          optedIn:
-            existing?.optedIn === true || existing?.optedIn === false || existing?.optedIn === null
-              ? existing.optedIn
-              : resolvedExistedBefore
-                ? null
-                : true,
-          installId:
-            typeof existing?.installId === 'string' && existing.installId.length > 0
-              ? existing.installId
-              : randomUUID()
-        }
-      }
-    }
-  }
 }
 
-/** Secondary profiles start with only the install's telemetry consent, before their first load. */
-function isTelemetryOnlyProfile(profile: unknown): boolean {
+/** Older secondary profiles could contain only the retired tracking settings. */
+function isUninitializedProfile(profile: unknown): boolean {
   const settings = isRecord(profile) ? profile.settings : undefined
   return (
     isRecord(profile) &&
     Object.keys(profile).length === 1 &&
     isRecord(settings) &&
-    Object.keys(settings).length === 1 &&
-    isRecord(settings.telemetry)
+    (Object.keys(settings).length === 0 ||
+      (Object.keys(settings).length === 1 && isRecord(settings.telemetry)))
   )
 }
 

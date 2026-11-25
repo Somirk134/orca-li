@@ -34,7 +34,6 @@ function withPlannedLaunch(
     launchConfig: _config,
     launchAgent: _agent,
     startupCommandDelivery: _delivery,
-    telemetry: _telemetry,
     ...pane
   } = args
   const launchToken = agentLaunchTokenFor(
@@ -63,8 +62,7 @@ function withPlannedLaunch(
       ? { startupCommandDelivery: args.startupCommandDelivery }
       : planned.startupCommandDelivery
         ? { startupCommandDelivery: planned.startupCommandDelivery }
-        : {}),
-    ...(planned.telemetry ? { telemetry: planned.telemetry } : {})
+        : {})
   }
 }
 

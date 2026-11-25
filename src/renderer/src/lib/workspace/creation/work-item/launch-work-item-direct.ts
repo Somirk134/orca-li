@@ -37,7 +37,7 @@ export async function launchWorkItemDirect(
   args: LaunchWorkItemDirectArgs
 ): Promise<DirectWorkItemLaunchResult> {
   const { item, repoId, openModalFallback, baseBranch } = args
-  const { telemetrySource, launchSource, agentOverride } = args
+  const { creationSource, launchSource, agentOverride } = args
   args = captureDirectWorkItemLaunchArgs(args)
   let agentArgs = args.agentArgs
   let creationAccepted = false
@@ -169,7 +169,7 @@ export async function launchWorkItemDirect(
       resolvedBaseBranch,
       confirmedSetup.setupDecision,
       undefined,
-      telemetrySource,
+      creationSource,
       workspaceIntentName?.displayName ?? item.title,
       itemType === 'issue' && itemNumber ? itemNumber : undefined,
       itemType === 'pr' && itemNumber ? itemNumber : undefined,
@@ -247,7 +247,7 @@ export async function launchWorkItemDirect(
         defaultTabs: result.defaultTabs,
         ...(launchPreparation.structuredLaunch
           ? { providesInitialSurface: true }
-          : buildDirectWorkItemStartupOpts(effectiveAgent, startupPlan, launchSource, {
+          : buildDirectWorkItemStartupOpts(effectiveAgent, startupPlan, {
               ...launchPreparation.freshLaunchInputs,
               prompt: draftContent,
               promptDelivery,

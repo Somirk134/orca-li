@@ -15,8 +15,6 @@ import {
   ORCHESTRATION_SETUP_DISMISSED_STORAGE_KEY,
   notifyOrchestrationSetupStateChanged
 } from '@/components/orchestration/setup/orchestration-setup-state'
-import type { EventProps } from '../../../../shared/telemetry/telemetry-event-classification'
-import type { BundledSkillInstallState } from '@/hooks/skills/installation/use-bundled-skill-install'
 
 export type OnboardingFeatureSetupId =
   | 'browserUse'
@@ -45,16 +43,6 @@ const FEATURE_SKILL_NAMES: Record<OnboardingFeatureSetupId, string> = {
   computerUse: COMPUTER_USE_SKILL_NAME,
   orchestration: ORCHESTRATION_SKILL_NAME,
   linearTickets: ORCA_LINEAR_SKILL_NAME
-}
-
-const FEATURE_TELEMETRY_IDS: Record<
-  OnboardingFeatureSetupId,
-  EventProps<'onboarding_feature_setup_toggled'>['feature']
-> = {
-  browserUse: 'browser_use',
-  computerUse: 'computer_use',
-  orchestration: 'orchestration',
-  linearTickets: 'linear_tickets'
 }
 
 export type OnboardingFeatureSetupWarning = {
@@ -94,66 +82,6 @@ export function onboardingFeatureSetupSkillNames(
   selection: OnboardingFeatureSetupSelection
 ): string[] {
   return selectedOnboardingFeatureSetupIds(selection).map((id) => FEATURE_SKILL_NAMES[id])
-}
-
-export function onboardingFeatureSetupTelemetryFeature(
-  id: OnboardingFeatureSetupId
-): EventProps<'onboarding_feature_setup_toggled'>['feature'] {
-  return FEATURE_TELEMETRY_IDS[id]
-}
-
-// Why: Linear ticket setup is a recommended add-on, not onboarding progress.
-const ONBOARDING_PROGRESS_FEATURE_SETUP_IDS: readonly OnboardingFeatureSetupId[] = [
-  'browserUse',
-  'computerUse',
-  'orchestration'
-]
-
-export function onboardingFeatureSetupTelemetrySelection(
-  selection: OnboardingFeatureSetupSelection
-): EventProps<'onboarding_feature_setup_terminal_opened'> {
-  return {
-    browser_use: selection.browserUse,
-    computer_use: selection.computerUse,
-    linear_tickets: selection.linearTickets,
-    orchestration: selection.orchestration,
-    selected_count: ONBOARDING_PROGRESS_FEATURE_SETUP_IDS.filter((id) => selection[id]).length
-  }
-}
-
-const SKILL_INSTALL_TELEMETRY_RESULT: Record<
-  BundledSkillInstallState['kind'],
-  EventProps<'onboarding_feature_setup_run'>['skill_install_result'] | null
-> = {
-  idle: null,
-  installing: null,
-  done: 'installed',
-  unsupported: 'update_server',
-  failed: 'failed'
-}
-
-/** Null until the install settles; nothing identifying leaves the machine. */
-export function onboardingFeatureSetupRunTelemetry(
-  selection: OnboardingFeatureSetupSelection,
-  result: OnboardingFeatureSetupResult,
-  install: BundledSkillInstallState
-): EventProps<'onboarding_feature_setup_run'> | null {
-  const installResult =
-    install.kind === 'done' && !install.summary.ok
-      ? 'needs_attention'
-      : install.kind === 'unsupported' && install.reason === 'connect-host'
-        ? 'connect_host'
-        : SKILL_INSTALL_TELEMETRY_RESULT[install.kind]
-  if (!installResult) {
-    return null
-  }
-  return {
-    ...onboardingFeatureSetupTelemetrySelection(selection),
-    cli_touched: false,
-    skill_install_result: installResult,
-    computer_use_permissions_opened: result.computerUsePermissionsOpened,
-    warning_count: result.warnings.length
-  }
 }
 
 export function createOnboardingFeatureSetupDeps(): OnboardingFeatureSetupDeps {

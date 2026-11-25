@@ -2,37 +2,29 @@ import { parsePtyStartupIngressIntent } from '../../../../shared/terminal/pty/in
 import { normalizeColorQueryReplyColors } from '../../../../shared/terminal/pty/ingress/pty-owner-color-query-colors'
 import { recognizeAgentLaunchCommand } from '../../../../shared/agent-launch/startup/agent-command-line-intent'
 import { isTuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent-config'
-import { agentKindSchema } from '../../../../shared/telemetry/schemas/telemetry-property-schemas'
 import type { SleepingAgentLaunchConfig } from '../../../../shared/agent-session/lifecycle/agent-session-resume'
 
 function isAgentLaunch(args: {
   launchAgent?: unknown
-  telemetry?: { agent_kind?: unknown } | undefined
+
   command?: string
   launchConfig?: SleepingAgentLaunchConfig
 }): boolean {
   if (isTuiAgent(args.launchAgent)) {
     return true
   }
-  const agentKindParse =
-    args.telemetry?.agent_kind !== undefined
-      ? agentKindSchema.safeParse(args.telemetry.agent_kind)
-      : null
-  if (agentKindParse?.success && agentKindParse.data !== 'other') {
-    return true
-  }
   const command = args.launchConfig?.agentCommand?.trim() || args.command?.trim() || ''
   return recognizeAgentLaunchCommand(command) !== null
 }
 
-// jcode queries before TUI input is ready; suppress cooked replies via agent, telemetry kind or quick-launch command.
+// jcode queries before TUI input is ready; suppress cooked replies for jcode launches.
 export function agentSkipsStartupOscColorQueryReplies(args: {
   launchAgent?: unknown
-  telemetry?: { agent_kind?: unknown } | undefined
+
   command?: string
   launchConfig?: SleepingAgentLaunchConfig
 }): boolean {
-  if (args.launchAgent === 'jcode' || args.telemetry?.agent_kind === 'jcode') {
+  if (args.launchAgent === 'jcode') {
     return true
   }
   const command = args.launchConfig?.agentCommand?.trim() || args.command?.trim() || ''
@@ -41,7 +33,7 @@ export function agentSkipsStartupOscColorQueryReplies(args: {
 
 export function getStartupTerminalIngressIntent(args: {
   launchAgent?: unknown
-  telemetry?: { agent_kind?: unknown } | undefined
+
   command?: string
   launchConfig?: SleepingAgentLaunchConfig
   terminalColorQueryReplies?: unknown

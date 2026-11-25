@@ -37,6 +37,6 @@ export function openHeaderCreateComposer(repo: Repo, { pinHost }: { pinHost: boo
   openModal('new-workspace-composer', {
     initialRepoId: repo.id,
     ...(pinHost ? getHeaderCreateWorkspaceTarget(repo, repos, projectHostSetups) : {}),
-    telemetrySource: 'sidebar'
+    creationSource: 'sidebar'
   })
 }

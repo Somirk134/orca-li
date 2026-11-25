@@ -82,7 +82,7 @@ export function useFloatingWorkspacePanel() {
   const setOpenWithFocus = useCallback(
     (nextOpen: SetStateAction<boolean>): void => {
       const resolvedOpen = typeof nextOpen === 'function' ? nextOpen(open) : nextOpen
-      // Telemetry updates Zustand; keep it outside the updater to avoid render-phase writes.
+
       if (resolvedOpen && !open) {
         tourInteractionSnapshotRef.current = createFloatingWorkspaceTourInteractionSnapshot(
           useAppStore.getState()

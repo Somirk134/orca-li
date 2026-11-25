@@ -1,21 +1,19 @@
+import type { NativeChatComposerInput } from '../editor/native-chat-composer-input'
+import type { Dispatch, RefObject, SetStateAction } from 'react'
+import type { AgentType } from '../../../../../../shared/agent-status/contracts/agent-status-types'
+import type {
+  NativeChatSendClassification,
+  NativeChatSessionSkill,
+  SlashCommandSuggestion
+} from '../../../../../../shared/native-chat/input/commands/native-chat-slash-commands'
+import type { NativeChatPickerItem } from '../../../../../../shared/native-chat/input/composer/native-chat-picker-items'
 import { useNativeChatPickerContext } from './use-native-chat-picker-context'
 import {
   applyNativeChatMention as applyMention,
-  writeNativeChatComposerText,
-  type NativeChatComposerInput
+  writeNativeChatComposerText
 } from '../editor/native-chat-composer-input'
-import {
-  useCallback,
-  useEffect,
-  useId,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  type Dispatch,
-  type RefObject,
-  type SetStateAction
-} from 'react'
-import type { AgentType } from '../../../../../../shared/agent-status/contracts/agent-status-types'
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef } from 'react'
+
 import { getNativeChatAgentProfile } from '../../../../../../shared/native-chat/input/commands/native-chat-agent-profiles'
 
 import {
@@ -25,19 +23,13 @@ import {
   type ComposerAutocomplete
 } from '../../../../../../shared/native-chat/input/composer/native-chat-composer-autocomplete'
 import { applyPickerSuggestion } from '../../../../../../shared/native-chat/input/composer/native-chat-picker-triggers'
-import {
-  classifyNativeChatSend,
-  type NativeChatSendClassification,
-  type NativeChatSessionSkill,
-  type SlashCommandSuggestion
-} from '../../../../../../shared/native-chat/input/commands/native-chat-slash-commands'
-import type { NativeChatPickerItem } from '../../../../../../shared/native-chat/input/composer/native-chat-picker-items'
+import { classifyNativeChatSend } from '../../../../../../shared/native-chat/input/commands/native-chat-slash-commands'
+
 import { nativeChatPickerCommands } from '../../../../../../shared/native-chat/input/commands/native-chat-skill-visibility'
 import { useNativeChatSkills } from './use-native-chat-skills'
 import { useNativeChatPreferredSuggestion } from './use-native-chat-preferred-suggestion'
 import { useNativeChatPickerDismissal } from './use-native-chat-picker-dismissal'
 import { nativeChatFileMentionToken } from './native-chat-file-mention-token'
-import { emitNativeChatPickerItemAccepted } from '@/components/native-chat/telemetry/native-chat-telemetry'
 
 export type NativeChatPickerState = {
   autocomplete: ComposerAutocomplete
@@ -229,9 +221,8 @@ export function useNativeChatPickerState(args: {
       }
       commitCompletion(result)
       skillOriginRef.current = item.kind === 'skill' ? result.insertedToken : null
-      emitNativeChatPickerItemAccepted({ agent, itemKind: item.kind })
     },
-    [agent, autocomplete, commitCompletion, liveDraft, textareaRef]
+    [autocomplete, commitCompletion, liveDraft, textareaRef]
   )
 
   const completeMention = useCallback(

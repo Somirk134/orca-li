@@ -180,7 +180,7 @@ export function useWorktreeContextMenuCommands(args: {
       initialRepoId: repo.id,
       initialWorkspaceTarget: getRepoWorkspaceCreationTargetHint(repo, state.projectHostSetups),
       initialParentWorktreeId: args.worktree.id,
-      telemetrySource: 'sidebar'
+      creationSource: 'sidebar'
     })
   }, [args])
   const sleepWorktreesAfterMenuClose = useCallback(

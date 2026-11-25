@@ -45,7 +45,7 @@ import {
   mergeContextualTourSeenIds,
   mergeFeatureTipSeenIds,
   mergeFeatureInteractions,
-  stripMainOwnedTelemetryMarkerFromUI
+  stripRetiredInteractionStateFromUI
 } from './ui-interaction-merge'
 
 export type UIUpdateOperations = {
@@ -68,7 +68,7 @@ export function updatePersistedUI(
   if (clearsProtectedSecret) {
     operations.removeRetainedBlob(PROTECTED_SECRET_SLOT.browserKagiSessionLink)
   }
-  const sanitizedUpdates = stripMainOwnedTelemetryMarkerFromUI(updates)
+  const sanitizedUpdates = stripRetiredInteractionStateFromUI(updates)
   const { activeView, ...durableUpdates } = sanitizedUpdates
   const activeViewChanged = operations.setActiveView(activeView)
   if (Object.keys(durableUpdates).length === 0) {
@@ -79,7 +79,7 @@ export function updatePersistedUI(
   }
   const currentUI = {
     ...getDefaultUIState(),
-    ...stripMainOwnedTelemetryMarkerFromUI(operations.state.ui)
+    ...stripRetiredInteractionStateFromUI(operations.state.ui)
   }
   const previousUI = {
     ...operations.getUI(),

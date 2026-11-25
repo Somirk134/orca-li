@@ -141,10 +141,7 @@ export function attachRestoredTabConflictScan(store: AppStoreApi): () => void {
       ) {
         return
       }
-      markFileChangedOnDisk(store.getState(), liveFile, {
-        connectionId: getConnectionIdForFile(file.worktreeId, file.filePath) ?? undefined,
-        origin: 'restore'
-      })
+      markFileChangedOnDisk(store.getState(), liveFile)
     } catch {
       if (disposed) {
         return

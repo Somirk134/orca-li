@@ -1,36 +1,35 @@
+import type { Dispatch, SetStateAction } from 'react'
+import type { AgentType } from '../../../../../../shared/agent-status/contracts/agent-status-types'
+import type { NativeChatLaunchDraft } from '@/components/native-chat/drafts/native-chat-launch-prompt'
+import type { NativeChatSendHandle } from '../../session/terminal/send/native-chat-runtime-send'
+import type { NativeChatResolvedTarget } from './native-chat-composer-target'
+import type { NativeChatPickerState } from '../pickers/use-native-chat-picker-state'
+import type { NativeChatSendLifecycle } from '../../session/terminal/send/use-native-chat-send-lifecycle'
+import type { NativeChatPtySessionOptionsSurface } from '../../../../../../shared/native-chat/input/session-options/native-chat-pty-session-options'
+import type { NativeChatOptimisticSendOutcome } from '../../session/terminal/delivery/native-chat-optimistic-send-outcome'
+import type { NativeChatLocalCommandAnswer } from '../../session/options/terminal/use-native-chat-local-command-answer'
 import { readNativeChatComposerDraft } from '../../drafts/native-chat-composer-draft-store'
 import { serializeNativeChatAgentReferences } from '../pickers/native-chat-agent-reference-send'
 import {
   admitNativeChatPastedText,
   resolveNativeChatPastedText
 } from '../../paste/native-chat-composer-pasted-text-references'
-import { useCallback, type Dispatch, type SetStateAction } from 'react'
-import type { AgentType } from '../../../../../../shared/agent-status/contracts/agent-status-types'
-import type { NativeChatLaunchDraft } from '@/components/native-chat/drafts/native-chat-launch-prompt'
+import { useCallback } from 'react'
+
 import { translate } from '@/i18n/i18n'
 import { useAppStore } from '../../../../store/index'
-import { emitNativeChatMessageSent } from '@/components/native-chat/telemetry/native-chat-telemetry'
+
 import {
   sendNativeChatMessage,
   sendNativeChatTypedCommand,
-  submitNativeChatPrompt,
-  type NativeChatSendHandle
+  submitNativeChatPrompt
 } from '../../session/terminal/send/native-chat-runtime-send'
 import { sendNativeChatMessageWithImageAttachments } from '../../session/terminal/send/native-chat-runtime-image-send'
 import { resolveNativeChatLaunchDraftSend } from '../../drafts/native-chat-launch-draft-send'
-import {
-  nativeChatComposerTargetIsRemote,
-  type NativeChatResolvedTarget
-} from './native-chat-composer-target'
+
 import { isSlashCommandDraft } from '../../../../../../shared/native-chat/input/commands/native-chat-slash-commands'
-import type { NativeChatPickerState } from '../pickers/use-native-chat-picker-state'
-import type { NativeChatSendLifecycle } from '../../session/terminal/send/use-native-chat-send-lifecycle'
-import type { NativeChatPtySessionOptionsSurface } from '../../../../../../shared/native-chat/input/session-options/native-chat-pty-session-options'
-import type { NativeChatOptimisticSendOutcome } from '../../session/terminal/delivery/native-chat-optimistic-send-outcome'
-import {
-  answerNativeChatCommandInComposer,
-  type NativeChatLocalCommandAnswer
-} from '../../session/options/terminal/use-native-chat-local-command-answer'
+
+import { answerNativeChatCommandInComposer } from '../../session/options/terminal/use-native-chat-local-command-answer'
 
 export function useNativeChatPtyComposerSend(args: {
   agent: AgentType
@@ -161,10 +160,7 @@ export function useNativeChatPtyComposerSend(args: {
           }
         }
       }
-      emitNativeChatMessageSent({
-        agent: args.agent,
-        runtime: nativeChatComposerTargetIsRemote(target.ptyId) ? 'remote' : 'local'
-      })
+
       args.onSubmitted?.()
       if (!retry) {
         args.setDraft('')

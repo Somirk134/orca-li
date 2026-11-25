@@ -99,7 +99,7 @@ async function createWhileStillInFolder(
       initialRepoId: repo.id,
       initialWorkspaceTarget: getRepoWorkspaceCreationTargetHint(repo, store.projectHostSetups),
       prefilledName: name,
-      telemetrySource: 'sidebar'
+      creationSource: 'sidebar'
     })
   }
   if (!supported) {

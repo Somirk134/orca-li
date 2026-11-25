@@ -68,6 +68,7 @@ export const FeatureInteractionRecord = z
     interactionCount: z.number().int().positive().optional()
   })
   .strict()
+  .transform(({ firstInteractedAt }) => ({ firstInteractedAt }))
 
 export const FeatureInteractions = z
   .record(z.string(), FeatureInteractionRecord)

@@ -1,14 +1,11 @@
-import { toast } from 'sonner'
 import type { AgentDefaultSurface } from '../../../../shared/native-chat/settings/native-chat-appearance-settings'
+import { toast } from 'sonner'
+
 import { normalizeAgentDefaultSurface } from '../../../../shared/native-chat/settings/native-chat-providers'
 import { translate } from '@/i18n/i18n'
 import { useAppStore } from '@/store'
 import { CHAT_LAUNCH_DEFAULT_SECTION_ID } from '../settings/chat/chat-launch-search'
 import { showKeptSurfaceNotice } from '../settings/agents/surfaces/kept-surface-notice'
-import {
-  trackAgentDefaultSurfaceChanged,
-  trackChatUiFeatureTipAction
-} from './feature-tip-telemetry'
 
 const KEPT_SURFACE_NOTICE_ID = 'feature-tip-kept-surface'
 
@@ -19,21 +16,11 @@ export async function setAgentDefaultSurfaceFromFeatureTip(
   surface: AgentDefaultSurface,
   { confirmWithToast = true }: { confirmWithToast?: boolean } = {}
 ): Promise<FeatureTipSurfaceResult> {
-  const { settings, updateSettingsOrThrow } = useAppStore.getState()
-  const fromSurface = normalizeAgentDefaultSurface(settings?.agentDefaultSurface)
+  const { updateSettingsOrThrow } = useAppStore.getState()
   try {
     // Explicit per-agent choices survive a change to the default.
     await updateSettingsOrThrow({ agentDefaultSurface: surface })
-    trackChatUiFeatureTipAction(
-      surface === 'chat' ? 'chat-ui-off' : 'chat-ui-on',
-      surface === 'chat' ? 'use_chat_ui' : 'switch_to_terminal'
-    )
-    trackAgentDefaultSurfaceChanged({
-      from_mode: fromSurface,
-      to_mode: surface,
-      source: 'launch_card',
-      launch_tip_shown: true
-    })
+
     const latest = useAppStore.getState().settings
     // A later write superseded this one, so there is nothing to confirm.
     if (!latest || normalizeAgentDefaultSurface(latest.agentDefaultSurface) !== surface) {

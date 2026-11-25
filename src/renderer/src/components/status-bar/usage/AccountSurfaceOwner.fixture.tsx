@@ -76,7 +76,7 @@ function fixture(
       note: '',
       startupPlan: null,
       quickPrompt: '',
-      quickTelemetry: null,
+      quickLaunchSource: null,
       suppressTerminalFocusOnCompletion: true,
       ...(hostId ? { executionHostId: hostId } : {})
     }

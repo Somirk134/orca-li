@@ -1,9 +1,8 @@
 import { buildAgentStartupPlan } from '../../../../shared/agent-launch/startup/tui-agent-startup'
-import '@/diagnostics/telemetry/telemetry'
-import { tuiAgentToAgentKind } from '../../../../shared/agent-status/identity/agent-kind'
+
 import { isTuiAgentEnabled } from '../../../../shared/agent-launch/catalog/tui-agent-selection'
 import { resolveAgentStartupPlanInputs } from '../../../../shared/agent-launch/startup/agent-startup-plan-inputs'
-import type { AgentStartedTelemetry } from '@/lib/workspace/creation/worktree-startup-payload'
+
 import type { StartupCommandDelivery } from '../../../../shared/agent-launch/startup/codex-startup-delivery'
 import type { SleepingAgentLaunchConfig } from '../../../../shared/agent-session/lifecycle/agent-session-resume'
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
@@ -17,7 +16,6 @@ export type OnboardingFolderAgentStartup = {
   launchConfig?: SleepingAgentLaunchConfig
   launchAgent?: TuiAgent
   startupCommandDelivery?: StartupCommandDelivery
-  telemetry: AgentStartedTelemetry
 }
 
 type OnboardingStartupHost = {
@@ -58,12 +56,7 @@ export function buildOnboardingFolderAgentStartup(
     launchAgent: agent,
     ...(startupPlan.startupCommandDelivery
       ? { startupCommandDelivery: startupPlan.startupCommandDelivery }
-      : {}),
-    telemetry: {
-      agent_kind: tuiAgentToAgentKind(agent),
-      launch_source: 'onboarding',
-      request_kind: 'new'
-    }
+      : {})
   }
 }
 

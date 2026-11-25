@@ -224,7 +224,7 @@ yay -S stably-orca-bin
   <img src="../assets/wechat-qr.jpg" alt="Orca topluluğunun WeChat grubu karekodu" width="160" />
 
 - **Geri bildirim ve fikirler:** Hızlı sürüm çıkarıyoruz. Eksik bulduğunuz bir şey mi var? [Yeni bir özellik isteyin](https://gitee.com/lancemorii-git/orca-li/issues).
-- **Gizlilik:** Orca'nın hangi anonim kullanım verisini topladığını ve bunu nasıl kapatacağınızı [gizlilik ve telemetri dokümanlarında](https://orca.dev/docs/telemetry) bulabilirsiniz.
+- **Gizlilik** — Yerel tanılama günlükleri ve inceleyip desteğe göndermeyi seçebileceğiniz raporlar hakkında bilgi edinin. [Gizlilik ve tanılama belgeleri](https://orca.dev/docs/telemetry)
 - **Destek olun:** Günlük sürümleri takip etmek için bu repoyu [yıldızlayın](https://gitee.com/lancemorii-git/orca-li).
 
 ---

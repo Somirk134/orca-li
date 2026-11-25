@@ -3,16 +3,14 @@ import { recordCodexMigrationPtySpawn } from '../../codex/history/backfill/deskt
 import { app } from 'electron'
 import { parseWorkspaceKey } from '../../../shared/workspace/identity/workspace-scope'
 import { isLocalExecutionHost } from '../../../shared/execution-host/execution-host'
-import { classifyError } from '../../telemetry/classify-error'
-import { track } from '../../telemetry/client'
+
 import { getPtyIdForPaneKey } from '../../ipc/pty/pane/key-state'
 import {
   getDaemonProvider,
-  getDaemonEndpointFacts,
   getProviderProcessHostClient,
   listLiveDaemonPtyIds
 } from '../../daemon/providers/lifecycle/daemon-provider-state'
-import { reportDaemonPtyCwdVerdict } from '../../daemon/observability/daemon-adoption-telemetry-event'
+import { reportDaemonPtyCwdVerdict } from '../../daemon/permissions/daemon-folder-access-verdict'
 import { initDaemonPtyProvider } from '../../daemon/providers/lifecycle/daemon-provider-init'
 import { restartLocalTerminalsAfterElevation } from '../../windows/windows-administrator-restart'
 import { resolveTerminalSpawnAdmissionMode } from '../../daemon/admission/terminal-spawn-admission-mode'
@@ -165,10 +163,6 @@ export function startTerminalRuntimeStartupServices(): WindowsDesktopStartupServ
     startAgentHookServer: async () => {
       const settings = state.store?.getSettings()
       logStartupMilestone('startup-service-start', { service: 'agent-hook-server' })
-      // #11217: IDS resets of loopback POSTs otherwise silently stale all agent status; log/track transport interference.
-      agentHookServer.setTransportInterferenceListener((report) => {
-        track('agent_hook_transport_blocked', { count: report.count })
-      })
       await agentHookServer.start({
         statusHooksEnabled: isAgentStatusHooksEnabled(settings),
         env: app.isPackaged ? 'production' : 'development',
@@ -179,12 +173,11 @@ export function startTerminalRuntimeStartupServices(): WindowsDesktopStartupServ
       logStartupMilestone('startup-service-done', { service: 'agent-hook-server' })
     },
     onDaemonError: (error) => {
-      // Daemon failure silently loses persistence via local PTY fallback; retain fleet-level diagnostics.
+      // Daemon failure silently loses persistence via local PTY fallback; log the fallback.
       const reason = error instanceof Error ? error.message : String(error)
       console.error(
         `[daemon] STARTUP FAILED — falling back to local PTYs; terminals will not persist across quit. Reason: ${reason}`
       )
-      track('daemon_start_failed', classifyError(error))
     },
     onAgentHookServerError: (error) => {
       // Hook status enriches the sidebar; loopback receiver failure must not block startup.
@@ -213,10 +206,7 @@ export function bindTerminalRuntimeStartupServices(
         return getProviderProcessHostClient()
       },
       (verdict) => {
-        void reportDaemonPtyCwdVerdict({
-          ...verdict,
-          pidPath: getDaemonEndpointFacts()?.pidPath ?? null
-        })
+        void reportDaemonPtyCwdVerdict(verdict)
       }
     )
   }

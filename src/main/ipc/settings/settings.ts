@@ -10,16 +10,12 @@ import { registerSettingsImportHandlers } from './settings-import-handlers'
 import { setMainUiLanguage } from '../../i18n/main-i18n'
 import { rebuildAppMenu } from '../../menu/register-app-menu'
 import { rebuildSystemTrayMenu } from '../../tray/system-tray'
-import { track } from '../../telemetry/client'
-import {
-  SETTINGS_CHANGED_WHITELIST,
-  type SettingsChangedKey
-} from '../../../shared/telemetry/schemas/telemetry-property-schemas'
+
 import type { AgentAwakeService } from '../../power/agent-awake-service'
 import { sanitizeFloatingWorkspaceDirectorySetting } from '../worktrees/floating-workspace-directory'
 import { applyAgentStatusHooksEnabled } from '../../agent-hooks/installation/managed-agent-hook-controls'
 import { isAgentStatusHooksEnabledForAgent } from '../../../shared/agent-hook-listener/configuration/agent-status-hooks-setting'
-import { recordManagedHookInstallFailure } from '../../agent-hooks/installation/install-telemetry'
+
 import { applyElectronProxySettings } from '../../network/proxy-settings'
 import { applyBrowserSessionProxies } from '../../browser/sessions/proxy/browser-session-proxy'
 import { applyProxyToElectronUpdaterSession } from '../../updater/lifecycle/electron-updater-proxy-session'
@@ -47,7 +43,6 @@ import { resolveAiVaultSearchSettings } from '../../../shared/ai-vault/search/ai
 import { applySessionSearchSettingsChange } from '../../ai-vault-search/session-search-enablement'
 import { getRuntimeEnvironmentRegistryRoot } from '../runtime-environments/catalog/runtime-environment-registry-root'
 
-const SETTINGS_CHANGED_WHITELIST_SET = new Set<string>(SETTINGS_CHANGED_WHITELIST)
 const registryRoot = getRuntimeEnvironmentRegistryRoot
 
 // Electron menus do not react to settings; rebuild appearance checkboxes after writes.
@@ -169,7 +164,6 @@ export function registerSettingsHandlers(
     ) {
       delete sanitizedArgs.browserPasswordsFillRequiresReauth
     }
-    // No-op UI saves must not inflate settings_changed adoption telemetry.
     const before = store.getSettings()
     const updateOptions = {
       notifyListeners: true,
@@ -180,14 +174,6 @@ export function registerSettingsHandlers(
       'alwaysForceDeletePreservedBranches' in sanitizedArgs
         ? await store.updateSettingsAndFlush(sanitizedArgs, updateOptions)
         : store.updateSettings(sanitizedArgs, updateOptions)
-    if (
-      'experimentalAgentDashboardPopout' in sanitizedArgs &&
-      before.experimentalAgentDashboardPopout !== result.experimentalAgentDashboardPopout
-    ) {
-      track('agent_dashboard_enabled', {
-        enabled: result.experimentalAgentDashboardPopout === true
-      })
-    }
     const proxySettingsChanged =
       ('httpProxyUrl' in sanitizedArgs && before.httpProxyUrl !== result.httpProxyUrl) ||
       ('httpProxyBypassRules' in sanitizedArgs &&
@@ -225,7 +211,6 @@ export function registerSettingsHandlers(
         await applyAgentStatusHooksEnabled(result.agentStatusHooksEnabled, result, {
           userInitiated: true,
           shouldHydrateShellPath: app.isPackaged,
-          onInstallError: recordManagedHookInstallFailure,
           shouldContinue: (agent) => isAgentStatusHooksEnabledForAgent(store.getSettings(), agent)
         })
       } catch (error) {
@@ -252,26 +237,6 @@ export function registerSettingsHandlers(
     }
     if ('aiVaultSearch' in sanitizedArgs) {
       applySessionSearchSettingsChange(before, result)
-    }
-
-    // Emit only allowlisted keys without raw values; new value kinds require matching schema support.
-    for (const key of Object.keys(sanitizedArgs)) {
-      if (!SETTINGS_CHANGED_WHITELIST_SET.has(key)) {
-        continue
-      }
-      const beforeValue = (before as Record<string, unknown>)[key]
-      const afterValue = (result as Record<string, unknown>)[key]
-      if (beforeValue === afterValue) {
-        continue
-      }
-      if (typeof afterValue !== 'boolean') {
-        // Unsupported value kinds must not be guessed.
-        continue
-      }
-      track('settings_changed', {
-        setting_key: key as SettingsChangedKey,
-        value_kind: 'bool'
-      })
     }
 
     return store.getSettings()

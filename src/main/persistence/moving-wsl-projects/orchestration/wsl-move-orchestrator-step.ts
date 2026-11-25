@@ -36,10 +36,7 @@ export type WslMoveOrchestratorStepContext = {
   /** True when the stored record is no longer `seen`. */
   changedUnder: (seen: WslMoveOrchestratorRecord) => boolean
   /** Stores the record and returns the one now stored. */
-  commit: (
-    next: WslMoveOrchestratorRecord,
-    cause?: WslMovePreview | WslMoveResult
-  ) => WslMoveOrchestratorRecord
+  commit: (next: WslMoveOrchestratorRecord) => WslMoveOrchestratorRecord
 }
 
 /** The newest finished move; `unknown` when the journal cannot be read. */
@@ -142,7 +139,7 @@ export async function runWslMoveOrchestratorStep(
   if (changedUnder(record)) {
     return
   }
-  record = commit(apply(record, preview), preview)
+  record = commit(apply(record, preview))
   if (record.state.kind !== 'moving') {
     return
   }
@@ -151,6 +148,6 @@ export async function runWslMoveOrchestratorStep(
   const fromPreview = wslMoveStartFieldsOf(preview.outcome === 'ready' ? preview : null)
   const result = await settle(() => ports.start(distro, () => !changedUnder(started), fromPreview))
   if (!changedUnder(record)) {
-    commit(apply(record, result), result)
+    commit(apply(record, result))
   }
 }

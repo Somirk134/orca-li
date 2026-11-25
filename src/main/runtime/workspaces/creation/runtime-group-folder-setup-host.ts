@@ -65,7 +65,7 @@ export abstract class OrcaRuntimeWithGroupFolderSetup extends OrcaRuntimeWithGet
               resolveStartupAgentLaunchRuntime(store, scope, requested),
             toSessionOptions: (preferences) => this.toAgentSessionOptions(preferences)
           }),
-        draft: (draft, requestedAgent, launchSource, inputs) =>
+        draft: (draft, requestedAgent, inputs) =>
           buildWorktreeStartupForDraft({
             repo: owner ?? {
               path: workspace.folderPath,
@@ -79,7 +79,6 @@ export abstract class OrcaRuntimeWithGroupFolderSetup extends OrcaRuntimeWithGet
             sessionOptions:
               inputs?.startupSessionOptions ??
               this.toAgentSessionOptions(inputs?.startupLaunchPreferences),
-            launchSource,
             settings: store.getSettings(),
             getLaunchRuntime: (agent) => resolveStartupAgentLaunchRuntime(store, scope, agent)
           })

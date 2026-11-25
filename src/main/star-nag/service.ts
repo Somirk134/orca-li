@@ -1,20 +1,12 @@
 import { BrowserWindow, ipcMain } from 'electron'
 import { STAR_NAG_INITIAL_THRESHOLD } from '../../shared/feature-education/star-nag/star-nag-threshold'
-import { checkOrcaStarred } from '../github/client/fetch/orca-star'
+import { checkOrcaStarred, starOrca } from '../github/client/fetch/orca-star'
 import type { Store } from '../persistence/loading-store/store'
 import type { StatsCollector } from '../stats/collector'
-import { track } from '../telemetry/client'
-import type {
-  StarNagOutcome,
-  StarNagPromptMode,
-  StarNagPromptSource
-} from '../../shared/telemetry/star-nag-telemetry'
-import { type StarNagPromptSession, trackStarNagSessionOutcome } from './prompt-session-telemetry'
-import { createStarNagPromptContext } from './prompt-context'
+import type { StarNagPromptMode, StarNagPromptSession, StarNagPromptSource } from './prompt-session'
 import { logStarNagConsoleEvent } from './console-events'
 import { StarNagAgentValueMoment, type AgentValueMomentPreparation } from './agent-value-moment'
 import { deferAfterStarNagWebHandoff } from './web-handoff'
-import { runStarNagDirectStarAttempt } from './direct-star-attempt'
 import { handleStarNagOnboardingCompleted } from './onboarding-completed'
 import { ensureStarNagBaseline, shouldShowStarNagThresholdPrompt } from './threshold-trigger'
 
@@ -32,7 +24,7 @@ export class StarNagService {
   private evaluating = false
   private pendingForceShow = false
   private pendingOnboardingCompleted = false
-  // Dismissal backoff/telemetry must use delivered prompt context, not later thresholds or sources.
+  // Keep the delivered prompt source for dismissal diagnostics and serialize direct-star attempts.
   private promptSession: StarNagPromptSession | null = null
   private agentValueMoment: StarNagAgentValueMoment
 
@@ -48,7 +40,6 @@ export class StarNagService {
       isPromptVisible: () => this.promptVisible,
       isCooldownActive: (deferredUntil) => this.isCooldownActive(deferredUntil),
       markCompleted: () => this.markCompleted(),
-      trackAlreadyStarredSuppressed: () => this.trackAlreadyStarredSuppressed('agent_value_moment'),
       broadcastShow: (mode) => this.broadcastShow('agent_value_moment', mode)
     })
   }
@@ -113,7 +104,6 @@ export class StarNagService {
         return this.broadcastShow(source, 'web', surface)
       }
       if (starred) {
-        this.trackAlreadyStarredSuppressed(source)
         // Persist permanent suppression for externally verified stars.
         this.markCompleted()
         return false
@@ -165,11 +155,9 @@ export class StarNagService {
       this.promptSession = null
       return false
     }
-    const context = createStarNagPromptContext(this.store, this.stats, source, mode)
     win.webContents.send('star-nag:show', { mode, surface })
     this.promptVisible = true
-    this.promptSession = context
-    this.trackOutcome('shown')
+    this.promptSession = { source }
     logStarNagConsoleEvent(this.store, this.stats, 'star_nag_shown', source)
     return true
   }
@@ -180,24 +168,6 @@ export class StarNagService {
         win.webContents.send('star-nag:hide')
       }
     }
-  }
-
-  private trackOutcome(
-    outcome: StarNagOutcome,
-    options: { mode?: StarNagPromptMode; nextThreshold?: number; cooldownDays?: number } = {}
-  ): void {
-    const session = this.promptSession
-    if (!session) {
-      return
-    }
-    trackStarNagSessionOutcome(session, outcome, options)
-  }
-
-  private trackAlreadyStarredSuppressed(source: StarNagPromptSource): void {
-    track('star_nag_outcome', {
-      ...createStarNagPromptContext(this.store, this.stats, source, 'gh'),
-      outcome: 'already_starred_suppressed'
-    })
   }
 
   private async prepareAgentValueMoment(): Promise<AgentValueMomentPreparation> {
@@ -231,12 +201,12 @@ export class StarNagService {
     this.broadcastHide()
   }
 
-  /** Keep legacy threshold fields coherent for old builds/dashboards while applying cross-version dismissal cooldown. */
+  /** Keep legacy threshold fields coherent while applying cross-version dismissal cooldown. */
   private dismiss(): void {
     this.defer('dismissed')
   }
 
-  private defer(outcome: Extract<StarNagOutcome, 'dismissed' | 'later'>): void {
+  private defer(outcome: 'dismissed' | 'later'): void {
     const session = this.promptSession
     if (!session) {
       this.promptVisible = false
@@ -245,7 +215,6 @@ export class StarNagService {
     const ui = this.store.getUI()
     const threshold = ui.starNagNextThreshold ?? STAR_NAG_INITIAL_THRESHOLD
     const nextThreshold = threshold * 2
-    this.trackOutcome(outcome, { nextThreshold, cooldownDays: STAR_NAG_COOLDOWN_DAYS })
     logStarNagConsoleEvent(
       this.store,
       this.stats,
@@ -263,17 +232,15 @@ export class StarNagService {
   }
 
   private disable(): void {
-    this.trackOutcome('disabled')
     this.markCompleted()
   }
 
   private openWeb(): void {
     const session = this.promptSession
-    if (!session || session.openedRepoTracked) {
+    if (!session || session.openedRepo) {
       return
     }
-    session.openedRepoTracked = true
-    trackStarNagSessionOutcome(session, 'opened_repo', { mode: 'web' })
+    session.openedRepo = true
     // Browser handoff is not verified success; apply cooldown without marking completed.
     deferAfterStarNagWebHandoff(this.store, this.stats, STAR_NAG_COOLDOWN_MS)
     this.promptVisible = false
@@ -288,7 +255,7 @@ export class StarNagService {
     if (session.starAttemptPromise) {
       return session.starAttemptPromise
     }
-    const attempt = this.runStarOrcaAttempt(session)
+    const attempt = this.runStarOrcaAttempt()
     session.starAttemptPromise = attempt
     try {
       return await attempt
@@ -299,8 +266,8 @@ export class StarNagService {
     }
   }
 
-  private async runStarOrcaAttempt(session: StarNagPromptSession): Promise<boolean> {
-    const starred = await runStarNagDirectStarAttempt(session)
+  private async runStarOrcaAttempt(): Promise<boolean> {
+    const starred = await starOrca()
     if (starred) {
       this.markCompleted()
     }

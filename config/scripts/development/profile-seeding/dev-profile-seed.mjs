@@ -13,7 +13,7 @@ import {
 import { isProcessAlive } from '../remote-session-cleanup/remote-agent-session-process-cleanup.mjs'
 
 // Allowlist of profile-state domains: projects, workspaces, settings, and SSH targets.
-// Terminal sessions, PTY leases, automations (they would run twice), and telemetry stay behind.
+// Terminal sessions, PTY leases, and automations (they would run twice) stay behind.
 export const SEEDED_PROFILE_STATE_DOMAINS = [
   'schemaVersion',
   'repos',

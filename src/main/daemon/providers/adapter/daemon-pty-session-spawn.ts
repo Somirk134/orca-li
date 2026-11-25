@@ -2,7 +2,7 @@ import type {
   HistoryRecoveryContext,
   PendingDaemonSpawnOperation
 } from './daemon-pty-runtime-state'
-import { reportDaemonPtyCwdVerdict } from '../../observability/daemon-adoption-telemetry-event'
+import { reportDaemonPtyCwdVerdict } from '../../permissions/daemon-folder-access-verdict'
 import {
   STABLE_PANE_ATTACH_ONLY_DAEMON_PROTOCOL_VERSION,
   AGENT_SESSION_CLAIM_DAEMON_PROTOCOL_VERSION
@@ -272,7 +272,6 @@ export abstract class DaemonPtySessionSpawn extends DaemonPtySpawnResult {
       void reportDaemonPtyCwdVerdict({
         cwd: context.effectiveCwd,
         cwdReadableByDaemon: result.cwdReadableByDaemon,
-        pidPath: this.pidPath,
         daemonIdentity: this.client.getDaemonIdentity()
       })
     }

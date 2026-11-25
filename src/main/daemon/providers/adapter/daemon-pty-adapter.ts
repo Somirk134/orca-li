@@ -31,8 +31,6 @@ import type {
   DaemonAsyncIoHealth,
   DaemonAsyncIoStatus
 } from '../../../../shared/terminal/daemon/daemon-async-io-health'
-import { observeDaemonAsyncIoHealth } from '../../observability/daemon-async-io-telemetry-event'
-import { sameEndpointIdentity } from '../../endpoint/identity/daemon-endpoint-incarnation'
 
 export class DaemonPtyAdapter extends DaemonPtyPreservedHostLoss implements IPtyProvider {
   constructor(opts: DaemonPtyAdapterOptions) {
@@ -86,7 +84,6 @@ export class DaemonPtyAdapter extends DaemonPtyPreservedHostLoss implements IPty
     if (!this.client.isConnected()) {
       return { state: 'unverifiable' }
     }
-    const identity = this.client.getDaemonIdentity()
     try {
       const health = await this.client.request<unknown>('asyncIoHealth', undefined, 7_000)
       if (
@@ -100,11 +97,6 @@ export class DaemonPtyAdapter extends DaemonPtyPreservedHostLoss implements IPty
         health.pendingMs >= 0
       ) {
         const result: DaemonAsyncIoHealth = { state: health.state, pendingMs: health.pendingMs }
-        // A reply that crossed a reconnect cannot be attributed to either incarnation.
-        const current = this.client.getDaemonIdentity()
-        if (identity && current && sameEndpointIdentity(identity, current)) {
-          observeDaemonAsyncIoHealth(identity, this.protocolVersion, result)
-        }
         return result
       }
     } catch (error) {

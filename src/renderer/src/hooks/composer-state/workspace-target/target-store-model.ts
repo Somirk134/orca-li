@@ -20,7 +20,7 @@ import type { PublicKnownRuntimeEnvironment } from '../../../../../shared/remote
 import type { RuntimeEnvironmentStatus } from '../../../../../shared/remote-runtime/host-status/runtime-host-status'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import type { WorkspaceHostScope } from '../../../../../shared/ui-chrome/ui-chrome-types'
-import type { WorkspaceSource as WorkspaceCreateTelemetrySource } from '../../../../../shared/workspace/creation/workspace-source'
+import type { WorkspaceSource as WorkspaceCreateSource } from '../../../../../shared/workspace/creation/workspace-source'
 import type { WorkspaceCreationTargetHint } from '@/lib/workspace/creation/project-host-workspace-target'
 
 export type ComposerTargetStoreModel = {
@@ -41,7 +41,7 @@ export type ComposerTargetStoreModel = {
   isSubmissionCancelled: () => boolean
   repoIdOverride: string | undefined
   onRepoIdOverrideChange: ((value: string) => void) | undefined
-  telemetrySource: WorkspaceCreateTelemetrySource | undefined
+  creationSource: WorkspaceCreateSource | undefined
   enableIssueAutomation: boolean
   initialProjectGroupId: string | undefined
   decisions: ComposerDecisions

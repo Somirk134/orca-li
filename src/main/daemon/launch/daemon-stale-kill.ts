@@ -45,7 +45,7 @@ export type StaleDaemonKillTestHooks = {
 }
 
 export type StaleDaemonKillOutcome = {
-  /** Confirmed daemon exit for replacement telemetry. */
+  /** Whether the inspected daemon was confirmed to have exited. */
   killed: boolean
   /** Daemon absence is unproven; preserve its artifacts and do not fork a competing daemon. */
   liveOwnerSurvived: boolean

@@ -9,7 +9,7 @@ export type StepId =
 
 export type AgentSurface = 'chat' | 'terminal'
 
-// Why: the Chat/Terminal page shares step 1 with the agent page so persisted progress and step telemetry keep their numbering.
+// The Chat/Terminal page shares step 1 with the agent page in persisted progress.
 export const STEPS: readonly {
   id: StepId
   stepNumber: StepNumber

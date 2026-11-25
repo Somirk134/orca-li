@@ -3,7 +3,7 @@ import type {
   RuntimeFileOpenPosition
 } from '../../../shared/file-access/runtime-editor-file-open'
 import { ipcRenderer } from 'electron'
-import type { TerminalPaneSplitSource } from '../../../shared/feature-education/feature-education-telemetry'
+
 import type { RendererTerminalSplitRequest } from '../../../shared/workspace-layout/terminal-topology/renderer-terminal-split-request'
 import type { TerminalTabCreateReply } from '../../../shared/workspace-layout/terminal-surfaces/terminal-reveal-identity'
 import type {
@@ -57,7 +57,6 @@ export const uiTerminalAndSessionTabsApi = {
       leafId?: string
       splitFromLeafId?: string
       splitDirection?: 'horizontal' | 'vertical'
-      splitTelemetrySource?: TerminalPaneSplitSource
     }) => void
   ): (() => void) => {
     const listener = (
@@ -87,7 +86,6 @@ export const uiTerminalAndSessionTabsApi = {
         leafId?: string
         splitFromLeafId?: string
         splitDirection?: 'horizontal' | 'vertical'
-        splitTelemetrySource?: TerminalPaneSplitSource
       }
     ) => callback(data)
     ipcRenderer.on('ui:createTerminal', listener)

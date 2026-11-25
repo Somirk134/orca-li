@@ -115,13 +115,13 @@ function readFileForEchoVerification(args: {
   return slot.next
 }
 
-function markTabsChangedOnDisk(fileIds: string[], connectionId: string | undefined): void {
+function markTabsChangedOnDisk(fileIds: string[]): void {
   const state = useAppStore.getState()
   for (const fileId of fileIds) {
     const file = state.openFiles.find((candidate) => candidate.id === fileId)
     // Async echo verification may outlive tab close; mark only still-open files.
     if (file) {
-      markFileChangedOnDisk(state, file, { connectionId, origin: 'live' })
+      markFileChangedOnDisk(state, file)
     }
   }
 }
@@ -138,7 +138,7 @@ export function scheduleEditorChangedOnDiskMark(
   const recentSelfWrite = getRecentSelfWrite(absolutePath, target.runtimeEnvironmentId)
   // Verify disk differs from the last save before labeling its watcher echo an external change.
   if (!recentSelfWrite || recentSelfWrite.content === null) {
-    markTabsChangedOnDisk(fileIds, target.connectionId)
+    markTabsChangedOnDisk(fileIds)
     return
   }
   void readFileForEchoVerification({
@@ -150,12 +150,12 @@ export function scheduleEditorChangedOnDiskMark(
   })
     .then((result) => {
       if (result.isBinary || result.content !== recentSelfWrite.content) {
-        markTabsChangedOnDisk(fileIds, target.connectionId)
+        markTabsChangedOnDisk(fileIds)
       }
     })
     .catch(() => {
       // Unreadable disk cannot disprove conflict; keep it visible instead of risking silent overwrite.
-      markTabsChangedOnDisk(fileIds, target.connectionId)
+      markTabsChangedOnDisk(fileIds)
     })
 }
 
@@ -175,7 +175,6 @@ type LiveMoveVerifyCandidate = {
 function resolveLiveMoveVerification(
   candidate: LiveMoveVerifyCandidate,
   matchesDisk: boolean | null,
-  connectionId: string | undefined,
   consumeProvenance: boolean
 ): void {
   const { fileId, baseline, generation, operationId } = candidate
@@ -199,7 +198,7 @@ function resolveLiveMoveVerification(
     state.clearSelfMoveEcho(fileId)
   }
   if (matchesDisk === false) {
-    markFileChangedOnDisk(state, file, { connectionId, origin: 'live' })
+    markFileChangedOnDisk(state, file)
   }
 }
 
@@ -264,16 +263,9 @@ export function scheduleEditorSelfMoveEchoVerification(
             // Why: the tab's own save can land before it rebaselines; that is not an external change.
             getRecentSelfWrite(file.filePath, file.runtimeEnvironmentId)?.content ===
               result.content)
-        resolveLiveMoveVerification(candidate, matchesDisk, target.connectionId, consumeProvenance)
+        resolveLiveMoveVerification(candidate, matchesDisk, consumeProvenance)
       })
-      .catch(() =>
-        resolveLiveMoveVerification(
-          candidate,
-          resync ? null : false,
-          target.connectionId,
-          consumeProvenance
-        )
-      )
+      .catch(() => resolveLiveMoveVerification(candidate, resync ? null : false, consumeProvenance))
   }
 }
 

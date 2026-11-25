@@ -1,5 +1,5 @@
 // Main writes/starts splits under the window pane ID; frame reconciliation draws and attaches its terminal.
-import type { TerminalPaneSplitSource } from '../../../../../../shared/feature-education/feature-education-telemetry'
+
 import { runtimeEnvironmentIdUnlessTwin } from '@/lib/workspace/ownership/resolve-owner'
 import { mintStablePaneId } from '@/lib/pane-manager/pane-layout/mint-stable-pane-id'
 import { refusalActsAsToday } from '@/runtime/workspace-layout/commands/layout-apply-send'
@@ -20,7 +20,8 @@ export type SplitInMainRequest = {
   command?: string
   env?: Record<string, string>
   /** The user's split; startup splits record no interaction. */
-  telemetry?: { source: TerminalPaneSplitSource }
+  recordInteraction?: true
+
   /** Focus stays on the source pane when the new pane mounts, as a startup split's does. */
   keepSourceFocused?: true
 }
@@ -67,7 +68,7 @@ function sendPaneSplit(
   hostTabId: string,
   refusedAsToday: (message: string) => boolean
 ): void {
-  const { worktreeId, tabId, sourceLeafId, direction, telemetry } = request
+  const { worktreeId, tabId, sourceLeafId, direction, recordInteraction } = request
   const newLeafId = mintStablePaneId()
   const forgetFocus = request.keepSourceFocused
     ? expectPaneToMountUnfocused(tabId, newLeafId)
@@ -85,8 +86,8 @@ function sendPaneSplit(
     })
   })().then(
     () => {
-      if (telemetry) {
-        recordCreatedTerminalPaneSplit(true, { source: telemetry.source, direction })
+      if (recordInteraction) {
+        recordCreatedTerminalPaneSplit(true)
       }
     },
     (error: unknown) => {

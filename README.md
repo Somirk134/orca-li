@@ -290,7 +290,7 @@ yay -S stably-orca-bin
   <img src="docs/assets/wechat-qr.jpg" alt="WeChat QR code for the Orca community" width="160" />
 
 - **Feedback &amp; Ideas:** We ship fast. Missing something? [Request a new feature](https://gitee.com/lancemorii-git/orca-li/issues).
-- **Privacy:** See the [privacy &amp; telemetry docs](https://orca.dev/docs/telemetry) for what anonymous usage data Orca collects and how to opt out.
+- **Privacy** — Read about local diagnostic logs and reports you can choose to send to support. [Privacy and diagnostics documentation](https://orca.dev/docs/telemetry)
 - **Show Support:** [Star](https://gitee.com/lancemorii-git/orca-li) this repo to follow along with our daily ships.
 
 ---

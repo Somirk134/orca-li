@@ -1,5 +1,5 @@
 import type { FreshWorkspaceAgentLaunch } from '@/lib/workspace/creation/worktree-startup-payload'
-import type { EventProps } from '../../../../../../shared/telemetry/telemetry-event-classification'
+
 import type { StartupCommandDelivery } from '../../../../../../shared/agent-launch/startup/codex-startup-delivery'
 import type { TuiAgent } from '../../../../../../shared/agent-launch/catalog/tui-agent'
 import type {
@@ -26,6 +26,7 @@ export type PtyPaneStartup = {
   resumeSource?: SavedResumeStartupSource
   launchToken?: string
   launchAgent?: TuiAgent
+  resumedFromSidebar?: true
   /** The agent launch the pane's own spawn starts, instead of `command`. */
   agentLaunch?: AgentPaneLaunchRequest
   freshAgentLaunch?: FreshWorkspaceAgentLaunch
@@ -34,7 +35,7 @@ export type PtyPaneStartup = {
   draftPrompt?: string
   sessionOptions?: Record<string, SessionOptionValue>
   /** Main emits agent_started only after successful spawn. */
-  telemetry?: EventProps<'agent_started'>
+
   /** Initial prompt-start status for agents that lack native prompt hooks. */
   initialAgentStatus?: { agent: TuiAgent; prompt: string }
   /** Show the restored-session banner when this startup command mounts. */

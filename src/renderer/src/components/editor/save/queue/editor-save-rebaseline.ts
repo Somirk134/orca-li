@@ -1,15 +1,18 @@
-import { editorSaveResourceKey } from '@/store/slices/editor/buffers/editor-buffer-identity'
-import { sameEditorSaveResource } from './editor-save-writer-view'
 import type { AppStoreApi } from './editor-save-queue-contract'
-import { writeEditorBuffer } from '@/store/slices/editor/buffers/editor-buffer-record'
-import { editorBufferIdOfView } from '@/store/slices/editor/buffers/editor-buffer-views'
 import type { AppState } from '@/store/types'
 import type { OpenFile } from '@/store/slices/editor/types/open-file'
-import { getWrittenContentDiskSignature } from '../../../../../../shared/file-write/disk-baseline-signature'
 import type { FileWriteDiskConflict } from '../../../../../../shared/file-write/file-write-disk-precondition'
+import { editorSaveResourceKey } from '@/store/slices/editor/buffers/editor-buffer-identity'
+import { sameEditorSaveResource } from './editor-save-writer-view'
+
+import { writeEditorBuffer } from '@/store/slices/editor/buffers/editor-buffer-record'
+import { editorBufferIdOfView } from '@/store/slices/editor/buffers/editor-buffer-views'
+
+import { getWrittenContentDiskSignature } from '../../../../../../shared/file-write/disk-baseline-signature'
+
 import { notifyEditorFileCacheStale } from '../../autosave/editor-autosave'
 import { hasPendingEditorBufferChange } from '../flush/editor-pending-flush'
-import { trackExternalChangeConflictAction } from '../../external-changes/editor-external-change-telemetry'
+
 import {
   pauseAutosaveForNonUtf8File,
   resumeAutosaveForNonUtf8File
@@ -136,9 +139,6 @@ export function settleEditorRecordAfterWrite(
     }
     noteEditorBaselineWrite(file.id)
     resumeAutosaveForNonUtf8File(file)
-    if (file.externalMutation === 'changed' && !discarded) {
-      trackExternalChangeConflictAction(file, 'save_overwrite')
-    }
     if (
       file.id !== source.id &&
       !store.getState().openFiles.find((peer) => peer.id === file.id)?.isDirty

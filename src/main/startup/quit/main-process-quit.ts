@@ -8,7 +8,6 @@ import { settleTeardownWithinDeadline, type NamedQuitTeardown } from './quit-tea
 import { quitTeardownStartGate } from './quit-teardown-start-gate'
 import { abortPluginGitForShutdown } from '../../plugins/installation/plugin-git-repository'
 import { destroySystemTray } from '../../tray/system-tray'
-import { shutdownTelemetry } from '../../telemetry/client'
 import { shutdownObservability } from '../../observability/index'
 import { applyTeamPolicyBeforeQuit, isQuittingForUpdate } from '../../updater/updater-service'
 import { recordUpdaterLifecycle } from '../../updater/updater-lifecycle-diagnostics'
@@ -144,10 +143,9 @@ function installWillQuitHandler(): void {
           console.warn('[shutdown] Quit teardown deadline reached', { pendingTeardowns })
         }
       })
-      .then(() => shutdownTelemetry())
       .then(() => shutdownObservability())
       .catch(() => {
-        /* swallow — telemetry must never prevent app.quit() */
+        /* Diagnostics must not prevent app.quit(). */
       })
       // Last before quitting, so it saves every extension write accepted during teardown.
       .then(() =>

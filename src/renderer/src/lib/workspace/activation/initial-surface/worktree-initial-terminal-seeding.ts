@@ -9,7 +9,7 @@ import { isTerminalWorkspaceEmptiedOnPurpose } from '../../../../../../shared/wo
 import { shouldSeedWorktreePrimaryTerminal } from '../../../../../../shared/worktree/creation/worktree-first-surface'
 import { createSequencedSetupAgentCommands } from '../../../../../../shared/agent-launch/startup/setup-agent-sequencing'
 import { getSetupRunnerCommandPlatformForPath } from '../../../../../../shared/agent-launch/startup/setup-runner-command'
-import { agentKindToTuiAgent } from '../../../../../../shared/agent-status/identity/agent-kind'
+
 import { useAppStore } from '@/store/index'
 import { queueHookCommandsForFirstWorktreeTab } from '@/lib/workspace/creation/setup/hook-command-delayed-delivery'
 import { resolveWorkspaceTerminalHostAuthority } from '@/lib/workspace/ownership/workspace-terminal-host-authority'
@@ -255,11 +255,7 @@ export function ensureWorktreeHasInitialTerminal(
 
   // Activation-created PTY spawns must not count as activity and reshuffle Recent.
   // Stamp before hooks so chat/provider chrome can resolve agent identity immediately.
-  const launchAgent =
-    sequencedStartup?.launchAgent ??
-    (sequencedStartup?.telemetry
-      ? (agentKindToTuiAgent(sequencedStartup.telemetry.agent_kind) ?? undefined)
-      : undefined)
+  const launchAgent = sequencedStartup?.launchAgent ?? undefined
   const terminalTab = store.createTab(worktreeId, undefined, undefined, {
     pendingActivationSpawn: true,
     ...(launchAgent ? { launchAgent } : {}),

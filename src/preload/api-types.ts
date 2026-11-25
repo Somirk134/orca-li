@@ -1,3 +1,4 @@
+import type { BrowserExtensionsBannerAssignmentReply } from '../shared/browser/extensions/browser-extensions-banner'
 import type {
   ClaudeAccountsApi,
   CodexAccountsApi,
@@ -69,12 +70,7 @@ import type { AvatarGenerationApi } from '../shared/avatar-generation/avatar-gen
 import type { SshApi } from './api/ssh/ssh-api'
 import type { PlainSshTerminalApi } from './api/terminal/plain-ssh-terminal-bridge'
 import type { LegacyRelayBridgeApi } from './api/mobile/legacy-relay-bridge-api'
-import type {
-  DiagnosticsApi,
-  MemoryApi,
-  StatsApi,
-  TelemetryApi
-} from './api/diagnostics/telemetry-api'
+import type { DiagnosticsApi, MemoryApi, StatsApi } from './api/diagnostics/diagnostics-api'
 import type { UiCommandEventApi } from './api/window-ui/ui-command-event-api'
 import type { UiWindowApi } from './api/window-ui/ui-window-api'
 import type { BotLinkEventApi } from './api/bot-link-event-api'
@@ -91,6 +87,8 @@ import type {
   SparsePresetsApi,
   WorktreeApi
 } from './api/workspaces/worktree-api'
+
+// Flattens contracts that share one PreloadApi key: an intersection is not type-identical to the flat shape.
 
 // Flattens contracts that share one PreloadApi key: an intersection is not type-identical to the flat shape.
 type Merged<T> = { [K in keyof T]: T[K] }
@@ -121,12 +119,8 @@ export type PreloadApi = {
   linear: LinearApi
   jira: JiraApi
   starNag: StarNagApi
-  telemetryTrack: TelemetryApi['telemetryTrack']
-  telemetrySetOptIn: TelemetryApi['telemetrySetOptIn']
   diagnostics: DiagnosticsApi
-  telemetryGetConsentState: TelemetryApi['telemetryGetConsentState']
-  telemetryAssignBrowserExtensionsBanner: TelemetryApi['telemetryAssignBrowserExtensionsBanner']
-  telemetryAcknowledgeBanner: TelemetryApi['telemetryAcknowledgeBanner']
+  browserExtensionsAssignBanner: () => Promise<BrowserExtensionsBannerAssignmentReply>
   settings: SettingsApi
   agentAwake: AgentAwakeApi
   localhostWorktreeLabels: LocalhostWorktreeLabelsApi

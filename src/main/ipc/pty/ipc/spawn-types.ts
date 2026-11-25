@@ -67,12 +67,6 @@ export type PtySpawnIpcArgs = {
   wslPassiveRestore?: unknown
   // Validate untyped launch input through AgentLaunch.safeParse.
   agentLaunch?: unknown
-  // Main validates renderer telemetry; retain unknown input types at the IPC boundary.
-  telemetry?: {
-    agent_kind?: unknown
-    launch_source?: unknown
-    request_kind?: unknown
-  }
 }
 
 export type AdoptStablePaneArgs = {

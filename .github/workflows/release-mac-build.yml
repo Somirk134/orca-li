@@ -143,15 +143,15 @@ jobs:
       - name: Verify macOS entitlements
         run: pnpm verify:macos-entitlements
 
-      # Set literal stable/rc telemetry identity through Vite define.
-      - name: Classify release tag for telemetry build identity
+      # Pin the diagnostics endpoint and channel for official release builds.
+      - name: Classify release tag for diagnostics build identity
         id: tag-classify
         shell: bash
         env:
           TAG: ${{ inputs.tag }}
         run: |
           set -euo pipefail
-          # Suffixed vX.Y.Z-rc.N.perf builds keep the same rc-channel telemetry identity.
+          # Suffixed vX.Y.Z-rc.N.perf builds keep the same rc-channel diagnostics identity.
           if [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-rc\.[0-9]+(\.[0-9A-Za-z]+)?$ ]]; then
             identity=rc
           elif [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
@@ -191,7 +191,6 @@ jobs:
           ORCA_BUILD_IDENTITY: ${{ steps.tag-classify.outputs.identity }}
           ORCA_RELEASE_JAVASCRIPT_SOURCE_SHA: ${{ inputs.javascript_source_sha }}
           ORCA_DIAGNOSTICS_TOKEN_URL: https://orca.dev/diagnostics/token
-          ORCA_POSTHOG_WRITE_KEY: ${{ secrets.ORCA_POSTHOG_WRITE_KEY }}
 
       # Design D2: the parent release-cut run merged it from every node-server lane at this tag.
       - name: Download the orcad deployment template from the release run
@@ -265,10 +264,6 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ inputs.tag }}
         run: node config/scripts/release/publication/assert-github-release-is-draft.mjs "${{ inputs.tag }}"
-
-      # Check after publish because builder’s single pack/upload invocation has no cheap interposition point.
-      - name: Verify telemetry constants present in app.asar
-        run: node config/scripts/desktop-build/telemetry-contracts/verify-telemetry-constants.mjs
 
       - name: Upload qualification artifacts
         if: inputs.qualification_only

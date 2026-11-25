@@ -6,7 +6,7 @@ import {
   type SetTerminalPaneTitleDetail
 } from '@/constants/terminal'
 import { resolveLeafIdForManager } from '@/lib/pane-manager/pane-key-resolution'
-import { consumePendingWebRuntimeSplitMirrorTelemetry } from '@/runtime/hosted-terminals/actions/web-runtime-terminal-split'
+
 import { scheduleRuntimeGraphSync } from '@/runtime/sync-runtime-graph/graph-sync-scheduler'
 import { closeTerminalTab } from '../../terminal/tab-lifecycle/terminal-tab-actions'
 import { useAppStore } from '@/store/index'
@@ -88,15 +88,7 @@ export function installTerminalPaneMountEvents(args: {
               split
             )
           : split()
-      const telemetrySuppressed =
-        !detail.command && createdPane
-          ? consumePendingWebRuntimeSplitMirrorTelemetry(detail.sourcePtyId, detail.direction)
-          : false
-      recordCreatedTerminalPaneSplit(createdPane, {
-        source: detail.telemetrySource ?? 'command',
-        direction: detail.direction,
-        telemetrySuppressed
-      })
+      recordCreatedTerminalPaneSplit(createdPane)
     }
   )
 

@@ -24,7 +24,6 @@ export function agentLaunchFolderWorkspaceCreator(
     startupPrompt,
     agentArgs,
     cwd,
-    launchSource,
     paneKey,
     options,
     accountEnv
@@ -43,7 +42,6 @@ export function agentLaunchFolderWorkspaceCreator(
       startupPrompt,
       startupAgentArgs: agentArgs,
       startupCwd: cwd,
-      launchSource,
       startupPaneKey: paneKey,
       startupLaunchPreferences: startupAgent
         ? toAgentLaunchPreferences(options, startupAgent)

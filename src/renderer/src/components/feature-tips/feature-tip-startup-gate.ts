@@ -1,17 +1,20 @@
-import {
-  getCompletedFeatureTipIds,
-  getOrderedUnseenFeatureTips,
-  type FeatureTip,
-  type FeatureTipId,
-  type FeatureTipSeenId
+import type {
+  FeatureTip,
+  FeatureTipId,
+  FeatureTipSeenId
 } from '../../../../shared/feature-education/feature-tips'
-import { resolveAiVaultSearchSettings } from '../../../../shared/ai-vault/search/ai-vault-search-settings'
-import { isBotsEnabled } from '../../../../shared/bots-switch'
 import type { CliInstallStatus } from '../../../../shared/cli/cli-install-types'
 import type { FeatureInteractionState } from '../../../../shared/feature-education/interactions/feature-interactions'
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
 import type { ChatUiLaunchTipVariant } from '../../../../shared/feature-education/chat-ui-launch-tip-audience'
 import type { OnboardingState } from '../../../../shared/onboarding/onboarding-state-types'
+import {
+  getCompletedFeatureTipIds,
+  getOrderedUnseenFeatureTips
+} from '../../../../shared/feature-education/feature-tips'
+import { resolveAiVaultSearchSettings } from '../../../../shared/ai-vault/search/ai-vault-search-settings'
+import { isBotsEnabled } from '../../../../shared/bots-switch'
+
 import { shouldShowOnboarding } from '../onboarding/should-show-onboarding'
 
 export type FeatureTipsAppOpenDecision =
@@ -28,7 +31,7 @@ export function isCliFeatureTipCompleted(status: CliInstallStatus): boolean {
 export type FeatureTipSettings = {
   aiVaultSearch?: GlobalSettings['aiVaultSearch']
   botsEnabled?: GlobalSettings['botsEnabled']
-  telemetry?: GlobalSettings['telemetry']
+  featureEducation?: GlobalSettings['featureEducation']
 }
 
 export function isSessionSearchFeatureTipCompleted(
@@ -60,7 +63,7 @@ export function getPendingFeatureTips(args: {
 }): FeatureTip[] {
   return getOrderedUnseenFeatureTips({
     seenTipIds: new Set(args.seenTipIds),
-    telemetry: args.settings?.telemetry,
+    featureEducation: args.settings?.featureEducation,
     completedTipIds: getCompletedFeatureTipIds({
       cliInstalled: args.cliInstalled,
       sessionSearchTipCompleted: isSessionSearchFeatureTipCompleted(args.settings, args.webClient),

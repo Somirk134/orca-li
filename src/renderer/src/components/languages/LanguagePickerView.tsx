@@ -87,7 +87,6 @@ export function LanguagePickerView(props: LanguagePickerViewProps): React.JSX.El
       </div>
       {requesting ? (
         <LanguageRequestForm
-          onboarding={onboarding}
           initialDraft={props.requestDraft}
           onBack={props.onRequestBack}
           onDone={props.onDone}

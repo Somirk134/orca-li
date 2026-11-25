@@ -30,11 +30,7 @@ import type {
   PtyRendererDeliveryHealthReply,
   PtyRendererDeliveryStateReport
 } from '../../../shared/terminal/pty/diagnostics/pty-renderer-delivery-health'
-import type {
-  AgentKind,
-  LaunchSource,
-  RequestKind
-} from '../../../shared/telemetry/schemas/telemetry-property-schemas'
+
 import type { TerminalSideEffectBatch } from '../../../shared/terminal/output/terminal-side-effect-facts'
 import type { TerminalViewAttributes } from '../../../shared/terminal/protocol/queries/terminal-view-attributes'
 import type { TuiAgent } from '../../../shared/agent-launch/catalog/tui-agent'
@@ -88,7 +84,6 @@ export type PtyApi = {
     wslPassiveRestore?: true
     agentLaunch?: AgentPaneLaunchRequest
     // Main emits agent_started only after a successful spawn.
-    telemetry?: { agent_kind: AgentKind; launch_source: LaunchSource; request_kind: RequestKind }
   }) => Promise<{
     id: string
     /** Which lifetime of `id` this reply named; absent when the execution host predates the field. */
@@ -121,7 +116,6 @@ export type PtyApi = {
   }>
   write: (id: string, data: string, inputKind: TerminalInputKind) => void
   /** Genuine xterm input admitted by a local or remote transport; carries no terminal bytes. */
-  noteUserInput?: () => void
   /** `requireWriteSettlement` waits for the provider's acknowledgment on any provider. */
   writeAccepted: (
     id: string,

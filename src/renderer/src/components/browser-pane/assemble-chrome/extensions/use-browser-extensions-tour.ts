@@ -1,12 +1,11 @@
+import type { ContextualTourId } from '../../../../../../shared/feature-education/contextual-tours/contextual-tours'
+import type { FeatureInteractionState } from '../../../../../../shared/feature-education/interactions/feature-interactions'
+import type { BrowserExtensionsBannerAssignmentReply } from '../../../../../../shared/browser/extensions/browser-extensions-banner'
 import { useEffect, useState } from 'react'
 import { useAppStore } from '@/store/index'
 import { isContextualTourSessionConsumed } from '@/store/slices/ui/ui-slice-tour-actions'
-import type { ContextualTourId } from '../../../../../../shared/feature-education/contextual-tours/contextual-tours'
-import type { FeatureInteractionState } from '../../../../../../shared/feature-education/interactions/feature-interactions'
-import {
-  activeBrowserExtensionsBanner,
-  type BrowserExtensionsBannerAssignmentReply
-} from '../../../../../../shared/browser/extensions/browser-extensions-banner'
+
+import { activeBrowserExtensionsBanner } from '../../../../../../shared/browser/extensions/browser-extensions-banner'
 import { requestContextualTourWhenReady } from '@/components/contextual-tours/request-contextual-tour-when-ready'
 
 // Why renderer start: "a later visit" means the browser was first opened before this app session.
@@ -58,7 +57,7 @@ function requestBrowserExtensionsBannerAssignment(): Promise<
   BrowserExtensionsBannerAssignmentReply['status']
 > {
   assignmentRequest ??= Promise.resolve()
-    .then(() => window.api.telemetryAssignBrowserExtensionsBanner())
+    .then(() => window.api.browserExtensionsAssignBanner())
     .then(
       (reply) => {
         const status = reply?.status
@@ -97,7 +96,9 @@ export function useBrowserExtensionsTour(enabled: boolean, toolbarReady: boolean
     if (!eligible) {
       return null
     }
-    const banner = activeBrowserExtensionsBanner(s.settings?.telemetry?.browserExtensionsBanner)
+    const banner = activeBrowserExtensionsBanner(
+      s.settings?.featureEducation?.browserExtensionsBanner
+    )
     return banner === undefined ? 'assign' : banner === 'none' ? null : 'show'
   })
   const [usesDefaultBanner, setUsesDefaultBanner] = useState(false)

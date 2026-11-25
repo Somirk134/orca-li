@@ -1,6 +1,6 @@
 import { OnboardingLanguageSwitcher } from './OnboardingLanguageSwitcher'
 import { useOnboardingLanguageOffer } from './use-onboarding-language-offer'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { cn } from '@/lib/class-names'
 import { isEditableTarget } from '@/lib/text-input/focus/editable-target'
 import {
@@ -53,24 +53,18 @@ export default function OnboardingFlow({
   const languageOffer = useOnboardingLanguageOffer(onboarding.lastCompletedStep)
   const [languagePickerOpen, setLanguagePickerOpen] = useState(false)
   const [skipConfirmOpen, setSkipConfirmOpen] = useState(false)
-  const skipConfirmAdvancedViaRef = useRef<'button' | 'keyboard'>('button')
   const { next: flowNext, dismissOnboarding: flowDismissOnboarding } = flow
 
-  const requestSkipConfirmation = useCallback(
-    (advancedVia: 'button' | 'keyboard') => {
-      if (busyLabel || skipConfirmOpen || languagePickerOpen) {
-        return
-      }
-      skipConfirmAdvancedViaRef.current = advancedVia
-      setSkipConfirmOpen(true)
-    },
-    [busyLabel, skipConfirmOpen, languagePickerOpen]
-  )
+  const requestSkipConfirmation = useCallback(() => {
+    if (busyLabel || skipConfirmOpen || languagePickerOpen) {
+      return
+    }
+    setSkipConfirmOpen(true)
+  }, [busyLabel, skipConfirmOpen, languagePickerOpen])
 
   const confirmSkipOnboarding = useCallback(() => {
-    const advancedVia = skipConfirmAdvancedViaRef.current
     setSkipConfirmOpen(false)
-    void flowDismissOnboarding(advancedVia)
+    void flowDismissOnboarding()
   }, [flowDismissOnboarding])
 
   // Depend on stable callbacks/step ID so the changing flow object cannot churn the key listener.
@@ -88,7 +82,7 @@ export default function OnboardingFlow({
         return
       }
       event.preventDefault()
-      void flowNext('keyboard')
+      void flowNext()
     }
     addAppKeyListener('keydown', onKeyDown)
     return () => removeAppKeyListener('keydown', onKeyDown)
@@ -100,7 +94,7 @@ export default function OnboardingFlow({
         return
       }
       event.preventDefault()
-      requestSkipConfirmation('keyboard')
+      requestSkipConfirmation()
     }
     addAppKeyListener('keydown', onKeyDown)
     return () => removeAppKeyListener('keydown', onKeyDown)
@@ -115,7 +109,7 @@ export default function OnboardingFlow({
           if (!shouldRequestOnboardingSkipConfirmation(event)) {
             return
           }
-          requestSkipConfirmation('button')
+          requestSkipConfirmation()
         }}
       >
         <div

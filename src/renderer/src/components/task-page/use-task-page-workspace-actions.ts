@@ -41,7 +41,7 @@ export function useTaskPageWorkspaceActions<Model extends TaskPageWorkspaceActio
         prefilledName: getGitHubWorkItemWorkspaceSeed(item),
         initialRepoId: item.repoId,
         enableIssueAutomation: item.type === 'issue',
-        telemetrySource: 'sidebar'
+        creationSource: 'sidebar'
       })
     },
     [openModal, repos]
@@ -110,7 +110,7 @@ export function useTaskPageWorkspaceActions<Model extends TaskPageWorkspaceActio
         ),
         prefilledName: getGitLabWorkItemWorkspaceSeed(item),
         initialRepoId: item.repoId,
-        telemetrySource: 'sidebar'
+        creationSource: 'sidebar'
       })
     },
     [openModal, repos]

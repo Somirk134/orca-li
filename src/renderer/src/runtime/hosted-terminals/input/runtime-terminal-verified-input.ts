@@ -41,7 +41,7 @@ export async function sendRuntimePtyInputVerified(
     const accepted = await window.api.pty.writeAccepted(ptyId, data, inputKind)
     if (!accepted) {
       window.api.pty.write(ptyId, data, inputKind)
-      // SSH/local fallback writes are fire-and-forget; boolean advances UX while hook telemetry proves actual turns.
+      // SSH/local fallback writes are fire-and-forget; the result advances the pending UI.
       recordRuntimeTerminalInputForPtyId(ptyId)
       return true
     }

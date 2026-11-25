@@ -81,12 +81,7 @@ export const BackendBootstrapSchema = z
   .strip()
 export type BackendBootstrap = z.infer<typeof BackendBootstrapSchema>
 export type BackendDesktopOwner = NonNullable<BackendBootstrap['desktopOwner']>
-export const BACKEND_CAPABILITIES = [
-  'usage',
-  'usage.catalog',
-  'usage.claudeProfileDirs',
-  'usage.telemetry'
-] as const
+export const BACKEND_CAPABILITIES = ['usage', 'usage.catalog', 'usage.claudeProfileDirs'] as const
 
 export const BackendRequestSchema = z
   .object({

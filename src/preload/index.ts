@@ -100,16 +100,8 @@ import { agentStatusApi } from './api/agent-status/agent-status-bridge'
 
 installBrowserFindListener()
 
-const telemetryTrackApi: PreloadApi['telemetryTrack'] = (name, props) =>
-  ipcRenderer.invoke('telemetry:track', name, props)
-const telemetrySetOptInApi: PreloadApi['telemetrySetOptIn'] = (optedIn) =>
-  ipcRenderer.invoke('telemetry:setOptIn', optedIn)
-const telemetryAcknowledgeBannerApi: PreloadApi['telemetryAcknowledgeBanner'] = () =>
-  ipcRenderer.invoke('telemetry:acknowledgeBanner')
-const telemetryAssignBrowserExtensionsBannerApi: PreloadApi['telemetryAssignBrowserExtensionsBanner'] =
-  () => ipcRenderer.invoke('telemetry:assignBrowserExtensionsBanner')
-const telemetryGetConsentStateApi: PreloadApi['telemetryGetConsentState'] = () =>
-  ipcRenderer.invoke('telemetry:getConsentState')
+const browserExtensionsAssignBannerApi: PreloadApi['browserExtensionsAssignBanner'] = () =>
+  ipcRenderer.invoke('browserExtensions:assignBanner')
 
 const api = {
   app: appApi,
@@ -143,11 +135,7 @@ const api = {
   linear: linearApi,
   jira: jiraApi,
   starNag: starNagApi,
-  telemetryTrack: telemetryTrackApi,
-  telemetrySetOptIn: telemetrySetOptInApi,
-  telemetryAcknowledgeBanner: telemetryAcknowledgeBannerApi,
-  telemetryGetConsentState: telemetryGetConsentStateApi,
-  telemetryAssignBrowserExtensionsBanner: telemetryAssignBrowserExtensionsBannerApi,
+  browserExtensionsAssignBanner: browserExtensionsAssignBannerApi,
   diagnostics: diagnosticsApi,
   settings: settingsApi,
   agentAwake: agentAwakeApi,

@@ -9,7 +9,7 @@ import type {
   WorkspaceStatus
 } from '../../../../../shared/worktree/types'
 import type { TuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent'
-import type { WorkspaceSource as WorkspaceCreateTelemetrySource } from '../../../../../shared/workspace/creation/workspace-source'
+import type { WorkspaceSource as WorkspaceCreateSource } from '../../../../../shared/workspace/creation/workspace-source'
 import type {
   CreateSparseCheckoutRequest,
   CreateWorktreeArgs,
@@ -19,7 +19,7 @@ import type {
 import type { WorktreeStartupLaunch } from '../../../../../shared/worktree/creation/launch-types'
 
 import type { AgentStartupPlan } from '../../../../../shared/agent-launch/startup/tui-agent-startup'
-import type { AgentStartedTelemetry } from '@/lib/workspace/creation/worktree-startup-payload'
+import type { LaunchSource } from '../../../../../shared/agent-launch/launch-source'
 import type {
   TaskSourceContext,
   WorkspaceRunContext
@@ -87,7 +87,7 @@ export type WorktreeCreationRequest = {
     }
   }
   sparseCheckout?: CreateSparseCheckoutRequest
-  telemetrySource?: WorkspaceCreateTelemetrySource
+  creationSource?: WorkspaceCreateSource
   linkedIssue?: number
   linkedPR?: number
   pushTarget?: GitPushTarget
@@ -137,7 +137,7 @@ export type WorktreeCreationRequest = {
   launchDraftPrompt?: string
   // Composer fixes launchDraftPrompt/quickPrompt delivery beside agentLaunchRoute; never rederive it later.
   promptDelivery?: 'draft' | 'auto-submit'
-  quickTelemetry: AgentStartedTelemetry | null
+  quickLaunchSource: LaunchSource | null
   // Sequential-create completion must preserve focus in the next workspace name field.
   suppressTerminalFocusOnCompletion?: boolean
   /** "None" in the composer: when setup runs, open only its tab instead of an extra shell. */

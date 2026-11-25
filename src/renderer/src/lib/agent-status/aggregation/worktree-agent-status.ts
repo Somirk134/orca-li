@@ -1,15 +1,9 @@
 import type { TerminalTab } from '../../../../../shared/workspace-layout/terminal-tab-types'
-import { isTuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent-config'
+
 import type { Worktree } from '../../../../../shared/worktree/types'
-import type {
-  AgentStatusState,
-  AgentType
-} from '../../../../../shared/agent-status/contracts/agent-status-types'
+import type { AgentStatusState } from '../../../../../shared/agent-status/contracts/agent-status-types'
 import { tabHasLivePty } from '../../../../../shared/workspace-layout/terminal-surfaces/tab-has-live-pty'
 import type { WorktreeStatus } from '../../../../../shared/worktree/row-display/worktree-status-rollup'
-import { tuiAgentToAgentKind } from '../../../../../shared/agent-status/identity/agent-kind'
-import { agentTypeToIconAgent } from '../../../../../shared/agent-status/presentation/agent-type-icon-agent'
-import type { AgentKind } from '../../../../../shared/telemetry/schemas/telemetry-property-schemas'
 
 import type { AgentStatus } from '../../../../../shared/agent-status/title/agent-title-core'
 import { detectAgentStatusFromTitle } from '../../../../../shared/agent-status/title/agent-title-status'
@@ -84,11 +78,6 @@ export function getWorkingAgentsPerWorktree({
   }
 
   return result
-}
-
-export function agentKindForAgentType(agentType: AgentType | null | undefined): AgentKind {
-  const tuiAgent = agentTypeToIconAgent(agentType)
-  return isTuiAgent(tuiAgent) ? tuiAgentToAgentKind(tuiAgent) : 'other'
 }
 
 /** Map explicit agent states to shared visual statuses; blocked and waiting both require permission attention. */

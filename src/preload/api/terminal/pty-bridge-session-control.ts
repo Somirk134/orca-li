@@ -31,11 +31,7 @@ import type {
 } from '../../../shared/terminal/pty/diagnostics/pty-renderer-delivery-health'
 import type { TerminalViewAttributes } from '../../../shared/terminal/protocol/queries/terminal-view-attributes'
 import type { PtyMainDeliveryDiagnostics } from '../../../shared/terminal/pty/diagnostics/pty-delivery-diagnostics'
-import type {
-  AgentKind,
-  LaunchSource,
-  RequestKind
-} from '../../../shared/telemetry/schemas/telemetry-property-schemas'
+
 import type { PreloadApi } from '../../api-types'
 import type { TerminalPanePlacement } from '../../../shared/workspace-layout/terminal-topology/terminal-pane-placement'
 import type { AgentPaneLaunchRequest } from '../../../shared/agent-launch/contracts/agent-pane-launch-request'
@@ -71,7 +67,6 @@ export const ptySessionControlApi = {
     spawnIntent?: SpawnIntent
     wslPassiveRestore?: true
     agentLaunch?: AgentPaneLaunchRequest
-    telemetry?: { agent_kind: AgentKind; launch_source: LaunchSource; request_kind: RequestKind }
   }): Promise<{
     id: string
     incarnationId?: string
@@ -103,7 +98,6 @@ export const ptySessionControlApi = {
   write: (id: string, data: string, inputKind: TerminalInputKind): void => {
     ipcRenderer.send('pty:write', { id, data, inputKind })
   },
-  noteUserInput: (): void => ipcRenderer.send('pty:noteUserInput'),
   writeAccepted: (
     id: string,
     data: string,

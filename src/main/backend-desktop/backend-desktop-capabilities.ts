@@ -9,11 +9,8 @@ import {
 import { randomUUID } from 'node:crypto'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { agentTokenUsageDailySchema } from '../../shared/telemetry/schemas/telemetry-agent-token-usage-schema'
 import { claudeProfileTranscriptDirs } from '../claude-usage/transcript-file-discovery'
 import { readUsageWorktreeCatalog } from '../usage/worktree-attribution/usage-worktree-metadata'
-import { isTelemetryEnabled } from '../telemetry/client'
-import { captureAgentTokenUsageDaily } from '../telemetry/agent-token-usage-capture'
 import type { UsageWorktreeSource } from '../usage/worktree-attribution/usage-worktree-metadata'
 import { currentWorkerEntryLayout } from '../worker-threads/worker-thread-entry-path'
 import { isRendererDocumentNavigation } from '../window/security/renderer-document-navigation'
@@ -51,18 +48,12 @@ export function backendDocumentRole(contents: WebContents): BackendDocumentRole 
 export function createBackendDesktopCapabilities(
   store: UsageWorktreeSource
 ): (method: string, params: unknown) => Promise<unknown> {
-  return async (method, params) => {
+  return async (method) => {
     if (method === 'usage.catalog') {
       return readUsageWorktreeCatalog(store)
     }
     if (method === 'usage.claudeProfileDirs') {
       return claudeProfileTranscriptDirs()
-    }
-    if (method === 'usage.telemetry.enabled') {
-      return isTelemetryEnabled()
-    }
-    if (method === 'usage.telemetry.captureDaily') {
-      return captureAgentTokenUsageDaily(agentTokenUsageDailySchema.parse(params))
     }
     throw new Error('This desktop capability is not supported.')
   }

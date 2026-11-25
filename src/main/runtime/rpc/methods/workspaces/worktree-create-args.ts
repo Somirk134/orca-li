@@ -1,6 +1,5 @@
 import { pickApprovedSetupHashes } from '../../../../../shared/worktree/creation/approved-setup-hashes'
 import { terminalImageViewerSupported } from '../../../terminal/launch/terminal-image-viewer-env'
-import { callerLaunchSource } from '../../../../agent-launch/agent-started-telemetry'
 import type { z } from 'zod'
 import { resolveRuntimeNavigationTarget } from '../../../../../shared/remote-runtime/session-graph/runtime-navigation'
 import type { OrcaRuntimeService } from '../../../orca-runtime'
@@ -30,7 +29,6 @@ export function buildManagedWorktreeCreateArgs(
   origin?: Parameters<typeof terminalImageViewerSupported>[0]
 ): ManagedWorktreeCreateArgs {
   const viewerSupported = origin && terminalImageViewerSupported(origin)
-  const launchSource = callerLaunchSource(origin ?? {}, params.launchSource)
   // Why: another owner's provenance is a label only; this host's create policy stays as before.
   const hostAutomationCreate =
     provenance.automationProvenance !== undefined &&
@@ -63,7 +61,6 @@ export function buildManagedWorktreeCreateArgs(
     comment: params.comment,
     displayName: params.displayName,
     displayNameKind: params.displayNameKind,
-    telemetrySource: params.telemetrySource,
     workspaceStatus: params.workspaceStatus,
     manualOrder: params.manualOrder,
     ...(params.nestWorkspaces !== undefined ? { nestWorkspaces: params.nestWorkspaces } : {}),
@@ -114,7 +111,6 @@ export function buildManagedWorktreeCreateArgs(
       : undefined,
     ...(params.startupAgent ? { startupAgent: params.startupAgent } : {}),
     ...(params.startupPrompt !== undefined ? { startupPrompt: params.startupPrompt } : {}),
-    ...(launchSource ? { startupLaunchSource: launchSource } : {}),
     ...(params.startupAgentArgs !== undefined ? { startupAgentArgs: params.startupAgentArgs } : {}),
     ...(params.startupSessionOptions
       ? { startupSessionOptions: params.startupSessionOptions }

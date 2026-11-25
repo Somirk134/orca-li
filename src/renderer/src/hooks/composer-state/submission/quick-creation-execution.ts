@@ -44,7 +44,7 @@ export function useQuickCreationExecution(input: QuickCreationExecutionInput) {
     settings,
     sparseEnabled,
     taskSourceContext,
-    telemetrySource
+    creationSource
   } = input
 
   const executeQuickCreation = useCallback(
@@ -158,7 +158,7 @@ export function useQuickCreationExecution(input: QuickCreationExecutionInput) {
         launchHost: selectedRepoAgentLaunchFact,
         shell: selectedRepoStartupShell,
         isRemote: selectedRepoIsRemote,
-        telemetrySource,
+        creationSource,
         route: agentLaunchRoute,
         launchInputs: options?.launchInputs,
         legacyLaunchInputs: options?.legacyLaunchInputs,
@@ -190,7 +190,7 @@ export function useQuickCreationExecution(input: QuickCreationExecutionInput) {
         setupDecision: effectiveSetupDecision,
         sparseDirectories: selectedRepoIsGit && sparseEnabled ? normalizedSparseDirectories : null,
         sparsePresetId: effectivePresetId,
-        telemetrySource,
+        creationSource,
         linkedIssue: submitLinkedIssueNumber,
         linkedPR: submitLinkedPR,
         pushTarget: submitPushTarget,
@@ -236,7 +236,7 @@ export function useQuickCreationExecution(input: QuickCreationExecutionInput) {
         quickPrompt,
         launchDraftPrompt: quickDraftPrompt,
         promptDelivery,
-        quickTelemetry: quickStartup.telemetry,
+        quickLaunchSource: quickStartup.launchSource,
         suppressTerminalFocusOnCompletion: createMultiple,
         setupOnly: options?.setupOnly === true
       })
@@ -294,7 +294,7 @@ export function useQuickCreationExecution(input: QuickCreationExecutionInput) {
       settings,
       sparseEnabled,
       taskSourceContext,
-      telemetrySource
+      creationSource
     ]
   )
 

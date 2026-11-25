@@ -41,10 +41,7 @@ export async function importFreshDaemonInit(state: DaemonInitMockState) {
     localFallbackProvider,
     setLocalPtyProviderMock,
     unbindLocalProviderListenersMock,
-    rebindLocalProviderListenersMock,
-    trackDaemonReplacedMock,
-    trackDaemonRetiredMock,
-    trackDaemonAdoptedMock
+    rebindLocalProviderListenersMock
   } = state
 
   vi.resetModules()
@@ -65,9 +62,6 @@ export async function importFreshDaemonInit(state: DaemonInitMockState) {
   setLocalPtyProviderMock.mockClear()
   unbindLocalProviderListenersMock.mockClear()
   rebindLocalProviderListenersMock.mockClear()
-  trackDaemonReplacedMock.mockClear()
-  trackDaemonRetiredMock.mockClear()
-  trackDaemonAdoptedMock.mockClear()
   checkDaemonHealthMock.mockClear()
   checkDaemonHealthMock.mockResolvedValue('healthy')
   healthCheckDaemonMock.mockClear()

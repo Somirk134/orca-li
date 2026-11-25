@@ -163,7 +163,7 @@ function loginPreflightSucceeds(
 }
 
 /** Await asynchronously to keep main responsive; null means no probe ran.
- * Rejections expire; accepted state changes through the health watch. Return outcomes for detached-daemon telemetry. */
+ * Rejections expire; accepted state changes through the health watch. Return outcomes to the detached-daemon health watch. */
 export async function prepareMacosTccLoginShell(): Promise<LoginPreflightOutcome | null> {
   if (process.platform !== 'darwin' || isDisabledByEnv()) {
     return null

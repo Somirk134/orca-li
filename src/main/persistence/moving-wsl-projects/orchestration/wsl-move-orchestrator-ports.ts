@@ -5,10 +5,7 @@ import type {
   WslMoveResult
 } from '../../../../shared/wsl-move/wsl-move-driver-types'
 import type { WslMoveUseLocallyResult } from '../../../../shared/wsl-move/wsl-moved-project'
-import type {
-  WslMoveOrchestratorRecord,
-  WslMoveOrchestratorTrigger
-} from '../../../../shared/wsl-move/wsl-move-orchestrator-types'
+import type { WslMoveOrchestratorRecord } from '../../../../shared/wsl-move/wsl-move-orchestrator-types'
 import type { WslMovedDistroVerdict } from './wsl-move-orchestrator-external-transitions'
 
 export type WslMoveHostReadiness = 'ready' | 'not-running' | 'unverifiable' | 'failed'
@@ -64,12 +61,6 @@ export type WslMoveOrchestratorPorts = {
   save: (records: ReadonlyMap<string, WslMoveOrchestratorRecord>) => void
   /** Returns the cancel. */
   schedule: (delayMs: number, run: () => void) => () => void
-  /** One row per state change; `cause` is the preview or result behind it. */
-  track: (
-    trigger: WslMoveOrchestratorTrigger,
-    record: WslMoveOrchestratorRecord,
-    cause?: WslMovePreview | WslMoveResult
-  ) => void
   publish: (records: WslMoveOrchestratorRecord[]) => void
   /** Runs a step the user asked for as their act on the distro (the WSL stopped-distro gates). */
   runAsUserAct: <T>(distro: string, act: () => Promise<T>) => Promise<T>

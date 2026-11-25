@@ -1,25 +1,19 @@
-import { useCallback, type Dispatch, type SetStateAction } from 'react'
+import type { Dispatch, SetStateAction } from 'react'
 import type { AgentType } from '../../../../../../shared/agent-status/contracts/agent-status-types'
-import {
-  emitNativeChatMessageSent,
-  emitNativeChatPickerItemAccepted
-} from '@/components/native-chat/telemetry/native-chat-telemetry'
-import {
-  sendNativeChatMessage,
-  sendNativeChatTypedCommand,
-  type NativeChatSendHandle
-} from '../../session/terminal/send/native-chat-runtime-send'
-import {
-  nativeChatComposerTargetIsRemote,
-  type NativeChatResolvedTarget
-} from '../submit/native-chat-composer-target'
+import type { NativeChatSendHandle } from '../../session/terminal/send/native-chat-runtime-send'
+import type { NativeChatResolvedTarget } from '../submit/native-chat-composer-target'
 import type { NativeChatPickerItem } from '../../../../../../shared/native-chat/input/composer/native-chat-picker-items'
 import type { NativeChatSendLifecycle } from '../../session/terminal/send/use-native-chat-send-lifecycle'
 import type { NativeChatPtySessionOptionsSurface } from '../../../../../../shared/native-chat/input/session-options/native-chat-pty-session-options'
+import type { NativeChatLocalCommandAnswer } from '../../session/options/terminal/use-native-chat-local-command-answer'
+import { useCallback } from 'react'
+
 import {
-  answerNativeChatCommandInComposer,
-  type NativeChatLocalCommandAnswer
-} from '../../session/options/terminal/use-native-chat-local-command-answer'
+  sendNativeChatMessage,
+  sendNativeChatTypedCommand
+} from '../../session/terminal/send/native-chat-runtime-send'
+
+import { answerNativeChatCommandInComposer } from '../../session/options/terminal/use-native-chat-local-command-answer'
 
 export function useNativeChatPickerCommandDispatch(args: {
   agent: AgentType
@@ -77,7 +71,6 @@ export function useNativeChatPickerCommandDispatch(args: {
           setNotice
         })
       ) {
-        emitNativeChatPickerItemAccepted({ agent, itemKind: 'command' })
         setActiveSuggestion(0)
         return
       }
@@ -86,15 +79,12 @@ export function useNativeChatPickerCommandDispatch(args: {
           ? sendNativeChatTypedCommand(target.ptyId, text)
           : sendNativeChatMessage(target.ptyId, text)
       trackPendingSend(delivery)
-      emitNativeChatPickerItemAccepted({ agent, itemKind: 'command' })
+
       // Match typed-command composer cleanup; stale attachments must not ride the next prompt.
       onSlashCommand?.(text)
       sessionOptionsSurface?.recordOutgoingCommand(text)
       onCommandSent?.(text, delivery)
-      emitNativeChatMessageSent({
-        agent,
-        runtime: nativeChatComposerTargetIsRemote(target.ptyId) ? 'remote' : 'local'
-      })
+
       onSubmitted?.()
       setDraft('')
       setCaret(0)

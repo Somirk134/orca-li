@@ -3,7 +3,6 @@
  * exited. Lost contact leaves panes unverifiable, so it never counts (#29626).
  * COMPAT(legacy-relay-bridge): revisit 2027-01-15.
  */
-import type { LegacyRelayBridgeHost } from './legacy-relay-bridge-registry'
 import type { LegacyRelayTargetBridge } from './legacy-relay-target-bridge'
 
 /** Exits are keyed by bridge instance, so a replaced bridge's exit never counts for the next. */
@@ -18,13 +17,8 @@ export function onLastBridgedTerminalExit(listener: ((targetId: string) => void)
   lastExitListener = listener
 }
 
-export function noteBridgedExit(
-  bridge: MoveRetryBridge,
-  targetId: string,
-  host: Pick<LegacyRelayBridgeHost, 'report'>
-): void {
+export function noteBridgedExit(bridge: MoveRetryBridge, targetId: string): void {
   exitedSincePublish.set(bridge, targetId)
-  host.report(targetId, 'terminal_exited', 0)
 }
 
 /** `servesNone`: no pane is left, live or unverifiable, and no closed tab's stop is owed. */

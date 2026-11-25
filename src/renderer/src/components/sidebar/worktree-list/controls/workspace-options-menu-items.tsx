@@ -1,4 +1,10 @@
-import { Fragment, useMemo, type ComponentType, type JSX } from 'react'
+import type { ComponentType, JSX } from 'react'
+import type { SidebarHostOption } from './sidebar-host-options'
+import type {
+  WorkspaceViewOptionKey,
+  WorkspaceViewSection
+} from '../../../../../../shared/workspace-view/workspace-view-options'
+import { Fragment, useMemo } from 'react'
 import { useAppStore } from '@/store'
 import {
   DropdownMenuLabel,
@@ -15,11 +21,7 @@ import { useShallow } from 'zustand/react/shallow'
 import { selectSidebarFilterState, sidebarWorkspaceRowFilters } from './sidebar-filter-actions'
 import SidebarRepositoryFilterSection from './SidebarRepositoryFilterSection'
 import { WorkspaceFilterOptionRow } from './workspace-filter-option-row'
-import {
-  getSidebarHostVisibilityLabel,
-  shouldShowHostScopeControls,
-  type SidebarHostOption
-} from './sidebar-host-options'
+import { getSidebarHostVisibilityLabel, shouldShowHostScopeControls } from './sidebar-host-options'
 import { useSidebarHostScopeOptions } from './use-sidebar-host-scope-options'
 import { SidebarHostScopeMenuSection } from './SidebarHostScopeMenuSection'
 import { PROJECT_ORDER_OPTIONS, SORT_OPTIONS } from './sidebar-workspace-option-items'
@@ -28,17 +30,12 @@ import {
   WorktreeCardLayoutMenuItem,
   WorktreeCardPropertiesMenuItem
 } from '../../workspace-card/surface/worktree-card-option-items'
-import {
-  getShownWorkspaceViewSections,
-  type WorkspaceViewOptionKey,
-  type WorkspaceViewSection
-} from '../../../../../../shared/workspace-view/workspace-view-options'
+import { getShownWorkspaceViewSections } from '../../../../../../shared/workspace-view/workspace-view-options'
 import { useTranslate } from '@/i18n/use-translate'
 import { SidebarGroupByToggle } from './SidebarGroupByToggle'
 import { HideBotCreatedFilterRow } from '@/components/bots/HideBotCreatedFilterRow'
 import { withoutHiddenRepos } from '../../../../../../shared/project/catalog/hidden-projects'
 import { selectDrawsNewWorktreeCards } from '@/store/appearance/worktree-card-style'
-import { trackWorktreeCardStyleChanged } from '../../workspace-card/template/worktree-card-style-telemetry'
 
 export function useWorkspaceOptionsFilterBadge(): {
   hasAnyFilter: boolean
@@ -104,9 +101,6 @@ function CardStyleOption({ preserveWorkspaceBoardOpen }: OptionItemProps): JSX.E
                 return
               }
               state.setWorktreeCardsIntroChoice(null)
-              if (next !== experimental) {
-                trackWorktreeCardStyleChanged(next, 'options_menu')
-              }
             })
           }}
         >

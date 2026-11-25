@@ -1,5 +1,5 @@
 import type { Dispatch, SetStateAction } from 'react'
-import type { AddRepoExistingWorkspaceSource } from '../../../../../../shared/telemetry/schemas/telemetry-property-schemas'
+import type { AddRepoExistingWorkspaceSource } from '../../../../../../shared/repository/project-admission-source'
 import type { ProjectGroupImportResult } from '../../../../../../shared/project/groups/project-group-types'
 import type { WorktreeFetchOptions } from '@/store/slices/worktrees/listing/worktree-fetch-options'
 import { useAddRepoNestedImportFlow } from './useAddRepoNestedImportFlow'
@@ -15,11 +15,9 @@ export function useAddRepoNestedReviewController({
   importNestedRepos,
   onGitRepoReady,
   setIsAdding,
-  setStep,
-  reviewRuntimeEnvironmentId
+  setStep
 }: {
   activeRuntimeEnvironmentId: string | null | undefined
-  reviewRuntimeEnvironmentId: string | null | undefined
   cancelNestedRepoScan: (
     scanId: string,
     options: { runtimeEnvironmentId: string | null }
@@ -45,13 +43,9 @@ export function useAddRepoNestedReviewController({
 }): ReturnType<typeof useAddRepoNestedReviewState> &
   Pick<
     ReturnType<typeof useAddRepoNestedImportFlow>,
-    | 'handleImportNestedRepos'
-    | 'handleOpenNestedRootFolder'
-    | 'resetNestedImportFlow'
-    | 'trackNestedBackAction'
+    'handleImportNestedRepos' | 'handleOpenNestedRootFolder' | 'resetNestedImportFlow'
   > {
   const review = useAddRepoNestedReviewState({
-    activeRuntimeEnvironmentId: reviewRuntimeEnvironmentId,
     cancelNestedRepoScan,
     setStep
   })
@@ -62,15 +56,12 @@ export function useAddRepoNestedReviewController({
     importNestedRepos,
     onGitRepoReady,
     setIsAdding,
-    nestedAttemptId: review.nestedAttemptId,
     nestedScan: review.nestedScan,
     nestedSelectedPaths: review.nestedSelectedPaths,
-    nestedRuntimeKind: review.nestedRuntimeKind,
     nestedConnectionId: review.nestedConnectionId,
     nestedGroupName: review.nestedGroupName,
     nestedImportScanId: review.nestedImportScanId,
     nestedRuntimeEnvironmentId: review.nestedRuntimeEnvironmentId,
-    getNestedRepoRuntimeKind: review.getNestedRepoRuntimeKind,
     takeNestedProjectReporter: review.takeNestedProjectReporter
   })
   return { ...review, ...imports }

@@ -187,7 +187,7 @@ function candidateFromPreview(
       url: source.url,
       ...(source.path ? { path: source.path } : {})
     },
-    install: () => catalogs.installer.install(preview, { ...options, trigger: 'catalog' }),
+    install: () => catalogs.installer.install(preview, options),
     dispose: async () => undefined
   }
 }

@@ -116,10 +116,6 @@ export function mergeFeatureInteractionState(
           firstInteractedAt: Math.min(
             currentRecord.firstInteractedAt,
             incomingRecord.firstInteractedAt
-          ),
-          interactionCount: Math.max(
-            currentRecord.interactionCount,
-            incomingRecord.interactionCount
           )
         }
       : incomingRecord

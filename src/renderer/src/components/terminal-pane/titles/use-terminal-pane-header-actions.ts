@@ -35,8 +35,7 @@ export function useTerminalPaneHeaderActions({
         paneCwdMap: paneCwdRef.current,
         fallbackCwd: cwd ?? '',
         pane,
-        direction,
-        source: 'context_menu'
+        direction
       })
     },
     [cwd, managerRef, paneCwdRef, paneTransportsRef, tabId, worktreeId]

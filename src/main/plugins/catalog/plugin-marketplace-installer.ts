@@ -33,11 +33,6 @@ import type {
   PluginLockEntry,
   PluginLockfile
 } from '../../../shared/plugins/installation/plugin-install-lockfile'
-import {
-  pluginInstallKind,
-  trackPluginInstalled,
-  type PluginInstallTrigger
-} from '../../telemetry/plugin-install-telemetry'
 
 export type PluginMarketplaceInstallPreview = {
   marketplaceSourceId: string
@@ -163,7 +158,6 @@ export class PluginMarketplaceInstaller {
       requireInstalled?: boolean
       requireMissing?: boolean
       expectedInstalledContentHash?: string
-      trigger?: PluginInstallTrigger
       stillAllowed?: () => boolean
     } = {}
   ): Promise<PluginMarketplaceInstallResult> {
@@ -227,15 +221,6 @@ export class PluginMarketplaceInstaller {
         ? { expectedInstalledContentHash: options.expectedInstalledContentHash }
         : {})
     })
-    if (result.ok) {
-      trackPluginInstalled({
-        marketplaceUrl: sourceState.source.url,
-        plugin_key: result.pluginKey,
-        version: result.version,
-        kind: pluginInstallKind(priorEntry?.version ?? null, result.version),
-        trigger: options.trigger ?? 'catalog'
-      })
-    }
     return result.ok && repositoryMoved ? { ...result, repositoryMoved: true } : result
   }
 

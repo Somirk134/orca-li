@@ -226,7 +226,7 @@ yay -S stably-orca-bin
   <img src="../assets/wechat-qr.jpg" alt="QR code du groupe WeChat de la communauté Orca" width="160" />
 
 - **Feedback &amp; idées :** On ship vite. Il manque quelque chose ? [Demandez une feature](https://gitee.com/lancemorii-git/orca-li/issues).
-- **Confidentialité :** Voir la [doc confidentialité &amp; télémétrie](https://orca.dev/docs/telemetry) pour ce qu'Orca collecte en anonyme et comment désactiver la télémétrie.
+- **Confidentialité** — Informations sur les journaux de diagnostic locaux et les rapports que vous pouvez examiner et envoyer au support. [Documentation sur la confidentialité et les diagnostics](https://orca.dev/docs/telemetry)
 - **Soutenez-nous :** [Mettez une star](https://gitee.com/lancemorii-git/orca-li) sur ce repo pour suivre nos ships quotidiens.
 
 ---

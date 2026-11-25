@@ -2,7 +2,7 @@ import type {
   WorktreeDefaultTabsLaunch,
   WorktreeSetupLaunch
 } from '../../../../../../shared/worktree/creation/launch-types'
-import { agentKindToTuiAgent } from '../../../../../../shared/agent-status/identity/agent-kind'
+
 import { ORCA_LAYOUT_OWNER_IS_MAIN } from '../../../../../../shared/workspace-layout/layout-owner-switch'
 import { useAppStore } from '@/store/index'
 import { recordLayoutApply } from '@/runtime/workspace-layout/commands/layout-apply-send'
@@ -42,12 +42,7 @@ export function applyDefaultTerminalTabs(
   let firstTabId: string | null = null
   for (const [index, template] of defaultTabs.tabs.entries()) {
     const isStartupTab = index === 0 && startup !== undefined
-    const launchAgent =
-      isStartupTab && startup?.launchAgent
-        ? startup.launchAgent
-        : isStartupTab && startup?.telemetry
-          ? (agentKindToTuiAgent(startup.telemetry.agent_kind) ?? undefined)
-          : undefined
+    const launchAgent = isStartupTab && startup?.launchAgent ? startup.launchAgent : undefined
     const templateCommand = template.command?.trim()
     const pendingStartup = isStartupTab
       ? startup

@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useState } from 'react'
 import type { PluginHostListEntry } from '../../../../../shared/plugins/plugin-list-entry'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
@@ -106,13 +106,11 @@ export function PluginManager({
   usePluginBrowseRequest({ page, setTab, setSearch, setListFilter })
   const catalog = usePluginCatalog({ onRefreshInstalled, onOpenRequested: open })
   // Why: an install counts as from a link only while the page that link opened is showing.
-  const [linkedKey, setLinkedKey] = useState<string | null>(null)
   const installLink = usePluginInstallLink({
     sources: catalog.sources,
     loading: catalog.loading,
     loadMarketplaceData: catalog.loadMarketplaceData,
     open: (pluginKey) => {
-      setLinkedKey(pluginKey)
       open(pluginKey)
     }
   })
@@ -122,14 +120,9 @@ export function PluginManager({
       onShowLogs(pluginKey)
     }
   }
-  const isFromInstallLink = useCallback(
-    (pluginKey: string) => pluginKey === linkedKey && openKey === linkedKey,
-    [linkedKey, openKey]
-  )
   const install = usePluginInstallAction({
     fetchPreview: catalog.fetchPreview,
-    onInstalled,
-    isFromInstallLink
+    onInstalled
   })
   const prefetch = usePluginHoverPrefetch(catalog.fetchPreview)
   const orcaVersion = useOrcaVersion()

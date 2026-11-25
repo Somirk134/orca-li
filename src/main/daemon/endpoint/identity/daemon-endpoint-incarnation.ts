@@ -46,7 +46,7 @@ export function readDaemonPidRecord(pidPath: string | null): ParsedDaemonPid | n
   }
 }
 
-/** For paths that must not block the main process, such as per-launch telemetry. */
+/** For paths that must not block the main process, such as background health probes. */
 export async function readDaemonPidRecordAsync(
   pidPath: string | null
 ): Promise<ParsedDaemonPid | null> {

@@ -28,10 +28,8 @@ export function installNativeWindowsPanePolicy(session: ConnectPanePtySession): 
     let lastAgentDoneStartedAt = resolveLatestAgentDoneStartedAt(initialAgentStatus)
     if (
       !initialAgentStatus &&
-      session.paneStartup?.telemetry?.launch_source === 'sidebar' &&
-      session.paneStartup.telemetry.request_kind === 'resume' &&
-      (session.paneStartup.launchAgent === 'codex' ||
-        session.paneStartup.telemetry.agent_kind === 'codex')
+      session.paneStartup?.resumedFromSidebar &&
+      session.paneStartup.launchAgent === 'codex'
     ) {
       // Completed Codex resumes can lack a done row; keep the Windows stale-focus guard until work resumes.
       session.suppressNativeWindowsIdleCodexFocusReports = true

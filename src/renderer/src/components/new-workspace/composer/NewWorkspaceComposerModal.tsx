@@ -156,7 +156,7 @@ function QuickTabBody({
     persistDraft: false,
     onCreated: onClose,
     isSubmissionCancelled,
-    ...(modalData.telemetrySource ? { telemetrySource: modalData.telemetrySource } : {}),
+    ...(modalData.creationSource ? { creationSource: modalData.creationSource } : {}),
     enableIssueAutomation: modalData.enableIssueAutomation === true
   })
   // Layer agent settings over the composer so edits retain the typed workspace/repo selection.

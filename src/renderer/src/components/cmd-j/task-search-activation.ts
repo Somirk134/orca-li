@@ -104,7 +104,7 @@ export function openCmdJTask(result: CmdJTaskSearchResult, createWorkspace = fal
         prefilledName,
         initialRepoId: result.initialRepoId,
         taskSourceContext: result.sourceContext,
-        telemetrySource: 'command_palette'
+        creationSource: 'command_palette'
       })
     )
     return

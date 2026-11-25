@@ -94,7 +94,6 @@ export type PtySpawnLaunchOptionsInput = {
     tabId?: unknown
     connectionId?: string | null
     shellOverride?: string
-    telemetry?: { agent_kind?: unknown }
   }
   env: Record<string, string> | undefined
   /** Mutated: OpenCode prep may add the keys its launch must drop. */

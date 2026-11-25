@@ -126,7 +126,6 @@ export function routeRuntimeTerminalSplitRequest(request: RendererTerminalSplitR
     command: request.command,
     ...(request.env ? { env: request.env } : {}),
     sourceLeafId: request.sourceLeafId,
-    telemetrySource: request.telemetrySource,
     newLeafId: request.newLeafId,
     ...(request.activate === false ? { activate: false } : {})
   }

@@ -13,8 +13,7 @@ import {
 } from '@/lib/agent-session/launch/failure/agent-launch-failure'
 import { planLaunchAgentStartupPrompt } from '@/lib/agent-session/launch/prompt/launch-agent-startup-prompt-plan'
 import { persistAgentLaunchTabOrder } from '@/lib/agent-session/launch/pane/launch-agent-tab-order'
-import '@/diagnostics/telemetry/telemetry'
-import { tuiAgentToAgentKind } from '../../../../../../shared/agent-status/identity/agent-kind'
+
 import { seedNativeChatLaunchDraftForAgentTab } from '@/lib/agent-session/launch/prompt/agent-launch-prompt-delivery'
 import { pasteAgentLaunchPromptOnceReady } from '@/lib/agent-session/launch/prompt/launch-agent-tab-prompt-paste'
 import { runtimeEnvironmentIdOrLocalUnlessTwin } from '@/lib/workspace/ownership/worktree-runtime-owner'
@@ -266,12 +265,7 @@ function openAgentInNewTab(
         : {}),
       ...(agent === 'command-code' && hasPrompt && promptDelivery === 'auto-submit'
         ? { initialAgentStatus: { agent, prompt: trimmedPrompt } }
-        : {}),
-      telemetry: {
-        agent_kind: tuiAgentToAgentKind(agent),
-        launch_source: launchSource ?? 'tab_bar_quick_launch',
-        request_kind: 'new'
-      }
+        : {})
     }
   })
   // Safe for native-prefill agents: delivery skips paste when their draft already arrived at launch.

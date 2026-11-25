@@ -88,7 +88,6 @@ export const AUTOMATION_LAUNCH_CASES: AutomationLaunchCase[] = [
   })
 ]
 
-const AGENT_KIND = { claude: 'claude-code', codex: 'codex', aider: 'aider' } as const
 const AGENT_ARGS = {
   claude: SKIP,
   codex: '--dangerously-bypass-approvals-and-sandbox',
@@ -123,8 +122,7 @@ export function automationSpawnRequest(c: AutomationLaunchCase): Record<string, 
     worktreeId,
     tabId: LAUNCH_TAB_ID,
     leafId: LAUNCH_LEAF_ID,
-    placement: { kind: 'new-tab', row: { customTitle: c.title } },
-    telemetry: { agent_kind: AGENT_KIND[c.agent], launch_source: 'unknown', request_kind: 'new' }
+    placement: { kind: 'new-tab', row: { customTitle: c.title } }
   }
 }
 
