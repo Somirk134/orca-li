@@ -11,8 +11,6 @@ const JA_AUDIT_OVERRIDES = {
   'Choose a sound': 'サウンドを選択',
   'Pick your default agent': 'デフォルトの Agent を選択',
   'Complete {{artifact_url}}': '{{artifact_url}} を完了',
-  'Control terminals and agents from your phone.':
-    'スマートフォンからターミナルと Agent を操作します。',
   'Add reviewer': 'レビュアーを追加',
   Reviewer: 'レビュアー',
   Reviewers: 'レビュアー',
@@ -68,8 +66,6 @@ const JA_AUDIT_OVERRIDES = {
   'Review requested': 'レビュー依頼済み',
   'Request reviewer {{value0}}': 'レビュアーをリクエスト {{value0}}',
   'Unrequest reviewer {{value0}}': 'レビュアーのリクエストを取り消す {{value0}}',
-  'Phone preview': 'スマートフォンプレビュー',
-  'Switch to phone mode': 'スマートフォンモードに切り替え',
   phone: 'スマートフォン',
   'Front Matter': 'フロントマター',
   'Publish Branch': 'ブランチを公開',
@@ -87,7 +83,6 @@ const JA_AUDIT_OVERRIDES = {
   'Pull requests and build statuses': 'PR とビルドステータス',
   'Pull requests and commit statuses for detected repositories':
     '検出されたリポジトリの PR とコミットステータス',
-  'Keep at phone size (default)': 'スマートフォンサイズを維持（デフォルト）',
   Inline: 'インライン',
   inline: 'インライン',
   Launch: '起動',
@@ -522,7 +517,6 @@ const JA_AUDIT_OVERRIDES = {
   'Reopening...': '再オープン中…',
   'Thinking…': '思考中…',
   'Hide from sidebar': 'サイドバーから非表示',
-  'Show in sidebar': 'サイドバーに表示',
   'Recent or tab strip.': '「最近」またはタブストリップ。',
   // Settings-search proper nouns keep canonical spelling; repair wrong-sense windows/gitignore/component translations.
   windows: 'Windows',

@@ -12,7 +12,7 @@ import { ActiveWorkspaceSyncGate } from './ActiveWorkspaceSyncGate'
 import { StructuredAgentSessionAttentionBridge } from '../components/native-chat/session/attention/StructuredAgentSessionAttentionBridge'
 import { StructuredAgentSessionStatusBridge } from '../components/native-chat/session/status/StructuredAgentSessionStatusBridge'
 import { NativeChatVisualGuestThemePublisher } from '../components/native-chat/media/visuals/NativeChatVisualGuestThemePublisher'
-import { usePairedMobileDevices } from '../components/mobile/paired-mobile-devices'
+import { usePairedMobileDevices } from '../lib/remote-pairing/paired-devices'
 import { useBotSlackIcons } from '../components/bots/use-bot-slack-icons'
 
 const DashboardPopoutBridge = lazy(

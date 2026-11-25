@@ -913,9 +913,6 @@
       "signInFailed": "Impossible de vous connecter à la console",
       "signInFailedDetail": "Votre navigateur l’a ouverte malgré tout. Connectez-vous-y pour continuer."
     },
-    "mobile": {
-      "teamDisabledRelay": "Orca Relay est désactivé par votre équipe. Utilisez le LAN."
-    },
     "computerUse": {
       "teamDisabled": "Computer Use est désactivé par votre équipe."
     },
@@ -965,7 +962,6 @@
     "showStatusBar": "Afficher la barre d'état",
     "showTasksButton": "Afficher le bouton Tâches",
     "showAutomationsButton": "Afficher le bouton Automatisations",
-    "showMobileButton": "Afficher le bouton Orca Mobile",
     "showTitlebarAppName": "Afficher le nom de l'app dans la barre de titre",
     "view": "Affichage",
     "reload": "Recharger",
@@ -1969,9 +1965,9 @@
         "f000b2ff76": "Aucun worktree actif",
         "7a64b31991": "La création d'un terminal local est indisponible tant qu'un runtime distant est actif",
         "ef223fbb6b": "Un appareil a tenté de se connecter mais n'est pas jumelé",
-        "11992d0337": "S'il s'agissait de votre téléphone ou d'un autre client Orca, réappairez-le depuis Paramètres → Mobile.",
-        "6573cfe955": "Ouvrir les paramètres mobiles",
-        "unresolvedTerminalWorktreeOwner": "La création de terminal est indisponible car le propriétaire du worktree n'a pas pu être déterminé"
+        "unresolvedTerminalWorktreeOwner": "La création de terminal est indisponible car le propriétaire du worktree n'a pas pu être déterminé",
+        "repairClientFromRuntimeSettings": "Associez à nouveau le client Orca dans Paramètres → Environnements d’exécution.",
+        "openRemoteSettings": "Ouvrir les paramètres distants"
       },
       "useSettingsNavigationMetadata": {
         "4a728cd56b": "Nouvelles fonctionnalités encore en cours de construction. Essayez-les.",
@@ -1982,8 +1978,6 @@
         "3618579df6": "Confidentialité & télémétrie",
         "65ec7d1968": "Accès de confidentialité macOS pour les outils de développement lancés depuis le terminal.",
         "d91ae31fbd": "Autorisations macOS",
-        "95a1886d94": "Contrôlez les terminaux et les agents depuis votre téléphone.",
-        "1cd25673df": "Mobile",
         "31e57d1c70": "Utilisez des machines existantes via SSH pour les fichiers, les terminaux, Git et les espaces de travail.",
         "94a5afe910": "Hôtes SSH",
         "40d80bad8a": "Beta",
@@ -6316,8 +6310,6 @@
         "SidebarNav": {
           "80611a8b10": "Recherche",
           "0c3395fd32": "Rechercher parmi les worktrees et les onglets du navigateur",
-          "c86d83b5c3": "Nouveau",
-          "1b5c41caee": "Orca Mobile",
           "f323383e9a": "Automatisations",
           "e7ad3c540d": "Ouvrir les tâches Jira",
           "c39ab10000": "Ouvrir les tâches Linear",
@@ -7706,7 +7698,6 @@
         "AppearancePane": {
           "b707773a0d": "Quand activé, fermer la fenêtre laisse Orca tourner dans la zone de notification au lieu de quitter.",
           "0cd9b8228f": "Choisissez l'icône d'app affichée dans le Dock et le sélecteur de fenêtres.",
-          "61d842eca0": "Afficher le raccourci Orca Mobile dans la barre latérale. Il reste accessible depuis la Toolbox.",
           "dc29f3cc0d": "Barre latérale",
           "ef89200c1f": "en dehors d'un panneau de terminal.",
           "fd89b5487c": "Clair",
@@ -7740,7 +7731,6 @@
           "3a5d06686d": "Barre d'état",
           "7be0027489": "Afficher le bouton Automatisations",
           "8063dd3b6b": "Nom de l'app dans la barre de titre",
-          "d2b4ddbea0": "Afficher le bouton Orca Mobile",
           "657a7230a2": "Police de l'IDE",
           "95a5581f66": "Réduire dans la zone de notification à la fermeture",
           "e90c5d745a": "Fenêtre & barre latérale"
@@ -8404,51 +8394,6 @@
           "b1e5af97e9": "Activer l'émulateur mobile",
           "fd698d2d47": "Contrôle de l'émulateur mobile par les agents"
         },
-        "MobileNetworkInterfaceSection": {
-          "b2c384cfd6": "Aucune interface trouvée"
-        },
-        "MobilePane": {
-          "dd3cd78d04": "Scanner avec Orca Mobile",
-          "ee56f1c7e4": "Quand vous quittez l'app mobile",
-          "3939fd062c": "La révocation d'un appareil le déconnecte immédiatement.",
-          "254a6d09e4": "Appairé",
-          "e778ecb209": "Ou collez ce code dans l'app mobile :",
-          "310924ad2c": "Scannez ce code avec l'app mobile Orca. Chaque code crée un jeton d'appareil unique.",
-          "870e1b5ca5": "Échec de la révocation de l'appareil",
-          "2e3dd0bc29": "Appareil révoqué",
-          "711231348f": "Échec de la copie du code d'appairage",
-          "e3c427e020": "Échec de la génération du QR code",
-          "cb9067c1c1": "Le transport WebSocket n'est pas actif",
-          "d714614dbf": "Échec de l'actualisation des interfaces réseau",
-          "ff865419dc": "Après 30 minutes",
-          "d4ba07d914": "Après 5 minutes",
-          "c474aa09d8": "Après 1 minute",
-          "aa1263e881": "Conserver à la taille téléphone (par défaut)",
-          "6436e56546": "QR code pour l'appairage mobile",
-          "1b1b70279a": "Aucun appareil appairé pour le moment.",
-          "1592afcc7a": "Aucun appareil appairé pour le moment. Scannez le QR code avec l'app mobile Orca.",
-          "pairingQrError": "Ce code d'appairage n'a pas pu être rendu sous forme de QR code. Copiez-le plutôt dans Orca Mobile.",
-          "pairingCodeReady": "Code d'appairage prêt",
-          "copyPairingCode": "Copier le code d'appairage",
-          "diagnosticsCopied": "Diagnostics copiés",
-          "diagnosticsCopyFailed": "Échec de la copie des diagnostics",
-          "5e2c7a1f84": "Lorsque vous utilisez un terminal sur votre téléphone, Orca le réduit pour l'adapter à l'écran de votre téléphone. Lorsque vous fermez l'application ou si vous la quittez, cela contrôle si elle reste à la taille du téléphone (afin que les outils CLI interactifs ne soient pas redistribués) ou si elle est redimensionnée sur votre bureau. Vous pouvez toujours utiliser Restaurer ou Tout restaurer sur la bannière pour la redimensionner manuellement.",
-          "codeRefreshesAutomatically": "Le code se renouvelle automatiquement. Un code copié fonctionne jusqu’à 10 minutes.",
-          "legacyEncryption": "Utilise un ancien chiffrement. Mettez à jour l’app Orca sur cet appareil.",
-          "olderPairingMethod": "Utilise une ancienne méthode d’association. Mettez à jour l’app Orca sur ce téléphone.",
-          "5f539ff331": "Appareils appairés"
-        },
-        "MobileSettingsPane": {
-          "b5a2ed83ff": "App Store",
-          "installIntro": "Installez Orca Mobile depuis",
-          "installOutro": ", puis appairez ci-dessous.",
-          "androidApkLabel": "APK Android",
-          "e7a3ae8c4e": "Mobile",
-          "174f4a3c6d": "Contrôlez les terminaux et les agents depuis votre téléphone.",
-          "682293cadf": "Afficher le bouton Orca Mobile en haut de la barre latérale gauche.",
-          "d4f2b65f30": "Afficher le raccourci Orca Mobile dans la barre latérale.",
-          "49089c92b3": "Afficher le bouton Orca Mobile"
-        },
         "NotificationsPane": {
           "2772d2f257": "Ignorer les notifications quand le worktree déclencheur est déjà visible.",
           "2a42dd8d6f": "Volume du son de notification",
@@ -8946,8 +8891,6 @@
           "c1b43dc4e2": "Données d'utilisation anonymes et contrôles de télémétrie.",
           "9b83cc62c2": "Accès de confidentialité macOS pour les outils de développement lancés depuis le terminal.",
           "65660d4548": "Autorisations macOS",
-          "c6c01ac209": "Contrôlez les terminaux et les agents depuis votre téléphone.",
-          "c40dadaac8": "Mobile",
           "c2ee313198": "Utilisez des machines existantes via SSH pour les fichiers, les terminaux, Git et les espaces de travail.",
           "7686cb5c36": "Connectez ce navigateur à un serveur Orca enregistré.",
           "8acf3f22e0": "Statistiques Orca, plus analyses de tokens Claude, Codex, OpenCode, Muse et utilisation d'abonnement Grok.",
@@ -9712,14 +9655,10 @@
             "1f2880a9d5": "orca",
             "2cfb3420c0": "icône de l'app",
             "e80c2af428": "Choisissez l'icône d'app affichée dans le Dock et le sélecteur de fenêtres.",
-            "839fb1e3ed": "boîte à outils",
             "ac79fe4a04": "afficher",
             "648eeada79": "masquer",
             "6cf5f54ce1": "bouton",
             "5bff6a2ef0": "barre latérale",
-            "5e5b8878bf": "téléphone",
-            "74618577c7": "mobile",
-            "682293cadf": "Afficher le bouton Orca Mobile en haut de la barre latérale gauche.",
             "4c920ab2d1": "planification",
             "58f4e22fa2": "automatisation",
             "b186f3cefb": "automatisations",
@@ -9859,7 +9798,6 @@
             "matchTerminal": "Comme le terminal",
             "37e6b58b0e": "Zoom de l'interface",
             "931c53cd16": "Utilisation Claude",
-            "1b404ee6ad": "Afficher le bouton Orca Mobile",
             "183e6b8ef9": "Utilisation du code Z",
             "d408ece868": "Réduire dans la zone de notification à la fermeture",
             "20e7d30150": "Utilisation OpenCode Go",
@@ -10553,75 +10491,6 @@
               "b8c9f903eb": "Appareil émulateur par défaut",
               "0d6e7dba38": "Contrôle par CLI d'agent",
               "f8468700d1": "Émulateur mobile"
-            }
-          },
-          "pane": {
-            "search": {
-              "dbccde3a60": "clôturer",
-              "9e16be01d6": "arrière-plan",
-              "3a5e31e84b": "laisser",
-              "8015fd9523": "conserver",
-              "aa3f736042": "redimensionner",
-              "356c31d6dc": "largeur",
-              "fadcbfdd99": "ajuster",
-              "ad08035c5f": "téléphone",
-              "6cd2bfdb0e": "restaurer",
-              "b34ad5b3a7": "terminal",
-              "6db86f445f": "mobile",
-              "707fc78052": "Choisissez ce qu'il advient des terminaux consultés sur mobile après la fermeture de l'app ou un changement de contexte.",
-              "1e711aca11": "Quand vous quittez l'app mobile",
-              "126afc5dbd": "distant",
-              "70f505f3c3": "lan",
-              "1802188b5d": "Wi-Fi",
-              "dd6e671aa9": "adresse",
-              "1f70d63998": "IP",
-              "d0c89bc4a9": "superposition",
-              "87711f4b8f": "vpn",
-              "16bff559a0": "tailnet",
-              "c690e3ee38": "tailscale",
-              "a023683767": "interface",
-              "7b37c2e557": "réseau",
-              "3190ef67a4": "Choisissez l'adresse réseau à utiliser pour l'appairage mobile.",
-              "7d01f93ec0": "connecté",
-              "5e8fda4d7f": "appairé",
-              "905c65a308": "révoquer",
-              "82783d9b71": "appareils",
-              "13419718b3": "Gérez les appareils mobiles appairés.",
-              "2128a21096": "scanner",
-              "e518cbd61c": "appairer",
-              "4a0c826f3d": "code",
-              "3c1807a81a": "QR",
-              "7fb728fb2b": "Appairez un appareil mobile en scannant un code QR.",
-              "cb018bcc07": "Appareils connectés",
-              "1dcb1d1a11": "Appairage mobile",
-              "a068d70f7b": "Interface réseau"
-            }
-          },
-          "settings": {
-            "search": {
-              "b730ff7049": "application",
-              "8d4ba0ef09": "bêta",
-              "6bfa001752": "APK",
-              "a7eececc1d": "android",
-              "7e801801ac": "distant",
-              "0b7e585cb9": "scanner",
-              "59b1d75fd1": "code",
-              "87816d1c59": "QR",
-              "cf2c93b479": "appairer",
-              "f4ed142753": "téléphone",
-              "f213400800": "mobile",
-              "671eb4173c": "Contrôlez les terminaux et les agents depuis votre téléphone.",
-              "ffd52a96e4": "Mobile",
-              "682293cadf": "Afficher le bouton Orca Mobile en haut de la barre latérale gauche.",
-              "e4f4daea0e": "relais",
-              "5d5af8e041": "iPhone",
-              "74618577c7": "mobile",
-              "5e5b8878bf": "téléphone",
-              "5bff6a2ef0": "barre latérale",
-              "6cf5f54ce1": "bouton",
-              "648eeada79": "cacher",
-              "ac79fe4a04": "montrer",
-              "b305668a18": "Afficher le bouton Orca Mobile"
             }
           }
         },
@@ -11749,36 +11618,6 @@
           "567633ff50": "Le clic droit colle le presse-papiers dans le terminal. Control-clic pour ouvrir le menu contextuel.",
           "c64497148a": "Le clic droit colle le presse-papiers. Control-clic ouvre le menu contextuel."
         },
-        "MobilePairingConnectionOptions": {
-          "ready": "Prêt",
-          "connecting": "Connexion",
-          "available": "Disponibles",
-          "reconnecting": "Reconnexion",
-          "unavailable": "Indisponible",
-          "pathGroup": "Comment le téléphone joint cet ordinateur",
-          "anywhereTitle": "Orca Relay",
-          "anywhereDescription": "Le téléphone peut être en données mobiles ou sur n'importe quel Wi‑Fi. Connexion requise uniquement pour Relay.",
-          "relayUnavailable": "Orca Relay n'est pas disponible dans ce build. Utilisez le LAN.",
-          "signIn": "Se connecter pour Relay",
-          "signInAgain": "Se reconnecter",
-          "localTitle": "LAN",
-          "localDescription": "Le téléphone doit être sur ce Wi‑Fi ou connecté via Tailscale. Aucun compte requis.",
-          "retrying": "Nouvelle tentative",
-          "relayCell": "Cellule relais",
-          "relaySignInDetail": "Connecte ce bureau à Orca et fait passer le téléphone par les serveurs d'Orca. Le LAN ne nécessite pas de compte."
-        },
-        "MobilePairingSetupSection": {
-          "title": "Jumeler un téléphone",
-          "overview": "Générez un QR code, puis scannez-le dans Orca Mobile sous Jumeler le bureau.",
-          "step1Title": "Connexion",
-          "step2Title": "Adresse de cet ordinateur",
-          "step2LocalDescription": "Le téléphone doit pouvoir joindre cette adresse via Tailscale ou le Wi‑Fi.",
-          "regenerate": "Régénérer le QR code",
-          "generate": "Générer le QR code",
-          "refresh": "Actualiser les interfaces réseau",
-          "step2RelayDescription": "Facultatif. Choisissez l'adresse Wi‑Fi ou Tailscale que votre téléphone utilisera à proximité — généralement plus rapide que Relay. Relay reste fonctionnel quand vous êtes loin.",
-          "step2RelayDisclosure": "Utiliser aussi un chemin local plus rapide"
-        },
         "MachineNameField": {
           "label": "Nom de la machine",
           "description": "Les autres appareils et hôtes voient « {{name}} ». Laissez vide pour utiliser le nom de l’ordinateur.",
@@ -11800,9 +11639,6 @@
           "howToUseDescription": "Cliquez sur une carte pour copier un prompt. Utilisez-les dans un worktree lié à Linear après l'installation de la skill.",
           "manageConnectionHint": "Consultez les espaces de travail Linear connectés et les clés d'API dans",
           "manageConnectionLink": "Intégrations"
-        },
-        "MobileRelayBetaNotice": {
-          "notice": "Orca Relay est en bêta."
         },
         "EditorFontFamilySetting": {
           "description": "Police utilisée par les éditeurs de fichiers et les vues de diff. Laissez vide pour suivre la police du terminal.",
@@ -12322,7 +12158,7 @@
           "signInAgain": "Se reconnecter",
           "signIn": "Se connecter à Orca",
           "title": "Compte Orca",
-          "description": "Partagez instantanément votre travail et accédez à votre poste depuis Orca Mobile, où que vous soyez.",
+          "description": "Partagez votre travail et connectez-vous à cet ordinateur depuis un autre client Orca.",
           "searchDescription": "Connectez-vous ou déconnectez-vous du compte utilisé par Artifacts et Orca Relay.",
           "managed": "Votre équipe gère certains paramètres d’Orca.",
           "deviceReportNamedViewers": "Les propriétaires et administrateurs de {{teams}} peuvent consulter les rapports de cet appareil.",
@@ -12333,7 +12169,7 @@
           "artifactsTitle": "Partage d'artifacts",
           "artifactsDescription": "Publiez des fichiers HTML et Markdown, puis gérez chaque lien partagé depuis Orca.",
           "relayTitle": "Orca Relay",
-          "relayDescription": "Connectez Orca Mobile à ce poste via réseau mobile ou n'importe quel Wi-Fi.",
+          "relayDescription": "Connectez un autre client Orca à cet ordinateur à travers différents réseaux.",
           "skillsTitle": "Partage de skills",
           "skillsDescription": "Partagez une skill ou tout un ensemble derrière un lien non répertorié, et installez-les sur toutes les machines que vous utilisez.",
           "keywordAccount": "compte",
@@ -15391,197 +15227,6 @@
             "projectsHeading": "Projets",
             "foldersHeading": "Dossiers"
           }
-        }
-      },
-      "mobile": {
-        "MobileHero": {
-          "a8fb43cf1c": "Continuer",
-          "3f90dbd274": "Terminé",
-          "b622eba64d": "Retour",
-          "65b3f2e8bc": "Génération…",
-          "27735e5f4e": "QR d'appairage",
-          "010dddcf27": "Copier le code d'appairage",
-          "4c1df4eba7": "Impossible de scanner ?",
-          "85067b9e06": "Actualiser les interfaces réseau",
-          "dfd2aa9d5d": "Réseau",
-          "3960f5c339": "Étape 2 sur 2",
-          "3241f3c26a": "QR d'installation",
-          "aa97420ba4": "Copier le lien d'installation",
-          "ac1eb64952": "Android",
-          "711e6f4b47": "iOS",
-          "e75647ace0": "Scannez ce QR de téléchargement avec l’appareil photo de votre téléphone. Vous avez déjà Orca Mobile ? Passez à l’étape 2 pour le QR d’association.",
-          "0d9b33299e": "Téléchargez l’app.",
-          "92ddfdfa1f": "Étape 1 sur 2",
-          "ff48d9d520": "Appairer un autre appareil",
-          "f9cbf4bb53": "Révoquer l'appareil",
-          "34f878d04f": "Révoquer {{value0}}",
-          "94829abdb1": "Appairé",
-          "266c18c105": "Ouvrez Orca Mobile pour reprendre là où vous en étiez, ou appairez un autre appareil.",
-          "5410d55d79": "Orca Mobile",
-          "10d27b4cba": "Commencer",
-          "da1d5e5ed0": "Disponible sur",
-          "ec0607bf66": "Plateformes mobiles prises en charge",
-          "b4ccce5cb7": "Pilotez Orca depuis votre téléphone. Suivez les agents, examinez les changements et lancez des tâches même loin de votre bureau.",
-          "cd4e5e816f": "Vos espaces de travail, dans votre poche.",
-          "a6cffbbb0b": "Générer le code",
-          "e59a252eca": "Régénérer le code",
-          "d0b52871ce": "Vos téléphones sont appairés.",
-          "051978a785": "Votre téléphone est appairé.",
-          "pairingQrError": "Ce code d'appairage n'a pas pu être rendu sous forme de QR code. Copiez-le plutôt dans Orca Mobile.",
-          "noRelayCode": "Aucun code d'appairage disponible",
-          "noPairingCode": "Aucun code d'appairage disponible",
-          "qrSignInRequired": "Connectez-vous pour créer un code d'appairage Relay",
-          "qrRenderFailed": "Impossible d'afficher le code QR — copiez le code ci-dessous",
-          "qrGeneratePrompt": "Générez un code d'appairage pour continuer",
-          "pairingCodeReady": "Code d'appairage prêt",
-          "pairThisMac": "Appairez ce Mac.",
-          "pairThisPc": "Appairez ce PC.",
-          "pairThisComputer": "Appairez cet ordinateur.",
-          "directAddressDisclosure": "Connexion locale",
-          "directAddressHint": "Facultatif. Choisissez l'adresse Wi‑Fi ou Tailscale que votre téléphone utilisera à proximité — généralement plus rapide que Relay. Relay reste fonctionnel quand vous êtes loin.",
-          "androidHelp": {
-            "guide": "Guide d'installation"
-          },
-          "openAppAndScan": "Ouvrez Orca Mobile, appuyez sur <strong>Appairer l'ordinateur</strong> et scannez le code."
-        },
-        "MobilePage": {
-          "e17393c6a3": "Aperçu du téléphone",
-          "baea63c445": "Échec de la copie du lien",
-          "fad833de8d": "Lien d'installation copié",
-          "6a66e38943": "Échec de la copie du code d'appairage",
-          "3c1f7168bb": "Code d'appairage copié",
-          "4c8bd11c1a": "Échec de la génération du code d'appairage",
-          "b353e18de1": "Le transport WebSocket n'est pas actif",
-          "4e1eb5d55c": "Échec de la révocation de l'appareil",
-          "255372e6e8": "Appareil révoqué",
-          "diagnosticsCopied": "Diagnostics copiés",
-          "diagnosticsCopyFailed": "Échec de la copie des diagnostics"
-        },
-        "MobilePageToolbar": {
-          "ad2284a9e2": "Fermer · Esc",
-          "9883b58693": "Fermer Orca Mobile",
-          "fb5f28330e": "Afficher dans la barre latérale",
-          "c669abcf8f": "Masquer de la barre latérale",
-          "e1c7b4a92d": "À configurer dans Réglages > Mobile.",
-          "f3d8e5b71a": "Remet le raccourci dans la barre latérale."
-        },
-        "PhoneCarousel": {
-          "96d651cb87": "Session de terminal",
-          "93217b41c1": "Liste des worktrees",
-          "89c7713645": "Écran d'accueil d'Orca Mobile"
-        },
-        "mobile": {
-          "platform": {
-            "copy": {
-              "downloadApk": "Télécharger l'APK",
-              "openAppStore": "Ouvrir l'App Store"
-            }
-          }
-        },
-        "slides": {
-          "HomeSlide": {
-            "a4c3f7b7aa": "Tâches",
-            "cf3f98fa3f": "Déconnecté",
-            "19c212e25e": "MacBook Pro",
-            "2f1a1d10c4": "Ordinateurs",
-            "af761a0c0d": "Paramètres",
-            "5d94e8ddcc": "Orca"
-          },
-          "TerminalSlide": {
-            "0bb39f8fe6": "Envoyer",
-            "29f2d13839": "Saisissez une commande…",
-            "817090af40": "Ctrl+C",
-            "53ff909568": "Tab",
-            "4930eaaae7": "Esc",
-            "fa22927f13": "Coller",
-            "985373052e": "Basculer en mode téléphone",
-            "58a9ee6003": "avec mise en forme des tool calls. Je vous ajoute le diff ensuite ?",
-            "aa64b519c6": "écran de terminal. Palette Tokyonight, police Menlo, véritable claude",
-            "e75112c834": "J'ai remplacé la diapositive pair-scan par un",
-            "3ce3e8c892": "14 réussis, 1 ignoré (1,8 s)",
-            "4b3666f9a9": "src/cache/worktree-cache.test.ts",
-            "1d448b69f7": "PASS",
-            "d39445686a": "src/transport/host-store.test.ts",
-            "a6e7cdc688": "pnpm test --filter mobile",
-            "21b67dfc92": "Bash",
-            "d6d1041a1c": "⎿ Diapositive pair-scan remplacée par une session de terminal",
-            "336c0e070e": "mobile/orca-mobile-sidebar-mock-v3.html",
-            "6d4ebd5833": "Édition",
-            "fc83e0d5ef": "⎿ Lecture de 2103 lignes",
-            "80cc356591": "Lecture",
-            "2c10d43745": "claude",
-            "e0f98be657": "orca/feat-mobile-page",
-            "2defc05141": "dev@mac",
-            "da121ba48d": "PLAN.md",
-            "e4befee569": "shell",
-            "606aa93192": "Fichiers",
-            "94febb0976": "Contrôle de code source",
-            "8d6516312d": "2 terminaux · claude actif",
-            "8432787c4e": "feat/mobile-page",
-            "8fd998acd3": "Retour"
-          },
-          "WorktreeListSlide": {
-            "357a519567": "Actif",
-            "79a24ff530": "Épinglés",
-            "22971156df": "Dépôt",
-            "17f9e0d226": "Récents",
-            "0e3e809a4b": "Filtre",
-            "b4271864bd": "MacBook Pro",
-            "cefd048225": "Retour"
-          }
-        },
-        "CustomNetworkAddressDialog": {
-          "title": "Adresse réseau personnalisée",
-          "description": "Annoncez une adresse que votre téléphone peut joindre — par exemple un nom d'hôte Tailscale, une adresse IP ou une URL de reverse proxy.",
-          "label": "Adresse",
-          "placeholder": "home.example.com:8443 or https://example.com/orca",
-          "hint": "Saisissez une adresse IPv4/IPv6, un nom d'hôte ou une URL HTTP(S)/WebSocket complète. Les ports sont facultatifs.",
-          "cancel": "Annuler",
-          "use": "Utiliser l'adresse",
-          "confirmationError": "Cette adresse n'a pas permis de générer un code d'appairage scannable. Vérifiez l'adresse et réessayez."
-        },
-        "NetworkInterfacePicker": {
-          "no-address-selected": "Aucune adresse sélectionnée",
-          "trigger-label": "Adresse réseau à annoncer",
-          "custom-option": "{{address}} (personnalisée)",
-          "add-custom": "Ajouter une adresse personnalisée…",
-          "custom-section": "Personnalisé",
-          "remove-custom": "Supprimer {{address}}"
-        },
-        "WindowsFirewallNotice": {
-          "repair-success": "Le Pare-feu Windows autorise désormais Orca Mobile sur les réseaux privés",
-          "repair-failed": "Impossible de mettre à jour les règles du Pare-feu Windows",
-          "public-title": "Windows marque ce réseau comme public",
-          "missing-title": "Autoriser les connexions des téléphones via le Pare-feu Windows",
-          "public-description": "Définissez ce réseau Wi-Fi approuvé comme Privé avant d'autoriser les connexions Orca Mobile.",
-          "missing-description": "Windows peut bloquer le serveur d'appairage. Ajoutez une règle pour cette application Orca et le port TCP {{port}} sur les réseaux privés.",
-          "open-settings": "Ouvrir les paramètres réseau",
-          "waiting": "Attente de Windows…",
-          "allow": "Autoriser les connexions des téléphones",
-          "repair-unverified": "Impossible de vérifier l'accès au Pare-feu Windows",
-          "blocked-title": "Windows bloque peut-être Orca Mobile",
-          "blocked-description": "Une règle entrante de blocage existante peut prendre le pas sur l'exception d'appairage. La réparation supprime les règles TCP conflictuelles de cette application Orca, puis autorise le port {{port}} sur les réseaux privés.",
-          "repair": "Réparer l'accès pare-feu",
-          "relay-note": "L'appairage fonctionne toujours via Orca Relay — cette autorisation ajoute seulement la connexion locale, plus rapide."
-        },
-        "MobileRelayMintFailureNotice": {
-          "retryingTitle": "Nouvelle tentative via Orca Relay…",
-          "unavailableTitle": "Orca Relay n'est pas disponible sur ce poste de bureau.",
-          "title": "Impossible de créer un code d'appairage Relay.",
-          "retryingBody": "Création d'un nouveau code d'appairage. Cela peut prendre un moment via une connexion distante.",
-          "unavailableBody": "Utilisez le LAN pour appairer via Tailscale ou le même Wi-Fi.",
-          "body": "Réessayez, ou utilisez le LAN pour appairer via Tailscale ou le même Wi-Fi.",
-          "useLan": "Utiliser le LAN",
-          "retrying": "Nouvelle tentative…",
-          "retry": "Réessayer Relay",
-          "copyDiagnostics": "Copier les diagnostics",
-          "reconnectTitle": "La session de votre compte Orca a expiré.",
-          "reconnectBody": "Connectez-vous à nouveau pour utiliser Orca Relay, ou utilisez le réseau local pour effectuer le couplage via Tailscale ou le même Wi‑Fi.",
-          "notEntitledTitle": "Orca Relay n'est pas inclus avec ce compte Orca.",
-          "rateLimitedBody": "Orca Relay est occupé. Attendez une minute et réessayez, ou utilisez le LAN pour appairer via Tailscale ou le même Wi‑Fi."
-        },
-        "relayClockSkewMessage": {
-          "message": "L’horloge de votre ordinateur est décalée d’environ {{seconds}} secondes. Activez le réglage automatique de l’heure, puis réessayez."
         }
       },
       "gitlab": {
@@ -18869,7 +18514,7 @@
         "8d2e4f7a1b": "Partage d'artefacts",
         "2c9a5b6e8d": "Publiez des fichiers HTML et Markdown et gérez chaque lien partagé depuis Orca.",
         "6e3f1a9c5b": "Relais Orque",
-        "4b7d2e8f1a": "Connectez Orca Mobile à ce bureau via un réseau cellulaire ou n'importe quel réseau Wi-Fi.",
+        "4b7d2e8f1a": "Connectez un autre client Orca à cet ordinateur à travers différents réseaux.",
         "9a4c6b2d7e": "Partage de compétences",
         "3d8e5f1b9c": "Partagez vos compétences derrière un lien non répertorié et installez-les sur n'importe quelle machine que vous utilisez.",
         "c5b3e8a17d": "Connectez-vous à Orca"

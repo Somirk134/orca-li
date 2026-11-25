@@ -40,10 +40,6 @@ import { resolveEnvironment } from '../../../shared/remote-runtime/host-store/ru
 import { readSettingsWithRuntimeEnvironmentPreference } from '../runtime-environments/catalog/runtime-environment-preference'
 import { haveSameDisabledTuiAgents } from '../../../shared/agent-launch/catalog/tui-agent-selection'
 import {
-  normalizeMobilePairingCustomAddress,
-  normalizeMobilePairingCustomAddresses
-} from '../../../shared/remote-runtime/pairing/mobile-pairing-custom-address'
-import {
   computerAwakeSettingsForMode,
   normalizeComputerAwakeMode
 } from '../../../shared/app-lifecycle/computer-awake-mode'
@@ -58,7 +54,6 @@ const registryRoot = getRuntimeEnvironmentRegistryRoot
 const APPEARANCE_MENU_KEYS: readonly (keyof GlobalSettings)[] = [
   'showTasksButton',
   'showAutomationsButton',
-  'showMobileButton',
   'showTitlebarAppName'
 ]
 
@@ -161,16 +156,6 @@ export function registerSettingsHandlers(
     }
     if ('uiLanguage' in args) {
       sanitizedArgs.uiLanguage = normalizeUiLanguage(args.uiLanguage)
-    }
-    if ('mobilePairingCustomAddress' in args) {
-      sanitizedArgs.mobilePairingCustomAddress = normalizeMobilePairingCustomAddress(
-        args.mobilePairingCustomAddress
-      )
-    }
-    if ('mobilePairingCustomAddresses' in args) {
-      sanitizedArgs.mobilePairingCustomAddresses = normalizeMobilePairingCustomAddresses(
-        args.mobilePairingCustomAddresses
-      )
     }
     if (args.theme) {
       nativeTheme.themeSource = args.theme

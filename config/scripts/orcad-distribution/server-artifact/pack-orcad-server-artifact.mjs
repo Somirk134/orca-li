@@ -84,11 +84,7 @@ function stageSlot(templateDir, target, slotDir) {
   if (!targetManifest) {
     throw new Error(`${templateDir} has no ${target} slot`)
   }
-  const mobileWebAssets = Object.keys(manifest.commonSha256).filter((name) =>
-    name.startsWith('out/mobile-web/')
-  )
-  const common = orcadTemplateCommonFilenames([])
-  const commonFiles = [...new Set([...common, ...mobileWebAssets])]
+  const commonFiles = orcadTemplateCommonFilenames()
   for (const filename of commonFiles) {
     const expected = manifest.commonSha256[filename]
     if (!expected) {

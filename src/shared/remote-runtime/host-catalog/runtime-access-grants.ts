@@ -1,5 +1,7 @@
 export type RuntimeAccessGrant = {
   deviceId: string
+  /** Older hosts return runtime links without a scope. */
+  scope?: 'runtime' | 'mobile'
   name: string
   createdAt: number
   lastSeenAt: number | null

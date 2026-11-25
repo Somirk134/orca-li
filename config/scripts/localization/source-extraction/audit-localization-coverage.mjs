@@ -27,9 +27,6 @@ const CLASS_PROPERTY_NAMES = new Set(['className', 'classNames'])
 // Why: the children of these elements are CSS or code, never copy a translator should see.
 const NON_COPY_JSX_ELEMENTS = new Set(['style', 'script'])
 const USER_VISIBLE_JSX_ATTRIBUTES = new Set([
-  // React Native screen-reader copy (mobile/).
-  'accessibilityHint',
-  'accessibilityLabel',
   'ariaLabel',
   'aria-label',
   'aria-description',

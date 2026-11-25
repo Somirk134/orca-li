@@ -75,7 +75,6 @@ export const LOCAL_STORAGE_MODULE_DISPOSITIONS: Record<string, WslMoveFieldDispo
       'src/renderer/src/components/settings/developer-permissions/local-network-connection-history.ts',
       'src/renderer/src/components/skills/setup/linear-agent-skill-runtime.ts',
       'src/renderer/src/components/skills/setup/LinearAgentSkillSetupPrompt.tsx',
-      'src/renderer/src/components/sidebar/chrome/mobile-sidebar-onboarding-badge.ts',
       'src/renderer/src/components/maintenance/terminal-daemon/SeveredTerminalDaemonBanner.tsx',
       'src/renderer/src/components/sidebar/chrome/SidebarToolbar.tsx',
       'src/renderer/src/components/task-page/jira/boards/task-page-jira-board-column-order.ts',

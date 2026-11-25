@@ -1052,7 +1052,7 @@ jobs:
           echo "Windows artifact/signing steps are disabled on reruns (attempt $GITHUB_RUN_ATTEMPT)."
           echo "Existing signed release assets must be reused; dispatch a fresh release only when a rebuild is required." >> "$GITHUB_STEP_SUMMARY"
 
-      # Restore composite actions from workflow commit: uses:./ resolves checked-out tag, which may predate mobile/dependency actions.
+      # Restore composite actions from workflow commit: uses:./ resolves checked-out tag, which may predate dependency actions.
       - name: Restore draft-publish scripts from the workflow ref
         # Restore current workflow helper scripts when old cut tags still publish live and lack re-draft support.
         shell: bash
@@ -1070,7 +1070,7 @@ jobs:
           PLATFORM: ${{ matrix.platform }}
         run: |
           set -euo pipefail
-          required=(.github/actions/install-mobile-dependencies/action.yml)
+          required=()
           # Why: the SignPath artifact wait must run the workflow's copy even when an older cut ref has one.
           always_restore=()
           if [ "$PLATFORM" = win ] && [ "$GITHUB_RUN_ATTEMPT" = 1 ]; then
@@ -1112,7 +1112,6 @@ jobs:
           cache: pnpm
           cache-dependency-path: |
             pnpm-lock.yaml
-            mobile/pnpm-lock.yaml
 
       # Override non-executable pnpm node-gyp only on Linux (run 25081763129); runner.os keeps future Linux entries covered.
       - name: Use external node-gyp to avoid pnpm's bundled copy (Linux only)
@@ -1159,9 +1158,6 @@ jobs:
           max_attempts: 3
           retry_wait_seconds: 30
           command: pnpm install --frozen-lockfile
-
-      # Build required out/mobile-web from mobile’s React Native/Expo dependencies.
-      - uses: ./.github/actions/install-mobile-dependencies
 
       # Install AT-SPI runtime bindings for Linux provider verification and rpm for builder’s fpm backend; stock Ubuntu lacks them.
       - name: Install Linux computer-use provider dependencies

@@ -268,7 +268,7 @@ export function executablePermissionsCommand(
   directory: string,
   target: NodeRuntimeTarget
 ): string {
-  const required = orcadArtifactFilenames(target, [])
+  const required = orcadArtifactFilenames(target)
     .filter(isOrcadExecutableArtifact)
     .map((artifact) => joinRemotePath(host, directory, ...artifact.split('/')))
   const browsers = new Set(

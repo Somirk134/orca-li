@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { BookOpen, Check, CircleUserRound, Files, Info, Smartphone } from 'lucide-react'
+import { BookOpen, Check, CircleUserRound, Files, Info, Network } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
@@ -237,12 +237,12 @@ export function OrcaAccountSettingsPane(): React.JSX.Element {
                 )}
               />
               <AccountBenefit
-                icon={Smartphone}
+                icon={Network}
                 className="md:pl-6"
                 title={t('auto.components.settings.orcaAccount.relayTitle', 'Orca Relay')}
                 description={t(
                   'auto.components.settings.orcaAccount.relayDescription',
-                  'Connect Orca Mobile to this desktop across cellular or any Wi-Fi.'
+                  'Connect another Orca client to this computer across networks.'
                 )}
               />
             </div>

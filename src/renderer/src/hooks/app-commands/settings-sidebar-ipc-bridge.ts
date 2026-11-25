@@ -2,7 +2,7 @@ import { canShowRightSidebarForView } from '@/components/right-sidebar/visibilit
 import { runBuiltInOrReplacement } from '@/lib/plugins/commands/plugin-command-replacements'
 import { showTerminalShortcutCaptureNotification } from '@/lib/notifications/terminal-shortcut-capture-notification'
 import { TOGGLE_FLOATING_TERMINAL_EVENT } from '@/components/floating-terminal/workspace/floating-workspace-open-intent'
-import { subscribeToUnpairedDeviceAuthNotification } from '../../components/mobile/pairing/unpaired-device-auth-notification'
+import { subscribeToUnpairedDeviceAuthNotification } from '../../lib/remote-pairing/unpaired-device-auth-notification'
 import { translate } from '@/i18n/i18n'
 import { toast } from 'sonner'
 import { useAppStore } from '../../store/index'
@@ -83,16 +83,16 @@ export function registerSettingsAndSidebarIpcBridge(unsubs: (() => void)[]): voi
         {
           id: 'unpaired-device-auth-failure',
           description: translate(
-            'auto.hooks.useIpcEvents.11992d0337',
-            'If this was your phone or another Orca client, re-pair it from Settings → Mobile.'
+            'auto.hooks.useIpcEvents.repairClientFromRuntimeSettings',
+            'Re-pair the Orca client from Settings → Runtime Environments.'
           ),
           // Why: main emits this recovery path once per session, so it must remain visible until acted on or dismissed.
           duration: Infinity,
           action: {
-            label: translate('auto.hooks.useIpcEvents.6573cfe955', 'Open Mobile Settings'),
+            label: translate('auto.hooks.useIpcEvents.openRemoteSettings', 'Open Remote Settings'),
             onClick: () => {
               const store = useAppStore.getState()
-              store.openSettingsTarget({ pane: 'mobile', repoId: null })
+              store.openSettingsTarget({ pane: 'servers', repoId: null })
               store.openSettingsPage()
             }
           }
@@ -142,7 +142,7 @@ export function registerSettingsAndSidebarIpcBridge(unsubs: (() => void)[]): voi
     })
   )
 
-  // Why: UI view-state is shared with mobile via ui.set; re-hydrate so mobile changes reflect live in the desktop sidebar.
+  // Apply shared UI state updates from other clients.
   unsubs.push(
     window.api.ui.onStateChanged((ui) => {
       useAppStore.getState().hydratePersistedUI(ui, 'sync')

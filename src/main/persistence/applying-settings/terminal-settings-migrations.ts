@@ -94,6 +94,11 @@ export function readLegacyTerminalScrollbackSettings(
 type RetiredGlobalSettings = {
   voice?: unknown
   voiceDictationModeDefaultedToAuto?: unknown
+  showMobileButton?: unknown
+  experimentalMobile?: unknown
+  mobilePairingConnectionMode?: unknown
+  mobilePairingCustomAddress?: unknown
+  mobilePairingCustomAddresses?: unknown
   agentNativeChatPermissionModes?: unknown
   setupScriptLaunchMode?: unknown
   terminalScrollbackBytes?: unknown
@@ -138,10 +143,20 @@ export function stripRetiredGlobalSettings(
     geminiCliOAuthEnabled: _retiredGeminiCliOAuth,
     voice: _retiredVoice,
     voiceDictationModeDefaultedToAuto: _retiredVoiceDefault,
+    showMobileButton: _retiredShowMobileButton,
+    experimentalMobile: _retiredMobileExperiment,
+    mobilePairingConnectionMode: _retiredMobilePairingMode,
+    mobilePairingCustomAddress: _retiredMobilePairingAddress,
+    mobilePairingCustomAddresses: _retiredMobilePairingAddresses,
     ...rest
   } = (settings ?? {}) as Partial<GlobalSettings> & RetiredGlobalSettings
   void _retiredVoice
   void _retiredVoiceDefault
+  void _retiredShowMobileButton
+  void _retiredMobileExperiment
+  void _retiredMobilePairingMode
+  void _retiredMobilePairingAddress
+  void _retiredMobilePairingAddresses
   void _retiredChatPermissionCopies
   void _legacySetupScriptLaunchMode
   void _legacyScrollbackBytes

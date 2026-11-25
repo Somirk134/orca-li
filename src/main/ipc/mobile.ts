@@ -38,6 +38,7 @@ function toRuntimeAccessGrant(
 ): RuntimeAccessGrant {
   return {
     deviceId: device.deviceId,
+    scope: device.scope,
     name: device.name,
     createdAt: device.pairedAt,
     lastSeenAt: device.lastSeenAt > 0 ? device.lastSeenAt : null,
@@ -181,7 +182,7 @@ export function registerMobileHandlers(
     const all = registry.listDevices({ fresh: true })
     return {
       grants: all
-        .filter((d) => d.scope === 'runtime')
+        .filter((d) => d.scope === 'runtime' || isPairedMobileDevice(d))
         .sort((a, b) => b.pairedAt - a.pairedAt)
         .map((d) => toRuntimeAccessGrant(d, all))
     }

@@ -1,14 +1,5 @@
 import React, { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import {
-  BookOpen,
-  CalendarClock,
-  CircleHelp,
-  Files,
-  Layers,
-  List,
-  Settings,
-  Smartphone
-} from 'lucide-react'
+import { BookOpen, CalendarClock, CircleHelp, Files, Layers, List, Settings } from 'lucide-react'
 import { useAppStore } from '@/store/index'
 import { useTranslate } from '@/i18n/use-translate'
 import { SettingsTooltipLabel } from '@/components/sidebar/chrome/SidebarSettingsHelpMenu'
@@ -189,8 +180,6 @@ export function AppRail({
         return t('auto.components.sidebar.SidebarNav.artifacts', 'Artifacts')
       case 'skills':
         return t('auto.components.sidebar.SidebarNav.skills', 'Skills')
-      case 'mobile':
-        return t('auto.components.sidebar.SidebarNav.1b5c41caee', 'Orca Mobile')
     }
   }
   const destinationIcon = (
@@ -207,8 +196,6 @@ export function AppRail({
         return <Files size={size} strokeWidth={strokeWidth} aria-hidden />
       case 'skills':
         return <BookOpen size={size} strokeWidth={strokeWidth} aria-hidden />
-      case 'mobile':
-        return <Smartphone size={size} strokeWidth={strokeWidth} aria-hidden />
     }
   }
   const openSettings = (): void => useAppStore.getState().openSettingsPage()

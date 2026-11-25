@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { BookOpen, ChevronDown, CircleUserRound, Files, Smartphone, X } from 'lucide-react'
+import { BookOpen, ChevronDown, CircleUserRound, Files, Network, X } from 'lucide-react'
 import { useAppStore } from '../../store/index'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -211,11 +211,11 @@ export function UnexpectedSignoutCard(): React.JSX.Element | null {
                 )}
               />
               <FeatureRow
-                icon={Smartphone}
+                icon={Network}
                 title={t('auto.components.UnexpectedSignoutCard.6e3f1a9c5b', 'Orca Relay')}
                 description={t(
                   'auto.components.UnexpectedSignoutCard.4b7d2e8f1a',
-                  'Connect Orca Mobile to this desktop across cellular or any Wi-Fi.'
+                  'Connect another Orca client to this computer across networks.'
                 )}
               />
               <FeatureRow

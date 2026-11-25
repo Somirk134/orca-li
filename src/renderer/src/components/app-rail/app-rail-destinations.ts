@@ -3,7 +3,6 @@ import { useAppStore } from '@/store/index'
 import {
   shouldShowArtifactsButton,
   shouldShowAutomationsButton,
-  shouldShowMobileButton,
   shouldShowSkillsButton
 } from '@/components/sidebar/chrome/SidebarNav'
 import { navigateFromRail } from './app-rail-navigation'
@@ -19,16 +18,14 @@ const DESTINATION_VISIBLE: Record<
   tasks: (settings) => settings?.showTasksButton !== false,
   automations: shouldShowAutomationsButton,
   artifacts: shouldShowArtifactsButton,
-  skills: shouldShowSkillsButton,
-  mobile: shouldShowMobileButton
+  skills: shouldShowSkillsButton
 }
 
 const DESTINATION_OPEN: Record<AppRailDestinationId, (state: AppState) => void> = {
   tasks: (state) => state.openTaskPage(),
   automations: (state) => state.openAutomationsPage(),
   artifacts: (state) => state.openArtifactsPage(),
-  skills: (state) => state.openSkillsPage(),
-  mobile: (state) => state.openMobilePage()
+  skills: (state) => state.openSkillsPage()
 }
 
 function isRailDestinationId(value: string): value is AppRailDestinationId {
