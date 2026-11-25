@@ -25,10 +25,6 @@ export function useWorktreeCardLifecycleEffects({
   isFolder,
   hostedReviewCacheKey,
   cachedBranchFallbackGitHubPRNumber,
-  linkedGitLabMR,
-  linkedBitbucketPR,
-  linkedAzureDevOpsPR,
-  linkedGiteaPR,
   branch,
   fetchHostedReviewForBranch,
   shouldRefreshHostedReview,
@@ -47,10 +43,6 @@ export function useWorktreeCardLifecycleEffects({
     | 'isFolder'
     | 'hostedReviewCacheKey'
     | 'cachedBranchFallbackGitHubPRNumber'
-    | 'linkedGitLabMR'
-    | 'linkedBitbucketPR'
-    | 'linkedAzureDevOpsPR'
-    | 'linkedGiteaPR'
     | 'branch'
     | 'issueCacheKey'
     | 'linearSourceContext'
@@ -98,10 +90,6 @@ export function useWorktreeCardLifecycleEffects({
         ? { fallbackGitHubPR: cachedBranchFallbackGitHubPRNumber }
         : {}),
       currentHeadOid: hostedReviewExactKey ? null : (worktree.head ?? null),
-      linkedGitLabMR,
-      linkedBitbucketPR,
-      linkedAzureDevOpsPR,
-      linkedGiteaPR,
       staleWhileRevalidate: true
     })
   }, [
@@ -114,10 +102,6 @@ export function useWorktreeCardLifecycleEffects({
     worktree.linkedPR,
     worktree.head,
     cachedBranchFallbackGitHubPRNumber,
-    linkedGitLabMR,
-    linkedBitbucketPR,
-    linkedAzureDevOpsPR,
-    linkedGiteaPR,
     fetchHostedReviewForBranch,
     branch,
     hostedReviewCacheKey,

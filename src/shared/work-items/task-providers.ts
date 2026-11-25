@@ -1,6 +1,6 @@
-export type TaskProvider = 'github' | 'gitlab' | 'linear' | 'jira'
+export type TaskProvider = 'github' | 'linear'
 
-export const TASK_PROVIDERS: readonly TaskProvider[] = ['github', 'gitlab', 'linear', 'jira']
+export const TASK_PROVIDERS: readonly TaskProvider[] = ['github', 'linear']
 
 const TASK_PROVIDER_SET = new Set<TaskProvider>(TASK_PROVIDERS)
 
@@ -50,7 +50,6 @@ export function normalizeVisibleTaskProviders(value: unknown): TaskProvider[] {
 }
 
 export type TaskProviderAvailability = {
-  gitlabInstalled: boolean
   linearConnected: boolean
 }
 
@@ -91,13 +90,6 @@ function isTaskProviderAvailable(
   availability: TaskProviderAvailability
 ): boolean {
   if (provider === 'github') {
-    return true
-  }
-  if (provider === 'gitlab') {
-    return availability.gitlabInstalled
-  }
-  // Disconnected Jira must remain visible as its own first-time setup entry point.
-  if (provider === 'jira') {
     return true
   }
   return availability.linearConnected

@@ -22,15 +22,11 @@ export type WorktreeCardSecondaryDetailsInputs = Pick<
     | 'updateWorktreeMeta'
     | 'settings'
   > &
-  Pick<LinkedDetails, 'issueDisplay' | 'linearIssue' | 'linearIssueDisplay' | 'jiraIssueDisplay'> &
-  Pick<
-    ReviewDetails,
-    'prDisplay' | 'linkedGitLabMR' | 'linkedBitbucketPR' | 'linkedAzureDevOpsPR' | 'linkedGiteaPR'
-  > & {
+  Pick<LinkedDetails, 'issueDisplay' | 'linearIssue' | 'linearIssueDisplay'> &
+  Pick<ReviewDetails, 'prDisplay'> & {
     showStatus: boolean
     showIssue: boolean
     showLinearIssue: boolean
-    showJiraIssue: boolean
     showPR: boolean
     showAutomation: boolean
     showCli: boolean

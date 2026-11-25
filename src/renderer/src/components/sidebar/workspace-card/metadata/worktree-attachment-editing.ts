@@ -14,9 +14,7 @@ import {
   getWorkspaceAttachmentUrlScope
 } from '../../../../../../shared/workspace-attachments/workspace-attachment-normalization'
 import { parseGitHubIssueOrPRLink } from '../../../../../../shared/github/repositories/links'
-import { parseGitLabIssueOrMRLink } from '../../../../../../shared/new-workspace/gitlab-links'
 import { parseLinearIssueInput } from '../../../../../../shared/linear/links'
-import { parseJiraIssueUrl } from '../../../../../../shared/jira/jira-issue-url'
 import { isWorkItemLinkQueryTooLarge } from '../../../../../../shared/new-workspace/work-item-link-query-bounds'
 
 export const ATTACHMENT_INPUT_KINDS = [
@@ -28,25 +26,7 @@ export const ATTACHMENT_INPUT_KINDS = [
   {
     value: 'linear-issue',
     label: () => translate('workspace.links.kind.linear_task', 'Linear task')
-  },
-  { value: 'gitlab-mr', label: () => translate('workspace.links.kind.gitlab_mr', 'GitLab MR') },
-  {
-    value: 'gitlab-issue',
-    label: () => translate('workspace.links.kind.gitlab_issue', 'GitLab issue')
-  },
-  {
-    value: 'jira-issue',
-    label: () => translate('workspace.links.kind.jira_task_url', 'Jira task (URL)')
-  },
-  {
-    value: 'bitbucket-pr',
-    label: () => translate('workspace.links.kind.bitbucket_pr', 'Bitbucket PR')
-  },
-  {
-    value: 'azure-devops-pr',
-    label: () => translate('workspace.links.kind.azure_devops_pr', 'Azure DevOps PR')
-  },
-  { value: 'gitea-pr', label: () => translate('workspace.links.kind.gitea_pr', 'Gitea PR') }
+  }
 ] as const
 export type AttachmentInputKind = (typeof ATTACHMENT_INPUT_KINDS)[number]['value']
 
@@ -84,29 +64,10 @@ export function parseWorkspaceAttachmentInput(
     return null
   }
   const github = parseGitHubIssueOrPRLink(value)
-  const gitlab = parseGitLabIssueOrMRLink(value)
-  const jira = parseJiraIssueUrl(value)
   const linear = parseLinearIssueInput(value)
   if (/^https?:\/\//i.test(value)) {
-    const otherReview = parseOtherReviewUrl(value)
-    if (otherReview) {
-      return otherReview
-    }
     if (github) {
       return { provider: 'github', type: github.type, number: github.number, url: value }
-    }
-    if (gitlab && Number.isSafeInteger(gitlab.number) && gitlab.number > 0) {
-      return { provider: 'gitlab', type: gitlab.type, number: gitlab.number, url: value }
-    }
-    if (jira) {
-      return {
-        provider: 'jira',
-        type: 'issue',
-        number: 0,
-        identifier: jira.issueKey,
-        jiraIdentifier: jira.issueKey,
-        url: value
-      }
     }
     if (linear) {
       return {
@@ -132,20 +93,9 @@ export function parseWorkspaceAttachmentInput(
         }
       : null
   }
-  if (kind === 'jira-issue') {
-    return null
-  }
   const number = Number(value.replace(/^[#!]/, ''))
   if (!/^[#!]?\d+$/.test(value) || !Number.isSafeInteger(number) || number <= 0) {
     return null
-  }
-  if (kind === 'gitlab-mr' || kind === 'gitlab-issue') {
-    return { provider: 'gitlab', type: kind === 'gitlab-mr' ? 'mr' : 'issue', number }
-  }
-  if (kind === 'bitbucket-pr' || kind === 'azure-devops-pr' || kind === 'gitea-pr') {
-    const provider =
-      kind === 'bitbucket-pr' ? 'bitbucket' : kind === 'gitea-pr' ? 'gitea' : 'azure-devops'
-    return { provider, type: 'pr', number }
   }
   return { provider: 'github', type: kind === 'github-pr' ? 'pr' : 'issue', number }
 }
@@ -166,47 +116,14 @@ export function getActiveWorkspaceReviewKey(worktree: Worktree | undefined): str
   if (!worktree) {
     return null
   }
-  const active = getWorkspaceAttachments(worktree).find((item) =>
-    item.provider === 'github' && item.type === 'pr'
-      ? worktree.linkedPR === item.number
-      : item.provider === 'gitlab' && item.type === 'mr'
-        ? worktree.linkedGitLabMR === item.number
-        : item.provider === 'bitbucket'
-          ? worktree.linkedBitbucketPR === item.number
-          : item.provider === 'azure-devops'
-            ? worktree.linkedAzureDevOpsPR === item.number
-            : item.provider === 'gitea'
-              ? worktree.linkedGiteaPR === item.number
-              : false
+  const active = getWorkspaceAttachments(worktree).find(
+    (item) => item.provider === 'github' && item.type === 'pr' && worktree.linkedPR === item.number
   )
   return active ? getWorkspaceAttachmentKey(active) : null
 }
 
-function parseOtherReviewUrl(value: string): WorkspaceAttachment | null {
-  let url: URL
-  try {
-    url = new URL(value)
-  } catch {
-    return null
-  }
-  if (url.username || url.password) {
-    return null
-  }
-  const match = /\/(pull-requests|pullrequest|pulls)\/(\d+)\/?$/.exec(url.pathname)
-  if (!match) {
-    return null
-  }
-  const number = Number(match[2])
-  if (!Number.isSafeInteger(number) || number <= 0) {
-    return null
-  }
-  const provider =
-    match[1] === 'pull-requests'
-      ? 'bitbucket'
-      : match[1] === 'pullrequest'
-        ? 'azure-devops'
-        : 'gitea'
-  return { provider, type: 'pr', number, url: value }
+export function isSupportedWorkspaceAttachment(item: WorkspaceAttachment): boolean {
+  return item.provider === 'github' || item.provider === 'linear'
 }
 
 export function canUseWorkspaceReviewForChecks(
@@ -214,25 +131,11 @@ export function canUseWorkspaceReviewForChecks(
   repo: Repo | undefined,
   knownProvider?: HostedReviewProvider
 ): boolean {
-  if (item.type === 'issue') {
+  if (item.provider !== 'github' || item.type !== 'pr') {
     return false
   }
   const host = repo?.gitRemoteIdentity?.canonicalKey.split('/')[0].toLowerCase()
-  const provider =
-    knownProvider ??
-    (host === 'github.com'
-      ? 'github'
-      : host === 'gitlab.com'
-        ? 'gitlab'
-        : host === 'bitbucket.org'
-          ? 'bitbucket'
-          : host === 'dev.azure.com' ||
-              host === 'ssh.dev.azure.com' ||
-              host?.endsWith('.visualstudio.com')
-            ? 'azure-devops'
-            : host === 'codeberg.org'
-              ? 'gitea'
-              : undefined)
+  const provider = knownProvider ?? (host === 'github.com' ? 'github' : undefined)
   if (provider && item.provider !== provider) {
     return false
   }

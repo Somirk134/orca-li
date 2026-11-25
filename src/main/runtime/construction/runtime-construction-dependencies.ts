@@ -1,4 +1,4 @@
-import type { PairedDeviceAccountLookup } from '../rpc/server/pairing/device-entry'
+import type { PairedDeviceTypistLookup } from '../rpc/server/pairing/device-entry'
 import type { paneAgentIdentity } from '../../agent-hooks/server/pane-agent-identity'
 import type {
   SleepingAgentSessionRecord,
@@ -95,9 +95,8 @@ export type RuntimeConstructionDependencies = {
   dropAgentStatusForRemovedWorktree?: (worktreeId: string, host?: ExecutionHostScope) => void
   canRecoverPersistentLocalPtys?: () => boolean
   getPairedDeviceName?: (pairedDeviceId: string) => string | null
-  /** The Orca account a paired device says it is signed in to (a phone: its desktop's), with its
-   *  computer; a desktop's comes from the sending connection's claim when one is given. */
-  getPairedDeviceAccount?: PairedDeviceAccountLookup
+  /** The computer and phone associated with a paired device. */
+  getPairedDeviceTypist?: PairedDeviceTypistLookup
   getAdditionalAiVaultCodexHomePaths?: () => readonly string[]
   prepareAiVaultSessionResume?: (
     args: AiVaultPrepareSessionResumeArgs

@@ -1,26 +1,15 @@
-import { ChevronRight, Loader2, MonitorUp, RotateCcw, Trash2 } from 'lucide-react'
+import { ChevronRight, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue
-} from '@/components/ui/select'
 import { cn } from '@/lib/class-names'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
-import type { SkillBundleInstallResult } from '../../../../../shared/skills/installation/skill-bundle-install-contract'
-import type { SkillInstallResult } from '../../../../../shared/skills/installation/skill-install-contract'
-import type { SkillCloudPackageDetails } from '../../../../../shared/skills/sharing/skill-cloud-contract'
 import type { SkillManagedInstallGroup } from './skill-managed-install-groups'
 import {
   managedInstalledOnLabel,
   managedInstallScopeLabel,
   managedInstallStateNote,
   managedInstallTitle,
-  managedSkillStateNote,
-  managedVersionLabel
+  managedSkillStateNote
 } from './skill-managed-install-labels'
 
 function SkillLines({ group }: { group: SkillManagedInstallGroup }): React.JSX.Element {
@@ -43,45 +32,24 @@ function SkillLines({ group }: { group: SkillManagedInstallGroup }): React.JSX.E
 export function SkillManagedInstallRow({
   group,
   open,
-  details,
-  versionId,
   busy,
   confirmRemove,
-  installActive,
   editedWarning,
-  bundleResult,
-  result,
   onOpenChange,
-  onVersionChange,
-  onInstall,
-  onCancelInstall,
-  onSendToMachine,
   onRemove
 }: {
   group: SkillManagedInstallGroup
   open: boolean
-  details: SkillCloudPackageDetails | null
-  versionId: string
   busy: boolean
   confirmRemove: boolean
-  installActive: boolean
   editedWarning: boolean
-  bundleResult: SkillBundleInstallResult | null
-  result: SkillInstallResult | null
   onOpenChange: (open: boolean) => void
-  onVersionChange: (versionId: string) => void
-  onInstall: (discardLocal?: boolean) => void
-  onCancelInstall: () => void
-  onSendToMachine: (shareId: string) => void
   onRemove: (discardLocal?: boolean) => void
 }): React.JSX.Element {
   const t = useTranslate()
   const intlLocale = useIntlLocale()
   const stateNote = managedInstallStateNote(group, t)
   const installedOn = managedInstalledOnLabel(group, t, intlLocale)
-  const activeShare = details?.management?.shares[0]
-  const switching = Boolean(versionId) && versionId !== group.versionId
-  const retrying = result?.status === 'partial' || bundleResult?.status === 'partial'
 
   return (
     <li>
@@ -107,25 +75,6 @@ export function SkillManagedInstallRow({
         </CollapsibleTrigger>
         <CollapsibleContent className="collapsible-height-content space-y-3 px-3 pb-3">
           {group.installs.length > 1 ? <SkillLines group={group} /> : null}
-          {details ? (
-            <label className="block space-y-1">
-              <span className="text-xs text-muted-foreground">
-                {t('auto.components.skills.managedInstall.versionLabel', 'Version')}
-              </span>
-              <Select value={versionId} onValueChange={onVersionChange}>
-                <SelectTrigger className="h-8">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {details.versions.map((version) => (
-                    <SelectItem key={version.versionId} value={version.versionId}>
-                      {managedVersionLabel(version, group.versionId, t, intlLocale)}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </label>
-          ) : null}
           {editedWarning ? (
             <p className="text-xs text-muted-foreground" role="alert">
               {t(
@@ -135,36 +84,6 @@ export function SkillManagedInstallRow({
             </p>
           ) : null}
           <div className="flex flex-wrap gap-2">
-            {details ? (
-              <Button size="sm" disabled={busy} onClick={() => onInstall()}>
-                {busy ? (
-                  <Loader2 className="size-3.5 animate-spin" />
-                ) : (
-                  <RotateCcw className="size-3.5" />
-                )}
-                {retrying
-                  ? t('auto.components.skills.managedInstall.finishInstall', 'Finish installing')
-                  : switching
-                    ? t('auto.components.skills.managedInstall.useVersion', 'Use this version')
-                    : t('auto.components.skills.managedInstall.reinstall', 'Reinstall')}
-              </Button>
-            ) : null}
-            {installActive ? (
-              <Button variant="secondary" size="sm" onClick={onCancelInstall}>
-                {t('auto.components.skills.managedInstall.cancel', 'Cancel')}
-              </Button>
-            ) : null}
-            {activeShare ? (
-              <Button
-                variant="outline"
-                size="sm"
-                disabled={busy}
-                onClick={() => onSendToMachine(activeShare.id)}
-              >
-                <MonitorUp className="size-3.5" />
-                {t('auto.components.skills.managedInstall.installElsewhere', 'Install elsewhere…')}
-              </Button>
-            ) : null}
             <Button
               variant={confirmRemove ? 'destructive' : 'outline'}
               size="sm"
@@ -180,11 +99,6 @@ export function SkillManagedInstallRow({
             {editedWarning ? (
               <Button variant="ghost" size="sm" disabled={busy} onClick={() => onRemove(true)}>
                 {t('auto.components.skills.managedInstall.discardEditsRemove', 'Discard & remove')}
-              </Button>
-            ) : null}
-            {editedWarning ? (
-              <Button variant="ghost" size="sm" disabled={busy} onClick={() => onInstall(true)}>
-                {t('auto.components.skills.managedInstall.discardEdits', 'Discard & reinstall')}
               </Button>
             ) : null}
           </div>

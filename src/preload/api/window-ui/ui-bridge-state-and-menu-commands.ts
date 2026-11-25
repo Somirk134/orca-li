@@ -10,10 +10,6 @@ import type {
 } from '../../../shared/browser/client-hosting/desktop-browser-bridge-protocol'
 
 export const uiStateAndMenuCommandsApi = {
-  getJiraQuickFilters: () => ipcRenderer.invoke('ui:getJiraQuickFilters'),
-  setJiraQuickFilters: (state) => ipcRenderer.invoke('ui:setJiraQuickFilters', state),
-  getJiraSavedFilters: () => ipcRenderer.invoke('ui:getJiraSavedFilters'),
-  mutateJiraSavedFilters: (mutation) => ipcRenderer.invoke('ui:mutateJiraSavedFilters', mutation),
   get: () => ipcRenderer.invoke('ui:get'),
   set: (args) => ipcRenderer.invoke('ui:set', args),
   setWithAck: (args) => ipcRenderer.invoke('ui:set', args),
@@ -39,13 +35,6 @@ export const uiStateAndMenuCommandsApi = {
     ipcRenderer.invoke('ui:consumePendingQuitAndStopAllSessions'),
   quitAfterStoppingAllSessions: (): Promise<boolean> =>
     ipcRenderer.invoke('ui:quitAfterStoppingAllSessions'),
-  onOpenSkillShare: (callback: (shareId: string) => void): (() => void) => {
-    const listener = (_event: Electron.IpcRendererEvent, shareId: string): void => callback(shareId)
-    ipcRenderer.on('ui:openSkillShare', listener)
-    return () => ipcRenderer.removeListener('ui:openSkillShare', listener)
-  },
-  consumePendingSkillShare: (): Promise<string | null> =>
-    ipcRenderer.invoke('ui:consumePendingSkillShare'),
   onOpenMarkdownFiles: (callback: (documents: MarkdownDocument[]) => void): (() => void) => {
     const listener = (_event: Electron.IpcRendererEvent, documents: MarkdownDocument[]): void =>
       callback(documents)

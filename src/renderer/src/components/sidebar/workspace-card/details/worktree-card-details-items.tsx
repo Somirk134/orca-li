@@ -1,3 +1,4 @@
+import { isSupportedWorkspaceAttachment } from '../metadata/worktree-attachment-editing'
 import React from 'react'
 import { useComposedRefs } from 'radix-ui/internal'
 import { getWorkspaceAttachments } from '../../../../../../shared/workspace-attachments/workspace-attachments'
@@ -18,7 +19,7 @@ export function renderWorktreeCardIndicators(
   if (!hasDetails && !hasPorts) {
     return null
   }
-  const allReferenceItems = getWorkspaceAttachments(worktree)
+  const allReferenceItems = getWorkspaceAttachments(worktree).filter(isSupportedWorkspaceAttachment)
   const referenceItems = allReferenceItems.filter((item) =>
     item.type !== 'issue'
       ? showPR &&
@@ -27,9 +28,7 @@ export function renderWorktreeCardIndicators(
           allReferenceItems.filter((candidate) => candidate.type !== 'issue').length > 1)
       : item.provider === 'linear'
         ? card.showLinearIssue
-        : item.provider === 'jira'
-          ? card.showJiraIssue
-          : showIssue
+        : showIssue
   )
   return (
     <div className="flex shrink-0 items-center gap-1">
@@ -41,7 +40,6 @@ export function renderWorktreeCardIndicators(
           referenceDetails={card.referenceDetails}
           issue={card.metaIssue}
           linearIssue={card.metaLinearIssue}
-          jiraIssue={card.metaJiraIssue}
           review={reviewInStatusLane || compactLine ? null : card.metaReview}
           comment={card.metaComment}
           automationProvenance={card.metaAutomationProvenance}
@@ -57,7 +55,9 @@ function canUnlink(card: WorktreeCardController): boolean {
   return (
     !card.affiliateListMode &&
     (card.canUnlinkReview ||
-      getWorkspaceAttachments(card.worktree).some((item) => item.type !== 'issue'))
+      getWorkspaceAttachments(card.worktree)
+        .filter(isSupportedWorkspaceAttachment)
+        .some((item) => item.type !== 'issue'))
   )
 }
 
@@ -77,7 +77,6 @@ export function WorktreeCardMetaDetailsHover({
       onManageLinks={affiliateListMode ? undefined : card.handleManageLinks}
       issue={metaIssue}
       linearIssue={card.metaLinearIssue}
-      jiraIssue={card.metaJiraIssue}
       review={metaReview}
       comment={card.metaComment}
       automationProvenance={card.metaAutomationProvenance}
@@ -132,7 +131,6 @@ export function WorktreeCardIdentityHover({
       onManageLinks={affiliateListMode ? undefined : card.handleManageLinks}
       issue={hoverIssue}
       linearIssue={card.hoverLinearIssue}
-      jiraIssue={card.hoverJiraIssue}
       review={hoverReview}
       comment={card.hoverComment}
       automationProvenance={card.metaAutomationProvenance}

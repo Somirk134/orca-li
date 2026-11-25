@@ -1,3 +1,4 @@
+import { isSupportedWorkspaceAttachment } from '../metadata/worktree-attachment-editing'
 import React from 'react'
 import { useWorkspaceReferenceLinkActions } from '../review/use-workspace-reference-link-actions'
 import { LinkActionPopover } from '@/components/link-actions/LinkActionPopover'
@@ -39,7 +40,6 @@ export function WorktreeCardDetailsHover({
   onManageLinks,
   issue,
   linearIssue,
-  jiraIssue,
   review,
   comment,
   automationProvenance,
@@ -123,10 +123,11 @@ export function WorktreeCardDetailsHover({
     onOpenLinearIssueInOrca
   })
   const showIdentityHeader = Boolean(branchName || workspaceTitle)
-  const attachments = getWorkspaceAttachments(workspace ?? {})
+  const attachments = getWorkspaceAttachments(workspace ?? {}).filter(
+    isSupportedWorkspaceAttachment
+  )
   const showAttachmentCollection =
-    attachments.length > 1 ||
-    (attachments.length === 1 && !issue && !linearIssue && !jiraIssue && !review)
+    attachments.length > 1 || (attachments.length === 1 && !issue && !linearIssue && !review)
 
   if (
     !showIdentityHeader &&
@@ -135,7 +136,6 @@ export function WorktreeCardDetailsHover({
     !hasWorktreeCardDetails({
       issue,
       linearIssue,
-      jiraIssue,
       review,
       comment,
       automationProvenance,
@@ -206,7 +206,6 @@ export function WorktreeCardDetailsHover({
               <WorktreeCardTaskDetailSection
                 issue={issue}
                 linearIssue={linearIssue}
-                jiraIssue={jiraIssue}
                 actions={taskActions}
                 onMenuOpenChange={handleIssueMenuOpenChange}
                 onOpenLink={onOpenLink}
@@ -220,7 +219,6 @@ export function WorktreeCardDetailsHover({
             review={review}
             issue={issue}
             linearIssue={linearIssue}
-            jiraIssue={jiraIssue}
             showItems={showAttachmentCollection}
             onManage={onManageLinks ? dismissAndRun(onManageLinks) : undefined}
             onOpen={onOpenLink}

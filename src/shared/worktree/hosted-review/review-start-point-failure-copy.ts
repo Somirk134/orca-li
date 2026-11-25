@@ -1,4 +1,4 @@
-// One English table for PR/MR start-point failures: main builds the wire `error`, the renderer translates by code.
+// Main builds the wire `error`; the renderer translates by code.
 export const REVIEW_START_POINT_FAILURE_COPY = {
   repoNotFound: 'Repo not found',
   folderUnsupported: 'Folder mode does not support creating worktrees.',
@@ -7,11 +7,7 @@ export const REVIEW_START_POINT_FAILURE_COPY = {
   'github.prNotFound': 'PR #{{number}} not found.',
   'github.prHeadBranchMissing': 'PR #{{number}} has no head branch.',
   'github.forkHeadUnresolved': 'Could not resolve fork PR #{{number}} head after fetch.',
-  'github.headShaEmpty': 'Empty SHA resolving PR #{{number}} head.',
-  'gitlab.projectNotFound': 'No GitLab project found for this repository.',
-  'gitlab.mrNotFound': 'MR !{{number}} not found.',
-  'gitlab.mrSourceBranchMissing': 'MR !{{number}} has no source branch.',
-  'gitlab.forkHeadUnresolved': 'Could not resolve fork MR !{{number}} head after fetch.'
+  'github.headShaEmpty': 'Empty SHA resolving PR #{{number}} head.'
 } as const
 
 export type ReviewStartPointFailureCode = keyof typeof REVIEW_START_POINT_FAILURE_COPY

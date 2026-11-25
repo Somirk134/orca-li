@@ -16,8 +16,6 @@ type TargetChangeActionsInput = Pick<
   | 'setBranchNameOverridePreservesNameEdits'
   | 'setCompareBaseRef'
   | 'setForkPushWarning'
-  | 'setLinkedGitLabIssue'
-  | 'setLinkedGitLabMR'
   | 'setLinkedIssue'
   | 'setLinkedPR'
   | 'setLinkedTaskSourceContext'
@@ -68,8 +66,6 @@ export function useTargetChangeActions(input: TargetChangeActionsInput) {
     setBranchNameOverridePreservesNameEdits,
     setCompareBaseRef,
     setForkPushWarning,
-    setLinkedGitLabIssue,
-    setLinkedGitLabMR,
     setLinkedIssue,
     setLinkedPR,
     setLinkedTaskSourceContext,
@@ -108,9 +104,6 @@ export function useTargetChangeActions(input: TargetChangeActionsInput) {
       if (!options.preserveStartFrom) {
         if (linkedWorkItem?.type === 'pr' && baseBranch) {
           hint = `was PR #${linkedWorkItem.number}`
-        } else if (linkedWorkItem?.type === 'mr' && baseBranch) {
-          // Use GitLab’s !N convention in the reset hint.
-          hint = `was MR !${linkedWorkItem.number}`
         } else if (baseBranch) {
           hint = `was ${baseBranch}`
         }
@@ -142,9 +135,7 @@ export function useTargetChangeActions(input: TargetChangeActionsInput) {
         smartSourceSelectionRef.current = null
         setLinkedIssue('')
         setLinkedPR(null)
-        setLinkedGitLabIssue(null)
-        setLinkedGitLabMR(null)
-        // Keep workspace-scoped Jira/Linear sources while changing their implementation repo; repo-scoped sources reset.
+        // Keep workspace-scoped Linear sources while changing their implementation repo; repo-scoped sources reset.
         if (linkedWorkItem && !shouldPreserveWorkspaceSourceOnRepoChange(linkedWorkItem)) {
           setLinkedWorkItem(null)
           setLinkedTaskSourceContext(null)
@@ -181,8 +172,6 @@ export function useTargetChangeActions(input: TargetChangeActionsInput) {
       setBranchNameOverridePreservesNameEdits,
       setCompareBaseRef,
       setForkPushWarning,
-      setLinkedGitLabIssue,
-      setLinkedGitLabMR,
       setLinkedIssue,
       setLinkedPR,
       setLinkedTaskSourceContext,
@@ -216,15 +205,11 @@ export function useTargetChangeActions(input: TargetChangeActionsInput) {
       }
       setLinkedIssue('')
       setLinkedPR(null)
-      setLinkedGitLabIssue(null)
-      setLinkedGitLabMR(null)
     },
     [
       folderSourceRepos,
       linkedWorkItem,
       setRepoId,
-      setLinkedGitLabIssue,
-      setLinkedGitLabMR,
       setLinkedIssue,
       setLinkedPR,
       setLinkedTaskSourceContext,

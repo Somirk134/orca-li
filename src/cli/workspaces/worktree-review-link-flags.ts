@@ -1,13 +1,10 @@
 import { getOptionalNullableNumberFlag, getOptionalNumberFlag } from '../arguments/flags'
 import { RuntimeClientError } from '../runtime/connection/types'
 import { getOptionalWorktreeLinkFlagValue } from './worktree-link-flag-value'
-import { getOptionalGitLabLinkFlag } from './worktree-gitlab-link'
 
 type ReviewTargetLinks = {
   linkedIssue: number | null | undefined
   linkedPR?: number | null
-  linkedGitLabIssue?: number | null
-  linkedGitLabMR?: number | null
 }
 
 // Only set may clear a link; create uses non-nullable flags.
@@ -28,14 +25,8 @@ export function getReviewTargetLinkFlags(
   ) {
     throw new RuntimeClientError('invalid_argument', 'Pass a positive safe integer for --pr.')
   }
-  const linkedGitLabIssue = getOptionalGitLabLinkFlag(flags, 'issue', {
-    allowNull: options.nullable
-  })
-  const linkedGitLabMR = getOptionalGitLabLinkFlag(flags, 'mr', { allowNull: options.nullable })
   return {
     linkedIssue: getFlag(flags, 'issue'),
-    ...(linkedPR === undefined ? {} : { linkedPR }),
-    ...(linkedGitLabIssue === undefined ? {} : { linkedGitLabIssue }),
-    ...(linkedGitLabMR === undefined ? {} : { linkedGitLabMR })
+    ...(linkedPR === undefined ? {} : { linkedPR })
   }
 }

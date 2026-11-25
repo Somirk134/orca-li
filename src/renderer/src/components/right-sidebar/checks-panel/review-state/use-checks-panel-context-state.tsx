@@ -8,7 +8,6 @@ import { isStaleMergedGitHubReviewForHead } from '@/store/slices/hosted-review/h
 import { selectReviewCacheEntry } from '../../source-control/review/review-cache-entry-selection'
 import { selectChecksPanelReview } from './checks-panel-review'
 import type { HostedReviewInfo as ChecksPanelReview } from '../../../../../../shared/source-control/hosted-review/hosted-review-contracts'
-import { isGitLabChecksPanelReview } from '../review-data/gitlab-review-client'
 import { clearPendingPRCommentAiAck } from '../comments/pr-comments-ai-launch-ack'
 import {
   buildGitHubPRRefreshStateClearToken,
@@ -19,7 +18,6 @@ import { recordChecksPanelPRRefreshBreadcrumb } from '../refresh/checks-panel-pr
 import { isChecksPanelHardRefreshErrorType } from '../review-actions/checks-panel-review-creation'
 import type { PRInfo } from '../../../../../../shared/github/pull-requests/pull-request-types'
 import type { PRRefreshErrorType } from '../../../../../../shared/github/pull-requests/refresh/pull-request-refresh-types'
-
 type ChecksPanelContextStateInput = Pick<
   ChecksPanelControllerState,
   | 'activeWorktree'
@@ -60,7 +58,6 @@ type ChecksPanelContextStateInput = Pick<
   | 'titleInputFocusTimerRef'
   | 'gitStatusSnapshotRetryTimerRef'
 >
-
 export function useChecksPanelContextState(model: ChecksPanelContextStateInput) {
   const {
     activeWorktree,
@@ -107,7 +104,6 @@ export function useChecksPanelContextState(model: ChecksPanelContextStateInput) 
       titleInputFocusTimerRef.current = null
     }
   }, [titleInputFocusTimerRef])
-
   const setChecksPanelContentRef = useCallback(
     (node: HTMLDivElement | null) => {
       if (node === null) {
@@ -116,12 +112,11 @@ export function useChecksPanelContextState(model: ChecksPanelContextStateInput) 
     },
     [clearTitleInputFocusTimer]
   )
-
   // Reset during render for the same paint; key-based remounting caused Windows IPC storms.
   const [prevPanelContextKey, setPrevPanelContextKey] = useState(panelContextKey)
   const [prRefreshStateNow, setPrRefreshStateNow] = useState(() => Date.now())
   // Eligibility expires on wall time; tick separately from PR timers while this mounted panel is open.
-  const panelClockNow = useNow(30_000)
+  const panelClockNow = useNow(30000)
   if (panelContextKey !== prevPanelContextKey) {
     setPrevPanelContextKey(panelContextKey)
     setEditingTitle(false)
@@ -150,7 +145,7 @@ export function useChecksPanelContextState(model: ChecksPanelContextStateInput) 
     setGitStatusSnapshot(null)
     setGitStatusProbeErrorContextKey(null)
     setGitStatusRefreshNonce((value) => value + 1)
-    pollIntervalRef.current = 30_000
+    pollIntervalRef.current = 30000
     prevChecksRef.current = ''
     conflictSummaryRefreshKeyRef.current = null
     refreshInFlightRef.current = false
@@ -160,7 +155,6 @@ export function useChecksPanelContextState(model: ChecksPanelContextStateInput) 
       gitStatusSnapshotRetryTimerRef.current = null
     }
   }
-
   const isFolder = repo ? isFolderRepo(repo) : false
   const prCacheKey =
     repo && branch
@@ -192,7 +186,7 @@ export function useChecksPanelContextState(model: ChecksPanelContextStateInput) 
     refreshRequestKeyRef.current = null
   }
   // Background refresh replaces the whole cache map; subscribe only to this repo/branch entry.
-  const prCacheEntry = useAppStore((s) => selectReviewCacheEntry(s.prCache, prCacheKey || null))
+  const prCacheEntry = useAppStore((s) => selectReviewCacheEntry(s.prCache, prCacheKey))
   const pr: PRInfo | null = isStaleMergedGitHubReviewForHead(prCacheEntry, activeWorktree?.head)
     ? null
     : (prCacheEntry?.data ?? null)
@@ -207,33 +201,17 @@ export function useChecksPanelContextState(model: ChecksPanelContextStateInput) 
   )
     ? null
     : hostedReviewEntryData
-  const linkedReviewNumber =
-    activeWorktree?.linkedPR ??
-    activeWorktree?.linkedGitLabMR ??
-    activeWorktree?.linkedBitbucketPR ??
-    activeWorktree?.linkedAzureDevOpsPR ??
-    activeWorktree?.linkedGiteaPR ??
-    null
+  const linkedReviewNumber = activeWorktree?.linkedPR ?? null
   // Branch lookup loses fork/deleted-head PRs; prefer known review numbers from metadata/cache.
   const linkedPR = activeWorktree?.linkedPR ?? null
   const suppressedGitHubPR = activeWorktree?.suppressedGitHubPR ?? null
   const fallbackGitHubPRNumber = linkedPR == null ? (pr?.number ?? null) : null
-  const linkedGitLabMR = activeWorktree?.linkedGitLabMR ?? null
-  const linkedBitbucketPR = activeWorktree?.linkedBitbucketPR ?? null
-  const linkedAzureDevOpsPR = activeWorktree?.linkedAzureDevOpsPR ?? null
-  const linkedGiteaPR = activeWorktree?.linkedGiteaPR ?? null
   const activeReview: ChecksPanelReview | null = selectChecksPanelReview({
     hostedReview,
     pr,
     linkedPR,
-    suppressedGitHubPR,
-    linkedGitLabMR,
-    linkedBitbucketPR,
-    linkedAzureDevOpsPR,
-    linkedGiteaPR
+    suppressedGitHubPR
   })
-  const activeGitLabReview = isGitLabChecksPanelReview(activeReview) ? activeReview : null
-  const isGitLabReviewContext = Boolean(activeGitLabReview || linkedGitLabMR !== null)
   const activeConflictReview = activeReview?.mergeable === 'CONFLICTING' ? activeReview : null
   const prRefreshState = useAppStore((s) =>
     prCacheKey
@@ -244,7 +222,6 @@ export function useChecksPanelContextState(model: ChecksPanelContextStateInput) 
     prCacheKey ? s.prRefreshStates[prCacheKey] : undefined
   )
   const prNumber = pr?.number ?? null
-
   useEffect(() => {
     const expiryAt = getGitHubPRRefreshStateExpiryAt(rawPRRefreshState)
     if (!prCacheKey || expiryAt === null) {
@@ -291,7 +268,6 @@ export function useChecksPanelContextState(model: ChecksPanelContextStateInput) 
     rawPRRefreshState,
     repo?.id
   ])
-
   // Clear unaccepted payload refs in the effect to keep render pure.
   useEffect(() => {
     if (commentResolutionLaunchAcceptedRef.current) {
@@ -305,7 +281,6 @@ export function useChecksPanelContextState(model: ChecksPanelContextStateInput) 
     commentResolutionLaunchAcceptedRef,
     pendingCommentResolutionRef
   ])
-
   // Keep hard errors sticky across retries so Create stays blocked until qualifying eligibility clears them.
   useEffect(() => {
     const errorType = prRefreshState?.status === 'error' ? prRefreshState.errorType : undefined
@@ -338,18 +313,11 @@ export function useChecksPanelContextState(model: ChecksPanelContextStateInput) 
     linkedPR,
     suppressedGitHubPR,
     fallbackGitHubPRNumber,
-    linkedGitLabMR,
-    linkedBitbucketPR,
-    linkedAzureDevOpsPR,
-    linkedGiteaPR,
     activeReview,
-    activeGitLabReview,
-    isGitLabReviewContext,
     activeConflictReview,
     prRefreshState,
     rawPRRefreshState,
     prNumber
   }
 }
-
 export type ChecksPanelContextState = ReturnType<typeof useChecksPanelContextState>

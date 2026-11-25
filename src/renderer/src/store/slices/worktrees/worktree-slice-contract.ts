@@ -168,17 +168,12 @@ export type WorktreeSlice = {
     linkedLinearIssue?: string,
     branchNameOverride?: string,
     workspaceStatus?: WorkspaceStatus,
-    linkedGitLabMR?: number,
-    linkedGitLabIssue?: number,
     startup?: WorktreeStartupLaunch,
     pendingFirstAgentMessageRename?: boolean,
     /** Correlates backend progress to pending creation; synchronous callers omit. */
     creationId?: string,
     linkedLinearIssueWorkspaceId?: string | null,
     linkedLinearIssueOrganizationUrlKey?: string | null,
-    linkedBitbucketPR?: number | null,
-    linkedAzureDevOpsPR?: number | null,
-    linkedGiteaPR?: number | null,
     compareBaseRef?: string,
     options?: CreateWorktreeCallOptions
   ) => Promise<CreatedWorktreeResult>

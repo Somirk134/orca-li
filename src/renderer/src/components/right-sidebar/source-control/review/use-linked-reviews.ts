@@ -10,7 +10,6 @@ import {
 } from '../../../../../../shared/source-control/hosted-review/hosted-review-push-target'
 import { buildSourceControlManualReviewUrlFromContext } from './manual-review-url'
 import type { SourceControlWorktreeContext } from '../listing/use-worktree-context'
-
 export function useSourceControlLinkedReviews({
   activePrFromQueue,
   activeRepo,
@@ -34,10 +33,6 @@ export function useSourceControlLinkedReviews({
 }) {
   const linkedGitHubPR = activeWorktree?.linkedPR ?? null
   const fallbackGitHubPRNumber = linkedGitHubPR == null ? (activePrFromQueue?.number ?? null) : null
-  const linkedGitLabMR = activeWorktree?.linkedGitLabMR ?? null
-  const linkedBitbucketPR = activeWorktree?.linkedBitbucketPR ?? null
-  const linkedAzureDevOpsPR = activeWorktree?.linkedAzureDevOpsPR ?? null
-  const linkedGiteaPR = activeWorktree?.linkedGiteaPR ?? null
   const manualReviewUrl = useMemo(
     () =>
       buildSourceControlManualReviewUrlFromContext({
@@ -45,10 +40,6 @@ export function useSourceControlLinkedReviews({
         hostedReviewCreationProvider: hostedReviewCreation?.provider ?? null,
         linkedGitHubPR,
         fallbackGitHubPRNumber,
-        linkedGitLabMR,
-        linkedBitbucketPR,
-        linkedAzureDevOpsPR,
-        linkedGiteaPR,
         baseRef: compareBaseRef,
         branchName,
         repoRemoteName: activeRepo?.gitRemoteIdentity?.remoteName ?? null,
@@ -65,29 +56,20 @@ export function useSourceControlLinkedReviews({
       fallbackGitHubPRNumber,
       hostedReview?.provider,
       hostedReviewCreation?.provider,
-      linkedAzureDevOpsPR,
-      linkedBitbucketPR,
       linkedGitHubPR,
-      linkedGitLabMR,
-      linkedGiteaPR,
       remoteStatus?.upstreamName
     ]
   )
   const hasHostedReviewLink = hasPositiveHostedReviewNumberLink({
     linkedGitHubPR,
-    fallbackGitHubPR: fallbackGitHubPRNumber,
-    linkedGitLabMR,
-    linkedBitbucketPR,
-    linkedAzureDevOpsPR,
-    linkedGiteaPR
+    fallbackGitHubPR: fallbackGitHubPRNumber
   })
   // SSH repos never fetch live reviews; treating them as loading would permanently block Publish Branch.
   const isHostedReviewStateLoading =
     !activeRepo?.connectionId && hasHostedReviewLink && hostedReviewEntry === undefined
   const hasResolvableReviewPushTargetLink = hasResolvableHostedReviewPushTargetLink({
     linkedGitHubPR,
-    fallbackGitHubPR: fallbackGitHubPRNumber,
-    linkedGitLabMR
+    fallbackGitHubPR: fallbackGitHubPRNumber
   })
   const {
     canUseHostedReviewPushTarget,
@@ -114,7 +96,6 @@ export function useSourceControlLinkedReviews({
       remoteStatus
     ]
   )
-
   return {
     canUseHostedReviewPushTarget,
     fallbackGitHubPRNumber,
@@ -122,14 +103,9 @@ export function useSourceControlLinkedReviews({
     hasResolvableReviewPushTargetLink,
     hostedReviewStateForActions,
     isHostedReviewStateLoading,
-    linkedAzureDevOpsPR,
-    linkedBitbucketPR,
     linkedGitHubPR,
-    linkedGitLabMR,
-    linkedGiteaPR,
     manualReviewUrl,
     remoteStatusForActions
   }
 }
-
 export type SourceControlLinkedReviews = ReturnType<typeof useSourceControlLinkedReviews>

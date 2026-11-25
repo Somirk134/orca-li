@@ -21,9 +21,6 @@ export type PRCheckDetail = {
   observedHeadSha?: string
   checkRunId?: number
   workflowRunId?: number
-  // GitLab trace retrieval requires numeric job id, so carry it through the Checks row.
-  gitlabJobId?: number
-  gitlabAllowedFailure?: boolean
 }
 
 export type PRCheckAnnotation = {

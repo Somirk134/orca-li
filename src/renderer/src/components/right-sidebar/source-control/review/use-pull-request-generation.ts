@@ -4,8 +4,6 @@ import {
   sourceControlConnectionId,
   useSourceControlScope
 } from '../panel/worktree-scope'
-import { getRepoExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
-import { getWorkspaceJiraIssueKey } from '../../../../../../shared/jira/jira-review-title'
 import { useCallback } from 'react'
 import { resolveWorktreeGitCopyNow } from '@/lib/workspace/ownership/worktree-git-copy'
 import {
@@ -36,7 +34,6 @@ import { normalizeHostedReviewBaseRef as stripBaseRef } from '../../../../../../
 import type { SourceControlStoreActions } from '../listing/use-store-actions'
 import type { SourceControlWorktreeContext } from '../listing/use-worktree-context'
 import type { SourceControlStatusRefresh } from '../sync/use-status-refresh'
-
 /** Persist generation in a store record so the composer can resume after tab switches. */
 export function useSourceControlPullRequestGeneration({
   activeRepo,
@@ -84,7 +81,6 @@ export function useSourceControlPullRequestGeneration({
     recordKey: activePullRequestGenerationKey,
     record: activePullRequestGenerationRecord
   })
-
   const handleGeneratePullRequestFieldsForActive = useCallback(
     async (
       fields: PullRequestGenerationFields,
@@ -121,15 +117,6 @@ export function useSourceControlPullRequestGeneration({
         worktreePath,
         connectionId: copy ? copy.connectionId : sourceControlConnectionId(scope, activeWorktreeId),
         ownerHostId: copy?.hostId ?? null,
-        jiraIssueKey:
-          (hostedReviewCreateProvider === 'github' || hostedReviewCreateProvider === 'gitlab') &&
-          activeWorktreeId
-            ? getWorkspaceJiraIssueKey(
-                useAppStore
-                  .getState()
-                  .getKnownWorktreeById(activeWorktreeId, getRepoExecutionHostId(activeRepo))
-              )
-            : null,
         requestId,
         repoId: activeRepo.id,
         branch: branchName,
@@ -140,7 +127,6 @@ export function useSourceControlPullRequestGeneration({
         generationKey,
         createRunningPullRequestGenerationRecord(context, seed, fieldRevisions, options?.autoSubmit)
       )
-
       const request = (async (): Promise<void> => {
         try {
           const result = await generateRuntimePullRequestFields(
@@ -219,7 +205,6 @@ export function useSourceControlPullRequestGeneration({
       worktreePath
     ]
   )
-
   const handleCancelGeneratePullRequestFieldsForActive = useCallback((): void => {
     if (!activePullRequestGenerationKey) {
       return
@@ -256,7 +241,6 @@ export function useSourceControlPullRequestGeneration({
       })
     })
   }, [activePullRequestGenerationKey, updatePullRequestGenerationRecord])
-
   const handlePullRequestGenerationSeedRestored = useCallback((): void => {
     if (!activePullRequestGenerationKey || !activePullRequestGenerationRecord) {
       return
@@ -273,7 +257,6 @@ export function useSourceControlPullRequestGeneration({
     activePullRequestGenerationRecord,
     updatePullRequestGenerationRecord
   ])
-
   return {
     activePullRequestGenerationKey,
     activePullRequestGenerationRecord,
@@ -283,7 +266,6 @@ export function useSourceControlPullRequestGeneration({
     handlePullRequestGenerationSeedRestored
   }
 }
-
 export type SourceControlPullRequestGeneration = ReturnType<
   typeof useSourceControlPullRequestGeneration
 >

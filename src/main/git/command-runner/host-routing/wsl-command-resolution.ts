@@ -71,15 +71,12 @@ export function setDefaultWslDistroOverride(distro: string | null): void {
   defaultWslDistroOverride = distro
 }
 
-/** The distro a cwd-less gh/glab call falls back to when the host CLI is missing. */
+/** The distro a cwd-less gh call falls back to when the host CLI is missing. */
 export function defaultWslCliDistro(): string | null {
   return defaultWslDistroOverride ?? getDefaultWslDistro()
 }
 
-export function resolveDefaultWslCli(
-  command: 'gh' | 'glab',
-  args: string[]
-): ResolvedCommand | null {
+export function resolveDefaultWslCli(command: 'gh', args: string[]): ResolvedCommand | null {
   const distro = defaultWslCliDistro()
   return distro ? resolveCommand(command, args, undefined, distro) : null
 }
@@ -116,7 +113,7 @@ export function resolveCommand(
     return { binary: command, args, cwd, wsl: null, wslMode: null }
   }
   const wslExe = windowsSystem32Binary('wsl.exe')
-  // Every Git/gh/glab path into a distro resolves here, whichever spawn API then runs it.
+  // Every Git/gh path into a distro resolves here, whichever spawn API then runs it.
   assertWslDistroAllowed(wslExe, ['-d', wsl.distro])
   // Every WSL Git/CLI run is about to start the distro; gated polls stop trusting a 'stopped' read.
   noteWslDistroLaunched(wsl.distro)

@@ -25,9 +25,6 @@ export function useTaskSourceProviderReadiness(
   const expectedPreflightContextKey = useAppStore((s) =>
     localPreflightContextKey(getLocalPreflightContext(s))
   )
-  const jiraStatus = useAppStore((s) => s.jiraStatus)
-  const jiraStatusChecked = useAppStore((s) => s.jiraStatusChecked)
-  const jiraStatusContextKey = useAppStore((s) => s.jiraStatusContextKey)
   const linearConnected = useLinearProviderConnected()
   const linearStatusChecked = useAppStore((s) => s.linearStatusChecked)
   const linearStatusContextKey = useAppStore((s) => s.linearStatusContextKey)
@@ -53,12 +50,6 @@ export function useTaskSourceProviderReadiness(
     reviewReadyForConnection &&
     preflightStatus?.gh?.installed === true &&
     preflightStatus.gh.authenticated === true
-  const gitlabConnected =
-    reviewReadyForConnection &&
-    preflightStatus?.glab?.installed === true &&
-    preflightStatus.glab.authenticated === true
-  const jiraChecking = jiraStatusContextKey !== providerRuntimeContextKey || !jiraStatusChecked
-  const jiraConnected = !jiraChecking && jiraStatus.connected === true
   const linearChecking =
     linearStatusContextKey !== providerRuntimeContextKey || !linearStatusChecked
   // Normalization returns a new array, so memoize by provider contents.
@@ -73,12 +64,6 @@ export function useTaskSourceProviderReadiness(
         unavailable: reviewUnavailable,
         visible: visible.has('github')
       },
-      gitlab: {
-        connected: gitlabConnected,
-        checking: reviewChecking,
-        unavailable: reviewUnavailable,
-        visible: visible.has('gitlab')
-      },
       linear: {
         connected: linearConnected,
         checking: linearChecking,
@@ -86,18 +71,10 @@ export function useTaskSourceProviderReadiness(
         skillChecking: linearSkillLoading && !linearSkillSettled,
         skillUnverifiable: linearSkillUnverifiable,
         visible: visible.has('linear')
-      },
-      jira: {
-        connected: jiraConnected,
-        checking: jiraChecking,
-        visible: visible.has('jira')
       }
     }
   }, [
     githubConnected,
-    gitlabConnected,
-    jiraChecking,
-    jiraConnected,
     linearChecking,
     linearConnected,
     linearSkillInstalled,

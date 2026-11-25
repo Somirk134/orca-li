@@ -8,11 +8,8 @@ import type {
 } from '../../../shared/mcp-servers/mcp-server-sign-in'
 import { commitMcpServerOAuth, readMcpServerOAuth } from '../mcp-server-credentials'
 import { onMcpServerCredentialEnded } from '../mcp-server-credential-ended'
-import { serveLoopbackCallback } from '../../orca-profiles/cloud-auth/loopback-callback'
-import {
-  orcaCallbackOutcome,
-  orcaCallbackReceivedPage
-} from '../../orca-profiles/cloud-auth/profile-cloud-callback-page'
+import { serveLoopbackCallback } from '../../oauth/loopback-callback'
+import { orcaCallbackOutcome, orcaCallbackReceivedPage } from '../../oauth/oauth-callback-page'
 import {
   ATTEMPT_TTL_MS,
   McpServerSignInError,

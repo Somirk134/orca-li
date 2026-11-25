@@ -7,7 +7,6 @@ import { hostedReviewInfoFromGitHubPRInfo as gitHubPRToChecksPanelReview } from 
 import { getWorktreeGitIdentityDisplay } from '../../../../../../shared/worktree/row-display/git-identity-display'
 import { useAppStore } from '@/store/index'
 import { getGitHubPRCacheKey } from '../../../../../../shared/github/cache/github-cache-key'
-import { getHostedReviewCacheKey } from '@/store/slices/hosted-review/hosted-review-cache-identity'
 import { findFirstIndexedWorktree } from '@/lib/workspace/ownership/worktree-runtime-owner-index'
 import type { HostedReviewInfo } from '../../../../../../shared/source-control/hosted-review/hosted-review-contracts'
 import type {
@@ -19,7 +18,6 @@ import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import { isGitHubPRSuppressed } from '../../../../../../shared/worktree/hosted-review/github-pr-suppression'
 import { selectWorktreesByRepo } from '@/store/workspaces/catalog/workspace-record-fields'
-
 export function resolveCheckRunDetailsFixCheck(
   check: PRCheckDetail,
   details: PRCheckRunDetails | null
@@ -33,14 +31,12 @@ export function resolveCheckRunDetailsFixCheck(
     conclusion: (details.conclusion as PRCheckDetail['conclusion'] | undefined) ?? check.conclusion
   }
 }
-
 export function isCheckRunDetailsFixCandidate(
   check: PRCheckDetail,
   details: PRCheckRunDetails | null = null
 ): boolean {
   return getBrokenChecks([resolveCheckRunDetailsFixCheck(check, details)]).length > 0
 }
-
 export function resolveHostedReviewForCheckRunDetailsFix(
   worktreeId: string
 ): HostedReviewInfo | null {
@@ -68,30 +64,9 @@ export function resolveHostedReviewForCheckRunDetailsFix(
     repo.executionHostId,
     true
   )
-  const hostedReviewCacheKey = getHostedReviewCacheKey(
-    repo.path,
-    branch,
-    settings,
-    repo.id,
-    repo.connectionId,
-    repo.executionHostId,
-    true
-  )
   const pr = prCacheKey ? (store.prCache[prCacheKey]?.data ?? null) : null
-  const hostedReview = hostedReviewCacheKey
-    ? (store.hostedReviewCache[hostedReviewCacheKey]?.data ?? null)
-    : null
-  const gitLabHostedReview = hostedReview?.provider === 'gitlab' ? hostedReview : null
-  const linkedGitLabMR = worktree.linkedGitLabMR ?? null
-  if (gitLabHostedReview) {
-    return gitLabHostedReview
-  }
-  if (linkedGitLabMR !== null) {
-    return null
-  }
   return pr && !isGitHubPRSuppressed(worktree, pr.number) ? gitHubPRToChecksPanelReview(pr) : null
 }
-
 export function buildCheckRunDetailsFixBasePrompt(args: {
   worktreeId: string
   check: PRCheckDetail
@@ -109,7 +84,7 @@ export function buildCheckRunDetailsFixBasePrompt(args: {
     ? { [getCheckDetailsPromptKey(resolvedCheck, 0)]: args.details }
     : undefined
   return buildFixBrokenChecksPrompt({
-    reviewKind: review.provider === 'gitlab' ? 'MR' : 'PR',
+    reviewKind: 'PR',
     reviewNumber: review.number,
     reviewTitle: review.title,
     reviewUrl: review.url,
@@ -117,7 +92,6 @@ export function buildCheckRunDetailsFixBasePrompt(args: {
     checkRunDetailsByCheckKey
   })
 }
-
 export function getCheckRunDetailsFixDisabledReason(
   worktreeId: string | null,
   t: Translate = translate
@@ -146,12 +120,11 @@ export function getCheckRunDetailsFixDisabledReason(
   if (!resolveHostedReviewForCheckRunDetailsFix(worktreeId)) {
     return t(
       'auto.components.editor.check.run.details.fix.with.ai.7c3e1b5d42',
-      'Open a PR or MR before launching an AI fix.'
+      'Open a PR before launching an AI fix.'
     )
   }
   return undefined
 }
-
 export function resolveCheckRunDetailsFixRepo(worktreeId: string | null): Repo | null {
   if (!worktreeId) {
     return null

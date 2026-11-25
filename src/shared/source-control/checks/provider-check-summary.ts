@@ -8,13 +8,12 @@ export type CheckOutcome = 'passed' | 'failed' | 'pending' | 'neutral'
 export type CheckOutcomeInput = {
   status?: string | null
   conclusion?: string | null
-  gitlabAllowedFailure?: boolean
 }
 
 // Skipped means not applicable; count it passing everywhere so desktop/mobile agree on the same PR.
 const PASSED_CONCLUSIONS = new Set(['success', 'skipped'])
 
-// Why: these fail the head. GitLab `manual` and GitHub `action_required` are absent — they wait on a human.
+// These fail the head; action_required waits on a human.
 const FAILED_CONCLUSIONS = new Set([
   'failure',
   'error',
@@ -33,9 +32,6 @@ export function classifyCheckOutcome(check: CheckOutcomeInput): CheckOutcome {
   // Why: action_required (e.g. a workflow awaiting approval) has not run yet; it blocks merge like a running check.
   if (conclusion === 'action_required') {
     return 'pending'
-  }
-  if (check.gitlabAllowedFailure === true && conclusion === 'neutral' && status === 'completed') {
-    return 'passed'
   }
   if (PASSED_CONCLUSIONS.has(conclusion)) {
     return 'passed'

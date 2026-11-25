@@ -7,8 +7,6 @@ export const KO_VALUE_OVERRIDES = {
   'view issues': '이슈 보기',
   'project issues': '프로젝트 이슈',
   'Start workspace from issue': '이슈에서 워크스페이스 시작',
-  'Jira issue': 'Jira 이슈',
-  'Close Jira issue preview': 'Jira 이슈 미리보기 닫기',
   'file an issue': '이슈 등록',
   'Reading issue #': '이슈 # 읽는 중',
   'Issue source': '이슈 소스',
@@ -34,13 +32,10 @@ export const KO_VALUE_OVERRIDES = {
   'No fetched issues match the selected teams': '선택한 팀과 일치하는 가져온 이슈가 없습니다.',
   'Failed to save issue-source preference': '이슈 소스 환경설정을 저장하지 못했습니다.',
   'No issues match this Linear context.': '이 Linear 컨텍스트와 일치하는 이슈가 없습니다.',
-  'No issues match the selected preset.': '선택한 사전 설정과 일치하는 이슈가 없습니다.',
-  'No GitLab issues match this filter.': '이 필터와 일치하는 GitLab 이슈가 없습니다.',
   'Failed to create issue.': '이슈를 생성하지 못했습니다.',
   'This repo has no Issue Types.': '이 저장소에는 이슈 유형이 없습니다.',
   'scoped issues': '범위가 지정된 이슈',
   'Open {{value0}} issues': '{{value0}} 이슈 열기',
-  'Issue #{{value0}}': '이슈 #{{value0}}',
   'Linked issue #{{value0}}': '연결된 이슈 #{{value0}}',
   'Issue # or GitHub URL': '이슈 # 또는 GitHub URL',
   'Paste an issue URL, or enter a number. Leave blank to remove the link.':
@@ -52,13 +47,9 @@ export const KO_VALUE_OVERRIDES = {
   'Select a team from the project workspace before filing this issue.':
     '이 이슈를 제출하기 전에 프로젝트 워크스페이스에서 팀을 선택하세요.',
   'Issue has no repo slug.': '이슈에 저장소 슬러그가 없습니다.',
-  'Install the GitLab CLI to enable merge requests, issues, and pipelines.':
-    'MR, 이슈 및 파이프라인을 활성화하려면 GitLab CLI를 설치하세요.',
   'Install the GitHub CLI to enable pull requests, issues, and checks.':
     'PR, 이슈 및 검사를 활성화하려면 GitHub CLI를 설치하세요.',
   'Pull requests, issues, and checks via the': 'PR, 이슈, 검사를 지원하는',
-  'Merge requests, issues, todos, and pipelines via the':
-    '다음을 통해 MR, 이슈, 할 일, 파이프라인을 병합합니다.',
   'Orca uses the GitHub CLI (gh) to show pull requests, issues, and checks.':
     'Orca는 GitHub CLI(gh)를 사용하여 PR, 이슈 및 검사를 표시합니다.',
   'Shared hook and issue-automation defaults are defined in the repo and available to everyone who uses it.':
@@ -99,20 +90,11 @@ export const KO_VALUE_OVERRIDES = {
   Skills: '스킬',
   skill: '스킬',
   Gitea: 'Gitea',
-  gitea: 'Gitea',
-  glab: 'glab',
   gh: 'gh',
   oauth: 'OAuth',
-  ado: 'ADO',
   github: 'GitHub',
-  gitlab: 'gitlab',
-  atlassian: 'Atlassian',
-  jira: 'Jira',
-  Jira: 'Jira',
   integrations: '연동',
-  mr: 'MR',
   integration: '연동',
-  credentials: '자격 증명',
   'push to talk': '누르고 말하기',
   'Start work': '작업 시작',
   Found: '발견됨',
@@ -148,8 +130,6 @@ export const KO_VALUE_OVERRIDES = {
   'hosted review': '호스팅 PR',
   'Hosted review operation in progress…': '호스팅 PR 작업 진행 중…',
   'Open hosted review after creation': '생성 후 호스팅 PR 열기',
-  'Reviewer id is unavailable for this GitLab user.':
-    '이 GitLab 사용자의 리뷰어 ID를 사용할 수 없습니다.',
   'You have unsaved Git AI Author changes. Leaving will discard them.':
     '저장되지 않은 Git AI Author 변경사항이 있습니다. 떠나면 폐기됩니다.',
   'Discard unsaved Git AI Author changes?':
@@ -228,7 +208,6 @@ export const KO_VALUE_OVERRIDES = {
     '이 워크스페이스의 최근 변경사항을 리뷰하세요. 정확성 위험, UX 회귀, 누락된 테스트 및 후속 작업에 중점을 둡니다. 보고서를 짧고 실행 가능하게 유지하세요.',
   'Check for stuck work, stale generated files, failing validation, and anything that needs human attention. Report only actionable issues.':
     '작업 중단, 오래 생성된 파일, 유효성 검사 실패 및 사람의 주의가 필요한 모든 사항을 확인하세요. 실행 가능한 이슈만 보고하세요.',
-  Pipeline: '파이프라인',
   Jobs: '작업',
   Completed: '완료됨',
   'Posting…': '게시 중…',
@@ -263,7 +242,6 @@ export const KO_VALUE_OVERRIDES = {
   Android: 'Android',
   Network: '네트워크',
   'Git Bash': 'Git Bash',
-  Set: '설정',
   Test: '테스트',
   'Azure DevOps': 'Azure DevOps',
   'Review providers': '리뷰 제공자',

@@ -4,7 +4,6 @@ import type { RuntimeBrowserCommandHost } from '../browser/commands/browser-comm
 import type { RuntimeBrowserCommands } from '../browser/commands/browser-commands'
 import { RuntimeBrowserScreencastController } from '../browser/screencast/runtime-browser-screencast-controller'
 import { createRuntimeBrowserCommands } from '../browser/installation/runtime-browser-commands-factory'
-import { RuntimeJiraCommands } from '../integrations/jira/runtime-jira-commands'
 import type { RpcBinarySender } from '../rpc/transports/rpc-binary-sender'
 
 type PublicMethods<T> = Pick<T, keyof T>
@@ -21,7 +20,7 @@ type BrowserSurface = Omit<PublicMethods<RuntimeBrowserCommands>, 'browserScreen
   ): Promise<void>
 }
 
-export type RuntimeEdgeCommandSurface = BrowserSurface & PublicMethods<RuntimeJiraCommands>
+export type RuntimeEdgeCommandSurface = BrowserSurface
 
 type ScreencastDependencies = ConstructorParameters<typeof RuntimeBrowserScreencastController>[0]
 
@@ -133,19 +132,6 @@ const BROWSER_COMMAND_NAMES = [
   'browserTabClose'
 ] as const satisfies readonly (keyof RuntimeBrowserCommands)[]
 
-function bindPrefixedMethods<T extends object>(
-  instance: T,
-  prefix: string
-): Partial<PublicMethods<T>> {
-  const bound: Record<string, unknown> = {}
-  for (const name of Object.getOwnPropertyNames(Object.getPrototypeOf(instance))) {
-    if (name.startsWith(prefix)) {
-      bound[name] = (instance[name as keyof T] as (...args: unknown[]) => unknown).bind(instance)
-    }
-  }
-  return bound as Partial<PublicMethods<T>>
-}
-
 function bindBrowserMethods<T extends object>(
   instance: T,
   names: readonly (keyof T)[]
@@ -161,18 +147,15 @@ function bindBrowserMethods<T extends object>(
 }
 
 export class RuntimeEdgeCommandController {
-  private readonly jira: RuntimeJiraCommands
   private readonly browser: RuntimeBrowserCommands
   private readonly screencasts: RuntimeBrowserScreencastController
   readonly surface: RuntimeEdgeCommandSurface
 
   constructor(args: {
     browserHost: RuntimeBrowserCommandHost
-    jiraHost: ConstructorParameters<typeof RuntimeJiraCommands>[0]
     screencast: Omit<ScreencastDependencies, 'getCommands'>
     getBrowserCommands?: () => RuntimeBrowserCommands
   }) {
-    this.jira = new RuntimeJiraCommands(args.jiraHost)
     this.browser = createRuntimeBrowserCommands(args.browserHost)
     this.screencasts = new RuntimeBrowserScreencastController({
       ...args.screencast,
@@ -180,7 +163,6 @@ export class RuntimeEdgeCommandController {
     })
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the bound name lists are checked against the classes above; spreading loses their key types.
     this.surface = {
-      ...bindPrefixedMethods(this.jira, 'jira'),
       ...bindBrowserMethods(this.browser, BROWSER_COMMAND_NAMES),
       browserScreencast: (params, options) => this.screencasts.start(params, options)
     } as RuntimeEdgeCommandSurface

@@ -1,7 +1,6 @@
 import React from 'react'
-import { Github, Gitlab, LayoutGrid, List } from 'lucide-react'
+import { Github, LayoutGrid, List } from 'lucide-react'
 
-import { JiraIcon } from '@/components/icons/JiraIcon'
 import { createLocalizedCatalog } from '@/i18n/localized-catalog'
 import { translate } from '@/i18n/i18n'
 import {
@@ -15,13 +14,10 @@ import {
   type LinearViewMode
 } from '../../../../shared/linear/issue-view-resume-state'
 import { getTaskPresetQuery } from '../../../../shared/work-items/task-preset-query'
-import type { GitLabMRInvolvement } from '../../../../shared/gitlab/gitlab-types'
+
 import type { GitHubPRStateChip, GitHubPRWhoChip } from './github/listing/task-page-pr-chips'
 import type { TaskProvider } from '../../../../shared/work-items/task-providers'
 import type { TaskViewPresetId } from '../../../../shared/ui-chrome/ui-chrome-types'
-
-export type GitLabTaskFilter = 'opened' | 'merged' | 'closed' | 'all'
-export type GitLabIssueFilter = 'opened' | 'assigned-to-me'
 
 export type TaskQueryPreset = {
   id: TaskViewPresetId
@@ -38,9 +34,6 @@ export type SourceOption = {
   disabled?: boolean
 }
 
-export type JiraPresetId = 'assigned' | 'reported' | 'all' | 'done'
-export type JiraPreset = { id: JiraPresetId; label: string }
-
 export type GitHubModeButton = { id: GitHubTaskKind | 'project'; label: string }
 
 export type LinearMode = 'issues' | 'projects' | 'views' | 'in-orca'
@@ -52,40 +45,6 @@ export function LinearIcon({ className }: { className?: string }): React.JSX.Ele
     </svg>
   )
 }
-
-export const getGitLabMRFilters = createLocalizedCatalog(
-  (): { id: GitLabTaskFilter; label: string }[] => [
-    { id: 'opened', label: translate('auto.components.TaskPage.606a85c774', 'Open') },
-    { id: 'merged', label: translate('auto.components.TaskPage.37a82eaaf8', 'Merged') },
-    { id: 'closed', label: translate('auto.components.TaskPage.d09bf34db7', 'Closed') },
-    { id: 'all', label: translate('auto.components.TaskPage.c2268a9982', 'All') }
-  ]
-)
-
-// Who the MR list is narrowed to, chosen alongside its state; null lists everyone's.
-export const getGitLabMRInvolvementFilters = createLocalizedCatalog(
-  (): { id: GitLabMRInvolvement | null; label: string }[] => [
-    {
-      id: null,
-      label: translate('auto.components.TaskPage.gitlabInvolvementEveryone', 'Everyone')
-    },
-    { id: 'authored', label: translate('auto.components.TaskPage.7698af5263', 'Mine') },
-    {
-      id: 'reviewing',
-      label: translate('auto.components.TaskPage.gitlabInvolvementReviewing', 'Reviewing')
-    }
-  ]
-)
-
-export const getGitLabIssueFilters = createLocalizedCatalog(
-  (): { id: GitLabIssueFilter; label: string }[] => [
-    { id: 'opened', label: translate('auto.components.TaskPage.606a85c774', 'Open') },
-    {
-      id: 'assigned-to-me',
-      label: translate('auto.components.TaskPage.94f0339621', 'Assigned to me')
-    }
-  ]
-)
 
 export const getIssueTaskQueryPresets = createLocalizedCatalog((): TaskQueryPreset[] => [
   {
@@ -109,7 +68,6 @@ export const getGitHubPRStateChips = createLocalizedCatalog(
   ]
 )
 
-// Same who choices and labels as GitLab MRs.
 export const getGitHubPRWhoChips = createLocalizedCatalog(
   (): { id: GitHubPRWhoChip; label: string }[] => [
     {
@@ -130,28 +88,12 @@ export const getSourceOptions = createLocalizedCatalog((): SourceOption[] => [
     label: translate('auto.components.TaskPage.acef77f7ca', 'GitHub'),
     Icon: ({ className }) => <Github className={className} />
   },
-  {
-    id: 'gitlab',
-    label: translate('auto.components.TaskPage.11a828abf8', 'GitLab'),
-    Icon: ({ className }) => <Gitlab className={className} />
-  },
+
   {
     id: 'linear',
     label: translate('auto.components.TaskPage.8675cd6188', 'Linear'),
     Icon: ({ className }) => <LinearIcon className={className} />
-  },
-  {
-    id: 'jira',
-    label: translate('auto.components.TaskPage.9cd11ba218', 'Jira'),
-    Icon: ({ className }) => <JiraIcon className={className} />
   }
-])
-
-export const getJiraPresets = createLocalizedCatalog((): JiraPreset[] => [
-  { id: 'assigned', label: translate('auto.components.TaskPage.1301d376f1', 'Assigned') },
-  { id: 'reported', label: translate('auto.components.TaskPage.bd9965df51', 'Reported') },
-  { id: 'all', label: translate('auto.components.TaskPage.4b6e40e42c', 'All Open') },
-  { id: 'done', label: translate('auto.components.TaskPage.18451e99df', 'Done') }
 ])
 
 export const getGitHubModeButtons = createLocalizedCatalog((): GitHubModeButton[] => [

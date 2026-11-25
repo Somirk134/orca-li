@@ -65,16 +65,7 @@ export function deriveWorktreeCardPrDisplay(
   const hostedReview: HostedReviewInfo | null | undefined =
     hostedReviewEntry !== undefined ? hostedReviewEntry.data : undefined
   const linkedGitHubPR = worktree.linkedPR ?? null
-  const linkedGitLabMR = worktree.linkedGitLabMR ?? null
-  const linkedBitbucketPR = worktree.linkedBitbucketPR ?? null
-  const linkedAzureDevOpsPR = worktree.linkedAzureDevOpsPR ?? null
-  const linkedGiteaPR = worktree.linkedGiteaPR ?? null
-  const hasNonGitHubLinkedReview =
-    linkedGitLabMR !== null ||
-    linkedBitbucketPR !== null ||
-    linkedAzureDevOpsPR !== null ||
-    linkedGiteaPR !== null
-  const hasLinkedReview = linkedGitHubPR !== null || hasNonGitHubLinkedReview
+  const hasLinkedReview = linkedGitHubPR !== null
   // Why: a newer hosted-review miss trusts the merged-PR cache only when the stored head proves it still describes the current commit.
   const cachedBranchPR = prCacheEntry?.data
   const cachedBranchPRFetchedAt = prCacheEntry?.fetchedAt
@@ -84,7 +75,6 @@ export function deriveWorktreeCardPrDisplay(
   )
   const cachedBranchFallbackGitHubPRNumber =
     linkedGitHubPR === null &&
-    !hasNonGitHubLinkedReview &&
     cachedBranchPR?.number !== undefined &&
     (cachedBranchPR.state !== 'merged' || cachedMergedBranchPRMatchesCurrentHead)
       ? cachedBranchPR.number
@@ -101,7 +91,6 @@ export function deriveWorktreeCardPrDisplay(
   const useCachedBranchReview =
     cachedBranchPR !== undefined &&
     cachedBranchPR !== null &&
-    !hasNonGitHubLinkedReview &&
     cachedBranchPRCanDriveDisplay &&
     (hostedReview === undefined ||
       (cachedMergedBranchPRMatchesCurrentHead &&
@@ -134,10 +123,6 @@ export function deriveWorktreeCardPrDisplay(
   const prDisplay = getWorktreeCardPrDisplay(
     cachedBranchReview,
     linkedGitHubPR,
-    linkedGitLabMR,
-    linkedBitbucketPR,
-    linkedAzureDevOpsPR,
-    linkedGiteaPR,
     {
       reviewHintKey:
         (useCachedBranchReview || cachedMergedBranchPRMatchesCurrentHead) && !hasLinkedReview

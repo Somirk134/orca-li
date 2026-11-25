@@ -43,7 +43,6 @@ import {
   queueHostedReviewRevalidation,
   registerInflightHostedReviewRequest
 } from './hosted-review-request-state'
-
 export type HostedReviewSlice = {
   hostedReviewCache: Record<string, HostedReviewCacheEntry<HostedReviewInfo>>
   getHostedReviewCreationEligibility: (
@@ -63,13 +62,11 @@ export type HostedReviewSlice = {
     options?: HostedReviewFetchOptions & LinkedReviewHints
   ) => Promise<HostedReviewInfo | null>
 }
-
 export const createHostedReviewSlice: StateCreator<AppState, [], [], HostedReviewSlice> = (
   set,
   get
 ) => ({
   hostedReviewCache: {},
-
   getHostedReviewCreationEligibility: async (args) => {
     const repo = findHostedReviewRepoForFetch(get().repos, args.repoPath, args)
     const target = hostedReviewRepoOwnerTarget(repo)
@@ -85,7 +82,7 @@ export const createHostedReviewSlice: StateCreator<AppState, [], [], HostedRevie
           ...(worktreePath ? { worktree: `path:${worktreePath}` } : {}),
           ...runtimeArgs
         },
-        { timeoutMs: 30_000 }
+        { timeoutMs: 30000 }
       )
     }
     return withCreationEligibilityTimeout(
@@ -96,9 +93,7 @@ export const createHostedReviewSlice: StateCreator<AppState, [], [], HostedRevie
       })
     )
   },
-
   ...createHostedReviewCreation(get),
-
   fetchHostedReviewForBranch: async (
     repoPath,
     branch,
@@ -131,7 +126,6 @@ export const createHostedReviewSlice: StateCreator<AppState, [], [], HostedRevie
     if (!options?.userRefresh && !options?.force && !needsRefetch && isFreshHostedReview(cached)) {
       return cached.data
     }
-
     const currentHeadOid = options?.currentHeadOid ?? null
     const inflightRequest = inflightHostedReviewRequests.get(requestKey)
     const settleForCaller = hostedReviewCallerSettlement(
@@ -196,12 +190,7 @@ export const createHostedReviewSlice: StateCreator<AppState, [], [], HostedRevie
                       ? generation
                       : state.hostedReviewCache[cacheKey]?.providerReadGeneration,
                   // Why: fallback PR hints come from this branch's PR cache; preserve that provenance separately from request identity.
-                  ...(review?.provider === 'github' &&
-                  options?.linkedGitHubPR == null &&
-                  options?.linkedGitLabMR == null &&
-                  options?.linkedBitbucketPR == null &&
-                  options?.linkedAzureDevOpsPR == null &&
-                  options?.linkedGiteaPR == null
+                  ...(review?.provider === 'github' && options?.linkedGitHubPR == null
                     ? { branchLookupGitHubPRNumber: review.number }
                     : {})
                 })
@@ -224,7 +213,6 @@ export const createHostedReviewSlice: StateCreator<AppState, [], [], HostedRevie
           }
         }
       })()
-
       registerInflightHostedReviewRequest(requestKey, {
         promise: request,
         options,
@@ -234,7 +222,6 @@ export const createHostedReviewSlice: StateCreator<AppState, [], [], HostedRevie
       })
       return request
     }
-
     if (
       !options?.userRefresh &&
       !options?.force &&
@@ -247,11 +234,9 @@ export const createHostedReviewSlice: StateCreator<AppState, [], [], HostedRevie
       queueHostedReviewRevalidation(requestKey, startRequest, inflightRequest)
       return cached.data
     }
-
     if (inflightRequest && canJoinHostedReviewFlight(inflightRequest, options)) {
       return settleForCaller(inflightRequest.promise)
     }
-
     return settleForCaller(startRequest())
   }
 })

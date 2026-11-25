@@ -13,7 +13,6 @@ import type { ChecksPanelControllerState } from '../panel/use-checks-panel-contr
 import type { ChecksPanelContextState } from '../review-state/use-checks-panel-context-state'
 import type { ChecksPanelReviewState } from '../review-state/use-checks-panel-review-state'
 import { checksPanelAsyncResultKey } from '../refresh/checks-panel-async-result-key'
-import { resolveGitLabMRDiscussionForChecks } from '../review-data/gitlab-review-client'
 import { checksPanelReviewStableKey, clearPendingPRCommentAiAck } from './pr-comments-ai-launch-ack'
 import type { PRComment } from '../../../../../../shared/github/comments/comment-types'
 import { translate } from '@/i18n/i18n'
@@ -21,10 +20,6 @@ import { useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store/index'
 import { isReviewThreadResolutionInFlight } from '@/store/github/review-threads/review-thread-resolution-in-flight'
 import { worktreeLaunchWorkspace } from '@/lib/agent-session/launch/routing/agent-launch-route-input'
-import { codeHostErrorText } from '@/lib/source-control/remote/code-host-error-copy'
-import { errorMessage } from '../../../../../../shared/errors/error-message'
-import type { GitLabDiscussionResolveResult } from '../../../../../../shared/gitlab/gitlab-types'
-
 type ChecksPanelCommentResolutionInput = Pick<
   ChecksPanelControllerState,
   | 'activeWorktree'
@@ -43,16 +38,11 @@ type ChecksPanelCommentResolutionInput = Pick<
   | 'settings'
   | 'commentResolutionLaunchAcceptedRef'
 > &
-  Pick<
-    ChecksPanelContextState,
-    'activeGitLabReview' | 'activeReview' | 'pr' | 'prCacheKey' | 'prNumber'
-  > &
+  Pick<ChecksPanelContextState, 'activeReview' | 'pr' | 'prCacheKey' | 'prNumber'> &
   Pick<ChecksPanelReviewState, 'sourceControlAiActionsVisible'>
-
 export function useChecksPanelCommentResolution(model: ChecksPanelCommentResolutionInput) {
   const t = useTranslate()
   const {
-    activeGitLabReview,
     activeReview,
     activeWorktree,
     activeWorktreeId,
@@ -77,42 +67,13 @@ export function useChecksPanelCommentResolution(model: ChecksPanelCommentResolut
     async (
       threadId: string,
       resolve: boolean,
-      options: { notifyOnFailure?: boolean } = {}
+      options: {
+        notifyOnFailure?: boolean
+      } = {}
     ): Promise<boolean> => {
       const notifyOnFailure = options.notifyOnFailure !== false
       const rollbackThread = (previousThreadComments: PRComment[]): void => {
         setComments((prev) => restorePRCommentThreadSnapshot(prev, previousThreadComments))
-      }
-      if (repo && activeGitLabReview) {
-        let previousThreadComments: PRComment[] = []
-        let result: GitLabDiscussionResolveResult
-        try {
-          const repoOwnerExecutionHostId = forgeOwnerHostIdForWorkspace(repo, activeWorktree)
-          setComments((prev) => {
-            previousThreadComments = prev.filter((comment) => comment.threadId === threadId)
-            return markPRCommentThreadResolved(prev, threadId, resolve)
-          })
-          result = await resolveGitLabMRDiscussionForChecks({
-            repoPath: repo.path,
-            repoId: repo.id,
-            iid: activeGitLabReview.number,
-            discussionId: threadId,
-            resolved: resolve,
-            repoOwnerExecutionHostId
-          })
-        } catch (error) {
-          result = { ok: false, error: errorMessage(error) }
-        }
-        if (!result.ok) {
-          if (previousThreadComments.length > 0) {
-            rollbackThread(previousThreadComments)
-          }
-          if (notifyOnFailure) {
-            toast.error(codeHostErrorText(result))
-          }
-          return false
-        }
-        return true
       }
       if (!repo || !prNumber) {
         return false
@@ -165,7 +126,6 @@ export function useChecksPanelCommentResolution(model: ChecksPanelCommentResolut
       return ok
     },
     [
-      activeGitLabReview,
       asyncResultKeyRef,
       branch,
       pr?.headSha,
@@ -178,7 +138,6 @@ export function useChecksPanelCommentResolution(model: ChecksPanelCommentResolut
       setComments
     ]
   )
-
   const canTargetPRComments = Boolean(repo && prNumber && pr?.prRepo)
   const commentsDisabledReason = canTargetPRComments
     ? undefined
@@ -246,9 +205,7 @@ export function useChecksPanelCommentResolution(model: ChecksPanelCommentResolut
             ? 'Select a repository before launching an AI action.'
             : activeReview.provider === 'github' && !prNumber
               ? 'Open a GitHub PR before resolving comments.'
-              : activeReview.provider === 'gitlab' && !activeGitLabReview
-                ? 'Open a GitLab MR before resolving comments.'
-                : undefined
+              : undefined
   return {
     handleResolve,
     canTargetPRComments,
@@ -260,5 +217,4 @@ export function useChecksPanelCommentResolution(model: ChecksPanelCommentResolut
     resolveCommentsWithAIDisabledReason
   }
 }
-
 export type ChecksPanelCommentResolutionState = ReturnType<typeof useChecksPanelCommentResolution>

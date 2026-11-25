@@ -9,7 +9,6 @@ import type { ChecksPanelRefreshState } from '../refresh/use-checks-panel-manual
 import type { ChecksPanelAiQueueState } from '../review-actions/use-checks-panel-ai-queue'
 import type { ChecksPanelReviewState } from '../review-state/use-checks-panel-review-state'
 import type { ChecksPanelComposerState } from '../review-actions/use-checks-panel-composer-state'
-
 export type ChecksPanelActiveContentModel = Pick<
   ChecksPanelControllerState,
   | 'activeConnectionId'
@@ -30,7 +29,6 @@ export type ChecksPanelActiveContentModel = Pick<
   | 'conflictDetailsRefreshing'
   | 'detachedHeadDisplay'
   | 'editingTitle'
-  | 'gitLabPipelineCheck'
   | 'isFixingChecksWithAI'
   | 'isRefreshing'
   | 'isResolvingConflictsWithAI'
@@ -46,12 +44,7 @@ export type ChecksPanelActiveContentModel = Pick<
 > &
   Pick<
     ChecksPanelContextState,
-    | 'activeConflictReview'
-    | 'activeGitLabReview'
-    | 'activeReview'
-    | 'linkedGitLabMR'
-    | 'pr'
-    | 'setChecksPanelContentRef'
+    'activeConflictReview' | 'activeReview' | 'pr' | 'setChecksPanelContentRef'
   > &
   Pick<
     ChecksPanelCommentResolutionState,
@@ -62,7 +55,7 @@ export type ChecksPanelActiveContentModel = Pick<
     | 'handleResolve'
     | 'resolveCommentsWithAIDisabledReason'
   > &
-  Pick<ChecksPanelReviewDataState, 'getGitLabProjectRef' | 'handleLoadCheckDetails'> &
+  Pick<ChecksPanelReviewDataState, 'handleLoadCheckDetails'> &
   Pick<
     ChecksPanelCommentMutationState,
     | 'handleAddPRComment'

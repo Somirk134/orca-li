@@ -15,7 +15,6 @@ import {
 import type { ChecksPanelControllerState } from '../panel/use-checks-panel-controller-state'
 import type { ChecksPanelReviewState } from '../review-state/use-checks-panel-review-state'
 import type { ChecksPanelContextState } from '../review-state/use-checks-panel-context-state'
-
 type ChecksPanelGitStatusEffectsInput = Pick<
   ChecksPanelControllerState,
   | 'activeConnectionId'
@@ -52,25 +51,14 @@ type ChecksPanelGitStatusEffectsInput = Pick<
     | 'hostedReviewCreationRequestKey'
     | 'remoteStatus'
   > &
-  Pick<
-    ChecksPanelContextState,
-    | 'isFolder'
-    | 'linkedAzureDevOpsPR'
-    | 'linkedBitbucketPR'
-    | 'linkedGiteaPR'
-    | 'linkedGitLabMR'
-    | 'linkedPR'
-    | 'fallbackGitHubPRNumber'
-  >
-
+  Pick<ChecksPanelContextState, 'isFolder' | 'linkedPR' | 'fallbackGitHubPRNumber'>
 const GIT_STATUS_FAILURE_RETRY_MS = 3000
 const CHECKS_PANEL_GIT_STATUS_MIN_INTERVAL_MS = 3000
 const CHECKS_PANEL_GIT_STATUS_SLOW_BACKOFF = {
   idleMultiplier: 1,
   changeSignalMultiplier: 1,
-  maxIntervalMs: 5 * 60_000
+  maxIntervalMs: 5 * 60000
 }
-
 export function useChecksPanelGitStatusEffects(model: ChecksPanelGitStatusEffectsInput) {
   const {
     activeConnectionId,
@@ -89,10 +77,6 @@ export function useChecksPanelGitStatusEffects(model: ChecksPanelGitStatusEffect
     hostedReviewCreationRequestKey,
     isFolder,
     isPanelVisible,
-    linkedAzureDevOpsPR,
-    linkedBitbucketPR,
-    linkedGiteaPR,
-    linkedGitLabMR,
     linkedPR,
     fallbackGitHubPRNumber,
     localExecutionScope,
@@ -122,7 +106,6 @@ export function useChecksPanelGitStatusEffects(model: ChecksPanelGitStatusEffect
     activeWorktreePath &&
     (runtimeEnvironmentId || !repoConnectionId || sshConnectionStatus === 'connected')
   )
-
   useEffect(() => {
     const runner = createCoalescedPollRunner(
       () => gitStatusRequestRef.current?.() ?? Promise.resolve(),
@@ -140,7 +123,6 @@ export function useChecksPanelGitStatusEffects(model: ChecksPanelGitStatusEffect
       }
     }
   }, [gitStatusPollingReady, panelContextKey])
-
   useEffect(() => {
     if (
       !repo ||
@@ -288,7 +270,6 @@ export function useChecksPanelGitStatusEffects(model: ChecksPanelGitStatusEffect
     setGitStatusRefreshNonce,
     panelContextKeyRef
   ])
-
   useEffect(() => {
     if (!repo || isFolder || !branch) {
       setHostedReviewCreationSnapshot(null)
@@ -324,10 +305,6 @@ export function useChecksPanelGitStatusEffects(model: ChecksPanelGitStatusEffect
       behind: remoteStatus?.behind,
       linkedGitHubPR: linkedPR,
       fallbackGitHubPR: fallbackGitHubPRNumber,
-      linkedGitLabMR,
-      linkedBitbucketPR,
-      linkedAzureDevOpsPR,
-      linkedGiteaPR,
       currentHeadOid: eligibilityHeadOidRef.current
     })
       .then((result) => {
@@ -368,10 +345,6 @@ export function useChecksPanelGitStatusEffects(model: ChecksPanelGitStatusEffect
     isPanelVisible,
     linkedPR,
     fallbackGitHubPRNumber,
-    linkedGitLabMR,
-    linkedBitbucketPR,
-    linkedAzureDevOpsPR,
-    linkedGiteaPR,
     remoteStatus?.ahead,
     remoteStatus?.behind,
     remoteStatus?.hasUpstream,

@@ -60,7 +60,6 @@ export type RepoUpdate = Partial<
     | 'kind'
     | 'symlinkPaths'
     | 'issueSourcePreference'
-    | 'defaultJiraProject'
     | 'forkSyncMode'
     | 'agentWorkspaceTrust'
     | 'externalWorktreeVisibilityPromptDismissedAt'

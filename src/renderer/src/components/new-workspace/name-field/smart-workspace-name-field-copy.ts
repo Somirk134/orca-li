@@ -26,7 +26,7 @@ export function getSmartWorkspaceNameFieldCopy(
     ? linearAvailable
       ? t(
           'auto.components.new.workspace.SmartWorkspaceNameField.placeholderNameOrLinearUrl',
-          'Type a name, Linear URL, or Jira URL'
+          'Type a name or Linear URL'
         )
       : t(
           'auto.components.new.workspace.SmartWorkspaceNameField.placeholderWorkspaceName',
@@ -35,21 +35,21 @@ export function getSmartWorkspaceNameFieldCopy(
     : linearAvailable
       ? branchesEnabled
         ? t(
-            'auto.components.new.workspace.SmartWorkspaceNameField.placeholderSmartWithBranchGitLabLinear',
-            'Type a name, #1234, branch, GitHub/GitLab, Linear, or Jira URL'
+            'auto.components.new.workspace.SmartWorkspaceNameField.placeholderSmartWithBranchGitHubLinear',
+            'Type a name, #1234, branch, GitHub, or Linear URL'
           )
         : t(
-            'auto.components.new.workspace.SmartWorkspaceNameField.placeholderSmartGitLabLinear',
-            'Type a name, #1234, GitHub/GitLab, Linear, or Jira URL'
+            'auto.components.new.workspace.SmartWorkspaceNameField.placeholderSmartGitHubLinear',
+            'Type a name, #1234, GitHub, or Linear URL'
           )
       : branchesEnabled
         ? t(
-            'auto.components.new.workspace.SmartWorkspaceNameField.placeholderSmartWithBranchGitLab',
-            'Type a name, #1234, branch, GitHub, GitLab, or Jira URL'
+            'auto.components.new.workspace.SmartWorkspaceNameField.placeholderSmartWithBranchGitHub',
+            'Type a name, #1234, branch, or GitHub URL'
           )
         : t(
-            'auto.components.new.workspace.SmartWorkspaceNameField.placeholderSmartGitLab',
-            'Type a name, #1234, GitHub, GitLab, or Jira URL'
+            'auto.components.new.workspace.SmartWorkspaceNameField.placeholderSmartGitHub',
+            'Type a name, #1234, or GitHub URL'
           )
   const crossRepoSwitchIsTaskSource = crossRepoSwitchTarget === 'task-source'
   const crossRepoSwitchTitle = crossRepoSwitchIsTaskSource
@@ -86,30 +86,20 @@ export function getSmartWorkspaceNameFieldCopy(
             'auto.components.new.workspace.SmartWorkspaceNameField.searchGitHub',
             'Search GitHub PRs and issues'
           )
-        : mode === 'gitlab'
+        : mode === 'branches'
           ? t(
-              'auto.components.new.workspace.SmartWorkspaceNameField.searchGitLab',
-              'Search GitLab MRs and issues'
+              'auto.components.new.workspace.SmartWorkspaceNameField.searchBranches',
+              'Search branches'
             )
-          : mode === 'branches'
+          : mode === 'linear'
             ? t(
-                'auto.components.new.workspace.SmartWorkspaceNameField.searchBranches',
-                'Search branches'
+                'auto.components.new.workspace.SmartWorkspaceNameField.searchLinear',
+                'Search Linear issues'
               )
-            : mode === 'linear'
-              ? t(
-                  'auto.components.new.workspace.SmartWorkspaceNameField.searchLinear',
-                  'Search Linear issues'
-                )
-              : mode === 'jira'
-                ? t(
-                    'auto.components.new.workspace.SmartWorkspaceNameField.searchJira',
-                    'Search Jira issues or paste an issue URL'
-                  )
-                : t(
-                    'auto.components.new.workspace.SmartWorkspaceNameField.workspaceName',
-                    'Workspace name'
-                  )
+            : t(
+                'auto.components.new.workspace.SmartWorkspaceNameField.workspaceName',
+                'Workspace name'
+              )
 
   return {
     crossRepoSwitchTitle,

@@ -31,7 +31,7 @@ import { ORCA_LAYOUT_OWNER_IS_MAIN } from '../../shared/workspace-layout/layout-
 import { restoreOrcadTerminalAuthority } from '../orcad/host-runtime/orcad-restored-terminal-authority'
 import { installOrcadFeatureReadiness } from '../runtime/rpc/startup/orcad-readiness'
 import { isAgentStatusHooksEnabled } from '../../shared/agent-hook-listener/configuration/agent-status-hooks-setting'
-import { installOrcadOrcaAccount } from '../orcad/orcad-orca-account'
+import { installOrcadGoogleConnect } from '../orcad/orcad-google-connect'
 
 export async function activateBackendRuntime(
   host: BackendCoreHost,
@@ -213,7 +213,7 @@ export async function activateBackendRuntime(
   const { wireGitHubIssueLinkTitleFill } =
     await import('../github/workspace-links/github-issue-link-title-wiring')
   registerCleanup(wireGitHubIssueLinkTitleFill(profileStore, runtime))
-  installOrcadOrcaAccount(runtime, registerCleanup)
+  installOrcadGoogleConnect(runtime, registerCleanup)
 
   // Restore prior desktop-pushed account selection before automations or CLI launches.
   const { restoreOrcadHostAccountLaunchEnv } =

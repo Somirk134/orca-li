@@ -301,11 +301,6 @@ const BASE_LOCALE_KEY_OVERRIDES = {
     zh: '拉取请求已合并',
     ja: 'PR がマージされました'
   },
-  'auto.components.JiraIssueWorkspace.857bd2f88f': {
-    ko: '선택한 이슈를 미리보기하고, 편집하고, 작업을 시작하세요.',
-    zh: '预览、编辑并从选定的议题开始工作',
-    ja: '選択したイシューをプレビュー・編集し、そこから作業を開始します。'
-  },
   'auto.components.LinearIssueWorkspace.ad5dec37b7': {
     ko: '선택한 이슈를 미리보기하고, 편집하고, 작업을 시작하세요.',
     zh: '预览、编辑并从选定的议题开始工作',
@@ -325,11 +320,6 @@ const BASE_LOCALE_KEY_OVERRIDES = {
     ko: '이 이슈를 등록하기 전에 프로젝트 워크스페이스에서 팀을 선택하세요.',
     zh: '在提交此议题之前，请从项目工作区选择一个团队',
     ja: 'このイシューを登録する前に、プロジェクトワークスペースからチームを選択してください。'
-  },
-  'auto.components.TaskPage.94d900518d': {
-    ko: '선택한 프리셋과 일치하는 이슈가 없습니다.',
-    zh: '没有与所选预设匹配的议题',
-    ja: '選択したプリセットに一致するイシューはありません。'
   },
   'auto.components.linear.project.view.surfaces.3ad562bdf4': {
     ko: '범위가 지정된 이슈',
@@ -365,11 +355,6 @@ const BASE_LOCALE_KEY_OVERRIDES = {
     ko: '몇 시간 내내 보고 싶은 테마를 선택하세요.',
     zh: '选择你想盯着看几个小时的主题',
     ja: '何時間も眺めていたくなるテーマを選んでください。'
-  },
-  'auto.components.GitLabItemDialog.e089f62594': {
-    ko: 'MR !{{value0}}을(를) 병합했습니다.',
-    zh: '合并 MR !{{value0}}',
-    ja: 'MR をマージしました !{{value0}}'
   },
   'auto.components.right.sidebar.source.control.primary.action.3d5dccef0b': {
     ko: '커밋할 것이 없습니다. PR은 이미 병합되었습니다.',

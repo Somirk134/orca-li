@@ -1,23 +1,16 @@
 import { githubCandidateOwner } from '@/store/github/sources/source-preference-ownership'
 import { getTaskPageRepoSourceContext } from '@/lib/work-items/task-repo-source-context'
-export {
-  getTaskPageRepoSourceContext,
-  buildGitLabProviderIdentity
-} from '@/lib/work-items/task-repo-source-context'
-import type {
-  GitLabTaskFilter,
-  GitLabIssueFilter
-} from '@/components/task-page/task-page-localized-options'
+export { getTaskPageRepoSourceContext } from '@/lib/work-items/task-repo-source-context'
+
 import type { GitHubWorkItem } from '../../../../shared/github/work-items/work-item-types'
-import type { GitLabWorkItem } from '../../../../shared/gitlab/gitlab-types'
-import type { JiraIssue } from '../../../../shared/jira/jira-types'
+
 import type { Repo } from '../../../../shared/repository/repo-types'
 import type { TaskPageRepoCacheRowInput } from './task-page-cache-selectors'
 import {
   getLinkedWorkItemWorkspaceName,
   getLinkedWorkItemSuggestedName
 } from '../../../../shared/workspace/naming/workspace-name'
-import { getJiraIssueKeyCasingSeedOptions } from '@/lib/work-items/jira/jira-issue-key-casing'
+
 import {
   type TaskSourceContext,
   getTaskSourceCacheScope
@@ -32,19 +25,10 @@ import { TASK_SOURCE_CONTEXT_RUNTIME_CAPABILITY } from '../../../../shared/work-
 import { cn } from '@/lib/class-names'
 import { formatUiRelativeTimeFromDate } from '@/i18n/relative-time-format'
 import type { Translate } from '@/i18n/use-translate'
-export function isGitLabMRFilter(
-  value: GitLabTaskFilter | GitLabIssueFilter
-): value is GitLabTaskFilter {
-  return value === 'opened' || value === 'merged' || value === 'closed' || value === 'all'
-}
-export function isGitLabIssueFilter(
-  value: GitLabTaskFilter | GitLabIssueFilter
-): value is GitLabIssueFilter {
-  return value === 'opened' || value === 'assigned-to-me'
-}
+
 export const TASK_SEARCH_DEBOUNCE_MS = 300
 export const LINEAR_ITEM_LIMIT = 36
-export const JIRA_ITEM_LIMIT = 50
+
 export const PR_CHECKS_EAGER_PREFETCH_LIMIT = 20
 export const GITHUB_TASK_GRID_CLASS =
   'min-w-[790px] grid-cols-[72px_minmax(320px,1fr)_84px_100px_92px_122px]'
@@ -58,30 +42,7 @@ export const GITHUB_TASK_HEADER_SURFACE_CLASS =
 export function getGitHubWorkItemWorkspaceSeed(item: GitHubWorkItem): string {
   return getLinkedWorkItemWorkspaceName(item)?.seedName ?? getLinkedWorkItemSuggestedName(item)
 }
-export function getGitLabWorkItemWorkspaceSeed(item: GitLabWorkItem): string {
-  return (
-    getLinkedWorkItemWorkspaceName({
-      type: item.type,
-      provider: 'gitlab',
-      number: item.number,
-      title: item.title
-    })?.seedName ?? getLinkedWorkItemSuggestedName(item)
-  )
-}
-export function getJiraIssueWorkspaceSeed(issue: JiraIssue): string {
-  return (
-    getLinkedWorkItemWorkspaceName(
-      {
-        type: 'issue',
-        provider: 'jira',
-        number: 0,
-        title: `${issue.key} ${issue.title}`,
-        jiraIdentifier: issue.key
-      },
-      getJiraIssueKeyCasingSeedOptions()
-    )?.seedName ?? getLinkedWorkItemSuggestedName(issue)
-  )
-}
+
 /** The GitHub fan-out's repo arguments; a repo on a host known unreachable is marked, not dialled. */
 export function getTaskPageGitHubRepoArgs(
   repos: readonly Repo[],

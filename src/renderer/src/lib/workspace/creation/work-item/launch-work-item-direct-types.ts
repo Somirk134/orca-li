@@ -17,7 +17,7 @@ export type LaunchableWorkItem = {
   provider?: TaskProvider
   title: string
   url: string
-  type: 'issue' | 'pr' | 'mr'
+  type: 'issue' | 'pr'
   number: number | null
   repoId?: string
   branchName?: string

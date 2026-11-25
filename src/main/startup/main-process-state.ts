@@ -12,7 +12,6 @@ import type { ensureActiveOrcaProfile } from '../orca-profiles/profile-index-sto
 import type { createWindowsShellPathHydration } from './shell-environment/windows-shell-path-hydration'
 import type { ServeOptions } from './serve-launch/serve-options'
 import type { HangDetectionMarker } from '../hang-watchdog/hang-detection-marker'
-import { DeepLinkState } from './deep-link-state'
 import { DesktopCore } from '../core-desktop/desktop-core'
 import { OsOpenedDocumentState } from './open-routing/os-opened-documents'
 import {
@@ -75,7 +74,6 @@ export const mainProcessState = {
   pendingOpenSettings: createWebContentsTimedFlag(),
   // Why: a confirmed Quit Completely can open the window; its renderer pulls this one-shot on mount.
   pendingQuitAndStopAllSessions: createWebContentsTimedFlag(),
-  deepLinks: new DeepLinkState(),
   // Buffer OS Open With before any renderer listener exists.
   osOpenedDocuments: new OsOpenedDocumentState(),
   // Window existence does not prove listener readiness; only the renderer pull does, otherwise pushes silently vanish.

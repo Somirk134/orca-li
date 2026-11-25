@@ -4,7 +4,6 @@ import { useSourceControlHostedReviewCreated } from './use-hosted-review-created
 import { useSourceControlHostedReviewCreation } from './use-hosted-review-creation'
 import { useSourceControlHostedReviewEligibility } from './use-hosted-review-eligibility'
 import { useSourceControlPullRequestGeneration } from './use-pull-request-generation'
-
 export function useSourceControlReviewFlows(foundation: SourceControlPanelFoundation) {
   const {
     activeRepo,
@@ -33,11 +32,7 @@ export function useSourceControlReviewFlows(foundation: SourceControlPanelFounda
     isCreatePrIntentInFlight,
     isCreatingPr,
     isFolder,
-    linkedAzureDevOpsPR,
-    linkedBitbucketPR,
     linkedGitHubPR,
-    linkedGitLabMR,
-    linkedGiteaPR,
     openPullRequestGenerationDialog,
     operationStore,
     provisionalHostedReviewProvider,
@@ -56,7 +51,6 @@ export function useSourceControlReviewFlows(foundation: SourceControlPanelFounda
     updateWorktreeMeta,
     worktreePath
   } = foundation
-
   const hostedReviewCreated = useSourceControlHostedReviewCreated({
     activeRepo,
     activeWorktreeId,
@@ -64,11 +58,7 @@ export function useSourceControlReviewFlows(foundation: SourceControlPanelFounda
     fallbackGitHubPRNumber,
     fetchHostedReviewForBranch,
     fetchPRForBranch,
-    linkedAzureDevOpsPR,
-    linkedBitbucketPR,
     linkedGitHubPR,
-    linkedGitLabMR,
-    linkedGiteaPR,
     refreshActiveGitStatusAfterMutation,
     setRightSidebarOpen,
     setRightSidebarTab,
@@ -117,7 +107,6 @@ export function useSourceControlReviewFlows(foundation: SourceControlPanelFounda
     worktreePath
   })
   const { prBase, prBody, prDraft, prGenerating, prTitle } = createReviewComposer
-
   useSourceControlHostedReviewEligibility({
     activeRepoConnectionId,
     activeRepoExecutionHostId,
@@ -134,11 +123,7 @@ export function useSourceControlReviewFlows(foundation: SourceControlPanelFounda
     isCreatePrIntentInFlight,
     isCreatingPr,
     isFolder,
-    linkedAzureDevOpsPR,
-    linkedBitbucketPR,
     linkedGitHubPR,
-    linkedGitLabMR,
-    linkedGiteaPR,
     prGenerating,
     provisionalHostedReviewProvider,
     remoteStatus,
@@ -172,7 +157,6 @@ export function useSourceControlReviewFlows(foundation: SourceControlPanelFounda
     pullRequestFieldsInitialized: createReviewComposer.pullRequestFieldsInitialized,
     worktreePath
   })
-
   return {
     ...hostedReviewCreated,
     ...pullRequestGeneration,
@@ -180,5 +164,4 @@ export function useSourceControlReviewFlows(foundation: SourceControlPanelFounda
     ...hostedReviewCreationAction
   }
 }
-
 export type SourceControlReviewFlows = ReturnType<typeof useSourceControlReviewFlows>

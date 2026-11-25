@@ -5,22 +5,11 @@ import type {
   HostedReviewProvider
 } from '../../../../../../shared/source-control/hosted-review/hosted-review-contracts'
 import type { Worktree } from '../../../../../../shared/worktree/types'
-
-type SourceControlSuppressionWorktree = Pick<
-  Worktree,
-  | 'linkedPR'
-  | 'linkedGitLabMR'
-  | 'linkedBitbucketPR'
-  | 'linkedAzureDevOpsPR'
-  | 'linkedGiteaPR'
-  | 'suppressedGitHubPR'
->
-
+type SourceControlSuppressionWorktree = Pick<Worktree, 'linkedPR' | 'suppressedGitHubPR'>
 export type SourceControlSuppressedGitHubPRState = {
   number: number
   status: 'matched' | 'pending'
 }
-
 export function resolveSourceControlSuppressedGitHubPRState({
   worktree,
   isFolder,
@@ -45,10 +34,6 @@ export function resolveSourceControlSuppressedGitHubPRState({
     isFolder ||
     provider !== 'github' ||
     worktree.linkedPR !== null ||
-    worktree.linkedGitLabMR !== null ||
-    worktree.linkedBitbucketPR !== null ||
-    worktree.linkedAzureDevOpsPR !== null ||
-    worktree.linkedGiteaPR !== null ||
     !isPositiveHostedReviewNumber(worktree.suppressedGitHubPR)
   ) {
     return null

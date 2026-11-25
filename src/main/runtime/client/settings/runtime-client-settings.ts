@@ -1,8 +1,6 @@
 import { publishedLegacyChatPermissionMode } from '../../../../shared/agent-launch/permissions/agent-chat-permission-mode'
 import { getClaudeAgentViewService } from '../../../claude/agent-view/agent-view-service'
 import { getAppEnvironment } from '../../../../shared/app-lifecycle/app-environment'
-import { isArtifactSharingEnabled } from '../../../../shared/artifacts/artifact-sharing-gate'
-import { isAgentSkillSharingEnabled } from '../../../../shared/skills/sharing/agent-skill-sharing-gate'
 import { applyPRBotAuthorOverride } from '../../../../shared/source-control/review-comments/pr-bot-author-overrides'
 import { TASK_PROVIDERS } from '../../../../shared/work-items/task-providers'
 import {
@@ -47,12 +45,6 @@ import type { NotificationSettings } from '../../../../shared/notifications/noti
 import { projectSourceControlLaunchRecipes } from './runtime-client-source-control-ai-projection'
 import { projectHostOwnedSettings } from '../../../../shared/settings/host-owned-settings'
 
-/** Which Orca cloud services this host registered; headless hosts register none. */
-export type RuntimeSharingServicePresence = {
-  artifacts(): boolean
-  skills(): boolean
-}
-
 export class RuntimeClientSettingsController {
   private reconciliationGeneration = 0
   private reconciliationTail: Promise<void> = Promise.resolve()
@@ -63,7 +55,6 @@ export class RuntimeClientSettingsController {
       'getSettings' | 'updateSettings' | 'runDurableMutation'
     > | null,
     private readonly notifyReposChanged: (() => void) | undefined = undefined,
-    private readonly sharingServices: RuntimeSharingServicePresence | undefined = undefined,
     private readonly isHeadless: () => boolean = () => false
   ) {}
 
@@ -118,14 +109,7 @@ export class RuntimeClientSettingsController {
       floatingTerminalNewTabMenuLayout: normalizeNewTabMenuLayout(
         settings.floatingTerminalNewTabMenuLayout
       ),
-      // Omitted without a service: clients treat absence as "ask the host", which names the real cause.
-      ...(this.sharingServices?.artifacts() === false
-        ? {}
-        : { artifactSharingEnabled: isArtifactSharingEnabled(settings) }),
       worktreeVisibilityDefaults: settings.worktreeVisibilityDefaults ?? { external: 'hide' },
-      ...(this.sharingServices?.skills() === false
-        ? {}
-        : { agentSkillSharingEnabled: isAgentSkillSharingEnabled(settings) }),
       machineName: settings.machineName ?? '',
       nativeChatPermissionMode: publishedLegacyChatPermissionMode(settings),
       // Mirror the host preference; delivery still depends on queue capability.

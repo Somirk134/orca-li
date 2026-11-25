@@ -6,11 +6,9 @@ import {
   createCheckRunDetailsRequestId,
   getCheckRunDetailsTabLabel,
   isSameGitHubRepository,
-  isSameGitLabProjectRef,
   type CheckRunDetailsTabPatch
 } from '@/components/editor/check-details/actions/check-run-details-tab'
 import type { OpenCheckRunDetailsState } from '../../../../../../shared/editor/views/editor-tab-view-types'
-import { loadGitLabJobLogDetails } from '@/runtime/repository-gitlab/gitlab-job-trace-client'
 import { forgeOwnerHostIdForWorkspace } from '@/runtime/source-control/forge/forge-credential-target'
 import type { OpenFile } from '../types/open-file'
 import { openWorkspaceEditorItem } from '../tabs/workspace-editor-item'
@@ -55,9 +53,7 @@ export function createCheckRunDetailsActions(
       ) {
         return s
       }
-      // Async sidebar project lookup must not clear a previously known MR ref.
       const githubRepository = state.githubRepository ?? current.githubRepository ?? null
-      const gitlabProjectRef = state.gitlabProjectRef ?? current.gitlabProjectRef ?? null
       const nextCheckRunDetails: OpenCheckRunDetailsState = {
         contextKey,
         check,
@@ -65,8 +61,7 @@ export function createCheckRunDetailsActions(
         details: state.details,
         loading: state.loading,
         error: state.error,
-        githubRepository,
-        gitlabProjectRef
+        githubRepository
       }
       if (
         current.contextKey === nextCheckRunDetails.contextKey &&
@@ -76,8 +71,7 @@ export function createCheckRunDetailsActions(
         current.loading === nextCheckRunDetails.loading &&
         current.error === nextCheckRunDetails.error &&
         current.details === nextCheckRunDetails.details &&
-        isSameGitHubRepository(current.githubRepository ?? null, githubRepository) &&
-        isSameGitLabProjectRef(current.gitlabProjectRef ?? null, gitlabProjectRef)
+        isSameGitHubRepository(current.githubRepository ?? null, githubRepository)
       ) {
         return s
       }
@@ -114,8 +108,7 @@ export function createCheckRunDetailsActions(
         details: state.details,
         loading: state.loading,
         error: state.error,
-        githubRepository: state.githubRepository ?? null,
-        gitlabProjectRef: state.gitlabProjectRef ?? null
+        githubRepository: state.githubRepository ?? null
       }
       let accepted:
         | {
@@ -266,27 +259,17 @@ export function createCheckRunDetailsActions(
       patch({ details: checkRunDetails.details, loading: true, error: null })
       try {
         const repoOwnerExecutionHostId = forgeOwnerHostIdForWorkspace(repo, worktree)
-        // GitLab jobs require GitLab trace; GitHub check-runs returns null and blanks the refreshed tab.
-        const details = check.gitlabJobId
-          ? await loadGitLabJobLogDetails({
-              repoPath: repo.path,
-              repoId: repo.id,
-              repoOwnerExecutionHostId,
-              check,
-              // Why: a fork MR's job lives in the source project, not the repo's own.
-              projectRef: checkRunDetails.gitlabProjectRef ?? null
-            })
-          : await get().fetchPRCheckDetails(
-              repo.path,
-              {
-                checkRunId: check.checkRunId,
-                workflowRunId: check.workflowRunId,
-                checkName: check.name,
-                url: check.url,
-                prRepo: checkRunDetails.githubRepository ?? null
-              },
-              { repoId: repo.id, repoOwnerExecutionHostId }
-            )
+        const details = await get().fetchPRCheckDetails(
+          repo.path,
+          {
+            checkRunId: check.checkRunId,
+            workflowRunId: check.workflowRunId,
+            checkName: check.name,
+            url: check.url,
+            prRepo: checkRunDetails.githubRepository ?? null
+          },
+          { repoId: repo.id, repoOwnerExecutionHostId }
+        )
         patch({
           details,
           loading: false,

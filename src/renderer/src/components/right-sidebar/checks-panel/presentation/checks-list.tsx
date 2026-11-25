@@ -19,12 +19,8 @@ import { CheckRunTime } from './check-run-time'
 import { ChecksListLoading } from './checks-list-loading'
 import { getCheckStatusLabel } from '@/components/github/pr-check-presentation'
 import { type ChecksListProps, useChecksListState } from '../refresh/use-checks-list-state'
-import {
-  openAppHttpLink,
-  openAppHttpLinkFromAnchor
-} from '@/lib/browser/navigation/app-http-link-open'
+import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
 import type { PRCheckDetail } from '../../../../../../shared/github/checks/check-types'
-
 export function ChecksList(
   props: ChecksListProps & {
     loadingSkeleton?: boolean
@@ -35,14 +31,12 @@ export function ChecksList(
   const t = useTranslate()
   const {
     checks,
-    pipelineCheck,
     checksError,
     checksLoading,
     loadingSkeleton,
     checksRead = true,
     checkDetailsContextKey,
     detailsStickySurface = 'sidebar',
-    getGitLabProjectRef,
     githubRepository
   } = props
   const {
@@ -66,7 +60,6 @@ export function ChecksList(
   const emptyLoading = checks.length === 0 && !checksError && (loadingSkeleton ?? checksLoading)
   return (
     <>
-      {pipelineCheck && <PipelineCheckRow check={pipelineCheck} />}
       {checks.length > 0 && (
         <button
           type="button"
@@ -130,8 +123,7 @@ export function ChecksList(
         </button>
       )}
 
-      {/* A kept parent stands in for an empty job list, but a failed read still reports itself. */}
-      {pipelineCheck && checks.length === 0 && !checksError ? null : emptyLoading ? (
+      {emptyLoading ? (
         loadingSkeleton ? (
           <ChecksListLoading expanded={checksExpanded} detailsHeight={detailsHeight} />
         ) : (
@@ -220,7 +212,6 @@ export function ChecksList(
                       checkDetailsContextKey={checkDetailsContextKey}
                       worktreeId={resolvedWorktreeId}
                       detailsStickySurface={detailsStickySurface}
-                      getGitLabProjectRef={getGitLabProjectRef}
                       githubRepository={githubRepository}
                       onRetry={() => requestCheckDetails(row)}
                     />
@@ -256,7 +247,6 @@ export function ChecksList(
     </>
   )
 }
-
 // The icon already shows the state, so its word lives in the icon's tooltip and accessible name, not beside it.
 function CheckStatusIcon({ check }: { check: PRCheckDetail }): React.JSX.Element {
   const t = useTranslate()
@@ -280,31 +270,5 @@ function CheckStatusIcon({ check }: { check: PRCheckDetail }): React.JSX.Element
         {label}
       </TooltipContent>
     </Tooltip>
-  )
-}
-
-// The parent pipeline opens on the provider; it has no inline job log to expand.
-function PipelineCheckRow({ check }: { check: PRCheckDetail }): React.JSX.Element {
-  const content = (
-    <>
-      <CheckStatusIcon check={check} />
-      <span className="flex-1 truncate @[19rem]:min-w-9 text-[12px] text-foreground">
-        {check.name}
-      </span>
-      <CheckRunTime check={check} />
-      {check.url && <ExternalLink className="size-3 shrink-0 text-muted-foreground" />}
-    </>
-  )
-  const className = '@container flex min-w-0 items-center gap-2 border-b border-border px-3 py-1.5'
-  return check.url ? (
-    <a
-      href={check.url}
-      onClick={openAppHttpLinkFromAnchor}
-      className={cn(className, 'transition-colors hover:bg-accent/40')}
-    >
-      {content}
-    </a>
-  ) : (
-    <div className={className}>{content}</div>
   )
 }

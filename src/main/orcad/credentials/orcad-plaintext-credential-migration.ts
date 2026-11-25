@@ -1,4 +1,4 @@
-// Seal legacy integration credentials after key loading; gh/glab own their tokens separately.
+// Seal legacy integration credentials after key loading; gh owns its tokens separately.
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
@@ -14,8 +14,6 @@ import {
   getWorkspaceTokenPath,
   LEGACY_WORKSPACE_ID
 } from '../../linear/accounts/linear-credential-paths'
-import { getTokenDir as getJiraTokenDir } from '../../jira/site-credential-store'
-import { getSecretPath as getBitbucketSecretPath } from '../../bitbucket/credential-store'
 import {
   API_KEY_ENVELOPE_PREFIX,
   getZcodePlanApiKeyPath
@@ -52,8 +50,6 @@ function listPlaintextCredentialTargets(): PlaintextCredentialTarget[] {
   return [
     { path: getWorkspaceTokenPath(LEGACY_WORKSPACE_ID), raw: true },
     ...encFilesIn(getWorkspaceTokenDir()).map((path) => ({ path, raw: true })),
-    ...encFilesIn(getJiraTokenDir()).map((path) => ({ path, raw: true })),
-    { path: getBitbucketSecretPath(), raw: true },
     { path: getMiniMaxCookiePath(), envelopePrefix: COOKIE_ENVELOPE_PREFIX, raw: true },
     { path: getZcodePlanApiKeyPath(), envelopePrefix: API_KEY_ENVELOPE_PREFIX },
     miniMaxApiKeyEnvelopeFile(),

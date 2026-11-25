@@ -88,7 +88,6 @@ export function updateAgentHookSettingsInProfileState(
       nestedWorkerMaxDepthDefaultedToFour: _depthMigrated,
       nativeChatAutoContinueAfterUsageLimitDefaultedOn: _autoContinueMigrated,
       agentLaunchChoices: _launchChoices,
-      artifactSharingEnabled: _artifactSharingEnabled,
       ...settingsDefaults
     } = getDefaultPersistedState(homedir()).settings
     const settings = {

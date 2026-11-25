@@ -5,29 +5,11 @@ import type { HostedReviewProvider } from '../../shared/source-control/hosted-re
 const PULL_REQUEST_TEMPLATE_CANDIDATES = [
   '.github/pull_request_template.md',
   '.github/PULL_REQUEST_TEMPLATE.md',
-  '.azuredevops/pull_request_template.md',
-  '.azuredevops/PULL_REQUEST_TEMPLATE.md',
-  '.gitea/pull_request_template.md',
-  '.gitea/PULL_REQUEST_TEMPLATE.md',
   'pull_request_template.md',
   'PULL_REQUEST_TEMPLATE.md',
   'docs/pull_request_template.md',
   'docs/PULL_REQUEST_TEMPLATE.md'
 ]
-
-const MERGE_REQUEST_TEMPLATE_CANDIDATES = [
-  '.gitlab/merge_request_templates/Default.md',
-  '.gitlab/merge_request_templates/default.md',
-  '.gitlab/merge_request_template.md',
-  '.gitlab/MERGE_REQUEST_TEMPLATE.md'
-]
-
-function getTemplateCandidates(provider?: HostedReviewProvider | null): string[] {
-  if (provider === 'gitlab') {
-    return [...MERGE_REQUEST_TEMPLATE_CANDIDATES, ...PULL_REQUEST_TEMPLATE_CANDIDATES]
-  }
-  return PULL_REQUEST_TEMPLATE_CANDIDATES
-}
 
 export async function readHostedPullRequestTemplate(
   repoPath: string,
@@ -39,12 +21,12 @@ export async function readHostedPullRequestTemplate(
 export async function readHostedReviewTemplate(
   repoPath: string,
   connectionId?: string | null,
-  provider?: HostedReviewProvider | null
+  _provider?: HostedReviewProvider | null
 ): Promise<string> {
   if (connectionId) {
     return ''
   }
-  for (const relativeCandidate of getTemplateCandidates(provider)) {
+  for (const relativeCandidate of PULL_REQUEST_TEMPLATE_CANDIDATES) {
     try {
       return await readFile(join(repoPath, relativeCandidate), 'utf8')
     } catch {

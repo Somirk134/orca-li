@@ -1,6 +1,5 @@
 import type { GitHubPrStartPoint, GitPushTarget } from '../../../../../shared/worktree/types'
 import type { GitHubWorkItem } from '../../../../../shared/github/work-items/work-item-types'
-import type { GitLabWorkItem } from '../../../../../shared/gitlab/gitlab-types'
 import { getWorkspaceSourceProvider } from '../../../../../shared/new-workspace/workspace-source'
 import type { LinkedWorkItemSummary } from '@/lib/workspace/creation/new-workspace'
 import type { SmartGitHubSubmitResolution } from '@/lib/work-items/github/smart-github-submit'
@@ -29,7 +28,6 @@ export type SmartGitHubPrStartPointSelection = {
 
 export type SmartSourceSelection =
   | SmartGitHubPrStartPointSelection
-  | { kind: 'gitlab-mr'; repoId: string; item: GitLabWorkItem }
   | { kind: 'github-submit-lookup'; query: string }
 
 export function getGitHubLinkedWorkItemIdentity(
@@ -45,15 +43,23 @@ export function getGitHubLinkedWorkItemIdentity(
   })
 }
 
+export type ActiveLinkedWorkItemSummary = Omit<LinkedWorkItemSummary, 'provider'> & {
+  provider: 'github' | 'linear'
+}
+
 export function normalizeGitHubLinkedWorkItem(
   item: LinkedWorkItemSummary | null | undefined
-): LinkedWorkItemSummary | null {
-  if (!item || getWorkspaceSourceProvider(item) !== 'github') {
-    return item ?? null
+): ActiveLinkedWorkItemSummary | null {
+  if (!item) {
+    return null
+  }
+  const provider = getWorkspaceSourceProvider(item)
+  if (provider !== 'github') {
+    return provider === 'linear' ? { ...item, provider } : null
   }
   const identity = getGitHubLinkedWorkItemIdentity(item)
   if (!identity || (identity.type === item.type && identity.number === item.number)) {
-    return item
+    return { ...item, provider }
   }
-  return { ...item, type: identity.type, number: identity.number }
+  return { ...item, provider, type: identity.type, number: identity.number }
 }

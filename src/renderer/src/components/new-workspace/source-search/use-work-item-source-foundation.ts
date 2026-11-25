@@ -10,12 +10,9 @@ import { useShallow } from 'zustand/react/shallow'
 import { useAppStore } from '@/store/index'
 import { getLocalPreflightContext } from '@/runtime/hosts/preflight/local-preflight-context'
 import { buildTaskSourceContextFromRepo } from '../../../../../shared/work-items/task-source-context'
-import { useJiraSourceConnection } from './use-jira-source-connection'
-import { useJiraUrlSource } from './use-jira-url-source'
 import { useLinearSourceConnection } from './use-linear-source-connection'
 import { useSmartWorkspaceFieldAvailability } from './use-smart-workspace-field-availability'
 import { useWorkItemSourceState } from './use-work-item-source-state'
-import { useJiraComposerProject } from './use-jira-composer-project'
 import { useComposerSourceScope } from './use-composer-source-scope'
 import type { LinearIssueData } from '@/store/slices/linear/linear-issue-read'
 import type { LinearIssueView } from '@/store/slices/linear/linear-issue-read-lifecycle'
@@ -34,9 +31,7 @@ export function useWorkItemSourceFoundation(props: NormalizedWorkItemSourceSearc
     repoBackedSearchRepos,
     textOnly,
     value,
-    disabled,
-    jiraSourceContext,
-    sourceSelected
+    disabled
   } = props
   const {
     settings,
@@ -49,12 +44,10 @@ export function useWorkItemSourceFoundation(props: NormalizedWorkItemSourceSearc
     linearStatusChecked: defaultLinearStatusChecked,
     linearStatusContextKey,
     listLinearIssues,
-    preflightStatus,
     preflightStatusChecked,
     preflightStatusContextKey,
     expectedPreflightContextKey,
     refreshPreflightStatus,
-    searchJiraIssues,
     searchLinearIssues
   } = useAppStore(
     useShallow((s) => ({
@@ -68,12 +61,10 @@ export function useWorkItemSourceFoundation(props: NormalizedWorkItemSourceSearc
       linearStatusChecked: s.linearStatusChecked,
       linearStatusContextKey: s.linearStatusContextKey,
       listLinearIssues: s.listLinearIssues,
-      preflightStatus: s.preflightStatus,
       preflightStatusChecked: s.preflightStatusChecked,
       preflightStatusContextKey: s.preflightStatusContextKey,
       expectedPreflightContextKey: localPreflightContextKey(getLocalPreflightContext(s)),
       refreshPreflightStatus: s.refreshPreflightStatus,
-      searchJiraIssues: s.searchJiraIssues,
       searchLinearIssues: s.searchLinearIssues
     }))
   )
@@ -96,19 +87,6 @@ export function useWorkItemSourceFoundation(props: NormalizedWorkItemSourceSearc
         })
       : null
   }, [githubSourceContextOverride, selectedRepo])
-  const gitlabSourceContext = useMemo(
-    () =>
-      props.gitlabSourceContext?.provider === 'gitlab'
-        ? props.gitlabSourceContext
-        : selectedRepo
-          ? buildTaskSourceContextFromRepo({
-              provider: 'gitlab',
-              projectId: selectedRepo.id,
-              repo: selectedRepo
-            })
-          : null,
-    [props.gitlabSourceContext, selectedRepo]
-  )
   const repoBackedSearchTargets = useMemo<RepoBackedSearchTarget[]>(
     () =>
       (repoBackedSearchRepos.length > 0
@@ -125,17 +103,9 @@ export function useWorkItemSourceFoundation(props: NormalizedWorkItemSourceSearc
                 provider: 'github',
                 projectId: repo.id,
                 repo
-              }),
-        gitlabSourceContext:
-          repo.id === selectedRepo?.id && gitlabSourceContext?.provider === 'gitlab'
-            ? gitlabSourceContext
-            : buildTaskSourceContextFromRepo({
-                provider: 'gitlab',
-                projectId: repo.id,
-                repo
               })
       })),
-    [githubSourceContext, gitlabSourceContext, repoBackedSearchRepos, selectedRepo]
+    [githubSourceContext, repoBackedSearchRepos, selectedRepo]
   )
   const linearSourceContext = useMemo(
     () =>
@@ -178,36 +148,10 @@ export function useWorkItemSourceFoundation(props: NormalizedWorkItemSourceSearc
   )
   const source = linearSourceContext ?? defaultScopeSource(settings)
   const scopeKey = useAppStore(() => getLinearSourceScope(source).contextKey)
-  const jiraConnection = useJiraSourceConnection({
-    enabled: !disabled && !textOnly && jiraSourceContext !== null,
-    sourceContext: jiraSourceContext
-  })
-  const jiraConnectionStatus = jiraConnection.status
-  const jiraSource = useJiraUrlSource({
-    value,
-    enabled:
-      !disabled &&
-      !textOnly &&
-      (state.mode === 'smart' || state.mode === 'jira') &&
-      !sourceSelected,
-    sourceContext: jiraSourceContext,
-    connection: jiraConnection
-  })
-  const jiraSourceConnected = jiraConnectionStatus?.connected === true
-  const jiraProject = useJiraComposerProject(
-    selectedRepo,
-    jiraSourceContext,
-    !disabled && !textOnly && state.mode === 'jira'
-  )
-  const showJiraSiteContext =
-    state.mode === 'jira' && jiraConnectionStatus?.selectedSiteId === 'all'
-  const jiraStatusId = React.useId()
   const linearStatusId = React.useId()
   const availability = useSmartWorkspaceFieldAvailability({
     props,
     state,
-    repoBackedSearchTargets,
-    preflightStatus,
     preflightStatusChecked,
     preflightStatusContextKey,
     expectedPreflightContextKey,
@@ -216,8 +160,7 @@ export function useWorkItemSourceFoundation(props: NormalizedWorkItemSourceSearc
     // A host-scoped source loads independently instead of refreshing the focused runtime's store.
     linearStatusChecked: hasLinearSearchSource || linearStatusChecked,
     linearStatusPending: hasLinearSearchSource && !linearConnection.loaded,
-    checkLinearConnection,
-    jiraSourceConnected
+    checkLinearConnection
   })
   const linearUrlIntentOwnsInput =
     parseBoundedSmartWorkspaceLinearIssueUrlIntent(value) !== null &&
@@ -227,7 +170,6 @@ export function useWorkItemSourceFoundation(props: NormalizedWorkItemSourceSearc
     !disabled &&
     !textOnly &&
     !linearUrlIntentOwnsInput &&
-    !jiraSource.intent &&
     availability.linearAvailable &&
     linearStatus.connected === true &&
     isSmartWorkspaceSourceQueryWithinLimit(query) &&
@@ -279,19 +221,11 @@ export function useWorkItemSourceFoundation(props: NormalizedWorkItemSourceSearc
     linearWorkspaceIdOverride,
     setLinearWorkspaceId,
     listLinearIssues,
-    searchJiraIssues,
     searchLinearIssues,
     selectedRepo,
     githubSourceContext,
-    gitlabSourceContext,
     repoBackedSearchTargets,
     linearSourceContext,
-    jiraConnectionStatus,
-    jiraSource,
-    jiraSourceConnected,
-    ...jiraProject,
-    showJiraSiteContext,
-    jiraStatusId,
     linearStatusId
   }
 }

@@ -30,10 +30,12 @@ import {
 } from '../../../workspaces/catalog/workspace-record-fields'
 import { isWslHostOffForForge } from '../../../github/repositories/wsl-host-off-forge'
 import type { PRSnapshotReply } from '../../../../../../shared/github/pull-requests/refresh/pull-request-refresh-types'
-
 export function* getVisibleHostedReviewWorkspaces(
   state: AppState,
-  options?: { selectedOnly?: boolean; worktreeIds?: readonly string[] }
+  options?: {
+    selectedOnly?: boolean
+    worktreeIds?: readonly string[]
+  }
 ) {
   const visibleHosts =
     state.visibleWorkspaceHostIds ??
@@ -118,11 +120,12 @@ export function* getVisibleHostedReviewWorkspaces(
     }
   }
 }
-
 export function getVisibleHostedReviewRefreshTargets(
   state: AppState,
   getState: () => AppState,
-  options?: { selectedOnly?: boolean }
+  options?: {
+    selectedOnly?: boolean
+  }
 ): VisibleHostedReviewRefreshTarget[] {
   const targets = new Map<string, VisibleHostedReviewRefreshTarget>()
   const revisions = new Map<string, Map<string, string>>()
@@ -149,18 +152,9 @@ export function getVisibleHostedReviewRefreshTargets(
     const hostedEntry = state.hostedReviewCache[key]
     const prEntry = state.prCache[candidate.cacheKey]
     const hints = {
-      linkedGitHubPR: worktree.linkedPR,
-      linkedGitLabMR: worktree.linkedGitLabMR,
-      linkedBitbucketPR: worktree.linkedBitbucketPR,
-      linkedAzureDevOpsPR: worktree.linkedAzureDevOpsPR,
-      linkedGiteaPR: worktree.linkedGiteaPR
+      linkedGitHubPR: worktree.linkedPR
     }
-    const nonGitHub =
-      hints.linkedGitLabMR != null ||
-      hints.linkedBitbucketPR != null ||
-      hints.linkedAzureDevOpsPR != null ||
-      hints.linkedGiteaPR != null ||
-      (hostedEntry?.data != null && hostedEntry.data.provider !== 'github')
+    const nonGitHub = hostedEntry?.data != null && hostedEntry.data.provider !== 'github'
     if (
       !exactRequest &&
       findWorktreeById(state, worktree.id, getRepoExecutionHostId(repo)) !== worktree
@@ -207,7 +201,7 @@ export function getVisibleHostedReviewRefreshTargets(
       foregroundIntervalMs: reviewRefreshIntervalMs(intervalInput, 'default'),
       refresh: async (force = true, signal, intent) => {
         // A timer's read and a failed read's backoff are polls: no use of an idle WSL host (#46567).
-        const background = intent === 'timer' || intent === 'retry' || undefined
+        const background = intent === 'timer' || intent === 'retry'
         let outcome: PRSnapshotReply | undefined
         const before = getState()
         const beforeFetchedAt = knownGitHub
@@ -275,7 +269,6 @@ export function getVisibleHostedReviewRefreshTargets(
   }
   return [...targets.values()]
 }
-
 export function visibleHostedReviewRefreshInputsChanged(
   state: AppState,
   previous: AppState

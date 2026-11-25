@@ -21,8 +21,6 @@ export function useQuickCreationExecution(input: QuickCreationExecutionInput) {
     createMultiple,
     effectivePresetId,
     isSubmissionCancelled,
-    linkedGitLabIssue,
-    linkedGitLabMR,
     normalizedSparseDirectories,
     onCreated,
     parentWorktreeId,
@@ -195,9 +193,6 @@ export function useQuickCreationExecution(input: QuickCreationExecutionInput) {
           )
             ? resolvedInitialWorkspaceStatus
             : undefined,
-        linkedGitLabMR,
-        linkedGitLabIssue,
-        includeGitLabLinks: smartGitHubResolution.kind === 'none',
         startup: structuredLaunch ? undefined : quickStartup.backendStartup,
         hookPreparation,
         pendingFirstAgentMessageRename,
@@ -241,8 +236,6 @@ export function useQuickCreationExecution(input: QuickCreationExecutionInput) {
       createMultiple,
       effectivePresetId,
       isSubmissionCancelled,
-      linkedGitLabIssue,
-      linkedGitLabMR,
       normalizedSparseDirectories,
       onCreated,
       parentWorktreeId,

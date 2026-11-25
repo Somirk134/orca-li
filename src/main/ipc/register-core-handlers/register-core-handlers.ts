@@ -14,12 +14,8 @@ import { registerFilesystemHandlers } from '../filesystem/filesystem'
 import type { CommitMessageAgentEnvironmentResolvers } from '../../text-generation/execution/commit-message-agent-environment'
 import { registerFilesystemWatcherHandlers } from '../filesystem/watchers/filesystem-watcher-handlers'
 import { registerGitHubHandlers } from '../source-control/github'
-import { registerGitLabHandlers } from '../source-control/gitlab'
 import { registerHostedReviewHandlers } from '../source-control/hosted-review'
 import { registerLinearHandlers } from '../linear/register-handlers'
-import { registerJiraHandlers } from '../jira/register-handlers'
-import { registerJiraIssueSummaryGenerationHandlers } from '../jira/issue-summary-generation'
-import { registerBitbucketHandlers } from '../source-control/bitbucket'
 import { registerFeedbackHandlers } from '../feedback/feedback'
 import { registerCrashReportingHandlers } from '../crash-reporting/crash-reporting'
 import { registerExportHandlers } from '../export'
@@ -148,12 +144,8 @@ export async function registerCoreHandlers(
     registerCursorAccountHandlers()
     registerRateLimitHandlers(rateLimits, codexAccounts)
     registerGitHubHandlers(store, stats, runtime)
-    registerGitLabHandlers(store)
     registerHostedReviewHandlers(store, stats)
     registerLinearHandlers()
-    registerJiraHandlers()
-    registerJiraIssueSummaryGenerationHandlers(store, commitMessageAgentEnv)
-    registerBitbucketHandlers()
     registerFeedbackHandlers()
     if (crashReports) {
       registerCrashReportingHandlers(crashReports)
@@ -180,10 +172,7 @@ export async function registerCoreHandlers(
     if (keybindings) {
       registerKeybindingHandlers(keybindings)
     }
-    if (!lifecycleOptions.orcaAccount) {
-      throw new Error('Orca account service must be initialized before core handlers')
-    }
-    registerOrcaProfileHandlers(store, lifecycleOptions.orcaAccount, {
+    registerOrcaProfileHandlers(store, {
       onBeforeRelaunch: lifecycleOptions.onBeforeRelaunch
     })
     registerBrowserHandlers(store)

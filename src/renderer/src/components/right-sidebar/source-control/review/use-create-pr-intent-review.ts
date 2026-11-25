@@ -1,9 +1,4 @@
 import { resolveSourceControlAiPrCreationDefaults } from '../../../../../../shared/source-control/ai/source-control-ai-operation-policy'
-import { getRepoExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
-import {
-  getWorkspaceJiraIssueKey,
-  prefixJiraReviewTitle
-} from '../../../../../../shared/jira/jira-review-title'
 import { useCallback } from 'react'
 import { useAppStore } from '@/store'
 import { operationGitContext } from '../listing/operation-target'
@@ -34,7 +29,6 @@ import {
   setCreatePrIntentNotice
 } from '../panel/worktree-operation-store'
 import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
-
 /** Resolve unattended review fields without a composer; reveal only while the run owns the foreground worktree. */
 export function useSourceControlCreatePrIntentReview({
   activeRepo,
@@ -73,7 +67,6 @@ export function useSourceControlCreatePrIntentReview({
       ) {
         return false
       }
-
       const base = resolveCreatePrIntentReviewBase({
         currentBaseRef: token.baseRef,
         eligibilityDefaultBaseRef: eligibility.defaultBaseRef,
@@ -90,27 +83,16 @@ export function useSourceControlCreatePrIntentReview({
         })
         return false
       }
-
       const currentDefaults = resolveSourceControlAiPrCreationDefaults({
         settings: useAppStore.getState().settings ?? {},
         repo: activeRepo
       })
-      const jiraIssueKey =
-        eligibility.provider === 'github' || eligibility.provider === 'gitlab'
-          ? getWorkspaceJiraIssueKey(
-              useAppStore
-                .getState()
-                .getKnownWorktreeById(token.worktreeId, getRepoExecutionHostId(activeRepo))
-            )
-          : null
       let fields = {
         base,
-        title: resolveCreateReviewSeedText({ branch: token.branch, eligibility, jiraIssueKey })
-          .title,
+        title: resolveCreateReviewSeedText({ branch: token.branch, eligibility }).title,
         body: eligibility.body ?? prBody,
         draft: currentDefaults.draft
       }
-
       if (
         shouldGenerateHostedReviewDetailsForIntent(eligibility) &&
         hasConfiguredSourceControlTextGenerationDefaults({
@@ -170,14 +152,12 @@ export function useSourceControlCreatePrIntentReview({
           return false
         }
       }
-
       if (imagesPending() || !createPrIntentRunIsCurrent(operationStore, token)) {
         return false
       }
       const createPrIntentIsForeground = (): boolean =>
         createPrIntentRunTokenMatches(token, operationStore.getState().createPrIntentTarget)
-
-      const title = prefixJiraReviewTitle(fields.title, jiraIssueKey).trim()
+      const title = fields.title.trim()
       if (!title) {
         setCreatePrIntentNotice(operationStore, {
           tone: 'destructive',
@@ -189,7 +169,6 @@ export function useSourceControlCreatePrIntentReview({
         })
         return false
       }
-
       setCreatePrIntentNotice(operationStore, {
         tone: 'muted',
         message: translate(
@@ -210,7 +189,6 @@ export function useSourceControlCreatePrIntentReview({
           worktreePath: token.worktreePath,
           useTemplate: currentDefaults.useTemplate
         })
-
         if (result.ok) {
           const openChecks = createPrIntentIsForeground()
           await handlePullRequestCreated(
@@ -233,7 +211,6 @@ export function useSourceControlCreatePrIntentReview({
           setCreatePrIntentNotice(operationStore, null)
           return true
         }
-
         if (result.existingReview?.number && result.existingReview.url) {
           const openChecks = createPrIntentIsForeground()
           await handlePullRequestCreated(
@@ -253,7 +230,6 @@ export function useSourceControlCreatePrIntentReview({
           setCreatePrIntentNotice(operationStore, null)
           return true
         }
-
         setCreatePrIntentNotice(operationStore, {
           tone: 'destructive',
           message: localizedCreateFailure(result, eligibility.provider)
@@ -282,10 +258,8 @@ export function useSourceControlCreatePrIntentReview({
       prBody
     ]
   )
-
   return { createHostedReviewForCreatePrIntent }
 }
-
 export type SourceControlCreatePrIntentReview = ReturnType<
   typeof useSourceControlCreatePrIntentReview
 >

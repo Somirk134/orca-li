@@ -40,7 +40,6 @@ export type WorktreeCardProperty =
   // Task metadata on workspace cards; provider-specific persisted values kept for older profiles.
   | 'issue'
   | 'linear-issue'
-  | 'jira-issue'
   | 'pr'
   | 'automation'
   // Badge marking workspaces created through `orca worktree create`.
@@ -126,4 +125,3 @@ export type TopLevelView =
   | 'automations'
   | 'space'
   | 'skills'
-  | 'artifacts'

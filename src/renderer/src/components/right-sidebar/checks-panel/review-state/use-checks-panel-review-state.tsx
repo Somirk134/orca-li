@@ -30,12 +30,10 @@ import { resolveSourceControlAiForOperation } from '../../../../../../shared/sou
 import { getRuntimeGitRepoDiscoveryHostKey } from '@/runtime/source-control/git/runtime-git-client-context'
 import type { ChecksPanelReviewStateInput } from './review-state-dependencies'
 import { useTranslate } from '@/i18n/use-translate'
-
 export function useChecksPanelReviewState(model: ChecksPanelReviewStateInput) {
   const t = useTranslate()
   const {
     activeReview,
-    activeWorktree,
     activeWorktreeId,
     activeWorktreePath,
     branch,
@@ -47,10 +45,6 @@ export function useChecksPanelReviewState(model: ChecksPanelReviewStateInput) {
     hostedReview,
     hostedReviewCreationSnapshot,
     isFolder,
-    linkedAzureDevOpsPR,
-    linkedBitbucketPR,
-    linkedGiteaPR,
-    linkedGitLabMR,
     linkedPR,
     linkedReviewNumber,
     localExecutionScope,
@@ -103,7 +97,6 @@ export function useChecksPanelReviewState(model: ChecksPanelReviewStateInput) {
   const commentsFetchedAt = useAppStore((s) =>
     commentsCacheKey ? s.commentsCache[commentsCacheKey]?.fetchedAt : undefined
   )
-
   const hostedReviewCreationRequestKey =
     repo && branch
       ? JSON.stringify({
@@ -132,11 +125,7 @@ export function useChecksPanelReviewState(model: ChecksPanelReviewStateInput) {
               ? (gitStatusSnapshot.remoteStatus?.behind ?? null)
               : null,
           linkedGitHubPR: linkedPR,
-          fallbackGitHubPR: fallbackGitHubPRNumber,
-          linkedGitLabMR,
-          linkedBitbucketPR,
-          linkedAzureDevOpsPR,
-          linkedGiteaPR
+          fallbackGitHubPR: fallbackGitHubPRNumber
         })
       : ''
   const gitStatusInputs = readChecksPanelGitStatusSnapshot(gitStatusSnapshot, panelContextKey)
@@ -181,11 +170,7 @@ export function useChecksPanelReviewState(model: ChecksPanelReviewStateInput) {
     hostedReviewCreation?.provider
   )
   // Only GitHub uses its refresh coordinator; linked reviews disambiguate the provider resolver's null-to-GitHub default.
-  const hasNonGitHubLinkedReview =
-    activeWorktree?.linkedGitLabMR != null ||
-    activeWorktree?.linkedBitbucketPR != null ||
-    activeWorktree?.linkedAzureDevOpsPR != null ||
-    activeWorktree?.linkedGiteaPR != null
+  const hasNonGitHubLinkedReview = false
   const isGitHubReviewContext = hostedReviewCreation
     ? hostedReviewCreation.provider === 'github'
     : !hasNonGitHubLinkedReview
@@ -344,5 +329,4 @@ export function useChecksPanelReviewState(model: ChecksPanelReviewStateInput) {
     createComposerOpen
   }
 }
-
 export type ChecksPanelReviewState = ReturnType<typeof useChecksPanelReviewState>

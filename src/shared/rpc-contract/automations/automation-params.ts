@@ -78,28 +78,11 @@ export const TaskProviderIdentity = z
       .passthrough(),
     z
       .object({
-        provider: z.literal('gitlab'),
-        projectId: z.string().nullable().optional(),
-        namespace: z.string().nullable().optional(),
-        project: z.string().nullable().optional(),
-        webUrl: z.string().nullable().optional()
-      })
-      .passthrough(),
-    z
-      .object({
         provider: z.literal('linear'),
         workspaceId: z.string().nullable().optional(),
         workspaceName: z.string().nullable().optional(),
         teamId: z.string().nullable().optional(),
         teamKey: z.string().nullable().optional()
-      })
-      .passthrough(),
-    z
-      .object({
-        provider: z.literal('jira'),
-        siteId: z.string().nullable().optional(),
-        siteUrl: z.string().nullable().optional(),
-        projectKey: z.string().nullable().optional()
       })
       .passthrough()
   ])
@@ -109,7 +92,7 @@ export const TaskProviderIdentity = z
 export const TaskSourceContext = z
   .object({
     kind: z.literal('task-source'),
-    provider: z.enum(['github', 'gitlab', 'linear', 'jira']),
+    provider: z.enum(['github', 'linear']),
     projectId: requiredString('Missing source project id'),
     hostId: ExecutionHostId,
     projectHostSetupId: OptionalNullablePlainString,

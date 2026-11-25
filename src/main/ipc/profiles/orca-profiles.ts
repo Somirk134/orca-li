@@ -5,22 +5,13 @@ import { quitProcess } from '../../startup/quit/process-quit-request'
 import type {
   CreateLocalOrcaProfileArgs,
   CreateLocalOrcaProfileResult,
-  CreateCloudLinkedOrcaProfileArgs,
-  CreateCloudLinkedOrcaProfileResult,
   FindOrcaProfileProjectsByPathArgs,
   FindOrcaProfileProjectsByPathResult,
   OrcaProfileListResult,
-  RefreshCurrentOrcaProfileAuthResult,
   SwitchOrcaProfileArgs,
   SwitchOrcaProfileResult,
   TransferOrcaProfileProjectArgs,
-  TransferOrcaProfileProjectResult,
-  ConnectCurrentOrcaProfileResult,
-  OrcaProfileAuthStatus,
-  OrcaCloudSignInProgress,
-  SelectOrcaProfileOrgArgs,
-  SelectOrcaProfileOrgResult,
-  SignOutCurrentOrcaProfileResult
+  TransferOrcaProfileProjectResult
 } from '../../../shared/orca-profiles/orca-profiles'
 import {
   createLocalOrcaProfile,
@@ -38,23 +29,6 @@ import {
   flushActiveProfileBeforeRelaunch
 } from '../../orca-profiles/storage/profile-persistence-deadline'
 import { normalizeExecutionHostId } from '../../../shared/execution-host/execution-host'
-import type { OrcaAccountService } from '../../orca-profiles/orca-account-service'
-import { registerOrcaProfileOrgMemberHandlers } from './orca-profile-org-members-handlers'
-import {
-  isOrcaCloudConsoleSection,
-  type OrcaCloudConsoleOpenResult
-} from '../../../shared/orca-cloud-console'
-import { onOrcaCloudSessionInvalidated } from '../../orca-profiles/cloud-session/profile-cloud-session-invalidation'
-import {
-  broadcastOrcaProfileAuthStatusChanged,
-  broadcastOrcaProfileSignInProgressChanged,
-  broadcastTeamPolicyChanges
-} from './orca-profile-auth-status-broadcast'
-import {
-  cancelOrcaCloudSignIn,
-  getOrcaCloudSignInProgress,
-  onOrcaCloudSignInProgressChanged
-} from '../../orca-profiles/cloud-auth/profile-cloud-sign-in-progress'
 import { profileIdFromArgs } from './orca-profile-id-arg'
 import { transferProjectArgsFromUnknown } from './orca-profile-project-transfer-args'
 
@@ -93,30 +67,6 @@ function findProjectsByPathArgsFromUnknown(args: unknown): FindOrcaProfileProjec
   }
 }
 
-function orgIdFromUnknown(args: unknown): string {
-  if (!args || typeof args !== 'object') {
-    throw new Error('invalid_orca_profile_org_selection')
-  }
-  const orgId = (args as SelectOrcaProfileOrgArgs).orgId?.trim()
-  if (!orgId) {
-    throw new Error('invalid_orca_profile_org_selection')
-  }
-  return orgId
-}
-
-function createCloudLinkedProfileArgsFromUnknown(args: unknown): CreateCloudLinkedOrcaProfileArgs {
-  if (!args || typeof args !== 'object') {
-    return {}
-  }
-  const candidate = args as CreateCloudLinkedOrcaProfileArgs
-  const orgId = typeof candidate.orgId === 'string' ? candidate.orgId.trim() : undefined
-  const name = typeof candidate.name === 'string' ? candidate.name.trim() : undefined
-  return {
-    ...(orgId ? { orgId } : {}),
-    ...(name ? { name } : {})
-  }
-}
-
 async function runBeforeProfileRelaunch(
   onBeforeRelaunch?: () => void | Promise<void>
 ): Promise<void> {
@@ -145,22 +95,12 @@ function scheduleProfileRelaunch(reason: ProfileRelaunchReason, sender: WebConte
 
 export function registerOrcaProfileHandlers(
   store: Store,
-  orcaAccount: OrcaAccountService,
   options: RegisterOrcaProfileHandlersOptions = {}
 ): void {
   ipcMain.handle('orcaProfiles:list', (): OrcaProfileListResult => ({
     ...getOrcaProfileListState(),
     multiProfileUi: isMultiProfileUiEnabled()
   }))
-
-  ipcMain.handle('orcaProfiles:authStatus', (): OrcaProfileAuthStatus =>
-    orcaAccount.getAuthStatus()
-  )
-
-  // Push background invalidation; re-entering onAuthMutation would loop into the relay coordinator that just failed.
-  onOrcaCloudSessionInvalidated(broadcastOrcaProfileAuthStatusChanged)
-  broadcastTeamPolicyChanges()
-  onOrcaCloudSignInProgressChanged(broadcastOrcaProfileSignInProgressChanged)
 
   ipcMain.handle(
     'orcaProfiles:createLocal',
@@ -246,55 +186,4 @@ export function registerOrcaProfileHandlers(
         getProfileUserDataPath()
       )
   )
-
-  ipcMain.handle('orcaProfiles:connectCurrent', (): Promise<ConnectCurrentOrcaProfileResult> =>
-    orcaAccount.connect()
-  )
-
-  ipcMain.handle('orcaProfiles:signInProgress', (): OrcaCloudSignInProgress | null =>
-    getOrcaCloudSignInProgress()
-  )
-
-  ipcMain.handle('orcaProfiles:cancelSignIn', (): void => cancelOrcaCloudSignIn())
-
-  ipcMain.handle(
-    'orcaProfiles:createCloudLinked',
-    async (
-      _event,
-      rawArgs?: CreateCloudLinkedOrcaProfileArgs
-    ): Promise<CreateCloudLinkedOrcaProfileResult> =>
-      orcaAccount.createCloudLinked(createCloudLinkedProfileArgsFromUnknown(rawArgs), (profileId) =>
-        initializeNewOrcaProfileState(profileId)
-      )
-  )
-
-  ipcMain.handle('orcaProfiles:refreshAuth', (): Promise<RefreshCurrentOrcaProfileAuthResult> =>
-    orcaAccount.refreshAuth()
-  )
-
-  ipcMain.handle('orcaProfiles:signOutCurrent', (): Promise<SignOutCurrentOrcaProfileResult> =>
-    orcaAccount.signOut()
-  )
-
-  ipcMain.handle(
-    'orcaProfiles:selectOrg',
-    async (_event, rawArgs: SelectOrcaProfileOrgArgs): Promise<SelectOrcaProfileOrgResult> =>
-      orcaAccount.selectOrg(orgIdFromUnknown(rawArgs))
-  )
-
-  ipcMain.handle(
-    'orcaProfiles:openCloudConsole',
-    async (_event, rawArgs: unknown): Promise<OrcaCloudConsoleOpenResult> => {
-      const section =
-        typeof rawArgs === 'object' && rawArgs !== null && 'section' in rawArgs
-          ? rawArgs.section
-          : undefined
-      if (!isOrcaCloudConsoleSection(section)) {
-        return { status: 'failed', error: 'invalid_orca_cloud_console_section' }
-      }
-      return orcaAccount.openConsole(section)
-    }
-  )
-
-  registerOrcaProfileOrgMemberHandlers()
 }

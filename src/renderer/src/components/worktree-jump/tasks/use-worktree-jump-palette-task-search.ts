@@ -47,7 +47,6 @@ export function useWorktreeJumpPaletteTaskSearch({
   const t = useTranslate()
   const connectionScope = useAppStore(
     useShallow((state) => ({
-      jira: state.jiraConnectionRevisions,
       linear: state.linearStatus,
       linearContext: state.linearStatusContextKey
     }))
@@ -123,11 +122,7 @@ export function useWorktreeJumpPaletteTaskSearch({
     }, TASK_SEARCH_DEBOUNCE_MS + 200)
     const debounce = setTimeout(() => {
       // Account sources go first so many repositories cannot hold their results behind a long queue.
-      requests.sort(
-        (a, b) =>
-          Number(a.provider === 'github' || a.provider === 'gitlab') -
-          Number(b.provider === 'github' || b.provider === 'gitlab')
-      )
+      requests.sort((a, b) => Number(a.provider === 'github') - Number(b.provider === 'github'))
       void forEachWithConcurrency(requests, 4, async (request) => {
         if (controller.signal.aborted) {
           return

@@ -3,10 +3,12 @@ import type { QuickSubmitOptions } from './quick-creation-request'
 import type { GitPushTarget } from '../../../../../shared/worktree/types'
 import type { SetupDecision } from '../../../../../shared/worktree/create-types'
 import type { WorkspaceIntentName } from '../../../../../shared/workspace/naming/workspace-name'
-import type { LinkedWorkItemSummary } from '@/lib/workspace/creation/new-workspace'
 import type { WorktreeCreationRequest } from '@/lib/workspace/creation/pending-worktree-creation'
 import type { ComposerCreateHandoff } from '@/lib/workspace/creation/composer-create-handoff'
-import type { PendingSmartGitHubSubmitResolution } from '../linked-work-items/source-selection-decisions'
+import type {
+  ActiveLinkedWorkItemSummary,
+  PendingSmartGitHubSubmitResolution
+} from '../linked-work-items/source-selection-decisions'
 
 type SmartCreateNames = {
   workspaceName: string
@@ -14,7 +16,7 @@ type SmartCreateNames = {
 }
 
 export type QuickSubmitSource = {
-  submitLinkedWorkItem: LinkedWorkItemSummary | null
+  submitLinkedWorkItem: ActiveLinkedWorkItemSummary | null
   agent: TuiAgent | null
   submitLinkedIssueNumber: number | null
   submitLinkedPR: number | null

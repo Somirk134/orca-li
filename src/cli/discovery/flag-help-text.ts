@@ -46,10 +46,6 @@ export const FLAG_HELP_TEXT: Record<string, string> = {
   'spec-file': '--spec-file <path|->  Read the spec from a file or stdin',
   id: '--id <id>             Identifier for a target item or permission',
   issue: '--issue <number|null>  Linked GitHub issue number',
-  'gitlab-issue':
-    '--gitlab-issue <number|url|null> Linked GitLab issue number or URL; null clears on set',
-  'gitlab-mr':
-    '--gitlab-mr <number|url|null> Linked GitLab merge request number or URL; null clears on set',
   'linear-issue':
     '--linear-issue <id|url|null> Linked Linear issue identifier or URL; null clears on set',
   json: '--json                 Emit machine-readable JSON',

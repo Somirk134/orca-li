@@ -107,39 +107,6 @@
   "auto.components.GitHubItemDialog.fedc09eeb9": {
     "ko": "리뷰어 요청 취소 {{value0}}"
   },
-  "auto.components.GitLabItemDialog.00d0d25825": {
-    "ko": "파일, 줄, 댓글이 필요합니다."
-  },
-  "auto.components.GitLabItemDialog.1b19cdc510": {
-    "ko": "리뷰어 삭제 {{value0}}"
-  },
-  "auto.components.GitLabItemDialog.4168eb2c51": {
-    "ko": "해결"
-  },
-  "auto.components.GitLabItemDialog.7a7204417f": {
-    "ko": "줄"
-  },
-  "auto.components.GitLabItemDialog.865ea2703e": {
-    "ko": "MR !{{value0}}을(를) 다시 열었습니다."
-  },
-  "auto.components.GitLabItemDialog.9b11cd233f": {
-    "ko": "MR !{{value0}}을(를) 닫았습니다."
-  },
-  "auto.components.GitLabItemDialog.9bfb4a24d7": {
-    "ko": "작성자"
-  },
-  "auto.components.GitLabItemDialog.a7eb4f4916": {
-    "ko": "이전 경로: "
-  },
-  "auto.components.GitLabItemDialog.f11e3e7675": {
-    "ko": "이 MR에 실행된 파이프라인이 없습니다."
-  },
-  "auto.components.GitLabItemDialog.ffdd9a78e1": {
-    "ko": "인라인 댓글에는 MR diff 참조를 사용할 수 없습니다."
-  },
-  "auto.components.JiraIssueWorkspace.666cfdd835": {
-    "ko": "알 수 없음"
-  },
   "auto.components.LinearIssueMarkdownDescriptionEditor.28fd951b83": {
     "ko": "취소선"
   },
@@ -320,12 +287,6 @@
   "auto.components.ShortcutKeyCombo.07eb4985a1": {
     "ko": "{{value0}} 두 번 누르기"
   },
-  "auto.components.TaskPage.0c11ca0b6d": {
-    "ko": "새 Jira 이슈"
-  },
-  "auto.components.TaskPage.1301d376f1": {
-    "ko": "할당됨"
-  },
   "auto.components.TaskPage.297a805b64": {
     "ko": "이전"
   },
@@ -346,9 +307,6 @@
   },
   "auto.components.TaskPage.3feb524d42": {
     "ko": "새 Linear 이슈"
-  },
-  "auto.components.TaskPage.4b6e40e42c": {
-    "ko": "열린 항목 모두"
   },
   "auto.components.TaskPage.524f095d55": {
     "ko": "리뷰 필요"
@@ -389,17 +347,11 @@
   "auto.components.TaskPage.995dd6af9b": {
     "ko": "PR 체크 열기"
   },
-  "auto.components.TaskPage.9cd11ba218": {
-    "ko": "Jira"
-  },
   "auto.components.TaskPage.9f2b4c03a6": {
     "ko": "등록 위치: "
   },
   "auto.components.TaskPage.a04fe7ba73": {
     "ko": "공개 범위"
-  },
-  "auto.components.TaskPage.a0544fb653": {
-    "ko": "MR !{{value0}}"
   },
   "auto.components.TaskPage.afc68824ff": {
     "ko": "상태를 찾을 수 없습니다."
@@ -424,9 +376,6 @@
   },
   "auto.components.TaskPage.d747aed72f": {
     "ko": "보드"
-  },
-  "auto.components.TaskPage.e224d76876": {
-    "ko": "MR"
   },
   "auto.components.TaskPage.e65757a338": {
     "ko": "페이지네이션"
@@ -792,7 +741,7 @@
     "ko": "AI 작업을 실행하기 전에 저장소를 선택하세요."
   },
   "auto.components.editor.check.run.details.fix.with.ai.7c3e1b5d42": {
-    "ko": "AI 수정을 실행하기 전에 PR 또는 MR을 여세요."
+    "ko": "AI 수정을 실행하기 전에 PR을 여세요."
   },
   "auto.components.editor.check.run.details.fix.with.ai.9b2f6d4a81": {
     "ko": "이 체크는 실패 상태가 아닙니다."
@@ -1085,35 +1034,11 @@
   "auto.components.gitlab.gitlab.rate.limit.display.3e2c982cfa": {
     "ko": "남음, 재설정까지"
   },
-  "auto.components.gitlab.gitlab.rate.limit.display.budget_scope_prefix": {
-    "ko": "예산 범위"
-  },
   "auto.components.gitlab.gitlab.rate.limit.display.ea8ad0bae8": {
     "ko": "/"
   },
-  "auto.components.jira.connect.dialog.2849ddb295": {
-    "ko": "Atlassian 이메일"
-  },
-  "auto.components.jira.connect.dialog.3d81bf3ab3": {
-    "ko": "API 토큰"
-  },
-  "auto.components.jira.connect.dialog.4a2ab52781": {
-    "ko": "확인 중…"
-  },
-  "auto.components.jira.connect.dialog.7b3967c12f": {
-    "ko": "Atlassian API 토큰"
-  },
   "auto.components.jira.connect.dialog.8090504a3e": {
     "ko": "다음에서 토큰 생성:"
-  },
-  "auto.components.jira.connect.dialog.8388bdea2b": {
-    "ko": "Jira 사이트 연결"
-  },
-  "auto.components.jira.connect.dialog.d785c42b8b": {
-    "ko": "Jira Cloud 사이트 URL, Atlassian 이메일, API 토큰을 사용해 이슈를 탐색합니다."
-  },
-  "auto.components.jira.connect.dialog.e176f9d0c5": {
-    "ko": "Jira Cloud 사이트 URL"
   },
   "auto.components.jira.connect.dialog.fdd26d81cc": {
     "ko": "Atlassian 계정 설정"
@@ -1445,12 +1370,6 @@
   "auto.components.right.sidebar.checks.panel.content.ee07b33924": {
     "ko": "알 수 없음"
   },
-  "auto.components.right.sidebar.gitlab.mr.merge.state.49ac4fec10": {
-    "ko": "검사 실패"
-  },
-  "auto.components.right.sidebar.gitlab.mr.merge.state.bf628700f6": {
-    "ko": "파이프라인이 성공해야 합니다"
-  },
   "auto.components.right.sidebar.index.8bc2bbc3a0": {
     "ko": "탐색기"
   },
@@ -1661,9 +1580,6 @@
   "auto.components.settings.DefaultWindowsProjectRuntimeSetting.wslUnavailable": {
     "ko": "WSL을 사용할 수 없습니다. WSL을 상속하는 프로젝트는 복구가 필요합니다."
   },
-  "auto.components.settings.DevToolsPane.orcaCloudDescription": {
-    "ko": "자사 클라우드 로그인의 개발자 전용 미리보기. 프로덕션에서는 숨겨집니다. 개발 환경에서는 ORCA_CLOUD_API_URL과 ORCA_CLOUD_CLIENT_ID가 설정되면 사이드바 계정 전환기에도 표시됩니다."
-  },
   "auto.components.settings.DeveloperPermissionsPane.16381e040a": {
     "ko": "마이크"
   },
@@ -1699,12 +1615,6 @@
   },
   "auto.components.settings.GeneralPane.projectRuntimeDescription": {
     "ko": "별도로 재정의하지 않은 로컬 Windows 프로젝트의 기본 런타임입니다."
-  },
-  "auto.components.settings.GeneralSupportSection.6922c1fa2b": {
-    "ko": "GitHub에서 Orca 스타 누르기"
-  },
-  "auto.components.settings.GeneralSupportSection.964acc6bb4": {
-    "ko": "스타"
   },
   "auto.components.settings.GeneralWorkspaceSettingsSection.5567191a6e": {
     "ko": "찾아보기"
@@ -2029,9 +1939,6 @@
   },
   "auto.components.settings.SshTargetForm.f42d844544": {
     "ko": "예: cloudflared access ssh --hostname %h"
-  },
-  "auto.components.settings.TasksPane.6b23a34f6d": {
-    "ko": "Jira"
   },
   "auto.components.settings.TerminalAppearanceSection.52854a5608": {
     "ko": "블록"
@@ -2384,12 +2291,6 @@
   "auto.components.settings.cli.source.control.integration.cards.2e44dda68a": {
     "ko": "GitHub CLI가 설치되어 있지만 인증되지 않았습니다. 터미널에서 다음 명령을 실행하세요."
   },
-  "auto.components.settings.cli.source.control.integration.cards.4be0616873": {
-    "ko": "GitLab CLI가 설치되어 있지만 인증되지 않았습니다. 터미널에서 다음 명령을 실행하세요."
-  },
-  "auto.components.settings.cli.source.control.integration.cards.54a640af7a": {
-    "ko": "GitLab CLI 설치"
-  },
   "auto.components.settings.cli.source.control.integration.cards.6f30fc4216": {
     "ko": "이 런타임에서는 아직 GitHub CLI 상태를 사용할 수 없습니다."
   },
@@ -2401,9 +2302,6 @@
   },
   "auto.components.settings.cli.source.control.integration.cards.account_scope_prefix": {
     "ko": "계정 범위"
-  },
-  "auto.components.settings.cli.source.control.integration.cards.faddeb763d": {
-    "ko": "이 런타임에서는 아직 GitLab CLI 상태를 사용할 수 없습니다."
   },
   "auto.components.settings.commit.message.ai.search.37c65bbb44": {
     "ko": "수정"
@@ -2468,23 +2366,11 @@
   "auto.components.settings.experimental.search.268e99d957": {
     "ko": "강조 표시"
   },
-  "auto.components.settings.experimental.search.65df471ab2": {
-    "ko": "애니메이션"
-  },
   "auto.components.settings.experimental.search.7695fd30e9": {
     "ko": "알림"
   },
   "auto.components.settings.experimental.search.7b79081695": {
     "ko": "읽지 않음"
-  },
-  "auto.components.settings.experimental.search.9af7a518db": {
-    "ko": "캐릭터"
-  },
-  "auto.components.settings.experimental.search.9f5609bfb8": {
-    "ko": "오버레이"
-  },
-  "auto.components.settings.experimental.search.b54cea709b": {
-    "ko": "사이드킥"
   },
   "auto.components.settings.experimental.search.edc49480a1": {
     "ko": "패널"
@@ -2507,9 +2393,6 @@
   "auto.components.settings.general.search.2f42852568": {
     "ko": "트리"
   },
-  "auto.components.settings.general.search.36a72f0d9e": {
-    "ko": "GitHub에서 Orca에 스타 주기"
-  },
   "auto.components.settings.general.search.3a73054565": {
     "ko": "우회"
   },
@@ -2531,9 +2414,6 @@
   "auto.components.settings.general.search.93f6ec5e70": {
     "ko": "디렉터리"
   },
-  "auto.components.settings.general.search.bdfb6dc21b": {
-    "ko": "좋아요"
-  },
   "auto.components.settings.general.search.c56cb6f1c2": {
     "ko": "네트워크"
   },
@@ -2545,9 +2425,6 @@
   },
   "auto.components.settings.general.search.e1ee631696": {
     "ko": "편집기"
-  },
-  "auto.components.settings.general.search.e4fb4516d0": {
-    "ko": "스타"
   },
   "auto.components.settings.general.search.ebf8f056b5": {
     "ko": "zed"
@@ -2582,18 +2459,6 @@
   "auto.components.settings.input.search.c4440c3986": {
     "ko": "붙여넣기"
   },
-  "auto.components.settings.integrations.search.03a7b275be": {
-    "ko": "ADO"
-  },
-  "auto.components.settings.integrations.search.129fc59aa8": {
-    "ko": "Gitea"
-  },
-  "auto.components.settings.integrations.search.20540996ef": {
-    "ko": "자격 증명"
-  },
-  "auto.components.settings.integrations.search.581844769a": {
-    "ko": "MR"
-  },
   "auto.components.settings.integrations.search.617603509b": {
     "ko": "Jira 연동"
   },
@@ -2609,9 +2474,6 @@
   "auto.components.settings.integrations.search.b027b4b318": {
     "ko": "Linear 연동"
   },
-  "auto.components.settings.integrations.search.b40cbe5de4": {
-    "ko": "glab"
-  },
   "auto.components.settings.integrations.search.b50b71ef9d": {
     "ko": "GitLab 연동"
   },
@@ -2620,9 +2482,6 @@
   },
   "auto.components.settings.integrations.search.c450244ad7": {
     "ko": "연동"
-  },
-  "auto.components.settings.integrations.search.e1263dd748": {
-    "ko": "Jira"
   },
   "auto.components.settings.integrations.search.f16e41cc72": {
     "ko": "GitHub 연동"
@@ -2801,26 +2660,11 @@
   "auto.components.settings.task.tracker.integration.cards.3e7c10d286": {
     "ko": "테스트 중..."
   },
-  "auto.components.settings.task.tracker.integration.cards.60996beda6": {
-    "ko": "Jira 사이트 추가"
-  },
   "auto.components.settings.task.tracker.integration.cards.6224fe9d34": {
     "ko": "연결된 각 Linear 워크스페이스에는 활성 런타임에 저장되는 키가 하나씩 있습니다. 전체 액세스 키는 키 소유자가 접근할 수 있는 모든 팀에 적용될 수 있으며, 제한된 키는 언제든 교체할 수 있습니다."
   },
   "auto.components.settings.task.tracker.integration.cards.622c224082": {
     "ko": "워크스페이스 액세스 추가"
-  },
-  "auto.components.settings.task.tracker.integration.cards.7ca5ffffdb": {
-    "ko": "Jira Cloud 이슈를 탐색하고 생성하며, 이슈에서 작업을 시작합니다."
-  },
-  "auto.components.settings.task.tracker.integration.cards.8b2408a8e5": {
-    "ko": "이 런타임에 Jira가 연결되어 있습니다. 연결된 사이트 목록이 오래된 것 같으면 다시 확인하세요."
-  },
-  "auto.components.settings.task.tracker.integration.cards.8c20e76308": {
-    "ko": "연결된 각 Jira 사이트에는 활성 런타임이 저장한 토큰이 하나씩 있습니다."
-  },
-  "auto.components.settings.task.tracker.integration.cards.a1093a06c7": {
-    "ko": "설정 작업을 표시하기 전에 Jira 액세스를 확인하는 중입니다."
   },
   "auto.components.settings.task.tracker.integration.cards.a2c0015fb8": {
     "ko": "확인됨"
@@ -2836,9 +2680,6 @@
   },
   "auto.components.settings.task.tracker.integration.cards.dd3529015d": {
     "ko": "{{value0}} 연결 해제"
-  },
-  "auto.components.settings.task.tracker.integration.cards.e2ff968276": {
-    "ko": "Jira 연결"
   },
   "auto.components.settings.task.tracker.integration.cards.fe9231215b": {
     "ko": "설정 작업을 표시하기 전에 Linear 액세스를 확인하는 중입니다."
@@ -3061,72 +2902,6 @@
   },
   "auto.components.settings.terminal.windows.search.fcfa53920b": {
     "ko": "붙여넣기"
-  },
-  "auto.components.settings.token.source.control.integration.cards.05863d2599": {
-    "ko": "Gitea REST API를 통한 PR 및 커밋 상태입니다."
-  },
-  "auto.components.settings.token.source.control.integration.cards.0613928cb3": {
-    "ko": "이 런타임에서는 아직 Gitea 상태를 사용할 수 없습니다."
-  },
-  "auto.components.settings.token.source.control.integration.cards.087feb92f1": {
-    "ko": ","
-  },
-  "auto.components.settings.token.source.control.integration.cards.0b5242f8a2": {
-    "ko": "{{value0}} · PR 및 커밋 상태"
-  },
-  "auto.components.settings.token.source.control.integration.cards.0eb50d5593": {
-    "ko": "Azure DevOps REST API 토큰을 통한 PR 및 빌드 상태입니다."
-  },
-  "auto.components.settings.token.source.control.integration.cards.0fa5629dad": {
-    "ko": "PR 및 빌드 상태"
-  },
-  "auto.components.settings.token.source.control.integration.cards.19fb419c12": {
-    "ko": "Gitea 자격 증명이 구성되어 있지만 인증할 수 없습니다. 토큰, API 기본 URL, 저장소 권한을 확인하고, 환경 변수가 변경되었다면 Orca를 다시 시작하세요."
-  },
-  "auto.components.settings.token.source.control.integration.cards.1a9475dace": {
-    "ko": "자세히 알아보기"
-  },
-  "auto.components.settings.token.source.control.integration.cards.24ac1c69dc": {
-    "ko": "이 런타임에서는 아직 Bitbucket 상태를 사용할 수 없습니다."
-  },
-  "auto.components.settings.token.source.control.integration.cards.40f678df73": {
-    "ko": "Azure DevOps 자격 증명이 구성되어 있지만 인증할 수 없습니다. 토큰, API 기본 URL, 저장소 권한을 확인하고, 환경 변수가 변경되었다면 Orca를 다시 시작하세요."
-  },
-  "auto.components.settings.token.source.control.integration.cards.52f75876be": {
-    "ko": "감지된 저장소의 PR 및 커밋 상태"
-  },
-  "auto.components.settings.token.source.control.integration.cards.54636c65d4": {
-    "ko": "감지된 Azure Repos의 PR 및 빌드 상태"
-  },
-  "auto.components.settings.token.source.control.integration.cards.60708f23da": {
-    "ko": "환경 변수를 설정하세요."
-  },
-  "auto.components.settings.token.source.control.integration.cards.6154b02093": {
-    "ko": "Bitbucket 자격 증명이 구성되어 있지만 인증할 수 없습니다. 토큰과 저장소 권한을 확인하고, 환경 변수가 변경되었다면 Orca를 다시 시작하세요."
-  },
-  "auto.components.settings.token.source.control.integration.cards.6da9dfa5de": {
-    "ko": "환경 변수를 설정하고, Orca가 원격에서 API URL을 추론할 수 없는 경우에만"
-  },
-  "auto.components.settings.token.source.control.integration.cards.793a06e899": {
-    "ko": "다시 확인"
-  },
-  "auto.components.settings.token.source.control.integration.cards.7bbc9c64f0": {
-    "ko": "다음 환경 변수 중 하나를 설정하세요:"
-  },
-  "auto.components.settings.token.source.control.integration.cards.7bd345e3f6": {
-    "ko": "환경 변수를 설정하세요."
-  },
-  "auto.components.settings.token.source.control.integration.cards.b8a10b07c1": {
-    "ko": ". Orca가 Git 원격에서 API 기본 URL을 추론할 수 없는 경우에만"
-  },
-  "auto.components.settings.token.source.control.integration.cards.ea204f5e03": {
-    "ko": "{{value0}} · PR 및 빌드 상태"
-  },
-  "auto.components.settings.token.source.control.integration.cards.f3f47dc7de": {
-    "ko": "이 런타임에서는 아직 Azure DevOps 상태를 사용할 수 없습니다."
-  },
-  "auto.components.settings.token.source.control.integration.cards.fcbe0469fd": {
-    "ko": "공개 저장소는 Git 원격에서 감지됩니다. 비공개 저장소에는"
   },
   "auto.components.settings.useWarpThemeImport.import_failed": {
     "ko": "테마를 가져오지 못했습니다."
@@ -3470,30 +3245,6 @@
   "auto.components.source.control.SourceControlActionVariableChips.4bf6d88039": {
     "ko": "(비어 있음)"
   },
-  "auto.components.star.nag.StarNagToastHost.body": {
-    "ko": "Orca가 마음에 드신다면 GitHub 별표가 다른 개발자가 Orca를 발견하는 데 도움이 됩니다."
-  },
-  "auto.components.star.nag.StarNagToastHost.githubOpened": {
-    "ko": "GitHub 열림"
-  },
-  "auto.components.star.nag.StarNagToastHost.onboardingCompleted": {
-    "ko": "온보딩 완료!"
-  },
-  "auto.components.star.nag.StarNagToastHost.openGithub": {
-    "ko": "GitHub 열기"
-  },
-  "auto.components.star.nag.StarNagToastHost.opening": {
-    "ko": "여는 중…"
-  },
-  "auto.components.star.nag.StarNagToastHost.starOnGithub": {
-    "ko": "GitHub에서 별표 누르기"
-  },
-  "auto.components.star.nag.StarNagToastHost.starredThanks": {
-    "ko": "별표를 눌러주셔서 감사합니다!"
-  },
-  "auto.components.star.nag.StarNagToastHost.starring": {
-    "ko": "별표 누르는 중…"
-  },
   "auto.components.stats.ClaudeUsagePane.cfe2282ffa": {
     "ko": "알 수 없음"
   },
@@ -3755,21 +3506,6 @@
   "auto.components.taskPageEmptyState.changeQueryDescription": {
     "ko": "쿼리를 변경하거나 지우세요."
   },
-  "auto.components.taskPageEmptyState.noGitLabIssuesTitle": {
-    "ko": "GitLab 이슈 없음"
-  },
-  "auto.components.taskPageEmptyState.noGitLabMrsDescription": {
-    "ko": "이 필터와 일치하는 GitLab MR이 없습니다."
-  },
-  "auto.components.taskPageEmptyState.noGitLabMrsTitle": {
-    "ko": "GitLab MR 없음"
-  },
-  "auto.components.taskPageEmptyState.noGitLabWorkDescription": {
-    "ko": "이 필터와 일치하는 GitLab 작업이 없습니다."
-  },
-  "auto.components.taskPageEmptyState.noGitLabWorkTitle": {
-    "ko": "GitLab 작업 없음"
-  },
   "auto.components.taskPageEmptyState.noMatchingGitHubWorkTitle": {
     "ko": "일치하는 GitHub 작업 없음"
   },
@@ -3827,9 +3563,6 @@
   "auto.hooks.useSettingsNavigationMetadata.31e57d1c70": {
     "ko": "SSH를 통해 기존 머신의 파일, 터미널, Git, 워크스페이스를 사용합니다."
   },
-  "auto.hooks.useSettingsNavigationMetadata.40d80bad8a": {
-    "ko": "베타"
-  },
   "auto.hooks.useSettingsNavigationMetadata.7682607591": {
     "ko": "에이전트 및 터미널 이벤트에 대한 네이티브 데스크톱 알림입니다."
   },
@@ -3862,9 +3595,6 @@
   },
   "auto.store.slices.editor.checkRunDetailsUnavailable": {
     "ko": "이 체크에 사용할 수 있는 세부 정보가 없습니다."
-  },
-  "auto.store.slices.jira.856083302c": {
-    "ko": "더 새로운 요청이 있어 Jira 연결 요청을 건너뛰었습니다."
   },
   "auto.store.slices.repos.e649269645": {
     "ko": "선택한 호스트에 경로를 입력하려면 프로젝트 추가를 사용하세요."
@@ -4883,38 +4613,8 @@
   "auto.components.settings.BrowserTerminalLinkActionsSetting.leaveToTerminalLabel": {
     "ko": "터미널에 맡기기"
   },
-  "auto.components.settings.shareSkills.description": {
-    "ko": "공개 목록에 표시되지 않는 링크로 스킬을 공유하세요. 링크가 있는 사람은 누구나 설치할 수 있습니다."
-  },
-  "auto.components.settings.shareSkills.allowAgentPublishing": {
-    "ko": "에이전트와 Orca CLI의 스킬 링크 게시 허용"
-  },
-  "auto.components.settings.shareSkills.allowAgentPublishingDescription": {
-    "ko": "설치된 스킬 중 명령어에 이름을 명시한 스킬을 게시하도록 허용합니다. 스킬 폴더에는 스크립트, 설정 또는 비밀정보가 포함될 수 있으므로 기본적으로 꺼져 있습니다."
-  },
-  "auto.components.settings.shareSkills.selectTitle": {
-    "ko": "스킬을 하나 이상 선택하세요."
-  },
-  "auto.components.settings.shareSkills.copyTitle": {
-    "ko": "공개 목록에 표시되지 않는 링크 복사"
-  },
-  "auto.components.settings.shareSkills.copyDescription": {
-    "ko": "링크가 있는 사람은 누구나 로그인하지 않고 전체 또는 선택한 스킬을 살펴보고 설치할 수 있습니다."
-  },
-  "auto.components.settings.shareSkills.signInTitle": {
-    "ko": "스킬을 공유하려면 로그인하세요."
-  },
-  "auto.components.settings.shareSkills.howToTitle": {
-    "ko": "스킬 공유 방법"
-  },
   "auto.components.settings.shareSkills.openSkills": {
     "ko": "스킬 열기"
-  },
-  "auto.components.settings.shareSkills.searchDescription": {
-    "ko": "공개 목록에 표시되지 않는 링크로 스킬을 공유하세요. 링크가 있는 사람은 누구나 설치할 수 있습니다."
-  },
-  "auto.components.settings.shareSkills.showButton": {
-    "ko": "스킬 버튼 표시"
   },
   "auto.components.settings.shareSkills.manageInSkills": {
     "ko": "스킬에서 관리"
@@ -5033,9 +4733,6 @@
   "auto.components.settings.cli.source.control.integration.cards.d5b3be8ecd": {
     "ko": "다시 확인"
   },
-  "auto.components.settings.cli.source.control.integration.cards.1f2b347bd3": {
-    "ko": "MR, 이슈, 할 일, 파이프라인을 지원하는"
-  },
   "auto.components.settings.cli.source.control.integration.cards.statusUnavailable": {
     "ko": "사용할 수 없음"
   },
@@ -5045,9 +4742,6 @@
   "auto.components.settings.linear.agent.skill.search.orcaLinear": {
     "ko": "orca-linear"
   },
-  "auto.components.settings.bitbucket.integration.card.accountUnknown": {
-    "ko": "Bitbucket Cloud"
-  },
   "auto.components.settings.UnsealedCredentialNotice.body": {
     "ko": "{{credential}}이(가) 암호화되지 않은 상태로 저장되어 있습니다. 이 시스템에는 Orca가 사용할 수 있는 OS 키링이 없습니다. 디스크나 디스크 백업을 읽을 수 있는 사람은 이 자격 증명도 읽을 수 있습니다. gnome-keyring 또는 kwallet을 설치하고 잠금 해제한 뒤 다시 저장해 암호화하세요."
   },
@@ -5056,15 +4750,6 @@
   },
   "auto.components.settings.artifacts.showButton": {
     "ko": "아티팩트 버튼 표시"
-  },
-  "auto.components.settings.artifacts.keywordPublish": {
-    "ko": "게시"
-  },
-  "auto.components.settings.artifacts.keywordPublic": {
-    "ko": "공개"
-  },
-  "auto.components.settings.artifacts.keywordPermission": {
-    "ko": "권한"
   },
   "auto.components.settings.OrchestrationPane.coordinatorApprovalsKeywordPermission": {
     "ko": "권한"
@@ -5098,9 +4783,6 @@
   },
   "auto.components.settings.PrivacyDiagnosticBundleControls.19ec5e29b3": {
     "ko": "최근 앱 활동과 오류를 민감 정보가 가려진 파일로 모아, 보내기 전에 검토할 수 있게 합니다. 보내기를 선택하기 전까지는 아무것도 업로드되지 않습니다."
-  },
-  "auto.components.settings.orcaAccount.keywordCloud": {
-    "ko": "클라우드"
   },
   "auto.components.skills.SkillFreshnessStatusPill.needsAttention": {
     "ko": "스킬 검토"
@@ -5207,12 +4889,6 @@
   "auto.components.settings.SshPane.syncedServerPlural": {
     "ko": "서버 {{count}}개를 동기화했습니다."
   },
-  "auto.components.settings.task.tracker.integration.cards.connectedSiteSingular": {
-    "ko": "사이트 {{count}}개 연결됨"
-  },
-  "auto.components.settings.task.tracker.integration.cards.connectedSitePlural": {
-    "ko": "사이트 {{count}}개 연결됨"
-  },
   "auto.components.settings.task.tracker.integration.cards.connectedWorkspaceSingular": {
     "ko": "워크스페이스 {{count}}개 연결됨"
   },
@@ -5258,9 +4934,6 @@
   "auto.components.right.sidebar.source.control.branch.line.total.chip.c8d5b21e07": {
     "ko": "소스 코드"
   },
-  "auto.components.artifacts.ArtifactListTableHeader.actions": {
-    "ko": "작업"
-  },
   "components.workspace.cleanup.browse.host": {
     "ko": "호스트"
   },
@@ -5281,9 +4954,6 @@
   },
   "rendererRecovery.quit": {
     "ko": "종료"
-  },
-  "auto.components.skills.install.rowNew": {
-    "ko": "새 스킬"
   },
   "auto.components.right.sidebar.FileExplorerRow.a06551beee": {
     "ko": "Enter"

@@ -1116,22 +1116,6 @@
       "info": "關於自動更新",
       "saveFailed": "無法儲存自動更新設定。"
     },
-    "cloudConsole": {
-      "manageInBrowser": "在瀏覽器中管理",
-      "openFailed": "無法開啟瀏覽器。請再試一次。",
-      "teamAdmin": {
-        "title": "團隊與管理員",
-        "description": "在瀏覽器中管理您的團隊。"
-      },
-      "signInFailed": "無法讓您登入主控台",
-      "signInFailedDetail": "瀏覽器仍已開啟該頁面。請在該處登入以繼續。"
-    },
-    "computerUse": {
-      "teamDisabled": "您的團隊已關閉電腦控制。"
-    },
-    "artifacts": {
-      "teamDisabled": "您的團隊已關閉成品分享。"
-    },
     "general": {
       "about": {
         "title": "關於",
@@ -1142,7 +1126,6 @@
       "1b4d825e0e": "更新延遲",
       "ab7e864374": "關於更新延遲",
       "ee1d96f74a": "略過這次延遲",
-      "teamManaged": "由您的團隊設定",
       "description": "新版本發行後，Orca 會等待所選天數再提供更新。",
       "none": "無",
       "availableSoon": "{{relative}}可更新",
@@ -1492,26 +1475,12 @@
           "66e3bd7ce6": "傳送至 {{value0}}",
           "53883b7bc3": "無法傳送至 {{value0}}"
         },
-        "jira": {
-          "856083302c": "Jira 連線已被新的請求取代。"
-        },
         "orca": {
           "profiles": {
             "612f7f6861": "建立設定檔失敗",
-            "319d7cf39b": "已建立雲端設定檔",
-            "d6e764e7db": "請重新連線此設定檔",
-            "f0c9e11a6d": "建立雲端設定檔失敗",
-            "8b8fa73174": "未設定 Orca Cloud 登入",
-            "33290e88ed": "連線設定檔失敗",
-            "9fcb07a796": "設定檔已連線",
-            "2f6c78a039": "重新整理設定檔身分驗證失敗",
-            "a37b5e6d37": "已登出 Orca",
-            "83600521e7": "登出失敗",
-            "76deec8f58": "切換組織失敗",
             "7d4bc516ee": "切換設定檔失敗",
             "f518e89aa5": "該專案已存在於那個設定檔中",
-            "f03ae7f27b": "轉移專案失敗",
-            "signInTimedOut": "登入逾時"
+            "f03ae7f27b": "轉移專案失敗"
           }
         },
         "runtime": {
@@ -2105,7 +2074,6 @@
         "folderWorkspaceCreateFailedTitle": "資料夾工作區建立失敗",
         "folderWorkspaceCreateFailedMessage": "無法建立資料夾工作區。請檢視上方錯誤詳情，然後重試。",
         "setupAgentStartupPolicySaveFailed": "儲存設定啟動行為失敗",
-        "5f3d2c8a1b": "解析 MR 基礎分支失敗",
         "dropPartiallyAttached_one": "{{count}} 項中有 {{failureCount}} 項無法附加。",
         "dropPartiallyAttached_other": "無法附加 {{count}} 項中的 {{failureCount}} 項。"
       },
@@ -2144,7 +2112,6 @@
         "d91ae31fbd": "macOS 權限",
         "31e57d1c70": "透過 SSH 使用已有機器處理檔案、終端機、Git 和工作區。",
         "94a5afe910": "SSH 主機",
-        "40d80bad8a": "Beta",
         "de0c2907a1": "遠端 Orca 伺服器",
         "b351014180": "Orca 統計、Claude／Codex／OpenCode／Muse Token 分析及 Grok 訂閱用量。",
         "d72a58b5b9": "統計與用量",
@@ -2167,7 +2134,7 @@
         "85f4fd7710": "任務來源",
         "ab4b21b58e": "分支命名、基礎參照和 Git AI Author。",
         "09607cb0fe": "Git 和原始碼控制",
-        "33a5e1d597": "連線 GitHub、GitLab、Linear 和原始碼代管服務。",
+        "33a5e1d597": "連線 GitHub 和 Linear。",
         "2b043783ef": "整合",
         "2cd4ea75da": "工作區預設值、應用程式設定和維護。",
         "13241992bd": "一般",
@@ -2199,12 +2166,8 @@
         "linearTitle": "Linear",
         "linearDescription": "Linear 在 Orca 中的工作方式、設定清單、代理程式技能和提示詞範例。",
         "tasksDescription": "連線供應商、安裝 Linear 技能並選擇要在任務中顯示的內容。",
-        "artifactsTitle": "成品",
-        "artifactsDescription": "與團隊分享 HTML 和 Markdown 檔案，並管理公開連結。",
         "automationsTitle": "自動化",
         "automationsDescription": "設定代理程式工作的排程，並選擇是否在側邊欄顯示「自動化」。",
-        "shareSkillsTitle": "分享技能",
-        "shareSkillsDescription": "透過未公開列出的連結分享技能。任何取得連結的人都能安裝。",
         "floatingWorkspaceWebDescription": "全域終端機和 Markdown 分頁。"
       },
       "useAppMenuPaste": {
@@ -2448,101 +2411,10 @@
         "resolvedThreadBy": "{{author}} 發起的已解決討論串",
         "resolvedCommentBy": "{{author}} 發表的已解決評論"
       },
-      "GitLabItemDialog": {
-        "65e784c1f1": "重新開啟",
-        "a199eb364b": "關閉",
-        "16b3412570": "合併",
-        "131865e231": "建立工作區",
-        "f2e64d1c20": "在 GitLab 中開啟",
-        "84012fa8fb": "評論",
-        "c08e1d5a57": "評論 {{value0}}{{value1}}...",
-        "f11e3e7675": "此 MR 沒有管線執行紀錄。",
-        "808b1ca1ba": "沒有變更的檔案。",
-        "007423f585": "差異內容不可用。",
-        "a7eb4f4916": "從",
-        "21f8dde18a": "內嵌評論",
-        "7a7204417f": "行",
-        "ceb08a733d": "檔案",
-        "85a8170279": "還沒有評論。",
-        "14423484db": "沒有描述。",
-        "da4174b00f": "編輯",
-        "93f79a3fc1": "儲存",
-        "f72fad3b16": "取消",
-        "717b706849": "載入標籤",
-        "3c0b6ccca7": "錯誤、後端",
-        "dde24ade55": "標籤",
-        "908d8d2a73": "描述",
-        "89f3f19368": "標題",
-        "7a2117129a": "新增",
-        "05939e977d": "新增審查人",
-        "474b50d988": "沒有審查人。",
-        "1b19cdc510": "移除審查人 {{value0}}",
-        "cb55b0390f": "管理",
-        "4f9313984d": "審查人",
-        "02cbe2de44": "管線",
-        "itemLoadFailed": "無法載入此項目。請重新整理以再試一次。",
-        "be3d291837": "檔案",
-        "c996e2962c": "對話",
-        "b3c156dd51": "重新整理",
-        "9bfb4a24d7": "由",
-        "30c97083c2": "GitLab 工作項詳細資訊",
-        "e089f62594": "已合併 MR !{{value0}}",
-        "865ea2703e": "已重新開啟 MR !{{value0}}",
-        "9b11cd233f": "已關閉 MR !{{value0}}",
-        "60c13320c4": "新增了內嵌評論",
-        "ffdd9a78e1": "無法取得用於內嵌評論的 MR 差異參照。",
-        "00d0d25825": "檔案、行號與評論皆為必填。",
-        "ceaf7c30c7": "無法取得此 GitLab 使用者的審查人 ID。",
-        "f7cb495a12": "已重試 {{value0}}",
-        "98718490e4": "MR 標題為必填。",
-        "d600c2619a": "載入日誌",
-        "028bde664e": "隱藏",
-        "2f9b27f838": "作業日誌",
-        "032ae1312b": "在 GitLab 中開啟作業",
-        "fa3e042203": "重試",
-        "f23ea85341": "已解決",
-        "6de8ce0cc6": "需要 {{value0}}",
-        "22511537d2": "已核准",
-        "3a051b8ade": "工作項目",
-        "32f8bef818": "無日誌輸出。",
-        "4168eb2c51": "解決",
-        "commentTooLarge": "評論過長，無法安全提交。",
-        "gitlabActionFailed": "GitLab 操作失敗。",
-        "approvalsRemainingOfRequired_other": "共需 {{required}} 次核准，還差 {{count}} 次",
-        "approvalsRemaining_other": "還需 {{count}} 次核准"
-      },
-      "JiraIssueWorkspace": {
-        "b0b92666c9": "評論",
-        "a585fd204e": "新增 Jira 評論...",
-        "2441be6f9f": "啟動工作區",
-        "9178090e26": "還沒有評論。",
-        "5cd09beaf9": "重試",
-        "9a980b06b9": "評論",
-        "c4889a47e4": "沒有提供描述。",
-        "0f3c07a901": "後端、錯誤",
-        "aee97b6913": "標籤",
-        "444865b4a8": "標題",
-        "0b6b5646ed": "未指派",
-        "51bed73f88": "無優先等級",
-        "7a96985ca0": "關閉",
-        "76513c7898": "關閉 Jira 議題預覽",
-        "857bd2f88f": "預覽、編輯並從選定的議題開始工作。",
-        "0cc62bd690": "複製提示詞",
-        "80efa101c5": "複製建議的分支名稱",
-        "38839801e8": "複製議題代碼",
-        "779bb91ee0": "複製網址",
-        "69da9a208c": "在 Jira 中開啟",
-        "fa132c8aed": "新增評論失敗。",
-        "ea21952aa3": "無法更新 Jira 議題。",
-        "666cfdd835": "未知",
-        "ef21405c6d": "Jira 議題",
-        "commentTooLarge": "評論過長，無法安全提交。"
-      },
       "Landing": {
         "f9eaa9e12d": "新增專案",
         "6ca6ff404e": "ORCA",
         "520304a067": "Orca 標誌",
-        "c1cf168479": "隱藏",
         "00cee697c1": "在終端機中執行「gh auth login」以連結您的 GitHub 帳戶。",
         "9f96d018b7": "GitHub CLI 未經過身分驗證",
         "73e1ad4282": "Orca 使用 GitHub CLI (gh) 來顯示 PR、議題和檢查。",
@@ -2551,9 +2423,6 @@
         "e5b7296d9d": "未安裝 Git",
         "cd21242762": "新增一個專案即可開始。",
         "9c00bd4adf": "從側邊欄中選擇一個工作區開始。",
-        "0d0ace8861": "在 GitHub 上加星標",
-        "ec43b38ba7": "已在 GitHub 上加星標",
-        "157bb5ecbb": "開啟 GitHub",
         "preflightDismiss": "關閉",
         "moveUpWorkspace": "選取上一個工作區",
         "moveDownWorkspace": "選取下一個工作區",
@@ -2939,33 +2808,13 @@
         "activitySubagentCount_other": "{{count}} 個子代理程式正在執行",
         "activityMonitorCount_other": "正在監控 {{count}} 個背景工作"
       },
-      "StarNagCard": {
-        "30c36231c1": "Orca 是開放原始碼專案。如果它今天幫到了你，在 GitHub 上給顆星能幫助其他開發者找到它。",
-        "b5e685e4d9": "關閉",
-        "5f6df21046": "喜歡 Orca 嗎？",
-        "2d67b6c849": "在 GitHub 上給星",
-        "af3c9bbb37": "正在給星…",
-        "d32015fec7": "正在開啟...",
-        "157bb5ecbb": "開啟 GitHub",
-        "8c967b4d15": "稍後"
-      },
       "TaskPage": {
         "ff69a30681": "取消",
         "8ff6fdc368": "建立中…",
-        "919a20dd5b": "輸入 {{value0}}",
-        "56cdb413a2": "逗號分隔值",
-        "1f0fce91e3": "選擇 {{value0}}",
-        "cbcdcbe244": "正在載入所需的 Jira 欄位...",
         "34d97ca682": "這是怎麼回事？",
-        "f161bf9ede": "說明（選填）",
         "578f730c16": "簡短摘要",
         "16cba35bee": "標題",
-        "ae592fee62": "議題類型",
-        "7d63e2626e": "載入中...",
-        "93c57f15e5": "沒有找到專案。",
-        "cfb56a7868": "搜尋專案...",
         "00022ec0ba": "專案",
-        "0c11ca0b6d": "新增 Jira 議題",
         "d0ca4aa1d0": "標籤",
         "1742eafc14": "沒有專案",
         "69591944e7": "低",
@@ -3030,20 +2879,7 @@
         "6d56559467": "連線您的 Linear 帳戶",
         "linearLoginUnreadableTitle": "重新連結 Linear",
         "linearLoginUnreadableBody": "無法讀取已儲存的 Linear 登入資訊。請在「設定」中重新連結。",
-        "eee68073b2": "在 Jira 中開啟",
-        "9497f2787c": "啟動工作區",
-        "eba87f2edb": "未發現 Jira 議題",
-        "63b2abd3aa": "Jira 議題",
-        "e7115334aa": "隱藏 Jira",
-        "83bce6be5c": "連線 Jira",
-        "b518ae6307": "直接從此處瀏覽、編輯、建立 Jira 議題並開始工作。",
-        "a150c59da7": "連線您的 Jira 網站",
-        "bcdc1330b2": "在 GitLab 中開啟",
-        "00b7ffb952": "類型/狀態",
         "eb10c32872": "ID",
-        "e9b6955dcd": "議題 #{{value0}}",
-        "a0544fb653": "MR !{{value0}}",
-        "8396825a14": "操作",
         "c1d1600362": "在瀏覽器中開啟",
         "b6329379ca": "啟動新工作區",
         "054bf695cc": "草稿",
@@ -3054,13 +2890,8 @@
         "f6fa3c97d0": "審查人",
         "8aba10579d": "負責人",
         "5eccb3c841": "標題/上下文",
-        "d4c2830063": "重新整理 GitLab 工作項",
-        "c679af7ad9": "重新整理我的待辦事項",
         "dfd72673e7": "無法儲存專案選擇。",
         "b797bdd7c3": "清除搜尋",
-        "jiraTextMatchesNotice": "正在顯示文字比對結果。Jira 無法將此搜尋作為 JQL 執行。",
-        "99c2755218": "搜尋議題或輸入 JQL，例如 project = ABC",
-        "2ff9fd71fd": "重新整理 Jira 議題",
         "0b65d3fb2c": "搜尋 Linear 專案...",
         "eec0c5c079": "搜尋 Linear 議題...",
         "8964184a8b": "重新整理 Linear",
@@ -3070,8 +2901,6 @@
         "6ffa6be99f": "重新整理 GitHub 工作",
         "b15ceb409d": "搜尋 GitHub 議題...",
         "eee4df4c66": "搜尋 GitHub PR...",
-        "e592d99051": "所有 Jira 網站",
-        "d09b7631b7": "切換 Jira 網站失敗。",
         "8029e2bd4d": "選擇一個 Linear 團隊以在 Linear 中開啟",
         "609532fae7": "無法儲存預設任務來源。",
         "4826fd1ad8": "關閉 · Esc",
@@ -3085,7 +2914,6 @@
         "585dba2989": "無法開啟此議題所附的工作區。",
         "534a9c6017": "無法開啟附加到此 PR 的工作區。",
         "fe380f306c": "無法儲存預設任務檢視。",
-        "af2a8371de": "無法載入 Jira 議題類型。",
         "6775c05483": "無法更新 Linear 狀態",
         "745ae567d4": "「{{value0}}」不適用於 {{value1}}",
         "669e419d65": "Linear 檢視缺少工作區上下文。",
@@ -3141,31 +2969,18 @@
         "e78ec261ed": "檢視",
         "727069bee5": "專案",
         "137e2a8a01": "PR",
-        "18451e99df": "完成",
-        "4b6e40e42c": "全部開放",
-        "bd9965df51": "已報告",
-        "1301d376f1": "已指派",
-        "9cd11ba218": "Jira",
-        "11a828abf8": "GitLab",
         "acef77f7ca": "GitHub",
         "7698af5263": "我的",
         "94f0339621": "指派給我",
         "c2268a9982": "全部",
         "37a82eaaf8": "已合併",
         "e15ba2d2eb": "建立議題",
-        "e178c0a953": "在建立議題之前選擇一個 Jira 專案。",
-        "0f7b0d964a": "在 {{value0}} 中建立一個新議題。",
         "d7f16d0e32": "選擇團隊",
         "5301ca0f20": "建立專案",
         "5af6f0ae5b": "選擇團隊",
         "2bdefbcac3": "嘗試不同的搜尋查詢。",
         "25ff84769a": "沒有議題與此 Linear 上下文符合。",
         "60f68a2ef4": "Linear 議題",
-        "94d900518d": "沒有與所選預設符合的議題。",
-        "f51e254d35": "請嘗試其他搜尋詞或 JQL。",
-        "e224d76876": "MR",
-        "03da966159": "選擇一個專案，以便我們可以向 GitLab 進行身分驗證。",
-        "d591aac6ae": "沒有待辦事項，你全部處理完啦！",
         "66ae7330f6": "更多操作",
         "e104fa3d3d": "從議題啟動工作區",
         "2193a99ec1": "開啟議題所附的工作區",
@@ -3179,14 +2994,11 @@
         "bc46d8204e": "選擇一個專案在 GitHub 中開啟",
         "d1132848f8": "選擇一個 GitHub 專案在 GitHub 中開啟",
         "2af3ab5c58": "選擇一個團隊在 Linear 中開啟",
-        "aec5feeb69": "無法建立 Jira 議題。",
         "7437e340b4": "無法建立議題。",
         "9e03c17847": "開啟 PR 詳情以檢視目前審查人。",
         "246bd64aed": "在 Linear 中開啟 {{value0}}",
         "ff90d0abc7": "從 {{value0}} 啟動工作區",
         "8d1e17a3ef": "在 GitHub 中開啟 {{value0}}",
-        "4ac8ff2275": "在 Jira 中開啟 {{value0}}",
-        "40eaf2c27c": "詳情",
         "closeAsCompleted": "標記為已完成並關閉",
         "closeAsNotPlanned": "標記為不計畫處理並關閉",
         "closeAsDuplicate": "標記為重複議題並關閉",
@@ -3203,20 +3015,9 @@
         "linearEmptyAttributeFilter": "沒有符合所選篩選條件的議題。請清除篩選條件或嘗試其他條件。",
         "linearEmptyUnfilteredScope": "此工作區範圍內沒有議題。請嘗試搜尋或調整團隊。",
         "linearFetchMore": "載入更多",
-        "jiraSortAscending": "遞增",
-        "jiraSortDescending": "遞減",
-        "jiraColumnsPicker": "欄",
-        "jiraColumnParent": "上層",
-        "jiraColumnSprint": "衝刺",
-        "jiraColumnStoryPoints": "點數",
-        "jiraColumnOriginalEstimate": "預估",
-        "jiraColumnRemainingEstimate": "剩餘",
-        "jiraSortBy": "排序方式",
-        "jiraToggleSortDirection": "按{{value0}}排序",
         "75a38d7df8": "GitHub 資料暫時無法使用。其 API 可能已當機、受到速率限制或無法連線。請稍後重試。",
         "noGithubSourceDetected": "未偵測到 GitHub 來源：",
         "noGithubSourceDetectedHint": "它可能沒有 GitHub 遠端存放庫，或來源無法解析。",
-        "jiraLinkSourceUnavailable": "無法關聯此 Jira 議題。請重新連線 Jira 或選擇符合的網站，然後重試。",
         "loadPageUnreachable": "第 {{value0}} 頁超出了 GitHub 搜尋可回傳的範圍。",
         "loadPageFailed": "無法從 GitHub 載入第 {{value0}} 頁。",
         "loadPageNoMoreResults": "第 {{value0}} 頁沒有更多結果。",
@@ -3228,7 +3029,6 @@
         "linearEmptyHasWorktree": "還沒有關聯到 Orca 工作區的 Linear 工單。從 Linear 議題開始工作後會顯示在這裡。",
         "linearOpenAttachedWorkspace": "開啟關聯到 {{value0}} 的工作區",
         "linearWorktreesColumn": "工作區",
-        "jiraBoardEmptyColumn": "沒有議題",
         "backToPullRequests": "PR",
         "backToGitHubList": "GitHub 清單",
         "noGitHubRepositoryContext": "此議題沒有可用的 GitHub 存放庫上下文。",
@@ -3240,13 +3040,8 @@
         "pullRequestNumber": "PR #{{number}}",
         "issueNumber": "議題 #{{number}}",
         "loadGitHubWorkFailed": "無法載入 GitHub 工作項目。",
-        "gitlabViewIssues": "議題",
-        "gitlabViewMrs": "MR",
         "gitlabInvolvementEveryone": "所有人",
         "gitlabInvolvementReviewing": "審閱中",
-        "gitlabViewTodos": "我的待辦事項",
-        "startWorkspaceFromMr": "從 MR {{number}} 啟動工作區",
-        "startWorkspaceFromIssue": "從議題 {{number}} 啟動工作區",
         "shownCount_other": "已顯示 {{count}} 項",
         "linearProjectPlaceholder": "專案",
         "labelCount_other": "{{count}} 個標籤",
@@ -4512,26 +4307,6 @@
       },
       "status": {
         "bar": {
-          "PetStatusSegment": {
-            "3668339495": "刪除 {{value0}}",
-            "cd8c6c654c": "寵物設定...",
-            "ed176ad68f": "匯入 .codex-pet 套件…",
-            "59b5955621": "上傳您自己的...",
-            "0608ad02a2": "選擇寵物",
-            "b75484a01a": "寵物尺寸",
-            "c6aa805b1b": "像素",
-            "2f7bbaa457": "尺寸",
-            "34c25dfe9c": "寵物",
-            "aec479308a": "寵物選單",
-            "cef0ab4636": "匯入寵物套件失敗",
-            "2021d4f6db": "匯入寵物套件需要完全重新啟動應用程式（不僅是重新載入）。",
-            "f395c9a685": "匯入檔案失敗",
-            "e6234bcc17": "自訂寵物上傳需要完全重新啟動應用程式（不僅是重新載入）。",
-            "6d0a8cd179": "顯示寵物",
-            "1fbc51cc77": "隱藏寵物",
-            "petFallbackLabel": "寵物",
-            "petHiddenLabel": "{{pet}} 已隱藏"
-          },
           "PortsStatusSegment": {
             "4ebf90c12e": "未偵測到外部連接埠",
             "7dac3ecc9d": "外部連接埠",
@@ -5410,7 +5185,6 @@
           "cd7893fbc1": "正在掃描技能",
           "35b9a724a0": "可用的",
           "c13b82793c": "管理安裝",
-          "aee7b99cc6": "從連結安裝",
           "filterProvider": "按代理程式篩選",
           "filterSource": "按來源篩選",
           "allSources": "全部",
@@ -5418,13 +5192,9 @@
           "closeSkills": "關閉技能",
           "closeTooltip": "關閉 · Esc",
           "moreActions": "更多操作",
-          "sharedLinks": "共用連結",
-          "emptyCopy": "掃描的技能資料夾為空。安裝共用套件，或新增技能後重新整理。",
           "retry": "重試",
-          "remoteShareNotice": "這些技能位於 {{host}}。請在該電腦上開啟「技能」進行分享。",
-          "viewSwitch": "顯示",
-          "searchLinks": "搜尋連結",
-          "deleteSkills": "刪除技能..."
+          "deleteSkills": "刪除技能...",
+          "emptyLocalCopy": "掃描的技能資料夾為空。新增技能後請重新整理。"
         },
         "SkillFreshnessNudge": {
           "titleOne": "已安裝的 Orca 技能不是最新版本",
@@ -5473,135 +5243,23 @@
           "updateServer": "更新伺服器上的 Orca",
           "connectHost": "連線至 SSH 主機"
         },
-        "SkillShareDialog": {
-          "reconnect": "請先重新連線 Orca 帳戶，再分享技能。",
-          "unconfigured": "請先連結 Orca Cloud 帳戶，再分享技能。",
-          "prepareFailed": "無法準備此技能以供分享。",
-          "publishCancelled": "已取消上傳。你仍可使用準備好的副本重試。",
-          "publishFailed": "無法發布此技能。你仍可使用準備好的副本重試。",
-          "nameTaken": "技能名稱「{{name}}」已被使用。請重新命名您的技能後再分享。",
-          "copied": "分享連結已複製",
-          "preparing": "正在準備預覽...",
-          "ready": "技能連結已準備好",
-          "title": "分享技能",
-          "0f07fa2a79": "發布技能",
-          "7aa4ba0dba": "發布新版本",
-          "3a51d0f34f": "取消上傳",
-          "e9d652ae3d": "取消…",
-          "30985d4fc0": "取消",
-          "3af85f6add": "完成",
-          "publishBundle": "發布技能套件",
-          "cancelRequestFailed": "Orca 無法送出取消請求；上傳作業可能仍會完成。"
-        },
         "SkillCard": {
-          "d25a1b8ae6": "分享技能",
           "01c5a16e01": "選擇 {{value0}}"
         },
         "SkillInstallDialog": {
-          "39acb9e8f4": "安裝技能",
-          "59c3b76cdd": "重試安裝",
-          "241e72f9d6": "正在安裝…",
-          "05588076a9": "取消安裝",
-          "d198ec91e5": "關閉",
-          "fcbec627cc": "安裝共用技能",
-          "01c5a14e01": "安裝共用技能",
-          "opening": "打開這個連結..."
+          "39acb9e8f4": "安裝技能"
         },
         "SkillInstallManagementDialog": {
           "8095927ff3": "關閉",
           "64c71cf7b9": "Orca 尚未在這台電腦上安裝任何技能。",
           "6cb1fbe039": "本機",
-          "3677ae58e7": "Orca 透過連結安裝的技能。可重新安裝、還原至較早版本，或移除技能。",
           "44d118a8f7": "由 Orca 安裝",
-          "dab29e4b54": "{{installed}} 已安裝 · {{updated}} 已更新 · {{keptLocal}} 保留在本機"
-        },
-        "SkillInstallReviewContent": {
-          "89e2601162": "丟棄並更換",
-          "a5675fb371": "內容並保持原樣。保留它，或明確丟棄並用此版本替換它。",
-          "37d990b94c": "已變更的",
-          "2a31912f14": "Orca 發現",
-          "651b7d8a57": "請決定如何處理本機副本",
-          "66270286ac": "· 您可以安全地重試。",
-          "157de228b4": "檢驗技能",
-          "69236de8d6": "檢查中…",
-          "66cff7a804": "https://app.orca.dev/skills/share/…",
-          "93eb0fe8c7": "Orca 技能連結",
-          "releaseNotes": "發行說明：",
-          "targetHeader": "安裝目標",
-          "placementsChecked_one": "已檢查 {{count}} 個安裝位置。",
-          "placementsChecked_other": "已檢查 {{count}} 個安裝位置。"
-        },
-        "SkillInstallTargetFields": {
-          "8e6a972229": "這台機器上沒有已知的工作區。",
-          "7a366323e7": "資料夾",
-          "d628c416a2": "Git 工作樹",
-          "5845cfe543": "選擇工作樹或資料夾",
-          "0e5b43a9e3": "工作區",
-          "0c10a406fb": "WSL ·",
-          "e5b0d15e64": "主機作業系統",
-          "cb47652227": "執行環境",
-          "a4dfd33095": "一個工作區",
-          "c779621aa0": "全域技能",
-          "63cc9e31fe": "目的地",
-          "0785d0a503": "— 需要更新",
-          "8562dd1e6e": "本機",
-          "b8a0b706ad": "機器"
-        },
-        "SkillInstallWorkspaceCombobox": {
-          "search": "搜尋工作區...",
-          "empty": "未找到工作區。"
-        },
-        "SkillShareReviewContent": {
-          "6d6233a3a4": "複製連結",
-          "0142581727": "正在上傳...",
-          "bf02d6ed9e": "這個版本有什麼變化？",
-          "f0c0411549": "發行說明",
-          "c15d90c10b": "需要已連結的 Orca Cloud 帳戶。",
-          "b3b1d4b911": "SHA-256",
-          "2dca0b720b": "發布新技能版本",
-          "bundleReady": "技能套件連結已就緒",
-          "publishBundleVersion": "發布技能套件的新版本",
-          "shareBundle": "分享技能套件",
-          "publishingLink": "發布連結...",
-          "verifyingPackage": "正在驗證套件…"
-        },
-        "SkillBundleInstallFlow": {
-          "01c5a13e01": "關閉",
-          "01c5a13e02": "取消安裝",
-          "01c5a13e03": "正在安裝…"
-        },
-        "SkillBundleInstallOutcome": {
-          "01c5a12e01": "已安裝",
-          "01c5a12e02": "已更新",
-          "01c5a12e03": "不變",
-          "01c5a12e04": "已保留本機副本",
-          "01c5a12e07": "套件安裝需要注意。",
-          "01c5a12e08": "安裝並驗證了技能。",
-          "01c5a12e10": "需要重試",
-          "selectedChecked_other": "已檢查 {{count}} 個所選技能。"
-        },
-        "SkillBundleInstallReview": {
-          "01c5a11e09": "發行說明：",
-          "01c5a11e0d": "選擇全部",
-          "01c5a11e11": "請決定如何處理本機副本",
-          "01c5a11e12": "預設情況下，Orca 將保留這些本機副本。僅選擇要丟棄和替換的副本。",
-          "01c5a11e13": "替換 {{value0}} ({{value1}})"
-        },
-        "SkillShareSelectionControls": {
-          "01c5a15e02": "分享技能",
-          "01c5a15e06": "請在存放此技能的電腦上開啟技能，再進行分享。",
-          "01c5a15e07": "在分享之前先安裝此技能。",
-          "01c5a15e08": "只能分享家目錄與工作區中的技能。",
-          "01c5a15e09": "已從其他來源選取同名技能。"
-        },
-        "skill-install-progress-state": {
-          "currentSkill": "正在安裝第 {{value0}} 個（共 {{value1}} 個）：{{value2}}…"
+          "localDescription": "檢視並移除 Orca 在這台電腦上安裝的技能。"
         },
         "SkillRow": {
           "updatedUnknown": "無日期",
           "pathCopied": "已複製路徑",
           "copyPath": "複製路徑",
-          "notShareable": "不可分享",
           "detailPath": "路徑",
           "skillActions": "{{value0}} 的操作",
           "viewDetails": "看詳情",
@@ -5632,83 +5290,16 @@
           "deleteLink_other": "{{count}} 個連結",
           "skill_other": "{{count}} 個技能",
           "source_other": "{{count}} 個來源",
-          "file_other": "{{count}} 個檔案",
-          "link_other": "{{count}} 個連結",
           "result_other": "{{count}} 個結果",
-          "share_other": "分享 {{count}} 個技能",
-          "install_other": "安裝 {{count}} 個技能",
-          "retry_other": "重試 {{count}} 個技能",
           "deleted_other": "已刪除 {{count}} 個技能"
         },
         "host": {
           "local": "本機",
           "remote": "連線執行環境"
         },
-        "share": {
-          "fileExecutable": "執行檔",
-          "fileScript": "指令碼",
-          "reviewFiles": "審查可執行的檔案",
-          "reviewSkills": "審查包含的技能",
-          "releaseNotesVersion": "發行說明",
-          "releaseNotesOptional": "新增發行說明（選填）",
-          "releaseNotesFirst": "描述此版本",
-          "manageLinks": "管理連結",
-          "noExecutableContent": "沒有指令碼或執行檔",
-          "newVersionDescriptionPlain": "將新版本新增至現有連結。",
-          "accessSummaryPlain": "未列出的連結 - 任何擁有它的人都可以安裝它。",
-          "script_other": "{{count}} 個指令碼",
-          "executable_other": "{{count}} 個執行檔"
-        },
-        "description": {
-          "showLess": "顯示較少",
-          "showMore": "顯示更多"
-        },
         "install": {
-          "authorizing": "正在授權存取套件…",
-          "installing": "下載、驗證和安裝...",
-          "selectSkill": "至少選擇一項技能。",
-          "chooseWorkspace": "選擇一個工作區。",
-          "reconnectBeforeInstalling": "安裝前重新連線您的 Orca 帳戶。",
-          "bundleVerificationFailed": "在 Orca 驗證要求的套件組之前安裝失敗。",
-          "destinationAlreadyFinished": "目的地已經完成此安裝。",
-          "enterShareLink": "輸入 Orca 技能分享連結。",
-          "shareUnavailable": "此分享內容無法使用。連結可能無效、過期或已撤銷。",
-          "requestedVersionVerificationFailed": "在 Orca 驗證請求的版本之前安裝失敗。",
-          "versionVerificationFailed": "Orca 無法驗證要求的版本。",
           "inspectManagedFailed": "Orca 無法檢查此電腦上受管理的安裝項目。",
-          "reconnectForVersionHistory": "重新連線您的 Orca 帳戶以載入版本歷史記錄。",
-          "versionHistoryUnavailable": "此技能的版本歷史記錄不可用。",
-          "bundleSkillsMissing": "此版本不包含已安裝套件組中的任何技能。",
-          "reconnectBeforeVersionChange": "在變更版本之前重新連線您的 Orca 帳戶。",
-          "removeFailed": "Orca 無法安全地移除該技能。",
-          "agentsLabel": "代理程式",
-          "agentNotInstalled": "未安裝",
-          "agentsNone": "未選擇任何代理程式",
-          "agentsSelected": "安裝對象：{{value0}}",
-          "linkHint": "開啟連結不會安裝任何內容，您會先審查其內容。",
-          "rowNeedsDecision": "需要您決定",
-          "rowInstalled": "已安裝",
-          "rowUpdate": "更新",
-          "rowNew": "新增",
-          "chooseSkills": "從此連結選擇要安裝的內容。",
-          "singleRunnableWarning": "此技能包括指令碼或二進位檔案。",
-          "reviewRunnableFiles": "包括指令碼或二進位檔案",
-          "reviewSupportingFiles": "審查輔助檔案",
-          "reviewInstructions": "關於這個技能",
-          "supportingFileWarning": "所選技能包括 SKILL.md 以外的 {{fileCount}}。",
-          "agentAccessWarning": "技能包含您的代理程式可能遵循的說明。僅當您信任此分享連結的來源時才繼續。",
-          "fileBinary": "二進位",
-          "fileRunnable": "可執行",
-          "agentsCountBadge": "已選擇 {{count}} 個",
-          "targetAgentsHeader": "目標代理程式",
-          "deselectAll": "取消全選",
-          "selectAll": "選擇全部",
-          "canonicalHeader": "標準代理程式（始終包含）",
-          "canonicalExplanation": "這些代理程式原生支援讀取 {{root}}，Orca 預設安裝到該位置：",
-          "additionalAgentsHeader": "其他代理程式目錄",
-          "namesAndMore": "{{names}}，另有 {{count}} 個",
-          "agentCount_other": "{{count}} 個代理程式",
-          "runnableWarningOfSelected_other": "所選的 {{count}} 個技能中有 {{affectedCount}} 個包含指令碼或二進位檔案：{{affected}}。"
+          "removeFailed": "Orca 無法安全地移除該技能。"
         },
         "filter": {
           "allAgents": "所有代理程式",
@@ -5717,7 +5308,6 @@
         "SkillsSelectionHeader": {
           "exit": "退出選擇",
           "exitTooltip": "退出選擇 · Esc",
-          "title": "選擇要分享的技能",
           "selectAll": "選擇全部 {{count}} 項符合條件的技能",
           "clear": "清除",
           "deleteTitle": "選擇要刪除的技能"
@@ -5727,29 +5317,11 @@
           "updated": "已更新",
           "copy": "複製"
         },
-        "SkillSharedLinkRow": {
-          "contentsUnavailable": "無法載入此連結包含的內容。",
-          "loading": "正在載入內容...",
-          "deleteFailed": "Orca 無法從雲端刪除此內容。",
-          "deleted": "已從雲端刪除",
-          "moreActions": "{{name}} 的更多操作",
-          "deletePackage": "從雲端刪除"
-        },
-        "SkillSharedLinksView": {
-          "loading": "正在載入分享連結...",
-          "noMatches": "沒有與此搜尋相符的連結。"
-        },
         "managedInstall": {
-          "versionLabel": "版本",
           "editedWarning": "除非您選擇捨棄變更，否則會保留您的編輯內容。",
-          "finishInstall": "完成安裝",
-          "useVersion": "使用這個版本",
-          "reinstall": "重新安裝",
-          "cancel": "取消",
           "confirmRemove": "確認移除",
           "remove": "移除",
           "discardEditsRemove": "捨棄變更並移除",
-          "discardEdits": "捨棄變更並重新安裝",
           "titleMore": "{{name}} +{{count}}",
           "scopeWorkspace": "此工作區",
           "scopeGlobal": "到處",
@@ -5757,16 +5329,7 @@
           "stateEdited": "安裝後編輯",
           "stateMissing": "檔案遺失",
           "skillEdited": "已編輯",
-          "skillMissing": "缺失",
-          "versionCurrent": "{{date}}（已安裝）",
-          "installElsewhere": "安裝在其他地方..."
-        },
-        "skillWarningPreview": {
-          "bundleDescription": "涵蓋每個警告等級的預覽套件組。",
-          "instructionsOnlyDescription": "說明完全包含在 SKILL.md 中。",
-          "supportingFilesDescription": "包括主要說明之外的可讀參考檔案。",
-          "runnableFilesDescription": "包括代理程式可以使用您的存取權限執行的指令碼。",
-          "binaryFilesDescription": "包括無法直接檢視內容的資源和二進位執行檔。"
+          "skillMissing": "缺失"
         },
         "SkillDelete": {
           "dismissResults": "關閉",
@@ -6222,13 +5785,10 @@
           "80611a8b10": "搜尋",
           "0c3395fd32": "搜尋工作樹和瀏覽器分頁",
           "f323383e9a": "自動化",
-          "e7ad3c540d": "開啟 Jira 任務",
           "c39ab10000": "開啟 Linear 任務",
-          "196c1b5362": "開啟 GitLab 任務",
           "0ccba862b8": "開啟 GitHub 任務",
           "fee535205b": "任務",
           "d599269755": "從側邊欄隱藏",
-          "artifacts": "成品",
           "skills": "技能"
         },
         "SidebarRepositoryFilterSection": {
@@ -6317,11 +5877,9 @@
           "26c71e536c": "筆記",
           "b8dcc6f321": "PR/MR 連結",
           "ca4d3c522e": "Linear 議題",
-          "jiraIssue": "Jira 議題",
           "91dfc653e8": "GitHub 議題",
           "bdd23b4e07": "GitHub 議題",
           "44713a5d04": "Linear 議題",
-          "jiraIssues": "Jira 議題",
           "host": "主機",
           "cc17bd443b": "詳細的",
           "0f9b959b31": "PR",
@@ -6435,8 +5993,7 @@
           "cliCreatedFromAgent": "由代理程式透過 `orca worktree create` 建立",
           "cliCreatedFromShell": "透過 `orca worktree create` 建立",
           "cliStartupAgent": "以 {{value0}} 啟動",
-          "cliCreated": "由 Orca CLI 建立",
-          "linkedJira": "已關聯 Jira {{value0}}"
+          "cliCreated": "由 Orca CLI 建立"
         },
         "WorktreeCardMetadataStatusBadges": {
           "fe188062a1": "狀態：開放",
@@ -7224,9 +6781,7 @@
           "sparsePreviewMore_other": "{{preview}}，另有 {{count}} 個"
         },
         "worktreeCardPrDisplay": {
-          "mrDetailsUnavailable": "無法取得 MR 詳情",
           "prDetailsUnavailable": "無法取得 PR 詳情",
-          "loadingMr": "正在載入 MR…",
           "loadingPr": "正在載入 PR…"
         },
         "HostSectionHeader": {
@@ -7880,9 +7435,6 @@
             "title": "代理程式睡眠",
             "toggleLabel": "切換代理程式睡眠"
           },
-          "ca2219fe5e": "顯示固定在右下角的小動畫寵物。從狀態列寵物選單中選擇一個角色（Claudino、OpenCode、Gremlin）或上傳您自己的 PNG、APNG、GIF、WebP、JPG 或 SVG。隨時從同一選單隱藏它，而不停用此設定。",
-          "dd6f0a1d45": "寵物",
-          "0e89a574ae": "右下角漂浮的動畫寵物。",
           "nativeChat": {
             "resumeTitle": "重新啟動後自動恢復處理中的聊天",
             "resumeCopy": "當 Orca 結束或安裝更新時，原本正在處理任務的聊天會在重新開啟 Orca 後自動恢復。",
@@ -7997,16 +7549,6 @@
           "confirm_running_work_close": "關閉使用中的聊天或終端機前先確認",
           "5cb5475664": "關閉固定分頁前確認"
         },
-        "GeneralSupportSection": {
-          "af7d9f4396": "感謝您的支持！",
-          "6922c1fa2b": "在 GitHub 上為 Orca 加上星號",
-          "511782265b": "在 GitHub 上加上星號，支持此專案。",
-          "55a87e5fd1": "支持 Orca",
-          "964acc6bb4": "加上星號",
-          "397719bee5": "正在加上星號...",
-          "cb65c75b11": "正在開啟...",
-          "f2d4f877b2": "開啟 GitHub"
-        },
         "GeneralUpdateSettingsSection": {
           "8a52ca1d02": "發行說明",
           "02dc082e70": "無法開始更新下載。",
@@ -8033,7 +7575,6 @@
           "externalWorktrees": "外部工作樹",
           "externalWorktreesDescription": "選擇此主機預設要顯示哪些在 Orca 外建立的工作樹。",
           "ad65d146f6": "在應用程式中開啟",
-          "2ffd7c4fc8": "刪除成品前詢問",
           "a8ce626e4b": "巢狀工作區",
           "c2d4beaf3a": "刪除工作區之前詢問",
           "9d0ef6a2a6": "工作區目錄",
@@ -8098,11 +7639,8 @@
         "GitPane": {
           "895d3f70b8": "gh",
           "32dca11189": "github",
-          "c4f610d057": "目前 GitLab CLI REST 速率限制標頭（如果可用）。",
           "cdd793134e": "API 預算",
           "b9c011fbc2": "速率限制",
-          "3072428ac7": "glab",
-          "8a527d48e3": "GitLab",
           "aa204f185f": "目前 GitHub CLI REST、搜尋和 GraphQL 速率限制。",
           "2cde9044a8": "graphql",
           "1ec5c91e1d": "選擇分支名稱是使用您的 Git 使用者名稱、自訂前綴還是不使用前綴。",
@@ -8121,14 +7659,9 @@
           "compareBaseRepositoryDefault": "存放庫預設",
           "compareBaseBranchUpstream": "分支上游",
           "refreshLocalBaseDescription": "建立工作區時，Orca 會重新整理遠端基準分支，並安全地以快轉方式更新對應的本機分支，例如 <mainBranch>main</mainBranch> 或 <masterBranch>master</masterBranch>。這樣可以避免 <diffCommand>git diff main...HEAD</diffCommand> 等命令與過時的歷史記錄進行比較。如果該分支有未提交的變更或僅在本機的提交，Orca 會跳過更新。",
-          "jiraIssueKeyCasingDescription": "Orca 為新的 Jira 關聯工作區建議的工作區和分支名稱中 Jira 議題鍵的大小寫，例如使用 PROJ-123-fix-login 而非 proj-123-fix-login。現有工作區和你輸入的名稱絕不會更改。",
-          "jiraIssueKeyCasingLowercase": "小寫",
-          "jiraIssueKeyCasingPreserve": "大寫鍵",
           "d12c81a103": "Git 使用者名稱",
           "53a0daed73": "原始碼控制分組順序",
           "7826f35f63": "分支前綴",
-          "f2765fbbf6": "GitLab API 預算",
-          "8cdbaf4b03": "Jira 鍵大小寫",
           "fdbcd676b0": "GitHub API 預算",
           "074f7aa0d6": "預設對比基準"
         },
@@ -8716,7 +8249,7 @@
           "b79b5b31e9": "Shell、算繪器、工作階段和終端機行為。",
           "3de4bbb841": "終端機",
           "cfa34f4465": "分支命名、基底參照和 Git AI Author。",
-          "b07041697f": "連線 GitHub、GitLab、Linear 和原始碼代管服務。",
+          "b07041697f": "連線 GitHub 和 Linear。",
           "c9ca101a3b": "整合",
           "f9b77539fd": "工作區預設值、應用程式設定和維護。",
           "7807c11c4d": "一般",
@@ -8963,9 +8496,7 @@
           "92ea40234c": "儲存變更"
         },
         "TasksPane": {
-          "6b23a34f6d": "Jira",
           "09ae2d7c51": "Linear",
-          "7c5d7fdc20": "GitLab",
           "e14063e727": "GitHub",
           "connectProviderTitle": "連線 {{provider}}",
           "connectCodeHostDescription": "在整合中安裝並驗證 CLI，以便 Orca 載入議題。",
@@ -8973,14 +8504,8 @@
           "retryConnection": "重試",
           "openIntegrations": "整合",
           "connectInIntegrations": "開啟整合",
-          "connectJiraTitle": "連線 Jira",
-          "connectJiraDescription": "使用 API 權杖或 PAT 新增 Jira Cloud 網站或自行架設的執行個體。",
-          "manageJira": "管理金鑰",
-          "addJira": "新增 Jira 存取權限",
           "githubDescription": "瀏覽 GitHub 議題並從中啟動工作區。",
-          "gitlabDescription": "瀏覽 GitLab 議題並從中啟動工作區。",
           "linearDescription": "連線 Linear、安裝代理程式技能並將其顯示在任務中。",
-          "jiraDescription": "連線 Jira Cloud 或自行架設的 Jira 並將其顯示在任務中。",
           "setupTitle": "任務管理設定",
           "setupDescription": "在一處完成每個供應商的連線和顯示設定。Linear 還需要代理程式技能，以便程式開發代理程式讀取和更新議題。必須至少保留一個可見供應商。",
           "incompleteBannerTitle": "部分可見供應商仍需設定",
@@ -9908,15 +9433,6 @@
               "worktree": "工作樹",
               "worktrees": "工作樹"
             },
-            "9af7a518db": "角色",
-            "791fefc0b0": "角落",
-            "65df471ab2": "動畫",
-            "9f5609bfb8": "覆蓋",
-            "2a33975d72": "吉祥物",
-            "b54cea709b": "夥伴",
-            "051203d37c": "寵物",
-            "6b5a56ac35": "右下角漂浮的動畫寵物。",
-            "87d99e634b": "寵物",
             "agentDashboard": {
               "description": "用於監控跨工作樹的代理程式的看板，支援視窗內或彈出視窗顯示。",
               "dashboard": "儀錶板",
@@ -9959,13 +9475,6 @@
         },
         "general": {
           "search": {
-            "bdfb6dc21b": "喜歡",
-            "e6b01c8e30": "回饋",
-            "b65665703a": "支援",
-            "06ea5a69a6": "GitHub",
-            "e4fb4516d0": "星星",
-            "e0b8c8bc25": "透過 gh CLI 在 GitHub 上為此專案加上星號，以示支援。",
-            "36a72f0d9e": "在 GitHub 上為 Orca 加上星號",
             "95b63edde7": "claude",
             "3462308bd3": "Token",
             "660528b048": "成本",
@@ -10121,9 +9630,6 @@
             "d088806071": "GitHub",
             "40f9b815fd": "API 預算",
             "b7e52124c7": "速率限制",
-            "ead733645f": "glab",
-            "4808f065b3": "GitLab",
-            "2b4a72885d": "目前 GitLab CLI REST 速率限制標頭（如果可用）。",
             "65b69d9f80": "graphql",
             "1139f61512": "目前 GitHub CLI REST、搜尋和 GraphQL 速率限制。",
             "035134fcd9": "工作樹",
@@ -10162,16 +9668,9 @@
             "originMaster": "origin/master",
             "committedChanges": "已提交的變更",
             "diffBase": "差異基礎",
-            "jiraIssueKeyCasingDescription": "Orca 為新的 Jira 關聯工作區建議的工作區和分支名稱中 Jira 議題鍵的大小寫，例如使用 PROJ-123-fix-login 而非 proj-123-fix-login。現有工作區和你輸入的名稱絕不會更改。",
-            "jira": "Jira",
-            "issueKey": "議題鍵",
-            "uppercase": "大寫",
-            "lowercase": "小寫",
             "85983bb4f9": "原始碼控制分組順序",
             "1ad8060ddc": "預設對比基準",
-            "b7562365cd": "GitLab API 預算",
             "410e821889": "保持本機 main 最新",
-            "f760fc929e": "Jira 鍵大小寫",
             "52d52b099d": "GitHub API 預算",
             "25eac7e904": "分支前綴"
           }
@@ -10201,46 +9700,11 @@
             "c450244ad7": "整合",
             "7319e3015b": "Linear",
             "16a486a49d": "連線 Linear 以瀏覽和連結議題。",
-            "20540996ef": "憑證",
-            "2ec2bd328c": "API 權杖",
-            "7345b7c3e6": "Atlassian",
-            "e1263dd748": "Jira",
-            "76f6af7c57": "連線 Jira Cloud 或更新 Jira API 權杖憑證。",
-            "8c568d761c": "PR",
-            "33180e8c10": "自行架設",
-            "129fc59aa8": "Gitea",
-            "d0d019dc29": "透過 API 權杖環境變數進行 Gitea 身分驗證。",
-            "03a7b275be": "ADO",
-            "ed63380247": "Azure Repos",
-            "b38b5d27f1": "Azure DevOps",
-            "7b1f3984bb": "透過權杖環境變數進行 Azure DevOps Repos 身分驗證。",
-            "50d20817f7": "bitbucket",
-            "371ee914d2": "合併請求",
-            "581844769a": "MR",
-            "b40cbe5de4": "glab",
-            "b939695c69": "GitLab",
-            "6e2ab619c6": "透過 glab CLI 進行 GitLab 身分驗證。",
             "41ccade05c": "gh",
             "b79c21bd42": "GitHub",
             "7166b9090c": "透過 gh CLI 進行 GitHub 身分驗證。",
-            "760e2446e0": "使用已儲存的 API 權杖或環境變數進行 Bitbucket Cloud 驗證。",
-            "af5ae87847": "存取權杖",
-            "d8906d60a9": "Jira 整合",
-            "9e238582e8": "Bitbucket 整合",
             "a17a94d0b0": "GitHub 整合",
-            "86a08aa60c": "Gitea 整合",
-            "cd74b2f587": "GitLab 整合",
-            "d905b3ecee": "Linear 整合",
-            "b3efe7ab71": "Azure DevOps 整合"
-          }
-        },
-        "jira": {
-          "integration": {
-            "card": {
-              "statusConnected": "已連線",
-              "statusNotConnected": "未連線",
-              "jiraTokenName": "您的 Jira API 權杖"
-            }
+            "d905b3ecee": "Linear 整合"
           }
         },
         "machine": {
@@ -10571,10 +10035,7 @@
           "search": {
             "58cda6f9c0": "隱藏",
             "44083ae418": "展示",
-            "604d8e4089": "Atlassian",
-            "5430396e11": "Jira",
             "412ec3c702": "Linear",
-            "11f001cdd4": "GitLab",
             "c10ac2125e": "GitHub",
             "3d81c26d78": "來源",
             "cf0e3e0c2f": "提供者",
@@ -10923,14 +10384,7 @@
                 "cards": {
                   "d5b3be8ecd": "重新檢查",
                   "8cbc39f862": "瞭解更多",
-                  "707180d09c": "glab auth login",
-                  "4be0616873": "GitLab CLI 已安裝但尚未通過身分驗證。請在終端機中執行此命令：",
-                  "54a640af7a": "安裝 GitLab CLI",
-                  "b56fd5676a": "安裝 GitLab CLI 以啟用合併要求、議題和管線。",
-                  "faddeb763d": "此執行環境尚無法提供 GitLab CLI 狀態。",
                   "a47f71e357": "CLI。",
-                  "2a6b359e75": "glab",
-                  "1f2b347bd3": "處理合併要求、議題、待辦事項和管線時可使用",
                   "8d90249d22": "gh auth login",
                   "2e44dda68a": "GitHub CLI 已安裝但尚未通過身分驗證。請在終端機中執行此命令：",
                   "7755c28af5": "安裝 GitHub CLI",
@@ -10954,75 +10408,21 @@
               "cards": {
                 "c90f2ef419": "重新檢查",
                 "dd3529015d": "中斷與 {{value0}} 的連線",
-                "8b2408a8e5": "此執行環境已連線 Jira。如果已連線的網站清單看起來過期，請重新檢查。",
-                "8c20e76308": "每個已連線的 Jira 網站都由目前使用中的執行環境儲存一個權杖。",
                 "c24e56c532": "測試",
                 "3e7c10d286": "測試中...",
                 "a2c0015fb8": "已驗證",
-                "e2ff968276": "連線 Jira",
-                "60996beda6": "新增 Jira 網站",
-                "7ca5ffffdb": "瀏覽及建立 Jira Cloud 議題，並從議題開始工作。",
-                "a1093a06c7": "在顯示設定操作前正在檢查 Jira 存取權限。",
                 "cef18762a2": "用 Linear 設定裡的個人 API 金鑰新增存取權限。具完整存取權限的金鑰可檢視金鑰擁有者能存取的所有團隊。",
                 "6224fe9d34": "每個已連線的 Linear 工作區都有一個由目前使用中的執行環境儲存的金鑰。具完整存取權限的金鑰可涵蓋金鑰擁有者可存取的所有團隊；受限金鑰可隨時更換。",
                 "1a12e33fe5": "新增 Linear 存取",
                 "622c224082": "新增工作區存取權限",
                 "eae4a9f16b": "新增 Linear 存取以瀏覽和連結議題。",
                 "fe9231215b": "在顯示設定操作前正在檢查 Linear 存取權限。",
-                "disconnect_all": "中斷連線",
                 "account_scope_prefix": "帳戶範圍",
-                "2d60ec7921": "使用 API 權杖連線 Jira Cloud 網站，或使用個人存取權杖或使用者名稱和密碼連線自行架設的 Jira。憑證會傳送到所選遠端執行環境，並以該執行環境支援的加密方式儲存在該處。",
-                "977e360b71": "使用 API 權杖連線 Jira Cloud 網站，或使用個人存取權杖或使用者名稱和密碼連線自行架設的 Jira。憑證儲存在本機，並會在本機執行環境的儲存機制支援時加密。",
                 "statusConnected": "已連線",
                 "statusNotConnected": "未連線",
                 "linearTokenName": "您的 Linear API 權杖",
-                "connectedSiteSingular": "已連線 {{count}} 個網站",
-                "connectedSitePlural": "已連線 {{count}} 個網站",
                 "connectedWorkspaceSingular": "已連線 {{count}} 個工作區",
                 "connectedWorkspacePlural": "已連線 {{count}} 個工作區"
-              }
-            }
-          }
-        },
-        "token": {
-          "source": {
-            "control": {
-              "integration": {
-                "cards": {
-                  "793a06e899": "重新檢查",
-                  "1a9475dace": "瞭解更多",
-                  "19fb419c12": "Gitea 憑證已設定但無法通過身分驗證。請檢查權杖、API 基礎 URL 和存放庫權限；如果環境變數已變更，請重新啟動 Orca。",
-                  "60708f23da": "僅當 Orca 無法從遠端推導出 API URL 時。",
-                  "709057ad91": "ORCA_GITEA_API_BASE_URL",
-                  "6da9dfa5de": "用於私有存放庫，並設定",
-                  "6d5c2a3005": "ORCA_GITEA_TOKEN",
-                  "fcbe0469fd": "公開存放庫會從其 git remote 偵測。設定",
-                  "0613928cb3": "此執行環境尚無法提供 Gitea 狀態。",
-                  "05863d2599": "透過 Gitea REST API 取得 PR 和提交狀態。",
-                  "52f75876be": "已偵測存放庫的 PR 和提交狀態",
-                  "0b5242f8a2": "{{value0}} · PR 和提交狀態",
-                  "40f678df73": "Azure DevOps 憑證已設定但無法通過身分驗證。請檢查權杖、API 基礎 URL 和存放庫權限；如果環境變數已變更，請重新啟動 Orca。",
-                  "7bd345e3f6": "僅當 Orca 無法從 git remote 推導出 API 基礎 URL 時。",
-                  "186a6689df": "ORCA_AZURE_DEVOPS_API_BASE_URL",
-                  "b8a10b07c1": "。設定",
-                  "fbfd237f5e": "ORCA_AZURE_DEVOPS_ACCESS_TOKEN",
-                  "087feb92f1": "，或設定",
-                  "48842720d2": "ORCA_AZURE_DEVOPS_TOKEN",
-                  "7bbc9c64f0": "設定",
-                  "f3f47dc7de": "此執行環境尚無法提供 Azure DevOps 狀態。",
-                  "0eb50d5593": "透過 Azure DevOps REST API 權杖取得 PR 和建置狀態。",
-                  "54636c65d4": "已偵測 Azure Repos 的 PR 和建置狀態",
-                  "ea204f5e03": "{{value0}} · PR 和建置狀態",
-                  "6154b02093": "Bitbucket 憑證已設定但無法通過身分驗證。請檢查權杖和存放庫權限；如果環境變數已變更，請重新啟動 Orca。",
-                  "24ac1c69dc": "此執行環境尚無法提供 Bitbucket 狀態。",
-                  "0fa5629dad": "PR 和建置狀態",
-                  "statusConnected": "已連線",
-                  "statusUnavailable": "無法使用",
-                  "statusNotConfigured": "未設定",
-                  "statusAuthFailed": "驗證失敗",
-                  "statusConfigured": "已設定",
-                  "statusOptionalSetup": "可選設定"
-                }
               }
             }
           }
@@ -11207,13 +10607,6 @@
           "notificationPlayground": "通知測試面板",
           "notificationPlaygroundDescription": "用於檢查提示版面配置、恢復操作和長文案換行的開發專用觸發器。",
           "devOnly": "僅開發",
-          "orcaCloud": "Orca Cloud",
-          "orcaCloudDescription": "僅限開發環境的第一方雲端登入預覽。在正式環境中隱藏；在開發環境中，設定 ORCA_CLOUD_API_URL 和 ORCA_CLOUD_CLIENT_ID 後也會出現在側邊欄帳戶切換器中。",
-          "orcaCloudStatus": "狀態",
-          "orcaCloudSignOut": "登出",
-          "orcaCloudConnect": "連線設定檔",
-          "orcaCloudRefresh": "重新整理狀態",
-          "orcaCloudNotConfigured": "設定 ORCA_CLOUD_API_URL 和 ORCA_CLOUD_CLIENT_ID 以在此開發版本中預覽 Orca Cloud 登入。",
           "deleteAnywayClicked": "已點選「仍然刪除」"
         },
         "SourceControlActionRepoOverrideNote": {
@@ -11524,72 +10917,6 @@
           "title": "macOS 權限授權未套用至終端機",
           "63b8513f1e": "開啟管理工作階段"
         },
-        "artifacts": {
-          "signIn": "登入 Orca",
-          "title": "成品",
-          "description": "與團隊分享 HTML 和 Markdown 檔案，並管理公開連結。",
-          "howToTitle": "如何使用成品",
-          "howToDescription": "將 HTML 或 Markdown 檔案發布為公開連結，再與團隊分享。",
-          "shareStepTitle": "選擇要分享的檔案",
-          "shareStepDescription": "開啟 HTML 或 Markdown 檔案並選擇「分享為成品」，或請代理程式分享。",
-          "linkStepTitle": "複製公開連結",
-          "linkStepDescription": "發布後，複製連結並分享給團隊。",
-          "manageStepTitle": "在 Orca 中管理成品",
-          "manageStepDescription": "從側邊欄開啟成品以預覽或刪除連結。",
-          "showButtonDescription": "在側邊欄顯示「成品」捷徑。",
-          "openArtifactsDescriptionV2": "預覽、複製和管理透過您的帳戶共享的連結。",
-          "signInTitle": "登入以分享成品",
-          "signInDescription": "使用 Orca 帳戶上傳成品並管理公開連結。",
-          "signInAgain": "重新登入",
-          "enableStepTitle": "啟用成品分享",
-          "enableStepWebDescription": "在主機裝置的 Orca 桌面應用程式中開啟「設定」→「成品」，並啟用發布。",
-          "enableStepDescription": "開啟上方的「允許發布公開成品連結」。",
-          "allowPublishing": "允許發布公開成品連結",
-          "allowPublishingWebDescription": "此設定僅限桌面版。請在主機裝置開啟「設定」→「成品」以變更。",
-          "allowPublishingDescription": "將 HTML 和 Markdown 檔案發布為連結。任何知道網址的人都能開啟；除非您從「成品」中刪除，否則現有連結仍會有效。",
-          "howToDescriptionDisabled": "啟用上方的成品分享，便可將 HTML 或 Markdown 檔案發布為公開連結。",
-          "allowPublishingSearchDescription": "允許 Orca 將 HTML 和 Markdown 檔案發布為公開連結。",
-          "keywordArtifacts": "成品",
-          "keywordShare": "分享",
-          "keywordPublish": "發布",
-          "keywordPublic": "公開",
-          "keywordPermission": "權限",
-          "keywordHtml": "超文字標記語言",
-          "keywordMarkdown": "Markdown",
-          "keywordUpload": "上傳",
-          "09f41ce46c": "顯示成品按鈕",
-          "7b2b114099": "開啟成品"
-        },
-        "orcaAccount": {
-          "connected": "已連線",
-          "reconnectRequired": "您的工作階段已過期。重新登入即可使用雲端功能。",
-          "unavailable": "Orca 登入在此版本中不可用。",
-          "signedOut": "登入 Orca 帳戶以分享成品和技能。",
-          "checking": "檢查帳戶狀態...",
-          "account": "Orca 帳戶",
-          "signOut": "登出",
-          "signInAgain": "重新登入",
-          "signIn": "登入 Orca",
-          "title": "Orca 帳戶",
-          "description": "分享工作，並從另一個 Orca 用戶端連線至這部電腦。",
-          "searchDescription": "登入或登出用於分享成品和技能的帳戶。",
-          "managed": "您的團隊管理部分 Orca 設定。",
-          "deviceReportNamedViewers": "{{teams}} 的擁有者和管理員可以檢視此裝置的報告。",
-          "deviceReportViewers": "團隊擁有者和管理員可以檢視此裝置的報告。",
-          "reportingDetails": "裝置回報詳細資訊",
-          "reportingDisclosure": "「裝置」檢視會顯示您的 Orca 版本、發布頻道、裝置名稱、平台、更新狀態、以及裝置上次回報的時間。",
-          "benefitsTitle": "包含在您的帳戶中",
-          "artifactsTitle": "成品分享",
-          "artifactsDescription": "發布 HTML 和 Markdown 檔案，並管理 Orca 中的分享連結。",
-          "skillsTitle": "技能分享",
-          "skillsDescription": "透過未公開列出的連結分享單項或整套技能，並安裝到您使用的任何電腦上。",
-          "keywordAccount": "帳戶",
-          "keywordLogin": "登入",
-          "keywordLogout": "登出",
-          "keywordSignIn": "登入",
-          "keywordSignOut": "登出",
-          "keywordCloud": "雲"
-        },
         "automations": {
           "showButtonDescription": "在側邊欄顯示自動化捷徑。",
           "howItWorksTitle": "自動化如何運作",
@@ -11632,96 +10959,6 @@
           "notEnforced": "已儲存，但此執行環境（混合版本主機）不強制執行。",
           "refreshAccounts": "重新整理 GitHub 帳戶",
           "b3249d1abc": "GitHub 帳戶"
-        },
-        "shareSkills": {
-          "description": "透過未列出的連結分享您的技能。任何擁有它的人都可以安裝它們。",
-          "allowAgentPublishing": "允許代理程式和 Orca CLI 發布技能連結",
-          "allowAgentPublishingDescription": "讓命令發布明確指定名稱的已安裝技能。技能資料夾可以包含腳本、設定或機密，因此預設此功能處於關閉狀態。",
-          "allowAgentPublishingWebDescription": "僅限桌面。在主機裝置上開啟「設定」→「分享技能」以變更此設定。",
-          "selectTitle": "選擇一項或多項技能",
-          "selectDescription": "開啟「技能」，選擇「分享技能」，然後選擇要打包並透過同一個連結分享的技能。",
-          "reviewTitle": "審查並發布",
-          "reviewDescription": "上傳不可變更的套件前，請先審查其中的檔案、腳本和可執行檔。",
-          "copyTitle": "複製未列出的連結",
-          "copyDescription": "知道該連結的任何人都可以在不登入的情況下檢查並安裝所有或選定的技能。",
-          "manageTitle": "管理或撤銷連結",
-          "manageDescription": "撤銷會阻止將來的存取。已安裝在另一台機器上的技能仍保留在那裡。",
-          "linkTitle": "未列出的技能連結",
-          "linkDescription": "分享的套件無法在 Orca 中搜尋或列出。該連結是憑證，因此僅將其傳送給您信任的人。",
-          "signInTitle": "登入以分享技能",
-          "signInWebDescription": "Orca 桌面應用程式提供發布和連結管理。",
-          "signInDescription": "使用您的 Orca 帳戶發布套件並管理其連結。收件者不需要帳戶。",
-          "signInAgain": "重新登入",
-          "signIn": "登入 Orca",
-          "howToTitle": "如何分享技能",
-          "howToDescription": "透過同一個連結發布一項技能或一個套件，例如包含 30 項技能的集合。",
-          "openSkillsDescription": "發布套件、從連結安裝或管理已安裝和共享的技能。",
-          "searchDescription": "透過未列出的連結分享您的技能。任何擁有它的人都可以安裝它們。",
-          "linksReconnect": "再次登入以管理共享連結。",
-          "linksUnavailable": "共享連結目前不可用。",
-          "linkCopied": "分享連結已複製",
-          "linkRevoked": "連結已撤銷",
-          "revokeFailed": "Orca 無法撤銷此連結。",
-          "activeLinks": "啟用的共享連結",
-          "activeLinksDescription": "只有持有連結的人才能開啟。取消分享連結後，便無法再透過該連結檢視或安裝技能。",
-          "noActiveLinks": "目前沒有啟用中的連結。從「技能」發布技能套件即可建立連結。",
-          "copyLink": "複製連結",
-          "confirmUnshare": "確認取消共享",
-          "unshare": "取消分享",
-          "showButton": "顯示技能按鈕",
-          "showButtonDescription": "在側邊欄顯示技能捷徑。",
-          "keywordSkills": "技能",
-          "keywordShare": "分享",
-          "keywordBundle": "套件",
-          "keywordLink": "連結",
-          "keywordUnlisted": "未公開列出",
-          "keywordRevoke": "撤銷",
-          "ca754fefa1": "分享技能",
-          "57e360b791": "在「技能」中管理",
-          "c07ba8ab0b": "開啟技能"
-        },
-        "bitbucket": {
-          "credentials": {
-            "dialog": {
-              "title": "連線 Bitbucket",
-              "authModeLabel": "Bitbucket 認證方法",
-              "modeBasic": "電子郵件和 API 權杖",
-              "modeToken": "存取權杖",
-              "accessToken": "存取權杖",
-              "apiToken": "API 權杖",
-              "scopeUser": "顯示您的帳戶名稱",
-              "scopeRepository": "讀取建置狀態",
-              "scopeReadPullRequest": "讀取 PR",
-              "scopeWritePullRequest": "建立 PR",
-              "scopesWriteNote": "若僅需唯讀存取，請省略寫入範圍。寫入不包含讀取；請分別選擇每個範圍。",
-              "cancel": "取消",
-              "connect": "連線",
-              "accessTokenPlaceholder": "存放庫、專案或工作區存取權杖",
-              "apiTokenPlaceholder": "Atlassian API 權杖",
-              "baseUrlPlaceholder": "https://api.bitbucket.org/2.0",
-              "connectFailed": "連線失敗",
-              "emailPlaceholder": "you@example.com"
-            }
-          },
-          "integration": {
-            "card": {
-              "description": "Bitbucket Cloud 的 PR 和建置狀態。",
-              "edit": "編輯憑證",
-              "connect": "連線",
-              "accountUnknown": "Bitbucket Cloud",
-              "authModeToken": "存取權杖",
-              "authModeBasic": "電子郵件和 API 權杖",
-              "disconnect": "斷開 Bitbucket 連線",
-              "envManaged": "透過環境變數設定。取消設定 ORCA_BITBUCKET_* 變數以在 Orca 中管理此憑證。",
-              "storedAuthFailed": "無法使用已儲存的 Bitbucket 憑證驗證身分。請編輯憑證，或確認權杖仍具備 PR 存取權限。",
-              "storedCredential": "儲存在本機上的 Orca 中。 ORCA_BITBUCKET_* 環境變數在設定時優先。",
-              "notConfigured": "連結 Bitbucket Cloud 帳戶時，請使用 Atlassian API 權杖或存取權杖。也可以使用 ORCA_BITBUCKET_* 環境變數，且其優先順序較高。",
-              "disconnectFailed": "無法刪除已儲存的 Bitbucket 憑證。",
-              "statusLoadFailed": "無法確認是否有已儲存的 Bitbucket 憑證。",
-              "replaceCredentials": "管理認證資料",
-              "credentialName": "您的 Bitbucket 憑證"
-            }
-          }
         },
         "GlobalWorktreeVisibilitySourcesSetting": {
           "saveFailed": "無法儲存可見性預設值。",
@@ -12380,8 +11617,6 @@
             "7e4b2a19c0": "無法確定要回覆的 GitHub PR。",
             "430f1a62d4": "無法在主機上解決選取的討論串。",
             "updateReactionFailed": "無法更新反應。",
-            "gitlabMoreActions": "更多 MR 動作",
-            "gitlabLinkAnother": "連結另一個 MR",
             "reviewUpdatedAt": "{{review}} 更新於 {{time}}"
           },
           "CreateHostedReviewComposer": {
@@ -12991,7 +12226,6 @@
                 "baseCommitLabel": "基準提交：",
                 "failingChecks_one": "{{count}} 項檢查失敗",
                 "failingChecks_other": "{{count}} 項檢查失敗",
-                "pipelineFailed": "{{name}} 失敗",
                 "pendingChecks_one": "{{count}} 項檢查待處理",
                 "pendingChecks_other": "{{count}} 項檢查待處理",
                 "unresolvedChecks_one": "{{count}} 項檢查尚未解決",
@@ -13159,44 +12393,6 @@
                 "finished": "完成於 {{time}}",
                 "notLatestCommitDetail": "在提交 {{sha}} 上執行，而非最新提交",
                 "notLatestCommit": "較早的提交"
-              }
-            }
-          },
-          "gitlab": {
-            "mr": {
-              "merge": {
-                "state": {
-                  "04a3015a12": "可以合併",
-                  "53c6d3b7e9": "GitLab 表示該 MR 可以合併，但管線仍在執行",
-                  "65c847ad1e": "檢查待處理",
-                  "b41fbc180c": "GitLab 表示這個 MR 可以合併，但一些管線作業失敗了",
-                  "49ac4fec10": "檢查失敗",
-                  "22b7e50621": "GitLab 報告合併衝突",
-                  "96b05e374c": "衝突",
-                  "d63bb6f76e": "此合併請求仍是草稿",
-                  "b2715092c6": "草稿",
-                  "2388413f28": "此合併請求已關閉",
-                  "88d044c42f": "已關閉",
-                  "ee482a2bad": "該合併請求已被合併",
-                  "fae95ae20d": "已合併",
-                  "5105b0e584": "需要核准",
-                  "46dc85711b": "GitLab 要求此 MR 取得核准後才能合併",
-                  "893a999c8c": "要求變更",
-                  "c65408a99d": "審查者要求修改此合併請求",
-                  "01ab632a21": "未解決的討論串",
-                  "4191fdfcec": "GitLab 要求在合併之前解決未解決的討論",
-                  "bf628700f6": "檢查必須通過",
-                  "37d8637c70": "GitLab 要求管線成功才能合併此 MR",
-                  "049ea91a82": "管線仍在執行",
-                  "382c70faeb": "落後",
-                  "2c61100b3a": "合併前更新分支",
-                  "195917574e": "檢查中",
-                  "ff6db2db63": "GitLab 仍在計算此合併請求狀態",
-                  "4ecc0d90ee": "已阻塞",
-                  "a0f3de7023": "GitLab 報告此合併請求被阻止",
-                  "804ecf93e8": "GitLab 尚未報告最終合併狀態",
-                  "a5c049afe4": "GitLab 說這個 MR 可以合併"
-                }
               }
             }
           },
@@ -13930,15 +13126,6 @@
           "forkOf": "{{repo}} 的 Fork"
         }
       },
-      "pet": {
-        "pet": {
-          "models": {
-            "7433516faf": "格雷姆林",
-            "a84d5677ff": "OpenCode",
-            "2528586aa7": "克勞迪諾"
-          }
-        }
-      },
       "onboarding": {
         "AgentStep": {
           "e6a369bd04": "熱門代理程式",
@@ -13952,7 +13139,7 @@
           "agentNotOnPath": "<agent>{{agent}}</agent> 尚未加入 PATH。Orca 會將其設為預設，你可以隨時安裝。"
         },
         "IntegrationsStep": {
-          "277f30eb34": "Linear、GitLab、Bitbucket、Azure DevOps、Gitea 和 Jira 位於「設定」>「整合」中。",
+          "277f30eb34": "Linear 可在「設定」>「整合」中使用。",
           "3a3e360289": "更多任務來源",
           "80e3ce0bc9": "重新檢查",
           "04ef416712": "新增 Linear 存取",
@@ -14110,42 +13297,20 @@
             "2c69728c2a": "在瀏覽器中開啟連結",
             "6f07a18604": "名稱",
             "2e4c7c95fe": "分支",
-            "2cfc6be192": "GitLab",
             "7a47af0565": "Linear",
             "0a180280bd": "GitHub",
             "b3c60c2b7c": "智慧",
-            "26824f60dd": "全部",
-            "6fad211c66": "已關閉",
-            "2319d87718": "已合併",
-            "622864b52a": "開放",
             "fda67f0b61": "目前專案",
             "3e8bb1176a": "在設定中連線 Linear 以搜尋議題。",
             "switchTaskSourceTitle": "切換任務來源？",
             "currentTaskSource": "目前任務來源",
-            "placeholderNameOrLinearUrl": "輸入名稱、Linear URL 或 Jira URL",
+            "placeholderNameOrLinearUrl": "輸入名稱或 Linear URL",
             "placeholderWorkspaceName": "輸入工作區名稱",
-            "placeholderSmartWithBranchGitLabLinear": "輸入名稱、#1234、分支、GitHub/GitLab、Linear 或 Jira URL",
-            "placeholderSmartGitLabLinear": "輸入名稱、#1234、GitHub/GitLab、Linear 或 Jira URL",
-            "placeholderSmartWithBranchGitLab": "輸入名稱、#1234、分支、GitHub、GitLab 或 Jira URL",
-            "placeholderSmartGitLab": "輸入名稱、#1234、GitHub、GitLab 或 Jira URL",
             "unavailable": "不可用",
             "searchGitHub": "搜尋 GitHub PR 和議題",
-            "searchGitLab": "搜尋 GitLab MR 和議題",
             "searchBranches": "搜尋分支",
             "searchLinear": "搜尋 Linear 議題",
             "workspaceName": "工作區名稱",
-            "loadingJira": "正在載入 Jira 議題…",
-            "jiraDisconnected": "請在「設定」中連線 Jira 以關聯此議題",
-            "jiraSiteNotConnected": "此 Jira 網站尚未連線",
-            "jiraRuntimeUpdate": "請更新遠端執行環境以關聯 Jira",
-            "jiraReadFailed": "無法載入此 Jira 議題",
-            "chooseJiraAccount": "選擇 Jira 帳戶",
-            "jiraLoaded": "Jira 議題已載入",
-            "openSettings": "設定",
-            "retryJira": "重試",
-            "searchJira": "搜尋 Jira 議題或貼上議題 URL",
-            "jiraMode": "Jira",
-            "jiraSelectBindFailed": "無法關聯此 Jira 議題。請選擇符合的網站或重新連線 Jira，然後重試。",
             "emoji": "Emoji",
             "loadingLinearIssue": "正在載入 Linear 議題…",
             "linearLoginUnreadableTitle": "重新連線至 Linear",
@@ -14155,7 +13320,11 @@
             "crossRepoDifferentTaskSource": "GitHub URL 指向 {{repo}}，與所選的任務來源不同。",
             "crossRepoDifferentProject": "GitHub URL 指向 {{repo}}，與所選的專案不同。",
             "useAsWorkspaceName": "以 <name>「{{name}}」</name> 作為工作區名稱",
-            "createNewBranchNamed": "建立新分支 <name>{{name}}</name>"
+            "createNewBranchNamed": "建立新分支 <name>{{name}}</name>",
+            "placeholderSmartGitHub": "輸入名稱、#1234 或 GitHub URL",
+            "placeholderSmartGitHubLinear": "輸入名稱、#1234、GitHub 或 Linear URL",
+            "placeholderSmartWithBranchGitHub": "輸入名稱、#1234、分支或 GitHub URL",
+            "placeholderSmartWithBranchGitHubLinear": "輸入名稱、#1234、分支、GitHub 或 Linear URL"
           },
           "ProjectCombobox": {
             "empty": "沒有符合搜尋的專案。",
@@ -14174,26 +13343,6 @@
             "recentHeading": "最近",
             "projectsHeading": "專案",
             "foldersHeading": "資料夾"
-          }
-        }
-      },
-      "gitlab": {
-        "gitlab": {
-          "rate": {
-            "limit": {
-              "display": {
-                "ebc0e8ecf1": "正在載入 GitLab API 預算...",
-                "a2d3d1fdde": "GitLab API 預算不可用。",
-                "a2f68645ac": "重新整理 GitLab API 預算",
-                "2f9c16d6c3": "Orca 透過 GitLab CLI 使用 REST。",
-                "14e144f7a7": "GitLab API 預算",
-                "0a891e8935": "REST API",
-                "953f7c6062": "此 GitLab 主機未回傳速率限制標頭。",
-                "budget_scope_prefix": "預算範圍",
-                "resetUnknown": "未知",
-                "remainingOfLimit": "剩餘 {{remaining}}/{{limit}}，{{reset}} 後重設"
-              }
-            }
           }
         }
       },
@@ -14567,7 +13716,7 @@
             "task_step_title": "無需離開 Orca，即可讓代理程式處理任務",
             "reviewConnectedSummary": "<provider>{{provider}}</provider> 已連線，可檢視審查狀態",
             "tasksConnectedSummary": "<sources/> 已連線，可用於任務",
-            "codeHostTasksSummary": "<provider>{{provider}}</provider> 的議題可作為任務 · 若團隊在 Linear 或 Jira 規劃工作，請新增相應服務"
+            "githubTasksSummary": "<provider>{{provider}}</provider> 的議題可作為任務 · 若團隊在 Linear 規劃工作，請新增 Linear"
           },
           "connect": {
             "integration": {
@@ -14843,10 +13992,6 @@
           "expand": "放大圖片"
         },
         "IpynbViewer": {
-          "859bf9fc21": "執行儲存格",
-          "7f0d7077c6": "取消",
-          "10ed04a685": "筆記本儲存格會以筆記本資料夾為工作目錄，在此電腦上執行本機 Python。僅執行您信任的檔案中的儲存格。",
-          "9e06ae5d36": "執行筆記本程式碼？",
           "d6f37a640b": "空筆記本",
           "15ec40a735": "儲存筆記本",
           "c1601b23b2": "無法呈現筆記本",
@@ -14863,47 +14008,7 @@
           "7005960d73": "程式碼",
           "8dbe39a152": "更多儲存格操作",
           "fa8fd99cf1": "儲存格型別",
-          "kernelStarting": "正在啟動…",
-          "kernelInstalling": "正在安裝 ipykernel…",
-          "kernelDead": "核心已停止",
-          "selectKernel": "選擇核心",
-          "notPython": "該檔案不是 Python 直譯器。",
-          "interrupt": "中斷",
-          "restart": "重新啟動核心",
-          "runAll": "全部執行",
           "clearAll": "清除所有輸出",
-          "notResponding": "沒有回應。請重新啟動核心",
-          "findingPython": "正在尋找 Python 環境…",
-          "recommended": "推薦",
-          "pythonOnPath": "PATH 中的 Python",
-          "browsePython": "瀏覽 Python…",
-          "missingIpykernelTitle": "安裝 ipykernel？",
-          "missingIpykernel": "使用「{{env}}」執行儲存格需要 ipykernel 套件。",
-          "copyCommand": "複製命令",
-          "commandCopied": "命令已複製",
-          "install": "安裝",
-          "useAnotherPython": "使用其他 Python…",
-          "venvDescription": "Orca 將基於「{{env}}」在 {{folder}} 中建立 .venv，安裝 ipykernel，並在其中執行此筆記本。",
-          "installingTitle": "正在安裝 ipykernel…",
-          "installingDescription": "正在使用 pip 將 ipykernel 安裝到「{{env}}」。這可能需要一分鐘。",
-          "creatingVenvTitle": "正在建立虛擬環境…",
-          "creatingVenvDescription": "正在 {{folder}} 中建立 .venv 並安裝 ipykernel。這可能需要一分鐘。",
-          "createVenvTitle": "建立虛擬環境？",
-          "setupFailed": "操作失敗。Python 輸出：",
-          "installingButton": "正在安裝…",
-          "creatingButton": "正在建立…",
-          "createVenv": "建立 .venv",
-          "tryAgain": "重試",
-          "kernelCreatingVenv": "正在建立 .venv…",
-          "createVenvItem": "建立虛擬環境…",
-          "trustFirst": "請先執行一個儲存格以信任此筆記本",
-          "kernelStartFailed": "核心啟動失敗。",
-          "noPython": "在此電腦上未找到 Python。請從 [python.org](https://www.python.org/downloads/) 安裝，然後重新執行儲存格。",
-          "kernelDied": "核心已停止。",
-          "outputTruncated": "輸出已截斷：Orca 保留了此儲存格輸出的開頭部分，並捨棄其餘內容。如需保留全部輸出，請改為寫入檔案。",
-          "localOnly": "筆記本儲存格只能針對此電腦上的檔案執行。",
-          "pythonOnly": "Orca 中只能執行 Python 筆記本。",
-          "ownerUnresolved": "Orca 尚無法判斷此筆記本位於哪台電腦，因此無法執行其中的儲存格。",
           "invalidNotebook": "無效的筆記本",
           "cellCount_other": "{{count}} 個儲存格"
         },
@@ -15295,7 +14400,7 @@
                   "ai": {
                     "1a8c4e2b90": "啟動 AI 操作前請選擇工作區。",
                     "4f2d9a8c17": "啟動 AI 操作前請選擇存放庫。",
-                    "7c3e1b5d42": "啟動 AI 修復前請開啟 PR 或 MR。",
+                    "7c3e1b5d42": "啟動 AI 修復前請開啟 PR。",
                     "9b2f6d4a81": "此檢查沒有失敗。",
                     "2ef90c9819": "已為此檢查啟動 AI 代理程式。"
                   }
@@ -16680,41 +15785,6 @@
           }
         }
       },
-      "jira": {
-        "connect": {
-          "dialog": {
-            "63ce735809": "連線",
-            "4a2ab52781": "正在驗證…",
-            "79e7aaed39": "取消",
-            "7b3967c12f": "Atlassian API 權杖",
-            "3d81bf3ab3": "API 權杖",
-            "e91b9a4073": "you@example.com",
-            "2849ddb295": "Atlassian 信箱",
-            "70fcd360c4": "https://example.atlassian.net",
-            "e176f9d0c5": "Jira Cloud 網站 URL",
-            "d785c42b8b": "使用 Jira Cloud 網站 URL、Atlassian 信箱和 API 權杖來瀏覽議題。",
-            "8388bdea2b": "連線 Jira 網站",
-            "2e2b69e48e": "使用自行架設的 Jira 基底 URL 和個人存取權杖來瀏覽議題。",
-            "b67e919bd5": "Jira 執行個體類型",
-            "17787d6e4b": "Atlassian Cloud",
-            "bc7a831773": "自行架設",
-            "3489e186d6": "Jira 網站 URL",
-            "cbc27fa599": "https://jira.example.com",
-            "730d973bae": "個人存取權杖",
-            "8b9c7b9e7b": "Jira 個人存取權杖",
-            "ccfb086d3e": "在 Jira 個人資料的「個人存取權杖」中建立個人存取權杖。",
-            "1d947a07ab": "使用自行架設的 Jira 基底 URL、使用者名稱和密碼來瀏覽議題。",
-            "f49708c369": "Jira 身分驗證方式",
-            "84a810dd0e": "使用者名稱與密碼",
-            "8d1223fa5c": "使用者名稱",
-            "be9eba0a1b": "使用者名稱",
-            "70035652d7": "密碼",
-            "c50abbf340": "Jira 帳戶密碼",
-            "d8737db691": "使用你的 Jira Server 或 Data Center 帳戶使用者名稱和密碼。",
-            "createTokenInSettings": "在 <link>Atlassian 帳戶設定</link>中建立權杖。"
-          }
-        }
-      },
       "rightSidebar": {
         "FolderWorkspaceWorktreesPanel": {
           "unavailable": "僅在資料夾工作區中顯示工作區。",
@@ -16802,36 +15872,13 @@
               "hostCount_other": "{{count}} 台主機"
             }
           }
-        },
-        "page": {
-          "hooks": {
-            "use": {
-              "task": {
-                "page": {
-                  "jira": {
-                    "create": {
-                      "dialog": {
-                        "jiraRequiredFieldsLoadFailed": "無法載入 Jira 必填欄位。"
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
         }
       },
       "taskPageEmptyState": {
         "noProjectSourcesTitle": "未選擇專案來源",
         "noProjectSourcesDescription": "請至少選擇一個專案來源，讓 Orca 知道要從哪個主機/帳戶取得任務。",
         "noMatchingGitHubWorkTitle": "沒有符合的 GitHub 工作",
-        "changeQueryDescription": "變更查詢或清除它。",
-        "noGitLabIssuesTitle": "沒有 GitLab 議題",
-        "noGitLabIssuesDescription": "沒有 GitLab 議題符合此篩選器。",
-        "noGitLabMrsTitle": "沒有 GitLab 合併請求",
-        "noGitLabMrsDescription": "沒有 GitLab MR 符合此篩選器。",
-        "noGitLabWorkTitle": "沒有 GitLab 工作",
-        "noGitLabWorkDescription": "沒有 GitLab 工作符合此篩選器。"
+        "changeQueryDescription": "變更查詢或清除它。"
       },
       "taskSourceContextSummary": {
         "sourceUnavailable": "{{value0}} 來源不可用：{{value1}}",
@@ -16865,37 +15912,9 @@
       "ShortcutKeyCombo": {
         "07eb4985a1": "連按兩下 {{value0}}"
       },
-      "star": {
-        "nag": {
-          "StarNagToastHost": {
-            "starredThanks": "已加星，謝謝！",
-            "githubOpened": "已開啟 GitHub",
-            "opening": "正在開啟…",
-            "starring": "正在加星…",
-            "openGithub": "開啟 GitHub",
-            "starOnGithub": "在 GitHub 上加星",
-            "onboardingCompleted": "入門流程已完成！",
-            "body": "如果你目前喜歡 Orca，在 GitHub 上加星可以幫助其他開發者發現它。",
-            "dismiss": "關閉",
-            "later": "稍後"
-          }
-        }
-      },
       "nativeChat": {
         "contextMenu": {
           "copy": "複製"
-        }
-      },
-      "orca": {
-        "profiles": {
-          "signout": {
-            "confirm": {
-              "title": "登出 Orca？",
-              "description": "登出後，成品和技能分享將暫停，直到你再次登入。",
-              "cancel": "取消",
-              "action": "登出"
-            }
-          }
         }
       },
       "linear-issue-attribute-filter-dropdowns": {
@@ -17003,118 +16022,6 @@
         "streamRestartFailed": "無法重新啟動遠端瀏覽器串流。",
         "streamCapabilityUnsupported": "選取的執行環境不支援遠端瀏覽器串流。"
       },
-      "artifacts": {
-        "ArtifactsPage": {
-          "signInAgain": "請重新登入 Orca 以載入成品。",
-          "loadFailed": "無法載入成品。",
-          "deleteDescription": "刪除後，將無法再透過公開連結存取「{{name}}」。",
-          "delete": "刪除",
-          "deleteFailed": "無法刪除成品。",
-          "title": "成品",
-          "refresh": "重新整理",
-          "shareSignInHeading": "登入以分享成品",
-          "shareSignInCopy": "使用 Orca 帳戶上傳成品，並管理其公開連結。",
-          "signIn": "登入 Orca",
-          "empty": "沒有已分享的成品",
-          "emptyCopy": "開啟 HTML 或 Markdown 檔案並選取「分享為成品」，或請代理程式分享。",
-          "deleteArtifact": "刪除成品",
-          "moreAvailable": "還有更多成品",
-          "moreAvailableCopy": "載入下一頁以繼續。",
-          "loadMoreFailed": "無法載入更多成品。",
-          "publishingOff": "發布功能已停用",
-          "publishingOffCopy": "此裝置目前無法建立公開成品連結。請在「設定」→「成品」允許發布，再從已開啟的 HTML 或 Markdown 檔案分享，或請代理程式分享。",
-          "openArtifactsSettings": "成品設定",
-          "retry": "重試",
-          "reconnectHeading": "重新登入 Orca",
-          "reconnectCopy": "重新登入即可檢視及管理透過你的帳戶分享的成品。",
-          "signInAgainAction": "重新登入",
-          "unconfiguredCopy": "尚未在此電腦設定 Orca 帳戶登入。",
-          "openAccountSettings": "開啟帳戶設定"
-        },
-        "copySuccess": "成品連結已複製",
-        "copyFailed": "無法複製成品連結",
-        "copyLink": "複製連結",
-        "openInBrowser": "在瀏覽器中開啟",
-        "preview": "成品預覽",
-        "previewUnavailable": "預覽不可用",
-        "previewUnavailableDescription": "在瀏覽器中開啟此成品以檢視。",
-        "actions": "成品操作",
-        "ArtifactActions": {
-          "more": "更多成品操作"
-        },
-        "ArtifactCollection": {
-          "loadMore": "載入更多",
-          "noMatches": "沒有符合項"
-        },
-        "ArtifactDetailHeader": {
-          "publicLink": "任何取得此連結的人都能檢視",
-          "close": "關閉"
-        },
-        "updatedAt": "更新於 {{when}}",
-        "updatedRecently": "最近",
-        "expiryUnknown": "到期時間未知",
-        "expired": "連結已過期",
-        "expires": "連結將於 {{when}} 到期",
-        "ArtifactPublishButton": {
-          "a4a49da6af": "分享為成品",
-          "confirmTitle": "分享為成品",
-          "confirmDescription": "這會發布目前檔案，任何取得連結的人都能檢視。",
-          "accountTitle": "Orca 帳戶",
-          "accountDescription": "登入以建立及管理此連結。",
-          "signInAgain": "重新登入",
-          "signIn": "登入",
-          "publishingOffTitle": "成品分享已停用",
-          "publishingOffDescription": "瞭解公開連結，並在「設定」中啟用分享。",
-          "openSettings": "開啟成品設定",
-          "sharing": "正在分享…",
-          "sharePublicLink": "產生連結",
-          "publishedDescription": "任何取得此連結的人都能檢視分享的檔案。",
-          "checkingLink": "正在檢查是否已有連結…",
-          "checkFailed": "無法檢查是否已有連結。",
-          "tryAgain": "重試"
-        },
-        "artifact-publish-flow": {
-          "9a078a0c65": "無法使用成品分享功能",
-          "bba20daa6d": "請登入 Orca 後重試。",
-          "54b1805328": "無法分享成品",
-          "430019efd0": "成品已分享",
-          "2fc727c831": "成品已更新",
-          "fbb5018602": "此檔案是空的。",
-          "6112db5a1c": "此成品過大，無法分享。",
-          "e2ed5acd8c": "Orca 無法讀取此檔案。請從工作區開啟後重試。",
-          "visualUnreadable": "無法讀取此視覺化內容以進行分享。",
-          "6d475e9b25": "只能將本機 HTML 和 Markdown 檔案分享為成品。",
-          "29a406be09": "成品必須包含文字。"
-        },
-        "ArtifactPublishedLinkPanel": {
-          "copyLink": "複製連結",
-          "openLink": "開啟連結",
-          "updating": "正在更新…",
-          "update": "更新分享內容"
-        },
-        "ArtifactDetailDrawer": {
-          "description": "預覽及管理此分享成品。"
-        },
-        "ArtifactListSearchField": {
-          "label": "搜尋成品",
-          "placeholder": "搜尋...",
-          "clear": "清除搜尋"
-        },
-        "ArtifactListTableHeader": {
-          "name": "名稱",
-          "type": "類型",
-          "size": "大小",
-          "updated": "已更新",
-          "expires": "到期時間",
-          "actions": "操作"
-        },
-        "ArtifactsPageSkeleton": {
-          "loading": "正在載入成品"
-        },
-        "expiredCompact": "已過期",
-        "typeMarkdown": "Markdown",
-        "typeHtml": "HTML"
-      },
       "BrowserCookieImportMachineNotice": {
         "remoteLabel": "{{value0}} 上的瀏覽器",
         "remoteNoteRemoteStorage": "匯入作業會讀取 {{value0}} 上的瀏覽器。Cookie 會儲存在該電腦上，其螢幕上可能會出現權限提示。"
@@ -17202,18 +16109,6 @@
         "label": "取消 {{value0}} 與工作區的連結",
         "description": "Orca 將隱藏此工作區中 {{value0}} {{value1}} 的詳細資訊。{{value2}} 上的 {{value0}} 和分支不會變更。"
       },
-      "UnexpectedSignoutCard": {
-        "9f2c1a4b7d": "你已登出",
-        "3e8f5c2a91": "關閉",
-        "7b4d9e1f2a": "重新以 {{value0}} 登入，以恢復成品和技能分享。",
-        "5a1c8d3e6f": "重新登入以恢復成品和技能分享。",
-        "1f6b2c9d4e": "重新登入後可使用的功能",
-        "8d2e4f7a1b": "成品分享",
-        "2c9a5b6e8d": "發布 HTML 和 Markdown 檔案，並在 Orca 中管理所有分享連結。",
-        "9a4c6b2d7e": "技能分享",
-        "3d8e5f1b9c": "透過不公開列出的連結分享技能，並在你使用的任何電腦安裝。",
-        "c5b3e8a17d": "登入 Orca"
-      },
       "web": {
         "preloadApi": {
           "cursorAccounts": {
@@ -17225,30 +16120,8 @@
           }
         }
       },
-      "TaskPageJiraSavedFilters": {
-        "6c381858a1": "已儲存的篩選器",
-        "d14121662d": "尚無已儲存的篩選器。",
-        "af0dd8c528": "編輯 {{value0}}",
-        "bae9bd87bf": "最多可儲存 {{value0}} 個篩選器。",
-        "85506127a5": "儲存目前的篩選器",
-        "7aef259c28": "編輯 Jira 篩選器",
-        "4f0e55d2e5": "儲存 Jira 篩選器",
-        "466c1b12ce": "為此 JQL 查詢命名，以便快速存取。",
-        "e4c2f52972": "名稱",
-        "0ab71bb840": "已有同名的已儲存篩選器。",
-        "42ce360813": "JQL",
-        "7b21c59a26": "刪除篩選器",
-        "a62f9db53d": "取消",
-        "c77189bc0c": "更新篩選器",
-        "19af906d12": "儲存篩選器"
-      },
       "OrcaSignInProgress": {
-        "waiting": "等待在瀏覽器中完成登入",
-        "copyLink": "複製登入連結",
-        "copied": "已複製登入連結",
-        "copyFailed": "無法複製連結。",
-        "signingIn": "正在登入…",
-        "cancel": "取消"
+        "signingIn": "正在登入…"
       },
       "plainSshTerminal": {
         "open": "純 SSH 終端機",
@@ -17305,27 +16178,6 @@
         "checksPending_other": "{{count}} 項檢查待完成",
         "allChecksPassing": "所有檢查皆通過",
         "checksPassingOfTotal_other": "{{count}} 項檢查中有 {{passing}} 項通過"
-      },
-      "taskPageJiraBoard": {
-        "changeStatusFailed": "無法變更狀態。"
-      },
-      "jiraIssue": {
-        "loadStatusChangesFailed": "無法載入狀態變更。",
-        "loadCommentsFailed": "無法載入留言。"
-      },
-      "taskPageJiraLinkedIssues": {
-        "someIssuesFailed": "部分連結至工作區的 Jira 議題無法載入。請重新整理後再試一次。"
-      },
-      "taskPageJiraLoadState": {
-        "failedToLoadIssues": "無法載入 Jira 議題。",
-        "authFailed": "Jira 驗證失敗。請在設定中重新連線 Jira 後再試一次。",
-        "accessDenied": "Jira 拒絕存取此次議題搜尋。請檢查專案權限，或嘗試其他 JQL 查詢。",
-        "rateLimited": "此次議題搜尋觸發了 Jira 速率限制。請稍後再試。",
-        "serverError": "載入議題時 Jira 發生伺服器錯誤。請稍後再試。",
-        "jqlFailed": "Jira 無法執行此 JQL 查詢。請檢查語法後再試一次。",
-        "unreachable": "無法連線至 Jira。請檢查連線後再試一次。",
-        "loadFailed": "無法載入 Jira 議題。請稍後再試。",
-        "errorWithCode": "錯誤 {{code}}：{{summary}}"
       },
       "cmdJ": {
         "quickActionUnavailable": {
@@ -17392,11 +16244,7 @@
           "f0a4b8c2d1": "PR",
           "e9f3a7b1c0": "PR",
           "d8e2f6a0b9": "PR",
-          "c7d1e5f9a8": "GitHub",
-          "c4e8f1a2b9": "MR",
-          "b3d7e0f1a8": "合併請求",
-          "a2c6d9e0f7": "合併請求",
-          "91b5c8d7e6": "GitLab"
+          "c7d1e5f9a8": "GitHub"
         }
       }
     },
@@ -17417,16 +16265,8 @@
         "splitSourceUnpublished": "窗格未分割：其終端機尚未在主機上啟動。",
         "terminalCreateUnconfirmed": "Orca 無法確認新終端機是否已在主機上開啟。"
       },
-      "gitlabJobTraceClient": {
-        "loadFailed": "載入 GitLab 作業日誌失敗。",
-        "emptyTrace": "此 GitLab 作業沒有可用的日誌。",
-        "timedOut": "載入 GitLab 作業日誌逾時。"
-      },
       "githubCheckDetailsTimeout": {
         "timedOut": "載入檢查詳細資訊逾時。"
-      },
-      "gitlabIpcTimeout": {
-        "timedOut": "與 GitLab 通訊逾時。"
       },
       "forgeCredentialTarget": {
         "unknownHost": "尚未確定此存放庫所在的電腦。請重新連線該電腦後重試。",
@@ -17563,17 +16403,6 @@
           "managePullRequests": "不離開 Orca，即可閱讀、留言與合併 PR"
         }
       }
-    },
-    "jiraIssueAssigneeField": {
-      "label": "負責人",
-      "automatic": "自動",
-      "assignToMe": "指派給我（{{name}}）"
-    },
-    "jiraUserPicker": {
-      "select": "選擇 {{value0}}",
-      "search": "搜尋使用者",
-      "empty": "找不到使用者",
-      "useKnownId": "使用已知的使用者 ID「{{value0}}」"
     },
     "native-chat": {
       "install": {
@@ -18947,7 +17776,6 @@
     "workspace": {
       "cleanup": {
         "presentation": {
-          "gitlabMergeRequestNumber": "MR #{{value0}}",
           "githubPullRequestNumber": "PR #{{value0}}"
         },
         "browse": {
@@ -19388,21 +18216,6 @@
       "repositoryHooks": {
         "availableEnvVars": "可用的環境變數"
       },
-      "bitbucket": {
-        "credentials": {
-          "dialog": {
-            "createToken": "建立權杖",
-            "environmentManagedLine": "已由 ORCA_BITBUCKET_* 環境變數設定。取消設定後才能在此儲存。",
-            "savedLocallyOnly": "僅儲存在這台電腦上。",
-            "accessTokenNeeds": "需要提取要求的讀取權限。",
-            "atlassianEmail": "Atlassian 電子郵件",
-            "requiredScopes": "必要範圍",
-            "apiBaseUrl": "API 基礎網址",
-            "close": "關閉",
-            "verifyingEllipsis": "正在驗證…"
-          }
-        }
-      },
       "recoverServer": {
         "titleOnHost": "清除 {{host}} 上的舊鎖定？",
         "titleGeneric": "清除舊鎖定？",
@@ -19414,15 +18227,6 @@
     },
     "agentChildRow": {
       "ended": "已結束"
-    },
-    "jiraIssueTitleField": {
-      "generate": "根據描述生成標題",
-      "stop": "停止生成標題",
-      "canceled": "生成已取消。",
-      "webUnavailable": "網頁版無法產生 Jira 標題。",
-      "hostUpdateRequired": "生成 Jira 標題需要較新版本的 Orca 伺服器。請更新 Jira 連線的主機並重試。",
-      "generating": "正在生成標題。點選停止。",
-      "failed": "無法根據描述生成摘要。"
     },
     "markdown-callout": {
       "note": "備註",
@@ -19461,26 +18265,6 @@
         "bothSources": "orca.yaml + 本機",
         "localSource": "本機設定"
       }
-    },
-    "JiraIssueWorkspace": {
-      "pendingChange": "另一個議題更改正在進行中。"
-    },
-    "jiraProjectPicker": {
-      "search": "搜尋 Jira 專案",
-      "empty": "未找到專案。",
-      "label": "Jira 專案",
-      "all": "所有 Jira 專案"
-    },
-    "RepositoryJiraProjectSection": {
-      "saveFailed": "無法儲存預設 Jira 專案。",
-      "runtimeUpdate": "請更新此執行環境以儲存預設 Jira 專案。",
-      "title": "預設 Jira 專案",
-      "description": "將 Jira 議題選擇器和任務清單預設設為此專案。你可以為每個工作樹單獨更改。",
-      "none": "無預設專案",
-      "connect": "在整合中連線 Jira 以選擇專案。",
-      "keywordJira": "Jira",
-      "keywordDefaultProject": "預設專案",
-      "keywordIssuePicker": "議題選擇器"
     },
     "managed-runtime": {
       "cancelled": "已取消安裝。",
@@ -19849,11 +18633,7 @@
     },
     "createReviewFailure": {
       "authRequiredCommand": "{{providerName}} 尚未通過身分驗證。下一步：在此環境中執行 {{command}}。",
-      "authRequiredVariable": "{{providerName}} 尚未通過身分驗證。下一步：在此環境中設定 {{variable}}。",
-      "authRequiredBitbucket": "Bitbucket 尚未通過身分驗證。下一步：在「設定 > 整合」中連結 Bitbucket，或在此環境中設定 ORCA_BITBUCKET_*。",
       "signInHintCommand": "在此環境中執行 {{command}}",
-      "signInHintVariable": "在此環境中設定 {{variable}}",
-      "signInHintBitbucket": "在「設定 > 整合」中連結 Bitbucket",
       "dirty": "請先提交或捨棄本機變更，再建立 {{reviewLabel}}。",
       "detachedHead": "請先切換至分支，再建立 {{reviewLabel}}。",
       "defaultBranch": "請先選擇功能分支，再建立 {{reviewLabel}}。",
@@ -19943,14 +18723,8 @@
         "emptyCommitMessageWithDetail": "{{label}} 傳回空白訊息。CLI 輸出：{{detail}}",
         "emptyPullRequestDetails": "{{label}} 傳回的詳細資料為空白。",
         "emptyPullRequestDetailsWithDetail": "{{label}} 傳回的詳細資料為空白。CLI 輸出：{{detail}}",
-        "emptyJiraSummary": "{{label}} 傳回空白摘要。",
-        "emptyJiraSummaryWithDetail": "{{label}} 傳回空白摘要。CLI 輸出：{{detail}}",
         "commitMessageUnparseable": "無法解析產生的提交訊息。",
         "pullRequestDetailsUnparseable": "無法解析產生的 PR 詳細資料。",
-        "jiraSummaryEmptyAfterSanitization": "產生的摘要在清理後為空白。",
-        "jiraDescriptionRequired": "必須填寫描述。",
-        "jiraAccountDisconnected": "請在此主機上重新連線所選的 Jira 帳戶。",
-        "jiraSummaryBusyInOtherDraft": "另一份草稿已在產生 Jira 標題。",
         "stagedChangesReadFailed": "無法讀取已暫存的變更。",
         "noStagedChanges": "沒有可供產生摘要的已暫存變更。",
         "noBranchChanges": "沒有可供產生摘要的分支變更。",
@@ -20827,13 +19601,7 @@
       "kind": {
         "github_pr": "GitHub PR",
         "github_issue": "GitHub 議題",
-        "linear_task": "Linear 任務",
-        "gitlab_mr": "GitLab MR",
-        "gitlab_issue": "GitLab 議題",
-        "jira_task_url": "Jira 任務（URL）",
-        "bitbucket_pr": "Bitbucket PR",
-        "azure_devops_pr": "Azure DevOps PR",
-        "gitea_pr": "Gitea PR"
+        "linear_task": "Linear 任務"
       },
       "mrReference": "MR !{{number}}",
       "prReference": "PR #{{number}}",
@@ -20857,7 +19625,6 @@
       "seenIn": "出現於 {{label}}",
       "unavailableTab": "分頁無法使用",
       "sessions": "工作階段和終端機",
-      "jiraModeRequired": "選擇「智慧」或「Jira」以載入此議題。",
       "linearModeRequired": "選擇「智慧」或「Linear」以載入此議題。",
       "loadingLinear": "正在載入 Linear 議題…",
       "linearConnectRequired": "在設定中連線 Linear 以連結此議題。",
@@ -21013,98 +19780,6 @@
       "manual": "自動安裝失敗。請手動安裝此更新。",
       "deadline": "請在 {{deadline}} 前重新啟動。Orca 會在重新啟動前儲存您的工作階段。",
       "download": "開啟下載項目"
-    }
-  },
-  "jira": {
-    "connect": {
-      "scopedTokenGuide": "限定範圍的權杖需要 read:jira-work、write:jira-work 和 read:jira-user。將電子郵件留空以使用 Bearer 身分驗證。",
-      "oldHostGuide": "此遠端執行環境需要電子郵件和未限定範圍的 API 權杖。請更新遠端執行環境以使用限定範圍的權杖。",
-      "scopedDescription": "使用 Jira Cloud 網站 URL 和 API 權杖瀏覽議題。限定範圍的權杖可以省略電子郵件。",
-      "optionalEmail": "Atlassian 電子郵件（使用限定範圍的權杖時可不填）"
-    },
-    "workspace": {
-      "startAnother": "啟動新工作區",
-      "empty": "將 Jira 議題關聯到工作區，或選擇其他檢視。",
-      "openFailed": "無法開啟關聯到此 Jira 議題的工作區。",
-      "mode": "有工作區",
-      "search": "搜尋關聯的議題",
-      "linkedCount_other": "{{count}} 個工作區已連結至 {{key}}"
-    },
-    "prompt": {
-      "dialogTitle": "從範本複製提示詞",
-      "template": "範本",
-      "custom": "自訂範本",
-      "templateText": "範本文字",
-      "variables": "使用 $jira-issue 表示議題上下文，使用 $other-prompt 表示你的附加說明。儲存在此裝置上。",
-      "other": "附加說明（選填）",
-      "preview": "預覽",
-      "implementation": "開始實作",
-      "bug": "調查缺陷",
-      "testPlan": "撰寫測試計畫",
-      "prSummary": "起草 PR 摘要"
-    },
-    "copy": {
-      "context": "複製 {{key}} 的上下文",
-      "actions": "複製議題上下文"
-    },
-    "savedFilters": {
-      "retry": "重試",
-      "find": "查詢已儲存的篩選器",
-      "noMatch": "沒有相符的篩選器。",
-      "loadFailed": "無法載入已儲存的 Jira 篩選器。",
-      "saveFailed": "無法儲存 Jira 篩選器。"
-    },
-    "statusFilters": {
-      "loadFailed": "無法載入 Jira 狀態篩選器。",
-      "saveFailed": "無法儲存 Jira 狀態篩選器。",
-      "manualQuery": "狀態篩選器適用於預設檢視。清除搜尋後即可使用。",
-      "label": "按狀態篩選 Jira 議題",
-      "clear": "清除狀態",
-      "jql": "狀態篩選器 JQL",
-      "editJql": "作為 JQL 編輯",
-      "catalogHint": "狀態來自已載入的議題。清除狀態選擇以檢視此檢視中的其他狀態。"
-    },
-    "transitions": {
-      "changeStatus": "更改狀態：{{status}}",
-      "loadError": "無法載入狀態更改。",
-      "retry": "重試",
-      "loading": "正在載入狀態更改…",
-      "completeInJira": "在 Jira 中完成「{{name}}」",
-      "unsupported": "Jira 需要 Orca 目前無法收集的欄位：{{fields}}。",
-      "chooseResolution": "選擇解決結果",
-      "comment": "留言",
-      "back": "返回",
-      "apply": "更改狀態",
-      "empty": "沒有可用的狀態更改。"
-    },
-    "board": {
-      "currentSprint": "目前衝刺",
-      "viewMode": "Jira 檢視",
-      "list": "清單",
-      "board": "看板",
-      "moveIssue": "移動 {{key}}",
-      "moveTitle": "將 {{key}} 移動到 {{column}}",
-      "moveDescription": "Jira 控制哪些狀態更改可用，以及這些更改需要哪些欄位。",
-      "chooseTransition": "選擇狀態更改：",
-      "cancel": "取消",
-      "noTransition": "{{key}} 沒有可轉到 {{column}} 的狀態更改。",
-      "queryTooLong": "Jira 查詢過長。請縮短查詢或清除篩選條件。"
-    },
-    "favourites": {
-      "loadFailed": "無法載入 Jira 我的最愛。",
-      "clearFailed": "無法清除已儲存的篩選器。待載入或儲存完成後再重試。",
-      "applyFailed": "無法套用 Jira 最愛項目。",
-      "siteMismatch": "從最愛項目所屬的 Jira 網站選擇專案，或清除專案篩選器。",
-      "label": "Jira 我的最愛",
-      "chooseSite": "選擇一個已連線的 Jira 網站以使用其中的最愛項目。",
-      "unsupported": "更新 Jira 主機以使用我的最愛。",
-      "refresh": "重新整理",
-      "loading": "正在載入我的最愛…",
-      "find": "尋找 Jira 最愛項目",
-      "empty": "找不到 Jira 最愛項目。",
-      "truncated": "部分最愛項目無法列出。請在 Jira 中管理最愛項目以縮小清單。",
-      "clear": "清除 Jira 最愛項目",
-      "activeLabel": "Jira 我的最愛：{{name}}"
     }
   },
   "workspaceSpace": {
@@ -21562,11 +20237,8 @@
       "dashboardTitle": "Orca 代理程式儀表板",
       "images": "圖片",
       "importCookies": "匯入 Cookie",
-      "importPetBundle": "選擇 .codex-pet 套件",
       "importWarpFolder": "匯入 Warp 主題資料夾",
       "importWarpTheme": "匯入 Warp 主題",
-      "petImage": "寵物圖片",
-      "pickPet": "選擇寵物",
       "repoIconImages": "存放庫圖示圖片",
       "spaceTitle": "Orca Space Beta",
       "warpThemeYaml": "Warp 主題 YAML"
@@ -21609,35 +20281,6 @@
   },
   "taskProviders": {
     "errors": {
-      "jira": {
-        "apiTokenRequired": "必須提供 API 權杖。",
-        "commentBodyRequired": "必須填寫評論內容。",
-        "commentFailed": "新增評論失敗。",
-        "connectionFailed": "連線失敗。",
-        "createFailed": "無法建立議題。",
-        "credentialsRequired": "必須提供網站 URL、電子郵件和 API 權杖。",
-        "incompleteIssuePage": "Jira 傳回的議題分頁資料不完整。",
-        "incompleteProjectPage": "Jira 傳回的專案分頁資料不完整。",
-        "invalidCloudId": "此網站未提供有效的 Atlassian 雲端 ID。",
-        "invalidIssuePage": "Jira 傳回的議題分頁資料無效。",
-        "invalidProjectPage": "Jira 傳回的專案分頁資料無效。",
-        "invalidSiteIdentity": "請輸入不含憑證的 HTTP 或 HTTPS Jira 網站 URL。",
-        "invalidSiteUrl": "請輸入有效的 Jira 網站 URL。",
-        "issueKeyRequired": "必須提供議題鍵。",
-        "issueSearchLimit": "Jira 議題搜尋已超過頁數上限。請改用 JQL 選擇專案。",
-        "issueTypeRequired": "必須提供議題類型。",
-        "labelsConflict": "請傳入 labels 或 labelOperations，不能同時傳入兩者。",
-        "missingProjectIdentity": "Jira 傳回的專案既沒有 ID，也沒有專案鍵。",
-        "notConnected": "尚未連線至 Jira。",
-        "passwordRequired": "必須提供密碼。",
-        "personalTokenRequired": "必須提供個人存取權杖。",
-        "projectListLimit": "Jira 專案清單已超過頁數上限。請改用 JQL 選擇專案。",
-        "projectRequired": "必須提供專案。",
-        "repeatedIssueToken": "Jira 傳回的議題分頁權杖無效或重複。",
-        "titleRequired": "必須填寫標題。",
-        "updateFailed": "無法更新議題。",
-        "updatesRequired": "必須提供更新物件。"
-      },
       "linear": {
         "commentFailed": "建立評論失敗",
         "createFailed": "無法在 Linear 建立議題",
@@ -21654,11 +20297,6 @@
         "viewIdRequired": "必須提供自訂檢視 ID",
         "workspaceAuthExpired": "此工作區的 Linear 身分驗證已過期。"
       }
-    },
-    "jira": {
-      "connectionFailed": "連線失敗",
-      "localTokenStorage": "您的權杖儲存在本機，並會在本機執行環境的儲存機制支援時加密。",
-      "remoteTokenStorage": "您的權杖會傳送到所選遠端執行環境，並以該執行環境支援的加密方式儲存在該處。"
     },
     "linear": {
       "addAccess": "新增 Linear 存取權限",
@@ -21988,19 +20626,6 @@
         "rerunTargetNotFound": "找不到要重新執行的 GitHub 資源 — 可能已過期或遭刪除。",
         "rerunRejected": "無法重新執行檢查 — {{detail}}",
         "rerunFailed": "無法重新執行檢查：{{detail}}"
-      },
-      "gitlab": {
-        "projectUnresolved": "無法確認此存放庫的 GitLab 專案",
-        "unexpectedResponse": "GitLab 傳回非預期的回應",
-        "commentBodyRequired": "必須填寫留言內容",
-        "discussionIdRequired": "必須提供討論 ID",
-        "readyTitleConflict": "將合併請求標記為可供審查時無法更新標題",
-        "mergeRequestTitleUnreadable": "無法讀取合併請求的目前標題",
-        "rateLimited": "已達 GitLab 速率限制。請稍候幾分鐘再試。",
-        "issuePermissionDenied": "你沒有權限編輯此議題。請檢查 GitLab 權杖範圍。",
-        "jobLogPermissionDenied": "你沒有權限讀取此作業的日誌。請檢查 GitLab 權杖範圍。",
-        "jobProjectNotFound": "找不到此作業的 GitLab 專案。",
-        "jobLogFailed": "無法載入作業日誌：{{detail}}"
       }
     },
     "startPoint": {
@@ -22013,20 +20638,7 @@
         "prHeadBranchMissing": "PR #{{number}} 沒有來源分支。",
         "forkHeadUnresolved": "擷取後，無法解析來自 Fork 的 PR #{{number}} 的頂端參照。",
         "headShaEmpty": "解析 PR #{{number}} 的頂端參照時取得空白 SHA。"
-      },
-      "gitlab": {
-        "projectNotFound": "找不到此存放庫對應的 GitLab 專案。",
-        "mrNotFound": "找不到 MR !{{number}}。",
-        "mrSourceBranchMissing": "MR !{{number}} 沒有來源分支。",
-        "forkHeadUnresolved": "擷取後，無法解析來自 Fork 的 MR !{{number}} 的頂端參照。"
       }
-    },
-    "bitbucketConnect": {
-      "invalidInput": "Bitbucket 憑證無效",
-      "accessTokenRequired": "請輸入存取權杖。",
-      "emailAndApiTokenRequired": "請同時輸入電子郵件地址和 API 權杖。",
-      "rejected": "Bitbucket 拒絕了這些憑證。請檢查電子郵件地址和權杖後再試一次。",
-      "unreachable": "無法連線至 Bitbucket。請檢查網路連線或 API 基礎 URL 後再試一次。"
     }
   },
   "featureWall": {
@@ -22144,40 +20756,6 @@
     "repairing": "Orca 正在修復權限。",
     "repairFailed": "Orca 無法修復權限，這通常表示該資料夾需要系統管理員權限。",
     "runCommands": "在以系統管理員身分開啟的命令提示字元中執行以下指令，然後重新啟動 Orca："
-  },
-  "pet": {
-    "importErrors": {
-      "unsupportedFile": "不支援此檔案。請選擇 PNG、APNG、JPG、GIF、WebP 或 SVG。",
-      "fileUnreadable": "無法讀取所選檔案。",
-      "notAFile": "所選路徑不是檔案",
-      "fileTooLarge": "檔案過大（{{size}} MB）。上限為 {{max}} MB。",
-      "saveFailed": "無法儲存寵物。",
-      "pathUnreadable": "無法讀取所選路徑。",
-      "manifestMissing": "套件缺少 pet.json。",
-      "manifestInvalid": "pet.json 無效。",
-      "manifestSymlink": "pet.json 不得為符號連結。",
-      "manifestParseFailed": "無效的 pet.json：{{detail}}",
-      "bundleSaveFailed": "無法儲存寵物套件。",
-      "sheetPathNotRelative": "spritesheetPath 必須是相對於套件的路徑。",
-      "sheetPathIsRoot": "spritesheetPath 必須指向檔案，而非套件的根目錄。",
-      "sheetPathEscapes": "spritesheetPath 指向套件以外的路徑。",
-      "sheetSymlink": "精靈圖集不得為符號連結。",
-      "sheetUnsupportedType": "精靈圖集必須是 PNG、APNG、JPG、GIF 或 WebP 檔案。",
-      "sheetNotFound": "找不到精靈圖集檔案。",
-      "sheetNotAFile": "精靈圖集路徑不是檔案。",
-      "sheetTooLarge": "精靈圖集過大（{{size}} MB）。",
-      "sheetSizeLimitExceeded": "精靈圖集超過大小限制。",
-      "sheetUndecodable": "無法解碼精靈圖集影像。",
-      "sheetFrameMismatch": "精靈圖集尺寸 {{sheetWidth}}×{{sheetHeight}} 不是影格尺寸 {{frameWidth}}×{{frameHeight}} 的整數倍。",
-      "animationRowOutOfRange": "動畫「{{name}}」參照第 {{row}} 列，但精靈圖集只有 {{rows}} 列。",
-      "animationTooManyFrames": "動畫「{{name}}」有 {{frames}} 個影格，但精靈圖集只有 {{columns}} 欄。",
-      "animationDurationMismatch": "動畫「{{name}}」宣告了 {{durations}} 個影格持續時間，但有 {{frames}} 個影格。",
-      "defaultAnimationMissing": "defaultAnimation 「{{name}}」不在 animations 中。"
-    },
-    "defaultLabels": {
-      "image": "自訂寵物",
-      "bundle": "寵物套件"
-    }
   },
   "diffComments": {
     "lineRangeMeta": "第 {{start}}-{{end}} 行",

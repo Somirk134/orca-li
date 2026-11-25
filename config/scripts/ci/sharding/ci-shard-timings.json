@@ -225,8 +225,7 @@
       "src/main/skills/transaction-state/skill-install-lock.test.ts": 354,
       "src/main/skills/install/skill-install-recovery.test.ts": 454,
       "src/main/skills/install/skill-install-transaction.test.ts": 1436,
-      "src/main/skills/package-archive/skill-package-creation.test.ts": 414,
-      "src/main/skills/package-download/skill-package-download.test.ts": 177
+      "src/main/skills/package-archive/skill-package-creation.test.ts": 414
     }
   },
   "e2e": {

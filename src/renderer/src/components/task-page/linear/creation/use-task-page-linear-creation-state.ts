@@ -1,4 +1,4 @@
-import type { TaskPageJiraListProjectionModel } from '../../jira/listing/use-task-page-jira-list-projection'
+import type { TaskPageLinearBoardModel } from '../../linear/issues/use-task-page-linear-board'
 import { useState, useMemo, useEffect, useReducer, type SetStateAction } from 'react'
 import {
   useTeamMembers,
@@ -121,14 +121,14 @@ export function useLinearIssueCreationForm(
     captureNewLinearIssueDraft: retention.capture
   }
 }
-export function useTaskPageLinearCreationState(model: TaskPageJiraListProjectionModel) {
+export function useTaskPageLinearCreationState(model: TaskPageLinearBoardModel) {
   const {
     settings,
     activeModal,
     linearConnected,
     selectedLinearWorkspaceId,
     linearTaskSourceContext,
-    gitlabDialogItem,
+
     dialogWorkItem,
     newIssueOpen,
     selectedLinearIssue,
@@ -233,17 +233,15 @@ export function useTaskPageLinearCreationState(model: TaskPageJiraListProjection
     }
   }, [newLinearStates.data, newLinearIssueStateId, setNewLinearIssueStateId])
   const [linearConnectOpen, setLinearConnectOpen] = useState(false)
-  const [jiraConnectOpen, setJiraConnectOpen] = useState(false)
+
   useContextualTour(
     'tasks',
     !dialogWorkItem &&
-      !gitlabDialogItem &&
       !selectedLinearIssue &&
       !newIssueOpen &&
       !newLinearProjectOpen &&
       !newLinearIssueOpen &&
       !linearConnectOpen &&
-      !jiraConnectOpen &&
       activeModal === 'none',
     'tasks_open'
   )
@@ -293,9 +291,7 @@ export function useTaskPageLinearCreationState(model: TaskPageJiraListProjection
     newLinearMembers,
     newLinearLabels,
     linearConnectOpen,
-    setLinearConnectOpen,
-    jiraConnectOpen,
-    setJiraConnectOpen
+    setLinearConnectOpen
   })
 }
 export type TaskPageLinearCreationStateModel = ReturnType<typeof useTaskPageLinearCreationState>

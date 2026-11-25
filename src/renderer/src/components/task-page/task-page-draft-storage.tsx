@@ -4,8 +4,7 @@ import { sameGitHubOwnerRepo } from '@/components/github/IssueSourceIndicator'
 import {
   type NewLinearProjectDraft,
   isTaskCreationDraftContentful,
-  type NewLinearIssueDraft,
-  type NewJiraIssueDraft
+  type NewLinearIssueDraft
 } from '@/store/slices/task-creation/task-creation-drafts'
 import { useAppStore } from '@/store/index'
 export const hasDivergentSources = (
@@ -49,13 +48,5 @@ export function writeNewLinearIssueDraft(
     state.setNewLinearIssueDraft(draft)
   } else {
     state.clearNewLinearIssueDraft()
-  }
-}
-export function writeNewJiraIssueDraft(draft: NewJiraIssueDraft | null): void {
-  const state = useAppStore.getState()
-  if (draft && isTaskCreationDraftContentful(draft)) {
-    state.setNewJiraIssueDraft(draft)
-  } else {
-    state.clearNewJiraIssueDraft()
   }
 }

@@ -1,26 +1,11 @@
 import React, { useEffect, useState } from 'react'
-import { Github, Gitlab, Plus } from 'lucide-react'
+import { Github, Plus } from 'lucide-react'
 import { LinearIcon } from '@/components/icons/LinearIcon'
-import { JiraIcon } from '@/components/icons/JiraIcon'
 import { CommandItem } from '@/components/ui/command'
 import { CREATE_WORKTREE_ITEM_ID } from '@/lib/workspace/search/worktrees/worktree-palette-create-action'
 import type { CmdJTaskUrlCreatePreview } from '@/lib/workspace/search/worktrees/worktree-palette-task-url-match'
 import type { LinearIssue } from '../../../../shared/linear/issue-types'
 import { useTranslate } from '@/i18n/use-translate'
-
-function TaskUrlProviderIcon({
-  provider
-}: {
-  provider: CmdJTaskUrlCreatePreview['provider']
-}): React.JSX.Element {
-  if (provider === 'github') {
-    return <Github className="size-3" aria-hidden="true" />
-  }
-  if (provider === 'gitlab') {
-    return <Gitlab className="size-3" aria-hidden="true" />
-  }
-  return <JiraIcon className="size-3" />
-}
 
 export function PaletteCreateWorktreeRow({
   className,
@@ -126,7 +111,7 @@ export function PaletteCreateWorktreeRow({
       ) : taskUrlPreview ? (
         <>
           <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-border/60 bg-muted/25 text-muted-foreground/70">
-            <TaskUrlProviderIcon provider={taskUrlPreview.provider} />
+            <Github className="size-3" aria-hidden="true" />
           </div>
           <div className="min-w-0 flex-1">
             <div className="flex min-w-0 items-baseline gap-2">

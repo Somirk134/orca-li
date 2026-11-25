@@ -3,7 +3,6 @@ import type { ChecksPanelContextState } from '../review-state/use-checks-panel-c
 import type { ChecksPanelPollingState } from './use-checks-panel-polling'
 import type { ChecksPanelComposerState } from '../review-actions/use-checks-panel-composer-state'
 import type { ChecksPanelReviewState } from '../review-state/use-checks-panel-review-state'
-
 export type ChecksPanelManualRefreshInput = Pick<
   ChecksPanelControllerState,
   | 'activeConnectionId'
@@ -39,22 +38,16 @@ export type ChecksPanelManualRefreshInput = Pick<
 > &
   Pick<
     ChecksPanelContextState,
-    | 'activeGitLabReview'
     | 'activeReview'
     | 'fallbackGitHubPRNumber'
     | 'hostedReview'
     | 'hostedReviewCacheKey'
     | 'isFolder'
-    | 'isGitLabReviewContext'
-    | 'linkedAzureDevOpsPR'
-    | 'linkedBitbucketPR'
-    | 'linkedGiteaPR'
-    | 'linkedGitLabMR'
     | 'linkedPR'
     | 'pr'
     | 'prCacheKey'
     | 'prNumber'
   > &
   Pick<ChecksPanelReviewState, 'hostedReviewCreateProvider'> &
-  Pick<ChecksPanelPollingState, 'fetchGitLabDetails'> &
+  Pick<ChecksPanelPollingState, never> &
   Pick<ChecksPanelComposerState, 'isCurrentAsyncResult'>

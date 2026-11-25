@@ -27,8 +27,6 @@ export function canReadWorkspaceReferenceReview(
   const identityUrl =
     identity?.provider === 'github'
       ? `https://${identity.host ?? 'github.com'}/${identity.owner}/${identity.repo}/pull/${item.number}`
-      : identity?.provider === 'gitlab' && identity.webUrl
-        ? `${identity.webUrl}/-/merge_requests/${item.number}`
-        : null
+      : null
   return !identityUrl || isWorkspaceRepositoryAttachment({ ...item, url: identityUrl }, repo)
 }

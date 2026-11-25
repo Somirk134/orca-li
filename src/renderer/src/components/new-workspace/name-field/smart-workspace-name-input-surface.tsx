@@ -5,7 +5,6 @@ import { Input } from '@/components/ui/input'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { WorkspaceEmojiPickerButton } from '@/components/workspace-emoji/WorkspaceEmojiPickerButton'
 import { isImeCompositionKeyDown } from '@/lib/text-input/ime/ime-composition-keyboard-event'
-import { isBlockingJiraUrlIntent } from '../../../../../shared/new-workspace/smart-workspace-source-results'
 import { isBlockingLinearUrlIntent } from '../../../../../shared/new-workspace/smart-workspace-linear-intent'
 import { isComposerFieldToFieldFocus } from './smart-workspace-source-popover-focus'
 import { replaceCompletedWorkspaceEmojiShortcode } from '@/lib/workspace/display/workspace-emoji-shortcodes'
@@ -51,9 +50,7 @@ export function renderSmartWorkspaceNameInput(
     rows,
     resolvedCommandValue,
     handleSelect,
-    jiraSource,
     placeholder,
-    jiraStatusId,
     linearStatusId,
     unresolvedLinearUrlIntent,
     blockingTaskUrlResolution,
@@ -210,10 +207,7 @@ export function renderSmartWorkspaceNameInput(
         onPaste={(event) => {
           // Pasted issue URLs replace naming intent instead of extending a name fragment.
           const pasted = event.clipboardData.getData('text')
-          if (
-            !pasted ||
-            (!isBlockingJiraUrlIntent(mode, pasted) && !isBlockingLinearUrlIntent(mode, pasted))
-          ) {
+          if (!pasted || !isBlockingLinearUrlIntent(mode, pasted)) {
             return
           }
           event.preventDefault()
@@ -279,10 +273,6 @@ export function renderSmartWorkspaceNameInput(
                 return
               }
             }
-            if (mode === 'jira' || jiraSource.intent) {
-              event.preventDefault()
-              return
-            }
             onPlainEnter?.()
           }
           if (event.key === 'Tab' && !event.shiftKey && emojiMenuOpen && selectedEmojiSuggestion) {
@@ -303,10 +293,8 @@ export function renderSmartWorkspaceNameInput(
         }}
         placeholder={placeholder}
         disabled={disabled}
-        aria-busy={(jiraSource.intent && jiraSource.loading) || unresolvedLinearUrlIntent}
-        aria-describedby={
-          jiraSource.intent ? jiraStatusId : unresolvedLinearUrlIntent ? linearStatusId : undefined
-        }
+        aria-busy={unresolvedLinearUrlIntent}
+        aria-describedby={unresolvedLinearUrlIntent ? linearStatusId : undefined}
         adornment={showEmojiPickerButton ? 'trailing' : 'none'}
         className="h-9 bg-background pl-8 text-sm"
       />

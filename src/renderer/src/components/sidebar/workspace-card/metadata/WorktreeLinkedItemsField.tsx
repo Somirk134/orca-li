@@ -9,6 +9,7 @@ import { getWorkspaceAttachmentKey } from '../../../../../../shared/workspace-at
 import {
   canUseWorkspaceReviewForChecks,
   isWorkspaceRepositoryAttachment,
+  isSupportedWorkspaceAttachment,
   type AttachmentInputKind
 } from './worktree-attachment-editing'
 import { WorkspaceAttachmentComposer } from '../review/WorkspaceAttachmentComposer'
@@ -58,7 +59,7 @@ export function WorktreeLinkedItemsField({
     }
     if (
       !item.url ||
-      (item.type === 'issue' && item.provider !== 'github' && item.provider !== 'gitlab') ||
+      (item.type === 'issue' && item.provider !== 'github') ||
       isFolderWorkspace ||
       isWorkspaceRepositoryAttachment(item, repo)
     ) {
@@ -101,14 +102,15 @@ export function WorktreeLinkedItemsField({
     const next = items.filter((item) => getWorkspaceAttachmentKey(item) !== key)
     onItemsChange(next)
   }
+  const supportedItems = items.filter(isSupportedWorkspaceAttachment)
   const groups = [
     {
       label: t('workspace.links.reviews', 'Reviews'),
-      items: items.filter((item) => item.type !== 'issue')
+      items: supportedItems.filter((item) => item.type !== 'issue')
     },
     {
       label: t('workspace.links.tasks', 'Issues & tasks'),
-      items: items.filter((item) => item.type === 'issue')
+      items: supportedItems.filter((item) => item.type === 'issue')
     }
   ].filter((group) => group.items.length > 0)
 
@@ -118,7 +120,7 @@ export function WorktreeLinkedItemsField({
         <Label>{t('workspace.links.title', 'Linked work')}</Label>
         <span className="text-xs text-muted-foreground">
           {t('workspace.links.linkedCount', '{{count}} linked', {
-            count: items.length,
+            count: supportedItems.length,
             defaultValue_one: '{{count}} linked'
           })}
         </span>
@@ -137,7 +139,7 @@ export function WorktreeLinkedItemsField({
         getScopeError={getScopeError}
         error={error}
       />
-      {items.length === 0 ? (
+      {supportedItems.length === 0 ? (
         <div className="flex items-center gap-2 py-2 text-xs text-muted-foreground">
           <Link2 className="size-4 shrink-0" />
           <span>

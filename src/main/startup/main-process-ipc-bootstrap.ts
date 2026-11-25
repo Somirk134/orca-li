@@ -82,7 +82,6 @@ export function registerMainProcessIpcHandlers(): void {
   ipcMain.handle('ui:consumePendingOpenSettings', (event) =>
     state.pendingOpenSettings.matches(event.sender.id, { consume: true })
   )
-  ipcMain.handle('ui:consumePendingSkillShare', () => state.deepLinks.consumeSkillShare())
 
   ipcMain.handle('ui:consumePendingQuitAndStopAllSessions', (event) =>
     consumeQuitAndStopAllSessionsRequest(event.sender.id)

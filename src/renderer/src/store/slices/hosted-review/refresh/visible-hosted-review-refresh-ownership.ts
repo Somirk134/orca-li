@@ -4,7 +4,6 @@ import type { GitHubPRRefreshCandidate } from '../../../../../../shared/github/p
 import { getHostedReviewCacheKey } from '../hosted-review-cache-identity'
 import { findIndexedRepoOwnerForHost } from '@/lib/workspace/ownership/repo-owner-index'
 import { getRepoExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
-
 export function shouldCoordinateVisibleGitHubReview(
   state: AppState,
   worktree: Worktree,
@@ -36,20 +35,11 @@ export function shouldCoordinateVisibleGitHubReview(
     remote?.canonicalKey.split('/', 1)[0].toLowerCase() === 'github.com'
   )
 }
-
 export function hasNonGitHubReview(
   state: AppState,
-  worktree: Worktree,
+  _worktree: Worktree,
   candidate: GitHubPRRefreshCandidate
 ): boolean {
-  if (
-    worktree.linkedGitLabMR != null ||
-    worktree.linkedBitbucketPR != null ||
-    worktree.linkedAzureDevOpsPR != null ||
-    worktree.linkedGiteaPR != null
-  ) {
-    return true
-  }
   const key = getHostedReviewCacheKey(
     candidate.repoPath,
     candidate.branch,

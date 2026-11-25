@@ -1,8 +1,5 @@
-import { profileAccountUserId } from '../../orca-profiles/profile-account-user-id'
-import { activeProfileAccountId } from '../../orca-profiles/profile-account-identity'
-import { getProfileUserDataPath } from '../../orca-profiles/profile-storage-paths'
 import { crewStatusRowChange } from '../orchestration/crew/crew-changes'
-import type { PairedDeviceAccountLookup } from '../rpc/server/pairing/device-entry'
+import type { PairedDeviceTypistLookup } from '../rpc/server/pairing/device-entry'
 
 import { watchMovedWorkerResumeSessions } from '../rpc/methods/orchestration/worker/follow-up/worker-resume-session-capture'
 import { AgentTransitionDetector } from '../../agent-hooks/observations/agent-transition-detector'
@@ -115,11 +112,11 @@ export abstract class OrcaRuntimeWithAgentTransitions extends OrcaRuntimeWithTer
     this.worktreeRowsChanges?.changed()
   }
 
-  declare protected readonly getPairedDeviceAccountFn: PairedDeviceAccountLookup
+  declare protected readonly getPairedDeviceTypistFn: PairedDeviceTypistLookup
 
-  /** The Orca account a paired device says it is signed in to; null when it named none. */
-  readonly pairedDeviceAccount: PairedDeviceAccountLookup = (...args) =>
-    this.getPairedDeviceAccountFn(...args)
+  /** The computer and phone associated with a paired device. */
+  readonly pairedDeviceTypist: PairedDeviceTypistLookup = (...args) =>
+    this.getPairedDeviceTypistFn(...args)
 
   agentOrchestrationByPaneKey() {
     return this.agentOrchestrationProjection.buildByPaneKey()
@@ -127,12 +124,6 @@ export abstract class OrcaRuntimeWithAgentTransitions extends OrcaRuntimeWithTer
 
   serveOrcaProfile(profileId: string): void {
     this.servedOrcaProfileId = profileId
-  }
-
-  signedInAccount(): string | null {
-    return this.servedOrcaProfileId
-      ? profileAccountUserId(this.servedOrcaProfileId, getProfileUserDataPath())
-      : activeProfileAccountId(getProfileUserDataPath())
   }
 
   constructor(...args: ConstructorParameters<typeof OrcaRuntimeWithTerminalWorkerRestartResume>) {

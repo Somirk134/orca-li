@@ -1,17 +1,15 @@
 import type { HostedReviewProvider } from '../../../../../../shared/source-control/hosted-review/hosted-review-contracts'
 import { normalizeForgeWebHost } from '../../../../../../shared/git/remotes/git-remote-host-alias'
-import { isAzureDevOpsOrganizationName } from '../../../../../../shared/git/remotes/azure-devops-organization-name'
-
-export type ManualReviewProvider = Exclude<HostedReviewProvider, 'unsupported'>
-
+export type ManualReviewProvider = 'github'
 export type RemoteRepoRef = {
   provider: ManualReviewProvider | null
   webBaseUrl: string
   path: string
 }
-
-export type ParsedUpstream = { remoteName: string; branchName: string }
-
+export type ParsedUpstream = {
+  remoteName: string
+  branchName: string
+}
 export function parseUpstream(name: string | null | undefined): ParsedUpstream | null {
   const trimmed = name?.trim()
   if (!trimmed) {
@@ -23,7 +21,6 @@ export function parseUpstream(name: string | null | undefined): ParsedUpstream |
   }
   return { remoteName: trimmed.slice(0, slash), branchName: trimmed.slice(slash + 1) }
 }
-
 function decodeSegment(value: string): string {
   try {
     return decodeURIComponent(value)
@@ -31,11 +28,9 @@ function decodeSegment(value: string): string {
     return value
   }
 }
-
 function encodePath(path: string): string {
   return path.split('/').map(encodeURIComponent).join('/')
 }
-
 function cleanPath(path: string): string | null {
   const parts = path
     .replace(/^\/+/, '')
@@ -47,31 +42,14 @@ function cleanPath(path: string): string | null {
     .map(decodeSegment)
   return parts.length >= 2 ? parts.join('/') : null
 }
-
 function providerForHost(host: string): ManualReviewProvider | null {
-  if (host === 'github.com') {
-    return 'github'
-  }
-  if (host === 'gitlab.com') {
-    return 'gitlab'
-  }
-  if (host === 'bitbucket.org') {
-    return 'bitbucket'
-  }
-  if (
-    host === 'dev.azure.com' ||
-    host === 'ssh.dev.azure.com' ||
-    host.endsWith('.visualstudio.com')
-  ) {
-    return 'azure-devops'
-  }
-  return null
+  return host === 'github.com' ? 'github' : null
 }
 
 export function normalizeProvider(
   provider: HostedReviewProvider | null | undefined
 ): ManualReviewProvider | null {
-  return provider && provider !== 'unsupported' ? provider : null
+  return provider === 'github' ? provider : null
 }
 
 function buildWebOrigin(protocol: string, host: string, hostname: string): string {
@@ -79,82 +57,6 @@ function buildWebOrigin(protocol: string, host: string, hostname: string): strin
     ? `${protocol}//${host}`
     : `https://${hostname}`
 }
-
-function parseAzureDevOpsSshRemote(host: string, rawPath: string): RemoteRepoRef | null {
-  const sshHost = host.toLowerCase()
-  if (sshHost !== 'ssh.dev.azure.com' && sshHost !== 'vs-ssh.visualstudio.com') {
-    return null
-  }
-  const parts = cleanPath(rawPath)?.split('/') ?? []
-  if (parts.length < 4 || parts[0].toLowerCase() !== 'v3') {
-    return null
-  }
-  const [, organization, project, repository] = parts
-  const projectPath = `${encodeURIComponent(project)}/_git/${encodeURIComponent(repository)}`
-  if (sshHost === 'ssh.dev.azure.com') {
-    return {
-      provider: 'azure-devops',
-      path: `${organization}/${project}/_git/${repository}`,
-      webBaseUrl: `https://dev.azure.com/${encodePath(organization)}/${projectPath}`
-    }
-  }
-  if (!isAzureDevOpsOrganizationName(organization)) {
-    return null
-  }
-  return {
-    provider: 'azure-devops',
-    path: `${project}/_git/${repository}`,
-    webBaseUrl: `https://${organization.toLowerCase()}.visualstudio.com/${projectPath}`
-  }
-}
-
-function parseAzureDevOpsRemote(trimmed: string): RemoteRepoRef | null {
-  const scpLike = trimmed.match(/^(?:[^@/:]+@)?([^:\s/]+):([^\s]+?)(?:\.git)?$/)
-  if (scpLike) {
-    const ssh = parseAzureDevOpsSshRemote(scpLike[1], scpLike[2])
-    if (ssh) {
-      return ssh
-    }
-  }
-
-  try {
-    const url = new URL(trimmed)
-    const protocol = url.protocol.toLowerCase()
-    if (!['http:', 'https:', 'ssh:', 'git+ssh:'].includes(protocol)) {
-      return null
-    }
-    const host = url.hostname.toLowerCase()
-    const ssh = parseAzureDevOpsSshRemote(host, url.pathname)
-    if (ssh) {
-      return ssh
-    }
-    const parts = cleanPath(url.pathname)?.split('/') ?? []
-
-    const gitIndex = parts.findIndex((part) => part.toLowerCase() === '_git')
-    if (gitIndex < 1 || gitIndex + 1 >= parts.length) {
-      return null
-    }
-    const project = parts[gitIndex - 1]
-    const repository = parts[gitIndex + 1]
-    const prefix = parts.slice(0, gitIndex - 1)
-    const organization =
-      host === 'dev.azure.com' ? prefix[0] : host.endsWith('.visualstudio.com') ? null : undefined
-    const webPath =
-      organization === undefined
-        ? [...prefix, project, '_git', repository]
-        : organization
-          ? [organization, project, '_git', repository]
-          : [...prefix, project, '_git', repository]
-    return {
-      provider: 'azure-devops',
-      path: webPath.join('/'),
-      webBaseUrl: `${buildWebOrigin(protocol, url.host, url.hostname).replace(/\/+$/, '')}/${encodePath(webPath.join('/'))}`
-    }
-  } catch {
-    return null
-  }
-}
-
 export function parseRemoteRepo(
   remoteUrl: string,
   providerHint?: HostedReviewProvider | null
@@ -163,12 +65,6 @@ export function parseRemoteRepo(
   if (!trimmed || /^[A-Za-z]:[\\/]/.test(trimmed) || trimmed.startsWith('/')) {
     return null
   }
-
-  const azure = parseAzureDevOpsRemote(trimmed)
-  if (azure && (providerHint == null || providerHint === 'azure-devops')) {
-    return azure
-  }
-
   const scpLike = !trimmed.includes('://')
     ? trimmed.match(/^(?:[^@/:]+@)?([^:\s/]+):([^\s]+?)(?:\.git)?$/)
     : null
@@ -185,7 +81,6 @@ export function parseRemoteRepo(
       webBaseUrl: `https://${host}/${encodePath(path)}`
     }
   }
-
   try {
     const url = new URL(trimmed)
     const protocol = url.protocol.toLowerCase()
@@ -214,7 +109,6 @@ export function parseRemoteRepo(
     return null
   }
 }
-
 export function branchFromRef(
   ref: string | null | undefined,
   remoteName?: string | null
@@ -228,7 +122,7 @@ export function branchFromRef(
     : ['refs/heads/']
   for (const prefix of prefixes) {
     if (trimmed.startsWith(prefix)) {
-      return trimmed.slice(prefix.length) || null
+      return trimmed.slice(prefix.length)
     }
   }
   if (trimmed.startsWith('refs/remotes/')) {
@@ -242,7 +136,7 @@ export function branchFromRef(
     return slashIndex > 0 ? remoteAndBranch.slice(slashIndex + 1) : null
   }
   if (trimmed.startsWith('refs/heads/')) {
-    return trimmed.slice('refs/heads/'.length) || null
+    return trimmed.slice('refs/heads/'.length)
   }
   return trimmed
 }

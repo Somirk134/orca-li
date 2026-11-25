@@ -1,7 +1,6 @@
 import { getLinearOrganizationUrlKeyFromIssueUrl } from '../linear/links'
 import { branchRefLabel } from '../git/refs/branch-ref-label'
 import type { WorkspaceLinkedItem as FolderWorkspaceLinkedTask } from '../worktree/types'
-import type { JiraIssue } from '../jira/jira-types'
 import type { LinearIssue } from '../linear/issue-types'
 import {
   getLinkedWorkItemSuggestedName,
@@ -23,18 +22,8 @@ export type GitHubWorkspaceSource = WorkspaceSourceLinkedItem & {
   type: 'issue' | 'pr'
 }
 
-export type GitLabWorkspaceSource = WorkspaceSourceLinkedItem & {
-  provider: 'gitlab'
-  type: 'issue' | 'mr'
-}
-
 export type LinearWorkspaceSource = WorkspaceSourceLinkedItem & {
   provider: 'linear'
-  type: 'issue'
-}
-
-export type JiraWorkspaceSource = WorkspaceSourceLinkedItem & {
-  provider: 'jira'
   type: 'issue'
 }
 
@@ -42,14 +31,7 @@ export type WorkspaceSourceItemLike = Omit<WorkspaceSourceLinkedItem, 'provider'
   provider?: WorkspaceSourceProvider
 }
 
-export type WorkspaceSourceSelectionKind =
-  | 'github-pr'
-  | 'github-issue'
-  | 'gitlab-mr'
-  | 'gitlab-issue'
-  | 'branch'
-  | 'linear'
-  | 'jira'
+export type WorkspaceSourceSelectionKind = 'github-pr' | 'github-issue' | 'branch' | 'linear'
 
 export type WorkspaceSourceSelection = {
   kind: WorkspaceSourceSelectionKind
@@ -108,16 +90,6 @@ export function buildGitHubWorkspaceSource(item: {
   return { provider: 'github', ...item }
 }
 
-export function buildGitLabWorkspaceSource(item: {
-  type: 'issue' | 'mr'
-  number: number
-  title: string
-  url: string
-  repoId?: string
-}): GitLabWorkspaceSource {
-  return { provider: 'gitlab', ...item }
-}
-
 export function getUsableLinearBranchName(
   branchName: string | null | undefined
 ): string | undefined {
@@ -141,19 +113,6 @@ export function buildLinearWorkspaceSource(
     ...(issue.workspaceId ? { linearWorkspaceId: issue.workspaceId } : {}),
     ...(organizationUrlKey ? { linearOrganizationUrlKey: organizationUrlKey } : {}),
     ...(branchName ? { linearBranchName: branchName } : {})
-  }
-}
-
-export function buildJiraWorkspaceSource(
-  issue: Pick<JiraIssue, 'key' | 'title' | 'url'>
-): JiraWorkspaceSource {
-  return {
-    provider: 'jira',
-    type: 'issue',
-    number: 0,
-    title: issue.title,
-    url: issue.url,
-    jiraIdentifier: issue.key
   }
 }
 
@@ -195,22 +154,15 @@ export function buildWorkspaceSourceSelection(args: {
     return baseBranch ? { kind: 'branch', label: branchRefLabel(baseBranch) } : null
   }
   const provider = getWorkspaceSourceProvider(linkedWorkItem)
+  if (provider !== 'github' && provider !== 'linear') {
+    return null
+  }
   const kind: WorkspaceSourceSelectionKind =
-    provider === 'linear'
-      ? 'linear'
-      : provider === 'jira'
-        ? 'jira'
-        : provider === 'gitlab'
-          ? linkedWorkItem.type === 'mr'
-            ? 'gitlab-mr'
-            : 'gitlab-issue'
-          : linkedWorkItem.type === 'pr'
-            ? 'github-pr'
-            : 'github-issue'
+    provider === 'linear' ? 'linear' : linkedWorkItem.type === 'pr' ? 'github-pr' : 'github-issue'
   return {
     kind,
     label:
-      provider === 'linear' || provider === 'jira' || linkedWorkItem.number === 0
+      provider === 'linear' || linkedWorkItem.number === 0
         ? linkedWorkItem.title
         : `#${linkedWorkItem.number} ${linkedWorkItem.title}`,
     url: linkedWorkItem.url
@@ -224,5 +176,5 @@ export function shouldPreserveWorkspaceSourceOnRepoChange(
     return false
   }
   const provider = getWorkspaceSourceProvider(item)
-  return provider === 'linear' || provider === 'jira'
+  return provider === 'linear'
 }

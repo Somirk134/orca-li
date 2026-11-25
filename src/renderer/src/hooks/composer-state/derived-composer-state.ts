@@ -14,6 +14,7 @@ import {
 import { normalizeGitHubLinkQuery } from '../../../../shared/new-workspace/github-links'
 import { githubRepoIdentityKey } from '../../../../shared/github/repositories/repository-identity-key'
 import { getWorkspaceSourceProvider } from '../../../../shared/new-workspace/workspace-source'
+import { isTaskProvider } from '../../../../shared/work-items/task-providers'
 import {
   canUseIssueCommandForLinkedItemProvider,
   getWorkspaceSeedName,
@@ -152,7 +153,8 @@ export function useDerivedComposerState(input: DerivedComposerStateInput) {
     setupSupport !== 'unsupported',
     isSetupCheckPending
   )
-  const linkedWorkItemProvider = linkedWorkItem ? getWorkspaceSourceProvider(linkedWorkItem) : null
+  const sourceProvider = linkedWorkItem ? getWorkspaceSourceProvider(linkedWorkItem) : null
+  const linkedWorkItemProvider = isTaskProvider(sourceProvider) ? sourceProvider : null
 
   // Blank unseeded names need globally unique creature names; exclude retired paths too.
   const retiredNamesRefreshKey = useMemo(
@@ -183,7 +185,7 @@ export function useDerivedComposerState(input: DerivedComposerStateInput) {
     [agentPrompt, fallbackCreatureName, linkedPR, name, parsedLinkedIssueNumber]
   )
 
-  // Why: Jira/Linear use sentinel numbers that are invalid in legacy {{issue}} templates.
+  // Why: Linear uses sentinel numbers that are invalid in legacy {{issue}} templates.
   const shouldApplyLinkedOnlyTemplate =
     enableIssueAutomation &&
     !agentPrompt.trim() &&

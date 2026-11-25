@@ -6,13 +6,6 @@ import { X, ExternalLink } from 'lucide-react'
 import { toast } from 'sonner'
 import { cn } from '@/lib/class-names'
 import { LinearScopeSelector } from '@/components/task-page/source-selection/linear-scope-selector'
-import {
-  Select,
-  SelectTrigger,
-  SelectValue,
-  SelectContent,
-  SelectItem
-} from '@/components/ui/select'
 import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
 export function TaskPageSourceBar({
   model
@@ -24,23 +17,18 @@ export function TaskPageSourceBar({
     openTaskPage,
     closeTaskPage,
     updateSettings,
-    selectJiraSite,
+
     linearConnected,
-    jiraConnected,
+
     linearWorkspaces,
     selectedLinearWorkspaceId,
-    jiraSites,
-    selectedJiraSiteId,
+
     visibleSourceOptions,
     taskSource,
     taskSourceAvailabilityNoticeByProvider,
     taskSourceContextSummary,
     taskSourceManuallyChangedRef,
-    setSelectedJiraIssueKey,
-    setSelectedJiraIssueFallback,
-    setJiraIssues,
-    setJiraLoading,
-    setJiraError,
+
     defaultLinearTeamSelection,
     linearTeamSelection,
     linearTeamOptions,
@@ -185,41 +173,7 @@ export function TaskPageSourceBar({
           </Tooltip>
         </div>
       ) : null}
-      {taskSource === 'jira' && jiraConnected ? (
-        <div className="flex items-center gap-2">
-          {jiraSites.length > 1 ? (
-            <Select
-              value={selectedJiraSiteId ?? undefined}
-              onValueChange={(value) => {
-                setSelectedJiraIssueKey(null)
-                setSelectedJiraIssueFallback(null)
-                setJiraIssues([])
-                setJiraError(null)
-                setJiraLoading(true)
-                void selectJiraSite(value).catch(() => {
-                  toast.error(
-                    t('auto.components.TaskPage.d09b7631b7', 'Failed to switch Jira site.')
-                  )
-                })
-              }}
-            >
-              <SelectTrigger className="h-8 w-[220px] rounded-md border-border/50 bg-muted/50 text-xs font-medium shadow-sm">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">
-                  {t('auto.components.TaskPage.e592d99051', 'All Jira sites')}
-                </SelectItem>
-                {jiraSites.map((site) => (
-                  <SelectItem key={site.id} value={site.id}>
-                    {site.displayName}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          ) : null}
-        </div>
-      ) : null}
+      {null}
     </div>
   )
 }

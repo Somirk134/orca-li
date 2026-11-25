@@ -5,16 +5,10 @@ import {
   normalizeExecutionHostId,
   toSshExecutionHostId
 } from '../../../../../shared/execution-host/execution-host'
-
 export type LinkedReviewHints = {
   linkedGitHubPR?: number | null
   fallbackGitHubPR?: number | null
-  linkedGitLabMR?: number | null
-  linkedBitbucketPR?: number | null
-  linkedAzureDevOpsPR?: number | null
-  linkedGiteaPR?: number | null
 }
-
 export function getHostedReviewCacheKey(
   repoPath: string,
   branch: string,
@@ -27,7 +21,6 @@ export function getHostedReviewCacheKey(
   const scope = getHostedReviewCacheHostScope(settings, connectionId, executionHostId, hasRepoOwner)
   return composeRepoCacheKey(scope, repoId ?? repoPath, branch)
 }
-
 function getHostedReviewCacheHostScope(
   settings?: Pick<GlobalSettings, 'activeRuntimeEnvironmentId'> | null,
   connectionId?: string | null,
@@ -48,18 +41,8 @@ function getHostedReviewCacheHostScope(
   }
   return getSettingsFocusedExecutionHostId(settings)
 }
-
 // Branch results can differ from exact linked review; track provenance without changing cache key.
 export function linkedReviewHintKey(options?: LinkedReviewHints): string {
-  const hints = [
-    ['github', options?.linkedGitHubPR ?? options?.fallbackGitHubPR ?? null],
-    ['gitlab', options?.linkedGitLabMR ?? null],
-    ['bitbucket', options?.linkedBitbucketPR ?? null],
-    ['azure-devops', options?.linkedAzureDevOpsPR ?? null],
-    ['gitea', options?.linkedGiteaPR ?? null]
-  ] as const
-  return hints
-    .filter(([, number]) => number !== null)
-    .map(([provider, number]) => `${provider}:${number}`)
-    .join('|')
+  const number = options?.linkedGitHubPR ?? options?.fallbackGitHubPR ?? null
+  return number === null ? '' : `github:${number}`
 }

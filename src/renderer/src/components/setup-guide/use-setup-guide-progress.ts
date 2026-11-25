@@ -1,7 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { useAppStore } from '@/store/index'
-import { useOrcaTeamFeatureBlocked } from '@/lib/orca-team-policy'
-import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../../shared/orca-profiles/orca-cloud-team-policy'
 import { isGitRepoKind } from '../../../../shared/repository/repo-kind'
 import { getRepoExecutionHostId } from '../../../../shared/execution-host/execution-host'
 import { checkRuntimeHooks } from '@/runtime/repo-hooks/runtime-hooks-client'
@@ -57,10 +55,6 @@ export function useSetupGuideProgress(
   const linearStatusChecked = useAppStore((s) => s.linearStatusChecked)
   const linearStatusContextKey = useAppStore((s) => s.linearStatusContextKey)
   const checkLinearConnection = useAppStore((s) => s.checkLinearConnection)
-  const jiraStatus = useAppStore((s) => s.jiraStatus)
-  const jiraStatusChecked = useAppStore((s) => s.jiraStatusChecked)
-  const jiraStatusContextKey = useAppStore((s) => s.jiraStatusContextKey)
-  const checkJiraConnection = useAppStore((s) => s.checkJiraConnection)
   const repos = useAppStore((s) => s.repos)
   const activeRepoId = useAppStore((s) => s.activeRepoId)
   const expectedPreflightContextKey = useAppStore((s) =>
@@ -75,7 +69,6 @@ export function useSetupGuideProgress(
   const [computerUsePermissionStatusChecked, setComputerUsePermissionStatusChecked] =
     useState(false)
   const [computerUseUnavailable, setComputerUseUnavailable] = useState(false)
-  const computerUseBlocked = useOrcaTeamFeatureBlocked(ORCA_CLOUD_TEAM_POLICY_FLAGS.computerUse)
   const skillOptions = {
     enabled: shouldRefreshCoreState && activeSkillRuntime.enabled,
     discoveryTarget: activeSkillRuntime.discoveryTarget,
@@ -88,7 +81,7 @@ export function useSetupGuideProgress(
   const { installed: computerUseSkillInstalled, loading: computerUseSkillLoading } =
     useInstalledAgentSkill(COMPUTER_USE_SKILL_NAME, {
       ...skillOptions,
-      enabled: skillOptions.enabled && !computerUseBlocked
+      enabled: skillOptions.enabled
     })
   const {
     installed: detectedOrchestrationSkillInstalled,
@@ -96,7 +89,6 @@ export function useSetupGuideProgress(
   } = useInstalledAgentSkill(ORCHESTRATION_SKILL_NAME, skillOptions)
   const providerRuntimeContextKey = getProviderRuntimeContextKey(settings)
   const linearStatusCurrent = linearStatusContextKey === providerRuntimeContextKey
-  const jiraStatusCurrent = jiraStatusContextKey === providerRuntimeContextKey
   const preflightStatusCurrent = preflightStatusContextKey === expectedPreflightContextKey
 
   useEffect(() => {
@@ -109,15 +101,8 @@ export function useSetupGuideProgress(
     if (!linearStatusCurrent || !linearStatusChecked) {
       void checkLinearConnection()
     }
-    if (!jiraStatusCurrent || !jiraStatusChecked) {
-      void checkJiraConnection()
-    }
   }, [
-    checkJiraConnection,
     checkLinearConnection,
-    jiraStatusCurrent,
-    jiraStatusChecked,
-    jiraStatusContextKey,
     linearStatusCurrent,
     linearStatusChecked,
     linearStatusContextKey,
@@ -201,8 +186,7 @@ export function useSetupGuideProgress(
     setComputerUseUnavailable(permissionState.unavailable)
   }, [])
 
-  const shouldReadComputerUsePermissions =
-    shouldRefreshCoreState && !computerUseBlocked && computerUseSkillInstalled
+  const shouldReadComputerUsePermissions = shouldRefreshCoreState && computerUseSkillInstalled
   useEffect(() => {
     if (!shouldReadComputerUsePermissions) {
       // Unavailable steps must clear stale permission state before readiness is derived.
@@ -244,9 +228,6 @@ export function useSetupGuideProgress(
     linearStatus,
     linearStatusChecked,
     linearStatusContextKey,
-    jiraStatus,
-    jiraStatusChecked,
-    jiraStatusContextKey,
     providerRuntimeContextKey
   })
   const hasConnectedTaskSource = taskSourceStatus.trackerConnected
@@ -261,12 +242,11 @@ export function useSetupGuideProgress(
     // Any usable task provider settles this capability group; unrelated stale checks must not hide progress.
     preflightStatusChecked: !taskSourceStatus.checking,
     linearStatusChecked: true,
-    jiraStatusChecked: true,
     browserUseSkillDiscoveryLoading: detectedBrowserUseSkillLoading,
-    computerUseSkillDiscoveryLoading: !computerUseBlocked && computerUseSkillLoading,
+    computerUseSkillDiscoveryLoading: computerUseSkillLoading,
     orchestrationSkillDiscoveryLoading: detectedOrchestrationSkillLoading,
     setupScriptProbeReady: currentSetupScriptProbe.ready,
-    computerUseSkillInstalled: !computerUseBlocked && computerUseSkillInstalled,
+    computerUseSkillInstalled: computerUseSkillInstalled,
     computerUsePermissionStatusChecked:
       shouldReadComputerUsePermissions && computerUsePermissionStatusChecked
   })
@@ -281,7 +261,7 @@ export function useSetupGuideProgress(
         browserUseSkillInstalled: shouldRefreshCoreState
           ? detectedBrowserUseSkillInstalled
           : browserUseSkillInstalled,
-        computerUseBlocked,
+        computerUseBlocked: false,
         computerUseSkillInstalled,
         computerUsePermissionsReady:
           shouldReadComputerUsePermissions && computerUsePermissionsReady,
@@ -299,7 +279,6 @@ export function useSetupGuideProgress(
       ready,
       computerUseUnavailable,
       computerUsePermissionsReady,
-      computerUseBlocked,
       computerUseSkillInstalled,
       shouldReadComputerUsePermissions,
       detectedBrowserUseSkillInstalled,

@@ -16,14 +16,12 @@ import type { ChecksPanelReviewDataState } from '../review-data/use-checks-panel
 import type { ChecksPanelPollingState } from '../refresh/use-checks-panel-polling'
 import { buildSnapshottedThreadResolver } from '../comments/pr-comment-snapshotted-thread-resolver'
 import { markPRCommentThreadResolved } from '@/lib/source-control/review/comments/pr-comment-thread-resolution'
-import { resolveGitLabMRDiscussionForChecks } from '../review-data/gitlab-review-client'
 import { clearPRCommentsListSelection } from '../comments/pr-comments-list-selection'
 import { translate } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
 import type { ChecksAgentComposerState } from '../panel/panel-state-types'
 import type { HostedReviewInfo as ChecksPanelReview } from '../../../../../../shared/source-control/hosted-review/hosted-review-contracts'
 import { codeHostErrorText } from '@/lib/source-control/remote/code-host-error-copy'
-
 type ChecksPanelAiAcknowledgementInput = Pick<
   ChecksPanelControllerState,
   | 'addPRConversationComment'
@@ -40,8 +38,7 @@ type ChecksPanelAiAcknowledgementInput = Pick<
   | 'commentResolutionLaunchAcceptedRef'
 > &
   Pick<ChecksPanelReviewDataState, 'fetchComments'> &
-  Pick<ChecksPanelPollingState, 'fetchGitLabDetails'>
-
+  Pick<ChecksPanelPollingState, never>
 export function useChecksPanelAiAcknowledgement(model: ChecksPanelAiAcknowledgementInput) {
   const t = useTranslate()
   const {
@@ -52,7 +49,6 @@ export function useChecksPanelAiAcknowledgement(model: ChecksPanelAiAcknowledgem
     commentsRef,
     commentsSelectionClearTokenRef,
     fetchComments,
-    fetchGitLabDetails,
     pendingCommentResolutionRef,
     resolveReviewThread,
     setCommentResolutionAckBusyNow,
@@ -71,23 +67,16 @@ export function useChecksPanelAiAcknowledgement(model: ChecksPanelAiAcknowledgem
     },
     [commentsSelectionClearTokenRef, setCommentsSelectionClearRequest]
   )
-
   const refreshCommentsAfterBulkResolve = useCallback(
-    async (provider: ChecksPanelReview['provider']): Promise<void> => {
-      if (provider === 'gitlab') {
-        await fetchGitLabDetails({ commitAsCurrent: true })
-        return
-      }
+    async (_provider: ChecksPanelReview['provider']): Promise<void> => {
       await fetchComments({ force: true, userRefresh: true })
     },
-    [fetchComments, fetchGitLabDetails]
+    [fetchComments]
   )
-
   const refreshCommentsRef = useRef(refreshCommentsAfterBulkResolve)
   useLayoutEffect(() => {
     refreshCommentsRef.current = refreshCommentsAfterBulkResolve
   }, [refreshCommentsAfterBulkResolve])
-
   const resolveSelectedThreadsAfterLaunch = useCallback(
     async (resolution: NonNullable<ChecksAgentComposerState['commentResolution']>) => {
       clearSentCommentSelection(resolution.reviewContextKey)
@@ -111,9 +100,7 @@ export function useChecksPanelAiAcknowledgement(model: ChecksPanelAiAcknowledgem
       const resolveSnapshottedThread = buildSnapshottedThreadResolver({
         provider: resolution.provider,
         githubResolveTarget: resolution.githubResolveTarget,
-        gitlabTarget: resolution.gitlabTarget,
         resolveReviewThread,
-        resolveGitLabDiscussion: resolveGitLabMRDiscussionForChecks,
         isPanelStillOnLaunchReview,
         onResolvedOptimistically: (threadId) => {
           setComments((prev) => markPRCommentThreadResolved(prev, threadId, true))
@@ -214,11 +201,9 @@ export function useChecksPanelAiAcknowledgement(model: ChecksPanelAiAcknowledgem
           }
         }
       })
-
       if (isPanelStillOnLaunchReview()) {
         await refreshCommentsRef.current(resolution.provider)
       }
-
       // Report host errors only when replies were needed and supported; resolving alone legitimately yields zero replies.
       const repliedNoneDespiteHostSupport =
         canReplyOnHost &&
@@ -263,7 +248,6 @@ export function useChecksPanelAiAcknowledgement(model: ChecksPanelAiAcknowledgem
       asyncResultKeyRef
     ]
   )
-
   const commentLaunchCallbacks = (
     resolution: NonNullable<ChecksAgentComposerState['commentResolution']>
   ) => {
@@ -322,5 +306,4 @@ export function useChecksPanelAiAcknowledgement(model: ChecksPanelAiAcknowledgem
     commentLaunchCallbacks
   }
 }
-
 export type ChecksPanelAiAcknowledgementState = ReturnType<typeof useChecksPanelAiAcknowledgement>

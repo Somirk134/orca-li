@@ -68,12 +68,6 @@
         "reactionCount_one": "{{count}} {{reaction}} reaction",
         "reactionCount_other": "{{count}} {{reaction}} reactions"
       },
-      "GitLabItemDialog": {
-        "approvalsRemainingOfRequired_one": "{{count}} approval remaining of {{required}} required",
-        "approvalsRemainingOfRequired_other": "{{count}} approvals remaining of {{required}} required",
-        "approvalsRemaining_one": "{{count}} approval remaining",
-        "approvalsRemaining_other": "{{count}} approvals remaining"
-      },
       "NativeChatResumeOnRestartModal": {
         "activityMonitorCount_one": "Monitoring {{count}} background task",
         "activityMonitorCount_other": "Monitoring {{count}} background tasks",
@@ -834,26 +828,8 @@
           "tracker": {
             "integration": {
               "cards": {
-                "connectedSitePlural": "{{count}} sites connected",
-                "connectedSiteSingular": "{{count}} site connected",
                 "connectedWorkspacePlural": "{{count}} workspaces connected",
                 "connectedWorkspaceSingular": "{{count}} workspace connected"
-              }
-            }
-          }
-        },
-        "token": {
-          "source": {
-            "control": {
-              "integration": {
-                "cards": {
-                  "statusAuthFailed": "Auth failed",
-                  "statusConfigured": "Configured",
-                  "statusConnected": "Connected",
-                  "statusNotConfigured": "Not configured",
-                  "statusOptionalSetup": "Optional setup",
-                  "statusUnavailable": "Unavailable"
-                }
               }
             }
           }
@@ -1029,10 +1005,6 @@
         }
       },
       "skills": {
-        "SkillBundleInstallOutcome": {
-          "selectedChecked_one": "{{count}} selected skill checked.",
-          "selectedChecked_other": "{{count}} selected skills checked."
-        },
         "SkillDelete": {
           "nothing_one": "The {{count}} selected skill cannot be deleted from here.",
           "nothing_other": "None of the {{count}} selected skills can be deleted from here."
@@ -1053,10 +1025,6 @@
           "updated_one": "Updated {{count}} skill",
           "updated_other": "Updated {{count}} skills"
         },
-        "SkillInstallReviewContent": {
-          "placementsChecked_one": "{{count}} placement checked.",
-          "placementsChecked_other": "{{count}} placements checked."
-        },
         "count": {
           "deleteFolder_one": "{{count}} folder",
           "deleteFolder_other": "{{count}} folders",
@@ -1066,38 +1034,16 @@
           "delete_other": "Delete {{count}} skills",
           "deleted_one": "Deleted {{count}} skill",
           "deleted_other": "Deleted {{count}} skills",
-          "file_one": "{{count}} file",
-          "file_other": "{{count}} files",
-          "install_one": "Install {{count}} skill",
-          "install_other": "Install {{count}} skills",
-          "link_one": "{{count}} link",
-          "link_other": "{{count}} links",
           "result_one": "{{count}} result",
           "result_other": "{{count}} results",
-          "retry_one": "Retry {{count}} skill",
-          "retry_other": "Retry {{count}} skills",
-          "share_one": "Share {{count}} skill",
-          "share_other": "Share {{count}} skills",
           "skill_one": "{{count}} skill",
           "skill_other": "{{count}} skills",
           "source_one": "{{count}} source",
           "source_other": "{{count}} sources"
         },
-        "install": {
-          "agentCount_one": "{{count}} agent",
-          "agentCount_other": "{{count}} agents",
-          "runnableWarningOfSelected_one": "{{affectedCount}} of {{count}} selected skill include scripts or binary files: {{affected}}.",
-          "runnableWarningOfSelected_other": "{{affectedCount}} of {{count}} selected skills include scripts or binary files: {{affected}}."
-        },
         "managedRemoval": {
           "removedPreserved_one": "{{removed}} removed · {{count}} modified skill preserved.",
           "removedPreserved_other": "{{removed}} removed · {{count}} modified skills preserved."
-        },
-        "share": {
-          "executable_one": "{{count}} executable",
-          "executable_other": "{{count}} executables",
-          "script_one": "{{count}} script",
-          "script_other": "{{count}} scripts"
         }
       },
       "stats": {
@@ -1519,13 +1465,6 @@
     }
   },
   "codeHost": {
-    "bitbucketConnect": {
-      "accessTokenRequired": "Enter an access token.",
-      "emailAndApiTokenRequired": "Enter both an email and an API token.",
-      "invalidInput": "Invalid Bitbucket credentials",
-      "rejected": "Bitbucket rejected these credentials. Check the email and token, then try again.",
-      "unreachable": "Could not reach Bitbucket. Check your connection or the API base URL, then try again."
-    },
     "errors": {
       "github": {
         "autoMergeAlreadyMergeable": "This pull request can already be merged. Use Merge instead of auto-merge.",
@@ -1552,19 +1491,6 @@
         "stackMergePending": "GitHub is still merging this stack. Refresh to check its status.",
         "unexpectedResponse": "Unexpected response from GitHub"
       },
-      "gitlab": {
-        "commentBodyRequired": "Comment body is required",
-        "discussionIdRequired": "Discussion id is required",
-        "issuePermissionDenied": "You don't have permission to edit this issue. Check your GitLab token scopes.",
-        "jobLogFailed": "Failed to load the job log: {{detail}}",
-        "jobLogPermissionDenied": "You don't have permission to read this job's log. Check your GitLab token scopes.",
-        "jobProjectNotFound": "Could not find this job's GitLab project.",
-        "mergeRequestTitleUnreadable": "Could not read the current merge request title",
-        "projectUnresolved": "Could not resolve GitLab project for this repository",
-        "rateLimited": "GitLab rate limit hit. Try again in a few minutes.",
-        "readyTitleConflict": "Cannot update the title while marking a merge request ready",
-        "unexpectedResponse": "Unexpected response from GitLab"
-      },
       "invalidRequest": "Invalid request — {{detail}}",
       "invalidUpdate": "Invalid update — {{detail}}",
       "issueNotFound": "Issue not found — it may have been deleted.",
@@ -1580,12 +1506,6 @@
         "headShaEmpty": "Empty SHA resolving PR #{{number}} head.",
         "prHeadBranchMissing": "PR #{{number}} has no head branch.",
         "prNotFound": "PR #{{number}} not found."
-      },
-      "gitlab": {
-        "forkHeadUnresolved": "Could not resolve fork MR !{{number}} head after fetch.",
-        "mrNotFound": "MR !{{number}} not found.",
-        "mrSourceBranchMissing": "MR !{{number}} has no source branch.",
-        "projectNotFound": "No GitLab project found for this repository."
       },
       "remoteRefMissing": "Remote ref {{ref}} does not exist after fetch.",
       "repoNotFound": "Repo not found"
@@ -2263,48 +2183,6 @@
       "workers_one": "{{count}} worker",
       "workers_other": "{{count}} workers"
     },
-    "settings": {
-      "workspaceCleanup": {
-        "activity": {
-          "chatsDeletedCount_one": "1 chat deleted",
-          "chatsDeletedCount_other": "{{count}} chats deleted",
-          "chatsDeleted_one": "Deleted 1 chat from a deleted workspace",
-          "chatsDeleted_other": "Deleted {{count}} chats from deleted workspaces",
-          "chatsFailed_one": "1 chat couldn't be deleted",
-          "chatsFailed_other": "{{count}} chats couldn't be deleted",
-          "notListed_one": "1 more kept workspace is not listed.",
-          "notListed_other": "{{count}} more kept workspaces are not listed."
-        },
-        "change": {
-          "description_one": "This change makes 1 more workspace match right now. It'll be deleted a few seconds after you apply it.",
-          "description_other": "This change makes {{count}} more workspaces match right now. They'll be deleted a few seconds after you apply it."
-        },
-        "disableIgnoredFiles": {
-          "matches_one": "Without pinning, {{count}} additional workspace will be deleted a few seconds after you turn off protection.",
-          "matches_other": "Without pinning, {{count}} additional workspaces will be deleted a few seconds after you turn off protection."
-        },
-        "enable": {
-          "description_one": "1 workspace matches right now. It'll be deleted a few seconds after you turn this on.",
-          "description_other": "{{count}} workspaces match right now. They'll be deleted a few seconds after you turn this on."
-        },
-        "rules": {
-          "inactiveDescription": "No activity for {{count}} days.",
-          "inactiveDescription_one": "No activity for 1 day.",
-          "inactiveDescription_other": "No activity for {{count}} days.",
-          "matchesCount": "Matches {{count}} workspaces now",
-          "matchesCount_one": "Matches 1 workspace now",
-          "matchesCount_other": "Matches {{count}} workspaces now"
-        },
-        "status": {
-          "lastRunChats_one": "Last run {{when}} deleted 1 chat from a deleted workspace.",
-          "lastRunChats_other": "Last run {{when}} deleted {{count}} chats from deleted workspaces.",
-          "lastRunFreed_one": "Last run {{when}} removed 1 workspace and freed {{size}}.",
-          "lastRunFreed_other": "Last run {{when}} removed {{count}} workspaces and freed {{size}}.",
-          "lastRunRemoved_one": "Last run {{when}} removed 1 workspace.",
-          "lastRunRemoved_other": "Last run {{when}} removed {{count}} workspaces."
-        }
-      }
-    },
     "tab": {
       "bar": {
         "bulkClose": {
@@ -2396,12 +2274,6 @@
       }
     }
   },
-  "jira": {
-    "workspace": {
-      "linkedCount_one": "{{count}} workspace linked to {{key}}",
-      "linkedCount_other": "{{count}} workspaces linked to {{key}}"
-    }
-  },
   "localBuild": {
     "liveTerminals_one": "{{count}} live terminal will reconnect after restart.",
     "liveTerminals_other": "{{count}} live terminals will reconnect after restart."
@@ -2454,40 +2326,6 @@
       "descriptionOneHour_other": "You have {{count}} tabs you haven't viewed in over an hour. Turn on Memory Saver to free up their memory.",
       "description_one": "You have {{count}} tab you haven't viewed in over {{hours}} hours. Turn on Memory Saver to free up its memory.",
       "description_other": "You have {{count}} tabs you haven't viewed in over {{hours}} hours. Turn on Memory Saver to free up their memory."
-    }
-  },
-  "pet": {
-    "defaultLabels": {
-      "bundle": "Pet bundle",
-      "image": "Custom pet"
-    },
-    "importErrors": {
-      "animationDurationMismatch": "Animation \"{{name}}\" declares {{durations}} frame durations but {{frames}} frames.",
-      "animationRowOutOfRange": "Animation \"{{name}}\" references row {{row}} but sheet has {{rows}}.",
-      "animationTooManyFrames": "Animation \"{{name}}\" has {{frames}} frames but sheet only has {{columns}} columns.",
-      "bundleSaveFailed": "Could not save the pet bundle.",
-      "defaultAnimationMissing": "defaultAnimation \"{{name}}\" not in animations.",
-      "fileTooLarge": "File is too large ({{size}} MB). Max is {{max}} MB.",
-      "fileUnreadable": "Could not read the selected file.",
-      "manifestInvalid": "pet.json is invalid.",
-      "manifestMissing": "Bundle is missing pet.json.",
-      "manifestParseFailed": "Invalid pet.json: {{detail}}",
-      "manifestSymlink": "pet.json must not be a symlink.",
-      "notAFile": "Selected path is not a file",
-      "pathUnreadable": "Could not read the selected path.",
-      "saveFailed": "Could not save the pet.",
-      "sheetFrameMismatch": "Spritesheet {{sheetWidth}}×{{sheetHeight}} is not a clean multiple of frame {{frameWidth}}×{{frameHeight}}.",
-      "sheetNotAFile": "Spritesheet path is not a file.",
-      "sheetNotFound": "Spritesheet file not found.",
-      "sheetPathEscapes": "spritesheetPath escapes the bundle.",
-      "sheetPathIsRoot": "spritesheetPath must point to a file, not the bundle root.",
-      "sheetPathNotRelative": "spritesheetPath must be relative to the bundle.",
-      "sheetSizeLimitExceeded": "Spritesheet exceeded the size limit.",
-      "sheetSymlink": "spritesheet must not be a symlink.",
-      "sheetTooLarge": "Spritesheet is too large ({{size}} MB).",
-      "sheetUndecodable": "Could not decode the spritesheet image.",
-      "sheetUnsupportedType": "Spritesheet must be a PNG, APNG, JPG, GIF, or WebP.",
-      "unsupportedFile": "Unsupported file. Pick a PNG, APNG, JPG, GIF, WebP, or SVG."
     }
   },
   "projectViews": {
@@ -2815,14 +2653,8 @@
         "commitMessageUnparseable": "Generated commit message could not be parsed.",
         "emptyCommitMessage": "{{label}} returned an empty message.",
         "emptyCommitMessageWithDetail": "{{label}} returned an empty message. CLI output: {{detail}}",
-        "emptyJiraSummary": "{{label}} returned an empty summary.",
-        "emptyJiraSummaryWithDetail": "{{label}} returned an empty summary. CLI output: {{detail}}",
         "emptyPullRequestDetails": "{{label}} returned an empty details.",
         "emptyPullRequestDetailsWithDetail": "{{label}} returned an empty details. CLI output: {{detail}}",
-        "jiraAccountDisconnected": "Reconnect the selected Jira account on this host.",
-        "jiraDescriptionRequired": "Description is required.",
-        "jiraSummaryBusyInOtherDraft": "A Jira title is already being generated in another draft.",
-        "jiraSummaryEmptyAfterSanitization": "Generated summary was empty after sanitization.",
         "kimiAgentChangeOnResume": "Kimi cannot change the agent when resuming a session. Remove the agent override or start a new session in the generation recipe or CLI arguments.",
         "kimiAgentOptionsConflict": "Kimi received conflicting or repeated agent options. Keep a single --agent or --agent-file option in the generation recipe or CLI arguments, then retry.",
         "kimiAuthFailed": "Kimi could not authenticate. Sign in or correct provider credentials on the execution host, then retry.",

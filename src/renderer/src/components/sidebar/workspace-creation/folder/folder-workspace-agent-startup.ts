@@ -3,6 +3,7 @@ import {
   type AgentStartupSettings
 } from '../../../../../../shared/agent-launch/startup/agent-startup-plan-inputs'
 import type { LinkedWorkItemSummary } from '@/lib/workspace/creation/new-workspace'
+import { isTaskProvider } from '../../../../../../shared/work-items/task-providers'
 import { resolveRepoExecutionHostPlatform } from '@/runtime/hosts/platform/execution-host-facts'
 import type { ExecutionHostPlatformFact } from '@/runtime/hosts/platform/execution-host-platform-fact'
 import type { AppState } from '@/store/types'
@@ -40,7 +41,13 @@ export function resolveFolderWorkspaceLaunchDraft(
   linkedWorkItem: LinkedWorkItemSummary,
   note: string
 ): string | null {
-  const { prompt, draftPrompt } = resolveQuickCreateLinkedWorkItemPrompt(linkedWorkItem, note)
+  const { prompt, draftPrompt } = resolveQuickCreateLinkedWorkItemPrompt(
+    {
+      ...linkedWorkItem,
+      provider: isTaskProvider(linkedWorkItem.provider) ? linkedWorkItem.provider : undefined
+    },
+    note
+  )
   return (draftPrompt ?? prompt.trim()) || null
 }
 

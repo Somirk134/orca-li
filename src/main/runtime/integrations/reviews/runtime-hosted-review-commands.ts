@@ -176,10 +176,6 @@ export class RuntimeHostedReviewCommands {
     reportReadOutcome?: boolean
     linkedGitHubPR?: number | null
     fallbackGitHubPR?: number | null
-    linkedGitLabMR?: number | null
-    linkedBitbucketPR?: number | null
-    linkedAzureDevOpsPR?: number | null
-    linkedGiteaPR?: number | null
   }): Promise<HostedReviewForBranchReply> {
     const repo = await this.deps.resolveRepo(args.repoSelector)
     const executionOptions = this.deps.getExecutionOptions(repo, args.admissionTier ?? 'background')
@@ -193,10 +189,6 @@ export class RuntimeHostedReviewCommands {
       ...(args.userRefresh === true ? { userRefresh: true } : {}),
       linkedGitHubPR: args.linkedGitHubPR ?? null,
       fallbackGitHubPR: args.linkedGitHubPR == null ? (args.fallbackGitHubPR ?? null) : null,
-      linkedGitLabMR: args.linkedGitLabMR ?? null,
-      linkedBitbucketPR: args.linkedBitbucketPR ?? null,
-      linkedAzureDevOpsPR: args.linkedAzureDevOpsPR ?? null,
-      linkedGiteaPR: args.linkedGiteaPR ?? null,
       ...executionOptions
     })
     const review = read.review
@@ -226,10 +218,6 @@ export class RuntimeHostedReviewCommands {
           behind: args.behind,
           linkedGitHubPR: args.linkedGitHubPR ?? null,
           fallbackGitHubPR: args.linkedGitHubPR == null ? (args.fallbackGitHubPR ?? null) : null,
-          linkedGitLabMR: args.linkedGitLabMR ?? null,
-          linkedBitbucketPR: args.linkedBitbucketPR ?? null,
-          linkedAzureDevOpsPR: args.linkedAzureDevOpsPR ?? null,
-          linkedGiteaPR: args.linkedGiteaPR ?? null,
           currentHeadOid: args.currentHeadOid ?? null,
           ...executionOptions
         }),

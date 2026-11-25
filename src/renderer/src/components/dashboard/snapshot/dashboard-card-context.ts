@@ -26,13 +26,7 @@ export type DashboardCardContext = {
 }
 
 function hasLinkedReview(worktree: Worktree): boolean {
-  return [
-    worktree.linkedPR,
-    worktree.linkedGitLabMR,
-    worktree.linkedBitbucketPR,
-    worktree.linkedAzureDevOpsPR,
-    worktree.linkedGiteaPR
-  ].some(isPositiveHostedReviewNumber)
+  return isPositiveHostedReviewNumber(worktree.linkedPR)
 }
 
 function resolveReview(
@@ -59,7 +53,7 @@ function resolveReview(
     ]
   const hostedReview = hostedReviewEntry?.data
   if (
-    hostedReview &&
+    hostedReview?.provider === 'github' &&
     canUseParentPrChecksHostedReviewCacheEntry(worktree, hostedReview, hostedReviewEntry, t)
   ) {
     return { number: hostedReview.number, state: hostedReview.state }

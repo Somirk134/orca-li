@@ -24,23 +24,19 @@ import type {
 import type { PRCheckDetail } from '../../../../../../shared/github/checks/check-types'
 import type { PRComment } from '../../../../../../shared/github/comments/comment-types'
 import type { PRRefreshErrorType } from '../../../../../../shared/github/pull-requests/refresh/pull-request-refresh-types'
-import type { GitLabProjectRef } from '../../../../../../shared/gitlab/gitlab-types'
 import type { PRCommentsListSelectionClearRequest } from '../comments/pr-comments-list-selection'
 import {
   buildChecksPanelGitStatusContextKey,
   type ChecksPanelGitStatusSnapshot
 } from '../refresh/checks-panel-git-status-snapshot'
 import type { ChecksAgentComposerState, HostedReviewCreationSnapshot } from './panel-state-types'
-
 const EMPTY_CHECKS: PRCheckDetail[] = []
 const EMPTY_COMMENTS: PRComment[] = []
-
 export function useChecksPanelControllerState() {
   // The sidebar remains mounted while closed; stop hidden checks/comments/cwd polling.
   const rightSidebarOpen = useAppStore((s) => s.rightSidebarOpen)
   const rightSidebarTab = useAppStore((s) => s.rightSidebarTab)
   const isPanelVisible = rightSidebarOpen && rightSidebarTab === 'checks'
-
   // Follow terminal cwd across worktrees/stacks, falling back to sidebar selection.
   const defaultActiveWorktree = useActiveWorktree()
   const { worktree: activeWorktree } = useChecksPanelTerminalWorktree({
@@ -83,7 +79,6 @@ export function useChecksPanelControllerState() {
   const updateWorktreeMeta = useAppStore((s) => s.updateWorktreeMeta)
   const updateWorktreeGitIdentity = useAppStore((s) => s.updateWorktreeGitIdentity)
   const openModal = useAppStore((s) => s.openModal)
-
   const fetchPRChecks = useAppStore((s) => s.fetchPRChecks)
   const fetchPRCheckDetails = useAppStore((s) => s.fetchPRCheckDetails)
   const fetchPRComments = useAppStore((s) => s.readPRComments)
@@ -94,21 +89,14 @@ export function useChecksPanelControllerState() {
   const detectedAgentIds = useAppStore((s) =>
     activeWorktreeId ? readDetectedAgentsForWorktree(s, activeWorktreeId) : s.detectedAgentIds
   )
-
   const [checksState, setChecksState] = useState<PRCheckDetail[] | null>(null)
   const checks = checksState ?? EMPTY_CHECKS
-  // The GitLab parent pipeline from the same reply as its jobs; every other checks write clears it.
-  const [gitLabPipelineCheck, setGitLabPipelineCheck] = useState<PRCheckDetail | null>(null)
   // Distinguish failed reads from No checks configured.
   const [checksError, setChecksError] = useState<string | null>(null)
-  const setChecks = useCallback(
-    (next: PRCheckDetail[] | null, pipelineCheck: PRCheckDetail | null = null) => {
-      setChecksError(null)
-      setChecksState(next)
-      setGitLabPipelineCheck(pipelineCheck)
-    },
-    []
-  )
+  const setChecks = useCallback((next: PRCheckDetail[] | null) => {
+    setChecksError(null)
+    setChecksState(next)
+  }, [])
   const [checksLoading, setChecksLoading] = useState(false)
   const [{ data: commentsState, error: commentsError }, setCommentsRead] = useState<{
     data: PRComment[] | null | undefined
@@ -185,12 +173,10 @@ export function useChecksPanelControllerState() {
   const [titleSaving, setTitleSaving] = useState(false)
   const titleInputRef = useRef<HTMLInputElement>(null)
   const titleInputFocusTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const pollIntervalRef = useRef(30_000) // start at 30s, backs off to 120s
+  const pollIntervalRef = useRef(30000) // start at 30s, backs off to 120s
   const mountedRef = useMountedRef()
   const confirm = useConfirmationDialog()
   const prevChecksRef = useRef<string>('')
-  // Fork MR pipelines live in the source project; fetch job traces from the MR project rather than the repo remote.
-  const gitLabProjectRefRef = useRef<GitLabProjectRef | null>(null)
   const conflictSummaryRefreshKeyRef = useRef<string | null>(null)
   commentsRef.current = comments
   const prGenerationRecords = useAppStore((s) => s.pullRequestGenerationRecords)
@@ -199,7 +185,6 @@ export function useChecksPanelControllerState() {
   )
   const setPullRequestGenerationRecord = useAppStore((s) => s.setPullRequestGenerationRecord)
   const updatePullRequestGenerationRecord = useAppStore((s) => s.updatePullRequestGenerationRecord)
-
   const saveLaunchActionDefault = useCallback(
     async (
       target: SourceControlAiWriteTarget,
@@ -251,7 +236,7 @@ export function useChecksPanelControllerState() {
   // Route Git by workspace ownership rather than focused server.
   const ownerTarget = useWorktreeGitOwnerTarget(activeWorktreeId)
   const ownerCopyHostId = useWorktreeGitCopyHostId(activeWorktreeId)
-  const repoConnectionId = repo?.connectionId?.trim() || null
+  const repoConnectionId = repo?.connectionId?.trim() ?? null
   // Separate local host/WSL distros; remote IDs already scope SSH/runtime contexts.
   const localExecutionScope = useMemo<string | null>(() => {
     if (runtimeEnvironmentId != null || repoConnectionId != null) {
@@ -269,10 +254,6 @@ export function useChecksPanelControllerState() {
     worktreePath: activeWorktreePath,
     branch,
     linkedGitHubPR: activeWorktree?.linkedPR ?? null,
-    linkedGitLabMR: activeWorktree?.linkedGitLabMR ?? null,
-    linkedBitbucketPR: activeWorktree?.linkedBitbucketPR ?? null,
-    linkedAzureDevOpsPR: activeWorktree?.linkedAzureDevOpsPR ?? null,
-    linkedGiteaPR: activeWorktree?.linkedGiteaPR ?? null,
     runtimeEnvironmentId,
     repoConnectionId,
     localExecutionScope,
@@ -320,7 +301,6 @@ export function useChecksPanelControllerState() {
     detectedAgentIds,
     checks,
     checksLoaded: checksState !== null,
-    gitLabPipelineCheck,
     setChecks,
     checksLoading,
     setChecksLoading,
@@ -389,7 +369,6 @@ export function useChecksPanelControllerState() {
     mountedRef,
     confirm,
     prevChecksRef,
-    gitLabProjectRefRef,
     conflictSummaryRefreshKeyRef,
     prGenerationRecords,
     allocatePullRequestGenerationRequestId,
@@ -417,5 +396,4 @@ export function useChecksPanelControllerState() {
     panelContextKeyRef
   }
 }
-
 export type ChecksPanelControllerState = ReturnType<typeof useChecksPanelControllerState>

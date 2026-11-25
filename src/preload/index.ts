@@ -28,10 +28,7 @@ import { crashReportsApi } from './api/diagnostics/crash-reports-bridge'
 import { exportApi } from './api/document-preview/export-bridge'
 import { ghApi } from './api/github/gh-bridge'
 import { hostedReviewApi } from './api/hosted-review/hosted-review-bridge'
-import { glApi } from './api/gitlab/gitlab'
-import { bitbucketApi } from './api/hosted-review/bitbucket-bridge'
 import { linearApi } from './api/work-items/linear-bridge'
-import { jiraApi } from './api/work-items/jira-bridge'
 import { diagnosticsApi } from './api/diagnostics/diagnostics-bridge'
 import { settingsApi } from './api/preferences/settings-bridge'
 import { agentAwakeApi } from './api/agent-status/agent-awake-bridge'
@@ -121,10 +118,7 @@ const api = {
   export: exportApi,
   gh: ghApi,
   hostedReview: hostedReviewApi,
-  gl: glApi,
-  bitbucket: bitbucketApi,
   linear: linearApi,
-  jira: jiraApi,
   browserExtensionsAssignBanner: browserExtensionsAssignBannerApi,
   diagnostics: diagnosticsApi,
   settings: settingsApi,

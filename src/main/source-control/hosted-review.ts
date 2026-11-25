@@ -9,7 +9,6 @@ import {
   type HostedReviewInfo
 } from '../../shared/source-control/hosted-review/hosted-review-contracts'
 import { assertRemoteUrlReadable } from '../git/remotes/remote-url-probe'
-import { forgetGiteaPullRequestReads } from '../gitea/pull-request-read-forgetting'
 import type { ForgeProviderId } from './forge-provider'
 import { getForgeProviderForRepository } from './forge-provider-detection'
 import { hostedReviewSshConnectionId } from './hosted-review-execution-host'
@@ -29,14 +28,6 @@ function reviewLinkForProvider(
         linkedReviewNumber: input.linkedGitHubPR ?? null,
         fallbackReviewNumber: input.linkedGitHubPR == null ? (input.fallbackGitHubPR ?? null) : null
       }
-    case 'gitlab':
-      return { linkedReviewNumber: input.linkedGitLabMR ?? null }
-    case 'bitbucket':
-      return { linkedReviewNumber: input.linkedBitbucketPR ?? null }
-    case 'azure-devops':
-      return { linkedReviewNumber: input.linkedAzureDevOpsPR ?? null }
-    case 'gitea':
-      return { linkedReviewNumber: input.linkedGiteaPR ?? null }
   }
 }
 
@@ -53,10 +44,6 @@ export async function readHostedReviewForBranch(
     branch: string
     linkedGitHubPR?: number | null
     fallbackGitHubPR?: number | null
-    linkedGitLabMR?: number | null
-    linkedBitbucketPR?: number | null
-    linkedAzureDevOpsPR?: number | null
-    linkedGiteaPR?: number | null
     currentHeadOid?: string | null
     /** Selected-worktree surfaces earn per-minute pacing (#11532). */
     active?: boolean
@@ -67,15 +54,7 @@ export async function readHostedReviewForBranch(
 ): Promise<HostedReviewForBranchOutcome> {
   const branchName = input.branch.replace(/^refs\/heads\//, '')
   // Detached HEAD skips branch lookup but still permits exact provider ids.
-  if (
-    !branchName &&
-    input.linkedGitHubPR == null &&
-    input.fallbackGitHubPR == null &&
-    input.linkedGitLabMR == null &&
-    input.linkedBitbucketPR == null &&
-    input.linkedAzureDevOpsPR == null &&
-    input.linkedGiteaPR == null
-  ) {
+  if (!branchName && input.linkedGitHubPR == null && input.fallbackGitHubPR == null) {
     return cachedHostedReviewOutcome(null)
   }
 
@@ -128,14 +107,7 @@ export async function readHostedReviewForBranch(
           })
           return null
         }
-        const providerOptions = provider.id === 'github' ? resolvedInput : input
-        if (input.userRefresh === true && provider.id === 'gitea') {
-          await forgetGiteaPullRequestReads({
-            repoPath: input.repoPath,
-            executionHostId: input.executionHostId,
-            localGitExecOptions: getHostedReviewLocalGitOptions(input)
-          })
-        }
+        const providerOptions = resolvedInput
         return provider.getReviewForBranch({
           repoPath: input.repoPath,
           executionHostId: input.executionHostId,

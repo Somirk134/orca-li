@@ -98,15 +98,8 @@ export function useWorktreeCardReviewDetails({
       : undefined
   )
 
-  const {
-    linkedGitHubPR,
-    linkedGitLabMR,
-    linkedBitbucketPR,
-    linkedAzureDevOpsPR,
-    linkedGiteaPR,
-    cachedBranchFallbackGitHubPRNumber,
-    prDisplay
-  } = resolveWorktreeCardReview(worktree, hostedReviewEntry, prCacheEntry, t)
+  const { linkedGitHubPR, cachedBranchFallbackGitHubPRNumber, prDisplay } =
+    resolveWorktreeCardReview(worktree, hostedReviewEntry, prCacheEntry, t)
 
   return {
     detachedHeadDisplay,
@@ -126,10 +119,6 @@ export function useWorktreeCardReviewDetails({
     linearSourceContext,
     linearWorkspaceId,
     linkedGitHubPR,
-    linkedGitLabMR,
-    linkedBitbucketPR,
-    linkedAzureDevOpsPR,
-    linkedGiteaPR,
     cachedBranchFallbackGitHubPRNumber,
     prDisplay
   }

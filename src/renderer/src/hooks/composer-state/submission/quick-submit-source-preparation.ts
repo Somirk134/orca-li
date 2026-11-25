@@ -10,7 +10,6 @@ type QuickSubmitSourcePreparationInput = Pick<
   | 'decisions'
   | 'fallbackCreatureName'
   | 'lastAutoNameRef'
-  | 'linkedGitLabMR'
   | 'linkedWorkItem'
   | 'name'
   | 'parsedLinkedIssueNumber'
@@ -21,9 +20,11 @@ import { useCallback } from 'react'
 import { isTuiAgentEnabled } from '../../../../../shared/agent-launch/catalog/tui-agent-selection'
 import '@/lib/workspace/creation/new-workspace'
 import { getLinkedWorkItemWorkspaceName } from '../../../../../shared/workspace/naming/workspace-name'
-import { getJiraIssueKeyCasingSeedOptions } from '@/lib/work-items/jira/jira-issue-key-casing'
 import type { TuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent'
-import type { PendingSmartGitHubSubmitResolution } from '../linked-work-items/source-selection-decisions'
+import {
+  normalizeGitHubLinkedWorkItem,
+  type PendingSmartGitHubSubmitResolution
+} from '../linked-work-items/source-selection-decisions'
 
 export function useQuickSubmitSourcePreparation(input: QuickSubmitSourcePreparationInput) {
   const {
@@ -35,7 +36,6 @@ export function useQuickSubmitSourcePreparation(input: QuickSubmitSourcePreparat
     decisions,
     fallbackCreatureName,
     lastAutoNameRef,
-    linkedGitLabMR,
     linkedWorkItem,
     name,
     parsedLinkedIssueNumber,
@@ -49,10 +49,11 @@ export function useQuickSubmitSourcePreparation(input: QuickSubmitSourcePreparat
       requestedAgent: TuiAgent | null,
       workspaceNameSeed: string
     ) => {
-      const submitLinkedWorkItem =
+      const submitLinkedWorkItem = normalizeGitHubLinkedWorkItem(
         smartGitHubResolution.kind === 'none'
           ? linkedWorkItem
           : smartGitHubResolution.linkedWorkItem
+      )
 
       const agent =
         requestedAgent && isTuiAgentEnabled(requestedAgent, disabledTuiAgents)
@@ -67,9 +68,8 @@ export function useQuickSubmitSourcePreparation(input: QuickSubmitSourcePreparat
       const submitLinkedPR =
         smartGitHubResolution.kind === 'none' ? effectiveLinkedPR : smartGitHubResolution.linkedPR
 
-      // Why: must match the seed shown in the name field, or an auto-managed Jira name reverts to lowercase on submit.
       const submitTitleName = submitLinkedWorkItem
-        ? getLinkedWorkItemWorkspaceName(submitLinkedWorkItem, getJiraIssueKeyCasingSeedOptions())
+        ? getLinkedWorkItemWorkspaceName(submitLinkedWorkItem)
         : null
 
       const nameIsAutoManaged = !isExplicitWorkspaceNameInput({
@@ -106,8 +106,7 @@ export function useQuickSubmitSourcePreparation(input: QuickSubmitSourcePreparat
       const smartSubmitBaseBranch =
         smartGitHubResolution.kind === 'pr-start-point'
           ? smartGitHubResolution.baseBranch
-          : smartGitHubResolution.kind === 'metadata-only' &&
-              (effectiveLinkedPR !== null || linkedGitLabMR !== null)
+          : smartGitHubResolution.kind === 'metadata-only' && effectiveLinkedPR !== null
             ? undefined
             : baseBranch
 
@@ -154,7 +153,6 @@ export function useQuickSubmitSourcePreparation(input: QuickSubmitSourcePreparat
       disabledTuiAgents,
       effectiveLinkedPR,
       fallbackCreatureName,
-      linkedGitLabMR,
       isExplicitWorkspaceNameInput,
       linkedWorkItem,
       name,

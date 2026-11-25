@@ -23,7 +23,6 @@ import {
 } from '../../../../../../shared/github/pull-requests/merge/pull-request-stack-merge'
 import { runWorktreeDelete } from '../../../sidebar/workspace-actions/deletion/delete-worktree-flow'
 import { getDeleteStateForWorktreeHost } from '../../../sidebar/workspace-actions/deletion/worktree-delete-state-host-match'
-import { presentGitLabMRMergeState } from './gitlab-mr-merge-state'
 import {
   ClosedReviewActions,
   DraftReviewActions,
@@ -40,7 +39,6 @@ import { useTranslate } from '@/i18n/use-translate'
 import { useUiLanguageRevision } from '@/i18n/use-ui-language-revision'
 import { localizedHostedReviewCopy } from '@/i18n/hosted-review-localized-copy'
 import { getGitHubPRStackMergeBlocker, getGitHubPRStackMergeScope } from './github-pr-stack-merge'
-
 export default function HostedReviewActions({
   review,
   githubPR,
@@ -59,8 +57,7 @@ export default function HostedReviewActions({
   const isDeletingWorktree = useAppStore(
     (s) => getDeleteStateForWorktreeHost(worktree, s.deleteStateByWorktreeId)?.isDeleting ?? false
   )
-  const isGitLab = review.provider === 'gitlab'
-  const { shortLabel, reviewLabel } = localizedHostedReviewCopy(isGitLab ? 'gitlab' : 'github', t)
+  const { shortLabel, reviewLabel } = localizedHostedReviewCopy('github', t)
   const stackMergeScope = useMemo(
     () => (githubPR?.stack ? getGitHubPRStackMergeScope(githubPR.stack, review.number) : null),
     [githubPR?.stack, review.number]
@@ -84,9 +81,6 @@ export default function HostedReviewActions({
           )
       : stackMergeScope?.label
   const mergePresentation = useMemo(() => {
-    if (isGitLab) {
-      return { ...presentGitLabMRMergeState(review, t), autoMergeAction: null }
-    }
     const presentation = presentGitHubPRMergeState(
       {
         ...githubPR,
@@ -129,19 +123,10 @@ export default function HostedReviewActions({
       autoMergeAction: null
     }
     // oxlint-disable-next-line react-hooks/exhaustive-deps -- translate() reads the UI language implicitly.
-  }, [
-    githubPR,
-    isGitLab,
-    review,
-    stackMergeLabel,
-    stackMergeScope,
-    stackUsesMergeQueue,
-    languageRevision,
-    t
-  ])
+  }, [githubPR, review, stackMergeLabel, stackMergeScope, stackUsesMergeQueue, languageRevision, t])
   const mergeMethods = useMemo(
-    () => resolveGitHubPRMergeMethods(isGitLab ? null : (githubPR?.mergeMethodSettings ?? null)),
-    [githubPR?.mergeMethodSettings, isGitLab]
+    () => resolveGitHubPRMergeMethods(githubPR?.mergeMethodSettings ?? null),
+    [githubPR?.mergeMethodSettings]
   )
   const {
     merging,
@@ -157,7 +142,6 @@ export default function HostedReviewActions({
     review,
     githubPR,
     repo,
-    isGitLab,
     shortLabel,
     reviewLabel,
     defaultMergeMethod: mergeMethods.defaultMethod,
@@ -172,18 +156,15 @@ export default function HostedReviewActions({
   const directMergeDisabled =
     merging || isUpdatingReviewState || !mergePresentation.directMergeAvailable
   const menuDisabled = merging || isUpdatingReviewState
-
   const handleDeleteWorktree = useCallback(() => {
     // Share the delete funnel so skip-confirm, main-worktree, and child-workspace safeguards cannot drift.
     runWorktreeDelete(worktree.id, worktree.hostId ? { expectedHostId: worktree.hostId } : {})
   }, [worktree.hostId, worktree.id])
-
-  if (review.state === 'draft' && (review.provider === 'github' || review.provider === 'gitlab')) {
+  if (review.state === 'draft' && review.provider === 'github') {
     return (
       <DraftReviewActions
         shortLabel={shortLabel}
         reviewLabel={reviewLabel}
-        isGitLab={isGitLab}
         readying={readying}
         stateUpdating={stateUpdating}
         actionError={actionError}
@@ -192,7 +173,6 @@ export default function HostedReviewActions({
       />
     )
   }
-
   if (review.state === 'open') {
     return (
       <div className="space-y-1.5">
@@ -331,7 +311,6 @@ export default function HostedReviewActions({
       </div>
     )
   }
-
   if (review.state === 'closed') {
     return (
       <ClosedReviewActions
@@ -355,6 +334,5 @@ export default function HostedReviewActions({
       </div>
     )
   }
-
   return null
 }

@@ -1,6 +1,5 @@
 import { app, ipcMain } from 'electron'
 import type { BrowserWindow, IpcMainInvokeEvent } from 'electron'
-import { join } from 'node:path'
 import type {
   ReleaseBuildListResult,
   UpdateCheckOptions
@@ -13,12 +12,6 @@ import { applyProxyToElectronUpdaterSession } from './electron-updater-proxy-ses
 import { updaterErrorMessage } from './updater-coded-error'
 import { updaterCodedMessage } from '../../../shared/updater/updater-failure-copy'
 import { normalizeUpdateDelayDays } from '../../../shared/updater/update-delay'
-import {
-  getActiveTeamCapabilities,
-  getActiveTeamProfileScope,
-  onTeamCapabilitiesInvalidated
-} from '../../orca-profiles/cloud-auth/active-team-capabilities'
-import { getOrcaProfileDirectory } from '../../orca-profiles/profile-storage-paths'
 import {
   checkForUpdatesFromMenu,
   dismissAvailableUpdate,
@@ -36,12 +29,6 @@ import type { PreQuitCleanupFailureMode, UpdateInstallMode } from './updater-sta
 import type { UpdaterSetupOptions } from './updater-setup'
 import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
 import { hasWorkingUpdateAgents } from './update-agent-activity'
-import {
-  getEmergencyUpdateFloor,
-  watchEmergencyUpdateFloor
-} from '../releases/updater-emergency-policy'
-import { applyEmergencyUpdateFloor } from '../releases/updater-release-policy'
-
 const UPDATER_SETUP_FALLBACK_MS = 15_000
 
 // Manual checks may precede deferred setup; entry points must configure first.
@@ -98,40 +85,6 @@ function buildUpdaterSetupOptions(
       void nativeSettings.requestCoreWrite({ kind: 'ui', updates: { dismissedUpdateNudgeId: id } })
     },
     getReleaseChannelOverride: () => nativeSettings.getUI().releaseChannelOverride ?? null,
-    getTeamUpdatePolicy: () =>
-      applyEmergencyUpdateFloor(
-        getActiveTeamCapabilities()?.teamPolicy,
-        getEmergencyUpdateFloor(),
-        app.getVersion()
-      ),
-    onTeamUpdatePolicyChanged: (listener) => {
-      const syncEmergencyFloor = watchEmergencyUpdateFloor(listener)
-      const syncPolicies = (): void => {
-        syncEmergencyFloor(getActiveTeamCapabilities() !== undefined)
-        listener()
-      }
-      const unsubscribe = onTeamCapabilitiesInvalidated(syncPolicies)
-      syncPolicies()
-      app.once('will-quit', () => {
-        unsubscribe()
-        syncEmergencyFloor(false)
-      })
-    },
-    teamRestart: {
-      scope: () => {
-        const scope = getActiveTeamProfileScope()
-        return (
-          scope && {
-            file: join(
-              getOrcaProfileDirectory(scope.profileId, scope.root),
-              'required-orca-update.json'
-            ),
-            accountId: scope.userId
-          }
-        )
-      },
-      hasWorkingAgents: options?.hasWorkingAgents ?? (() => false)
-    },
     getUpdateDelayDays: () =>
       normalizeUpdateDelayDays(nativeSettings.getSettings().updateDelayDays),
     getAutomaticUpdates: () => nativeSettings.getSettings().automaticUpdates === true,

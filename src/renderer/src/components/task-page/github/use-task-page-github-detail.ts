@@ -8,7 +8,7 @@ import { stripRepoQualifiers } from '../../../../../shared/work-items/task-query
 import { createTaskPageDialogWorkItemReader } from '@/components/task-page/task-page-dialog-work-item'
 import { useTaskPageWorkItemsCacheSelection } from './cache/use-task-page-work-items-cache-selection'
 import type { GitHubWorkItem } from '../../../../../shared/github/work-items/work-item-types'
-import type { GitLabWorkItem } from '../../../../../shared/gitlab/gitlab-types'
+
 import { getTaskPageRepoSourceContext } from '../../../lib/work-items/task-repo-source-context'
 import { startGitHubListScrollRestore } from './listing/task-page-github-list-scroll-restore'
 
@@ -27,8 +27,6 @@ type TaskPageGitHubDetailInput = Pick<
   | 'selectedRepos'
   | 'primaryRepo'
   | 'setGithubMode'
-  | 'gitlabDialogItem'
-  | 'setGitlabDialogItem'
   | 'appliedTaskSearch'
   | 'githubPerRepoPageLimit'
   | 'githubResumeContextKey'
@@ -48,10 +46,8 @@ export function useTaskPageGitHubDetail<Model extends TaskPageGitHubDetailInput>
     openTaskPage,
     repos,
     selectedRepos,
-    primaryRepo,
     setGithubMode,
-    gitlabDialogItem,
-    setGitlabDialogItem,
+
     appliedTaskSearch,
     githubPerRepoPageLimit,
     githubResumeContextKey,
@@ -147,30 +143,7 @@ export function useTaskPageGitHubDetail<Model extends TaskPageGitHubDetailInput>
     }
     return getTaskPageRepoSourceContext(dialogRepo, 'github')
   }, [dialogRepo, dialogWorkItem, pageData.openGitHubSourceContext, pageData.openGitHubWorkItem])
-  const gitlabDialogRepo = useMemo(
-    () =>
-      gitlabDialogItem ? (getWorkItemRepo(selectedRepos, gitlabDialogItem) ?? primaryRepo) : null,
-    [gitlabDialogItem, primaryRepo, selectedRepos]
-  )
-  const gitlabDialogSourceContext = useMemo(() => {
-    if (!gitlabDialogItem) {
-      return null
-    }
-    if (
-      pageData.openGitLabSourceContext?.provider === 'gitlab' &&
-      pageData.openGitLabWorkItem?.id === gitlabDialogItem.id &&
-      pageData.openGitLabWorkItem.repoId === gitlabDialogItem.repoId &&
-      pageData.openGitLabWorkItem.repoHostId === gitlabDialogItem.repoHostId
-    ) {
-      return pageData.openGitLabSourceContext
-    }
-    return getTaskPageRepoSourceContext(gitlabDialogRepo, 'gitlab', gitlabDialogItem.projectRef)
-  }, [
-    gitlabDialogItem,
-    gitlabDialogRepo,
-    pageData.openGitLabSourceContext,
-    pageData.openGitLabWorkItem
-  ])
+
   const setDialogWorkItem = useCallback(
     (item: GitHubWorkItem | null, initialTab: ItemDialogTab = 'conversation') => {
       setDialogInitialTab(item ? initialTab : 'conversation')
@@ -186,9 +159,7 @@ export function useTaskPageGitHubDetail<Model extends TaskPageGitHubDetailInput>
     setGithubMode('items')
     setDialogWorkItem(pageData.openGitHubWorkItem, pageData.openGitHubInitialTab)
   }, [pageData.openGitHubInitialTab, pageData.openGitHubWorkItem, setDialogWorkItem, setGithubMode])
-  useEffect(() => {
-    setGitlabDialogItem(pageData.openGitLabWorkItem ?? null)
-  }, [pageData.openGitLabWorkItem, setGitlabDialogItem])
+
   const openGitHubDetailPage = useCallback(
     (item: GitHubWorkItem, initialTab: ItemDialogTab = 'conversation') => {
       const scrollTop = getTaskPageScrollTop(githubListScrollRef, githubListScrollTopRef.current)
@@ -227,26 +198,7 @@ export function useTaskPageGitHubDetail<Model extends TaskPageGitHubDetailInput>
       taskListPositionRef
     ]
   )
-  const openGitLabDetailPage = useCallback(
-    (item: GitLabWorkItem) => {
-      openTaskPage(
-        {
-          taskSource: 'gitlab',
-          preselectedRepoId: item.repoId,
-          openGitLabWorkItem: item,
-          openGitLabSourceContext: getTaskPageRepoSourceContext(
-            getWorkItemRepo(repos, item),
-            'gitlab',
-            item.projectRef
-          )
-        },
-        {
-          recordTasksInteraction: false
-        }
-      )
-    },
-    [openTaskPage, repos]
-  )
+
   return Object.assign(model, {
     githubTaskDrawerWorkItem,
     setGithubTaskDrawerWorkItem,
@@ -260,11 +212,9 @@ export function useTaskPageGitHubDetail<Model extends TaskPageGitHubDetailInput>
     dialogWorkItem,
     dialogRepoPath,
     dialogSourceContext,
-    gitlabDialogRepo,
-    gitlabDialogSourceContext,
+
     setDialogWorkItem,
-    openGitHubDetailPage,
-    openGitLabDetailPage
+    openGitHubDetailPage
   })
 }
 export type TaskPageGitHubDetailModel = ReturnType<

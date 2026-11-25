@@ -9,10 +9,6 @@ export type ComposerIdentityModel = {
   setLinkedIssue: React.Dispatch<React.SetStateAction<string>>
   linkedPR: number | null
   setLinkedPR: React.Dispatch<React.SetStateAction<number | null>>
-  linkedGitLabIssue: number | null
-  setLinkedGitLabIssue: React.Dispatch<React.SetStateAction<number | null>>
-  linkedGitLabMR: number | null
-  setLinkedGitLabMR: React.Dispatch<React.SetStateAction<number | null>>
   baseBranch: string | undefined
   setBaseBranch: React.Dispatch<React.SetStateAction<string | undefined>>
   baseBranchNamesWorkspace: boolean
@@ -29,7 +25,6 @@ export type ComposerIdentityModel = {
   setBranchNameOverridePreservesNameEdits: React.Dispatch<React.SetStateAction<boolean>>
   smartNameMode: SmartNameMode
   setSmartNameMode: React.Dispatch<React.SetStateAction<SmartNameMode>>
-  sourceIntentBlocksCreate: boolean
   reuseEligibleBranch: string | null
   setReuseEligibleBranch: React.Dispatch<React.SetStateAction<string | null>>
   reuseSelectedBranch: boolean

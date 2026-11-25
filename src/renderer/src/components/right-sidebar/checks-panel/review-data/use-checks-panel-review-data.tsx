@@ -1,49 +1,36 @@
 import { getRepoExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
 import { useCallback, useEffect, useState } from 'react'
 import { checksPanelAsyncResultKey } from '../refresh/checks-panel-async-result-key'
-import { loadGitLabJobLogDetails } from '@/runtime/repository-gitlab/gitlab-job-trace-client'
 import { checksPanelLoadErrorMessage } from './checks-panel-forge-owner'
-import { forgeOwnerHostIdForWorkspace } from '@/runtime/source-control/forge/forge-credential-target'
 import type { PRCheckDetail } from '../../../../../../shared/github/checks/check-types'
 import type { PRInfo } from '../../../../../../shared/github/pull-requests/pull-request-types'
-
 import type { ChecksPanelContextState } from '../review-state/use-checks-panel-context-state'
 import type { ChecksPanelControllerState } from '../panel/use-checks-panel-controller-state'
 import type { ChecksPanelComposerState } from '../review-actions/use-checks-panel-composer-state'
-
-type ChecksPanelReviewDataInput = Pick<
-  ChecksPanelContextState,
-  'activeGitLabReview' | 'pr' | 'prCacheKey' | 'prNumber'
-> &
+type ChecksPanelReviewDataInput = Pick<ChecksPanelContextState, 'pr' | 'prCacheKey' | 'prNumber'> &
   Pick<
     ChecksPanelControllerState,
     | 'branch'
     | 'fetchPRCheckDetails'
     | 'fetchPRComments'
-    | 'gitLabProjectRefRef'
     | 'isPanelVisible'
     | 'repo'
-    | 'activeWorktree'
     | 'setComments'
     | 'setCommentsError'
     | 'setCommentsLoading'
   > &
   Pick<ChecksPanelComposerState, 'isCurrentAsyncResult'>
-
 export function useChecksPanelReviewData(model: ChecksPanelReviewDataInput) {
   const {
-    activeGitLabReview,
     branch,
     fetchPRCheckDetails,
     fetchPRComments,
-    gitLabProjectRefRef,
     isCurrentAsyncResult,
     isPanelVisible,
     pr,
     prCacheKey,
     prNumber,
     repo,
-    activeWorktree,
     setComments,
     setCommentsError,
     setCommentsLoading
@@ -121,20 +108,10 @@ export function useChecksPanelReviewData(model: ChecksPanelReviewDataInput) {
       setCommentsError
     ]
   )
-
   const handleLoadCheckDetails = useCallback(
     (check: PRCheckDetail) => {
       if (!repo) {
         return Promise.resolve(null)
-      }
-      if (check.gitlabJobId) {
-        return loadGitLabJobLogDetails({
-          repoPath: repo.path,
-          repoId: repo.id,
-          repoOwnerExecutionHostId: forgeOwnerHostIdForWorkspace(repo, activeWorktree),
-          check,
-          projectRef: gitLabProjectRefRef.current
-        })
       }
       return fetchPRCheckDetails(
         repo.path,
@@ -148,33 +125,23 @@ export function useChecksPanelReviewData(model: ChecksPanelReviewDataInput) {
         { repoId: repo.id, repoOwnerExecutionHostId: getRepoExecutionHostId(repo) }
       )
     },
-    [fetchPRCheckDetails, pr?.prRepo, repo, activeWorktree, gitLabProjectRefRef]
+    [fetchPRCheckDetails, pr?.prRepo, repo]
   )
-
   // GitHub comments reset only when the read below would read something else; each such change
-  // reruns that read, so a reset never outlives it. GitLab comments belong to the checks timer.
-  const commentsReadIdentity = activeGitLabReview
-    ? 'gitlab'
-    : JSON.stringify([
-        repo ? getRepoExecutionHostId(repo) : null,
-        checksPanelAsyncResultKey(prCacheKey, branch, prNumber, pr?.prRepo, pr?.headSha)
-      ])
+  // reruns that read, so a reset never outlives it.
+  const commentsReadIdentity = JSON.stringify([
+    repo ? getRepoExecutionHostId(repo) : null,
+    checksPanelAsyncResultKey(prCacheKey, branch, prNumber, pr?.prRepo, pr?.headSha)
+  ])
   const [readCommentsIdentity, setReadCommentsIdentity] = useState(commentsReadIdentity)
   if (readCommentsIdentity !== commentsReadIdentity) {
     setReadCommentsIdentity(commentsReadIdentity)
-    if (!activeGitLabReview) {
+    {
       setComments(undefined)
       setCommentsLoading(false)
     }
   }
-
-  // Read the ref at call time because async MR fetches can fill it after render.
-  const getGitLabProjectRef = useCallback(() => gitLabProjectRefRef.current, [gitLabProjectRefRef])
-
   useEffect(() => {
-    if (activeGitLabReview) {
-      return
-    }
     if (!repo || !prNumber) {
       setComments(undefined)
       return
@@ -214,7 +181,6 @@ export function useChecksPanelReviewData(model: ChecksPanelReviewDataInput) {
       cancelled = true
     }
   }, [
-    activeGitLabReview,
     repo,
     prNumber,
     pr?.headSha,
@@ -227,9 +193,8 @@ export function useChecksPanelReviewData(model: ChecksPanelReviewDataInput) {
     setComments,
     setCommentsLoading
   ])
-
   useEffect(() => {
-    if (activeGitLabReview || !repo || !prNumber || !isPanelVisible) {
+    if (!repo || !prNumber || !isPanelVisible) {
       return undefined
     }
     return window.api.gh.onWorkItemMutated((payload) => {
@@ -240,8 +205,7 @@ export function useChecksPanelReviewData(model: ChecksPanelReviewDataInput) {
       }
       void fetchComments({ force: true, userRefresh: true })
     })
-  }, [activeGitLabReview, fetchComments, isPanelVisible, prNumber, repo])
-  return { fetchComments, handleLoadCheckDetails, getGitLabProjectRef }
+  }, [fetchComments, isPanelVisible, prNumber, repo])
+  return { fetchComments, handleLoadCheckDetails }
 }
-
 export type ChecksPanelReviewDataState = ReturnType<typeof useChecksPanelReviewData>

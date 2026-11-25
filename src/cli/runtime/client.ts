@@ -225,7 +225,7 @@ export class RuntimeClient {
         return Math.max(inner + LONG_POLL_CLIENT_GRACE_MS, this.requestTimeoutMs)
       }
     }
-    return Math.max(requestTimeout.artifactMethodTimeoutMs(method), this.requestTimeoutMs)
+    return this.requestTimeoutMs
   }
 
   async getCliStatus(): Promise<RuntimeRpcSuccess<CliStatusResult>> {

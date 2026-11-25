@@ -3,8 +3,7 @@ import type { TaskProvider } from '../../../../shared/work-items/task-providers'
 export type TaskPageListChromeVisibilityState = {
   taskSource: TaskProvider
   hasGitHubDetail: boolean
-  hasGitLabDetail: boolean
-  hasJiraDetail: boolean
+
   hasLinearIssueDetail: boolean
   hasLinearProjectContext: boolean
   hasLinearViewContext: boolean
@@ -13,8 +12,7 @@ export type TaskPageListChromeVisibilityState = {
 export function shouldHideTaskPageListChrome({
   taskSource,
   hasGitHubDetail,
-  hasGitLabDetail,
-  hasJiraDetail,
+
   hasLinearIssueDetail,
   hasLinearProjectContext,
   hasLinearViewContext
@@ -23,10 +21,7 @@ export function shouldHideTaskPageListChrome({
   switch (taskSource) {
     case 'github':
       return hasGitHubDetail
-    case 'gitlab':
-      return hasGitLabDetail
-    case 'jira':
-      return hasJiraDetail
+
     case 'linear':
       return hasLinearIssueDetail || hasLinearProjectContext || hasLinearViewContext
   }

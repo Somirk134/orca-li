@@ -2,7 +2,6 @@ import { issueBrowserGuestNavigation } from '../host-guest/metadata/browser-gues
 import { useLocalBrowserPageSiteDisplaySource } from './toolbar/browser-page-site-display-source'
 import { applyBrowserViewportPreset } from './viewport/browser-viewport-preset-apply'
 import type { Dispatch, RefObject, SetStateAction } from 'react'
-import { ArtifactPublishButton } from '@/components/artifacts/ArtifactPublishButton'
 import { useAppStore } from '@/store/index'
 import type { BrowserReloadTrigger } from '../navigate/browser-reload-action'
 import BrowserAddressBar from './address-bar/BrowserAddressBar'
@@ -21,10 +20,7 @@ import {
 import { useBrowserExtensionToolbar } from './extensions/use-browser-extension-toolbar'
 import { useBrowserExtensionsTour } from './extensions/use-browser-extensions-tour'
 import { SshEgressIndicator } from './feedback/browser-egress-indicator'
-import {
-  getShareableBrowserArtifactFile,
-  readBrowserHtmlArtifactRequest
-} from '../describe-page/browser-artifact-upload'
+import { getBrowserHtmlFilePath } from '../describe-page/browser-file-url'
 import {
   canOpenBrowserFileInWorkspaceEditor,
   openBrowserFileSource
@@ -80,7 +76,6 @@ export function BrowserPageToolbar({
   markupCancel,
   notes,
   onOpenFind,
-  shareableArtifactFile,
   currentBrowserUrl,
   externalUrl
 }: {
@@ -120,14 +115,13 @@ export function BrowserPageToolbar({
   markupCancel: () => void
   notes: BrowserChromeNoteActions
   onOpenFind: () => void
-  shareableArtifactFile: { filePath: string } | null
   currentBrowserUrl: string
   externalUrl: string | null
 }): React.JSX.Element {
   const siteDisplaySource = useLocalBrowserPageSiteDisplaySource(browserPageId)
   const applyViewportPreset = (nextId: BrowserViewportPresetId | null): void =>
     applyBrowserViewportPreset(browserPageId, nextId)
-  const localHtmlFilePath = getShareableBrowserArtifactFile(currentBrowserUrl)?.filePath ?? null
+  const localHtmlFilePath = getBrowserHtmlFilePath(currentBrowserUrl)
   // Why the URL check first: every other page skips the workspace-owner lookup on each store write.
   const canOpenSourceFile = useAppStore(
     (state) => localHtmlFilePath !== null && canOpenBrowserFileInWorkspaceEditor(state, worktreeId)
@@ -201,14 +195,6 @@ export function BrowserPageToolbar({
                 isActive={isActive}
               />
               {openSourceFile ? <BrowserOpenSourceFileButton onOpen={openSourceFile} /> : null}
-              {shareableArtifactFile ? (
-                <ArtifactPublishButton
-                  sourceKey={shareableArtifactFile.filePath}
-                  size="icon-xs"
-                  variant="muted-field-icon"
-                  createRequest={() => readBrowserHtmlArtifactRequest(currentBrowserUrl)}
-                />
-              ) : null}
             </>
           }
           loading={loading}

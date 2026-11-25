@@ -12,10 +12,7 @@ import { SourceControlAgentActionDialog } from '../../source-control/ai/SourceCo
 import { ChecksPanelUpdatedAtMetadata } from './checks-panel-updated-at-metadata'
 import { resolveChecksPanelHostedReviewModifierDestination } from '../review-actions/checks-panel-hosted-review-click-routing'
 import { clearPendingPRCommentAiAck } from '../comments/pr-comments-ai-launch-ack'
-import {
-  getBrokenChecks,
-  isBrokenCheck
-} from '../../../../../../shared/source-control/checks/pr-checks-fix-prompt'
+import { getBrokenChecks } from '../../../../../../shared/source-control/checks/pr-checks-fix-prompt'
 import { PRTriageStrip } from './triage-strip'
 import { ConflictingFilesSection, MergeConflictNotice } from './conflict-summary'
 import { ChecksList } from './checks-list'
@@ -24,7 +21,6 @@ import { openAnnotationLocation } from '@/components/editor/check-details/action
 import { useTranslate } from '@/i18n/use-translate'
 import type { ChecksPanelActiveContentModel } from './active-content-props'
 import { ChecksPanelReviewHeader } from './review-header'
-
 export function ChecksPanelActiveContent({
   model,
   refreshError,
@@ -42,7 +38,6 @@ export function ChecksPanelActiveContent({
   const {
     activeConnectionId,
     activeConflictReview,
-    activeGitLabReview,
     activeReview,
     activeSourceControlLaunchPlatform,
     activeWorktree,
@@ -65,8 +60,6 @@ export function ChecksPanelActiveContent({
     conflictDetailsRefreshing,
     detachedHeadDisplay,
     editingTitle,
-    getGitLabProjectRef,
-    gitLabPipelineCheck,
     handleAddPRComment,
     handleCancelEdit,
     handleDeleteComment,
@@ -89,7 +82,6 @@ export function ChecksPanelActiveContent({
     isFixingChecksWithAI,
     isRefreshing,
     isResolvingConflictsWithAI,
-    linkedGitLabMR,
     manualRefreshError,
     pendingCommentResolutionRef,
     pr,
@@ -110,12 +102,9 @@ export function ChecksPanelActiveContent({
   if (!activeReview) {
     return null
   }
-  const reviewShortLabel = activeReview.provider === 'gitlab' ? 'MR' : 'PR'
-  // A failed GitLab parent leads even when its partial job list passes; failed jobs keep their Fix.
+  const reviewShortLabel = 'PR'
   const shouldShowReviewTriageStrip =
-    activeConflictReview !== null ||
-    (gitLabPipelineCheck !== null && isBrokenCheck(gitLabPipelineCheck)) ||
-    getBrokenChecks(checks).length > 0
+    activeConflictReview !== null || getBrokenChecks(checks).length > 0
   const hostedReviewModifierHintDestination = resolveChecksPanelHostedReviewModifierDestination(
     settings,
     Boolean(activeWorktreeId)
@@ -134,7 +123,7 @@ export function ChecksPanelActiveContent({
         <ChecksPanelReviewHeader
           review={activeReview}
           isRefreshing={isRefreshing}
-          canUnlinkReview={activeReview.provider === 'github' ? true : linkedGitLabMR !== null}
+          canUnlinkReview={activeReview.provider === 'github'}
           modifierHintDestination={hostedReviewModifierHintDestination}
           onRefresh={() => void handleRefresh()}
           onOpenReview={handleOpenPR}
@@ -217,7 +206,6 @@ export function ChecksPanelActiveContent({
           review={activeConflictReview ?? activeReview}
           reviewKind={reviewShortLabel}
           checks={checks}
-          pipelineCheck={gitLabPipelineCheck}
           isResolvingConflictsWithAI={isResolvingConflictsWithAI}
           onResolveConflictsWithAI={() => void handleResolveConflictsWithAI()}
           resolveConflictsDisabled={Boolean(aiActionDisabledReason)}
@@ -241,12 +229,10 @@ export function ChecksPanelActiveContent({
       {/* Conflicts can prevent checks running; do not claim no checks are configured before resolving them. */}
       {(!activeConflictReview ||
         checks.length > 0 ||
-        gitLabPipelineCheck ||
         coldChecks ||
         (checksError && !manualRefreshError)) && (
         <ChecksList
           checks={checks}
-          pipelineCheck={gitLabPipelineCheck}
           checksError={manualRefreshError ? null : checksError}
           checksLoading={checksLoading}
           loadingSkeleton={coldChecks}
@@ -254,7 +240,6 @@ export function ChecksPanelActiveContent({
           checkDetailsContextKey={stateRequestKey}
           onLoadCheckDetails={handleLoadCheckDetails}
           githubRepository={pr?.prRepo ?? null}
-          getGitLabProjectRef={getGitLabProjectRef}
         />
       )}
       <PRCommentsList
@@ -306,7 +291,7 @@ export function ChecksPanelActiveContent({
           sourceControlAiActionsVisible ? handleResolveCommentsWithAI : undefined
         }
         onReply={pr ? handleReplyToComment : undefined}
-        onResolve={pr || activeGitLabReview ? handleResolve : undefined}
+        onResolve={pr ? handleResolve : undefined}
         onEditComment={pr ? handleEditComment : undefined}
         onDeleteComment={pr ? handleDeleteComment : undefined}
         onSetReaction={canTargetPRComments ? handleSetReaction : undefined}

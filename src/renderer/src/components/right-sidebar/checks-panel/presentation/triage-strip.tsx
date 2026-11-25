@@ -19,17 +19,12 @@ import {
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { CHECK_COLOR } from './check-presentation'
-import {
-  getBrokenChecks,
-  isBrokenCheck
-} from '../../../../../../shared/source-control/checks/pr-checks-fix-prompt'
-
+import { getBrokenChecks } from '../../../../../../shared/source-control/checks/pr-checks-fix-prompt'
 export function PRTriageStrip({
   review,
   pr,
   reviewKind = 'PR',
   checks,
-  pipelineCheck,
   isResolvingConflictsWithAI,
   onResolveConflictsWithAI,
   resolveConflictsDisabled,
@@ -43,8 +38,6 @@ export function PRTriageStrip({
   pr?: ConflictReview
   reviewKind?: 'PR' | 'MR'
   checks: PRCheckDetail[]
-  /** A GitLab parent pipeline; its own failure leads even when its returned jobs pass. */
-  pipelineCheck?: PRCheckDetail | null
   isResolvingConflictsWithAI: boolean
   onResolveConflictsWithAI: () => void
   resolveConflictsDisabled?: boolean
@@ -76,8 +69,6 @@ export function PRTriageStrip({
   const failingCount = displaySummary.failed - (displaySummary.cancelled ?? 0)
   const outcome = getProviderChecksOutcome(displaySummary)
   const pendingCount = displaySummary.pending
-  const pipelineFailed = pipelineCheck ? isBrokenCheck(pipelineCheck) : false
-
   const conflictStrip =
     resolvedReview?.mergeable === 'CONFLICTING' ? (
       <ConflictTriageStrip
@@ -88,11 +79,9 @@ export function PRTriageStrip({
         resolveConflictsDisabledReason={resolveConflictsDisabledReason}
       />
     ) : null
-
   if (
     ((!complete || !summary) && brokenCheckCount > 0) ||
-    (complete && (summary?.failed ?? 0) > 0) ||
-    pipelineFailed
+    (complete && (summary?.failed ?? 0) > 0)
   ) {
     return (
       <>
@@ -102,7 +91,7 @@ export function PRTriageStrip({
             <CircleX
               className={cn(
                 'size-3.5 shrink-0',
-                pipelineFailed || outcome === 'failure'
+                outcome === 'failure'
                   ? CHECK_COLOR.failure
                   : outcome === 'pending'
                     ? CHECK_COLOR.pending
@@ -113,25 +102,19 @@ export function PRTriageStrip({
               <div className="truncate text-[11px] font-medium text-foreground">
                 {!summary
                   ? t('auto.components.right.sidebar.ChecksPanel.976cefd02f', 'Checks unavailable')
-                  : pipelineCheck && pipelineFailed
-                    ? t(
-                        'auto.components.right.sidebar.checks.panel.content.pipelineFailed',
-                        '{{name}} failed',
-                        { name: pipelineCheck.name }
-                      )
-                    : outcome === 'cancelled'
-                      ? t('auto.components.editor.CheckRunDetailsPanel.91a4c7e2b0', 'Cancelled')
-                      : outcome === 'pending'
-                        ? t(
-                            'auto.components.right.sidebar.checks.panel.content.pendingChecks',
-                            '{{count}} checks pending',
-                            { count: pendingCount, defaultValue_one: '{{count}} check pending' }
-                          )
-                        : t(
-                            'auto.components.right.sidebar.checks.panel.content.failingChecks',
-                            '{{count}} failing checks',
-                            { count: failingCount, defaultValue_one: '{{count}} failing check' }
-                          )}
+                  : outcome === 'cancelled'
+                    ? t('auto.components.editor.CheckRunDetailsPanel.91a4c7e2b0', 'Cancelled')
+                    : outcome === 'pending'
+                      ? t(
+                          'auto.components.right.sidebar.checks.panel.content.pendingChecks',
+                          '{{count}} checks pending',
+                          { count: pendingCount, defaultValue_one: '{{count}} check pending' }
+                        )
+                      : t(
+                          'auto.components.right.sidebar.checks.panel.content.failingChecks',
+                          '{{count}} failing checks',
+                          { count: failingCount, defaultValue_one: '{{count}} failing check' }
+                        )}
               </div>
               <div className="truncate text-[10px] text-muted-foreground">
                 {t(
@@ -144,11 +127,7 @@ export function PRTriageStrip({
               type="button"
               variant="outline"
               size="xs"
-              disabled={
-                isFixingChecksWithAI ||
-                fixChecksDisabled ||
-                (brokenCheckCount === 0 && !pipelineFailed)
-              }
+              disabled={isFixingChecksWithAI || fixChecksDisabled || brokenCheckCount === 0}
               title={fixChecksDisabled ? fixChecksDisabledReason : undefined}
               onClick={onFixChecksWithAI}
             >
@@ -164,11 +143,9 @@ export function PRTriageStrip({
       </>
     )
   }
-
   if (conflictStrip) {
     return conflictStrip
   }
-
   if (pendingCount > 0) {
     return (
       <div className="border-b border-border px-3 py-2">
@@ -198,7 +175,6 @@ export function PRTriageStrip({
       </div>
     )
   }
-
   // An all-unresolved list must match the grey pill, not show a green tick.
   if (displaySummary.state === 'neutral') {
     return (
@@ -224,7 +200,6 @@ export function PRTriageStrip({
       </div>
     )
   }
-
   return (
     <div className="border-b border-border px-3 py-2">
       <div className="flex min-w-0 items-center gap-2">
@@ -247,7 +222,6 @@ export function PRTriageStrip({
     </div>
   )
 }
-
 export function ConflictTriageStrip({
   reviewKind,
   isResolvingConflictsWithAI,

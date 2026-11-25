@@ -1,22 +1,9 @@
 import React from 'react'
-import {
-  AlertTriangle,
-  CheckCircle2,
-  ChevronDown,
-  CircleDashed,
-  MinusCircle,
-  XCircle
-} from 'lucide-react'
-import { isGitLabAllowedFailureJob } from '@/components/github/pr-check-presentation'
-import { CHECK_COLOR } from '@/components/right-sidebar/checks-panel/presentation/check-presentation'
+import { CheckCircle2, ChevronDown, CircleDashed, MinusCircle, XCircle } from 'lucide-react'
 import { CheckJobLogTail } from '@/components/right-sidebar/checks-panel/logs/check-job-log-tail'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
-import type {
-  PRCheckDetail,
-  PRCheckJob,
-  PRCheckStep
-} from '../../../../../../shared/github/checks/check-types'
+import type { PRCheckJob, PRCheckStep } from '../../../../../../shared/github/checks/check-types'
 import {
   resolveStepOutcome,
   summarizeJobSteps,
@@ -33,7 +20,6 @@ import {
 } from '@/components/editor/model-lifetime/retention/editor-view-state-cache'
 import { checkJobIdentities, checkReadingStepsKey } from '../reading/check-details-reading-cache'
 import type { CheckDetailsReadingOwner } from '../reading/check-details-reading-owner'
-
 function StepOutcomeIcon({ outcome }: { outcome: StepOutcome }): React.JSX.Element {
   switch (outcome) {
     case 'success':
@@ -46,7 +32,6 @@ function StepOutcomeIcon({ outcome }: { outcome: StepOutcome }): React.JSX.Eleme
       return <CircleDashed className="size-3.5 shrink-0 text-muted-foreground" />
   }
 }
-
 function StepRow({ step }: { step: PRCheckStep }): React.JSX.Element {
   const outcome = resolveStepOutcome(step)
   return (
@@ -64,7 +49,6 @@ function StepRow({ step }: { step: PRCheckStep }): React.JSX.Element {
     </div>
   )
 }
-
 function OtherJobSteps({
   steps,
   summary,
@@ -119,14 +103,11 @@ function OtherJobSteps({
     </Collapsible>
   )
 }
-
 function JobCard({
-  check,
   job,
   identity,
   owner
 }: {
-  check: PRCheckDetail
   job: PRCheckJob
   identity: string
   owner?: CheckDetailsReadingOwner
@@ -163,13 +144,10 @@ function JobCard({
       })
     )
   }
-
   return (
     <div className="px-3 py-3">
       <div className="flex min-w-0 items-center gap-2">
-        {isGitLabAllowedFailureJob(check, job) ? (
-          <AlertTriangle className={cn('size-4 shrink-0', CHECK_COLOR.gitlabAllowedFailure)} />
-        ) : jobFailed ? (
+        {jobFailed ? (
           <XCircle className="size-4 shrink-0 text-destructive" />
         ) : (
           <CheckCircle2 className="size-4 shrink-0 text-status-success" />
@@ -220,14 +198,11 @@ function JobCard({
     </div>
   )
 }
-
 export function CheckRunJobs({
-  check,
   jobs,
   hasFailedJobs,
   positionOwner
 }: {
-  check: PRCheckDetail
   jobs: PRCheckJob[]
   hasFailedJobs: boolean
   positionOwner?: CheckDetailsReadingOwner
@@ -241,7 +216,6 @@ export function CheckRunJobs({
     visible.map(({ job }) => job),
     t('auto.components.editor.CheckRunDetailsPanel.ee07b33924', 'unknown')
   )
-
   return (
     <section className="min-w-0 rounded-md border border-border bg-background">
       <div className="flex items-center justify-between border-b border-border px-3 py-2">
@@ -257,13 +231,7 @@ export function CheckRunJobs({
       </div>
       <div className="divide-y divide-border/50">
         {visible.map(({ job, identity }) => (
-          <JobCard
-            key={identity}
-            check={check}
-            job={job}
-            identity={identity}
-            owner={positionOwner}
-          />
+          <JobCard key={identity} job={job} identity={identity} owner={positionOwner} />
         ))}
       </div>
     </section>

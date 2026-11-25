@@ -1,4 +1,3 @@
-import { prefixJiraReviewTitle } from '../../../../../../shared/jira/jira-review-title'
 import type {
   PullRequestGenerationFields,
   PullRequestGenerationRecord
@@ -10,8 +9,7 @@ export type PullRequestGenerationOptions = { autoSubmit?: boolean }
 type ResolvableRecord = Pick<
   PullRequestGenerationRecord,
   'autoSubmit' | 'seed' | 'seedFieldRevisions' | 'editedFields'
-> &
-  Pick<Partial<PullRequestGenerationRecord>, 'context'>
+>
 
 /** Agent may mark unfinished work Draft, but must never undo the user’s Draft choice and silently open a ready review. */
 export function resolveGeneratedDraft(
@@ -27,14 +25,9 @@ export function resolveGeneratedFields(
   result: PullRequestGenerationFields
 ): PullRequestGenerationFields {
   const draft = resolveGeneratedDraft(record, result)
-  const jiraIssueKey = record.context?.jiraIssueKey
-  const title =
-    jiraIssueKey && record.seedFieldRevisions.title > 0
-      ? record.seed.title
-      : prefixJiraReviewTitle(result.title, jiraIssueKey)
   const resolved = record.autoSubmit
-    ? { ...result, base: record.seed.base, title, draft }
-    : { ...result, title, draft }
+    ? { ...result, base: record.seed.base, draft }
+    : { ...result, draft }
   const edited = record.editedFields
   if (record.autoSubmit && edited) {
     for (const field of ['base', 'title', 'body', 'draft'] as const) {

@@ -1,7 +1,6 @@
 import { useEffect, useMemo } from 'react'
 import { CaseSensitive, LoaderCircle, Search } from 'lucide-react'
 import { parseGitHubIssueOrPRLink } from '../../../../../shared/github/repositories/links'
-import { parseGitLabIssueOrMRLink } from '../../../../../shared/new-workspace/gitlab-links'
 import {
   isSmartWorkspaceLinearIssueIntentMatch,
   parseBoundedSmartWorkspaceLinearIssueInput,
@@ -34,7 +33,6 @@ export function useWorkItemSourcePresentation(
   }
 ) {
   const {
-    jiraSource,
     branches,
     mode,
     branchResultsSource,
@@ -42,19 +40,14 @@ export function useWorkItemSourcePresentation(
     value,
     githubItems,
     debouncedQuery,
-    gitlabSourceAvailable,
-    gitlabItems,
-    jiraIssues,
     linearAvailable,
     linearStatusChecked,
     linearIssues,
     commandValue,
     setCommandValue,
     githubLoading,
-    gitlabLoading,
     branchesLoading,
     linearLoading,
-    jiraLoading,
     linearUrlLoadingFeedbackQuery,
     settledLinearUrlQuery
   } = foundation
@@ -77,21 +70,7 @@ export function useWorkItemSourcePresentation(
         : null,
     [mode, value]
   )
-  const gitlabUrlIntent = useMemo(
-    () =>
-      isSmartWorkspaceSourceQueryWithinLimit(value) && (mode === 'smart' || mode === 'gitlab')
-        ? parseGitLabIssueOrMRLink(value)
-        : null,
-    [mode, value]
-  )
   const rows = useMemo<RowEntry[]>(() => {
-    if (jiraSource.intent && jiraSource.accountChoices.length > 0) {
-      return jiraSource.accountChoices.map((site) => ({
-        kind: 'jira-account' as const,
-        value: `jira-account-${site.id}`,
-        site
-      }))
-    }
     const results = buildSmartWorkspaceSourceRows({
       branches: getVisibleBranchResults({
         branches,
@@ -106,19 +85,6 @@ export function useWorkItemSourcePresentation(
         value,
         debouncedQuery
       }),
-      gitlabAvailable: gitlabSourceAvailable,
-      gitlabItems: getVisibleHeldProviderResults({
-        items: gitlabItems,
-        value,
-        debouncedQuery
-      }),
-      jiraIntent: jiraSource.intent,
-      jiraIssue: jiraSource.issue,
-      jiraIssues: getVisibleHeldProviderResults({
-        items: jiraIssues,
-        value,
-        debouncedQuery
-      }),
       linearAvailable: linearAvailable && !linearUrlLookupFailed,
       linearIssues: prioritizeSmartWorkspaceLinearIssueResults(
         value,
@@ -130,7 +96,6 @@ export function useWorkItemSourcePresentation(
       ),
       linearUrlIntentOwnsResults: true,
       githubUrlIntent,
-      gitlabUrlIntent,
       mode,
       resultLimit: RESULT_LIMIT,
       value
@@ -145,13 +110,6 @@ export function useWorkItemSourcePresentation(
     debouncedQuery,
     githubItems,
     githubUrlIntent,
-    gitlabSourceAvailable,
-    gitlabItems,
-    gitlabUrlIntent,
-    jiraSource.accountChoices,
-    jiraSource.intent,
-    jiraSource.issue,
-    jiraIssues,
     linearAvailable,
     linearIssues,
     linearUrlIntentOwnsInput,
@@ -176,7 +134,7 @@ export function useWorkItemSourcePresentation(
   const isQueryStale =
     !linearUrlIntentOwnsInput && trimmedValue.length > 0 && trimmedDebouncedQuery !== trimmedValue
   // Why: unambiguous refs highlight their source row instead of the typed-text fallback.
-  const sourceIntent = useMemo<'github' | 'gitlab' | 'linear' | 'jira' | null>(() => {
+  const sourceIntent = useMemo<'github' | 'linear' | null>(() => {
     if (!isSmartWorkspaceSourceQueryWithinLimit(value)) {
       return null
     }
@@ -184,14 +142,8 @@ export function useWorkItemSourcePresentation(
     if (!trimmed) {
       return null
     }
-    if (jiraSource.intent) {
-      return 'jira'
-    }
     if (/^#\d+$/.test(trimmed) || parseGitHubIssueOrPRLink(trimmed) !== null) {
       return 'github'
-    }
-    if (parseGitLabIssueOrMRLink(trimmed) !== null) {
-      return 'gitlab'
     }
     if (linearAvailable) {
       const linearIntent = parseBoundedSmartWorkspaceLinearIssueInput(trimmed)
@@ -206,7 +158,7 @@ export function useWorkItemSourcePresentation(
       }
     }
     return null
-  }, [jiraSource.intent, linearAvailable, rows, value])
+  }, [linearAvailable, rows, value])
   // Why: a slow host status read must not let Enter accept a pasted Linear URL as plain text.
   const unresolvedLinearUrlIntent =
     linearUrlIntentOwnsInput &&
@@ -214,10 +166,9 @@ export function useWorkItemSourcePresentation(
     (!linearStatusChecked ||
       (linearAvailable && (linearLoading || settledLinearUrlQuery !== linearQuery.trim())))
   const blockingTaskUrlResolution = isBlockingTaskUrlResolution({
-    sourceIntent: sourceIntent === 'github' || sourceIntent === 'gitlab' ? sourceIntent : null,
+    sourceIntent: sourceIntent === 'github' ? sourceIntent : null,
     isQueryStale,
-    githubLoading,
-    gitlabLoading
+    githubLoading
   })
   const resolvedCommandValue = resolveSmartWorkspaceCommandValue({
     currentValue: commandValue,
@@ -236,9 +187,7 @@ export function useWorkItemSourcePresentation(
     linearLoading && linearUrlIntentOwnsInput && linearUrlLoadingFeedbackQuery === linearQuery
   const visibleLinearLoading =
     linearLoading && (!linearUrlIntentOwnsInput || showLinearUrlLoadingFeedback)
-  const loading = jiraSource.intent
-    ? jiraSource.loading
-    : githubLoading || gitlabLoading || branchesLoading || visibleLinearLoading || jiraLoading
+  const loading = githubLoading || branchesLoading || visibleLinearLoading
   // Why: only spin on first load, not refreshes with retained rows.
   const showSearchSpinner = loading && searchResultRows.length === 0
   const ActiveInputIcon =
@@ -259,8 +208,6 @@ export function useWorkItemSourcePresentation(
     blockingTaskUrlResolution,
     showLinearUrlLoadingFeedback,
     reserveLinearLoadingResults: unresolvedLinearUrlIntent && searchResultRows.length === 0,
-    ActiveInputIcon,
-    selectJiraAccount: jiraSource.selectAccount,
-    jiraBoundSourceContext: jiraSource.boundSourceContext
+    ActiveInputIcon
   }
 }

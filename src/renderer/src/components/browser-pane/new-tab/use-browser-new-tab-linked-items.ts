@@ -39,10 +39,6 @@ export function useBrowserNewTabLinkedItems(
     isFolder: review.isFolder,
     hostedReviewCacheKey: review.hostedReviewCacheKey,
     cachedBranchFallbackGitHubPRNumber: review.cachedBranchFallbackGitHubPRNumber,
-    linkedGitLabMR: review.linkedGitLabMR,
-    linkedBitbucketPR: review.linkedBitbucketPR,
-    linkedAzureDevOpsPR: review.linkedAzureDevOpsPR,
-    linkedGiteaPR: review.linkedGiteaPR,
     branch: review.branch,
     fetchHostedReviewForBranch: foundation.fetchHostedReviewForBranch,
     shouldRefreshHostedReview: false,
@@ -61,8 +57,7 @@ export function useBrowserNewTabLinkedItems(
     {
       review: review.prDisplay,
       issue: linked.issueDisplay,
-      linearIssue: linked.linearIssue,
-      jiraIssue: linked.jiraIssueDisplay
+      linearIssue: linked.linearIssue
     },
     // Why no per-item details: their lookup routes by the focused server, which this page must not.
     undefined
@@ -71,7 +66,7 @@ export function useBrowserNewTabLinkedItems(
   const branchReview = review.prDisplay
   if (
     !branchReview?.url ||
-    branchReview.provider === 'unsupported' ||
+    branchReview.provider !== 'github' ||
     rows.some(
       (row) =>
         row.item.type !== 'issue' &&
@@ -84,7 +79,7 @@ export function useBrowserNewTabLinkedItems(
   const branchRow: WorkspaceLinkedItemRow = {
     item: {
       provider: branchReview.provider,
-      type: branchReview.provider === 'gitlab' ? 'mr' : 'pr',
+      type: 'pr',
       number: branchReview.number,
       title: branchReview.title,
       url: branchReview.url

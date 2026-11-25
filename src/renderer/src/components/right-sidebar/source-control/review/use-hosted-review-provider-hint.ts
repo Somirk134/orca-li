@@ -12,7 +12,6 @@ import { parseRemoteRepo } from './remote-repo'
 import type { SourceControlWorktreeContext } from '../listing/use-worktree-context'
 import type { SourceControlHostedReviewState } from './use-hosted-review-state'
 import type { SourceControlLinkedReviews } from './use-linked-reviews'
-
 /** Remember the provider per repo/worktree/branch so refetches cannot flash GitHub copy on other hosts. */
 export function useSourceControlHostedReviewProviderHint({
   activeRepo,
@@ -26,11 +25,7 @@ export function useSourceControlHostedReviewProviderHint({
   hostedReviewCreationRequestState,
   isBranchVisible,
   isFolder,
-  linkedAzureDevOpsPR,
-  linkedBitbucketPR,
-  linkedGitHubPR,
-  linkedGitLabMR,
-  linkedGiteaPR
+  linkedGitHubPR
 }: {
   activeRepo: SourceControlWorktreeContext['activeRepo']
   activeRepoId: string | null
@@ -43,11 +38,7 @@ export function useSourceControlHostedReviewProviderHint({
   hostedReviewCreationRequestState: SourceControlHostedReviewState['hostedReviewCreationRequestState']
   isBranchVisible: boolean
   isFolder: boolean
-  linkedAzureDevOpsPR: SourceControlLinkedReviews['linkedAzureDevOpsPR']
-  linkedBitbucketPR: SourceControlLinkedReviews['linkedBitbucketPR']
   linkedGitHubPR: SourceControlLinkedReviews['linkedGitHubPR']
-  linkedGitLabMR: SourceControlLinkedReviews['linkedGitLabMR']
-  linkedGiteaPR: SourceControlLinkedReviews['linkedGiteaPR']
 }) {
   const shouldResolveHostedReviewCreation =
     isBranchVisible &&
@@ -83,10 +74,6 @@ export function useSourceControlHostedReviewProviderHint({
         activeRepoId: activeRepo?.id ?? null,
         linkedGitHubPR,
         fallbackGitHubPR: fallbackGitHubPRNumber,
-        linkedGitLabMR,
-        linkedBitbucketPR,
-        linkedAzureDevOpsPR,
-        linkedGiteaPR,
         remoteInferredProvider: remoteInferredHostedReviewProvider
       }),
     [
@@ -94,11 +81,7 @@ export function useSourceControlHostedReviewProviderHint({
       fallbackGitHubPRNumber,
       hostedReview,
       hostedReviewCreation,
-      linkedAzureDevOpsPR,
-      linkedBitbucketPR,
       linkedGitHubPR,
-      linkedGitLabMR,
-      linkedGiteaPR,
       remoteInferredHostedReviewProvider
     ]
   )
@@ -107,15 +90,10 @@ export function useSourceControlHostedReviewProviderHint({
       hostedReview !== null ||
       hostedReviewCreation !== null ||
       linkedGitHubPR !== null ||
-      fallbackGitHubPRNumber !== null ||
-      linkedGitLabMR !== null ||
-      linkedAzureDevOpsPR !== null ||
-      linkedGiteaPR !== null
-
+      fallbackGitHubPRNumber !== null
     if (!hasConcreteProviderHint) {
       return
     }
-
     hostedReviewCreationProviderHintRef.current = {
       repoId: activeRepo?.id ?? null,
       worktreeId: activeWorktreeId ?? null,
@@ -130,10 +108,7 @@ export function useSourceControlHostedReviewProviderHint({
     hostedReview,
     hostedReviewCreation,
     hostedReviewCreationProviderHintRef,
-    linkedAzureDevOpsPR,
-    linkedGiteaPR,
     linkedGitHubPR,
-    linkedGitLabMR,
     provisionalHostedReviewProvider
   ])
   const hostedReviewCreationForHeader = useMemo(() => {
@@ -156,7 +131,6 @@ export function useSourceControlHostedReviewProviderHint({
     isHostedReviewCreationLoading,
     provisionalHostedReviewProvider
   ])
-
   return {
     hostedReviewCreationForHeader,
     hostedReviewCreationRequestMatchesCurrent,
@@ -165,7 +139,6 @@ export function useSourceControlHostedReviewProviderHint({
     shouldResolveHostedReviewCreation
   }
 }
-
 export type SourceControlHostedReviewProviderHint = ReturnType<
   typeof useSourceControlHostedReviewProviderHint
 >

@@ -2,11 +2,13 @@ import type { WorkspaceAttachment, Worktree } from '../../../../../../shared/wor
 import { getWorkspaceAttachments } from '../../../../../../shared/workspace-attachments/workspace-attachments'
 import { getWorkspaceAttachmentKey } from '../../../../../../shared/workspace-attachments/workspace-attachment-normalization'
 import { parseWorkspaceKey } from '../../../../../../shared/workspace/identity/workspace-scope'
-import { getActiveWorkspaceReviewKey } from '../metadata/worktree-attachment-editing'
+import {
+  getActiveWorkspaceReviewKey,
+  isSupportedWorkspaceAttachment
+} from '../metadata/worktree-attachment-editing'
 import type {
   WorktreeCardIssueDisplay,
-  WorktreeCardLinearIssueDisplay,
-  WorktreeCardJiraIssueDisplay
+  WorktreeCardLinearIssueDisplay
 } from '../metadata/worktree-card-meta-types'
 import type { WorktreeCardPrDisplay } from './worktree-card-pr-display'
 import type {
@@ -17,7 +19,6 @@ import type {
 type LiveDetails = {
   issue?: WorktreeCardIssueDisplay | null
   linearIssue?: WorktreeCardLinearIssueDisplay | null
-  jiraIssue?: WorktreeCardJiraIssueDisplay | null
   review: WorktreeCardPrDisplay | null
 }
 
@@ -31,7 +32,7 @@ export function getWorkspaceHoverAttachments(
   /** Per item: whether it is the card's own review, issue or task, enriched from live details. */
   liveMatched: boolean[]
 } {
-  const items = getWorkspaceAttachments(workspace)
+  const items = getWorkspaceAttachments(workspace).filter(isSupportedWorkspaceAttachment)
   const liveMatched: boolean[] = []
   const matches = (item: WorkspaceAttachment): boolean => {
     if (item.provider === 'github' && item.type === 'issue') {
@@ -39,9 +40,6 @@ export function getWorkspaceHoverAttachments(
     }
     if (item.provider === 'linear') {
       return (item.identifier ?? item.linearIdentifier) === details.linearIssue?.identifier
-    }
-    if (item.provider === 'jira') {
-      return (item.identifier ?? item.jiraIdentifier) === details.jiraIssue?.identifier
     }
     return (
       item.type !== 'issue' &&
@@ -55,9 +53,7 @@ export function getWorkspaceHoverAttachments(
         ? details.issue
         : item.provider === 'linear'
           ? details.linearIssue
-          : item.provider === 'jira'
-            ? details.jiraIssue
-            : details.review
+          : details.review
     const sameReference =
       matches(item) &&
       live &&

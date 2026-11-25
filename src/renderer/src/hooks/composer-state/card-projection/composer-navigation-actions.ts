@@ -9,13 +9,9 @@ type ComposerNavigationActionsInput = Pick<
   | 'openSettingsPage'
   | 'openSettingsTarget'
   | 'selectedProjectGroup'
-  | 'setActiveRuntimeEnvironmentPreference'
-  | 'smartNameJiraSourceContext'
-  | 'sourceIntentBlocksCreate'
 >
 
 import { useCallback } from 'react'
-import { getTaskSourceRuntimeSettings } from '../../../../../shared/work-items/task-source-context'
 
 export function useComposerNavigationActions(input: ComposerNavigationActionsInput) {
   const {
@@ -25,10 +21,7 @@ export function useComposerNavigationActions(input: ComposerNavigationActionsInp
     folderTargetRequiresConnection,
     openSettingsPage,
     openSettingsTarget,
-    selectedProjectGroup,
-    setActiveRuntimeEnvironmentPreference,
-    smartNameJiraSourceContext,
-    sourceIntentBlocksCreate
+    selectedProjectGroup
   } = input
 
   const handleOpenAgentSettings = useCallback((): void => {
@@ -37,37 +30,14 @@ export function useComposerNavigationActions(input: ComposerNavigationActionsInp
     closeModal()
   }, [closeModal, openSettingsPage, openSettingsTarget])
 
-  const handleOpenJiraSettings = useCallback((): void => {
-    const runtimeEnvironmentId = getTaskSourceRuntimeSettings(
-      smartNameJiraSourceContext
-    ).activeRuntimeEnvironmentId
-    const targetRuntimeEnvironmentId = runtimeEnvironmentId ?? null
-    void setActiveRuntimeEnvironmentPreference(targetRuntimeEnvironmentId).then((selected) => {
-      if (!selected) {
-        return
-      }
-      openSettingsTarget({ pane: 'integrations', repoId: null })
-      openSettingsPage()
-      closeModal()
-    })
-  }, [
-    closeModal,
-    openSettingsPage,
-    openSettingsTarget,
-    setActiveRuntimeEnvironmentPreference,
-    smartNameJiraSourceContext
-  ])
-
   const folderCreateDisabled =
     creating ||
-    sourceIntentBlocksCreate ||
     !selectedProjectGroup?.parentPath ||
     folderPathStatusBlocksCreate ||
     folderTargetRequiresConnection
 
   return {
     handleOpenAgentSettings,
-    handleOpenJiraSettings,
     folderCreateDisabled
   }
 }

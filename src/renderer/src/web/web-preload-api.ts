@@ -22,7 +22,6 @@ import { createFileApi } from './preload-api/filesystem/web-filesystem-api'
 import { createGitApi } from './preload-api/git/web-git-api'
 import { createWebGithubCacheApi } from './preload-api/github/web-github-cache-api'
 import { createGitHubApi } from './preload-api/github/web-github-api'
-import { createGitLabApi } from './preload-api/gitlab/web-gitlab-api'
 import {
   createComputerUsePermissionsApi,
   createDeveloperPermissionsApi,
@@ -41,7 +40,6 @@ import { createWebPlatformApi } from './preload-api/host-capabilities/web-platfo
 import { createRateLimitsApi } from './preload-api/agents/web-rate-limits-api'
 import { createReposApi } from './preload-api/workspaces/web-repositories-api'
 import { createHooksApi, createRuntimeNamespaceApi } from './preload-api/web-review-api'
-import { createWebJiraApi } from './preload-api/jira/web-jira-api'
 import { callRuntimeResult } from './runtime/client/web-runtime-calls'
 import { createWebRuntimeApi } from './preload-api/runtime/web-runtime-api'
 import { createRuntimeEnvironmentsApi } from './preload-api/runtime/web-runtime-environments-api'
@@ -91,10 +89,8 @@ function createWebPreloadApi(): Omit<Partial<PreloadApi>, 'settings'> & {
     git: createGitApi(),
     browser: createBrowserApi(),
     gh: createGitHubApi(),
-    gl: createGitLabApi(),
     hostedReview: createRuntimeNamespaceApi('hostedReview'),
     linear: createRuntimeNamespaceApi('linear'),
-    jira: createWebJiraApi(),
     hooks: createHooksApi(),
     stats: {
       getSummary: async () =>

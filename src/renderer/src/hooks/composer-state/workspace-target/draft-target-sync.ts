@@ -13,8 +13,6 @@ export type DraftTargetSyncInput = Pick<
   | 'fetchSparsePresets'
   | 'folderSourceRepos'
   | 'isProjectGroupTarget'
-  | 'linkedGitLabIssue'
-  | 'linkedGitLabMR'
   | 'linkedIssue'
   | 'linkedPR'
   | 'linkedWorkItem'
@@ -45,8 +43,6 @@ export function useDraftTargetSync(state: DraftTargetSyncInput): void {
     fetchSparsePresets,
     folderSourceRepos,
     isProjectGroupTarget,
-    linkedGitLabIssue,
-    linkedGitLabMR,
     linkedIssue,
     linkedPR,
     linkedWorkItem,
@@ -100,8 +96,6 @@ export function useDraftTargetSync(state: DraftTargetSyncInput): void {
       agent: tuiAgent,
       linkedIssue,
       linkedPR,
-      linkedGitLabIssue,
-      linkedGitLabMR,
       ...(baseBranch !== undefined ? { baseBranch, baseBranchNamesWorkspace } : {}),
       ...(compareBaseRef !== undefined ? { compareBaseRef } : {})
     })
@@ -114,8 +108,6 @@ export function useDraftTargetSync(state: DraftTargetSyncInput): void {
     compareBaseRef,
     linkedIssue,
     linkedPR,
-    linkedGitLabIssue,
-    linkedGitLabMR,
     linkedWorkItem,
     note,
     name,

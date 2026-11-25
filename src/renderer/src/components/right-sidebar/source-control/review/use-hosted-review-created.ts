@@ -16,7 +16,6 @@ import type {
   HostedReviewCreatedContext
 } from './hosted-review-creation-state'
 import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
-
 export function useSourceControlHostedReviewCreated({
   activeRepo,
   activeWorktreeId,
@@ -24,11 +23,7 @@ export function useSourceControlHostedReviewCreated({
   fallbackGitHubPRNumber,
   fetchHostedReviewForBranch,
   fetchPRForBranch,
-  linkedAzureDevOpsPR,
-  linkedBitbucketPR,
   linkedGitHubPR,
-  linkedGitLabMR,
-  linkedGiteaPR,
   refreshActiveGitStatusAfterMutation,
   setRightSidebarOpen,
   setRightSidebarTab,
@@ -40,11 +35,7 @@ export function useSourceControlHostedReviewCreated({
   fallbackGitHubPRNumber: SourceControlLinkedReviews['fallbackGitHubPRNumber']
   fetchHostedReviewForBranch: SourceControlStoreActions['fetchHostedReviewForBranch']
   fetchPRForBranch: SourceControlStoreActions['fetchPRForBranch']
-  linkedAzureDevOpsPR: SourceControlLinkedReviews['linkedAzureDevOpsPR']
-  linkedBitbucketPR: SourceControlLinkedReviews['linkedBitbucketPR']
   linkedGitHubPR: SourceControlLinkedReviews['linkedGitHubPR']
-  linkedGitLabMR: SourceControlLinkedReviews['linkedGitLabMR']
-  linkedGiteaPR: SourceControlLinkedReviews['linkedGiteaPR']
   refreshActiveGitStatusAfterMutation: SourceControlStatusRefresh['refreshActiveGitStatusAfterMutation']
   setRightSidebarOpen: SourceControlStoreActions['setRightSidebarOpen']
   setRightSidebarTab: SourceControlStoreActions['setRightSidebarTab']
@@ -77,19 +68,7 @@ export function useSourceControlHostedReviewCreated({
         const linkedReviewNumbers = {
           linkedGitHubPR,
           fallbackGitHubPR: fallbackGitHubPRNumber,
-          linkedGitLabMR,
-          linkedBitbucketPR,
-          linkedAzureDevOpsPR,
-          linkedGiteaPR,
           ...createdLink.lookup
-        }
-        if (result.provider === 'gitlab') {
-          await fetchHostedReviewForBranch(repoPath, branch, {
-            force: true,
-            repoId,
-            ...linkedReviewNumbers
-          })
-          return
         }
         if (result.provider !== 'github') {
           await fetchHostedReviewForBranch(repoPath, branch, {
@@ -141,34 +120,26 @@ export function useSourceControlHostedReviewCreated({
       fallbackGitHubPRNumber,
       fetchHostedReviewForBranch,
       fetchPRForBranch,
-      linkedAzureDevOpsPR,
-      linkedBitbucketPR,
-      linkedGiteaPR,
       linkedGitHubPR,
-      linkedGitLabMR,
       setRightSidebarOpen,
       setRightSidebarTab,
       updateWorktreeMeta
     ]
   )
-
   const openHostedReviewInChecks = useCallback(() => {
     setRightSidebarOpen(true)
     setRightSidebarTab(checksTab)
   }, [checksTab, setRightSidebarOpen, setRightSidebarTab])
-
   const handleBranchChangedByPullRequestGeneration = useCallback(async (): Promise<void> => {
     // AI detail generation may rebase; refresh moved HEAD before the user submits.
     await refreshActiveGitStatusAfterMutation()
   }, [refreshActiveGitStatusAfterMutation])
-
   return {
     handleBranchChangedByPullRequestGeneration,
     handlePullRequestCreated,
     openHostedReviewInChecks
   }
 }
-
 export type SourceControlHostedReviewCreated = ReturnType<
   typeof useSourceControlHostedReviewCreated
 >

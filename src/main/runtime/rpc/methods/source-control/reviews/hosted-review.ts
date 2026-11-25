@@ -25,11 +25,7 @@ export const HOSTED_REVIEW_METHODS = [
         ...(params.userRefresh === true ? { userRefresh: true } : {}),
         ...(params.reportReadOutcome === true ? { reportReadOutcome: true } : {}),
         linkedGitHubPR: params.linkedGitHubPR ?? null,
-        ...(fallbackGitHubPR !== null ? { fallbackGitHubPR } : {}),
-        linkedGitLabMR: params.linkedGitLabMR ?? null,
-        linkedBitbucketPR: params.linkedBitbucketPR ?? null,
-        linkedAzureDevOpsPR: params.linkedAzureDevOpsPR ?? null,
-        linkedGiteaPR: params.linkedGiteaPR ?? null
+        ...(fallbackGitHubPR !== null ? { fallbackGitHubPR } : {})
       })
     }
   }),
@@ -51,10 +47,6 @@ export const HOSTED_REVIEW_METHODS = [
         behind: params.behind,
         linkedGitHubPR: params.linkedGitHubPR ?? null,
         ...(fallbackGitHubPR !== null ? { fallbackGitHubPR } : {}),
-        linkedGitLabMR: params.linkedGitLabMR ?? null,
-        linkedBitbucketPR: params.linkedBitbucketPR ?? null,
-        linkedAzureDevOpsPR: params.linkedAzureDevOpsPR ?? null,
-        linkedGiteaPR: params.linkedGiteaPR ?? null,
         currentHeadOid: params.currentHeadOid ?? null,
         wakeWslDistro: params.wakeWslDistro
       })

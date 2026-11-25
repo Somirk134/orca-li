@@ -1,13 +1,6 @@
 import type { GitHubImageIntake } from '@/components/github/use-github-image-uploads'
 import { useState } from 'react'
-import {
-  ChevronDown,
-  GitMerge,
-  GitPullRequestArrow,
-  RefreshCw,
-  Sparkles,
-  Square
-} from 'lucide-react'
+import { ChevronDown, GitPullRequestArrow, RefreshCw, Sparkles, Square } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import {
@@ -40,14 +33,11 @@ import {
   RIGHT_SIDEBAR_PRIMARY_BUTTON_LABEL_CLASS,
   RIGHT_SIDEBAR_SPLIT_ACTION_ROW_CLASS
 } from '../../right-sidebar-primary-action-layout'
-
 const EMPTY_DROPDOWN_ITEMS: DropdownEntry[] = []
-
 export type CreateHostedReviewComposerPrimaryAction = {
   disabled: boolean
   title: string
 }
-
 export type CreateHostedReviewComposerProps = {
   imageUpload?: GitHubImageIntake
   imageUploadPending?: boolean
@@ -86,7 +76,6 @@ export type CreateHostedReviewComposerProps = {
   onPrimaryAction: (stacked: boolean) => void
   onDropdownAction?: (kind: DropdownActionKind) => void
 }
-
 export function CreateHostedReviewComposer({
   imageUpload,
   imageUploadPending,
@@ -130,7 +119,7 @@ export function CreateHostedReviewComposer({
   // Providers without draft reviews must not carry a stale draft flag into submit.
   const supportsDraft = hostedReviewProviderSupportsDraft(provider)
   const effectiveDraft = supportsDraft && draft
-  const ReviewIcon = provider === 'gitlab' ? GitMerge : GitPullRequestArrow
+  const ReviewIcon = GitPullRequestArrow
   const stackedModeAvailable = provider === 'github' && stackedCreationSupported
   const normalizedBase = stripBaseRef(base)
   const stackSelectionKey = stackParentReview
@@ -178,7 +167,6 @@ export function CreateHostedReviewComposer({
       'Base branch must differ from the head branch.'
     )
   }
-
   // Lock fields during generation to preserve the untouched revisions required for safe hydration.
   const fieldsLocked = generating
   const generateDetailsLabel = t(
@@ -223,7 +211,6 @@ export function CreateHostedReviewComposer({
   )
   const effectiveDropdownItems = dropdownItems ?? EMPTY_DROPDOWN_ITEMS
   const showDropdown = effectiveDropdownItems.length > 0 && onDropdownAction
-
   return (
     <div className={cn('px-3 pb-2', className)}>
       <div className="space-y-3">

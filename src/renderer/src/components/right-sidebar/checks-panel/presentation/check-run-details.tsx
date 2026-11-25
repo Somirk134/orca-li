@@ -4,17 +4,13 @@ import { Button } from '@/components/ui/button'
 import CommentMarkdown from '@/components/comment-markdown/CommentMarkdown'
 import { cn } from '@/lib/class-names'
 import { useAppStore } from '@/store/index'
-import type { GitLabProjectRef } from '../../../../../../shared/gitlab/gitlab-types'
 import type { PRCheckDetail } from '../../../../../../shared/github/checks/check-types'
 import type { GitHubRepositoryIdentity } from '../../../../../../shared/github/repositories/repository-identity'
 import { CheckJobLogTail } from '../logs/check-job-log-tail'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { checkJobIdentities } from '@/components/editor/check-details/reading/check-details-reading-cache'
 import { resolveStepOutcome } from '../../../../../../shared/source-control/checks/pr-check-step-status'
-import {
-  getCheckStatusLabel,
-  isGitLabAllowedFailureJob
-} from '@/components/github/pr-check-presentation'
+import { getCheckStatusLabel } from '@/components/github/pr-check-presentation'
 import {
   type CheckDetailsLoadState,
   type CheckDetailsStickySurface,
@@ -22,7 +18,6 @@ import {
   getCheckDetailsStickySurfaceClass
 } from './check-details-model'
 import { getCheckConclusion } from '../../../../../../shared/source-control/checks/pr-check-status-label'
-
 function ViewFullCheckDetailsButton({
   onClick,
   label
@@ -37,14 +32,12 @@ function ViewFullCheckDetailsButton({
     </Button>
   )
 }
-
 export function CheckRunDetails({
   check,
   state,
   checkDetailsContextKey,
   worktreeId,
   detailsStickySurface = 'sidebar',
-  getGitLabProjectRef,
   githubRepository,
   onRetry
 }: {
@@ -53,8 +46,6 @@ export function CheckRunDetails({
   checkDetailsContextKey: string
   worktreeId: string | null
   detailsStickySurface?: CheckDetailsStickySurface
-  /** Read the asynchronously filled ref on demand; a render-time value can be stale. */
-  getGitLabProjectRef?: () => GitLabProjectRef | null
   githubRepository?: GitHubRepositoryIdentity | null
   onRetry: () => void
 }): React.JSX.Element {
@@ -79,7 +70,6 @@ export function CheckRunDetails({
     'auto.components.right.sidebar.checks.panel.content.e4e3af15ee',
     'View full details'
   )
-
   const openFullDetailsTab = (): void => {
     if (!worktreeId) {
       return
@@ -89,16 +79,13 @@ export function CheckRunDetails({
       details: state?.details ?? null,
       loading: state?.loading ?? false,
       error: state?.error ?? null,
-      githubRepository: githubRepository ?? null,
-      gitlabProjectRef: getGitLabProjectRef?.() ?? null
+      githubRepository: githubRepository ?? null
     })
   }
-
   const handleOpenFullDetails = (event: React.MouseEvent<HTMLButtonElement>): void => {
     event.stopPropagation()
     openFullDetailsTab()
   }
-
   return (
     <div className="mb-1 ml-[26px] mr-3 min-w-0 border-l border-border pl-3">
       {worktreeId && (
@@ -203,14 +190,12 @@ export function CheckRunDetails({
                             {job.name}
                           </span>
                           <span className="shrink-0 text-2xs text-muted-foreground">
-                            {isGitLabAllowedFailureJob(check, job)
-                              ? getCheckStatusLabel(check, t)
-                              : (job.conclusion ??
-                                job.status ??
-                                t(
-                                  'auto.components.right.sidebar.checks.panel.content.ee07b33924',
-                                  'unknown'
-                                ))}
+                            {job.conclusion ??
+                              job.status ??
+                              t(
+                                'auto.components.right.sidebar.checks.panel.content.ee07b33924',
+                                'unknown'
+                              )}
                           </span>
                         </div>
                         {job.steps.length > 0 && (

@@ -14,9 +14,6 @@ const jiti = createJiti(import.meta.url, {
 const { compareBaseSensitivityLocaleText } = await jiti.import(
   '../../../../src/shared/i18n/locale-text-collators.ts'
 )
-const { sortJiraIssues } = await jiti.import(
-  '../../../../src/renderer/src/components/task-page/jira/listing/jira-issue-sorter.ts'
-)
 const { sortAutomationListViewItems } = await jiti.import(
   '../../../../src/renderer/src/components/automations/listing/automation-list-view.ts'
 )
@@ -37,16 +34,6 @@ function shuffle(values) {
 }
 
 const labels = ['alpha', 'Álpha', 'beta', 'BÉTA', 'café', 'Cafe', 'zeta', 'Ångström']
-
-function makeJiraIssues(count) {
-  return shuffle(
-    Array.from({ length: count }, (_, index) => ({
-      key: `TASK-${(index * 37) % (count + 17)}`,
-      title: labels[index % labels.length],
-      updatedAt: '2026-01-01T00:00:00.000Z'
-    }))
-  )
-}
 
 function makeBaseSensitivityValues(count) {
   return shuffle(
@@ -125,21 +112,6 @@ console.log(
   `${pad('mode', 9)} ${pad('items', 7)} ${pad('per-call', 11)} ${pad('reused', 11)} ${pad('speedup', 9)}`
 )
 
-for (const count of [36, 50, 250]) {
-  const issues = makeJiraIssues(count)
-  const before = () =>
-    [...issues]
-      // ast-grep-ignore: no-repeated-collator -- Baseline measures per-comparison setup against a reused collator.
-      .sort((a, b) => a.key.localeCompare(b.key, undefined, { numeric: true }))
-      .map((issue) => issue.key)
-  const after = () => sortJiraIssues(issues, 'key', 'asc').map((issue) => issue.key)
-  assertSameOrder(before, after, `numeric ${count}`)
-  const { beforeMs, afterMs } = measurePair(before, after)
-  console.log(
-    `${pad('numeric', 9)} ${pad(count, 7)} ${pad(`${beforeMs.toFixed(3)} ms`, 11)} ${pad(`${afterMs.toFixed(3)} ms`, 11)} ${pad(`${(beforeMs / afterMs).toFixed(1)}x`, 9)}`
-  )
-}
-
 for (const count of [10, 50, 250]) {
   const values = makeBaseSensitivityValues(count)
   const before = () =>
@@ -152,10 +124,6 @@ for (const count of [10, 50, 250]) {
     `${pad('base', 9)} ${pad(count, 7)} ${pad(`${beforeMs.toFixed(3)} ms`, 11)} ${pad(`${afterMs.toFixed(3)} ms`, 11)} ${pad(`${(beforeMs / afterMs).toFixed(1)}x`, 9)}`
   )
 }
-
-console.log(
-  '\n36 rows matches the Linear page size, 50 matches the picker/Jira scale, and\n250 is a stress case. Both arms assert identical output before timing.'
-)
 
 for (const count of [10, 100, 1000]) {
   const items = makeBaseSensitivityValues(count).map((name, index) => ({

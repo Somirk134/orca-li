@@ -11,11 +11,6 @@ import {
   type RepoSlug
 } from '../../../../../../shared/github/repositories/links'
 import { githubRepoIdentityKey } from '../../../../../../shared/github/repositories/repository-identity-key'
-import { parseGitLabIssueOrMRLink } from '../../../../../../shared/new-workspace/gitlab-links'
-import {
-  parseJiraIssueUrl,
-  type ParsedJiraIssueUrl
-} from '../../../../../../shared/jira/jira-issue-url'
 import {
   parseLinearIssueUrlIntent,
   type LinearIssueUrlIntent
@@ -24,10 +19,6 @@ import type { Repo } from '../../../../../../shared/repository/repo-types'
 import { getWorkspaceAttachments } from '../../../../../../shared/workspace-attachments/workspace-attachments'
 import type { Worktree } from '../../../../../../shared/worktree/types'
 import { normalizeLinearIdentifier } from '../../../work-items/linear/linear-issue-workspace-attachment'
-import {
-  worktreeMatchesGitLabUrl,
-  type GitLabIssueOrMRLink
-} from './worktree-palette-gitlab-url-match'
 import { isWorktreePaletteQueryTooLarge } from '../../../../../../shared/palette-match/worktree-palette-query-bounds'
 import { buildWorktreePaletteTaskUrlResult } from './worktree-palette-task-url-result'
 import type { PaletteSearchResult } from './worktree-palette-search'
@@ -36,11 +27,9 @@ import { getPaletteWorktreeExecutionHostId } from '../palette-repo-resolution'
 export type CmdJTaskSourceUrl =
   | { provider: 'github'; link: GitHubIssueOrPRLink }
   | { provider: 'linear'; intent: LinearIssueUrlIntent }
-  | { provider: 'gitlab'; link: GitLabIssueOrMRLink }
-  | { provider: 'jira'; parsed: ParsedJiraIssueUrl }
 
 export type CmdJTaskUrlCreatePreview = {
-  provider: 'github' | 'gitlab' | 'jira'
+  provider: 'github'
   identifier: string
   subtitle: string
   createLabel: string
@@ -53,9 +42,6 @@ export function withResolvedCmdJGitHubPreview(
   resolvedTitle: string | null,
   loading: boolean
 ): CmdJTaskUrlCreatePreview {
-  if (preview.provider !== 'github') {
-    return preview
-  }
   if (resolvedTitle) {
     return {
       ...preview,
@@ -109,7 +95,7 @@ function remoteIdentityMatchesGitHubSlug(repo: Repo, slug: RepoSlug): boolean | 
   if (verdict !== false) {
     return verdict
   }
-  // Single-remote identity can hide a fork’s origin behind upstream; remain permissive for fork URLs. GitLab makes the opposite trade (STA-4450); alignment needs a separate change.
+  // Single-remote identity can hide a fork’s origin behind upstream.
   return identity?.remoteName === 'upstream' ? 'unknown' : false
 }
 
@@ -146,16 +132,6 @@ export function parseCmdJTaskSourceUrl(query: string): CmdJTaskSourceUrl | null 
     return { provider: 'github', link: github }
   }
 
-  const gitlab = parseGitLabIssueOrMRLink(trimmed)
-  if (gitlab) {
-    return { provider: 'gitlab', link: gitlab }
-  }
-
-  const jira = parseJiraIssueUrl(trimmed)
-  if (jira) {
-    return { provider: 'jira', parsed: jira }
-  }
-
   return null
 }
 
@@ -177,26 +153,7 @@ export function getCmdJTaskUrlCreatePreview(
       createLabel: `Create worktree from ${kindLabel} ${repo}#${number}`
     }
   }
-  if (intent.provider === 'gitlab') {
-    const { slug, number, type } = intent.link
-    const project = `${slug.host}/${slug.path}`
-    const kindLabel = type === 'mr' ? 'GitLab merge request' : 'GitLab issue'
-    const identifier = type === 'mr' ? `!${number}` : `#${number}`
-    return {
-      provider: 'gitlab',
-      identifier,
-      subtitle: project,
-      kindLabel,
-      createLabel: `Create worktree from ${kindLabel} ${project}${identifier}`
-    }
-  }
-  return {
-    provider: 'jira',
-    identifier: intent.parsed.issueKey,
-    subtitle: intent.parsed.origin.replace(/^https?:\/\//, ''),
-    kindLabel: 'Jira issue',
-    createLabel: `Create worktree from Jira issue ${intent.parsed.issueKey}`
-  }
+  return null
 }
 
 function worktreeMatchesGitHubUrl(
@@ -250,23 +207,6 @@ function worktreeMatchesLinearUrl(worktree: Worktree, intent: LinearIssueUrlInte
   })
 }
 
-function worktreeMatchesJiraUrl(worktree: Worktree, parsed: ParsedJiraIssueUrl): boolean {
-  return getWorkspaceAttachments(worktree).some((item) => {
-    if (item.provider !== 'jira') {
-      return false
-    }
-    const linkedUrl = item.url ? parseJiraIssueUrl(item.url) : null
-    if (linkedUrl) {
-      return (
-        linkedUrl.issueKey === parsed.issueKey &&
-        linkedUrl.origin === parsed.origin &&
-        linkedUrl.sitePath === parsed.sitePath
-      )
-    }
-    return (item.identifier ?? item.jiraIdentifier)?.toUpperCase() === parsed.issueKey
-  })
-}
-
 export function matchWorktreePaletteTaskUrl(args: {
   worktree: Worktree
   intent: CmdJTaskSourceUrl
@@ -297,24 +237,5 @@ export function matchWorktreePaletteTaskUrl(args: {
       text: intent.intent.identifier
     })
   }
-  if (intent.provider === 'gitlab') {
-    if (!worktreeMatchesGitLabUrl(worktree, intent.link, repo, review)) {
-      return null
-    }
-    return buildWorktreePaletteTaskUrlResult({
-      worktreeId: worktree.id,
-      ...(worktreeHostId ? { worktreeHostId } : {}),
-      labelKind: intent.link.type === 'mr' ? 'mr' : 'issue',
-      text: `${intent.link.type === 'mr' ? 'MR' : 'Issue'} #${intent.link.number}`
-    })
-  }
-  if (!worktreeMatchesJiraUrl(worktree, intent.parsed)) {
-    return null
-  }
-  return buildWorktreePaletteTaskUrlResult({
-    worktreeId: worktree.id,
-    ...(worktreeHostId ? { worktreeHostId } : {}),
-    labelKind: 'issue',
-    text: intent.parsed.issueKey
-  })
+  return null
 }

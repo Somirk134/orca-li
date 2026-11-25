@@ -63,7 +63,7 @@ export function getFolderWorkspaceCardPrDisplay({
 }
 
 function parentPrChecksRowToCardDisplay(row: ParentPrChecksRow): WorktreeCardPrDisplay | null {
-  if (!row.provider || row.provider === 'unsupported' || row.reviewNumber === null) {
+  if (row.provider !== 'github' || row.reviewNumber === null) {
     return null
   }
   return {

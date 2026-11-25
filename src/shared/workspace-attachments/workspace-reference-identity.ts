@@ -190,14 +190,6 @@ function externalUrl(item: WorkspaceAttachment): string | undefined {
   switch (identity.provider) {
     case 'github':
       return `https://${identity.host ?? 'github.com'}/${identity.owner}/${identity.repo}/${item.type === 'pr' ? 'pull' : 'issues'}/${item.number}`
-    case 'gitlab':
-      return identity.webUrl
-        ? `${identity.webUrl.replace(/\/+$/, '')}/-/${item.type === 'mr' ? 'merge_requests' : 'issues'}/${item.number}`
-        : undefined
-    case 'jira':
-      return identity.siteUrl && identifier
-        ? `${identity.siteUrl.replace(/\/+$/, '')}/browse/${identifier}`
-        : undefined
     case 'linear':
       return undefined
   }

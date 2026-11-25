@@ -16,7 +16,6 @@ import {
 import type { GitHubWorkItem } from '../../../../shared/github/work-items/work-item-types'
 import type { TaskSourceContext } from '../../../../shared/work-items/task-source-context'
 
-import type { JiraIssueKeyCasing } from '../../../../shared/ui-chrome/ui-chrome-types'
 import type { LinkedWorkItemSummary } from '@/lib/workspace/creation/new-workspace'
 
 import type { WorkspaceCreationTargetHint } from '@/lib/workspace/creation/project-host-workspace-target'
@@ -28,7 +27,6 @@ export type ComposerDecisions = {
     draftLinkedWorkItem?: LinkedWorkItemSummary | null
     initialName: string
     initialLinkedWorkItem?: LinkedWorkItemSummary | null
-    jiraIssueKeyCasing?: JiraIssueKeyCasing
   }) => string
   getInitialGitHubPrStartPointSelection: (input: {
     item: GitHubWorkItem | null | undefined
@@ -102,38 +100,27 @@ export function resolveSmartGitHubCreateNames({
   return { workspaceName: smartWorkspaceName, displayName: smartDisplayName }
 }
 
-function getLinkedWorkItemSeedName(
-  item: LinkedWorkItemSummary | null | undefined,
-  jiraIssueKeyCasing: JiraIssueKeyCasing | undefined
-): string {
+function getLinkedWorkItemSeedName(item: LinkedWorkItemSummary | null | undefined): string {
   if (!item) {
     return ''
   }
-  return (
-    getLinkedWorkItemWorkspaceName(item, { jiraIssueKeyCasing })?.seedName ??
-    getLinkedWorkItemSuggestedName(item)
-  )
+  return getLinkedWorkItemWorkspaceName(item)?.seedName ?? getLinkedWorkItemSuggestedName(item)
 }
 
 export function getInitialAutoManagedWorkspaceName({
   draftName,
   draftLinkedWorkItem,
   initialName,
-  initialLinkedWorkItem,
-  jiraIssueKeyCasing
+  initialLinkedWorkItem
 }: {
   draftName?: string | null
   draftLinkedWorkItem?: LinkedWorkItemSummary | null
   initialName: string
   initialLinkedWorkItem?: LinkedWorkItemSummary | null
-  jiraIssueKeyCasing?: JiraIssueKeyCasing
 }): string {
   // Why: a prefilled name counts as user input unless it exactly matches the linked-item seed Orca generated.
   const candidateName = draftName ?? initialName
-  const seedName = getLinkedWorkItemSeedName(
-    draftLinkedWorkItem ?? initialLinkedWorkItem,
-    jiraIssueKeyCasing
-  )
+  const seedName = getLinkedWorkItemSeedName(draftLinkedWorkItem ?? initialLinkedWorkItem)
   return candidateName && seedName && candidateName === seedName ? candidateName : ''
 }
 

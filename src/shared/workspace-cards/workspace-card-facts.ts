@@ -11,7 +11,6 @@ export type WorkspaceCardShowOptions = {
   branch: boolean
   issue: boolean
   linearIssue: boolean
-  jiraIssue: boolean
   pr: boolean
   automation: boolean
   cli: boolean
@@ -74,10 +73,9 @@ export type WorkspaceCardFacts = {
   links: {
     /** Linked issues, pull requests and other attachments. */
     count: number
-    /** A GitHub or GitLab issue is linked. */
+    /** A GitHub issue is linked. */
     issue: boolean
     linearIssue: boolean
-    jiraIssue: boolean
   }
   provenance: { automation: boolean; cli: boolean }
   ports: { count: number }

@@ -42,12 +42,14 @@ export function getWorkspaceCleanupReviewInfo(
   const repo = findWorkspaceCleanupCandidateRepo(candidate, lookup.reposById)
   const worktree = findCandidateWorktree(candidate, repo, lookup)
   const cachedHostedReview = getCachedHostedReview(candidate, worktree, repo, state)
+  const supportedHostedReview =
+    cachedHostedReview?.provider === 'github' ? cachedHostedReview : null
   const hostedReview =
-    cachedHostedReview?.provider === 'github' &&
+    supportedHostedReview?.provider === 'github' &&
     worktree &&
-    isGitHubPRSuppressed(worktree, cachedHostedReview.number)
+    isGitHubPRSuppressed(worktree, supportedHostedReview.number)
       ? null
-      : cachedHostedReview
+      : supportedHostedReview
   if (hostedReview) {
     return {
       hasReview: true,
@@ -168,16 +170,6 @@ function getLinkedReviewFallback(
   if (!worktree) {
     return null
   }
-  if (worktree.linkedGitLabMR != null) {
-    return {
-      label: t(
-        'components.workspace.cleanup.presentation.gitlabMergeRequestNumber',
-        'MR #{{value0}}',
-        { value0: worktree.linkedGitLabMR }
-      ),
-      provider: 'gitlab'
-    }
-  }
   if (worktree.linkedPR != null) {
     return {
       label: t(
@@ -192,7 +184,7 @@ function getLinkedReviewFallback(
 }
 
 function getReviewShortLabel(provider: HostedReviewProvider): string {
-  return provider === 'gitlab' ? 'MR' : 'PR'
+  return provider === 'github' ? 'PR' : 'Review'
 }
 
 function getBranchDisplayName(branch: string): string {

@@ -4,7 +4,6 @@ import { useSourceControlCreatePrIntentProbes } from './use-create-pr-intent-pro
 import { useSourceControlCreatePrIntentReview } from './use-create-pr-intent-review'
 import { useSourceControlCreatePrIntentRun } from './use-create-pr-intent-run'
 import type { SourceControlReviewFlows } from './use-review-flows'
-
 /** Probe Git between intent steps so stale panel renders cannot mis-sequence commit/push/review. */
 export function useSourceControlCreatePrIntentFlows(
   foundation: SourceControlPanelFoundation,
@@ -26,11 +25,7 @@ export function useSourceControlCreatePrIntentFlows(
     isExecutingBulk,
     isFolder,
     isRemoteOperationActive,
-    linkedAzureDevOpsPR,
-    linkedBitbucketPR,
     linkedGitHubPR,
-    linkedGitLabMR,
-    linkedGiteaPR,
     operationStore,
     provisionalHostedReviewProvider,
     remoteStatus,
@@ -46,7 +41,6 @@ export function useSourceControlCreatePrIntentFlows(
   const { generateCommitMessageForCreatePrIntent, handleCommit, isGenerating, runRemoteAction } =
     commitFlows
   const { handlePullRequestCreated, prBase, prBody, prGenerating } = reviewFlows
-
   const createPrIntentReview = useSourceControlCreatePrIntentReview({
     activeRepo,
     createHostedReview,
@@ -65,11 +59,7 @@ export function useSourceControlCreatePrIntentFlows(
     getCreatePrIntentOperationTarget,
     getHostedReviewCreationEligibility,
     isFolder,
-    linkedAzureDevOpsPR,
-    linkedBitbucketPR,
     linkedGitHubPR,
-    linkedGitLabMR,
-    linkedGiteaPR,
     setGitBranchCompareResult,
     setGitStatus,
     setHostedReviewCreationState,
@@ -103,10 +93,8 @@ export function useSourceControlCreatePrIntentFlows(
     updateCommitDraft,
     worktreePath
   })
-
   return { ...createPrIntentReview, ...createPrIntentProbes, ...createPrIntentRun }
 }
-
 export type SourceControlCreatePrIntentFlows = ReturnType<
   typeof useSourceControlCreatePrIntentFlows
 >

@@ -41,9 +41,6 @@ export type QuickCreationRequestInput = {
   branchIntent?: WorktreeCreationRequest['branchIntent']
   parentWorktreeId: string | null
   workspaceStatus: WorktreeCreationRequest['workspaceStatus']
-  linkedGitLabMR: number | null
-  linkedGitLabIssue: number | null
-  includeGitLabLinks: boolean
   startup: WorktreeCreationRequest['startup']
   issueCommand?: WorktreeCreationRequest['issueCommand']
   hookPreparation?: WorktreeCreationRequest['hookPreparation']
@@ -114,12 +111,6 @@ export function buildQuickCreationRequest(
     ...(input.branchIntent ? { branchIntent: input.branchIntent } : {}),
     ...(input.parentWorktreeId ? { parentWorktreeId: input.parentWorktreeId } : {}),
     ...(input.workspaceStatus ? { workspaceStatus: input.workspaceStatus } : {}),
-    ...(input.includeGitLabLinks && input.linkedGitLabMR != null
-      ? { linkedGitLabMR: input.linkedGitLabMR }
-      : {}),
-    ...(input.includeGitLabLinks && input.linkedGitLabIssue != null
-      ? { linkedGitLabIssue: input.linkedGitLabIssue }
-      : {}),
     ...(input.startup ? { startup: input.startup } : {}),
     ...(input.hookPreparation ? { hookPreparation: input.hookPreparation } : {}),
     ...(input.issueCommand ? { issueCommand: input.issueCommand } : {}),

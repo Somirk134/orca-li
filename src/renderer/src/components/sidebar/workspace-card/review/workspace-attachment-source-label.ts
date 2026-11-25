@@ -1,8 +1,6 @@
 import type { WorkspaceAttachment } from '../../../../../../shared/worktree/types'
 import { parseGitHubIssueOrPRLink } from '../../../../../../shared/github/repositories/links'
-import { parseGitLabIssueOrMRLink } from '../../../../../../shared/new-workspace/gitlab-links'
 import { parseLinearIssueInput } from '../../../../../../shared/linear/links'
-import { parseJiraIssueUrl } from '../../../../../../shared/jira/jira-issue-url'
 import { getWorkspaceAttachmentUrlScope } from '../../../../../../shared/workspace-attachments/workspace-attachment-normalization'
 
 function humanText(value: string | null | undefined): string | null {
@@ -49,19 +47,6 @@ export function getWorkspaceAttachmentSourceLabel(item: WorkspaceAttachment): st
       source?.accountLabel
     )
   }
-  if (item.provider === 'jira') {
-    const parsed = item.url ? parseJiraIssueUrl(item.url) : null
-    return joinSourceParts(
-      urlLabel(
-        identity?.provider === 'jira' && identity.siteUrl
-          ? identity.siteUrl
-          : parsed
-            ? `${parsed.origin}${parsed.sitePath}`
-            : null
-      ),
-      source?.accountLabel
-    )
-  }
   if (item.provider === 'github') {
     const repo =
       (item.url ? parseGitHubIssueOrPRLink(item.url)?.slug : null) ??
@@ -69,20 +54,6 @@ export function getWorkspaceAttachmentSourceLabel(item: WorkspaceAttachment): st
     if (repo) {
       const host = repo.host && repo.host.toLowerCase() !== 'github.com' ? `${repo.host}/` : ''
       return `${host}${repo.owner}/${repo.repo}`
-    }
-  }
-  if (item.provider === 'gitlab') {
-    const parsed = item.url ? parseGitLabIssueOrMRLink(item.url) : null
-    if (parsed) {
-      return `${parsed.slug.host}/${parsed.slug.path}`
-    }
-    if (identity?.provider === 'gitlab') {
-      return (
-        urlLabel(identity.webUrl) ??
-        (identity.namespace && identity.project
-          ? `${identity.namespace}/${identity.project}`
-          : null)
-      )
     }
   }
   return urlLabel(getWorkspaceAttachmentUrlScope(item))

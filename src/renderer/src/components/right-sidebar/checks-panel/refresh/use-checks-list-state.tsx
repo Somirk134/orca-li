@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { useAppStore } from '@/store/index'
 import { useActiveWorktree } from '@/store/workspaces/selection/use-selected-worktree'
-import type { GitLabProjectRef } from '../../../../../../shared/gitlab/gitlab-types'
 import type {
   PRCheckDetail,
   PRCheckRunDetails
@@ -18,11 +17,8 @@ import {
   getCheckDetailsKey,
   isFailedCheck
 } from '../presentation/check-details-model'
-
 export type ChecksListProps = {
   checks: PRCheckDetail[]
-  /** A GitLab parent pipeline: shown as its provider link above the job rows, never as a job. */
-  pipelineCheck?: PRCheckDetail | null
   /** Set when the last read failed; replaces the empty-list copy. */
   checksError?: string | null
   checksLoading: boolean
@@ -30,16 +26,13 @@ export type ChecksListProps = {
   onLoadCheckDetails?: (check: PRCheckDetail) => Promise<PRCheckRunDetails | null>
   worktreeId?: string
   detailsStickySurface?: CheckDetailsStickySurface
-  getGitLabProjectRef?: () => GitLabProjectRef | null
   githubRepository?: GitHubRepositoryIdentity | null
 }
-
 export function useChecksListState({
   checks,
   checkDetailsContextKey,
   onLoadCheckDetails,
   worktreeId: worktreeIdOverride,
-  getGitLabProjectRef,
   githubRepository
 }: ChecksListProps) {
   const activeWorktree = useActiveWorktree()
@@ -75,7 +68,6 @@ export function useChecksListState({
     neutral: neutralCount
   } = summarizeProviderChecks(checks)
   const failingCount = inclusiveFailingCount - cancelledCount
-
   // Reconcile during render so each checks poll commits once instead of twice.
   const [reconciledFor, setReconciledFor] = useState<{
     rows: typeof rows
@@ -96,18 +88,12 @@ export function useChecksListState({
       setExpandedCheckKeys(nextExpanded)
     }
   }
-
   const requestCheckDetails = useCallback(
     (row: { check: PRCheckDetail; key: string }) => {
       if (detailsByCheckKey[row.key]?.loading || detailsByCheckKey[row.key]?.details) {
         return
       }
-      if (
-        !row.check.checkRunId &&
-        !row.check.workflowRunId &&
-        !row.check.url &&
-        !row.check.gitlabJobId
-      ) {
+      if (!row.check.checkRunId && !row.check.workflowRunId && !row.check.url) {
         setDetailsByCheckKey((current) => ({
           ...current,
           [row.key]: {
@@ -148,8 +134,7 @@ export function useChecksListState({
           details: null,
           loading: true,
           error: retryError,
-          githubRepository: githubRepository ?? null,
-          gitlabProjectRef: getGitLabProjectRef?.() ?? null
+          githubRepository: githubRepository ?? null
         })
       }
       const request = Promise.resolve().then(() => onLoadCheckDetails(row.check))
@@ -166,8 +151,7 @@ export function useChecksListState({
                     'auto.components.right.sidebar.checks.panel.content.e15a8b77ef',
                     'No inline details are available for this check.'
                   ),
-              githubRepository: githubRepository ?? null,
-              gitlabProjectRef: getGitLabProjectRef?.() ?? null
+              githubRepository: githubRepository ?? null
             })
           }
           if (detailsContextRef.current !== requestContextKey) {
@@ -211,8 +195,7 @@ export function useChecksListState({
               details: null,
               loading: false,
               error,
-              githubRepository: githubRepository ?? null,
-              gitlabProjectRef: getGitLabProjectRef?.() ?? null
+              githubRepository: githubRepository ?? null
             })
           }
           if (detailsContextRef.current !== requestContextKey) {
@@ -238,14 +221,12 @@ export function useChecksListState({
     [
       checkDetailsContextKey,
       detailsByCheckKey,
-      getGitLabProjectRef,
       githubRepository,
       onLoadCheckDetails,
       patchOpenCheckRunDetails,
       resolvedWorktreeId
     ]
   )
-
   useEffect(() => {
     if (!checksExpanded) {
       return
@@ -256,7 +237,6 @@ export function useChecksListState({
       }
     }
   }, [checksExpanded, detailsByCheckKey, expandedCheckKeys, requestCheckDetails, rows])
-
   useEffect(() => {
     if (!resolvedWorktreeId) {
       return
@@ -271,20 +251,17 @@ export function useChecksListState({
         details: detailsState.details ?? null,
         loading: detailsState.loading ?? false,
         error: detailsState.error ?? null,
-        githubRepository: githubRepository ?? null,
-        gitlabProjectRef: getGitLabProjectRef?.() ?? null
+        githubRepository: githubRepository ?? null
       })
     }
   }, [
     checkDetailsContextKey,
     detailsByCheckKey,
-    getGitLabProjectRef,
     githubRepository,
     patchOpenCheckRunDetails,
     resolvedWorktreeId,
     rows
   ])
-
   const toggleCheckExpanded = useCallback(
     (row: { check: PRCheckDetail; key: string }) => {
       const willExpand = !expandedCheckKeys.has(row.key)
@@ -322,9 +299,10 @@ export function useChecksListState({
     requestCheckDetails
   }
 }
-
-type CheckRow = { check: PRCheckDetail; key: string }
-
+type CheckRow = {
+  check: PRCheckDetail
+  key: string
+}
 function reconcileCheckDetailsWithRows(
   current: Record<string, CheckDetailsLoadState>,
   rows: readonly CheckRow[]
@@ -338,7 +316,7 @@ function reconcileCheckDetailsWithRows(
       changed = true
       continue
     }
-    // Why: a failed load (GitLab auth blip, 404, offline) otherwise pins its error
+    // A failed load otherwise pins its error
     // forever — there is no retry affordance — so re-arm it once the job moves on.
     const stale =
       !cached.loading &&
@@ -358,7 +336,6 @@ function reconcileCheckDetailsWithRows(
   }
   return changed ? next : current
 }
-
 function reconcileExpandedCheckKeys(
   current: Set<string>,
   rows: readonly CheckRow[],

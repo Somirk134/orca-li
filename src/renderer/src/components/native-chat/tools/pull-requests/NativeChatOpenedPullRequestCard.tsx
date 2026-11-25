@@ -54,9 +54,6 @@ function pullRequestName(
   pullRequest: NativeChatOpenedPullRequest,
   githubRepo: NativeChatGitHubRepo | null
 ): string {
-  if (pullRequest.provider !== 'github') {
-    return `${pullRequest.slug.path.split('/').at(-1)}!${pullRequest.number}`
-  }
   const { owner, repo } = pullRequest.slug
   return githubRepo && !githubLinkBelongsToRepo(githubRepo, pullRequest.slug)
     ? `${owner}/${repo}#${pullRequest.number}`
@@ -68,9 +65,7 @@ function previewLink(
   pullRequest: NativeChatOpenedPullRequest
 ): { repo: NativeChatGitHubRepo['repo']; link: GitHubIssueOrPRLink } | null {
   // Main answers only for the chat's own remotes; another repo's pull request keeps its name alone.
-  return githubRepo &&
-    pullRequest.provider === 'github' &&
-    githubLinkBelongsToRepo(githubRepo, pullRequest.slug)
+  return githubRepo && githubLinkBelongsToRepo(githubRepo, pullRequest.slug)
     ? {
         repo: githubRepo.repo,
         link: { slug: pullRequest.slug, number: pullRequest.number, type: 'pr' }

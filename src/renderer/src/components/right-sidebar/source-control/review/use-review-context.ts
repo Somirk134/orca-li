@@ -7,7 +7,6 @@ import { useSourceControlHostedReviewProviderHint } from './use-hosted-review-pr
 import { useSourceControlHostedReviewState } from './use-hosted-review-state'
 import { useSourceControlLinkedReviews } from './use-linked-reviews'
 import { resolveSourceControlSuppressedGitHubPRState } from './suppressed-github-pr'
-
 export function useSourceControlReviewContext(panelState: SourceControlPanelState) {
   const {
     activeGitStatusHead,
@@ -31,7 +30,6 @@ export function useSourceControlReviewContext(panelState: SourceControlPanelStat
     settings,
     worktreePath
   } = panelState
-
   const hostedReviewState = useSourceControlHostedReviewState({
     activePrFromQueue,
     activeRepoId,
@@ -93,15 +91,8 @@ export function useSourceControlReviewContext(panelState: SourceControlPanelStat
     hostedReviewEntry,
     remoteStatus
   })
-  const {
-    fallbackGitHubPRNumber,
-    hasResolvableReviewPushTargetLink,
-    linkedAzureDevOpsPR,
-    linkedBitbucketPR,
-    linkedGitHubPR,
-    linkedGitLabMR,
-    linkedGiteaPR
-  } = linkedReviews
+  const { fallbackGitHubPRNumber, hasResolvableReviewPushTargetLink, linkedGitHubPR } =
+    linkedReviews
   const providerHint = useSourceControlHostedReviewProviderHint({
     activeRepo,
     activeRepoId,
@@ -114,11 +105,7 @@ export function useSourceControlReviewContext(panelState: SourceControlPanelStat
     hostedReviewCreationRequestState: hostedReviewState.hostedReviewCreationRequestState,
     isBranchVisible,
     isFolder,
-    linkedAzureDevOpsPR,
-    linkedBitbucketPR,
-    linkedGitHubPR,
-    linkedGitLabMR,
-    linkedGiteaPR
+    linkedGitHubPR
   })
   useSourceControlReviewPushTarget({
     activeWorktree,
@@ -140,7 +127,6 @@ export function useSourceControlReviewContext(panelState: SourceControlPanelStat
       providerHint.hostedReviewCreationRequestMatchesCurrent &&
       hostedReviewState.hostedReviewCreationRequestState?.status === 'failed'
   })
-
   return {
     ...hostedReviewState,
     ...baseRefs,
@@ -151,5 +137,4 @@ export function useSourceControlReviewContext(panelState: SourceControlPanelStat
     suppressedGitHubPRState
   }
 }
-
 export type SourceControlReviewContext = ReturnType<typeof useSourceControlReviewContext>

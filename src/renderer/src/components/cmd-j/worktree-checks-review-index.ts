@@ -62,23 +62,12 @@ export function buildWorktreeChecksReviewIndex({
       hostedReview: hostedReviewCache[hostedReviewKey]?.data,
       pr,
       linkedPR: worktree.linkedPR ?? null,
-      suppressedGitHubPR: worktree.suppressedGitHubPR ?? null,
-      linkedGitLabMR: worktree.linkedGitLabMR ?? null,
-      linkedBitbucketPR: worktree.linkedBitbucketPR ?? null,
-      linkedAzureDevOpsPR: worktree.linkedAzureDevOpsPR ?? null,
-      linkedGiteaPR: worktree.linkedGiteaPR ?? null
+      suppressedGitHubPR: worktree.suppressedGitHubPR ?? null
     })
     if (review) {
       // Persisted IDs repeat across hosts; search preserves these object references during sorting/filtering.
       reviews.set(worktree, review)
-    } else if (
-      (pr && isGitHubPRSuppressed(worktree, pr.number)) ||
-      worktree.linkedGitLabMR != null ||
-      worktree.linkedBitbucketPR != null ||
-      worktree.linkedAzureDevOpsPR != null ||
-      worktree.linkedGiteaPR != null
-    ) {
-      // Suppressed/non-GitHub selections are authoritative; explicit null prevents fallback to stale GitHub data.
+    } else if (pr && isGitHubPRSuppressed(worktree, pr.number)) {
       reviews.set(worktree, null)
     }
   }

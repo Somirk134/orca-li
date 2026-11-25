@@ -31,31 +31,19 @@ export function hasUsableHostedReviewPushTarget(args: {
 export function hasResolvableHostedReviewPushTargetLink(args: {
   linkedGitHubPR?: number | null
   fallbackGitHubPR?: number | null
-  linkedGitLabMR?: number | null
 }): boolean {
   // Include queue-discovered same-repo reviews so child worktrees without persisted links can resolve their push target.
   return (
     isPositiveHostedReviewNumber(args.linkedGitHubPR) ||
-    isPositiveHostedReviewNumber(args.fallbackGitHubPR) ||
-    isPositiveHostedReviewNumber(args.linkedGitLabMR)
+    isPositiveHostedReviewNumber(args.fallbackGitHubPR)
   )
 }
 
 export function hasPositiveHostedReviewNumberLink(args: {
   linkedGitHubPR?: number | null
   fallbackGitHubPR?: number | null
-  linkedGitLabMR?: number | null
-  linkedBitbucketPR?: number | null
-  linkedAzureDevOpsPR?: number | null
-  linkedGiteaPR?: number | null
 }): boolean {
-  // Build on resolvable links so every resolvable provider also blocks unsafe pushes.
-  return (
-    hasResolvableHostedReviewPushTargetLink(args) ||
-    isPositiveHostedReviewNumber(args.linkedBitbucketPR) ||
-    isPositiveHostedReviewNumber(args.linkedAzureDevOpsPR) ||
-    isPositiveHostedReviewNumber(args.linkedGiteaPR)
-  )
+  return hasResolvableHostedReviewPushTargetLink(args)
 }
 
 export function resolveHostedReviewActionUpstreamStatus(args: {

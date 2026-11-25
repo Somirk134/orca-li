@@ -12,12 +12,10 @@ import { getRepoExecutionHostId } from '../../../../../shared/execution-host/exe
 import { useEffect, useMemo, useRef } from 'react'
 import { searchRuntimeRepoBaseRefDetails } from '@/runtime/source-control/references/runtime-repo-client'
 import { lookupLinearIssueUrl } from '@/lib/work-items/linear/linear-issue-url-lookup'
-import { searchJiraIssuesByKeyOrText } from '../../../../../shared/jira/jira-issue-input-search'
 import { linearWorkspaceScopeSignature } from '../../../../../shared/linear/workspace-types'
 import { isIntegrationCredentialDecryptionError } from '../../../../../shared/secure-storage/integration-credential-errors'
 import { getSmartWorkspaceLinearSearchQuery } from '../../../../../shared/new-workspace/smart-workspace-linear-intent'
 import { RESULT_LIMIT } from '../name-field/smart-workspace-name-field-model'
-import { restrictJiraQueryToProject } from '../../../../../shared/jira/jira-project-reference'
 import { getBranchSearchRequest } from '../../../../../shared/new-workspace/smart-workspace-source-results'
 import type { useWorkItemSourceFoundation } from './use-work-item-source-foundation'
 
@@ -26,21 +24,16 @@ export function useSmartWorkspaceSecondarySearches({
   shouldQueryLinear,
   linearQuery,
   linearUrlIntent,
-  linearUrlIntentOwnsInput,
-  shouldQueryJira,
-  jiraSearchQuery
+  linearUrlIntentOwnsInput
 }: {
   foundation: ReturnType<typeof useWorkItemSourceFoundation>
   shouldQueryLinear: boolean
   linearQuery: string
   linearUrlIntent: Parameters<typeof lookupLinearIssueUrl>[0]['intent'] | null
   linearUrlIntentOwnsInput: boolean
-  shouldQueryJira: boolean
-  jiraSearchQuery: string | null
 }): void {
   const {
     disabled,
-    jiraSource,
     branchesEnabled,
     repoBackedSourcesDisabled,
     textOnly,
@@ -57,13 +50,7 @@ export function useSmartWorkspaceSecondarySearches({
     setLinearIssues,
     setLinearLoading,
     setSettledLinearUrlQuery,
-    setLinearReadError,
-    jiraSourceContext,
-    jiraConnectionStatus,
-    jiraProject,
-    searchJiraIssues,
-    setJiraIssues,
-    setJiraLoading
+    setLinearReadError
   } = foundation
   const linearReadMethodsRef = useRef(foundation)
   // react-doctor-disable-next-line react-doctor/no-ref-current-in-render
@@ -77,7 +64,7 @@ export function useSmartWorkspaceSecondarySearches({
   const branchSearchRequest = useMemo(
     () =>
       getBranchSearchRequest({
-        disabled: disabled || jiraSource.intent || linearUrlIntentOwnsInput,
+        disabled: disabled || linearUrlIntentOwnsInput,
         branchesEnabled: branchesEnabled && !repoBackedSourcesDisabled,
         textOnly,
         mode,
@@ -89,7 +76,6 @@ export function useSmartWorkspaceSecondarySearches({
       branchesEnabled,
       debouncedQuery,
       disabled,
-      jiraSource.intent,
       linearUrlIntentOwnsInput,
       mode,
       repoBackedSourcesDisabled,
@@ -246,61 +232,5 @@ export function useSmartWorkspaceSecondarySearches({
     setLinearReadError,
     setSettledLinearUrlQuery,
     shouldQueryLinear
-  ])
-
-  useEffect(() => {
-    if (!shouldQueryJira || !jiraSourceContext || !jiraSearchQuery) {
-      setJiraIssues([])
-      setJiraLoading(false)
-      return
-    }
-    let stale = false
-    const controller = new AbortController()
-    setJiraLoading(true)
-    const siteId =
-      jiraProject?.siteId ??
-      jiraConnectionStatus?.selectedSiteId ??
-      jiraConnectionStatus?.activeSiteId ??
-      null
-    void searchJiraIssuesByKeyOrText(jiraSearchQuery, (jql) =>
-      searchJiraIssues(
-        jiraProject ? restrictJiraQueryToProject(jql, jiraProject) : jql,
-        RESULT_LIMIT,
-        {
-          sourceContext: jiraSourceContext,
-          siteId,
-          signal: controller.signal
-        }
-      )
-    )
-      .then((issues) => {
-        if (!stale) {
-          setJiraIssues(issues)
-        }
-      })
-      .catch(() => {
-        if (!stale) {
-          setJiraIssues([])
-        }
-      })
-      .finally(() => {
-        if (!stale) {
-          setJiraLoading(false)
-        }
-      })
-    return () => {
-      stale = true
-      controller.abort()
-    }
-  }, [
-    jiraConnectionStatus?.activeSiteId,
-    jiraConnectionStatus?.selectedSiteId,
-    jiraSearchQuery,
-    jiraProject,
-    jiraSourceContext,
-    searchJiraIssues,
-    setJiraIssues,
-    setJiraLoading,
-    shouldQueryJira
   ])
 }

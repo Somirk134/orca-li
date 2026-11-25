@@ -126,7 +126,8 @@ export class RuntimeRpcWebSocketDispatch extends RuntimeRpcPairedDevices {
                   registerSocketDeviceKey(this.deviceRegistry!, authenticatedSocket, params),
                 exchangePairingTicket: (params) =>
                   exchangeSocketPairingTicket(this.deviceRegistry!, authenticatedSocket, params),
-                ...this.desktopAccountSelf(device, authenticatedSocket.connectionId)
+                clientInstanceId: () =>
+                  this.declaredDesktopClients.instanceOf(authenticatedSocket.connectionId)
               }
             : undefined,
         // Only an authenticated desktop socket can say which installation it is.

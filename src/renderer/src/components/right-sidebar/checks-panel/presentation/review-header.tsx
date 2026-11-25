@@ -1,5 +1,5 @@
 import React from 'react'
-import { Ellipsis, GitMerge, Link, RefreshCw } from 'lucide-react'
+import { Ellipsis, Link, RefreshCw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -17,7 +17,6 @@ import type { ChecksPanelHostedReviewModifierDestination } from '../review-actio
 import { useTranslate } from '@/i18n/use-translate'
 import { PullRequestIcon, prStateColor } from './check-presentation'
 import { HostedReviewUnlinkMenuItem } from '@/components/source-control/HostedReviewUnlinkMenuItem'
-
 type ChecksPanelReviewHeaderProps = {
   review: ChecksPanelReview
   isRefreshing: boolean
@@ -28,7 +27,6 @@ type ChecksPanelReviewHeaderProps = {
   onUnlinkReview: () => void
   onLinkAnotherReview: () => void
 }
-
 export function ChecksPanelReviewHeader({
   review,
   isRefreshing,
@@ -40,13 +38,13 @@ export function ChecksPanelReviewHeader({
   onLinkAnotherReview
 }: ChecksPanelReviewHeaderProps): React.JSX.Element {
   const t = useTranslate()
-  const reviewNumberLabel = review.provider === 'gitlab' ? `!${review.number}` : `#${review.number}`
-  const ReviewIcon = review.provider === 'gitlab' ? GitMerge : PullRequestIcon
-  const reviewHostLabel = review.provider === 'gitlab' ? 'GitLab' : 'GitHub'
-  const moreActionsLabel =
-    review.provider === 'gitlab'
-      ? t('auto.components.right.sidebar.ChecksPanel.gitlabMoreActions', 'More MR actions')
-      : t('auto.components.right.sidebar.ChecksPanel.653c105ecc', 'More PR actions')
+  const reviewNumberLabel = `#${review.number}`
+  const ReviewIcon = PullRequestIcon
+  const reviewHostLabel = 'GitHub'
+  const moreActionsLabel = t(
+    'auto.components.right.sidebar.ChecksPanel.653c105ecc',
+    'More PR actions'
+  )
   const openTitle = t(
     'auto.components.right.sidebar.ChecksPanel.5c88c6db07',
     'Open on {{value0}}',
@@ -59,7 +57,6 @@ export function ChecksPanelReviewHeader({
         ? getTerminalUrlOrcaBrowserHint()
         : null
   const title = modifierHint ? `${openTitle}. ${modifierHint}` : openTitle
-
   return (
     <div className="flex items-center gap-2">
       <ReviewIcon className="size-4 text-muted-foreground shrink-0" />
@@ -103,7 +100,7 @@ export function ChecksPanelReviewHeader({
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-52">
           <HostedReviewUnlinkMenuItem
-            reviewLabel={review.provider === 'gitlab' ? 'MR' : 'PR'}
+            reviewLabel="PR"
             reviewIdentifier={reviewNumberLabel}
             providerLabel={reviewHostLabel}
             disabled={!canUnlinkReview}
@@ -111,9 +108,7 @@ export function ChecksPanelReviewHeader({
           />
           <DropdownMenuItem onSelect={onLinkAnotherReview}>
             <Link className="size-3.5" />
-            {review.provider === 'gitlab'
-              ? t('auto.components.right.sidebar.ChecksPanel.gitlabLinkAnother', 'Link another MR')
-              : t('auto.components.right.sidebar.ChecksPanel.07871c0589', 'Link another PR')}
+            {t('auto.components.right.sidebar.ChecksPanel.07871c0589', 'Link another PR')}
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>

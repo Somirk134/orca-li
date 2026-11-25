@@ -18,7 +18,7 @@ export function WorktreeCardReviewActions({
   onUnlink,
   closeHover
 }: {
-  label: 'PR' | 'MR'
+  label: string
   number: number
   provider: string
   open?: boolean

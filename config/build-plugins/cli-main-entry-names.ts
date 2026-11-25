@@ -5,7 +5,6 @@ export const CLI_MAIN_ENTRY_NAMES = [
   // The CLI-emitted environment store worker entry installs the send ledger from here.
   'worker-threads/worker-send-ledger',
   'agent-hooks/installation/managed-agent-hook-controls',
-  'gitlab/projects/project-ref-parser',
   'orca-profiles/profile-index-store',
   'claude-accounts/runtime-auth/keychain',
   // The CLI checks a relocated runtime socket dir before it sends the auth token.

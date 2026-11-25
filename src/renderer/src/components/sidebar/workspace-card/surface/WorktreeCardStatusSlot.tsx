@@ -17,11 +17,7 @@ import { laneStatusWithLineage } from './worktree-card-lineage-lane-status'
 import { useAppStore } from '@/store/index'
 import { selectIsSleepingWorktree } from '../../workspace-actions/sleep/use-worktree-sleep-state'
 import type { WorktreeCardPrDisplay } from '../review/worktree-card-pr-display'
-import {
-  getReviewLabel,
-  ReviewIcon,
-  STALE_REVIEW_SHIMMER
-} from '../review/worktree-review-presentation'
+import { ReviewIcon, STALE_REVIEW_SHIMMER } from '../review/worktree-review-presentation'
 import { handleShimmerAnimationStart } from '@/components/ui/shared-animation-clock'
 import type { WorkspaceReviewChecksSummary } from '../../../../../../shared/workspace-attachments/workspace-review-checks'
 import {
@@ -95,7 +91,7 @@ export function overlayNewCardUnreadStatus(
 }
 
 function getReviewStatusLabel(review: WorktreeCardPrDisplay, t: Translate = translate): string {
-  const values = { review: getReviewLabel(review) }
+  const values = { review: 'PR' }
   if (review.state === 'merged') {
     return t('workspace.reviewStatus.merged', '{{review}}: Merged', values)
   }
@@ -109,7 +105,7 @@ function getReviewStatusLabel(review: WorktreeCardPrDisplay, t: Translate = tran
     ? getProviderChecksOutcome(review.checksSummary, review.status)
     : undefined
   if (outcome === 'cancelled') {
-    return `${getReviewLabel(review)}: ${checksLabel(outcome, t)}`
+    return `PR: ${checksLabel(outcome, t)}`
   }
   if (outcome === 'failure') {
     return t('workspace.reviewStatus.checksFailed', '{{review}} checks: Failed', values)
@@ -211,7 +207,7 @@ export function WorktreeCardStatusSlot({
           className={reviewStatusIconClassName}
         />
       ) : prDisplay ? (
-        <ReviewIcon review={prDisplay} className={reviewStatusIconClassName} variant="generic" />
+        <ReviewIcon review={prDisplay} className={reviewStatusIconClassName} />
       ) : null}
       <span className="sr-only">{passiveStatusAnnouncement}</span>
     </span>
@@ -280,11 +276,7 @@ export function WorktreeCardStatusSlot({
                   {...reviewStaleProps}
                   className="inline-flex size-5 items-center justify-center p-0.5"
                 >
-                  <ReviewIcon
-                    review={prDisplay}
-                    className={reviewStatusIconClassName}
-                    variant="generic"
-                  />
+                  <ReviewIcon review={prDisplay} className={reviewStatusIconClassName} />
                 </span>
               ) : showStatus && canShowBranchStatus ? (
                 <span className="inline-flex size-5 items-center justify-center p-0.5">

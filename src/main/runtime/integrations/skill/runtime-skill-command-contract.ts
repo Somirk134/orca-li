@@ -1,8 +1,3 @@
-import type {
-  AgentSkillShareOperation,
-  AgentSkillShareRequest
-} from '../../../../shared/skills/sharing/agent-skill-sharing-contract'
-import type { DiscoveredSkill } from '../../../../shared/skills/discovery/skills'
 import type { ExecutionHostId } from '../../../../shared/execution-host/execution-host'
 import type {
   SkillBundleInstallPreview,
@@ -16,17 +11,7 @@ import type {
   SkillUploadChunkRequest
 } from '../../../../shared/skills/sharing/skill-upload-session-contract'
 import type { SkillUploadSessionService } from '../../../skills/runtime-upload/skill-upload-session-service'
-import type { RuntimeSkillCommands } from './runtime-skill-command-surface'
-import type {
-  SkillCloudDownloadGrant,
-  SkillCloudOperation,
-  SkillCloudOptions,
-  SkillCloudPackageDetails,
-  SkillCloudPublishRequest,
-  SkillCloudPublishResult,
-  SkillCloudVersion
-} from '../../../../shared/skills/sharing/skill-cloud-contract'
-import type { SkillCloudService } from '../../../skills/cloud/skill-cloud-package-service'
+import type { RuntimeSkillInstallQueries } from './runtime-skill-install-queries'
 import type {
   ManagedSkillInstall,
   SkillInstallPreview,
@@ -44,53 +29,6 @@ import type {
   LocalBundledSkillPlanRequest
 } from '../../../../shared/skills/bundled/bundled-skill-plan'
 export type RuntimeSkillCommandSurface = {
-  setSkillCloudService(service: SkillCloudService): void
-  assertAgentSkillSharingAllowed(): void
-  publishDiscoveredSkillsFromAgent(
-    request: AgentSkillShareRequest,
-    discoveredSkills: readonly DiscoveredSkill[],
-    signal?: AbortSignal
-  ): Promise<AgentSkillShareOperation>
-  publishSkillPackage(
-    request: SkillCloudPublishRequest
-  ): Promise<SkillCloudOperation<SkillCloudPublishResult>>
-  publishSkillPackageVersion(
-    request: SkillCloudPublishRequest
-  ): Promise<SkillCloudOperation<SkillCloudVersion>>
-  findOwnedSkillPackageId(
-    name: string,
-    options: SkillCloudOptions
-  ): ReturnType<SkillCloudService['findOwnedPackageId']>
-  createSkillPackageShare(
-    packageId: string,
-    request: SkillCloudOptions & { pinnedVersionId?: string; idempotencyKey?: string }
-  ): ReturnType<SkillCloudService['createShare']>
-  resolveSkillShare(
-    shareId: string,
-    options: SkillCloudOptions
-  ): ReturnType<SkillCloudService['resolveShare']>
-  createSkillDownloadGrant(
-    shareId: string,
-    options: SkillCloudOptions & { versionId?: string; installTarget?: 'local' | 'remote' }
-  ): Promise<SkillCloudOperation<SkillCloudDownloadGrant>>
-  createSkillPackageVersionDownloadGrant(
-    packageId: string,
-    versionId: string,
-    options: SkillCloudOptions & { installTarget?: 'local' | 'remote' }
-  ): Promise<SkillCloudOperation<SkillCloudDownloadGrant>>
-  getSkillPackage(
-    packageId: string,
-    options: SkillCloudOptions
-  ): Promise<SkillCloudOperation<SkillCloudPackageDetails>>
-  listOwnedSkillShares(options: SkillCloudOptions): ReturnType<SkillCloudService['listOwnedShares']>
-  revokeSkillShare(
-    shareId: string,
-    options: SkillCloudOptions
-  ): ReturnType<SkillCloudService['revokeShare']>
-  deleteSkillPackage(
-    packageId: string,
-    options: SkillCloudOptions
-  ): ReturnType<SkillCloudService['deletePackage']>
   installSharedSkillRequest(
     request: SkillInstallRequest,
     signal?: AbortSignal
@@ -133,7 +71,7 @@ export type RuntimeSkillCommandSurface = {
 
 export function installRuntimeSkillCommandSurface(
   target: RuntimeSkillCommandSurface,
-  commands: RuntimeSkillCommands
+  commands: RuntimeSkillInstallQueries
 ): void {
   const targetMethods = target as unknown as Record<string, (...args: never[]) => unknown>
   const ownerMethods = commands as unknown as Record<string, (...args: never[]) => unknown>
@@ -151,8 +89,6 @@ export function installRuntimeSkillCommandSurface(
 export type RuntimeSkillCommandHost = {
   getRuntimeId(): string
   getUserDataPath(): string
-  isPackaged(): boolean
-  getSettings(): { agentSkillSharingEnabled?: boolean }
   listRepos(): {
     id: string
     path: string

@@ -1173,27 +1173,10 @@
       "info": "Über automatische Updates",
       "saveFailed": "Die Einstellung für automatische Updates konnte nicht gespeichert werden."
     },
-    "cloudConsole": {
-      "manageInBrowser": "Im Browser verwalten",
-      "openFailed": "Der Browser konnte nicht geöffnet werden. Erneut versuchen.",
-      "teamAdmin": {
-        "title": "Team & Admins",
-        "description": "Das Team im Browser verwalten."
-      },
-      "signInFailed": "Anmeldung an der Konsole fehlgeschlagen",
-      "signInFailedDetail": "Der Browser hat sie trotzdem geöffnet. Dort anmelden, um fortzufahren."
-    },
-    "computerUse": {
-      "teamDisabled": "Computer Use ist vom Team ausgeschaltet."
-    },
-    "artifacts": {
-      "teamDisabled": "Das Teilen von Artefakten ist vom Team ausgeschaltet."
-    },
     "updateDelay": {
       "1b4d825e0e": "Update-Verzögerung",
       "ab7e864374": "Info zur Update-Verzögerung",
       "ee1d96f74a": "Verzögerung einmal überspringen",
-      "teamManaged": "Vom Team festgelegt",
       "description": "Nach Veröffentlichung einer Version wartet Orca so viele Tage, bevor es sie anbietet.",
       "none": "Keine",
       "availableSoon": "Für dich verfügbar {{relative}}",
@@ -1544,26 +1527,12 @@
           "66e3bd7ce6": "An {{value0}} gesendet",
           "53883b7bc3": "Konnte nicht an {{value0}} gesendet werden"
         },
-        "jira": {
-          "856083302c": "Die Jira-Verbindung wurde durch eine neuere Anfrage ersetzt."
-        },
         "orca": {
           "profiles": {
             "612f7f6861": "Profil konnte nicht erstellt werden",
-            "319d7cf39b": "Cloud-Profil erstellt",
-            "d6e764e7db": "Dieses Profil erneut verbinden",
-            "f0c9e11a6d": "Cloud-Profil konnte nicht erstellt werden",
-            "8b8fa73174": "Die Anmeldung bei Orca Cloud ist nicht konfiguriert",
-            "33290e88ed": "Profil konnte nicht verbunden werden",
-            "9fcb07a796": "Profil verbunden",
-            "2f6c78a039": "Profil-Authentifizierung konnte nicht aktualisiert werden",
-            "a37b5e6d37": "Von Orca abgemeldet",
-            "83600521e7": "Abmelden fehlgeschlagen",
-            "76deec8f58": "Organisation konnte nicht gewechselt werden",
             "7d4bc516ee": "Profil konnte nicht gewechselt werden",
             "f518e89aa5": "Projekt existiert bereits in diesem Profil",
-            "f03ae7f27b": "Projekt konnte nicht übertragen werden",
-            "signInTimedOut": "Zeitüberschreitung bei der Anmeldung"
+            "f03ae7f27b": "Projekt konnte nicht übertragen werden"
           }
         },
         "runtime": {
@@ -2157,7 +2126,6 @@
         "folderWorkspaceCreateFailedTitle": "Ordner-Arbeitsbereich konnte nicht erstellt werden",
         "folderWorkspaceCreateFailedMessage": "Der Ordner-Arbeitsbereich konnte nicht erstellt werden. Die Fehlerdetails oben prüfen und erneut versuchen.",
         "setupAgentStartupPolicySaveFailed": "Das Startverhalten bei der Einrichtung konnte nicht gespeichert werden.",
-        "5f3d2c8a1b": "Die MR-Basis konnte nicht ermittelt werden.",
         "dropPartiallyAttached_one": "{{failureCount}} von {{count}} Element konnte nicht angehängt werden.",
         "dropPartiallyAttached_other": "{{failureCount}} von {{count}} Elementen konnten nicht angehängt werden."
       },
@@ -2196,7 +2164,6 @@
         "d91ae31fbd": "macOS-Berechtigungen",
         "31e57d1c70": "Vorhandene Computer über SSH für Dateien, Terminals, Git und Arbeitsbereiche nutzen.",
         "94a5afe910": "SSH-Hosts",
-        "40d80bad8a": "Beta",
         "de0c2907a1": "Entfernte Orca-Server",
         "b351014180": "Orca-Statistiken, Token-Analysen für Claude, Codex, OpenCode und Muse sowie Nutzung des Grok-Abonnements.",
         "d72a58b5b9": "Statistiken & Nutzung",
@@ -2219,7 +2186,7 @@
         "85f4fd7710": "Aufgabenquellen",
         "ab4b21b58e": "Branch-Benennung, Basisreferenzen und Git AI Author.",
         "09607cb0fe": "Git & Quellcodeverwaltung",
-        "33a5e1d597": "GitHub, GitLab, Linear und Dienste zum Hosten von Quellcode verbinden.",
+        "33a5e1d597": "GitHub und Linear verbinden.",
         "2b043783ef": "Integrationen",
         "2cd4ea75da": "Standardeinstellungen für Arbeitsbereiche, App-Einrichtung und Wartung.",
         "13241992bd": "Allgemein",
@@ -2251,12 +2218,8 @@
         "linearTitle": "Linear",
         "linearDescription": "Funktionsweise von Linear in Orca, Einrichtungscheckliste, Agenten-Skill und Beispiel-Prompts.",
         "tasksDescription": "Anbieter verbinden, den Linear-Skill installieren und festlegen, was unter „Aufgaben“ angezeigt wird.",
-        "artifactsTitle": "Artefakte",
-        "artifactsDescription": "HTML- und Markdown-Dateien mit dem Team teilen und ihre öffentlichen Links verwalten.",
         "automationsTitle": "Automatisierungen",
         "automationsDescription": "Agentenaufgaben planen und festlegen, ob Automatisierungen in der Seitenleiste angezeigt werden.",
-        "shareSkillsTitle": "Skills teilen",
-        "shareSkillsDescription": "Skills über einen nicht gelisteten Link teilen. Alle, die den Link haben, können sie installieren.",
         "floatingWorkspaceWebDescription": "Globale Terminal- und Markdown-Tabs."
       },
       "useAppMenuPaste": {
@@ -2502,103 +2465,10 @@
         "resolvedThreadBy": "Erledigte Diskussion von {{author}}",
         "resolvedCommentBy": "Erledigter Kommentar von {{author}}"
       },
-      "GitLabItemDialog": {
-        "65e784c1f1": "Erneut öffnen",
-        "a199eb364b": "Schließen",
-        "16b3412570": "Mergen",
-        "131865e231": "Arbeitsbereich erstellen",
-        "f2e64d1c20": "In GitLab öffnen",
-        "84012fa8fb": "Kommentieren",
-        "c08e1d5a57": "Kommentar zu {{value0}}{{value1}} hinzufügen…",
-        "f11e3e7675": "Keine Pipeline-Ausführungen für diesen MR.",
-        "808b1ca1ba": "Keine geänderten Dateien.",
-        "007423f585": "Diff-Inhalt nicht verfügbar.",
-        "a7eb4f4916": "von",
-        "21f8dde18a": "Zeilenkommentar",
-        "7a7204417f": "Zeile",
-        "ceb08a733d": "Datei",
-        "85a8170279": "Noch keine Kommentare.",
-        "14423484db": "Keine Beschreibung.",
-        "da4174b00f": "Bearbeiten",
-        "93f79a3fc1": "Speichern",
-        "f72fad3b16": "Abbrechen",
-        "717b706849": "Labels werden geladen",
-        "3c0b6ccca7": "Fehler, Backend",
-        "dde24ade55": "Labels",
-        "908d8d2a73": "Beschreibung",
-        "89f3f19368": "Titel",
-        "7a2117129a": "Hinzufügen",
-        "05939e977d": "Prüfer hinzufügen",
-        "474b50d988": "Keine Prüfer.",
-        "1b19cdc510": "Prüfer {{value0}} entfernen",
-        "cb55b0390f": "Verwalten",
-        "4f9313984d": "Prüfer",
-        "02cbe2de44": "Pipeline",
-        "itemLoadFailed": "Dieses Element konnte nicht geladen werden. Aktualisiere, um es erneut zu versuchen.",
-        "be3d291837": "Dateien",
-        "c996e2962c": "Unterhaltung",
-        "b3c156dd51": "Aktualisieren",
-        "9bfb4a24d7": "von",
-        "30c97083c2": "Details zum GitLab-Arbeitselement",
-        "e089f62594": "MR !{{value0}} gemergt",
-        "865ea2703e": "MR !{{value0}} erneut geöffnet",
-        "9b11cd233f": "MR !{{value0}} geschlossen",
-        "60c13320c4": "Zeilenkommentar hinzugefügt",
-        "ffdd9a78e1": "Die Diff-Referenzen des MR sind für Zeilenkommentare nicht verfügbar.",
-        "00d0d25825": "Datei, Zeile und Kommentar sind erforderlich.",
-        "ceaf7c30c7": "Die Prüfer-ID ist für diesen GitLab-Benutzer nicht verfügbar.",
-        "f7cb495a12": "{{value0}} erneut ausgeführt",
-        "98718490e4": "Ein MR-Titel ist erforderlich.",
-        "d600c2619a": "Protokoll wird geladen",
-        "028bde664e": "Ausblenden",
-        "2f9b27f838": "Job-Protokoll",
-        "032ae1312b": "Job in GitLab öffnen",
-        "fa3e042203": "Erneut versuchen",
-        "f23ea85341": "erledigt",
-        "6de8ce0cc6": "{{value0}} erforderlich",
-        "22511537d2": "Genehmigt",
-        "3a051b8ade": "Arbeitselement",
-        "32f8bef818": "Keine Protokollausgabe.",
-        "4168eb2c51": "Erledigen",
-        "commentTooLarge": "Der Kommentar ist zu groß, um ihn sicher zu senden.",
-        "gitlabActionFailed": "Die GitLab-Aktion ist fehlgeschlagen.",
-        "approvalsRemainingOfRequired_one": "Noch {{count}} Genehmigung ausstehend, {{required}} erforderlich",
-        "approvalsRemainingOfRequired_other": "Noch {{count}} Genehmigungen ausstehend, {{required}} erforderlich",
-        "approvalsRemaining_one": "{{count}} Genehmigung ausstehend",
-        "approvalsRemaining_other": "{{count}} Genehmigungen ausstehend"
-      },
-      "JiraIssueWorkspace": {
-        "b0b92666c9": "Kommentieren",
-        "a585fd204e": "Jira-Kommentar hinzufügen…",
-        "2441be6f9f": "Arbeitsbereich starten",
-        "9178090e26": "Noch keine Kommentare.",
-        "5cd09beaf9": "Erneut versuchen",
-        "9a980b06b9": "Kommentare",
-        "c4889a47e4": "Keine Beschreibung angegeben.",
-        "0f3c07a901": "Backend, Fehler",
-        "aee97b6913": "Labels",
-        "444865b4a8": "Titel",
-        "0b6b5646ed": "Nicht zugewiesen",
-        "51bed73f88": "Keine Priorität",
-        "7a96985ca0": "Schließen",
-        "76513c7898": "Vorschau des Jira-Issues schließen",
-        "857bd2f88f": "Das ausgewählte Issue in der Vorschau anzeigen, bearbeiten und die Arbeit daran starten.",
-        "0cc62bd690": "Prompt kopieren",
-        "80efa101c5": "Vorgeschlagenen Branch-Namen kopieren",
-        "38839801e8": "Schlüssel kopieren",
-        "779bb91ee0": "URL kopieren",
-        "69da9a208c": "In Jira öffnen",
-        "fa132c8aed": "Der Kommentar konnte nicht hinzugefügt werden.",
-        "ea21952aa3": "Das Jira-Issue konnte nicht aktualisiert werden.",
-        "666cfdd835": "Unbekannt",
-        "ef21405c6d": "Jira-Issue",
-        "commentTooLarge": "Der Kommentar ist zu groß, um ihn sicher zu senden."
-      },
       "Landing": {
         "f9eaa9e12d": "Projekt hinzufügen",
         "6ca6ff404e": "ORCA",
         "520304a067": "Orca-Logo",
-        "c1cf168479": "Ausblenden",
         "00cee697c1": "\"gh auth login\" in einem Terminal ausführen, um das GitHub-Konto zu verbinden.",
         "9f96d018b7": "GitHub CLI ist nicht authentifiziert",
         "73e1ad4282": "Orca verwendet die GitHub CLI (gh), um Pull Requests, Issues und Checks anzuzeigen.",
@@ -2607,9 +2477,6 @@
         "e5b7296d9d": "Git ist nicht installiert",
         "cd21242762": "Zum Einstieg ein Projekt hinzufügen.",
         "9c00bd4adf": "Zum Einstieg einen Arbeitsbereich in der Seitenleiste auswählen.",
-        "0d0ace8861": "Stern auf GitHub vergeben",
-        "ec43b38ba7": "Auf GitHub mit einem Stern markiert",
-        "157bb5ecbb": "GitHub öffnen",
         "preflightDismiss": "Ausblenden",
         "moveUpWorkspace": "Vorherigen Arbeitsbereich auswählen",
         "moveDownWorkspace": "Nächsten Arbeitsbereich auswählen",
@@ -2999,33 +2866,13 @@
         "activityMonitorCount_one": "{{count}} Hintergrundaufgabe wird überwacht",
         "activityMonitorCount_other": "{{count}} Hintergrundaufgaben werden überwacht"
       },
-      "StarNagCard": {
-        "30c36231c1": "Orca ist Open Source. Wenn es heute hilfreich war, hilft ein Stern auf GitHub anderen Entwicklern, Orca zu finden.",
-        "b5e685e4d9": "Ausblenden",
-        "5f6df21046": "Zufrieden mit Orca?",
-        "2d67b6c849": "Stern auf GitHub vergeben",
-        "af3c9bbb37": "Stern wird vergeben…",
-        "d32015fec7": "Wird geöffnet…",
-        "157bb5ecbb": "GitHub öffnen",
-        "8c967b4d15": "Später"
-      },
       "TaskPage": {
         "ff69a30681": "Abbrechen",
         "8ff6fdc368": "Wird erstellt…",
-        "919a20dd5b": "{{value0}} eingeben",
-        "56cdb413a2": "Durch Kommas getrennte Werte",
-        "1f0fce91e3": "{{value0}} auswählen",
-        "cbcdcbe244": "Erforderliche Jira-Felder werden geladen…",
         "34d97ca682": "Was ist los?",
-        "f161bf9ede": "Beschreibung (optional)",
         "578f730c16": "Kurze Zusammenfassung",
         "16cba35bee": "Titel",
-        "ae592fee62": "Issue-Typ",
-        "7d63e2626e": "Wird geladen…",
-        "93c57f15e5": "Keine Projekte gefunden.",
-        "cfb56a7868": "Projekte suchen…",
         "00022ec0ba": "Projekt",
-        "0c11ca0b6d": "Neues Jira-Issue",
         "d0ca4aa1d0": "Labels",
         "1742eafc14": "Kein Projekt",
         "69591944e7": "Niedrig",
@@ -3090,20 +2937,7 @@
         "6d56559467": "Linear-Konto verbinden",
         "linearLoginUnreadableTitle": "Linear erneut verbinden",
         "linearLoginUnreadableBody": "Die gespeicherten Linear-Anmeldedaten konnten nicht gelesen werden. Linear in den Einstellungen erneut verbinden.",
-        "eee68073b2": "In Jira öffnen",
-        "9497f2787c": "Arbeitsbereich starten",
-        "eba87f2edb": "Keine Jira-Issues gefunden",
-        "63b2abd3aa": "Jira-Issues",
-        "e7115334aa": "Jira ausblenden",
-        "83bce6be5c": "Jira verbinden",
-        "b518ae6307": "Jira-Issues direkt hier durchsuchen, bearbeiten und erstellen sowie die Arbeit daran starten.",
-        "a150c59da7": "Jira-Website verbinden",
-        "bcdc1330b2": "In GitLab öffnen",
-        "00b7ffb952": "Typ / Status",
         "eb10c32872": "ID",
-        "e9b6955dcd": "Issue #{{value0}}",
-        "a0544fb653": "MR !{{value0}}",
-        "8396825a14": "Aktion",
         "c1d1600362": "Im Browser öffnen",
         "b6329379ca": "Neuen Arbeitsbereich starten",
         "054bf695cc": "Entwurf",
@@ -3114,13 +2948,8 @@
         "f6fa3c97d0": "Prüfer",
         "8aba10579d": "Zuständige Personen",
         "5eccb3c841": "Titel / Kontext",
-        "d4c2830063": "GitLab-Arbeitselemente aktualisieren",
-        "c679af7ad9": "Meine To-dos aktualisieren",
         "dfd72673e7": "Die Projektauswahl konnte nicht gespeichert werden.",
         "b797bdd7c3": "Suche leeren",
-        "jiraTextMatchesNotice": "Texttreffer werden angezeigt. Jira konnte diese Suche nicht als JQL ausführen.",
-        "99c2755218": "Issues suchen oder JQL eingeben, z. B. project = ABC",
-        "2ff9fd71fd": "Jira-Issues aktualisieren",
         "0b65d3fb2c": "Linear-Projekte suchen…",
         "eec0c5c079": "Linear-Issues suchen…",
         "8964184a8b": "Linear aktualisieren",
@@ -3130,8 +2959,6 @@
         "6ffa6be99f": "GitHub-Aufgaben werden aktualisiert",
         "b15ceb409d": "GitHub-Issues suchen…",
         "eee4df4c66": "GitHub-PRs suchen…",
-        "e592d99051": "Alle Jira-Websites",
-        "d09b7631b7": "Die Jira-Website konnte nicht gewechselt werden.",
         "8029e2bd4d": "Ein Linear-Team zum Öffnen in Linear auswählen",
         "609532fae7": "Die Standard-Aufgabenquelle konnte nicht gespeichert werden.",
         "4826fd1ad8": "Schließen · Esc",
@@ -3145,7 +2972,6 @@
         "585dba2989": "Der mit diesem Issue verknüpfte Arbeitsbereich konnte nicht geöffnet werden.",
         "534a9c6017": "Der mit diesem Pull Request verknüpfte Arbeitsbereich konnte nicht geöffnet werden.",
         "fe380f306c": "Standardansicht für Aufgaben konnte nicht gespeichert werden.",
-        "af2a8371de": "Jira-Issue-Typen konnten nicht geladen werden.",
         "6775c05483": "Linear-Status konnte nicht aktualisiert werden",
         "745ae567d4": "„{{value0}}“ ist für {{value1}} nicht verfügbar",
         "669e419d65": "Der Linear-Ansicht fehlt der Arbeitsbereichskontext.",
@@ -3201,31 +3027,18 @@
         "e78ec261ed": "Ansichten",
         "727069bee5": "Projekte",
         "137e2a8a01": "PRs",
-        "18451e99df": "Erledigt",
-        "4b6e40e42c": "Alle offenen",
-        "bd9965df51": "Gemeldet",
-        "1301d376f1": "Zugewiesen",
-        "9cd11ba218": "Jira",
-        "11a828abf8": "GitLab",
         "acef77f7ca": "GitHub",
         "7698af5263": "Eigene",
         "94f0339621": "Mir zugewiesen",
         "c2268a9982": "Alle",
         "37a82eaaf8": "Gemergt",
         "e15ba2d2eb": "Issue erstellen",
-        "e178c0a953": "Vor dem Erstellen des Issues ein Jira-Projekt auswählen.",
-        "0f7b0d964a": "Erstellt ein neues Issue in {{value0}}.",
         "d7f16d0e32": "Team auswählen",
         "5301ca0f20": "Projekt erstellen",
         "5af6f0ae5b": "Team auswählen",
         "2bdefbcac3": "Eine andere Suchanfrage versuchen.",
         "25ff84769a": "Keine Issues entsprechen diesem Linear-Kontext.",
         "60f68a2ef4": "Linear-Issues",
-        "94d900518d": "Keine Issues entsprechen der ausgewählten Voreinstellung.",
-        "f51e254d35": "Andere Suchbegriffe oder JQL versuchen.",
-        "e224d76876": "MR",
-        "03da966159": "Ein Projekt auswählen, um die Authentifizierung bei GitLab zu ermöglichen.",
-        "d591aac6ae": "Keine offenen Aufgaben. Alles erledigt!",
         "66ae7330f6": "Weitere Aktionen",
         "e104fa3d3d": "Arbeitsbereich aus Issue starten",
         "2193a99ec1": "Mit dem Issue verknüpften Arbeitsbereich öffnen",
@@ -3239,14 +3052,11 @@
         "bc46d8204e": "Ein Projekt zum Öffnen in GitHub auswählen",
         "d1132848f8": "Ein GitHub-Projekt zum Öffnen in GitHub auswählen",
         "2af3ab5c58": "Ein Team zum Öffnen in Linear auswählen",
-        "aec5feeb69": "Jira-Issue konnte nicht erstellt werden.",
         "7437e340b4": "Issue konnte nicht erstellt werden.",
         "9e03c17847": "Die PR-Details öffnen, um die aktuellen Prüfer anzuzeigen.",
         "246bd64aed": "{{value0}} in Linear öffnen",
         "ff90d0abc7": "Arbeitsbereich aus {{value0}} starten",
         "8d1e17a3ef": "{{value0}} in GitHub öffnen",
-        "4ac8ff2275": "{{value0}} in Jira öffnen",
-        "40eaf2c27c": "Details",
         "closeAsCompleted": "Als erledigt schließen",
         "closeAsNotPlanned": "Als nicht geplant schließen",
         "closeAsDuplicate": "Als Duplikat schließen",
@@ -3263,20 +3073,9 @@
         "linearEmptyAttributeFilter": "Keine Issues entsprechen den ausgewählten Filtern. Einen Filter entfernen oder andere Kriterien versuchen.",
         "linearEmptyUnfilteredScope": "Keine Issues im gewählten Teil des Arbeitsbereichs. Die Suche verwenden oder die Teamauswahl anpassen.",
         "linearFetchMore": "Weitere abrufen",
-        "jiraSortAscending": "aufsteigend",
-        "jiraSortDescending": "absteigend",
-        "jiraColumnsPicker": "Spalten",
-        "jiraColumnParent": "Übergeordnetes Issue",
-        "jiraColumnSprint": "Sprint",
-        "jiraColumnStoryPoints": "Punkte",
-        "jiraColumnOriginalEstimate": "Schätzung",
-        "jiraColumnRemainingEstimate": "Verbleibend",
-        "jiraSortBy": "Sortieren nach",
-        "jiraToggleSortDirection": "{{value0}} sortieren",
         "75a38d7df8": "Die GitHub-Daten sind vorübergehend nicht verfügbar. Die API ist möglicherweise ausgefallen, durch ein Ratenlimit eingeschränkt oder nicht erreichbar. In Kürze erneut versuchen.",
         "noGithubSourceDetected": "Keine GitHub-Quelle erkannt für",
         "noGithubSourceDetectedHint": "möglicherweise ist kein GitHub-Remote vorhanden oder die Quelle konnte nicht ermittelt werden.",
-        "jiraLinkSourceUnavailable": "Dieses Jira-Issue konnte nicht verknüpft werden. Jira erneut verbinden oder die passende Website auswählen und dann erneut versuchen.",
         "loadPageUnreachable": "Seite {{value0}} liegt außerhalb der Ergebnisse, die die GitHub-Suche liefern kann.",
         "loadPageFailed": "Seite {{value0}} konnte nicht von GitHub geladen werden.",
         "loadPageNoMoreResults": "Keine weiteren Ergebnisse auf Seite {{value0}}.",
@@ -3288,7 +3087,6 @@
         "linearEmptyHasWorktree": "Es sind noch keine Linear-Issues mit einem Orca-Arbeitsbereich verknüpft. Die Arbeit aus einem Linear-Issue starten, damit es hier erscheint.",
         "linearOpenAttachedWorkspace": "Mit {{value0}} verknüpften Arbeitsbereich öffnen",
         "linearWorktreesColumn": "Arbeitsbereiche",
-        "jiraBoardEmptyColumn": "Keine Issues",
         "backToPullRequests": "Pull Requests",
         "backToGitHubList": "GitHub-Liste",
         "noGitHubRepositoryContext": "Für dieses Issue ist kein GitHub-Repository-Kontext verfügbar.",
@@ -3301,13 +3099,8 @@
         "pullRequestNumber": "Pull Request #{{number}}",
         "issueNumber": "Issue #{{number}}",
         "loadGitHubWorkFailed": "GitHub-Aufgaben konnten nicht geladen werden.",
-        "gitlabViewIssues": "Issues",
-        "gitlabViewMrs": "MRs",
         "gitlabInvolvementEveryone": "Alle Personen",
         "gitlabInvolvementReviewing": "Als Reviewer",
-        "gitlabViewTodos": "Meine Aufgaben",
-        "startWorkspaceFromMr": "Arbeitsbereich aus MR {{number}} starten",
-        "startWorkspaceFromIssue": "Arbeitsbereich aus Issue {{number}} starten",
         "shownCount_one": "{{count}} angezeigt",
         "shownCount_other": "{{count}} angezeigt",
         "linearProjectPlaceholder": "Projekt",
@@ -4591,26 +4384,6 @@
       },
       "status": {
         "bar": {
-          "PetStatusSegment": {
-            "3668339495": "{{value0}} entfernen",
-            "cd8c6c654c": "Haustiereinstellungen…",
-            "ed176ad68f": ".codex-pet-Paket importieren…",
-            "59b5955621": "Eigenes hochladen…",
-            "0608ad02a2": "Haustier auswählen",
-            "b75484a01a": "Haustiergröße",
-            "c6aa805b1b": "px",
-            "2f7bbaa457": "Größe",
-            "34c25dfe9c": "Haustier",
-            "aec479308a": "Haustiermenü",
-            "cef0ab4636": "Import des Haustierpakets fehlgeschlagen",
-            "2021d4f6db": "Der Import eines Haustierpakets erfordert einen vollständigen Neustart der App (bloßes Neuladen reicht nicht).",
-            "f395c9a685": "Dateiimport fehlgeschlagen",
-            "e6234bcc17": "Das Hochladen eines eigenen Haustiers erfordert einen vollständigen Neustart der App (bloßes Neuladen reicht nicht).",
-            "6d0a8cd179": "Haustier anzeigen",
-            "1fbc51cc77": "Haustier ausblenden",
-            "petFallbackLabel": "Haustier",
-            "petHiddenLabel": "{{pet}} ausgeblendet"
-          },
           "PortsStatusSegment": {
             "4ebf90c12e": "Keine externen Ports erkannt",
             "7dac3ecc9d": "Externe Ports",
@@ -5524,7 +5297,6 @@
           "cd7893fbc1": "Skills werden eingelesen",
           "35b9a724a0": "Verfügbar",
           "c13b82793c": "Installationen verwalten",
-          "aee7b99cc6": "Über Link installieren",
           "filterProvider": "Nach Agenten filtern",
           "filterSource": "Nach Quelle filtern",
           "allSources": "Alle",
@@ -5532,13 +5304,9 @@
           "closeSkills": "Skills schließen",
           "closeTooltip": "Schließen · Esc",
           "moreActions": "Weitere Aktionen",
-          "sharedLinks": "Geteilte Links",
-          "emptyCopy": "Die durchsuchten Skill-Ordner sind leer. Ein geteiltes Paket installieren oder nach dem Hinzufügen eines Skills aktualisieren.",
           "retry": "Erneut versuchen",
-          "remoteShareNotice": "Diese Skills befinden sich auf {{host}}. Zum Teilen die Skills auf diesem Rechner öffnen.",
-          "viewSwitch": "Anzeigen",
-          "searchLinks": "Links suchen",
-          "deleteSkills": "Skills löschen…"
+          "deleteSkills": "Skills löschen…",
+          "emptyLocalCopy": "Die gescannten Skill-Ordner sind leer. Aktualisiere, nachdem du einen Skill hinzugefügt hast."
         },
         "SkillFreshnessNudge": {
           "titleOne": "Ein installierter Orca-Skill ist veraltet",
@@ -5593,136 +5361,23 @@
           "updateServer": "Orca auf dem Server aktualisieren",
           "connectHost": "Verbindung zum SSH-Host herstellen"
         },
-        "SkillShareDialog": {
-          "reconnect": "Vor dem Teilen das Orca-Konto erneut verbinden.",
-          "unconfigured": "Vor dem Teilen ein Konto bei Orca Cloud verbinden.",
-          "prepareFailed": "Dieser Skill konnte nicht zum Teilen vorbereitet werden.",
-          "publishCancelled": "Upload abgebrochen. Die vorbereitete Kopie ist für einen erneuten Versuch weiterhin verfügbar.",
-          "publishFailed": "Dieser Skill konnte nicht veröffentlicht werden. Die vorbereitete Kopie ist für einen erneuten Versuch weiterhin verfügbar.",
-          "nameTaken": "Der Skill-Name „{{name}}“ wird bereits verwendet. Den Skill zum Teilen umbenennen.",
-          "copied": "Freigabelink kopiert",
-          "preparing": "Vorschau wird vorbereitet…",
-          "ready": "Skill-Link bereit",
-          "title": "Skill teilen",
-          "0f07fa2a79": "Skill veröffentlichen",
-          "7aa4ba0dba": "Neue Version veröffentlichen",
-          "3a51d0f34f": "Upload abbrechen",
-          "e9d652ae3d": "Wird abgebrochen…",
-          "30985d4fc0": "Abbrechen",
-          "3af85f6add": "Abschließen",
-          "publishBundle": "Paket veröffentlichen",
-          "cancelRequestFailed": "Orca konnte die Abbruchanfrage nicht senden. Der Upload könnte noch abgeschlossen werden."
-        },
         "SkillCard": {
-          "d25a1b8ae6": "Skill teilen",
           "01c5a16e01": "{{value0}} auswählen"
         },
         "SkillInstallDialog": {
-          "39acb9e8f4": "Skill installieren",
-          "59c3b76cdd": "Installation erneut versuchen",
-          "241e72f9d6": "Wird installiert…",
-          "05588076a9": "Installation abbrechen",
-          "d198ec91e5": "Schließen",
-          "fcbec627cc": "Geteilten Skill installieren",
-          "01c5a14e01": "Geteilte Skills installieren",
-          "opening": "Dieser Link wird geöffnet…"
+          "39acb9e8f4": "Skill installieren"
         },
         "SkillInstallManagementDialog": {
           "8095927ff3": "Schließen",
           "64c71cf7b9": "Orca hat auf diesem Rechner noch keine Skills installiert.",
           "6cb1fbe039": "Dieser Computer",
-          "3677ae58e7": "Skills, die Orca über einen Link installiert hat. Erneut installieren, zu einer früheren Version zurückkehren oder entfernen.",
           "44d118a8f7": "Von Orca installiert",
-          "dab29e4b54": "{{installed}} installiert · {{updated}} aktualisiert · {{keptLocal}} lokal beibehalten"
-        },
-        "SkillInstallReviewContent": {
-          "89e2601162": "Verwerfen und ersetzen",
-          "a5675fb371": "Inhalte gefunden und unverändert gelassen. Beibehalten oder ausdrücklich verwerfen und durch diese Version ersetzen.",
-          "37d990b94c": "geänderte",
-          "2a31912f14": "Orca hat",
-          "651b7d8a57": "Entscheidung zur lokalen Kopie erforderlich",
-          "66270286ac": "· Ein erneuter Versuch ist sicher möglich.",
-          "157de228b4": "Skill prüfen",
-          "69236de8d6": "Wird geprüft…",
-          "66cff7a804": "https://app.orca.dev/skills/share/…",
-          "93eb0fe8c7": "Orca-Skill-Link",
-          "releaseNotes": "Versionshinweise:",
-          "targetHeader": "Installationsziel",
-          "placementsChecked_one": "{{count}} Installationsort geprüft.",
-          "placementsChecked_other": "{{count}} Installationsorte geprüft."
-        },
-        "SkillInstallTargetFields": {
-          "8e6a972229": "Auf diesem Rechner sind keine Arbeitsbereiche bekannt.",
-          "7a366323e7": "Ordner",
-          "d628c416a2": "Git-Worktree",
-          "5845cfe543": "Worktree oder Ordner auswählen",
-          "0e5b43a9e3": "Arbeitsbereich",
-          "0c10a406fb": "WSL ·",
-          "e5b0d15e64": "Host-Betriebssystem",
-          "cb47652227": "Ausführungsumgebung",
-          "a4dfd33095": "Ein Arbeitsbereich",
-          "c779621aa0": "Globale Skills",
-          "63cc9e31fe": "Ziel",
-          "0785d0a503": "— Aktualisierung erforderlich",
-          "8562dd1e6e": "Dieser Computer",
-          "b8a0b706ad": "Rechner"
-        },
-        "SkillInstallWorkspaceCombobox": {
-          "search": "Arbeitsbereiche suchen…",
-          "empty": "Keine Arbeitsbereiche gefunden."
-        },
-        "SkillShareReviewContent": {
-          "6d6233a3a4": "Link kopieren",
-          "0142581727": "Wird hochgeladen…",
-          "bf02d6ed9e": "Was hat sich in dieser Version geändert?",
-          "f0c0411549": "Versionshinweise",
-          "c15d90c10b": "Ein verbundenes Konto bei Orca Cloud ist erforderlich.",
-          "b3b1d4b911": "SHA-256",
-          "2dca0b720b": "Neue Skill-Version veröffentlichen",
-          "bundleReady": "Link zum Skill-Paket bereit",
-          "publishBundleVersion": "Neue Version des Skill-Pakets veröffentlichen",
-          "shareBundle": "Skill-Paket teilen",
-          "publishingLink": "Link wird veröffentlicht…",
-          "verifyingPackage": "Paket wird überprüft…"
-        },
-        "SkillBundleInstallFlow": {
-          "01c5a13e01": "Schließen",
-          "01c5a13e02": "Installation abbrechen",
-          "01c5a13e03": "Wird installiert…"
-        },
-        "SkillBundleInstallOutcome": {
-          "01c5a12e01": "Installiert",
-          "01c5a12e02": "Aktualisiert",
-          "01c5a12e03": "Unverändert",
-          "01c5a12e04": "Lokal beibehalten",
-          "01c5a12e07": "Die Paketinstallation muss geprüft werden.",
-          "01c5a12e08": "Skills installiert und überprüft.",
-          "01c5a12e10": "Erneuter Versuch erforderlich",
-          "selectedChecked_one": "{{count}} ausgewählter Skill geprüft.",
-          "selectedChecked_other": "{{count}} ausgewählte Skills geprüft."
-        },
-        "SkillBundleInstallReview": {
-          "01c5a11e09": "Versionshinweise:",
-          "01c5a11e0d": "Alle auswählen",
-          "01c5a11e11": "Entscheidung zu lokalen Kopien erforderlich",
-          "01c5a11e12": "Orca behält diese lokalen Kopien standardmäßig bei. Nur die Kopien auswählen, die verworfen und ersetzt werden sollen.",
-          "01c5a11e13": "{{value0}} ({{value1}}) ersetzen"
-        },
-        "SkillShareSelectionControls": {
-          "01c5a15e02": "Skills teilen",
-          "01c5a15e06": "Diesen Skill zum Teilen auf dem Rechner öffnen, auf dem er liegt.",
-          "01c5a15e07": "Diesen Skill vor dem Teilen installieren.",
-          "01c5a15e08": "Nur Skills aus dem Benutzerverzeichnis und aus Arbeitsbereichen können geteilt werden.",
-          "01c5a15e09": "Ein Skill mit diesem Namen ist bereits aus einer anderen Quelle ausgewählt."
-        },
-        "skill-install-progress-state": {
-          "currentSkill": "Skill {{value0}} von {{value1}} wird installiert: {{value2}}…"
+          "localDescription": "Von Orca auf diesem Computer installierte Skills anzeigen und entfernen."
         },
         "SkillRow": {
           "updatedUnknown": "Kein Datum",
           "pathCopied": "Pfad kopiert",
           "copyPath": "Pfad kopieren",
-          "notShareable": "Nicht teilbar",
           "detailPath": "Pfad",
           "skillActions": "Aktionen für {{value0}}",
           "viewDetails": "Details anzeigen",
@@ -5758,18 +5413,8 @@
           "skill_other": "{{count}} Skills",
           "source_one": "{{count}} Quelle",
           "source_other": "{{count}} Quellen",
-          "file_one": "{{count}} Datei",
-          "file_other": "{{count}} Dateien",
-          "link_one": "{{count}} Link",
-          "link_other": "{{count}} Links",
           "result_one": "{{count}} Ergebnis",
           "result_other": "{{count}} Ergebnisse",
-          "share_one": "{{count}} Skill teilen",
-          "share_other": "{{count}} Skills teilen",
-          "install_one": "{{count}} Skill installieren",
-          "install_other": "{{count}} Skills installieren",
-          "retry_one": "Für {{count}} Skill erneut versuchen",
-          "retry_other": "Für {{count}} Skills erneut versuchen",
           "deleted_one": "{{count}} Skill gelöscht",
           "deleted_other": "{{count}} Skills gelöscht"
         },
@@ -5777,75 +5422,9 @@
           "local": "Dieser Rechner",
           "remote": "Verbundene Laufzeitumgebung"
         },
-        "share": {
-          "fileExecutable": "ausführbar",
-          "fileScript": "Skript",
-          "reviewFiles": "Ausführbare Dateien prüfen",
-          "reviewSkills": "Enthaltene Skills prüfen",
-          "releaseNotesVersion": "Versionshinweise",
-          "releaseNotesOptional": "Versionshinweise hinzufügen (optional)",
-          "releaseNotesFirst": "Diese Version beschreiben",
-          "manageLinks": "Link verwalten",
-          "noExecutableContent": "Keine Skripte oder ausführbaren Dateien",
-          "newVersionDescriptionPlain": "Fügt dem bestehenden Link eine neue Version hinzu.",
-          "accessSummaryPlain": "Nicht gelisteter Link — wer ihn hat, kann dies installieren.",
-          "script_one": "{{count}} Skript",
-          "script_other": "{{count}} Skripte",
-          "executable_one": "{{count}} ausführbare Datei",
-          "executable_other": "{{count}} ausführbare Dateien"
-        },
-        "description": {
-          "showLess": "Weniger anzeigen",
-          "showMore": "Mehr anzeigen"
-        },
         "install": {
-          "authorizing": "Paketzugriff wird autorisiert…",
-          "installing": "Download, Überprüfung und Installation laufen…",
-          "selectSkill": "Mindestens einen Skill auswählen.",
-          "chooseWorkspace": "Einen Arbeitsbereich auswählen.",
-          "reconnectBeforeInstalling": "Vor dem Installieren das Orca-Konto erneut verbinden.",
-          "bundleVerificationFailed": "Die Installation ist fehlgeschlagen, bevor Orca das angeforderte Paket überprüfen konnte.",
-          "destinationAlreadyFinished": "Die Installation war am Ziel bereits abgeschlossen.",
-          "enterShareLink": "Einen Freigabelink für einen Orca-Skill eingeben.",
-          "shareUnavailable": "Diese Freigabe ist nicht verfügbar. Der Link ist möglicherweise ungültig, abgelaufen oder widerrufen.",
-          "requestedVersionVerificationFailed": "Die Installation ist fehlgeschlagen, bevor Orca die angeforderte Version überprüfen konnte.",
-          "versionVerificationFailed": "Orca konnte die angeforderte Version nicht überprüfen.",
           "inspectManagedFailed": "Orca konnte die verwalteten Installationen auf diesem Rechner nicht prüfen.",
-          "reconnectForVersionHistory": "Zum Laden des Versionsverlaufs das Orca-Konto erneut verbinden.",
-          "versionHistoryUnavailable": "Für diesen Skill ist kein Versionsverlauf verfügbar.",
-          "bundleSkillsMissing": "Diese Version enthält keinen der installierten Skills aus dem Paket.",
-          "reconnectBeforeVersionChange": "Vor einem Versionswechsel das Orca-Konto erneut verbinden.",
-          "removeFailed": "Orca konnte diesen Skill nicht sicher entfernen.",
-          "agentsLabel": "Agenten",
-          "agentNotInstalled": "Nicht installiert",
-          "agentsNone": "Keine Agenten ausgewählt",
-          "agentsSelected": "Installation für: {{value0}}",
-          "linkHint": "Durch das Öffnen eines Links wird nichts installiert — zuerst die Inhalte prüfen.",
-          "rowNeedsDecision": "Entscheidung erforderlich",
-          "rowInstalled": "Bereits installiert",
-          "rowUpdate": "Aktualisierung",
-          "rowNew": "Neu",
-          "chooseSkills": "Auswählen, was über diesen Link installiert werden soll.",
-          "singleRunnableWarning": "Dieser Skill enthält Skripte oder Binärdateien.",
-          "reviewRunnableFiles": "Enthält Skripte oder Binärdateien",
-          "reviewSupportingFiles": "Zusätzliche Dateien prüfen",
-          "reviewInstructions": "Über diesen Skill",
-          "supportingFileWarning": "Die ausgewählten Skills enthalten zusätzlich zu SKILL.md {{fileCount}}.",
-          "agentAccessWarning": "Skills enthalten Anweisungen, denen der Agent folgen kann. Nur fortfahren, wenn die Quelle dieses Freigabelinks vertrauenswürdig ist.",
-          "fileBinary": "binär",
-          "fileRunnable": "ausführbar",
-          "agentsCountBadge": "{{count}} ausgewählt",
-          "targetAgentsHeader": "Zielagenten",
-          "deselectAll": "Gesamte Auswahl aufheben",
-          "selectAll": "Alle auswählen",
-          "canonicalHeader": "Standard-Agenten (immer enthalten)",
-          "canonicalExplanation": "Diese Agenten lesen {{root}} direkt ein. Orca installiert standardmäßig dort:",
-          "additionalAgentsHeader": "Zusätzliche Agentenverzeichnisse",
-          "namesAndMore": "{{names}} +{{count}} weitere",
-          "agentCount_one": "{{count}} Agent",
-          "agentCount_other": "{{count}} Agenten",
-          "runnableWarningOfSelected_one": "Ausgewählte Skills mit Skripten oder Binärdateien: {{affectedCount}} von {{count}} ({{affected}}).",
-          "runnableWarningOfSelected_other": "Ausgewählte Skills mit Skripten oder Binärdateien: {{affectedCount}} von {{count}} ({{affected}})."
+          "removeFailed": "Orca konnte diesen Skill nicht sicher entfernen."
         },
         "filter": {
           "allAgents": "Alle Agenten",
@@ -5854,7 +5433,6 @@
         "SkillsSelectionHeader": {
           "exit": "Auswahlmodus beenden",
           "exitTooltip": "Auswahlmodus beenden · Esc",
-          "title": "Skills zum Teilen auswählen",
           "selectAll": "Alle {{count}} geeigneten Skills auswählen",
           "clear": "Auswahl aufheben",
           "deleteTitle": "Skills zum Löschen auswählen"
@@ -5864,29 +5442,11 @@
           "updated": "Aktualisiert",
           "copy": "Kopieren"
         },
-        "SkillSharedLinkRow": {
-          "contentsUnavailable": "Der Inhalt dieses Links konnte nicht geladen werden.",
-          "loading": "Inhalt wird geladen…",
-          "deleteFailed": "Orca konnte dieses Element nicht aus der Cloud löschen.",
-          "deleted": "Aus der Cloud gelöscht",
-          "moreActions": "Weitere Aktionen für {{name}}",
-          "deletePackage": "Aus der Cloud löschen"
-        },
-        "SkillSharedLinksView": {
-          "loading": "Geteilte Links werden geladen…",
-          "noMatches": "Keine Links entsprechen dieser Suche."
-        },
         "managedInstall": {
-          "versionLabel": "Version",
           "editedWarning": "Änderungen bleiben erhalten, solange sie nicht ausdrücklich verworfen werden.",
-          "finishInstall": "Installation abschließen",
-          "useVersion": "Diese Version verwenden",
-          "reinstall": "Erneut installieren",
-          "cancel": "Abbrechen",
           "confirmRemove": "Entfernen bestätigen",
           "remove": "Entfernen",
           "discardEditsRemove": "Verwerfen und entfernen",
-          "discardEdits": "Verwerfen und neu installieren",
           "titleMore": "{{name}} +{{count}}",
           "scopeWorkspace": "Dieser Arbeitsbereich",
           "scopeGlobal": "Überall",
@@ -5894,16 +5454,7 @@
           "stateEdited": "Nach der Installation bearbeitet",
           "stateMissing": "Dateien fehlen",
           "skillEdited": "Bearbeitet",
-          "skillMissing": "Fehlt",
-          "versionCurrent": "{{date}} (installiert)",
-          "installElsewhere": "An anderer Stelle installieren…"
-        },
-        "skillWarningPreview": {
-          "bundleDescription": "Ein Vorschaupaket mit allen Warnstufen.",
-          "instructionsOnlyDescription": "Anweisungen, die vollständig in SKILL.md enthalten sind.",
-          "supportingFilesDescription": "Enthält lesbare Referenzdateien zusätzlich zu den Hauptanweisungen.",
-          "runnableFilesDescription": "Enthält Skripte, die ein Agent mit deinen Zugriffsrechten ausführen kann.",
-          "binaryFilesDescription": "Enthält nicht einsehbare Ressourcen und eine ausführbare Binärdatei."
+          "skillMissing": "Fehlt"
         },
         "SkillDelete": {
           "dismissResults": "Schließen",
@@ -6375,13 +5926,10 @@
           "80611a8b10": "Suchen",
           "0c3395fd32": "Worktrees und Browser-Tabs durchsuchen",
           "f323383e9a": "Automatisierungen",
-          "e7ad3c540d": "Jira-Aufgaben öffnen",
           "c39ab10000": "Linear-Aufgaben öffnen",
-          "196c1b5362": "GitLab-Aufgaben öffnen",
           "0ccba862b8": "GitHub-Aufgaben öffnen",
           "fee535205b": "Aufgaben",
           "d599269755": "Aus der Seitenleiste ausblenden",
-          "artifacts": "Artefakte",
           "skills": "Skills"
         },
         "SidebarRepositoryFilterSection": {
@@ -6472,11 +6020,9 @@
           "26c71e536c": "Notizen",
           "b8dcc6f321": "PR/MR-Link",
           "ca4d3c522e": "Linear-Issue",
-          "jiraIssue": "Jira-Issue",
           "91dfc653e8": "GitHub-Ticket",
           "bdd23b4e07": "GitHub-Issues",
           "44713a5d04": "Linear-Issues",
-          "jiraIssues": "Jira-Issues",
           "host": "Host",
           "cc17bd443b": "Detailliert",
           "0f9b959b31": "PR",
@@ -6593,8 +6139,7 @@
           "cliCreatedFromAgent": "Von einem Agenten über `orca worktree create` erstellt",
           "cliCreatedFromShell": "Über `orca worktree create` erstellt",
           "cliStartupAgent": "Mit {{value0}} gestartet",
-          "cliCreated": "Durch Orca CLI erstellt",
-          "linkedJira": "Verknüpft mit Jira {{value0}}"
+          "cliCreated": "Durch Orca CLI erstellt"
         },
         "WorktreeCardMetadataStatusBadges": {
           "fe188062a1": "Status: Offen",
@@ -7396,9 +6941,7 @@
           "sparsePreviewMore_other": "{{preview}}, +{{count}} mehr"
         },
         "worktreeCardPrDisplay": {
-          "mrDetailsUnavailable": "MR-Details nicht verfügbar",
           "prDetailsUnavailable": "PR-Details nicht verfügbar",
-          "loadingMr": "MR wird geladen…",
           "loadingPr": "PR wird geladen…"
         },
         "HostSectionHeader": {
@@ -8053,9 +7596,6 @@
             "title": "Agenten-Ruhezustand",
             "toggleLabel": "Agenten-Ruhezustand umschalten"
           },
-          "ca2219fe5e": "Zeigt ein kleines animiertes Haustier, das unten rechts angeheftet ist. Im Haustiermenü der Statusleiste eine Figur (Claudino, OpenCode, Gremlin) auswählen oder eine eigene PNG-, APNG-, GIF-, WebP-, JPG- oder SVG-Datei hochladen. Es lässt sich jederzeit über dasselbe Menü ausblenden, ohne diese Einstellung zu deaktivieren.",
-          "dd6f0a1d45": "Haustier",
-          "0e89a574ae": "Schwebendes animiertes Haustier unten rechts.",
           "nativeChat": {
             "resumeTitle": "Laufende Chats nach einem Neustart automatisch fortsetzen",
             "resumeCopy": "Wenn Orca beendet oder ein Update installiert wird, werden zuvor laufende Chats beim erneuten Öffnen von Orca automatisch fortgesetzt.",
@@ -8170,16 +7710,6 @@
           "confirm_running_work_close": "Vor dem Schließen aktiver Chats oder Terminals nachfragen",
           "5cb5475664": "Vor dem Schließen angehefteter Tabs nachfragen"
         },
-        "GeneralSupportSection": {
-          "af7d9f4396": "Danke für die Unterstützung!",
-          "6922c1fa2b": "Orca auf GitHub einen Stern geben",
-          "511782265b": "Das Projekt mit einem GitHub-Stern unterstützen.",
-          "55a87e5fd1": "Orca unterstützen",
-          "964acc6bb4": "Stern vergeben",
-          "397719bee5": "Stern wird vergeben…",
-          "cb65c75b11": "Wird geöffnet…",
-          "f2d4f877b2": "GitHub öffnen"
-        },
         "GeneralUpdateSettingsSection": {
           "8a52ca1d02": "Versionshinweise",
           "02dc082e70": "Der Update-Download konnte nicht gestartet werden.",
@@ -8206,7 +7736,6 @@
           "externalWorktrees": "Externe Worktrees",
           "externalWorktreesDescription": "Auswählen, welche außerhalb von Orca erstellten Worktrees auf diesem Host standardmäßig angezeigt werden.",
           "ad65d146f6": "Apps für „Öffnen in“",
-          "2ffd7c4fc8": "Vor dem Löschen von Artefakten nachfragen",
           "a8ce626e4b": "Arbeitsbereiche verschachteln",
           "c2d4beaf3a": "Vor dem Löschen von Arbeitsbereichen nachfragen",
           "9d0ef6a2a6": "Arbeitsbereichsverzeichnis",
@@ -8271,11 +7800,8 @@
         "GitPane": {
           "895d3f70b8": "gh",
           "32dca11189": "github",
-          "c4f610d057": "Aktuelle REST-Ratenlimit-Header der GitLab CLI, sofern verfügbar.",
           "cdd793134e": "API-Kontingent",
           "b9c011fbc2": "Ratenlimit",
-          "3072428ac7": "glab",
-          "8a527d48e3": "gitlab",
           "aa204f185f": "Aktuelle Ratenlimits der GitHub CLI für REST, Search und GraphQL.",
           "2cde9044a8": "graphql",
           "1ec5c91e1d": "Auswählen, ob Branch-Namen den Git-Benutzernamen, ein benutzerdefiniertes Präfix oder kein Präfix verwenden.",
@@ -8294,14 +7820,9 @@
           "compareBaseRepositoryDefault": "Repository-Standard",
           "compareBaseBranchUpstream": "Branch-Upstream",
           "refreshLocalBaseDescription": "Beim Erstellen eines Arbeitsbereichs aktualisiert Orca die entfernte Basis und führt für den passenden lokalen Branch wie <mainBranch>main</mainBranch> oder <masterBranch>master</masterBranch> sicher einen Fast-Forward durch. So vergleichen Befehle wie <diffCommand>git diff main...HEAD</diffCommand> nicht mit einem veralteten Verlauf. Orca überspringt die Aktualisierung, wenn dieser Branch Änderungen ohne Commit oder rein lokale Commits enthält.",
-          "jiraIssueKeyCasingDescription": "Groß-/Kleinschreibung des Jira-Issue-Schlüssels in den Arbeitsbereichs- und Branch-Namen, die Orca für neue mit Jira verknüpfte Arbeitsbereiche vorschlägt, etwa PROJ-123-fix-login statt proj-123-fix-login. Bestehende Arbeitsbereiche und selbst eingegebene Namen werden nie geändert.",
-          "jiraIssueKeyCasingLowercase": "Kleinbuchstaben",
-          "jiraIssueKeyCasingPreserve": "Schlüssel in Großbuchstaben",
           "d12c81a103": "Git-Benutzername",
           "53a0daed73": "Gruppenreihenfolge in der Quellcodeverwaltung",
           "7826f35f63": "Branch-Präfix",
-          "f2765fbbf6": "GitLab-API-Kontingent",
-          "8cdbaf4b03": "Groß-/Kleinschreibung von Jira-Schlüsseln",
           "fdbcd676b0": "GitHub-API-Kontingent",
           "074f7aa0d6": "Standardvergleichsbasis"
         },
@@ -8889,7 +8410,7 @@
           "b79b5b31e9": "Shells, Renderer, Sitzungen und Terminalverhalten.",
           "3de4bbb841": "Terminal",
           "cfa34f4465": "Branch-Benennung, Basisreferenzen und Git AI Author.",
-          "b07041697f": "GitHub, GitLab, Linear und Dienste zum Hosten von Quellcode verbinden.",
+          "b07041697f": "GitHub und Linear verbinden.",
           "c9ca101a3b": "Integrationen",
           "f9b77539fd": "Standardeinstellungen für Arbeitsbereiche, App-Einrichtung und Wartung.",
           "7807c11c4d": "Allgemein",
@@ -9136,9 +8657,7 @@
           "92ea40234c": "Änderungen speichern"
         },
         "TasksPane": {
-          "6b23a34f6d": "Jira",
           "09ae2d7c51": "Linear",
-          "7c5d7fdc20": "GitLab",
           "e14063e727": "GitHub",
           "connectProviderTitle": "{{provider}} verbinden",
           "connectCodeHostDescription": "Die CLI unter „Integrationen“ installieren und authentifizieren, damit Orca Issues laden kann.",
@@ -9146,14 +8665,8 @@
           "retryConnection": "Erneut versuchen",
           "openIntegrations": "Integrationen",
           "connectInIntegrations": "Integrationen öffnen",
-          "connectJiraTitle": "Jira verbinden",
-          "connectJiraDescription": "Eine Jira Cloud-Site oder eine selbst gehostete Instanz mit einem API-Token oder PAT hinzufügen.",
-          "manageJira": "Schlüssel verwalten",
-          "addJira": "Jira-Zugang hinzufügen",
           "githubDescription": "GitHub-Issues durchsuchen und daraus Arbeitsbereiche erstellen.",
-          "gitlabDescription": "GitLab-Issues durchsuchen und daraus Arbeitsbereiche erstellen.",
           "linearDescription": "Linear verbinden, den Agenten-Skill installieren und Linear unter „Aufgaben“ anzeigen.",
-          "jiraDescription": "Jira Cloud oder selbst gehostetes Jira verbinden und unter „Aufgaben“ anzeigen.",
           "setupTitle": "Aufgabenverwaltung einrichten",
           "setupDescription": "Verbindung und Sichtbarkeit für jeden Anbieter an einem Ort vollständig einrichten. Linear benötigt außerdem den Agenten-Skill, damit Coding-Agenten Tickets lesen und aktualisieren können. Mindestens ein Anbieter muss sichtbar bleiben.",
           "incompleteBannerTitle": "Einige sichtbare Anbieter müssen noch eingerichtet werden",
@@ -10081,15 +9594,6 @@
               "worktree": "Worktree",
               "worktrees": "Worktrees"
             },
-            "9af7a518db": "Figur",
-            "791fefc0b0": "Ecke",
-            "65df471ab2": "animiert",
-            "9f5609bfb8": "Überlagerung",
-            "2a33975d72": "Maskottchen",
-            "b54cea709b": "Begleiter",
-            "051203d37c": "Haustier",
-            "6b5a56ac35": "Schwebendes animiertes Haustier unten rechts.",
-            "87d99e634b": "Haustier",
             "agentDashboard": {
               "description": "Kanban-Board zur Überwachung von Agenten über mehrere Worktrees hinweg, im Fenster oder als separates Fenster.",
               "dashboard": "Dashboard",
@@ -10132,13 +9636,6 @@
         },
         "general": {
           "search": {
-            "bdfb6dc21b": "Gefällt mir",
-            "e6b01c8e30": "Rückmeldung",
-            "b65665703a": "Unterstützen",
-            "06ea5a69a6": "github",
-            "e4fb4516d0": "Stern",
-            "e0b8c8bc25": "Das Projekt über die gh-CLI mit einem GitHub-Stern unterstützen.",
-            "36a72f0d9e": "Orca auf GitHub einen Stern geben",
             "95b63edde7": "claude",
             "3462308bd3": "Token",
             "660528b048": "Kosten",
@@ -10294,9 +9791,6 @@
             "d088806071": "github",
             "40f9b815fd": "API-Kontingent",
             "b7e52124c7": "Ratenlimit",
-            "ead733645f": "glab",
-            "4808f065b3": "gitlab",
-            "2b4a72885d": "Aktuelle REST-Ratenlimit-Header der GitLab CLI, sofern verfügbar.",
             "65b69d9f80": "graphql",
             "1139f61512": "Aktuelle Ratenlimits der GitHub CLI für REST, Search und GraphQL.",
             "035134fcd9": "Worktree",
@@ -10335,16 +9829,9 @@
             "originMaster": "origin/master",
             "committedChanges": "Committete Änderungen",
             "diffBase": "Diff-Basis",
-            "jiraIssueKeyCasingDescription": "Groß-/Kleinschreibung des Jira-Issue-Schlüssels in den Arbeitsbereichs- und Branch-Namen, die Orca für neue mit Jira verknüpfte Arbeitsbereiche vorschlägt, etwa PROJ-123-fix-login statt proj-123-fix-login. Bestehende Arbeitsbereiche und selbst eingegebene Namen werden nie geändert.",
-            "jira": "Jira",
-            "issueKey": "Issue-Schlüssel",
-            "uppercase": "Großbuchstaben",
-            "lowercase": "Kleinbuchstaben",
             "85983bb4f9": "Gruppenreihenfolge in der Quellcodeverwaltung",
             "1ad8060ddc": "Standardvergleichsbasis",
-            "b7562365cd": "GitLab-API-Kontingent",
             "410e821889": "Lokalen main-Branch aktuell halten",
-            "f760fc929e": "Groß-/Kleinschreibung von Jira-Schlüsseln",
             "52d52b099d": "GitHub-API-Kontingent",
             "25eac7e904": "Branch-Präfix"
           }
@@ -10374,46 +9861,11 @@
             "c450244ad7": "Integration",
             "7319e3015b": "linear",
             "16a486a49d": "Linear verbinden, um Issues zu durchsuchen und zu verknüpfen.",
-            "20540996ef": "Zugangsdaten",
-            "2ec2bd328c": "API-Token",
-            "7345b7c3e6": "atlassian",
-            "e1263dd748": "Jira",
-            "76f6af7c57": "Jira Cloud verbinden oder Zugangsdaten für Jira-API-Tokens aktualisieren.",
-            "8c568d761c": "Pull Request",
-            "33180e8c10": "Selbst gehostet",
-            "129fc59aa8": "gitea",
-            "d0d019dc29": "Gitea-Authentifizierung über Umgebungsvariablen für API-Tokens.",
-            "03a7b275be": "ado",
-            "ed63380247": "azure repos",
-            "b38b5d27f1": "azure devops",
-            "7b1f3984bb": "Authentifizierung bei Azure DevOps Repos über Umgebungsvariablen für Tokens.",
-            "50d20817f7": "bitbucket",
-            "371ee914d2": "Merge Request",
-            "581844769a": "MR",
-            "b40cbe5de4": "glab",
-            "b939695c69": "gitlab",
-            "6e2ab619c6": "GitLab-Authentifizierung über die glab-CLI.",
             "41ccade05c": "gh",
             "b79c21bd42": "github",
             "7166b9090c": "GitHub-Authentifizierung über die gh-CLI.",
-            "760e2446e0": "Authentifizierung bei Bitbucket Cloud mit einem gespeicherten API-Token oder Umgebungsvariablen.",
-            "af5ae87847": "Zugriffstoken",
-            "d8906d60a9": "Jira-Integration",
-            "9e238582e8": "Bitbucket-Integration",
             "a17a94d0b0": "GitHub-Integration",
-            "86a08aa60c": "Gitea-Integration",
-            "cd74b2f587": "GitLab-Integration",
-            "d905b3ecee": "Linear-Integration",
-            "b3efe7ab71": "Integration für Azure DevOps"
-          }
-        },
-        "jira": {
-          "integration": {
-            "card": {
-              "statusConnected": "Verbunden",
-              "statusNotConnected": "Nicht verbunden",
-              "jiraTokenName": "Jira-API-Token"
-            }
+            "d905b3ecee": "Linear-Integration"
           }
         },
         "machine": {
@@ -10744,10 +10196,7 @@
           "search": {
             "58cda6f9c0": "Ausblenden",
             "44083ae418": "Anzeige",
-            "604d8e4089": "atlassian",
-            "5430396e11": "Jira",
             "412ec3c702": "linear",
-            "11f001cdd4": "gitlab",
             "c10ac2125e": "github",
             "3d81c26d78": "Quelle",
             "cf0e3e0c2f": "Anbieter",
@@ -11096,14 +10545,7 @@
                 "cards": {
                   "d5b3be8ecd": "Erneut prüfen",
                   "8cbc39f862": "Mehr erfahren",
-                  "707180d09c": "glab auth login",
-                  "4be0616873": "Die GitLab CLI ist installiert, aber nicht authentifiziert. Diesen Befehl in einem Terminal ausführen:",
-                  "54a640af7a": "GitLab CLI installieren",
-                  "b56fd5676a": "Die GitLab CLI installieren, um Merge Requests, Issues und Pipelines zu aktivieren.",
-                  "faddeb763d": "Der Status der GitLab CLI ist in dieser Laufzeitumgebung noch nicht verfügbar.",
                   "a47f71e357": "CLI.",
-                  "2a6b359e75": "glab",
-                  "1f2b347bd3": "Merge Requests, Issues, To-dos und Pipelines über die",
                   "8d90249d22": "gh auth login",
                   "2e44dda68a": "Die GitHub CLI ist installiert, aber nicht authentifiziert. Diesen Befehl in einem Terminal ausführen:",
                   "7755c28af5": "GitHub CLI installieren",
@@ -11127,75 +10569,21 @@
               "cards": {
                 "c90f2ef419": "Erneut prüfen",
                 "dd3529015d": "Verbindung mit {{value0}} trennen",
-                "8b2408a8e5": "Jira ist für diese Laufzeitumgebung verbunden. Erneut prüfen, wenn die Liste verbundener Sites veraltet erscheint.",
-                "8c20e76308": "Für jede verbundene Jira-Site speichert die aktive Laufzeitumgebung einen Token.",
                 "c24e56c532": "Testen",
                 "3e7c10d286": "Wird getestet…",
                 "a2c0015fb8": "Überprüft",
-                "e2ff968276": "Jira verbinden",
-                "60996beda6": "Jira-Site hinzufügen",
-                "7ca5ffffdb": "Issues aus Jira Cloud durchsuchen, erstellen und als Ausgangspunkt für die Arbeit verwenden.",
-                "a1093a06c7": "Der Jira-Zugriff wird geprüft, bevor Einrichtungsaktionen angezeigt werden.",
                 "cef18762a2": "Zugriff mit einem persönlichen API-Schlüssel aus den Linear-Einstellungen hinzufügen. Schlüssel mit Vollzugriff können alle Teams einsehen, auf die der Schlüsselinhaber Zugriff hat.",
                 "6224fe9d34": "Für jeden verbundenen Linear-Arbeitsbereich speichert die aktive Laufzeitumgebung einen Schlüssel. Schlüssel mit Vollzugriff können alle Teams abdecken, auf die der Schlüsselinhaber Zugriff hat; eingeschränkte Schlüssel können jederzeit ersetzt werden.",
                 "1a12e33fe5": "Linear-Zugriff hinzufügen",
                 "622c224082": "Zugriff auf Arbeitsbereich hinzufügen",
                 "eae4a9f16b": "Linear-Zugriff hinzufügen, um Issues zu durchsuchen und zu verknüpfen.",
                 "fe9231215b": "Der Linear-Zugriff wird geprüft, bevor Einrichtungsaktionen angezeigt werden.",
-                "disconnect_all": "Verbindung trennen",
                 "account_scope_prefix": "Kontogeltungsbereich",
-                "2d60ec7921": "Eine Jira Cloud-Site mit einem API-Token oder eine selbst gehostete Jira-Instanz mit einem persönlichen Zugriffstoken oder Benutzernamen und Passwort verbinden. Die Zugangsdaten werden an die ausgewählte entfernte Laufzeitumgebung gesendet und dort mit der von ihr unterstützten Verschlüsselung gespeichert.",
-                "977e360b71": "Eine Jira Cloud-Site mit einem API-Token oder eine selbst gehostete Jira-Instanz mit einem persönlichen Zugriffstoken oder Benutzernamen und Passwort verbinden. Die Zugangsdaten werden lokal gespeichert und verschlüsselt, sofern der lokale Laufzeitspeicher dies unterstützt.",
                 "statusConnected": "Verbunden",
                 "statusNotConnected": "Nicht verbunden",
                 "linearTokenName": "Linear-API-Token",
-                "connectedSiteSingular": "{{count}} Site verbunden",
-                "connectedSitePlural": "{{count}} Sites verbunden",
                 "connectedWorkspaceSingular": "{{count}} Arbeitsbereich verbunden",
                 "connectedWorkspacePlural": "{{count}} Arbeitsbereiche verbunden"
-              }
-            }
-          }
-        },
-        "token": {
-          "source": {
-            "control": {
-              "integration": {
-                "cards": {
-                  "793a06e899": "Erneut prüfen",
-                  "1a9475dace": "Mehr erfahren",
-                  "19fb419c12": "Die Gitea-Zugangsdaten sind konfiguriert, die Authentifizierung ist jedoch fehlgeschlagen. Token, API-Basis-URL und Repository-Berechtigungen prüfen und Orca anschließend neu starten, falls Umgebungsvariablen geändert wurden.",
-                  "60708f23da": "nur, wenn Orca die API-URL nicht aus dem Remote ableiten kann.",
-                  "709057ad91": "ORCA_GITEA_API_BASE_URL",
-                  "6da9dfa5de": "für private Repositorys und",
-                  "6d5c2a3005": "ORCA_GITEA_TOKEN",
-                  "fcbe0469fd": "Öffentliche Repositorys werden anhand ihres Git-Remotes erkannt. Zu setzen sind",
-                  "0613928cb3": "Der Gitea-Status ist in dieser Laufzeitumgebung noch nicht verfügbar.",
-                  "05863d2599": "Pull Requests und Commit-Status über die Gitea REST API.",
-                  "52f75876be": "Pull Requests und Commit-Status für erkannte Repositorys",
-                  "0b5242f8a2": "{{value0}} · Pull Requests und Commit-Status",
-                  "40f678df73": "Die Zugangsdaten für Azure DevOps sind konfiguriert, die Authentifizierung ist jedoch fehlgeschlagen. Token, API-Basis-URL und Repository-Berechtigungen prüfen und Orca anschließend neu starten, falls Umgebungsvariablen geändert wurden.",
-                  "7bd345e3f6": "nur, wenn Orca die API-Basis-URL nicht aus dem Git-Remote ableiten kann.",
-                  "186a6689df": "ORCA_AZURE_DEVOPS_API_BASE_URL",
-                  "b8a10b07c1": ". Zu setzen ist",
-                  "fbfd237f5e": "ORCA_AZURE_DEVOPS_ACCESS_TOKEN",
-                  "087feb92f1": ", oder",
-                  "48842720d2": "ORCA_AZURE_DEVOPS_TOKEN",
-                  "7bbc9c64f0": "Zu setzen ist",
-                  "f3f47dc7de": "Der Status von Azure DevOps ist in dieser Laufzeitumgebung noch nicht verfügbar.",
-                  "0eb50d5593": "Pull Requests und Build-Status über Token für die Azure DevOps REST API.",
-                  "54636c65d4": "Pull Requests und Build-Status für erkannte Azure Repos",
-                  "ea204f5e03": "{{value0}} · Pull Requests und Build-Status",
-                  "6154b02093": "Die Bitbucket-Zugangsdaten sind konfiguriert, die Authentifizierung ist jedoch fehlgeschlagen. Token und Repository-Berechtigungen prüfen und Orca anschließend neu starten, falls Umgebungsvariablen geändert wurden.",
-                  "24ac1c69dc": "Der Bitbucket-Status ist in dieser Laufzeitumgebung noch nicht verfügbar.",
-                  "0fa5629dad": "Pull Requests und Build-Status",
-                  "statusConnected": "Verbunden",
-                  "statusUnavailable": "Nicht verfügbar",
-                  "statusNotConfigured": "Nicht konfiguriert",
-                  "statusAuthFailed": "Authentifizierung fehlgeschlagen",
-                  "statusConfigured": "Konfiguriert",
-                  "statusOptionalSetup": "Optionale Einrichtung"
-                }
               }
             }
           }
@@ -11380,13 +10768,6 @@
           "notificationPlayground": "Testbereich für Benachrichtigungen",
           "notificationPlaygroundDescription": "Auslöser nur für die Entwicklung, um das Meldungslayout, Aktionen zur Fehlerbehebung und den Zeilenumbruch langer Texte zu prüfen.",
           "devOnly": "Nur für die Entwicklung",
-          "orcaCloud": "Orca Cloud",
-          "orcaCloudDescription": "Vorschau der Anmeldung beim eigenen Cloud-Dienst nur für die Entwicklung. In der Produktionsversion ausgeblendet; in der Entwicklung erscheint sie auch in der Kontoauswahl der Seitenleiste, sobald ORCA_CLOUD_API_URL und ORCA_CLOUD_CLIENT_ID gesetzt sind.",
-          "orcaCloudStatus": "Status",
-          "orcaCloudSignOut": "Abmelden",
-          "orcaCloudConnect": "Profil verbinden",
-          "orcaCloudRefresh": "Status aktualisieren",
-          "orcaCloudNotConfigured": "ORCA_CLOUD_API_URL und ORCA_CLOUD_CLIENT_ID setzen, um die Anmeldung bei Orca Cloud in dieser Entwicklungsversion als Vorschau zu testen.",
           "deleteAnywayClicked": "„Trotzdem löschen“ angeklickt"
         },
         "SourceControlActionRepoOverrideNote": {
@@ -11697,72 +11078,6 @@
           "title": "macOS-Berechtigungen erreichen die Terminals nicht",
           "63b8513f1e": "„Sitzungen verwalten“ öffnen"
         },
-        "artifacts": {
-          "signIn": "Bei Orca anmelden",
-          "title": "Artefakte",
-          "description": "HTML- und Markdown-Dateien mit dem Team teilen und ihre öffentlichen Links verwalten.",
-          "howToTitle": "Artefakte verwenden",
-          "howToDescription": "HTML- oder Markdown-Dateien als öffentliche Links veröffentlichen und mit dem Team teilen.",
-          "shareStepTitle": "Datei zum Teilen auswählen",
-          "shareStepDescription": "Eine HTML- oder Markdown-Datei öffnen und „Als Artefakt teilen“ auswählen oder einen Agenten bitten, sie zu teilen.",
-          "linkStepTitle": "Öffentlichen Link kopieren",
-          "linkStepDescription": "Nach der Veröffentlichung den Link kopieren und an das Team senden.",
-          "manageStepTitle": "In Orca verwalten",
-          "manageStepDescription": "„Artefakte“ in der Seitenleiste öffnen, um Links in der Vorschau anzuzeigen oder zu entfernen.",
-          "showButtonDescription": "Die Verknüpfung zu Artefakten in der Seitenleiste anzeigen.",
-          "openArtifactsDescriptionV2": "Über das Konto geteilte Links in der Vorschau anzeigen, kopieren und verwalten.",
-          "signInTitle": "Zum Teilen von Artefakten anmelden",
-          "signInDescription": "Mit dem Orca-Konto Artefakte hochladen und ihre öffentlichen Links verwalten.",
-          "signInAgain": "Erneut anmelden",
-          "enableStepTitle": "Teilen von Artefakten aktivieren",
-          "enableStepWebDescription": "In der Orca-Desktop-App auf dem Host-Gerät „Einstellungen → Artefakte“ öffnen und die Veröffentlichung aktivieren.",
-          "enableStepDescription": "Oben „Veröffentlichung öffentlicher Artefakt-Links erlauben“ aktivieren.",
-          "allowPublishing": "Veröffentlichung öffentlicher Artefakt-Links erlauben",
-          "allowPublishingWebDescription": "Nur in der Desktop-App verfügbar. Auf dem Host-Gerät „Einstellungen → Artefakte“ öffnen, um diese Einstellung zu ändern.",
-          "allowPublishingDescription": "HTML- und Markdown-Dateien als Links veröffentlichen, die alle mit der URL öffnen können. Bestehende Links bleiben erhalten, bis sie unter „Artefakte“ gelöscht werden.",
-          "howToDescriptionDisabled": "Oben das Teilen von Artefakten aktivieren, um HTML- oder Markdown-Dateien als öffentliche Links zu veröffentlichen.",
-          "allowPublishingSearchDescription": "Orca erlauben, HTML- und Markdown-Dateien als öffentliche Links zu veröffentlichen.",
-          "keywordArtifacts": "Artefakte",
-          "keywordShare": "teilen",
-          "keywordPublish": "veröffentlichen",
-          "keywordPublic": "öffentlich",
-          "keywordPermission": "Berechtigung",
-          "keywordHtml": "HTML",
-          "keywordMarkdown": "Markdown",
-          "keywordUpload": "hochladen",
-          "09f41ce46c": "Artefakte-Schaltfläche anzeigen",
-          "7b2b114099": "Artefakte öffnen"
-        },
-        "orcaAccount": {
-          "connected": "Verbunden",
-          "reconnectRequired": "Die Sitzung ist abgelaufen. Erneut anmelden, um Cloud-Funktionen zu nutzen.",
-          "unavailable": "Die Orca-Anmeldung ist in diesem Build nicht verfügbar.",
-          "signedOut": "Melde dich mit deinem Orca-Konto an, um Artefakte und Skills zu teilen.",
-          "checking": "Kontostatus wird geprüft…",
-          "account": "Orca-Konto",
-          "signOut": "Abmelden",
-          "signInAgain": "Erneut anmelden",
-          "signIn": "Bei Orca anmelden",
-          "title": "Orca-Konto",
-          "description": "Arbeit teilen und von einem anderen Orca-Client eine Verbindung zu diesem Computer herstellen.",
-          "searchDescription": "Beim Konto zum Teilen von Artefakten und Skills anmelden oder abmelden.",
-          "managed": "Das Team verwaltet einige Orca-Einstellungen.",
-          "deviceReportNamedViewers": "Inhaber und Administratoren von {{teams}} können Berichte dieses Geräts einsehen.",
-          "deviceReportViewers": "Team-Inhaber und -Administratoren können Berichte dieses Geräts einsehen.",
-          "reportingDetails": "Details zur Gerätemeldung",
-          "reportingDisclosure": "Die Geräteansicht zeigt Orca-Version, Update-Kanal, Gerätename, Plattform, Update-Status, und den Zeitpunkt der letzten Meldung des Geräts.",
-          "benefitsTitle": "Im Konto enthalten",
-          "artifactsTitle": "Teilen von Artefakten",
-          "artifactsDescription": "HTML- und Markdown-Dateien veröffentlichen und alle geteilten Links in Orca verwalten.",
-          "skillsTitle": "Teilen von Skills",
-          "skillsDescription": "Einen Skill oder eine ganze Sammlung über einen nicht gelisteten Link teilen und auf allen verwendeten Computern installieren.",
-          "keywordAccount": "Konto",
-          "keywordLogin": "Anmeldung",
-          "keywordLogout": "Abmeldung",
-          "keywordSignIn": "anmelden",
-          "keywordSignOut": "abmelden",
-          "keywordCloud": "Cloud"
-        },
         "automations": {
           "showButtonDescription": "Die Verknüpfung zu Automatisierungen in der Seitenleiste anzeigen.",
           "howItWorksTitle": "So funktionieren Automatisierungen",
@@ -11805,96 +11120,6 @@
           "notEnforced": "Gespeichert, wird aber von dieser Laufzeitumgebung nicht angewendet (Host mit unterschiedlichen Versionen).",
           "refreshAccounts": "GitHub-Konten aktualisieren",
           "b3249d1abc": "GitHub-Konto"
-        },
-        "shareSkills": {
-          "description": "Skills über einen nicht gelisteten Link teilen. Alle, die den Link haben, können sie installieren.",
-          "allowAgentPublishing": "Agenten und der Orca-CLI erlauben, Skill-Links zu veröffentlichen",
-          "allowAgentPublishingDescription": "Befehlen erlauben, ausdrücklich benannte installierte Skills zu veröffentlichen. Skill-Ordner können Skripte, Konfigurationen oder Geheimnisse enthalten, daher ist dies standardmäßig deaktiviert.",
-          "allowAgentPublishingWebDescription": "Nur in der Desktop-App verfügbar. Auf dem Host-Gerät „Einstellungen → Skills teilen“ öffnen, um diese Einstellung zu ändern.",
-          "selectTitle": "Einen oder mehrere Skills auswählen",
-          "selectDescription": "„Skills“ öffnen, „Skills teilen“ wählen und die Skills auswählen, die in einem Paket über einen Link geteilt werden sollen.",
-          "reviewTitle": "Prüfen und veröffentlichen",
-          "reviewDescription": "Enthaltene Dateien, Skripte und ausführbare Programme vor dem Hochladen des unveränderlichen Pakets prüfen.",
-          "copyTitle": "Nicht gelisteten Link kopieren",
-          "copyDescription": "Alle, die den Link haben, können ohne Anmeldung alle oder ausgewählte Skills prüfen und installieren.",
-          "manageTitle": "Links verwalten oder widerrufen",
-          "manageDescription": "Ein Widerruf verhindert künftige Zugriffe. Bereits auf einem anderen Computer installierte Skills bleiben dort erhalten.",
-          "linkTitle": "Nicht gelistete Skill-Links",
-          "linkDescription": "Geteilte Pakete sind in Orca weder durchsuchbar noch gelistet. Der Link dient als Zugangsschlüssel und sollte daher nur an vertrauenswürdige Personen weitergegeben werden.",
-          "signInTitle": "Zum Teilen von Skills anmelden",
-          "signInWebDescription": "Veröffentlichung und Link-Verwaltung sind in der Orca-Desktop-App verfügbar.",
-          "signInDescription": "Mit dem Orca-Konto Pakete veröffentlichen und ihre Links verwalten. Empfänger benötigen kein Konto.",
-          "signInAgain": "Erneut anmelden",
-          "signIn": "Bei Orca anmelden",
-          "howToTitle": "Skills teilen",
-          "howToDescription": "Einen Skill oder ein Paket, etwa eine Sammlung von 30 Skills, über einen Link veröffentlichen.",
-          "openSkillsDescription": "Ein Paket veröffentlichen, über einen Link installieren oder installierte und geteilte Skills verwalten.",
-          "searchDescription": "Skills über einen nicht gelisteten Link teilen. Alle, die den Link haben, können sie installieren.",
-          "linksReconnect": "Erneut anmelden, um geteilte Links zu verwalten.",
-          "linksUnavailable": "Geteilte Links sind derzeit nicht verfügbar.",
-          "linkCopied": "Freigabelink kopiert",
-          "linkRevoked": "Link widerrufen",
-          "revokeFailed": "Orca konnte diesen Link nicht widerrufen.",
-          "activeLinks": "Aktive Freigabelinks",
-          "activeLinksDescription": "Nur Personen mit dem Link können ihn öffnen. Die Freigabe eines Links aufheben, um künftiges Einsehen und Installieren zu verhindern.",
-          "noActiveLinks": "Keine aktiven Links. Unter „Skills“ ein Skill-Paket veröffentlichen, um einen Link zu erstellen.",
-          "copyLink": "Link kopieren",
-          "confirmUnshare": "Aufheben der Freigabe bestätigen",
-          "unshare": "Freigabe aufheben",
-          "showButton": "Skills-Schaltfläche anzeigen",
-          "showButtonDescription": "Die Verknüpfung zu Skills in der Seitenleiste anzeigen.",
-          "keywordSkills": "Skills",
-          "keywordShare": "teilen",
-          "keywordBundle": "Paket",
-          "keywordLink": "Link",
-          "keywordUnlisted": "nicht gelistet",
-          "keywordRevoke": "widerrufen",
-          "ca754fefa1": "Skills teilen",
-          "57e360b791": "Unter „Skills“ verwalten",
-          "c07ba8ab0b": "Skills öffnen"
-        },
-        "bitbucket": {
-          "credentials": {
-            "dialog": {
-              "title": "Bitbucket verbinden",
-              "authModeLabel": "Bitbucket-Authentifizierungsmethode",
-              "modeBasic": "E-Mail & API-Token",
-              "modeToken": "Zugriffstoken",
-              "accessToken": "Zugriffstoken",
-              "apiToken": "API-Token",
-              "scopeUser": "Kontonamen anzeigen",
-              "scopeRepository": "Build-Status lesen",
-              "scopeReadPullRequest": "Pull Requests lesen",
-              "scopeWritePullRequest": "Pull Requests erstellen",
-              "scopesWriteNote": "Für reinen Lesezugriff den Schreibbereich weglassen. Schreiben umfasst kein Lesen; jeden Bereich einzeln auswählen.",
-              "cancel": "Abbrechen",
-              "connect": "Verbinden",
-              "accessTokenPlaceholder": "Zugriffstoken für Repository, Projekt oder Arbeitsbereich",
-              "apiTokenPlaceholder": "Atlassian-API-Token",
-              "baseUrlPlaceholder": "https://api.bitbucket.org/2.0",
-              "connectFailed": "Verbindung fehlgeschlagen",
-              "emailPlaceholder": "you@example.com"
-            }
-          },
-          "integration": {
-            "card": {
-              "description": "Pull Requests und Build-Status für Bitbucket Cloud.",
-              "edit": "Zugangsdaten bearbeiten",
-              "connect": "Verbinden",
-              "accountUnknown": "Bitbucket Cloud",
-              "authModeToken": "Zugriffstoken",
-              "authModeBasic": "E-Mail & API-Token",
-              "disconnect": "Bitbucket-Verbindung trennen",
-              "envManaged": "Über Umgebungsvariablen konfiguriert. Die ORCA_BITBUCKET_*-Variablen entfernen, um diese Zugangsdaten in Orca zu verwalten.",
-              "storedAuthFailed": "Die Authentifizierung mit den gespeicherten Bitbucket-Zugangsdaten ist fehlgeschlagen. Die Zugangsdaten bearbeiten oder prüfen, ob der Token weiterhin Zugriff auf Pull Requests hat.",
-              "storedCredential": "In Orca auf diesem Computer gespeichert. ORCA_BITBUCKET_*-Umgebungsvariablen haben Vorrang, wenn sie gesetzt sind.",
-              "notConfigured": "Ein Bitbucket-Cloud-Konto mit einem Atlassian-API-Token oder einem Zugriffstoken verbinden. ORCA_BITBUCKET_*-Umgebungsvariablen funktionieren ebenfalls und haben Vorrang.",
-              "disconnectFailed": "Die gespeicherten Bitbucket-Zugangsdaten konnten nicht entfernt werden.",
-              "statusLoadFailed": "Es konnte nicht geprüft werden, ob Bitbucket-Zugangsdaten gespeichert sind.",
-              "replaceCredentials": "Zugangsdaten verwalten",
-              "credentialName": "Bitbucket-Zugangsdaten"
-            }
-          }
         },
         "GlobalWorktreeVisibilitySourcesSetting": {
           "saveFailed": "Die Sichtbarkeitsvorgaben konnten nicht gespeichert werden.",
@@ -12555,8 +11780,6 @@
             "7e4b2a19c0": "Der GitHub-PR zum Antworten konnte nicht ermittelt werden.",
             "430f1a62d4": "Der ausgewählte Thread auf der Plattform konnte nicht als erledigt markiert werden.",
             "updateReactionFailed": "Die Reaktion konnte nicht aktualisiert werden.",
-            "gitlabMoreActions": "Weitere MR-Aktionen",
-            "gitlabLinkAnother": "Weiteren MR verknüpfen",
             "reviewUpdatedAt": "{{review}} aktualisiert {{time}}"
           },
           "CreateHostedReviewComposer": {
@@ -13176,7 +12399,6 @@
                 "baseCommitLabel": "Basis-Commit:",
                 "failingChecks_one": "{{count}} fehlgeschlagener Check",
                 "failingChecks_other": "{{count}} fehlgeschlagene Checks",
-                "pipelineFailed": "{{name}} fehlgeschlagen",
                 "pendingChecks_one": "{{count}} Check ausstehend",
                 "pendingChecks_other": "{{count}} Checks ausstehend",
                 "unresolvedChecks_one": "{{count}} Check ungeklärt",
@@ -13349,44 +12571,6 @@
                 "finished": "Abgeschlossen {{time}}",
                 "notLatestCommitDetail": "Auf Commit {{sha}} ausgeführt, nicht auf dem neuesten Commit",
                 "notLatestCommit": "Früherer Commit"
-              }
-            }
-          },
-          "gitlab": {
-            "mr": {
-              "merge": {
-                "state": {
-                  "04a3015a12": "Merge möglich",
-                  "53c6d3b7e9": "Laut GitLab kann dieser MR gemergt werden, aber die Pipeline läuft noch",
-                  "65c847ad1e": "Checks ausstehend",
-                  "b41fbc180c": "Laut GitLab kann dieser MR gemergt werden, aber einige Pipeline-Jobs sind fehlgeschlagen",
-                  "49ac4fec10": "Checks fehlgeschlagen",
-                  "22b7e50621": "GitLab meldet Merge-Konflikte",
-                  "96b05e374c": "Konflikte",
-                  "d63bb6f76e": "Dieser Merge Request ist noch ein Entwurf",
-                  "b2715092c6": "Entwurf",
-                  "2388413f28": "Dieser Merge Request ist geschlossen",
-                  "88d044c42f": "Geschlossen",
-                  "ee482a2bad": "Dieser Merge Request wurde bereits gemergt",
-                  "fae95ae20d": "Gemergt",
-                  "5105b0e584": "Genehmigung erforderlich",
-                  "46dc85711b": "GitLab verlangt eine Genehmigung, bevor dieser MR gemergt werden kann",
-                  "893a999c8c": "Änderungen angefordert",
-                  "c65408a99d": "Ein Prüfer hat Änderungen an diesem Merge Request angefordert",
-                  "01ab632a21": "Ungelöste Diskussionen",
-                  "4191fdfcec": "GitLab verlangt, dass ungelöste Diskussionen vor dem Merge gelöst werden",
-                  "bf628700f6": "Checks müssen erfolgreich sein",
-                  "37d8637c70": "GitLab verlangt eine erfolgreiche Pipeline, bevor dieser MR gemergt werden kann",
-                  "049ea91a82": "Die Pipeline läuft noch",
-                  "382c70faeb": "Im Rückstand",
-                  "2c61100b3a": "Branch vor dem Mergen aktualisieren",
-                  "195917574e": "Wird geprüft",
-                  "ff6db2db63": "GitLab ermittelt noch den Status dieses Merge Requests",
-                  "4ecc0d90ee": "Blockiert",
-                  "a0f3de7023": "Laut GitLab ist dieser Merge Request blockiert",
-                  "804ecf93e8": "GitLab hat noch keinen endgültigen Merge-Status gemeldet",
-                  "a5c049afe4": "Laut GitLab kann dieser MR gemergt werden"
-                }
               }
             }
           },
@@ -14139,15 +13323,6 @@
           "forkOf": "Fork von {{repo}}"
         }
       },
-      "pet": {
-        "pet": {
-          "models": {
-            "7433516faf": "Gremlin",
-            "a84d5677ff": "OpenCode",
-            "2528586aa7": "Claudino"
-          }
-        }
-      },
       "onboarding": {
         "AgentStep": {
           "e6a369bd04": "Beliebte Agenten",
@@ -14162,7 +13337,7 @@
           "agentNotOnPath": "<agent>{{agent}}</agent> ist noch nicht im PATH. Orca legt ihn als Standard fest; die Installation ist jederzeit möglich."
         },
         "IntegrationsStep": {
-          "277f30eb34": "Linear, GitLab, Bitbucket, Azure DevOps, Gitea und Jira sind unter Einstellungen > Integrationen zu finden.",
+          "277f30eb34": "Linear ist unter Einstellungen > Integrationen verfügbar.",
           "3a3e360289": "Weitere Aufgabenquellen",
           "80e3ce0bc9": "Erneut prüfen",
           "04ef416712": "Linear-Zugriff hinzufügen",
@@ -14320,42 +13495,20 @@
             "2c69728c2a": "Link im Browser öffnen",
             "6f07a18604": "Name",
             "2e4c7c95fe": "Branch",
-            "2cfc6be192": "GitLab",
             "7a47af0565": "Linear",
             "0a180280bd": "GitHub",
             "b3c60c2b7c": "Intelligent",
-            "26824f60dd": "Alle",
-            "6fad211c66": "Geschlossen",
-            "2319d87718": "Gemergt",
-            "622864b52a": "Offen",
             "fda67f0b61": "aktuelles Projekt",
             "3e8bb1176a": "Zum Suchen von Issues Linear in den Einstellungen verbinden.",
             "switchTaskSourceTitle": "Aufgabenquelle wechseln?",
             "currentTaskSource": "aktuelle Aufgabenquelle",
-            "placeholderNameOrLinearUrl": "Namen, Linear-URL oder Jira-URL eingeben",
+            "placeholderNameOrLinearUrl": "Namen oder Linear-URL eingeben",
             "placeholderWorkspaceName": "Namen für den Arbeitsbereich eingeben",
-            "placeholderSmartWithBranchGitLabLinear": "Namen, #1234, Branch oder URL von GitHub/GitLab, Linear oder Jira eingeben",
-            "placeholderSmartGitLabLinear": "Namen, #1234 oder URL von GitHub/GitLab, Linear oder Jira eingeben",
-            "placeholderSmartWithBranchGitLab": "Namen, #1234, Branch oder URL von GitHub, GitLab oder Jira eingeben",
-            "placeholderSmartGitLab": "Name, #1234 oder GitHub-, GitLab- oder Jira-URL eingeben",
             "unavailable": "Nicht verfügbar",
             "searchGitHub": "GitHub-PRs und -Issues suchen",
-            "searchGitLab": "GitLab-MRs und -Issues suchen",
             "searchBranches": "Branches suchen",
             "searchLinear": "Linear-Issues suchen",
             "workspaceName": "Name des Arbeitsbereichs",
-            "loadingJira": "Jira-Issue wird geladen…",
-            "jiraDisconnected": "Jira in den Einstellungen verbinden, um dieses Issue zu verknüpfen",
-            "jiraSiteNotConnected": "Diese Jira-Website ist nicht verbunden",
-            "jiraRuntimeUpdate": "Entfernte Laufzeitumgebung aktualisieren, um Jira zu verknüpfen",
-            "jiraReadFailed": "Dieses Jira-Issue konnte nicht geladen werden",
-            "chooseJiraAccount": "Jira-Konto auswählen",
-            "jiraLoaded": "Jira-Issue geladen",
-            "openSettings": "Einstellungen",
-            "retryJira": "Erneut versuchen",
-            "searchJira": "Jira-Issues suchen oder eine Issue-URL einfügen",
-            "jiraMode": "Jira",
-            "jiraSelectBindFailed": "Dieses Jira-Issue konnte nicht verknüpft werden. Die passende Website auswählen oder Jira erneut verbinden und dann erneut versuchen.",
             "emoji": "Emoji",
             "loadingLinearIssue": "Linear-Issue wird geladen…",
             "linearLoginUnreadableTitle": "Linear erneut verbinden",
@@ -14365,7 +13518,11 @@
             "crossRepoDifferentTaskSource": "Die GitHub-URL verweist auf {{repo}} und damit auf eine andere als die ausgewählte Aufgabenquelle.",
             "crossRepoDifferentProject": "Die GitHub-URL verweist auf {{repo}} und damit auf ein anderes als das ausgewählte Projekt.",
             "useAsWorkspaceName": "<name>„{{name}}“</name> als Namen für den Arbeitsbereich verwenden",
-            "createNewBranchNamed": "Neuen Branch <name>{{name}}</name> erstellen"
+            "createNewBranchNamed": "Neuen Branch <name>{{name}}</name> erstellen",
+            "placeholderSmartGitHub": "Namen, #1234 oder GitHub-URL eingeben",
+            "placeholderSmartGitHubLinear": "Namen, #1234, GitHub oder Linear-URL eingeben",
+            "placeholderSmartWithBranchGitHub": "Namen, #1234, Branch oder GitHub-URL eingeben",
+            "placeholderSmartWithBranchGitHubLinear": "Namen, #1234, Branch, GitHub oder Linear-URL eingeben"
           },
           "ProjectCombobox": {
             "empty": "Keine Projekte entsprechen der Suche.",
@@ -14384,26 +13541,6 @@
             "recentHeading": "Zuletzt verwendet",
             "projectsHeading": "Projekte",
             "foldersHeading": "Ordner"
-          }
-        }
-      },
-      "gitlab": {
-        "gitlab": {
-          "rate": {
-            "limit": {
-              "display": {
-                "ebc0e8ecf1": "GitLab-API-Kontingent wird geladen…",
-                "a2d3d1fdde": "Das GitLab-API-Kontingent ist nicht verfügbar.",
-                "a2f68645ac": "GitLab-API-Kontingent aktualisieren",
-                "2f9c16d6c3": "Orca nutzt REST über die GitLab-CLI.",
-                "14e144f7a7": "GitLab-API-Kontingent",
-                "0a891e8935": "REST-API",
-                "953f7c6062": "Dieser GitLab-Host hat keine Header zum Ratenlimit zurückgegeben.",
-                "budget_scope_prefix": "Geltungsbereich des Kontingents",
-                "resetUnknown": "unbekannt",
-                "remainingOfLimit": "{{remaining}} von {{limit}} übrig, Zurücksetzung in {{reset}}"
-              }
-            }
           }
         }
       },
@@ -14777,7 +13914,7 @@
             "task_step_title": "Agenten für Aufgaben direkt in Orca starten",
             "reviewConnectedSummary": "<provider>{{provider}}</provider> für den Review-Status verbunden",
             "tasksConnectedSummary": "<sources/> für Aufgaben verbunden",
-            "codeHostTasksSummary": "Issues von <provider>{{provider}}</provider> als Aufgaben verfügbar · Linear oder Jira hinzufügen, falls das Team dort seine Arbeit plant"
+            "githubTasksSummary": "Issues von <provider>{{provider}}</provider> stehen als Aufgaben zur Verfügung · füge Linear hinzu, wenn dein Team dort plant"
           },
           "connect": {
             "integration": {
@@ -15061,10 +14198,6 @@
           "expand": "Bild vergrößert anzeigen"
         },
         "IpynbViewer": {
-          "859bf9fc21": "Zelle ausführen",
-          "7f0d7077c6": "Abbrechen",
-          "10ed04a685": "Notebook-Zellen führen Python-Code lokal auf diesem Computer aus. Dabei dient der Notebook-Ordner als Arbeitsverzeichnis. Nur Zellen aus vertrauenswürdigen Dateien ausführen.",
-          "9e06ae5d36": "Notebook-Code ausführen?",
           "d6f37a640b": "Leeres Notebook",
           "15ec40a735": "Notebook speichern",
           "c1601b23b2": "Notebook konnte nicht dargestellt werden",
@@ -15081,47 +14214,7 @@
           "7005960d73": "Code",
           "8dbe39a152": "Weitere Zellaktionen",
           "fa8fd99cf1": "Zelltyp",
-          "kernelStarting": "Wird gestartet…",
-          "kernelInstalling": "ipykernel wird installiert…",
-          "kernelDead": "Kernel abgestürzt",
-          "selectKernel": "Kernel auswählen",
-          "notPython": "Diese Datei ist kein Python-Interpreter.",
-          "interrupt": "Unterbrechen",
-          "restart": "Kernel neu starten",
-          "runAll": "Alle ausführen",
           "clearAll": "Alle Ausgaben löschen",
-          "notResponding": "Reagiert nicht. Kernel neu starten",
-          "findingPython": "Python-Umgebungen werden gesucht…",
-          "recommended": "Empfohlen",
-          "pythonOnPath": "Python in PATH",
-          "browsePython": "Nach Python suchen…",
-          "missingIpykernelTitle": "ipykernel installieren?",
-          "missingIpykernel": "Zum Ausführen von Zellen mit '{{env}}' wird das Paket ipykernel benötigt.",
-          "copyCommand": "Befehl kopieren",
-          "commandCopied": "Befehl kopiert",
-          "install": "Installieren",
-          "useAnotherPython": "Anderes Python verwenden…",
-          "venvDescription": "Orca erstellt in {{folder}} eine .venv auf Basis von '{{env}}', installiert ipykernel darin und führt dieses Notebook dort aus.",
-          "installingTitle": "ipykernel wird installiert…",
-          "installingDescription": "ipykernel wird mit pip in '{{env}}' installiert. Dies kann eine Minute dauern.",
-          "creatingVenvTitle": "Virtuelle Umgebung wird erstellt…",
-          "creatingVenvDescription": ".venv wird in {{folder}} erstellt und ipykernel darin installiert. Dies kann eine Minute dauern.",
-          "createVenvTitle": "Virtuelle Umgebung erstellen?",
-          "setupFailed": "Das hat nicht funktioniert. Ausgabe von Python:",
-          "installingButton": "Wird installiert…",
-          "creatingButton": "Wird erstellt…",
-          "createVenv": ".venv erstellen",
-          "tryAgain": "Erneut versuchen",
-          "kernelCreatingVenv": ".venv wird erstellt…",
-          "createVenvItem": "Virtuelle Umgebung erstellen…",
-          "trustFirst": "Zuerst eine Zelle ausführen, um dieses Notebook als vertrauenswürdig einzustufen",
-          "kernelStartFailed": "Der Kernel konnte nicht gestartet werden.",
-          "noPython": "Python wurde auf diesem Computer nicht gefunden. Python von [python.org](https://www.python.org/downloads/) installieren und die Zelle dann erneut ausführen.",
-          "kernelDied": "Der Kernel ist abgestürzt.",
-          "outputTruncated": "Ausgabe gekürzt: Orca hat den Anfang der Ausgabe dieser Zelle behalten und den Rest verworfen. Um alles zu behalten, schreibe sie stattdessen in eine Datei.",
-          "localOnly": "Notebook-Zellen können nur für Dateien auf diesem Computer ausgeführt werden.",
-          "pythonOnly": "In Orca können nur Python-Notebooks ausgeführt werden.",
-          "ownerUnresolved": "Orca kann noch nicht feststellen, auf welchem Computer sich dieses Notebook befindet. Daher können seine Zellen nicht ausgeführt werden.",
           "invalidNotebook": "Ungültiges Notebook",
           "cellCount_one": "{{count}} Zelle",
           "cellCount_other": "{{count}} Zellen"
@@ -15518,7 +14611,7 @@
                   "ai": {
                     "1a8c4e2b90": "Vor dem Start einer KI-Aktion einen Arbeitsbereich auswählen.",
                     "4f2d9a8c17": "Vor dem Start einer KI-Aktion ein Repository auswählen.",
-                    "7c3e1b5d42": "Vor dem Start einer KI-Korrektur einen PR oder MR öffnen.",
+                    "7c3e1b5d42": "Vor dem Start einer KI-Korrektur einen PR öffnen.",
                     "9b2f6d4a81": "Dieser Check ist nicht fehlgeschlagen.",
                     "2ef90c9819": "Ein KI-Agent für diesen Check wurde gestartet."
                   }
@@ -16923,41 +16016,6 @@
           }
         }
       },
-      "jira": {
-        "connect": {
-          "dialog": {
-            "63ce735809": "Verbinden",
-            "4a2ab52781": "Wird überprüft…",
-            "79e7aaed39": "Abbrechen",
-            "7b3967c12f": "Atlassian-API-Token",
-            "3d81bf3ab3": "API-Token",
-            "e91b9a4073": "you@example.com",
-            "2849ddb295": "Atlassian-E-Mail-Adresse",
-            "70fcd360c4": "https://example.atlassian.net",
-            "e176f9d0c5": "Website-URL für Jira Cloud",
-            "d785c42b8b": "Zum Durchsuchen von Issues eine Website-URL für Jira Cloud, eine Atlassian-E-Mail-Adresse und einen API-Token verwenden.",
-            "8388bdea2b": "Jira-Website verbinden",
-            "2e2b69e48e": "Zum Durchsuchen von Issues die Basis-URL einer selbst gehosteten Jira-Instanz und einen persönlichen Zugriffstoken verwenden.",
-            "b67e919bd5": "Typ der Jira-Instanz",
-            "17787d6e4b": "Atlassian Cloud",
-            "bc7a831773": "Selbst gehostet",
-            "3489e186d6": "Website-URL für Jira",
-            "cbc27fa599": "https://jira.example.com",
-            "730d973bae": "Persönlicher Zugriffstoken",
-            "8b9c7b9e7b": "Persönlicher Jira-Zugriffstoken",
-            "ccfb086d3e": "Im Jira-Profil unter Personal Access Tokens einen persönlichen Zugriffstoken erstellen.",
-            "1d947a07ab": "Zum Durchsuchen von Issues die Basis-URL einer selbst gehosteten Jira-Instanz, einen Benutzernamen und ein Passwort verwenden.",
-            "f49708c369": "Jira-Authentifizierungsmethode",
-            "84a810dd0e": "Benutzername und Passwort",
-            "8d1223fa5c": "Benutzername",
-            "be9eba0a1b": "Benutzername",
-            "70035652d7": "Passwort",
-            "c50abbf340": "Passwort des Jira-Kontos",
-            "d8737db691": "Benutzernamen und Passwort des Kontos für Jira Server oder Data Center verwenden.",
-            "createTokenInSettings": "In den <link>Atlassian-Kontoeinstellungen</link> einen Token erstellen."
-          }
-        }
-      },
       "rightSidebar": {
         "FolderWorkspaceWorktreesPanel": {
           "unavailable": "Arbeitsbereiche werden nur für Ordnerarbeitsbereiche angezeigt.",
@@ -17050,36 +16108,13 @@
               "hostCount_other": "{{count}} Hosts"
             }
           }
-        },
-        "page": {
-          "hooks": {
-            "use": {
-              "task": {
-                "page": {
-                  "jira": {
-                    "create": {
-                      "dialog": {
-                        "jiraRequiredFieldsLoadFailed": "Die Jira-Pflichtfelder konnten nicht geladen werden."
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
         }
       },
       "taskPageEmptyState": {
         "noProjectSourcesTitle": "Keine Projektquellen ausgewählt",
         "noProjectSourcesDescription": "Mindestens eine Projektquelle auswählen, damit Orca weiß, von welchem Host/Konto Aufgaben abgerufen werden sollen.",
         "noMatchingGitHubWorkTitle": "Keine passenden GitHub-Aufgaben",
-        "changeQueryDescription": "Die Abfrage ändern oder leeren.",
-        "noGitLabIssuesTitle": "Keine GitLab-Issues",
-        "noGitLabIssuesDescription": "Keine GitLab-Issues entsprechen diesem Filter.",
-        "noGitLabMrsTitle": "Keine GitLab-Merge-Requests",
-        "noGitLabMrsDescription": "Keine GitLab-MRs entsprechen diesem Filter.",
-        "noGitLabWorkTitle": "Keine GitLab-Aufgaben",
-        "noGitLabWorkDescription": "Keine GitLab-Aufgaben entsprechen diesem Filter."
+        "changeQueryDescription": "Die Abfrage ändern oder leeren."
       },
       "taskSourceContextSummary": {
         "sourceUnavailable": "{{value0}}-Quelle nicht verfügbar: {{value1}}",
@@ -17117,37 +16152,9 @@
       "ShortcutKeyCombo": {
         "07eb4985a1": "{{value0}} zweimal drücken"
       },
-      "star": {
-        "nag": {
-          "StarNagToastHost": {
-            "starredThanks": "Stern vergeben — vielen Dank!",
-            "githubOpened": "GitHub geöffnet",
-            "opening": "Wird geöffnet…",
-            "starring": "Stern wird vergeben…",
-            "openGithub": "GitHub öffnen",
-            "starOnGithub": "Stern auf GitHub vergeben",
-            "onboardingCompleted": "Einführung abgeschlossen!",
-            "body": "Wenn dir Orca bisher gefällt, hilft ein Stern auf GitHub anderen Entwicklern, die App zu entdecken.",
-            "dismiss": "Ausblenden",
-            "later": "Später"
-          }
-        }
-      },
       "nativeChat": {
         "contextMenu": {
           "copy": "Kopieren"
-        }
-      },
-      "orca": {
-        "profiles": {
-          "signout": {
-            "confirm": {
-              "title": "Von Orca abmelden?",
-              "description": "Beim Abmelden wird das Teilen von Artefakten und Skills bis zur erneuten Anmeldung pausiert.",
-              "cancel": "Abbrechen",
-              "action": "Abmelden"
-            }
-          }
         }
       },
       "linear-issue-attribute-filter-dropdowns": {
@@ -17255,118 +16262,6 @@
         "streamRestartFailed": "Der Stream des entfernten Browsers konnte nicht neu gestartet werden.",
         "streamCapabilityUnsupported": "Die ausgewählte Laufzeitumgebung unterstützt kein Streaming entfernter Browser."
       },
-      "artifacts": {
-        "ArtifactsPage": {
-          "signInAgain": "Erneut bei Orca anmelden, um Artefakte zu laden.",
-          "loadFailed": "Artefakte konnten nicht geladen werden.",
-          "deleteDescription": "„{{name}}“ wird unter seinem öffentlichen Link nicht mehr verfügbar sein.",
-          "delete": "Löschen",
-          "deleteFailed": "Das Artefakt konnte nicht gelöscht werden.",
-          "title": "Artefakte",
-          "refresh": "Aktualisieren",
-          "shareSignInHeading": "Zum Teilen von Artefakten anmelden",
-          "shareSignInCopy": "Mit dem Orca-Konto Artefakte hochladen und ihre öffentlichen Links verwalten.",
-          "signIn": "Bei Orca anmelden",
-          "empty": "Keine geteilten Artefakte",
-          "emptyCopy": "Eine HTML- oder Markdown-Datei öffnen und „Als Artefakt teilen“ auswählen oder den Agenten bitten, sie zu teilen.",
-          "deleteArtifact": "Artefakt löschen",
-          "moreAvailable": "Weitere Artefakte verfügbar",
-          "moreAvailableCopy": "Zum Fortfahren die nächste Seite laden.",
-          "loadMoreFailed": "Weitere Artefakte konnten nicht geladen werden.",
-          "publishingOff": "Veröffentlichen ist deaktiviert",
-          "publishingOffCopy": "Auf diesem Gerät können noch keine öffentlichen Artefakt-Links erstellt werden. Das Veröffentlichen unter Einstellungen → Artefakte erlauben. Anschließend eine geöffnete HTML- oder Markdown-Datei teilen oder den Agenten darum bitten.",
-          "openArtifactsSettings": "Artefakteinstellungen",
-          "retry": "Erneut versuchen",
-          "reconnectHeading": "Erneut bei Orca anmelden",
-          "reconnectCopy": "Erneut anmelden, um die über das Konto geteilten Artefakte anzuzeigen und zu verwalten.",
-          "signInAgainAction": "Erneut anmelden",
-          "unconfiguredCopy": "Die Anmeldung mit einem Orca-Konto ist auf diesem Computer noch nicht eingerichtet.",
-          "openAccountSettings": "Kontoeinstellungen öffnen"
-        },
-        "copySuccess": "Artefakt-Link kopiert",
-        "copyFailed": "Artefakt-Link konnte nicht kopiert werden",
-        "copyLink": "Link kopieren",
-        "openInBrowser": "Im Browser öffnen",
-        "preview": "Artefakt-Vorschau",
-        "previewUnavailable": "Vorschau nicht verfügbar",
-        "previewUnavailableDescription": "Dieses Artefakt zum Ansehen im Browser öffnen.",
-        "actions": "Artefakt-Aktionen",
-        "ArtifactActions": {
-          "more": "Weitere Artefakt-Aktionen"
-        },
-        "ArtifactCollection": {
-          "loadMore": "Mehr laden",
-          "noMatches": "Keine Treffer"
-        },
-        "ArtifactDetailHeader": {
-          "publicLink": "Alle mit diesem Link können das Artefakt ansehen",
-          "close": "Schließen"
-        },
-        "updatedAt": "Aktualisiert {{when}}",
-        "updatedRecently": "kürzlich",
-        "expiryUnknown": "Ablaufdatum unbekannt",
-        "expired": "Link abgelaufen",
-        "expires": "Link läuft {{when}} ab",
-        "ArtifactPublishButton": {
-          "a4a49da6af": "Als Artefakt teilen",
-          "confirmTitle": "Als Artefakt teilen",
-          "confirmDescription": "Dadurch wird die aktuelle Datei unter einem Link veröffentlicht, den alle mit der URL aufrufen können.",
-          "accountTitle": "Orca-Konto",
-          "accountDescription": "Anmelden, um diesen Link zu erstellen und zu verwalten.",
-          "signInAgain": "Erneut anmelden",
-          "signIn": "Anmelden",
-          "publishingOffTitle": "Teilen von Artefakten ist deaktiviert",
-          "publishingOffDescription": "Informationen zu öffentlichen Links ansehen und das Teilen in den Einstellungen aktivieren.",
-          "openSettings": "Artefakt-Einstellungen öffnen",
-          "sharing": "Wird geteilt…",
-          "sharePublicLink": "Link erstellen",
-          "publishedDescription": "Alle mit diesem Link können die geteilte Datei ansehen.",
-          "checkingLink": "Vorhandener Link wird gesucht…",
-          "checkFailed": "Es konnte nicht geprüft werden, ob bereits ein Link vorhanden ist.",
-          "tryAgain": "Erneut versuchen"
-        },
-        "artifact-publish-flow": {
-          "9a078a0c65": "Teilen von Artefakten ist nicht verfügbar",
-          "bba20daa6d": "Bei Orca anmelden und erneut versuchen.",
-          "54b1805328": "Artefakt konnte nicht geteilt werden",
-          "430019efd0": "Artefakt geteilt",
-          "2fc727c831": "Artefakt aktualisiert",
-          "fbb5018602": "Diese Datei ist leer.",
-          "6112db5a1c": "Dieses Artefakt ist zu groß zum Teilen.",
-          "e2ed5acd8c": "Orca konnte diese Datei nicht lesen. Die Datei in einem Arbeitsbereich öffnen und erneut versuchen.",
-          "visualUnreadable": "Diese Visualisierung konnte nicht zum Teilen gelesen werden.",
-          "6d475e9b25": "Nur lokale HTML- und Markdown-Dateien können als Artefakte geteilt werden.",
-          "29a406be09": "Artefakte müssen Text enthalten."
-        },
-        "ArtifactPublishedLinkPanel": {
-          "copyLink": "Link kopieren",
-          "openLink": "Link öffnen",
-          "updating": "Wird aktualisiert…",
-          "update": "Geteilte Inhalte aktualisieren"
-        },
-        "ArtifactDetailDrawer": {
-          "description": "Vorschau dieses geteilten Artefakts anzeigen und es verwalten."
-        },
-        "ArtifactListSearchField": {
-          "label": "Artefakte suchen",
-          "placeholder": "Suchen…",
-          "clear": "Suche leeren"
-        },
-        "ArtifactListTableHeader": {
-          "name": "Name",
-          "type": "Typ",
-          "size": "Größe",
-          "updated": "Aktualisiert",
-          "expires": "Läuft ab",
-          "actions": "Aktionen"
-        },
-        "ArtifactsPageSkeleton": {
-          "loading": "Artefakte werden geladen"
-        },
-        "expiredCompact": "Abgelaufen",
-        "typeMarkdown": "Markdown",
-        "typeHtml": "HTML"
-      },
       "BrowserCookieImportMachineNotice": {
         "remoteLabel": "Browser auf {{value0}}",
         "remoteNoteRemoteStorage": "Beim Import werden die Browser auf {{value0}} ausgelesen. Cookies werden auf diesem Computer gespeichert, und auf dessen Bildschirm erscheint möglicherweise eine Berechtigungsabfrage."
@@ -17454,18 +16349,6 @@
         "label": "Verknüpfung von {{value0}} mit dem Arbeitsbereich aufheben",
         "description": "Orca blendet die Details zu {{value0}} {{value1}} für diesen Arbeitsbereich aus. Der {{value0}} und der Branch auf {{value2}} werden nicht geändert."
       },
-      "UnexpectedSignoutCard": {
-        "9f2c1a4b7d": "Die Anmeldung wurde beendet",
-        "3e8f5c2a91": "Ausblenden",
-        "7b4d9e1f2a": "Erneut als {{value0}} anmelden, um wieder Artefakte und Skills zu teilen.",
-        "5a1c8d3e6f": "Erneut anmelden, um wieder Artefakte und Skills zu teilen.",
-        "1f6b2c9d4e": "Wieder verfügbare Funktionen",
-        "8d2e4f7a1b": "Teilen von Artefakten",
-        "2c9a5b6e8d": "HTML- und Markdown-Dateien veröffentlichen und alle geteilten Links in Orca verwalten.",
-        "9a4c6b2d7e": "Teilen von Skills",
-        "3d8e5f1b9c": "Skills über einen nicht gelisteten Link teilen und auf allen verwendeten Computern installieren.",
-        "c5b3e8a17d": "Bei Orca anmelden"
-      },
       "web": {
         "preloadApi": {
           "cursorAccounts": {
@@ -17477,30 +16360,8 @@
           }
         }
       },
-      "TaskPageJiraSavedFilters": {
-        "6c381858a1": "Gespeicherte Filter",
-        "d14121662d": "Noch keine gespeicherten Filter.",
-        "af0dd8c528": "{{value0}} bearbeiten",
-        "bae9bd87bf": "Bis zu {{value0}} Filter können gespeichert werden.",
-        "85506127a5": "Aktuellen Filter speichern",
-        "7aef259c28": "Jira-Filter bearbeiten",
-        "4f0e55d2e5": "Jira-Filter speichern",
-        "466c1b12ce": "Dieser JQL-Abfrage einen Namen für den Schnellzugriff geben.",
-        "e4c2f52972": "Name",
-        "0ab71bb840": "Ein gespeicherter Filter mit diesem Namen existiert bereits.",
-        "42ce360813": "JQL",
-        "7b21c59a26": "Filter löschen",
-        "a62f9db53d": "Abbrechen",
-        "c77189bc0c": "Filter aktualisieren",
-        "19af906d12": "Filter speichern"
-      },
       "OrcaSignInProgress": {
-        "waiting": "Warten auf die Anmeldung im Browser",
-        "copyLink": "Anmeldelink kopieren",
-        "copied": "Anmeldelink kopiert",
-        "copyFailed": "Der Link konnte nicht kopiert werden.",
-        "signingIn": "Anmeldung läuft…",
-        "cancel": "Abbrechen"
+        "signingIn": "Anmeldung läuft…"
       },
       "plainSshTerminal": {
         "open": "Einfaches SSH-Terminal",
@@ -17561,27 +16422,6 @@
         "allChecksPassing": "Alle Checks erfolgreich",
         "checksPassingOfTotal_one": "{{passing}} von {{count}} Check erfolgreich",
         "checksPassingOfTotal_other": "{{passing}} von {{count}} Checks erfolgreich"
-      },
-      "taskPageJiraBoard": {
-        "changeStatusFailed": "Status konnte nicht geändert werden."
-      },
-      "jiraIssue": {
-        "loadStatusChangesFailed": "Statusänderungen konnten nicht geladen werden.",
-        "loadCommentsFailed": "Kommentare konnten nicht geladen werden."
-      },
-      "taskPageJiraLinkedIssues": {
-        "someIssuesFailed": "Einige mit Arbeitsbereichen verknüpfte Jira-Issues konnten nicht geladen werden. Zum erneuten Versuchen aktualisieren."
-      },
-      "taskPageJiraLoadState": {
-        "failedToLoadIssues": "Jira-Issues konnten nicht geladen werden.",
-        "authFailed": "Jira-Authentifizierung fehlgeschlagen. Jira in den Einstellungen erneut verbinden und erneut versuchen.",
-        "accessDenied": "Jira hat den Zugriff auf diese Issue-Suche verweigert. Projektberechtigungen prüfen oder eine andere JQL-Abfrage versuchen.",
-        "rateLimited": "Jira hat diese Issue-Suche wegen des Ratenlimits eingeschränkt. In Kürze erneut versuchen.",
-        "serverError": "Beim Laden der Issues ist ein Jira-Serverfehler aufgetreten. In Kürze erneut versuchen.",
-        "jqlFailed": "Jira konnte diese JQL-Abfrage nicht ausführen. Syntax prüfen und erneut versuchen.",
-        "unreachable": "Jira konnte nicht erreicht werden. Verbindung prüfen und erneut versuchen.",
-        "loadFailed": "Jira-Issues konnten nicht geladen werden. In Kürze erneut versuchen.",
-        "errorWithCode": "Fehler {{code}}: {{summary}}"
       },
       "cmdJ": {
         "quickActionUnavailable": {
@@ -17657,11 +16497,7 @@
           "f0a4b8c2d1": "PR",
           "e9f3a7b1c0": "Pull Request",
           "d8e2f6a0b9": "Pull Request",
-          "c7d1e5f9a8": "GitHub",
-          "c4e8f1a2b9": "MR",
-          "b3d7e0f1a8": "Merge Request",
-          "a2c6d9e0f7": "Merge Request",
-          "91b5c8d7e6": "GitLab"
+          "c7d1e5f9a8": "GitHub"
         }
       }
     },
@@ -17682,16 +16518,8 @@
         "splitSourceUnpublished": "Der Bereich wurde nicht geteilt: Sein Terminal wurde auf dem Host noch nicht gestartet.",
         "terminalCreateUnconfirmed": "Orca konnte nicht bestätigen, dass das neue Terminal auf dem Host geöffnet wurde."
       },
-      "gitlabJobTraceClient": {
-        "loadFailed": "Das GitLab-Job-Protokoll konnte nicht geladen werden.",
-        "emptyTrace": "Für diesen GitLab-Job ist kein Protokoll verfügbar.",
-        "timedOut": "Zeitüberschreitung beim Laden des GitLab-Job-Protokolls."
-      },
       "githubCheckDetailsTimeout": {
         "timedOut": "Zeitüberschreitung beim Laden der Check-Details."
-      },
-      "gitlabIpcTimeout": {
-        "timedOut": "Zeitüberschreitung bei der Kommunikation mit GitLab."
       },
       "forgeCredentialTarget": {
         "unknownHost": "Der Computer, auf dem sich dieses Repository befindet, ist noch nicht bekannt. Erneut verbinden und noch einmal versuchen.",
@@ -17828,17 +16656,6 @@
           "managePullRequests": "Pull Requests lesen, kommentieren und mergen, ohne Orca zu verlassen"
         }
       }
-    },
-    "jiraIssueAssigneeField": {
-      "label": "Zuständige Person",
-      "automatic": "Automatisch",
-      "assignToMe": "Mir zuweisen ({{name}})"
-    },
-    "jiraUserPicker": {
-      "select": "{{value0}} auswählen",
-      "search": "Benutzer suchen",
-      "empty": "Keine Benutzer gefunden",
-      "useKnownId": "Bekannte Benutzer-ID „{{value0}}“ verwenden"
     },
     "native-chat": {
       "install": {
@@ -19267,7 +18084,6 @@
     "workspace": {
       "cleanup": {
         "presentation": {
-          "gitlabMergeRequestNumber": "MR #{{value0}}",
           "githubPullRequestNumber": "PR #{{value0}}"
         },
         "browse": {
@@ -19718,21 +18534,6 @@
       "repositoryHooks": {
         "availableEnvVars": "Verfügbare Umgebungsvariablen"
       },
-      "bitbucket": {
-        "credentials": {
-          "dialog": {
-            "createToken": "Token erstellen",
-            "environmentManagedLine": "Durch ORCA_BITBUCKET_*-Umgebungsvariablen festgelegt. Entferne sie, um hier eines zu speichern.",
-            "savedLocallyOnly": "Wird nur auf diesem Computer gespeichert.",
-            "accessTokenNeeds": "Benötigt Lesezugriff auf Pull-Requests.",
-            "atlassianEmail": "Atlassian-E-Mail",
-            "requiredScopes": "Erforderliche Bereiche",
-            "apiBaseUrl": "API-Basis-URL",
-            "close": "Schließen",
-            "verifyingEllipsis": "Wird geprüft…"
-          }
-        }
-      },
       "recoverServer": {
         "titleOnHost": "Alte Sperre auf {{host}} aufheben?",
         "titleGeneric": "Alte Sperre aufheben?",
@@ -19744,15 +18545,6 @@
     },
     "agentChildRow": {
       "ended": "Beendet"
-    },
-    "jiraIssueTitleField": {
-      "generate": "Titel aus Beschreibung generieren",
-      "stop": "Titelgenerierung stoppen",
-      "canceled": "Generierung abgebrochen.",
-      "webUnavailable": "Die Generierung von Jira-Titeln ist im Webclient nicht verfügbar.",
-      "hostUpdateRequired": "Für die Generierung von Jira-Titeln ist ein neuerer Orca-Server erforderlich. Den Host der Jira-Verbindung aktualisieren und erneut versuchen.",
-      "generating": "Titel wird generiert. Zum Stoppen klicken.",
-      "failed": "Aus der Beschreibung konnte keine Zusammenfassung generiert werden."
     },
     "markdown-callout": {
       "note": "Hinweis",
@@ -19791,26 +18583,6 @@
         "bothSources": "orca.yaml + lokal",
         "localSource": "Lokale Einstellungen"
       }
-    },
-    "JiraIssueWorkspace": {
-      "pendingChange": "Eine weitere Issue-Änderung ist in Bearbeitung."
-    },
-    "jiraProjectPicker": {
-      "search": "Jira-Projekte suchen",
-      "empty": "Keine Projekte gefunden.",
-      "label": "Jira-Projekt",
-      "all": "Alle Jira-Projekte"
-    },
-    "RepositoryJiraProjectSection": {
-      "saveFailed": "Das Standard-Jira-Projekt konnte nicht gespeichert werden.",
-      "runtimeUpdate": "Diese Laufzeitumgebung aktualisieren, um ein Standard-Jira-Projekt zu speichern.",
-      "title": "Standard-Jira-Projekt",
-      "description": "Dieses Projekt als Standard für die Jira-Issue-Auswahl und die Aufgabenliste festlegen. Die Auswahl lässt sich für jeden Worktree ändern.",
-      "none": "Kein Standardprojekt",
-      "connect": "Unter „Integrationen“ eine Verbindung mit Jira herstellen, um ein Projekt auszuwählen.",
-      "keywordJira": "Jira",
-      "keywordDefaultProject": "Standardprojekt",
-      "keywordIssuePicker": "Issue-Auswahl"
     },
     "managed-runtime": {
       "cancelled": "Installation abgebrochen.",
@@ -20182,11 +18954,7 @@
     },
     "createReviewFailure": {
       "authRequiredCommand": "{{providerName}} ist nicht authentifiziert. Nächster Schritt: {{command}} in dieser Umgebung ausführen.",
-      "authRequiredVariable": "{{providerName}} ist nicht authentifiziert. Nächster Schritt: {{variable}} in dieser Umgebung setzen.",
-      "authRequiredBitbucket": "Bitbucket ist nicht authentifiziert. Nächster Schritt: Bitbucket unter Einstellungen > Integrationen verbinden oder ORCA_BITBUCKET_* in dieser Umgebung setzen.",
       "signInHintCommand": "{{command}} in dieser Umgebung ausführen",
-      "signInHintVariable": "{{variable}} in dieser Umgebung setzen",
-      "signInHintBitbucket": "Bitbucket unter Einstellungen > Integrationen verbinden",
       "dirty": "Zuerst lokale Änderungen committen oder verwerfen und dann {{reviewLabel}} erstellen.",
       "detachedHead": "Zuerst zu einem Branch wechseln und dann {{reviewLabel}} erstellen.",
       "defaultBranch": "Zuerst einen Feature-Branch auswählen und dann {{reviewLabel}} erstellen.",
@@ -20276,14 +19044,8 @@
         "emptyCommitMessageWithDetail": "{{label}} hat eine leere Nachricht zurückgegeben. CLI-Ausgabe: {{detail}}",
         "emptyPullRequestDetails": "{{label}} hat leere Details zurückgegeben.",
         "emptyPullRequestDetailsWithDetail": "{{label}} hat leere Details zurückgegeben. CLI-Ausgabe: {{detail}}",
-        "emptyJiraSummary": "{{label}} hat eine leere Zusammenfassung zurückgegeben.",
-        "emptyJiraSummaryWithDetail": "{{label}} hat eine leere Zusammenfassung zurückgegeben. CLI-Ausgabe: {{detail}}",
         "commitMessageUnparseable": "Die generierte Commit-Nachricht konnte nicht geparst werden.",
         "pullRequestDetailsUnparseable": "Die generierten Pull-Request-Details konnten nicht geparst werden.",
-        "jiraSummaryEmptyAfterSanitization": "Die generierte Zusammenfassung war nach der Bereinigung leer.",
-        "jiraDescriptionRequired": "Eine Beschreibung ist erforderlich.",
-        "jiraAccountDisconnected": "Das ausgewählte Jira-Konto auf diesem Host erneut verbinden.",
-        "jiraSummaryBusyInOtherDraft": "In einem anderen Entwurf wird bereits ein Jira-Titel generiert.",
         "stagedChangesReadFailed": "Vorgemerkte Änderungen konnten nicht gelesen werden.",
         "noStagedChanges": "Keine vorgemerkten Änderungen zum Zusammenfassen.",
         "noBranchChanges": "Keine Änderungen im Branch zum Zusammenfassen.",
@@ -21168,13 +19930,7 @@
       "kind": {
         "github_pr": "GitHub-PR",
         "github_issue": "GitHub-Issue",
-        "linear_task": "Linear-Aufgabe",
-        "gitlab_mr": "GitLab-MR",
-        "gitlab_issue": "GitLab-Issue",
-        "jira_task_url": "Jira-Aufgabe (URL)",
-        "bitbucket_pr": "Bitbucket-PR",
-        "azure_devops_pr": "Azure DevOps-PR",
-        "gitea_pr": "Gitea-PR"
+        "linear_task": "Linear-Aufgabe"
       },
       "mrReference": "MR !{{number}}",
       "prReference": "PR #{{number}}",
@@ -21198,7 +19954,6 @@
       "seenIn": "In {{label}} gefunden",
       "unavailableTab": "Tab nicht verfügbar",
       "sessions": "Sitzungen und Terminals",
-      "jiraModeRequired": "„Smart“ oder „Jira“ auswählen, um dieses Issue zu laden.",
       "linearModeRequired": "„Smart“ oder „Linear“ auswählen, um dieses Issue zu laden.",
       "loadingLinear": "Linear-Issue wird geladen…",
       "linearConnectRequired": "Linear in den Einstellungen verbinden, um dieses Issue zu verknüpfen.",
@@ -21358,99 +20113,6 @@
       "manual": "Die automatische Installation ist fehlgeschlagen. Dieses Update manuell installieren.",
       "deadline": "Neustart bis {{deadline}}. Orca speichert die Sitzungen vor dem Neustart.",
       "download": "Downloads öffnen"
-    }
-  },
-  "jira": {
-    "connect": {
-      "scopedTokenGuide": "Token mit Geltungsbereichen benötigen read:jira-work, write:jira-work und read:jira-user. Das E-Mail-Feld leer lassen, um die Bearer-Authentifizierung zu verwenden.",
-      "oldHostGuide": "Diese entfernte Laufzeitumgebung erfordert eine E-Mail-Adresse und einen API-Token ohne Geltungsbereiche. Die entfernte Laufzeitumgebung aktualisieren, um Token mit Geltungsbereichen zu verwenden.",
-      "scopedDescription": "Zum Durchsuchen von Issues die URL einer Jira Cloud-Website und einen API-Token verwenden. Bei Token mit Geltungsbereichen kann die E-Mail-Adresse entfallen.",
-      "optionalEmail": "Atlassian-E-Mail-Adresse (bei Token mit Geltungsbereichen optional)"
-    },
-    "workspace": {
-      "startAnother": "Neuen Arbeitsbereich starten",
-      "empty": "Ein Jira-Issue mit einem Arbeitsbereich verknüpfen oder eine andere Ansicht auswählen.",
-      "openFailed": "Der mit diesem Jira-Issue verknüpfte Arbeitsbereich konnte nicht geöffnet werden.",
-      "mode": "Mit Arbeitsbereich",
-      "search": "Verknüpfte Issues suchen",
-      "linkedCount_one": "{{count}} Arbeitsbereich mit {{key}} verknüpft",
-      "linkedCount_other": "{{count}} Arbeitsbereiche mit {{key}} verknüpft"
-    },
-    "prompt": {
-      "dialogTitle": "Prompt aus Vorlage kopieren",
-      "template": "Vorlage",
-      "custom": "Benutzerdefinierte Vorlage",
-      "templateText": "Vorlagentext",
-      "variables": "$jira-issue für den Issue-Kontext und $other-prompt für zusätzliche Anweisungen verwenden. Wird auf diesem Gerät gespeichert.",
-      "other": "Zusätzliche Anweisungen (optional)",
-      "preview": "Vorschau",
-      "implementation": "Implementierung starten",
-      "bug": "Fehler untersuchen",
-      "testPlan": "Testplan schreiben",
-      "prSummary": "PR-Zusammenfassung entwerfen"
-    },
-    "copy": {
-      "context": "Kontext für {{key}} kopieren",
-      "actions": "Issue-Kontext kopieren"
-    },
-    "savedFilters": {
-      "retry": "Erneut versuchen",
-      "find": "Gespeicherten Filter suchen",
-      "noMatch": "Keine passenden Filter.",
-      "loadFailed": "Gespeicherte Jira-Filter konnten nicht geladen werden.",
-      "saveFailed": "Jira-Filter konnten nicht gespeichert werden."
-    },
-    "statusFilters": {
-      "loadFailed": "Jira-Statusfilter konnten nicht geladen werden.",
-      "saveFailed": "Jira-Statusfilter konnten nicht gespeichert werden.",
-      "manualQuery": "Statusfilter gelten für voreingestellte Ansichten. Die Suche leeren, um sie zu verwenden.",
-      "label": "Jira-Issues nach Status filtern",
-      "clear": "Statusauswahl leeren",
-      "jql": "JQL für Statusfilter",
-      "editJql": "Als JQL bearbeiten",
-      "catalogHint": "Die Statuswerte stammen aus geladenen Issues. Die Statusauswahl leeren, um weitere Werte in dieser Ansicht zu finden."
-    },
-    "transitions": {
-      "changeStatus": "Status ändern: {{status}}",
-      "loadError": "Statusänderungen konnten nicht geladen werden.",
-      "retry": "Erneut versuchen",
-      "loading": "Statusänderungen werden geladen…",
-      "completeInJira": "„{{name}}“ in Jira abschließen",
-      "unsupported": "Jira erfordert Felder, die Orca noch nicht erfassen kann: {{fields}}.",
-      "chooseResolution": "Lösung auswählen",
-      "comment": "Kommentar",
-      "back": "Zurück",
-      "apply": "Status ändern",
-      "empty": "Keine Statusänderungen verfügbar."
-    },
-    "board": {
-      "currentSprint": "Aktueller Sprint",
-      "viewMode": "Jira-Ansicht",
-      "list": "Liste",
-      "board": "Board",
-      "moveIssue": "{{key}} verschieben",
-      "moveTitle": "{{key}} nach {{column}} verschieben",
-      "moveDescription": "Jira legt fest, welche Statusänderungen verfügbar sind und welche Felder sie erfordern.",
-      "chooseTransition": "Statusänderung auswählen:",
-      "cancel": "Abbrechen",
-      "noTransition": "Für {{key}} ist keine Statusänderung zu {{column}} verfügbar.",
-      "queryTooLong": "Die Jira-Abfrage ist zu lang. Die Abfrage kürzen oder die Filter leeren."
-    },
-    "favourites": {
-      "loadFailed": "Jira-Favoriten konnten nicht geladen werden.",
-      "clearFailed": "Die Auswahl des gespeicherten Filters konnte nicht aufgehoben werden. Nach Abschluss des Ladens oder Speicherns erneut versuchen.",
-      "applyFailed": "Der Jira-Favorit konnte nicht angewendet werden.",
-      "siteMismatch": "Ein Projekt auf der Jira-Website des Favoriten auswählen oder den Projektfilter leeren.",
-      "label": "Jira-Favoriten",
-      "chooseSite": "Eine verbundene Jira-Website auswählen, um deren Favoriten zu verwenden.",
-      "unsupported": "Den Jira-Host aktualisieren, um Favoriten zu verwenden.",
-      "refresh": "Aktualisieren",
-      "loading": "Favoriten werden geladen…",
-      "find": "Jira-Favoriten suchen",
-      "empty": "Keine Jira-Favoriten gefunden.",
-      "truncated": "Einige Favoriten konnten nicht aufgelistet werden. Die Favoriten in Jira verwalten, um die Liste zu verkürzen.",
-      "clear": "Auswahl des Jira-Favoriten aufheben",
-      "activeLabel": "Jira-Favoriten: {{name}}"
     }
   },
   "workspaceSpace": {
@@ -22067,11 +20729,8 @@
       "dashboardTitle": "Orca-Agenten-Dashboard",
       "images": "Bilder",
       "importCookies": "Cookies importieren",
-      "importPetBundle": "Ein .codex-pet-Paket auswählen",
       "importWarpFolder": "Warp-Designordner importieren",
       "importWarpTheme": "Warp-Design importieren",
-      "petImage": "Haustierbild",
-      "pickPet": "Haustier auswählen",
       "repoIconImages": "Bilder für Repository-Symbole",
       "spaceTitle": "Orca Space Beta",
       "warpThemeYaml": "Warp-Design-YAML"
@@ -22114,35 +20773,6 @@
   },
   "taskProviders": {
     "errors": {
-      "jira": {
-        "apiTokenRequired": "Ein API-Token ist erforderlich.",
-        "commentBodyRequired": "Ein Kommentartext ist erforderlich.",
-        "commentFailed": "Der Kommentar konnte nicht hinzugefügt werden.",
-        "connectionFailed": "Verbindung konnte nicht hergestellt werden.",
-        "createFailed": "Issue konnte nicht erstellt werden.",
-        "credentialsRequired": "Website-URL, E-Mail-Adresse und API-Token sind erforderlich.",
-        "incompleteIssuePage": "Jira hat eine unvollständige Issue-Seite zurückgegeben.",
-        "incompleteProjectPage": "Jira hat eine unvollständige Projektseite zurückgegeben.",
-        "invalidCloudId": "Die Website hat keine gültige Atlassian-Cloud-ID gemeldet.",
-        "invalidIssuePage": "Jira hat eine ungültige Issue-Seite zurückgegeben.",
-        "invalidProjectPage": "Jira hat eine ungültige Projektseite zurückgegeben.",
-        "invalidSiteIdentity": "Eine HTTP- oder HTTPS-URL einer Jira-Website ohne Zugangsdaten eingeben.",
-        "invalidSiteUrl": "Eine gültige URL einer Jira-Website eingeben.",
-        "issueKeyRequired": "Ein Issue-Schlüssel ist erforderlich.",
-        "issueSearchLimit": "Die Jira-Issue-Suche hat das Seitenlimit überschritten. Stattdessen ein Projekt mit JQL auswählen.",
-        "issueTypeRequired": "Ein Issue-Typ ist erforderlich.",
-        "labelsConflict": "labels oder labelOperations übergeben, nicht beides.",
-        "missingProjectIdentity": "Jira hat ein Projekt ohne ID oder Schlüssel zurückgegeben.",
-        "notConnected": "Nicht mit Jira verbunden.",
-        "passwordRequired": "Ein Passwort ist erforderlich.",
-        "personalTokenRequired": "Ein persönlicher Zugriffstoken ist erforderlich.",
-        "projectListLimit": "Die Jira-Projektliste hat das Seitenlimit überschritten. Stattdessen ein Projekt mit JQL auswählen.",
-        "projectRequired": "Ein Projekt ist erforderlich.",
-        "repeatedIssueToken": "Jira hat einen ungültigen oder wiederholt verwendeten Token für eine Issue-Seite zurückgegeben.",
-        "titleRequired": "Ein Titel ist erforderlich.",
-        "updateFailed": "Issue konnte nicht aktualisiert werden.",
-        "updatesRequired": "Ein Objekt mit Aktualisierungen ist erforderlich."
-      },
       "linear": {
         "commentFailed": "Der Kommentar konnte nicht erstellt werden.",
         "createFailed": "Erstellen in Linear fehlgeschlagen",
@@ -22159,11 +20789,6 @@
         "viewIdRequired": "Die ID der benutzerdefinierten Ansicht ist erforderlich.",
         "workspaceAuthExpired": "Die Linear-Authentifizierung für diesen Arbeitsbereich ist abgelaufen."
       }
-    },
-    "jira": {
-      "connectionFailed": "Verbindung fehlgeschlagen",
-      "localTokenStorage": "Der Token wird lokal gespeichert und verschlüsselt, sofern der lokale Laufzeitspeicher dies unterstützt.",
-      "remoteTokenStorage": "Der Token wird an die ausgewählte entfernte Laufzeitumgebung gesendet und dort mit der von ihr unterstützten Verschlüsselung gespeichert."
     },
     "linear": {
       "addAccess": "Linear-Zugriff hinzufügen",
@@ -22336,19 +20961,6 @@
         "rerunTargetNotFound": "GitHub-Ressource zum erneuten Ausführen nicht gefunden — sie ist möglicherweise abgelaufen oder wurde gelöscht.",
         "rerunRejected": "Checks konnten nicht erneut ausgeführt werden — {{detail}}",
         "rerunFailed": "Checks konnten nicht erneut ausgeführt werden: {{detail}}"
-      },
-      "gitlab": {
-        "projectUnresolved": "GitLab-Projekt für dieses Repository konnte nicht ermittelt werden",
-        "unexpectedResponse": "Unerwartete Antwort von GitLab",
-        "commentBodyRequired": "Kommentartext ist erforderlich",
-        "discussionIdRequired": "Diskussions-ID ist erforderlich",
-        "readyTitleConflict": "Beim Markieren eines Merge Requests als bereit kann der Titel nicht aktualisiert werden",
-        "mergeRequestTitleUnreadable": "Aktueller Merge-Request-Titel konnte nicht gelesen werden",
-        "rateLimited": "GitLab-Ratenlimit erreicht. In einigen Minuten erneut versuchen.",
-        "issuePermissionDenied": "Keine Berechtigung zum Bearbeiten dieses Issues. GitLab-Token-Berechtigungen prüfen.",
-        "jobLogPermissionDenied": "Keine Berechtigung zum Lesen dieses Job-Protokolls. GitLab-Token-Berechtigungen prüfen.",
-        "jobProjectNotFound": "GitLab-Projekt dieses Jobs konnte nicht gefunden werden.",
-        "jobLogFailed": "Job-Protokoll konnte nicht geladen werden: {{detail}}"
       }
     },
     "startPoint": {
@@ -22361,20 +20973,7 @@
         "prHeadBranchMissing": "PR #{{number}} hat keinen Quell-Branch.",
         "forkHeadUnresolved": "Der Head von Fork-PR #{{number}} konnte nach dem Fetch nicht aufgelöst werden.",
         "headShaEmpty": "Leerer SHA-Wert beim Auflösen des Heads von PR #{{number}}."
-      },
-      "gitlab": {
-        "projectNotFound": "Kein GitLab-Projekt für dieses Repository gefunden.",
-        "mrNotFound": "MR !{{number}} nicht gefunden.",
-        "mrSourceBranchMissing": "MR !{{number}} hat keinen Quell-Branch.",
-        "forkHeadUnresolved": "Der Head von Fork-MR !{{number}} konnte nach dem Fetch nicht aufgelöst werden."
       }
-    },
-    "bitbucketConnect": {
-      "invalidInput": "Ungültige Bitbucket-Zugangsdaten",
-      "accessTokenRequired": "Einen Zugriffstoken eingeben.",
-      "emailAndApiTokenRequired": "E-Mail-Adresse und API-Token eingeben.",
-      "rejected": "Bitbucket hat diese Zugangsdaten abgelehnt. E-Mail-Adresse und Token prüfen und erneut versuchen.",
-      "unreachable": "Bitbucket konnte nicht erreicht werden. Verbindung oder API-Basis-URL prüfen und erneut versuchen."
     }
   },
   "featureWall": {
@@ -22492,40 +21091,6 @@
     "repairing": "Orca repariert gerade die Berechtigungen.",
     "repairFailed": "Orca konnte sie nicht reparieren. Meist sind für den Ordner Administratorrechte erforderlich.",
     "runCommands": "Diese Befehle in einer Eingabeaufforderung mit Administratorrechten ausführen und Orca anschließend erneut starten:"
-  },
-  "pet": {
-    "importErrors": {
-      "unsupportedFile": "Nicht unterstützte Datei. PNG, APNG, JPG, GIF, WebP oder SVG auswählen.",
-      "fileUnreadable": "Die ausgewählte Datei konnte nicht gelesen werden.",
-      "notAFile": "Der ausgewählte Pfad ist keine Datei",
-      "fileTooLarge": "Die Datei ist zu groß ({{size}} MB). Maximal {{max}} MB.",
-      "saveFailed": "Das Haustier konnte nicht gespeichert werden.",
-      "pathUnreadable": "Der ausgewählte Pfad konnte nicht gelesen werden.",
-      "manifestMissing": "Im Paket fehlt pet.json.",
-      "manifestInvalid": "pet.json ist ungültig.",
-      "manifestSymlink": "pet.json darf kein symbolischer Link sein.",
-      "manifestParseFailed": "Ungültige pet.json: {{detail}}",
-      "bundleSaveFailed": "Das Haustierpaket konnte nicht gespeichert werden.",
-      "sheetPathNotRelative": "spritesheetPath muss relativ zum Paket sein.",
-      "sheetPathIsRoot": "spritesheetPath muss auf eine Datei verweisen, nicht auf das Stammverzeichnis des Pakets.",
-      "sheetPathEscapes": "spritesheetPath liegt außerhalb des Pakets.",
-      "sheetSymlink": "Das Spritesheet darf kein symbolischer Link sein.",
-      "sheetUnsupportedType": "Das Spritesheet muss eine PNG-, APNG-, JPG-, GIF- oder WebP-Datei sein.",
-      "sheetNotFound": "Spritesheet-Datei nicht gefunden.",
-      "sheetNotAFile": "Der Spritesheet-Pfad ist keine Datei.",
-      "sheetTooLarge": "Das Spritesheet ist zu groß ({{size}} MB).",
-      "sheetSizeLimitExceeded": "Das Spritesheet überschreitet die Größenbegrenzung.",
-      "sheetUndecodable": "Das Spritesheet-Bild konnte nicht dekodiert werden.",
-      "sheetFrameMismatch": "Spritesheet {{sheetWidth}}×{{sheetHeight}} ist kein ganzzahliges Vielfaches der Frame-Größe {{frameWidth}}×{{frameHeight}}.",
-      "animationRowOutOfRange": "Animation „{{name}}“ verweist auf Zeile {{row}}, aber die Zeilenanzahl im Spritesheet beträgt nur {{rows}}.",
-      "animationTooManyFrames": "Die Frame-Anzahl der Animation „{{name}}“ ({{frames}}) übersteigt die Spaltenanzahl des Spritesheets ({{columns}}).",
-      "animationDurationMismatch": "Bei der Animation „{{name}}“ stimmt die Anzahl der angegebenen Frame-Dauern ({{durations}}) nicht mit der Frame-Anzahl ({{frames}}) überein.",
-      "defaultAnimationMissing": "defaultAnimation „{{name}}“ ist nicht in animations enthalten."
-    },
-    "defaultLabels": {
-      "image": "Benutzerdefiniertes Haustier",
-      "bundle": "Haustierpaket"
-    }
   },
   "diffComments": {
     "lineRangeMeta": "Zeilen {{start}}-{{end}}",
@@ -22658,9 +21223,6 @@
     "invalidBranchName": "Dieser Branchname ist ungültig. Wähle einen anderen Namen.",
     "createBranchFailed": "Orca konnte den Branch nicht erstellen. Prüfe dieses Repository im Terminal und versuche es erneut.",
     "openDiff": "Diff öffnen"
-  },
-  "checks": {
-    "gitlabAllowedFailure": "Fehlschlag erlaubt"
   },
   "usage": {
     "failure": {

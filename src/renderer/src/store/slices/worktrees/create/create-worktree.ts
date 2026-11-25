@@ -13,11 +13,9 @@ import {
   getGeneratedWorktreeCreateRetryCandidate,
   isRetryableWorktreeCreateConflict
 } from '../../../../../../shared/new-workspace/worktree-create-retry-policy'
-import { assertRuntimeEnvironmentCapability } from '../../../../runtime/rpc/compatibility/runtime-capability-proof'
 import { runtimeTargetSupportsCapability } from '../../../../runtime/rpc/compatibility/runtime-target-capability'
 import { runtimeTargetForRepoOwner } from '@/lib/workspace/ownership/repo-runtime-owner'
 import {
-  WORKTREE_LINKED_WORK_ITEM_CONTEXT_RUNTIME_CAPABILITY,
   WORKTREE_OPEN_EXISTING_BRANCH_RUNTIME_CAPABILITY,
   WORKTREE_OPEN_EXISTING_BRANCH_V2_RUNTIME_CAPABILITY,
   WORKTREE_OPEN_EXISTING_BRANCH_V2_REQUEST_RUNTIME_CAPABILITY
@@ -55,16 +53,11 @@ export function createCreateWorktree(
     linkedLinearIssue,
     branchNameOverride,
     workspaceStatus,
-    linkedGitLabMR,
-    linkedGitLabIssue,
     startup,
     pendingFirstAgentMessageRename,
     creationId,
     linkedLinearIssueWorkspaceId,
     linkedLinearIssueOrganizationUrlKey,
-    linkedBitbucketPR,
-    linkedAzureDevOpsPR,
-    linkedGiteaPR,
     compareBaseRef,
     options
   ) => {
@@ -82,16 +75,11 @@ export function createCreateWorktree(
       linkedLinearIssue,
       branchNameOverride,
       workspaceStatus,
-      linkedGitLabMR,
-      linkedGitLabIssue,
       startup,
       pendingFirstAgentMessageRename,
       creationId,
       linkedLinearIssueWorkspaceId,
       linkedLinearIssueOrganizationUrlKey,
-      linkedBitbucketPR,
-      linkedAzureDevOpsPR,
-      linkedGiteaPR,
       compareBaseRef,
       options
     }
@@ -150,17 +138,6 @@ export function createCreateWorktree(
         note: options?.note,
         warnParentDropped: warnParentDroppedOnce
       })
-      if (
-        target.kind === 'environment' &&
-        (options?.linkedWorkItem?.provider === 'jira' ||
-          options?.linkedTaskSourceContext?.provider === 'jira')
-      ) {
-        await assertRuntimeEnvironmentCapability(
-          target.environmentId,
-          WORKTREE_LINKED_WORK_ITEM_CONTEXT_RUNTIME_CAPABILITY,
-          'Update the remote runtime to link Jira'
-        )
-      }
       for (let attempt = 0; attempt < CLIENT_WORKTREE_CREATE_MAX_ATTEMPTS; attempt += 1) {
         try {
           const outcome = await runCreateAttempt(

@@ -4,7 +4,6 @@ import { useHostedReviewStackParent } from '../../hosted-review/provider-actions
 import { shouldHydratePullRequestGenerationResult } from '@/store/slices/hosted-review/generation/pull-request-generation'
 import {
   checksPanelAsyncResultKey,
-  checksPanelHostedReviewAsyncResultKey,
   shouldCommitChecksPanelAsyncResult
 } from '../refresh/checks-panel-async-result-key'
 import type { ChecksPanelContextState } from '../review-state/use-checks-panel-context-state'
@@ -15,10 +14,9 @@ import {
   checksPanelReviewStableKey,
   clearPendingPRCommentAiAck
 } from '../comments/pr-comments-ai-launch-ack'
-
 type ChecksPanelComposerStateInput = Pick<
   ChecksPanelContextState,
-  'activeGitLabReview' | 'hostedReviewCacheKey' | 'pr' | 'prCacheKey' | 'prNumber'
+  'hostedReviewCacheKey' | 'pr' | 'prCacheKey' | 'prNumber'
 > &
   Pick<
     ChecksPanelReviewState,
@@ -57,10 +55,8 @@ type ChecksPanelComposerStateInput = Pick<
     | 'handleGeneratePullRequestFieldsForActive'
     | 'handlePullRequestGenerationSeedRestored'
   >
-
 export function useChecksPanelComposerState(model: ChecksPanelComposerStateInput) {
   const {
-    activeGitLabReview,
     activePullRequestGenerationKey,
     activePullRequestGenerationRecord,
     activePullRequestGenerationSeedRestoreKey,
@@ -75,7 +71,6 @@ export function useChecksPanelComposerState(model: ChecksPanelComposerStateInput
     handleCancelGeneratePullRequestFieldsForActive,
     handleGeneratePullRequestFieldsForActive,
     handlePullRequestGenerationSeedRestored,
-    hostedReviewCacheKey,
     hostedReviewCreateProvider,
     hostedReviewCreation,
     isCreatingPr,
@@ -226,18 +221,9 @@ export function useChecksPanelComposerState(model: ChecksPanelComposerStateInput
   )
   const stateRequestKey =
     repo && branch
-      ? activeGitLabReview
-        ? checksPanelHostedReviewAsyncResultKey(
-            hostedReviewCacheKey,
-            branch,
-            activeGitLabReview.provider,
-            activeGitLabReview.number,
-            activeGitLabReview.headSha
-          )
-        : checksPanelAsyncResultKey(prCacheKey, branch, prNumber, pr?.prRepo, pr?.headSha)
+      ? checksPanelAsyncResultKey(prCacheKey, branch, prNumber, pr?.prRepo, pr?.headSha)
       : ''
   asyncResultKeyRef.current = stateRequestKey
-
   const isCurrentAsyncResult = useCallback(
     (requestKey: string) =>
       shouldCommitChecksPanelAsyncResult(asyncResultKeyRef.current, requestKey),
@@ -303,5 +289,4 @@ export function useChecksPanelComposerState(model: ChecksPanelComposerStateInput
     isCurrentAsyncResult
   }
 }
-
 export type ChecksPanelComposerState = ReturnType<typeof useChecksPanelComposerState>

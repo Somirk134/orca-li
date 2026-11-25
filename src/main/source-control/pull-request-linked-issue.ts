@@ -4,7 +4,6 @@ import { isLinkedIssueNumber } from '../../shared/source-control/ai/recipes/sour
 import type { WorkspaceLinkedItem } from '../../shared/worktree/types'
 import type { GitRuntimeOptions } from '../git/command-runner/git-runtime-options'
 import { getIssue as getGitHubIssue } from '../github/issues/issues'
-import { getIssue as getGitLabIssue } from '../gitlab/issues/gitlab-issue-queries'
 
 export type PullRequestLinkedIssueMeta = {
   linkedIssue?: number | null
@@ -17,26 +16,19 @@ type LocalGitOptions = Pick<GitRuntimeOptions, 'wslDistro' | 'admissionTier'>
 function inferIssueProvider(
   meta: PullRequestLinkedIssueMeta,
   provider?: HostedReviewProvider | null
-): 'github' | 'gitlab' | null {
-  if (provider === 'github' || provider === 'gitlab') {
-    return provider
-  }
+): 'github' | null {
   if (provider) {
-    return null
+    return provider === 'github' ? provider : null
   }
   if (meta.linkedWorkItem?.type === 'issue') {
-    if (meta.linkedWorkItem.provider === 'github' || meta.linkedWorkItem.provider === 'gitlab') {
-      return meta.linkedWorkItem.provider
-    }
+    return meta.linkedWorkItem.provider === 'github' ? 'github' : null
   }
-  const hasGitHub = isLinkedIssueNumber(meta.linkedIssue)
-  const hasGitLab = isLinkedIssueNumber(meta.linkedGitLabIssue)
-  return hasGitHub === hasGitLab ? null : hasGitHub ? 'github' : 'gitlab'
+  return isLinkedIssueNumber(meta.linkedIssue) ? 'github' : null
 }
 
 function fallbackTitle(
   meta: PullRequestLinkedIssueMeta,
-  provider: 'github' | 'gitlab',
+  provider: 'github',
   number: number
 ): string {
   const item = meta.linkedWorkItem
@@ -56,20 +48,12 @@ export async function loadPullRequestLinkedIssue(args: {
     return null
   }
   const provider = inferIssueProvider(args.meta, args.provider)
-  const number =
-    provider === 'github'
-      ? args.meta.linkedIssue
-      : provider === 'gitlab'
-        ? args.meta.linkedGitLabIssue
-        : null
+  const number = provider === 'github' ? args.meta.linkedIssue : null
   if (!provider || !isLinkedIssueNumber(number)) {
     return null
   }
 
-  const issue =
-    provider === 'github'
-      ? await getGitHubIssue(args.repoPath, number, args.connectionId, args.localGitOptions)
-      : await getGitLabIssue(args.repoPath, number, args.connectionId, args.localGitOptions)
+  const issue = await getGitHubIssue(args.repoPath, number, args.connectionId, args.localGitOptions)
 
   return {
     provider,

@@ -15,13 +15,11 @@ import { buildPRCommentsResolutionPrompt } from '../../../../../../shared/source
 import { parseGitHubIssueOrPRLink } from '../../../../../../shared/github/repositories/links'
 import type { PRCommentGroup } from '../../../../../../shared/source-control/review-comments/pr-comment-groups'
 import { useTranslate } from '@/i18n/use-translate'
-
 import type { ChecksPanelContextState } from '../review-state/use-checks-panel-context-state'
 import type { ChecksPanelControllerState } from '../panel/use-checks-panel-controller-state'
 import type { ChecksPanelCommentResolutionState } from '../comments/use-checks-panel-comment-resolution'
 import type { ChecksPanelReviewState } from '../review-state/use-checks-panel-review-state'
 import type { ChecksPanelComposerState } from './use-checks-panel-composer-state'
-
 type ChecksPanelAiQueueInput = Pick<
   ChecksPanelContextState,
   'activeConflictReview' | 'activeReview' | 'pr' | 'prNumber'
@@ -46,7 +44,6 @@ type ChecksPanelAiQueueInput = Pick<
   Pick<ChecksPanelReviewState, 'sourceControlAiActionsVisible'> &
   Pick<ChecksPanelComposerState, 'stateRequestKey'> &
   Pick<ChecksPanelAiAcknowledgementState, 'commentLaunchCallbacks'>
-
 export function useChecksPanelAiQueue(model: ChecksPanelAiQueueInput) {
   const t = useTranslate()
   const {
@@ -147,7 +144,7 @@ export function useChecksPanelAiQueue(model: ChecksPanelAiQueueInput) {
         'Review and edit the full command input before starting an agent.'
       ),
       prompt: buildResolvePullRequestConflictsPrompt({
-        reviewKind: activeConflictReview.provider === 'gitlab' ? 'MR' : 'PR',
+        reviewKind: 'PR',
         baseRef: activeConflictReview.conflictSummary?.baseRef,
         entries: conflictFiles.map((path) => ({ path })),
         worktreePath: activeWorktreePath ?? null
@@ -155,7 +152,6 @@ export function useChecksPanelAiQueue(model: ChecksPanelAiQueueInput) {
       launchSource: 'conflict_resolution'
     })
   }
-
   const handleResolveCommentsWithAI = (selectedGroups: PRCommentGroup[]): void => {
     if (
       !sourceControlAiActionsVisible ||
@@ -231,31 +227,19 @@ export function useChecksPanelAiQueue(model: ChecksPanelAiQueueInput) {
             ownerHostId
           }
         : undefined)
-    // Why: the ack resolves against this MR after delivery, so pin the iid now — the panel
-    // may already be showing a different review by then.
-    const gitlabTarget =
-      activeReview.provider === 'gitlab'
-        ? {
-            repoPath: repo.path,
-            repoId: repo.id,
-            iid: activeReview.number,
-            ownerHostId
-          }
-        : undefined
     const commentResolution = {
       reviewContextKey: stateRequestKey,
       provider: activeReview.provider,
       selectedGroups: [...selectedGroups],
       githubTarget,
-      githubResolveTarget,
-      gitlabTarget
+      githubResolveTarget
     }
     openOrStart({
       actionId: 'resolveComments',
       title: t(
         'auto.components.right.sidebar.ChecksPanel.d00ebdc402',
         'Resolve {{value0}} Comments With AI',
-        { value0: activeReview.provider === 'gitlab' ? 'MR' : 'PR' }
+        { value0: 'PR' }
       ),
       // Why: only GitHub with a resolved PR target posts fixing replies; other providers
       // must not be promised a reply the ack never sends. Resolvable threads are acked by
@@ -271,7 +255,7 @@ export function useChecksPanelAiQueue(model: ChecksPanelAiQueueInput) {
               'Review and edit the full command input before starting an agent.'
             ),
       prompt: buildPRCommentsResolutionPrompt({
-        reviewKind: activeReview.provider === 'gitlab' ? 'MR' : 'PR',
+        reviewKind: 'PR',
         reviewNumber: activeReview.number,
         reviewTitle: activeReview.title,
         reviewUrl: activeReview.url,
@@ -282,7 +266,6 @@ export function useChecksPanelAiQueue(model: ChecksPanelAiQueueInput) {
       commentResolution
     })
   }
-
   return {
     handleResolveConflictsWithAI,
     handleResolveCommentsWithAI,
@@ -292,5 +275,4 @@ export function useChecksPanelAiQueue(model: ChecksPanelAiQueueInput) {
     isResolvingConflictsWithAI: savedStart.isStarting
   }
 }
-
 export type ChecksPanelAiQueueState = ReturnType<typeof useChecksPanelAiQueue>

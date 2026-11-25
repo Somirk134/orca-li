@@ -89,8 +89,6 @@ export function normalizeLoadedGlobalSettings(
     ),
     worktreeVisibilityDefaults: migratedExternalVisibility.defaults,
     prBotAuthorOverrides: normalizePRBotAuthorOverrides(parsed.settings?.prBotAuthorOverrides),
-    // Only fresh profiles take the on default; a stored profile saved before the key existed was off.
-    artifactSharingEnabled: parsed.settings?.artifactSharingEnabled === true,
     // Migrate old platform defaults once; retain later opt-outs.
     primarySelectionMiddleClickPaste: migratePrimarySelectionPlatformDefault
       ? true

@@ -60,38 +60,25 @@ type RepoBackedTaskSourceSummaryArgs = {
 
 export function getTaskSourceContextSummary(
   args:
-    | ({ provider: Extract<TaskProvider, 'github' | 'gitlab'> } & RepoBackedTaskSourceSummaryArgs)
+    | ({ provider: Extract<TaskProvider, 'github'> } & RepoBackedTaskSourceSummaryArgs)
     | {
-        provider: Extract<TaskProvider, 'linear' | 'jira'>
+        provider: Extract<TaskProvider, 'linear'>
         providerLabel: string
         hostAvailability?: readonly TaskSourceHostAvailability[]
         hostLabelById?: HostLabelLookup
         accountHostId?: ExecutionHostScope | null
         linearWorkspaceName?: string | null
-        jiraSiteName?: string | null
       },
   t?: Translate
 ): TaskSourceContextSummary {
   switch (args.provider) {
     case 'github':
-    case 'gitlab':
       return getRepoBackedTaskSourceSummary(args, t)
     case 'linear':
       return getAccountBackedTaskSourceSummary(
         args.providerLabel,
         {
           accountLabel: args.linearWorkspaceName,
-          accountHostId: args.accountHostId,
-          hostLabelById: args.hostLabelById,
-          hostAvailability: args.hostAvailability
-        },
-        t
-      )
-    case 'jira':
-      return getAccountBackedTaskSourceSummary(
-        args.providerLabel,
-        {
-          accountLabel: args.jiraSiteName,
           accountHostId: args.accountHostId,
           hostLabelById: args.hostLabelById,
           hostAvailability: args.hostAvailability
@@ -231,14 +218,9 @@ function getProviderIdentityLabel(
   switch (identity.provider) {
     case 'github':
       return `${identity.owner}/${identity.repo}`
-    case 'gitlab':
-      return identity.namespace && identity.project
-        ? `${identity.namespace}/${identity.project}`
-        : (identity.projectId ?? null)
+
     case 'linear':
       return identity.workspaceName ?? identity.workspaceId ?? null
-    case 'jira':
-      return identity.siteUrl ?? identity.siteId ?? null
   }
 }
 

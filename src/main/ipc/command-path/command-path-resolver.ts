@@ -92,7 +92,7 @@ function commandFileStamp(stats: Stats): string {
 export function beginLocalCommandSelection(
   command: string
 ): (binary: string | null) => Promise<void> {
-  if (command !== 'gh' && command !== 'glab') {
+  if (command !== 'gh') {
     return async () => {}
   }
   const scope = selectionScope({})

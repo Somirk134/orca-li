@@ -32,7 +32,7 @@ export function useTaskPageSourceSummary(model: TaskPageSourceAvailabilityPrelud
     Partial<Record<TaskProvider, TaskSourceAvailabilityNotice>>
   >(() => {
     const availabilityForContexts = (
-      provider: Extract<TaskProvider, 'github' | 'gitlab'>,
+      provider: Extract<TaskProvider, 'github'>,
       contexts: readonly TaskSourceContext[]
     ): TaskSourceHostAvailability[] => [
       ...contexts.flatMap((context) => {
@@ -70,28 +70,10 @@ export function useTaskPageSourceSummary(model: TaskPageSourceAvailabilityPrelud
               .filter((context): context is TaskSourceContext => context !== null)
           )
         }) ?? undefined,
-      gitlab:
-        getTaskSourceAvailabilityNotice({
-          providerLabel: labelFor('gitlab'),
-          sourceCount: selectedRepos.length,
-          hostLabelById,
-          hostAvailability: availabilityForContexts(
-            'gitlab',
-            selectedRepos
-              .map((repo) => getTaskPageRepoSourceContext(repo, 'gitlab'))
-              .filter((context): context is TaskSourceContext => context !== null)
-          )
-        }) ?? undefined,
+
       linear:
         getTaskSourceAvailabilityNotice({
           providerLabel: labelFor('linear'),
-          sourceCount: 1,
-          hostLabelById,
-          hostAvailability: accountAvailability
-        }) ?? undefined,
-      jira:
-        getTaskSourceAvailabilityNotice({
-          providerLabel: labelFor('jira'),
           sourceCount: 1,
           hostLabelById,
           hostAvailability: accountAvailability
@@ -114,12 +96,9 @@ export function useTaskPageSourceSummary(model: TaskPageSourceAvailabilityPrelud
       sourceOptions.find((source) => source.id === taskSource)?.label ?? taskSource
     return getTaskSourceAvailabilityNotice({
       providerLabel,
-      sourceCount:
-        taskSource === 'linear' || taskSource === 'jira'
-          ? 1
-          : Math.max(1, taskSourceRepoContexts.length),
+      sourceCount: taskSource === 'linear' ? 1 : Math.max(1, taskSourceRepoContexts.length),
       hostAvailability:
-        taskSource === 'linear' || taskSource === 'jira'
+        taskSource === 'linear'
           ? accountBackedTaskSourceHostAvailability
           : taskSourceHostAvailability,
       hostLabelById

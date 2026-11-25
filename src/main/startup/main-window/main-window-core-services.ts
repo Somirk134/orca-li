@@ -56,7 +56,6 @@ async function installMainWindowCoreServices(
   const keybindings = state.core.keybindings
   const codexRuntimeHome = state.core.codexRuntimeHome
   const claudeRuntimeAuth = state.core.claudeRuntimeAuth
-  const orcaAccount = state.core.orcaAccount
   if (
     !store ||
     !nativeSettings ||
@@ -68,8 +67,7 @@ async function installMainWindowCoreServices(
     !automations ||
     !keybindings ||
     !codexRuntimeHome ||
-    !claudeRuntimeAuth ||
-    !orcaAccount
+    !claudeRuntimeAuth
   ) {
     throw new Error('Main window services must be initialized before attaching')
   }
@@ -106,7 +104,6 @@ async function installMainWindowCoreServices(
         await preserveAgentAuthBeforeRestart({ codexRuntimeHome, store })
       },
       onQuit: quitFromUserCommand,
-      orcaAccount,
       rendererCheckpoint: state.core.rendererCheckpoint ?? undefined
     }
   )

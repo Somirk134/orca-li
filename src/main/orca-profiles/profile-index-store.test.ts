@@ -132,15 +132,76 @@ describe('profile index store', () => {
     expect(readFileSync(join(testState.dir, 'orca-data.json'), 'utf-8')).toContain('legacy')
   })
 
-  it('supersedes a sign-in still in flight before the switch is published', async () => {
-    const { createLocalOrcaProfile, setActiveOrcaProfile } = await loadProfileIndexStore()
-    const attempts = await import('./cloud-auth/profile-cloud-connect-attempts')
-    const created = createLocalOrcaProfile({ name: 'Work' })
-    const attempt = attempts.beginCloudConnectAttempt()
+  it('keeps legacy cloud-linked profiles local with their original identity and storage', async () => {
+    const profileDirectory = join(testState.dir, 'profiles', 'cloud-work')
+    mkdirSync(profileDirectory, { recursive: true })
+    const files = {
+      'orca-data.json': '{"repos":[{"id":"work-repo"}]}',
+      'profile-state.db': 'retained database bytes',
+      'account-session.json.enc': 'retained sealed credentials',
+      'browser-session-meta.json': '{"profileId":"work-browser"}'
+    }
+    for (const [file, contents] of Object.entries(files)) {
+      writeFileSync(join(profileDirectory, file), contents, 'utf-8')
+    }
+    const indexPath = join(testState.dir, 'orca-profile-index.json')
+    writeFileSync(
+      indexPath,
+      JSON.stringify({
+        schemaVersion: 1,
+        activeProfileId: 'cloud-work',
+        profiles: [
+          createDefaultLocalOrcaProfile(1),
+          {
+            id: 'cloud-work',
+            name: 'Work',
+            avatar: { kind: 'initials', initials: 'W', color: 'neutral' },
+            kind: 'cloud-linked',
+            createdAt: 2,
+            updatedAt: 3,
+            lastOpenedAt: 4,
+            cloud: {
+              cloudProfileId: 'remote-work',
+              userId: 'former-account',
+              email: 'person@example.com',
+              activeOrgId: 'former-org',
+              linkedAt: 2
+            }
+          }
+        ]
+      }),
+      'utf-8'
+    )
 
-    setActiveOrcaProfile(created.profile.id)
-
-    expect(attempts.isCloudConnectAttemptSuperseded(attempt)).toBe(true)
+    const store = await loadProfileIndexStore()
+    const active = store.ensureActiveOrcaProfile()
+    expect(active.index.activeProfileId).toBe('cloud-work')
+    expect(active.profile).toEqual({
+      id: 'cloud-work',
+      name: 'Work',
+      avatar: { kind: 'initials', initials: 'W', color: 'neutral' },
+      kind: 'local',
+      createdAt: 2,
+      updatedAt: 3,
+      lastOpenedAt: 4
+    })
+    expect(active.profileDirectory).toBe(profileDirectory)
+    expect(active.dataFile).toBe(join(profileDirectory, 'orca-data.json'))
+    expect(active.stateDatabaseFile).toBe(join(profileDirectory, 'profile-state.db'))
+    store.setActiveOrcaProfile('local-default')
+    store.setActiveOrcaProfile('cloud-work')
+    expect(store.ensureActiveOrcaProfile().profile.id).toBe('cloud-work')
+    expect(readJson(indexPath)).toMatchObject({
+      activeProfileId: 'cloud-work',
+      profiles: [
+        { id: 'local-default', kind: 'local' },
+        { id: 'cloud-work', kind: 'local' }
+      ]
+    })
+    expect(readFileSync(indexPath, 'utf-8')).not.toContain('former-account')
+    for (const [file, contents] of Object.entries(files)) {
+      expect(readFileSync(join(profileDirectory, file), 'utf-8')).toBe(contents)
+    }
   })
 
   const posixIt = process.platform === 'win32' ? it.skip : it

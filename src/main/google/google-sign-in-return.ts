@@ -2,11 +2,8 @@
 // before a sign-in takes it, and the page its tab shows. Nothing here fetches a returned address.
 import { HOST_ACCOUNT_SIGN_IN_FAILURE_COPY } from '../../shared/agent-accounts/host-account-sign-in-types'
 import type { GoogleSignInPrompt } from '../../shared/google/google-connect-types'
-import type { LoopbackCallbackHold } from '../orca-profiles/cloud-auth/loopback-callback'
-import {
-  orcaCallbackOutcome,
-  orcaCallbackReceivedPage
-} from '../orca-profiles/cloud-auth/profile-cloud-callback-page'
+import type { LoopbackCallbackHold } from '../oauth/loopback-callback'
+import { orcaCallbackOutcome, orcaCallbackReceivedPage } from '../oauth/oauth-callback-page'
 
 export const GOOGLE_CALLBACK_PATH = '/google/callback'
 

@@ -58,7 +58,7 @@ export async function startCheckRunDetailsFixWithAI(args: {
     toast.message(
       translate(
         'auto.components.editor.check.run.details.fix.with.ai.7c3e1b5d42',
-        'Open a PR or MR before launching an AI fix.'
+        'Open a PR before launching an AI fix.'
       )
     )
     return false

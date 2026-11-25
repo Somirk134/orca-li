@@ -15,10 +15,6 @@ export type HostedReviewBranchCacheIdentity = {
   branch: string
   linkedGitHubPR?: number | null
   fallbackGitHubPR?: number | null
-  linkedGitLabMR?: number | null
-  linkedBitbucketPR?: number | null
-  linkedAzureDevOpsPR?: number | null
-  linkedGiteaPR?: number | null
   localGitExecOptions?: unknown
 }
 

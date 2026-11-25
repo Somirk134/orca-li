@@ -1,4 +1,4 @@
-import { ChevronRight, ExternalLink, GitMerge } from 'lucide-react'
+import { ChevronRight, ExternalLink } from 'lucide-react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/class-names'
 import { SpinnerFrame } from '@/components/ui/LoadingSpinner'
@@ -16,14 +16,12 @@ import {
 } from '../../checks-panel/presentation/check-presentation'
 import { ChecksList } from '../../checks-panel/presentation/checks-list'
 import type { ParentPrChecksRow } from './parent-pr-checks-row-types'
-
 type FolderWorkspacePrChecksRowProps = {
   row: ParentPrChecksRow
   expanded: boolean
   onToggle: () => void
   onLoadCheckDetails: (check: PRCheckDetail) => Promise<PRCheckRunDetails | null>
 }
-
 export function FolderWorkspacePrChecksRow({
   row,
   expanded,
@@ -31,11 +29,11 @@ export function FolderWorkspacePrChecksRow({
   onLoadCheckDetails
 }: FolderWorkspacePrChecksRowProps): React.JSX.Element {
   const t = useTranslate()
-  const ReviewIcon = row.provider === 'gitlab' ? GitMerge : PullRequestIcon
+  const ReviewIcon = PullRequestIcon
   const StatusIcon = CHECK_ICON[row.checkTone] ?? CHECK_ICON.neutral
   const showStatusIcon = row.checkTone !== 'neutral'
   const animateStatusIcon = row.checkTone === 'pending'
-  const reviewProviderLabel = row.provider === 'gitlab' ? 'MR' : 'PR'
+  const reviewProviderLabel = 'PR'
   const toggleDetailsLabel = expanded
     ? t(
         'auto.components.rightSidebar.FolderWorkspacePrChecksPanel.hideDetails',
@@ -138,7 +136,6 @@ export function FolderWorkspacePrChecksRow({
     </div>
   )
 }
-
 function PrChecksRowHeader({ row }: { row: ParentPrChecksRow }): React.JSX.Element {
   return (
     <div className="flex min-w-0 items-center gap-1.5">

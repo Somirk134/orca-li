@@ -18,10 +18,6 @@ export function resolveWorktreeCardReview(
 ) {
   return {
     linkedGitHubPR: worktree.linkedPR ?? null,
-    linkedGitLabMR: worktree.linkedGitLabMR ?? null,
-    linkedBitbucketPR: worktree.linkedBitbucketPR ?? null,
-    linkedAzureDevOpsPR: worktree.linkedAzureDevOpsPR ?? null,
-    linkedGiteaPR: worktree.linkedGiteaPR ?? null,
     ...deriveWorktreeCardPrDisplay(worktree, hostedReviewEntry, prCacheEntry, t)
   }
 }

@@ -5,7 +5,7 @@ import type { OrcaRuntimeRpcServer } from '../../runtime/rpc/server/runtime-rpc'
 type PairedEnvironmentRuntimeOptions = Required<
   Pick<
     RuntimeConstructionDependencies,
-    'orchestrationEnvironmentTransport' | 'getPairedDeviceName' | 'getPairedDeviceAccount'
+    'orchestrationEnvironmentTransport' | 'getPairedDeviceName' | 'getPairedDeviceTypist'
   >
 >
 
@@ -22,8 +22,7 @@ export function createOrcadPairedEnvironmentOptions(): {
       orchestrationEnvironmentTransport: createOrchestrationEnvironmentTransport(),
       getPairedDeviceName: (pairedDeviceId) =>
         rpc?.getDeviceRegistry()?.getDevice(pairedDeviceId)?.name ?? null,
-      getPairedDeviceAccount: (pairedDeviceId, connectionClaim) =>
-        rpc?.pairedDeviceTypist(pairedDeviceId, connectionClaim) ?? null
+      getPairedDeviceTypist: (pairedDeviceId) => rpc?.pairedDeviceTypist(pairedDeviceId) ?? null
     },
     bindRpc: (server) => {
       rpc = server

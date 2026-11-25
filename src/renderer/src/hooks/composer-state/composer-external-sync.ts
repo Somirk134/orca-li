@@ -62,8 +62,6 @@ export function useComposerExternalSync(target: ComposerTargetState): ComposerEx
     setBranchNameOverride: target.workspaceIdentityState.setBranchNameOverride,
     setBranchNameOverridePreservesNameEdits:
       target.workspaceIdentityState.setBranchNameOverridePreservesNameEdits,
-    setLinkedGitLabIssue: target.workspaceIdentityState.setLinkedGitLabIssue,
-    setLinkedGitLabMR: target.workspaceIdentityState.setLinkedGitLabMR,
     setLinkedIssue: target.workspaceIdentityState.setLinkedIssue,
     setLinkedPR: target.workspaceIdentityState.setLinkedPR,
     setLinkedTaskSourceContext: target.sourceContextState.setLinkedTaskSourceContext,
@@ -87,8 +85,6 @@ export function useComposerExternalSync(target: ComposerTargetState): ComposerEx
       target.workspaceIdentityState.setBranchNameOverridePreservesNameEdits,
     setCompareBaseRef: target.workspaceIdentityState.setCompareBaseRef,
     setForkPushWarning: target.workspaceIdentityState.setForkPushWarning,
-    setLinkedGitLabIssue: target.workspaceIdentityState.setLinkedGitLabIssue,
-    setLinkedGitLabMR: target.workspaceIdentityState.setLinkedGitLabMR,
     setLinkedIssue: target.workspaceIdentityState.setLinkedIssue,
     setLinkedPR: target.workspaceIdentityState.setLinkedPR,
     setLinkedTaskSourceContext: target.sourceContextState.setLinkedTaskSourceContext,

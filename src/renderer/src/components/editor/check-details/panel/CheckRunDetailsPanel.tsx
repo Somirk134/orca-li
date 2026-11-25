@@ -15,7 +15,6 @@ import { CopyTextButton } from '@/components/clipboard/CopyTextButton'
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
 import { useCheckDetailsReadingPosition } from '../reading/use-check-details-reading-position'
 import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
-
 function formatCheckTimestamp(
   value: string | null | undefined,
   intlLocale: string = getIntlLocale()
@@ -34,17 +33,11 @@ function formatCheckTimestamp(
     minute: '2-digit'
   })
 }
-
 type CheckStatusLike = {
-  gitlabAllowedFailure?: boolean
   status: GitHubChecks.PRCheckDetail['status'] | (string & {}) | null | undefined
   conclusion: GitHubChecks.PRCheckDetail['conclusion'] | (string & {}) | null | undefined
 }
-
 function getCheckStatusLabel(check: CheckStatusLike, t: Translate = translate): string {
-  if (check.gitlabAllowedFailure === true && check.conclusion === 'neutral') {
-    return t('checks.gitlabAllowedFailure', 'Allowed to fail')
-  }
   const conclusion = check.conclusion ?? 'pending'
   switch (conclusion) {
     case 'success':
@@ -69,7 +62,6 @@ function getCheckStatusLabel(check: CheckStatusLike, t: Translate = translate): 
         : t('auto.components.editor.CheckRunDetailsPanel.3d9f2b8e14', 'Pending')
   }
 }
-
 function isFailureState(state: string | null | undefined): boolean {
   return (
     state === 'failure' ||
@@ -81,7 +73,6 @@ function isFailureState(state: string | null | undefined): boolean {
     state === 'timed_out'
   )
 }
-
 export function CheckRunDetailsPanel({
   check,
   details,
@@ -159,7 +150,6 @@ export function CheckRunDetailsPanel({
   const hasAnnotations = (details?.annotations.length ?? 0) > 0
   const hasJobs = jobs.length > 0
   const outputClipboardText = details ? formatCheckRunOutputForClipboard(details) : ''
-
   return (
     <div className="flex h-full min-h-0 flex-col bg-editor-surface">
       <div className="border-b border-border px-5 py-4">
@@ -322,7 +312,6 @@ export function CheckRunDetailsPanel({
                 return hasJobs ? (
                   <CheckRunJobs
                     key="jobs"
-                    check={check}
                     jobs={jobs}
                     hasFailedJobs={failedJobs.length > 0}
                     positionOwner={positionOwner}

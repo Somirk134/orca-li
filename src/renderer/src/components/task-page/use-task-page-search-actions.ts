@@ -31,8 +31,7 @@ export function useTaskPageSearchActions(model: TaskPageGitHubQuietRefreshModel)
     newIssueOpen,
     newLinearProjectOpen,
     newLinearIssueOpen,
-    activeGithubTaskKind,
-    newJiraIssueOpen
+    activeGithubTaskKind
   } = model
   const applyPRFilterChange = useCallback(
     (change: PRFilterChange): void => {
@@ -162,7 +161,6 @@ export function useTaskPageSearchActions(model: TaskPageGitHubQuietRefreshModel)
       newIssueOpen ||
       newLinearProjectOpen ||
       newLinearIssueOpen ||
-      newJiraIssueOpen ||
       activeModal !== 'none'
     ) {
       return
@@ -201,7 +199,7 @@ export function useTaskPageSearchActions(model: TaskPageGitHubQuietRefreshModel)
     newIssueOpen,
     newLinearProjectOpen,
     newLinearIssueOpen,
-    newJiraIssueOpen,
+
     taskSource,
     taskSearchInputRef
   ])

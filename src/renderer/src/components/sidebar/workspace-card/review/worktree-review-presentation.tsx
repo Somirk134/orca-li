@@ -3,7 +3,6 @@ import {
   type CheckPresentationOutcome
 } from '../../../../../../shared/source-control/checks/provider-check-summary'
 import { createElement } from 'react'
-import { GitMerge } from 'lucide-react'
 import { cn } from '@/lib/class-names'
 import { getReviewStateIcon } from '@/components/github/review-state-presentation'
 import '../activity/worktree-card-empty-inputs'
@@ -13,26 +12,6 @@ import type { WorktreeCardPrDisplay } from './worktree-card-pr-display'
 // Last-known review data; the marker lets offscreen rows drop it so reveal re-anchors its shared clock.
 export const STALE_REVIEW_SHIMMER =
   'stale-review-shimmer shimmer shimmer-duration-2400 shimmer-steps-30'
-
-export function getReviewLabel(review: WorktreeCardPrDisplay): 'MR' | 'PR' {
-  return review.provider === 'gitlab' ? 'MR' : 'PR'
-}
-
-export function getProviderName(review: WorktreeCardPrDisplay): string {
-  if (review.provider === 'gitlab') {
-    return 'GitLab'
-  }
-  if (review.provider === 'bitbucket') {
-    return 'Bitbucket'
-  }
-  if (review.provider === 'azure-devops') {
-    return 'Azure DevOps'
-  }
-  if (review.provider === 'gitea') {
-    return 'Gitea'
-  }
-  return 'GitHub'
-}
 
 // Open reviews take check tones; draft/closed/merged keep state tones, and unconfirmed stateless rows flag problems only.
 export function getReviewChecksTone(status: CheckPresentationOutcome | undefined): string | null {
@@ -78,18 +57,14 @@ function getStateTone(state: WorktreeCardPrDisplay['state']): string {
 export function ReviewIcon({
   review,
   className,
-  variant = 'provider',
   showChecks = true
 }: {
   review: Pick<WorktreeCardPrDisplay, 'state' | 'status' | 'checksSummary'> &
     Partial<Pick<WorktreeCardPrDisplay, 'provider'>>
   className?: string
-  variant?: 'provider' | 'generic'
   showChecks?: boolean
 }): React.JSX.Element {
-  const providerIcon =
-    variant === 'provider' && review.provider === 'gitlab' ? GitMerge : PullRequestIcon
-  const Icon = getReviewStateIcon(review.state) ?? providerIcon
+  const Icon = getReviewStateIcon(review.state) ?? PullRequestIcon
   return createElement(Icon, {
     className: cn(
       className,

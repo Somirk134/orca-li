@@ -5,16 +5,11 @@
 # Render-time reads of providerRuntimeSessionGeneration (lib/provider-runtime-context.ts; hazard live-read-in-memo-block).
 src/renderer/src/components/feature-wall/setup/FeatureWallSetupChecklist.tsx
 src/renderer/src/components/feature-wall/setup/integrations/use-integration-connection-status.ts
-src/renderer/src/components/integrations/task-trackers/jira-integration-card.tsx
 src/renderer/src/components/integrations/task-trackers/linear-integration-card.tsx
-src/renderer/src/components/new-workspace/source-search/use-jira-source-connection.ts
 src/renderer/src/components/new-workspace/source-search/use-work-item-source-foundation.ts
 src/renderer/src/components/settings/skills/linear/LinearAgentSkillPane.tsx
 src/renderer/src/components/settings/tasks/use-task-source-provider-readiness.ts
 src/renderer/src/components/sidebar/workspace-card/details/use-worktree-card-review-details.ts
-src/renderer/src/components/task-page/jira/Content.tsx
-src/renderer/src/components/task-page/jira/listing/use-task-page-jira-list-projection.ts
-src/renderer/src/components/task-page/jira/use-task-page-jira-list-state.ts
 src/renderer/src/runtime/hosts/observations/use-integration-provider-status-refresh.ts
 
 # structuredSessionSelectionAuthority/Controller read module state the selection lifetime replaces (live-read-in-memo-block).
@@ -34,7 +29,6 @@ src/renderer/src/components/right-sidebar/file-explorer/panel/FileExplorerVirtua
 src/renderer/src/components/right-sidebar/file-explorer/tree/FileExplorerFilesTreePane.tsx
 src/renderer/src/components/sidebar/worktree-list/viewport/VirtualizedWorktreeViewport.tsx
 src/renderer/src/components/automations/authoring/WorkspaceCombobox.tsx
-src/renderer/src/components/skills/installation/SkillInstallWorkspaceCombobox.tsx
 
 # The workbench subtree relies on the shell re-rendering on every app render.
 src/renderer/src/app-shell/AppWorkspaceShell.tsx

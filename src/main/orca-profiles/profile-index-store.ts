@@ -26,8 +26,6 @@ import {
   getProfileUserDataPath
 } from './profile-storage-paths'
 import { copyLegacyStateToProfile } from './storage/profile-legacy-state-import'
-import { supersedeCloudConnectAttempts } from './cloud-auth/profile-cloud-connect-attempts'
-import { observeActiveTeamProfile } from './cloud-auth/active-team-capabilities'
 import { profileStateJsonExportPaths } from '../persistence/profile-state/legacy-json/profile-state-export-path'
 import { hasProfileStateAuthorityMarker } from '../persistence/profile-state/database/profile-state-authority-marker'
 import { profileStateDatabaseBackups } from '../persistence/profile-state/backup/profile-state-backup-path'
@@ -44,7 +42,9 @@ function isObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
-function isProfileSummary(value: unknown): value is OrcaProfileSummary {
+function isProfileSummary(
+  value: unknown
+): value is Omit<OrcaProfileSummary, 'kind'> & { kind: 'local' | 'cloud-linked'; cloud?: unknown } {
   if (!isObject(value)) {
     return false
   }
@@ -72,7 +72,10 @@ function normalizeProfileIndex(raw: unknown): OrcaProfileIndex | null {
   if (!isObject(raw) || !Array.isArray(raw.profiles)) {
     return null
   }
-  const profiles = raw.profiles.filter(isProfileSummary)
+  const profiles = raw.profiles.filter(isProfileSummary).map(({ cloud: _cloud, ...profile }) => ({
+    ...profile,
+    kind: 'local' as const
+  }))
   const activeProfileId =
     typeof raw.activeProfileId === 'string' &&
     profiles.some((profile) => profile.id === raw.activeProfileId)
@@ -128,10 +131,6 @@ export function writeProfileIndex(indexPath: string, index: OrcaProfileIndex): v
   writeFileSync(tmpPath, JSON.stringify(index, null, 2), 'utf-8')
   fsyncFileSync(tmpPath)
   renameSync(tmpPath, indexPath)
-  const active = index.profiles.find((profile) => profile.id === index.activeProfileId)
-  if (active) {
-    observeActiveTeamProfile(dirname(indexPath), active)
-  }
   bestEffortFsyncDirectorySync(dirname(indexPath))
 }
 
@@ -292,8 +291,6 @@ export function setActiveOrcaProfile(
     profiles
   }
   mkdirSync(getOrcaProfileDirectory(profileId, userDataPath), { recursive: true })
-  // A sign-in still in flight belongs to the profile being left.
-  supersedeCloudConnectAttempts()
   writeProfileIndex(getOrcaProfileIndexPath(userDataPath), nextIndex)
   return {
     activeProfileId: nextIndex.activeProfileId,

@@ -55,7 +55,6 @@ import {
 } from '../remote-runtime/orcad-lifecycle/orcad-peer-desktops-contract'
 import { OrcadTerminalCensusParamsSchema } from '../remote-runtime/orcad-lifecycle/orcad-terminal-census'
 import { RegisterDeviceKeyParamsSchema } from '../remote-runtime/pairing/device-key-registration-contract'
-import { DeclareOrcaAccountParamsSchema } from '../remote-runtime/pairing/paired-desktop-account-contract'
 import { PairingCreateOfferParamsSchema } from '../remote-runtime/pairing/pairing-create-offer-contract'
 import { ExchangePairingTicketParamsSchema } from '../remote-runtime/pairing/ticket-exchange-contract'
 import {
@@ -107,12 +106,6 @@ import {
   AiVaultPrepareSessionResumeParams,
   AiVaultSessionTitlesParams
 } from './ai-vault/ai-vault-params'
-import {
-  ArtifactsDeleteParams,
-  ListOptions,
-  SourceRequest,
-  WriteRequest
-} from './artifacts/artifacts-params'
 import {
   AutomationCreate,
   AutomationId,
@@ -413,28 +406,6 @@ import {
   OrcadMigrationCommitCatalogParams
 } from './host-management/orcad-migration-params'
 import { StatusGetParams } from './host-management/status-params'
-import { JiraFavouriteFilterParams } from './jira/jira-favourite-filter-params'
-import {
-  AssignableUsers,
-  AttachmentImage,
-  CancelGenerateIssueSummary,
-  Connect,
-  CreateIssue as CreateIssueOfJiraParams,
-  GenerateIssueSummary,
-  IssueComment as IssueCommentOfJiraParams,
-  IssueKey,
-  IssueUpdate,
-  ListIssues,
-  ProjectIssueTypeFields,
-  ProjectIssueTypes,
-  ProjectStatusOrder,
-  SearchIssues,
-  SelectSite,
-  SiteSelection,
-  UserSearch
-} from './jira/jira-params'
-import { JiraQuickFilterStateParam } from './jira/jira-quick-filter-params'
-import { JiraSavedFilterMutationParam } from './jira/jira-saved-filter-params'
 import {
   AgentIssueContext,
   AgentSearchIssues,
@@ -453,24 +424,21 @@ import {
   LinearTeamLookup,
   LinearWorkspaceRead
 } from './linear/linear-agent-access-params'
+import { ListIssues, McpListIssues } from './linear/linear-issue-list-params'
 import {
-  ListIssues as ListIssuesOfLinearIssueListParams,
-  McpListIssues
-} from './linear/linear-issue-list-params'
-import {
-  Connect as ConnectOfLinearParams,
+  Connect,
   CreateIssue as CreateIssueOfLinearParams,
   CustomViewContents,
   CustomViewId,
   IssueComment as IssueCommentOfLinearParams,
   IssueId,
-  IssueUpdate as IssueUpdateOfLinearParams,
+  IssueUpdate,
   LinearIssueCommentsParams,
   ListCustomViews,
   ListProjects,
   ProjectId,
   ProjectIssues,
-  SearchIssues as SearchIssuesOfLinearParams,
+  SearchIssues,
   SelectWorkspace,
   TeamId,
   WorkspaceSelection
@@ -502,14 +470,6 @@ import {
   NotificationUnsubscribeParams,
   NotificationsSubscribeParams
 } from './notifications/notifications-params'
-import {
-  OrcaAccountSelectOrgParams,
-  OrcaAccountSignInCompleteParams,
-  OrcaAccountSignInFlowParams,
-  OrcaAccountSignInStartParams,
-  OrcaAccountSignInWaitParams,
-  OrcaAccountUnsubscribeParams
-} from './orca-account-params'
 import { ClientAskOutcomeParams } from './orchestration/client-ask-outcome-params'
 import { ApprovalAnswerParams } from './orchestration/orchestration-approval-answer-params'
 import {
@@ -672,28 +632,6 @@ import {
   WorktreeSelector as WorktreeSelectorOfGitParams
 } from './source-control/git-params'
 import {
-  AddIssueComment,
-  AddMRComment,
-  AddMRInlineComment,
-  CreateIssue as CreateIssueOfGitlabParams,
-  EmptyParams,
-  GitLabRateLimit,
-  IssuesList as IssuesListOfGitlabParams,
-  JobTrace,
-  MergeMr,
-  MergeRequestsList,
-  RepoSelector as RepoSelectorOfGitlabParams,
-  ResolveMRDiscussion,
-  RetryJob,
-  UpdateIssue as UpdateIssueOfGitlabParams,
-  UpdateMr,
-  UpdateMrReviewers,
-  UpdateMrState,
-  WorkItemByPath,
-  WorkItemDetails as WorkItemDetailsOfGitlabParams,
-  WorkItemsList as WorkItemsListOfGitlabParams
-} from './source-control/gitlab-params'
-import {
   HostedReviewCreate,
   HostedReviewCreationEligibility,
   HostedReviewForBranch
@@ -840,7 +778,6 @@ import {
   WorktreePsParams,
   WorktreeRemove,
   WorktreeResolveCallerParent,
-  WorktreeResolveMrBase,
   WorktreeResolvePrBase,
   WorktreeRestore,
   WorktreeRunApprovedSetup,
@@ -864,7 +801,6 @@ import {
   SkillInstallRequestSchema,
   SkillRemoveRequestSchema
 } from '../skills/installation/skill-install-contract'
-import { AgentSkillShareRequestSchema } from '../skills/sharing/agent-skill-sharing-contract'
 import {
   SkillUploadBeginRequestSchema,
   SkillUploadChunkRequestSchema,
@@ -1006,13 +942,6 @@ export const RPC_PARAMS_BY_METHOD = {
   'aiVault.searchSessions': AiVaultSearchRequestSchema,
   'aiVault.searchStatus': AiVaultSearchStatusRequestSchema,
   'aiVault.setSearchEnabled': AiVaultSetSearchEnabledParamsSchema,
-  'artifacts.delete': ArtifactsDeleteParams,
-  'artifacts.getPublishedLink': SourceRequest,
-  'artifacts.list': ListOptions,
-  'artifacts.publish': WriteRequest,
-  'artifacts.share': WriteRequest,
-  'artifacts.unshare': SourceRequest,
-  'artifacts.update': WriteRequest,
   'automation.create': AutomationCreate,
   'automation.delete': AutomationId,
   'automation.list': AutomationList,
@@ -1325,28 +1254,6 @@ export const RPC_PARAMS_BY_METHOD = {
   'github.workItem': WorkItem,
   'github.workItemByOwnerRepo': WorkItemByOwnerRepo,
   'github.workItemDetails': WorkItemDetails,
-  'gitlab.addIssueComment': AddIssueComment,
-  'gitlab.addMRComment': AddMRComment,
-  'gitlab.addMRInlineComment': AddMRInlineComment,
-  'gitlab.createIssue': CreateIssueOfGitlabParams,
-  'gitlab.diagnoseAuth': EmptyParams,
-  'gitlab.jobTrace': JobTrace,
-  'gitlab.listAssignableUsers': RepoSelectorOfGitlabParams,
-  'gitlab.listIssues': IssuesListOfGitlabParams,
-  'gitlab.listLabels': RepoSelectorOfGitlabParams,
-  'gitlab.listMRs': MergeRequestsList,
-  'gitlab.listWorkItems': WorkItemsListOfGitlabParams,
-  'gitlab.mergeMR': MergeMr,
-  'gitlab.rateLimit': GitLabRateLimit,
-  'gitlab.resolveMRDiscussion': ResolveMRDiscussion,
-  'gitlab.retryJob': RetryJob,
-  'gitlab.todos': RepoSelectorOfGitlabParams,
-  'gitlab.updateIssue': UpdateIssueOfGitlabParams,
-  'gitlab.updateMR': UpdateMr,
-  'gitlab.updateMRReviewers': UpdateMrReviewers,
-  'gitlab.updateMRState': UpdateMrState,
-  'gitlab.workItemByPath': WorkItemByPath,
-  'gitlab.workItemDetails': WorkItemDetailsOfGitlabParams,
   'google.calendar.calendars': CalendarCalendarsParams,
   'google.calendar.create': CalendarCreateParams,
   'google.calendar.delete': CalendarDeleteParams,
@@ -1389,7 +1296,6 @@ export const RPC_PARAMS_BY_METHOD = {
   'google.signIn.start': GoogleSignInStartParams,
   'google.signIn.wait': GoogleSignInWaitParams,
   'google.status': GoogleStatusParams,
-  'host.declareAccount': DeclareOrcaAccountParamsSchema,
   'host.declareClient': OrcadDeclareClientParamsSchema,
   'host.gitBash.isAvailable': null,
   'host.peerDesktops': OrcadPeerDesktopsParamsSchema,
@@ -1401,34 +1307,6 @@ export const RPC_PARAMS_BY_METHOD = {
   'hostedReview.createStacked': HostedReviewCreate,
   'hostedReview.forBranch': HostedReviewForBranch,
   'hostedReview.getCreationEligibility': HostedReviewCreationEligibility,
-  'jira.addIssueComment': IssueCommentOfJiraParams,
-  'jira.attachmentImage': AttachmentImage,
-  'jira.cancelGenerateIssueSummary': CancelGenerateIssueSummary,
-  'jira.connect': Connect,
-  'jira.createIssue': CreateIssueOfJiraParams,
-  'jira.disconnect': SiteSelection,
-  'jira.generateIssueSummary': GenerateIssueSummary,
-  'jira.getIssue': IssueKey,
-  'jira.getIssueStream': IssueKey,
-  'jira.getProjectStatusOrder': ProjectStatusOrder,
-  'jira.issueComments': IssueKey,
-  'jira.issueCommentsStream': IssueKey,
-  'jira.listAssignableUsers': AssignableUsers,
-  'jira.listCreateFields': ProjectIssueTypeFields,
-  'jira.listFavouriteFilters': JiraFavouriteFilterParams,
-  'jira.listIssueTypes': ProjectIssueTypes,
-  'jira.listIssues': ListIssues,
-  'jira.listPriorities': SiteSelection,
-  'jira.listProjects': SiteSelection,
-  'jira.listTransitions': IssueKey,
-  'jira.lookupIssueSummary': IssueKey,
-  'jira.readStatus': null,
-  'jira.searchIssues': SearchIssues,
-  'jira.searchUsers': UserSearch,
-  'jira.selectSite': SelectSite,
-  'jira.status': null,
-  'jira.testConnection': SiteSelection,
-  'jira.updateIssue': IssueUpdate,
   'layout.apply': LayoutApplyParams,
   'layout.getRemoteSnapshots': null,
   'layout.reopenHeldPanes': LayoutReopenHeldPanesParams,
@@ -1446,7 +1324,7 @@ export const RPC_PARAMS_BY_METHOD = {
   'linear.agentTeamStates': LinearTeamLookup,
   'linear.commentDelete': LinearCommentDelete,
   'linear.commentEdit': LinearCommentEdit,
-  'linear.connect': ConnectOfLinearParams,
+  'linear.connect': Connect,
   'linear.createIssue': CreateIssueOfLinearParams,
   'linear.createProject': CreateProject,
   'linear.disconnect': WorkspaceSelection,
@@ -1464,21 +1342,21 @@ export const RPC_PARAMS_BY_METHOD = {
   'linear.listCustomViewIssues': CustomViewContents,
   'linear.listCustomViewProjects': CustomViewContents,
   'linear.listCustomViews': ListCustomViews,
-  'linear.listIssues': ListIssuesOfLinearIssueListParams,
+  'linear.listIssues': ListIssues,
   'linear.listProjectIssues': ProjectIssues,
   'linear.listProjects': ListProjects,
   'linear.listTeams': WorkspaceSelection,
   'linear.mcpListIssues': McpListIssues,
   'linear.resolveCurrentIssue': LinearCurrentContext,
   'linear.saveIssue': LinearSaveIssue,
-  'linear.searchIssues': SearchIssuesOfLinearParams,
+  'linear.searchIssues': SearchIssues,
   'linear.selectWorkspace': SelectWorkspace,
   'linear.status': null,
   'linear.teamLabels': TeamId,
   'linear.teamMembers': TeamId,
   'linear.teamStates': TeamId,
   'linear.testConnection': WorkspaceSelection,
-  'linear.updateIssue': IssueUpdateOfLinearParams,
+  'linear.updateIssue': IssueUpdate,
   'linkPreview.get': LinkPreviewGetParams,
   'managedRuntime.cancel': ManagedRuntimeCancelParams,
   'managedRuntime.install': ManagedRuntimeAgentParams,
@@ -1523,15 +1401,6 @@ export const RPC_PARAMS_BY_METHOD = {
   'notifications.reportDesktopPresence': NotificationReportDesktopPresenceParams,
   'notifications.subscribe': NotificationsSubscribeParams,
   'notifications.unsubscribe': NotificationUnsubscribeParams,
-  'orcaAccount.selectOrg': OrcaAccountSelectOrgParams,
-  'orcaAccount.signIn.cancel': OrcaAccountSignInFlowParams,
-  'orcaAccount.signIn.complete': OrcaAccountSignInCompleteParams,
-  'orcaAccount.signIn.start': OrcaAccountSignInStartParams,
-  'orcaAccount.signIn.wait': OrcaAccountSignInWaitParams,
-  'orcaAccount.signOut': null,
-  'orcaAccount.status': null,
-  'orcaAccount.subscribe': null,
-  'orcaAccount.unsubscribe': OrcaAccountUnsubscribeParams,
   'orcad.migration.abortCatalog': OrcadMigrationCatalogParams,
   'orcad.migration.abortCatalogByReference': OrcadMigrationCatalogReferenceParams,
   'orcad.migration.catalogState': OrcadMigrationCatalogParams,
@@ -1712,7 +1581,6 @@ export const RPC_PARAMS_BY_METHOD = {
   'skills.previewDelete': SkillDeleteRequestSchema,
   'skills.previewInstall': SkillInstallPreviewRequestSchema,
   'skills.removeInstall': SkillRemoveRequestSchema,
-  'skills.share': AgentSkillShareRequestSchema,
   'skills.uploadChunk': SkillUploadChunkRequestSchema,
   'ssh.addTarget': SshTargetAdd,
   'ssh.browseDir': SshBrowseDir,
@@ -1773,13 +1641,9 @@ export const RPC_PARAMS_BY_METHOD = {
   'terminalDaemon.setLimit': TerminalLimitUpdateParams,
   'terminalDaemon.severedStatus': null,
   'ui.get': null,
-  'ui.getJiraQuickFilters': null,
-  'ui.getJiraSavedFilters': null,
-  'ui.mutateJiraSavedFilters': JiraSavedFilterMutationParam,
   'ui.recordFeatureInteraction': FeatureInteractionIdParam,
   'ui.set': UiUpdate,
   'ui.setCollapsed': SetCollapsedParams,
-  'ui.setJiraQuickFilters': JiraQuickFilterStateParam,
   'updater.check': UpdaterCheckParams,
   'updater.download': null,
   'updater.getStatus': null,
@@ -1807,7 +1671,6 @@ export const RPC_PARAMS_BY_METHOD = {
   'worktree.previewNestedRemoval': WorktreePreviewNestedRemoval,
   'worktree.ps': WorktreePsParams,
   'worktree.resolveCallerParent': WorktreeResolveCallerParent,
-  'worktree.resolveMrBase': WorktreeResolveMrBase,
   'worktree.resolvePrBase': WorktreeResolvePrBase,
   'worktree.restore': WorktreeRestore,
   'worktree.rm': WorktreeRemove,

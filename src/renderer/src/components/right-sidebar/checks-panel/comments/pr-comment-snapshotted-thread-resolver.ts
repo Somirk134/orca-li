@@ -1,16 +1,12 @@
 import type { HostedReviewInfo } from '../../../../../../shared/source-control/hosted-review/hosted-review-contracts'
-import type {
-  PendingPRCommentAiAckGithubResolveTarget,
-  PendingPRCommentAiAckGitlabTarget
-} from './pr-comments-ai-launch-ack'
-
-/** Host outcome shape; GitLab reports a message, GitHub only reports success. */
-export type SnapshottedThreadResolveOutcome = { ok: boolean; error?: string }
-
+import type { PendingPRCommentAiAckGithubResolveTarget } from './pr-comments-ai-launch-ack'
+export type SnapshottedThreadResolveOutcome = {
+  ok: boolean
+  error?: string
+}
 export type SnapshottedThreadResolverDeps = {
   provider: HostedReviewInfo['provider']
   githubResolveTarget?: PendingPRCommentAiAckGithubResolveTarget
-  gitlabTarget?: PendingPRCommentAiAckGitlabTarget
   resolveReviewThread: (
     repoPath: string,
     prNumber: number,
@@ -22,20 +18,11 @@ export type SnapshottedThreadResolverDeps = {
       prRepo?: PendingPRCommentAiAckGithubResolveTarget['prRepo']
     }
   ) => Promise<boolean>
-  resolveGitLabDiscussion: (args: {
-    repoPath: string
-    repoId: string
-    iid: number
-    discussionId: string
-    resolved: boolean
-    repoOwnerExecutionHostId: string
-  }) => Promise<SnapshottedThreadResolveOutcome>
   /** False once the panel moved to another review: host calls continue, UI writes stop. */
   isPanelStillOnLaunchReview: () => boolean
   onResolvedOptimistically: (threadId: string) => void
   onResolveFailed: (args: { threadId: string; error?: string }) => void
 }
-
 /** Use the snapshotted launch review for host resolves even if the panel switches before prompt delivery. */
 export function buildSnapshottedThreadResolver(
   deps: SnapshottedThreadResolverDeps
@@ -53,25 +40,11 @@ export function buildSnapshottedThreadResolver(
     return true
   }
 }
-
 async function resolveOnHost(
   deps: SnapshottedThreadResolverDeps,
   threadId: string
 ): Promise<SnapshottedThreadResolveOutcome> {
   try {
-    if (deps.provider === 'gitlab') {
-      if (!deps.gitlabTarget) {
-        return { ok: false }
-      }
-      return await deps.resolveGitLabDiscussion({
-        repoPath: deps.gitlabTarget.repoPath,
-        repoId: deps.gitlabTarget.repoId,
-        iid: deps.gitlabTarget.iid,
-        discussionId: threadId,
-        resolved: true,
-        repoOwnerExecutionHostId: deps.gitlabTarget.ownerHostId
-      })
-    }
     if (deps.provider !== 'github' || !deps.githubResolveTarget) {
       return { ok: false }
     }

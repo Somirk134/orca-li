@@ -1528,22 +1528,6 @@
         }
       }
     },
-    "cloudConsole": {
-      "manageInBrowser": "Tarayıcıda yönet",
-      "openFailed": "Tarayıcı açılamadı. Yeniden deneyin.",
-      "teamAdmin": {
-        "title": "Ekip ve yönetici",
-        "description": "Ekibinizi tarayıcıda yönetin."
-      },
-      "signInFailed": "Konsolda oturumunuz açılamadı",
-      "signInFailedDetail": "Tarayıcınız konsolu yine de açtı. Devam etmek için orada oturum açın."
-    },
-    "computerUse": {
-      "teamDisabled": "Computer Use ekibiniz tarafından kapatıldı."
-    },
-    "artifacts": {
-      "teamDisabled": "Artifact paylaşımı ekibiniz tarafından kapatıldı."
-    },
     "general": {
       "openInMenu": {
         "keyword": {
@@ -1569,9 +1553,6 @@
           "star": "yıldız",
           "confirmations": "onaylar",
           "ask_before": "önce sor",
-          "artifact": "artifact",
-          "share": "paylaş",
-          "link": "bağlantı",
           "diff": "diff",
           "whitespace": "boşluk",
           "spaces": "boşluklar",
@@ -1623,8 +1604,6 @@
         "workspace": "Bir çalışma alanını silme",
         "automation": "Bir otomasyonu silme",
         "automationHelp": "Çalıştırma geçmişi de silinir.",
-        "artifact": "Bir artifact'i silme",
-        "artifactHelp": "Herkese açık bağlantıya sahip olan herkes erişimini kaybeder.",
         "chat": "Sohbet silme"
       },
       "pages": {
@@ -1676,7 +1655,6 @@
       "progress": "Orca {{version}} sürümünün kullanımınıza sunulmasına kalan süre",
       "skipDelayOnceHint": "Bu sürümü şimdi kontrol edin. Gecikme ayarınız değişmez.",
       "ee1d96f74a": "Gecikmeyi bir kez atla",
-      "teamManaged": "Ekibiniz tarafından ayarlandı",
       "1b4d825e0e": "Güncelleme gecikmesi",
       "description": "Orca bir sürümü sunmadan önce yayınlanmasının üzerinden bu kadar gün geçmesini bekler."
     },
@@ -2081,26 +2059,12 @@
           "66e3bd7ce6": "{{value0}} adresine gönderildi",
           "53883b7bc3": "{{value0}} adresine gönderilemedi"
         },
-        "jira": {
-          "856083302c": "Jira bağlantısının yerini daha yeni bir istek aldı."
-        },
         "orca": {
           "profiles": {
             "612f7f6861": "Profil oluşturulamadı",
-            "319d7cf39b": "Bulut profili oluşturuldu",
-            "d6e764e7db": "Bu profili yeniden bağla",
-            "f0c9e11a6d": "Bulut profili oluşturulamadı",
-            "8b8fa73174": "Orca Cloud oturum açma yapılandırılmamış",
-            "33290e88ed": "Profil bağlanamadı",
-            "9fcb07a796": "Profil bağlandı",
-            "2f6c78a039": "Profil kimlik doğrulaması yenilenemedi",
-            "a37b5e6d37": "Orca oturumu kapatıldı",
-            "83600521e7": "Çıkış yapılamadı",
-            "76deec8f58": "Organizasyon değiştirilemedi",
             "7d4bc516ee": "Profil değiştirilemedi",
             "f518e89aa5": "Proje bu profilde zaten mevcut",
-            "f03ae7f27b": "Proje aktarılamadı",
-            "signInTimedOut": "Oturum açma zaman aşımına uğradı"
+            "f03ae7f27b": "Proje aktarılamadı"
           }
         },
         "runtime": {
@@ -2808,7 +2772,6 @@
         "folderWorkspaceCreateFailedTitle": "Klasör çalışma alanı oluşturma başarısız oldu",
         "folderWorkspaceCreateFailedMessage": "Klasör çalışma alanı oluşturulamadı. Yukarıdaki hata ayrıntılarını kontrol edip tekrar deneyin.",
         "setupAgentStartupPolicySaveFailed": "Kurulum başlangıç davranışı kaydedilemedi.",
-        "5f3d2c8a1b": "MR tabanı belirlenemedi.",
         "dropPartiallyAttached_one": "{{count}} öğeden {{failureCount}} tanesi eklenemedi.",
         "dropPartiallyAttached_other": "{{count}} öğeden {{failureCount}} tanesi eklenemedi.",
         "githubLinkUnresolvedForProject": "{{repository}}#{{number}} yüklenemedi. Kaydın var olduğunu, erişiminiz olduğunu ve seçili projenin origin ya da upstream repository'sine ait olduğunu kontrol edin.",
@@ -2853,7 +2816,6 @@
         "d91ae31fbd": "macOS İzinleri",
         "31e57d1c70": "Dosyalar, terminaller, Git ve çalışma alanları için SSH üzerinden mevcut makineleri kullanın.",
         "94a5afe910": "SSH Sunucuları",
-        "40d80bad8a": "Beta",
         "de0c2907a1": "Uzak Orca Sunucuları",
         "b351014180": "Orca istatistikleri; Claude, Codex, OpenCode ve Muse token analizleri ile Grok abonelik kullanımı.",
         "d72a58b5b9": "İstatistikler ve Kullanım",
@@ -2876,7 +2838,7 @@
         "85f4fd7710": "Görev Kaynakları",
         "ab4b21b58e": "Branch adlandırma, taban referanslar ve Git AI Yazarı.",
         "09607cb0fe": "Git ve Kaynak Kontrolü",
-        "33a5e1d597": "GitHub, GitLab, Linear ve kaynak barındırma hizmetlerini bağlayın.",
+        "33a5e1d597": "GitHub ve Linear’ı bağlayın.",
         "2b043783ef": "Entegrasyonlar",
         "2cd4ea75da": "Çalışma alanı varsayılanları, uygulama kurulumu ve bakım.",
         "13241992bd": "Genel",
@@ -2908,12 +2870,8 @@
         "linearTitle": "Linear",
         "linearDescription": "Linear'ın Orca'da nasıl çalıştığı, kurulum kontrol listesi, ajan becerisi ve örnek istemler.",
         "tasksDescription": "Sağlayıcıları bağlayın, Linear becerisini yükleyin ve Görevler bölümünde nelerin görüneceğini seçin.",
-        "artifactsTitle": "Artifact'ler",
-        "artifactsDescription": "HTML ve Markdown dosyalarını ekibinizle paylaşın ve genel bağlantılarını yönetin.",
         "automationsTitle": "Otomasyonlar",
         "automationsDescription": "Ajan işini zamanlayın ve Otomasyonlar'ın kenar çubuğunda görünüp görünmeyeceğini seçin.",
-        "shareSkillsTitle": "Becerileri paylaş",
-        "shareSkillsDescription": "Becerilerinizi listelenmemiş bir bağlantıyla paylaşın. Bağlantıya sahip olan herkes onları yükleyebilir.",
         "floatingWorkspaceWebDescription": "Genel terminal ve markdown sekmeleri."
       },
       "useAppMenuPaste": {
@@ -3172,103 +3130,10 @@
         "refreshTaskFailed": "Bu görev yenilenemedi. Yeniden deneyin.",
         "refreshTaskUnsupported": "Görevleri burada yenileyebilmek için bu sunucudaki Orca’yı güncelleyin."
       },
-      "GitLabItemDialog": {
-        "65e784c1f1": "Yeniden aç",
-        "a199eb364b": "Kapat",
-        "16b3412570": "Merge",
-        "131865e231": "Çalışma alanı oluştur",
-        "f2e64d1c20": "GitLab'da aç",
-        "84012fa8fb": "Yorum",
-        "c08e1d5a57": "{{value0}}{{value1}} üzerine yorum yapın…",
-        "f11e3e7675": "Bu MR için pipeline çalıştırması yok.",
-        "808b1ca1ba": "Değiştirilen dosya yok.",
-        "007423f585": "Diff içeriği yok.",
-        "a7eb4f4916": "'den",
-        "21f8dde18a": "Satır içi yorum",
-        "7a7204417f": "Satır",
-        "ceb08a733d": "Dosya",
-        "85a8170279": "Henüz yorum yok.",
-        "14423484db": "Açıklama yok.",
-        "da4174b00f": "Düzenle",
-        "93f79a3fc1": "Kaydet",
-        "f72fad3b16": "İptal",
-        "717b706849": "Etiketler yükleniyor",
-        "3c0b6ccca7": "hata, backend",
-        "dde24ade55": "Etiketler",
-        "908d8d2a73": "Açıklama",
-        "89f3f19368": "Başlık",
-        "7a2117129a": "Ekle",
-        "05939e977d": "İnceleyen ekle",
-        "474b50d988": "İnceleyen yok.",
-        "1b19cdc510": "İnceleyeni kaldır: {{value0}}",
-        "cb55b0390f": "Yönet",
-        "4f9313984d": "İnceleyenler",
-        "02cbe2de44": "Pipeline",
-        "itemLoadFailed": "Bu öğe yüklenemedi. Tekrar denemek için yenileyin.",
-        "be3d291837": "Dosyalar",
-        "c996e2962c": "Görüşme",
-        "b3c156dd51": "Yenile",
-        "9bfb4a24d7": "tarafından",
-        "30c97083c2": "GitLab iş öğesi ayrıntısı",
-        "e089f62594": "MR !{{value0}} merge edildi",
-        "865ea2703e": "MR !{{value0}} yeniden açıldı",
-        "9b11cd233f": "MR !{{value0}} kapatıldı",
-        "60c13320c4": "Satır içi yorum eklendi",
-        "ffdd9a78e1": "Satır içi yorumlar için MR diff referansları yok.",
-        "00d0d25825": "Dosya, satır ve yorum zorunludur.",
-        "ceaf7c30c7": "Bu GitLab kullanıcısı için inceleyen kimliği yok.",
-        "f7cb495a12": "{{value0}} yeniden denendi",
-        "98718490e4": "MR başlığı zorunludur.",
-        "d600c2619a": "Günlük yükleniyor",
-        "028bde664e": "Gizle",
-        "2f9b27f838": "İş günlüğü",
-        "032ae1312b": "İşi GitLab'da aç",
-        "fa3e042203": "Yeniden dene",
-        "f23ea85341": "çözüldü",
-        "6de8ce0cc6": "{{value0}} gerekli",
-        "22511537d2": "Onaylandı",
-        "3a051b8ade": "İş öğesi",
-        "32f8bef818": "Günlük çıktısı yok.",
-        "4168eb2c51": "Çöz",
-        "commentTooLarge": "Yorum, güvenli şekilde gönderilemeyecek kadar büyük.",
-        "gitlabActionFailed": "GitLab işlemi başarısız oldu.",
-        "approvalsRemainingOfRequired_other": "Gerekli {{required}} onaydan {{count}} onay kaldı",
-        "approvalsRemainingOfRequired_one": "Gerekli {{required}} onaydan {{count}} onay kaldı",
-        "approvalsRemaining_other": "{{count}} onay kaldı",
-        "approvalsRemaining_one": "{{count}} onay kaldı"
-      },
-      "JiraIssueWorkspace": {
-        "b0b92666c9": "Yorum",
-        "a585fd204e": "Jira yorumu ekleyin...",
-        "2441be6f9f": "Çalışma alanı başlat",
-        "9178090e26": "Henüz yorum yok.",
-        "5cd09beaf9": "Yeniden dene",
-        "9a980b06b9": "Yorumlar",
-        "c4889a47e4": "Açıklama girilmemiş.",
-        "0f3c07a901": "backend, hata",
-        "aee97b6913": "Etiketler",
-        "444865b4a8": "Başlık",
-        "0b6b5646ed": "Atanmamış",
-        "51bed73f88": "Öncelik yok",
-        "7a96985ca0": "Kapat",
-        "76513c7898": "Jira sorunu önizlemesini kapat",
-        "857bd2f88f": "Seçili sorunu önizleyin, düzenleyin ve üzerinde çalışmaya başlayın.",
-        "0cc62bd690": "İstemi kopyala",
-        "80efa101c5": "Önerilen branch adını kopyala",
-        "38839801e8": "Anahtarı kopyala",
-        "779bb91ee0": "URL'yi kopyala",
-        "69da9a208c": "Jira'da aç",
-        "fa132c8aed": "Yorum eklenemedi.",
-        "ea21952aa3": "Jira sorunu güncellenemedi.",
-        "666cfdd835": "Bilinmiyor",
-        "ef21405c6d": "Jira sorunu",
-        "commentTooLarge": "Yorum, güvenli şekilde gönderilemeyecek kadar büyük."
-      },
       "Landing": {
         "f9eaa9e12d": "Proje ekle",
         "6ca6ff404e": "ORCA",
         "520304a067": "Orca logosu",
-        "c1cf168479": "Gizle",
         "00cee697c1": "GitHub hesabınızı bağlamak için bir terminalde \"gh auth login\" komutunu çalıştırın.",
         "9f96d018b7": "GitHub CLI kimlik doğrulaması yapılmamış",
         "73e1ad4282": "Orca, pull request'leri, sorunları ve kontrolleri göstermek için GitHub CLI'yi (gh) kullanır.",
@@ -3277,9 +3142,6 @@
         "e5b7296d9d": "Git kurulu değil",
         "cd21242762": "Başlamak için bir proje ekleyin.",
         "9c00bd4adf": "Başlamak için kenar çubuğundan bir çalışma alanı seçin.",
-        "0d0ace8861": "GitHub'da yıldızla",
-        "ec43b38ba7": "GitHub'da yıldızlandı",
-        "157bb5ecbb": "GitHub'ı aç",
         "preflightDismiss": "Kapat",
         "moveUpWorkspace": "Önceki çalışma alanını seç",
         "moveDownWorkspace": "Sonraki çalışma alanını seç",
@@ -3669,33 +3531,13 @@
         "activityMonitorCount_other": "{{count}} arka plan görevi izleniyor",
         "activityMonitorCount_one": "{{count}} arka plan görevi izleniyor"
       },
-      "StarNagCard": {
-        "30c36231c1": "Orca açık kaynaktır. Bugün işinize yaradıysa, bir GitHub yıldızı diğer geliştiricilerin onu bulmasına yardımcı olur.",
-        "b5e685e4d9": "Kapat",
-        "5f6df21046": "Orca'yı beğendiniz mi?",
-        "2d67b6c849": "GitHub'da yıldızla",
-        "af3c9bbb37": "Yıldızlanıyor…",
-        "d32015fec7": "Açılıyor...",
-        "157bb5ecbb": "GitHub'ı aç",
-        "8c967b4d15": "Daha sonra"
-      },
       "TaskPage": {
         "ff69a30681": "İptal",
         "8ff6fdc368": "Oluşturuluyor…",
-        "919a20dd5b": "{{value0}} girin",
-        "56cdb413a2": "Virgülle ayrılmış değerler",
-        "1f0fce91e3": "{{value0}} seçin",
-        "cbcdcbe244": "Gerekli Jira alanları yükleniyor…",
         "34d97ca682": "Neler oluyor?",
-        "f161bf9ede": "Açıklama (isteğe bağlı)",
         "578f730c16": "Kısa özet",
         "16cba35bee": "Başlık",
-        "ae592fee62": "Sorun türü",
-        "7d63e2626e": "Yükleniyor...",
-        "93c57f15e5": "Proje bulunamadı.",
-        "cfb56a7868": "Proje ara...",
         "00022ec0ba": "Proje",
-        "0c11ca0b6d": "Yeni Jira sorunu",
         "d0ca4aa1d0": "Etiketler",
         "1742eafc14": "Proje Yok",
         "69591944e7": "Düşük",
@@ -3760,20 +3602,7 @@
         "6d56559467": "Linear hesabınızı bağlayın",
         "linearLoginUnreadableTitle": "Linear'ı yeniden bağla",
         "linearLoginUnreadableBody": "Kayıtlı Linear oturum açma bilgileri okunamıyor. Ayarlar'dan yeniden bağlayın.",
-        "eee68073b2": "Jira'da aç",
-        "9497f2787c": "Çalışma alanı başlat",
-        "eba87f2edb": "Jira sorunu bulunamadı",
-        "63b2abd3aa": "Jira sorunları",
-        "e7115334aa": "Jira'yı gizle",
-        "83bce6be5c": "Jira'ya bağlan",
-        "b518ae6307": "Jira sorunlarına buradan göz atın, sorunları düzenleyin, yeni sorunlar oluşturun ve doğrudan bu sorunlar üzerinden çalışmaya başlayın.",
-        "a150c59da7": "Jira sitenizi bağlayın",
-        "bcdc1330b2": "GitLab'de aç",
-        "00b7ffb952": "Tür / Durum",
         "eb10c32872": "ID",
-        "e9b6955dcd": "Sorun #{{value0}}",
-        "a0544fb653": "MR !{{value0}}",
-        "8396825a14": "İşlem",
         "c1d1600362": "Tarayıcıda aç",
         "b6329379ca": "Yeni çalışma alanı başlat",
         "054bf695cc": "Taslak",
@@ -3784,13 +3613,8 @@
         "f6fa3c97d0": "İnceleyenler",
         "8aba10579d": "Atananlar",
         "5eccb3c841": "Başlık / Bağlam",
-        "d4c2830063": "GitLab iş öğelerini yenile",
-        "c679af7ad9": "Yapılacaklarımı yenile",
         "dfd72673e7": "Proje seçimi kaydedilemedi.",
         "b797bdd7c3": "Aramayı temizle",
-        "jiraTextMatchesNotice": "Metin eşleşmeleri gösteriliyor. Jira bu aramayı JQL olarak çalıştıramadı.",
-        "99c2755218": "Sorun arayın veya JQL girin; ör. project = ABC",
-        "2ff9fd71fd": "Jira sorunlarını yenile",
         "0b65d3fb2c": "Linear projelerinde ara...",
         "eec0c5c079": "Linear sorunlarında ara…",
         "8964184a8b": "Linear'ı yenile",
@@ -3800,8 +3624,6 @@
         "6ffa6be99f": "GitHub işi yenileniyor",
         "b15ceb409d": "GitHub sorunlarında ara…",
         "eee4df4c66": "GitHub PR'larında ara...",
-        "e592d99051": "Tüm Jira siteleri",
-        "d09b7631b7": "Jira sitesi değiştirilemedi.",
         "8029e2bd4d": "Linear'da açmak için bir Linear takımı seçin",
         "609532fae7": "Varsayılan görev kaynağı kaydedilemedi.",
         "4826fd1ad8": "Kapat · Esc",
@@ -3815,7 +3637,6 @@
         "585dba2989": "Bu soruna bağlı çalışma alanı açılamıyor.",
         "534a9c6017": "Bu pull request'e bağlı çalışma alanı açılamıyor.",
         "fe380f306c": "Varsayılan görev görünümü kaydedilemedi.",
-        "af2a8371de": "Jira sorun türleri yüklenemedi.",
         "6775c05483": "Linear durumu güncellenemedi",
         "745ae567d4": "\"{{value0}}\" {{value1}} için kullanılamıyor",
         "669e419d65": "Linear görünümünde çalışma alanı bağlamı eksik.",
@@ -3871,31 +3692,18 @@
         "e78ec261ed": "Görünümler",
         "727069bee5": "Projeler",
         "137e2a8a01": "PR'lar",
-        "18451e99df": "Tamamlandı",
-        "4b6e40e42c": "Tümü Açık",
-        "bd9965df51": "Bildirilen",
-        "1301d376f1": "Atanan",
-        "9cd11ba218": "Jira",
-        "11a828abf8": "GitLab",
         "acef77f7ca": "GitHub",
         "7698af5263": "Benimkiler",
         "94f0339621": "Bana atananlar",
         "c2268a9982": "Tümü",
         "37a82eaaf8": "Merge Edildi",
         "e15ba2d2eb": "Sorun oluştur",
-        "e178c0a953": "Sorunu oluşturmadan önce bir Jira projesi seçin.",
-        "0f7b0d964a": "{{value0}} içinde yeni bir sorun oluşturur.",
         "d7f16d0e32": "Takım Seç",
         "5301ca0f20": "Proje oluştur",
         "5af6f0ae5b": "Takım seç",
         "2bdefbcac3": "Farklı bir arama sorgusu deneyin.",
         "25ff84769a": "Bu Linear bağlamıyla eşleşen sorun yok.",
         "60f68a2ef4": "Linear sorunları",
-        "94d900518d": "Seçili ön ayarla eşleşen sorun yok.",
-        "f51e254d35": "Farklı arama terimleri veya JQL deneyin.",
-        "e224d76876": "MR",
-        "03da966159": "GitLab'de kimlik doğrulayabilmemiz için bir proje seçin.",
-        "d591aac6ae": "Bekleyen yapılacak iş yok. Her şey tamam!",
         "66ae7330f6": "Diğer işlemler",
         "e104fa3d3d": "Sorun üzerinden çalışma alanı başlat",
         "2193a99ec1": "Soruna bağlı çalışma alanını aç",
@@ -3909,14 +3717,11 @@
         "bc46d8204e": "GitHub'da açmak için bir proje seçin",
         "d1132848f8": "GitHub'da açmak için bir GitHub projesi seçin",
         "2af3ab5c58": "Linear'da açmak için bir takım seçin",
-        "aec5feeb69": "Jira sorunu oluşturulamadı.",
         "7437e340b4": "Sorun oluşturulamadı.",
         "9e03c17847": "Mevcut inceleyenleri görmek için PR ayrıntılarını açın.",
         "246bd64aed": "{{value0}} öğesini Linear'da aç",
         "ff90d0abc7": "{{value0}} üzerinden çalışma alanı başlat",
         "8d1e17a3ef": "{{value0}} öğesini GitHub'da aç",
-        "4ac8ff2275": "{{value0}} öğesini Jira'da aç",
-        "40eaf2c27c": "Ayrıntılar",
         "closeAsCompleted": "Tamamlandı olarak kapat",
         "closeAsNotPlanned": "Planlanmadı olarak kapat",
         "closeAsDuplicate": "Yinelenen olarak kapat",
@@ -3933,20 +3738,9 @@
         "linearEmptyAttributeFilter": "Seçili filtrelerle eşleşen sorun yok. Bir filtreyi temizleyin veya farklı ölçütler deneyin.",
         "linearEmptyUnfilteredScope": "Bu çalışma alanı kapsamında sorun yok. Arama yapmayı veya takımları ayarlamayı deneyin.",
         "linearFetchMore": "Daha fazla getir",
-        "jiraSortAscending": "artan",
-        "jiraSortDescending": "azalan",
-        "jiraColumnsPicker": "Sütunlar",
-        "jiraColumnParent": "Üst öğe",
-        "jiraColumnSprint": "Sprint",
-        "jiraColumnStoryPoints": "Puanlar",
-        "jiraColumnOriginalEstimate": "Tahmin",
-        "jiraColumnRemainingEstimate": "Kalan",
-        "jiraSortBy": "Sıralama ölçütü",
-        "jiraToggleSortDirection": "{{value0}} sırala",
         "75a38d7df8": "GitHub verileri geçici olarak kullanılamıyor. API'si çökmüş, hız sınırına takılmış veya erişilemez olabilir. Lütfen kısa süre sonra tekrar deneyin.",
         "noGithubSourceDetected": "Şunun için GitHub kaynağı tespit edilemedi:",
         "noGithubSourceDetectedHint": "GitHub remote'u olmayabilir veya kaynak çözümlenemedi.",
-        "jiraLinkSourceUnavailable": "Bu Jira sorunu bağlanamadı. Jira'yı yeniden bağlayın veya eşleşen siteyi seçin, ardından tekrar deneyin.",
         "loadPageUnreachable": "Sayfa {{value0}}, GitHub aramasının döndürebileceği sınırın ötesinde.",
         "loadPageFailed": "Sayfa {{value0}} GitHub'dan yüklenemedi.",
         "loadPageNoMoreResults": "Sayfa {{value0}}'da başka sonuç yok.",
@@ -3958,7 +3752,6 @@
         "linearEmptyHasWorktree": "Henüz bir Orca çalışma alanına bağlı Linear sorunu yok. Burada görmek için bir Linear sorunu üzerinden çalışmaya başlayın.",
         "linearOpenAttachedWorkspace": "{{value0}} öğesine bağlı çalışma alanını aç",
         "linearWorktreesColumn": "Çalışma Alanları",
-        "jiraBoardEmptyColumn": "Sorun yok",
         "backToPullRequests": "Pull request'ler",
         "backToGitHubList": "GitHub listesi",
         "noGitHubRepositoryContext": "Bu sorun için GitHub repository bağlamı yok.",
@@ -3971,13 +3764,8 @@
         "pullRequestNumber": "Pull request #{{number}}",
         "issueNumber": "Sorun #{{number}}",
         "loadGitHubWorkFailed": "GitHub işleri yüklenemedi.",
-        "gitlabViewIssues": "Sorunlar",
-        "gitlabViewMrs": "MR'ler",
         "gitlabInvolvementEveryone": "Herkes",
         "gitlabInvolvementReviewing": "İncelemelerim",
-        "gitlabViewTodos": "Yapılacaklarım",
-        "startWorkspaceFromMr": "MR {{number}} üzerinden çalışma alanı başlat",
-        "startWorkspaceFromIssue": "Sorun {{number}} üzerinden çalışma alanı başlat",
         "shownCount_other": "{{count}} gösteriliyor",
         "shownCount_one": "{{count}} gösteriliyor",
         "linearProjectPlaceholder": "Proje",
@@ -3995,8 +3783,7 @@
           "linearProjectRestoreFailed": "Kaydedilen Linear projesi geri yüklenemedi.",
           "linearViewNotFound": "Kaydedilen Linear görünümü bulunamadı.",
           "linearViewRestoreFailed": "Kaydedilen Linear görünümü geri yüklenemedi."
-        },
-        "gitlabLoadFailed": "GitLab iş kayıtları yüklenemedi. Yeniden denemek için sayfayı yenileyin."
+        }
       },
       "Terminal": {
         "73768427cf": "Kapat",
@@ -5289,26 +5076,6 @@
       },
       "status": {
         "bar": {
-          "PetStatusSegment": {
-            "3668339495": "{{value0}} öğesini kaldır",
-            "cd8c6c654c": "Evcil hayvan ayarları…",
-            "ed176ad68f": ".codex-pet paketini içe aktar…",
-            "59b5955621": "Kendinizinkini yükleyin…",
-            "0608ad02a2": "Evcil hayvan seçin",
-            "b75484a01a": "Evcil hayvan boyutu",
-            "c6aa805b1b": "px",
-            "2f7bbaa457": "Boyut",
-            "34c25dfe9c": "Evcil Hayvan",
-            "aec479308a": "Evcil hayvan menüsü",
-            "cef0ab4636": "Evcil hayvan paketi içe aktarılamadı",
-            "2021d4f6db": "Evcil hayvan paketini içe aktarmak için uygulamanın tamamen yeniden başlatılması gerekir (yalnızca yeniden yükleme yeterli değil).",
-            "f395c9a685": "Dosya içe aktarılamadı",
-            "e6234bcc17": "Özel evcil hayvan yüklemesi için uygulamanın tamamen yeniden başlatılması gerekir (yalnızca yeniden yükleme yeterli değil).",
-            "6d0a8cd179": "Evcil hayvanı göster",
-            "1fbc51cc77": "Evcil hayvanı gizle",
-            "petFallbackLabel": "Evcil Hayvan",
-            "petHiddenLabel": "{{pet}} gizli"
-          },
           "PortsStatusSegment": {
             "4ebf90c12e": "Harici bağlantı noktası bulunamadı",
             "7dac3ecc9d": "Harici Bağlantı Noktaları",
@@ -6244,7 +6011,6 @@
           "cd7893fbc1": "Beceriler taranıyor",
           "35b9a724a0": "Kullanılabilir",
           "c13b82793c": "Yüklemeleri yönet",
-          "aee7b99cc6": "Bağlantıdan yükle",
           "filterProvider": "Ajana göre filtrele",
           "filterSource": "Kaynağa göre filtrele",
           "allSources": "Tümü",
@@ -6252,13 +6018,9 @@
           "closeSkills": "Becerileri kapat",
           "closeTooltip": "Kapat · Esc",
           "moreActions": "Diğer işlemler",
-          "sharedLinks": "Paylaşılan bağlantılar",
-          "emptyCopy": "Taranan beceri klasörleri boş. Paylaşılan bir paket yükleyin veya bir beceri ekledikten sonra yenileyin.",
           "retry": "Yeniden dene",
-          "remoteShareNotice": "Bu beceriler {{host}} üzerinde bulunuyor. Paylaşmak için o makinede Beceriler bölümünü açın.",
-          "viewSwitch": "Göster",
-          "searchLinks": "Bağlantılarda ara",
-          "deleteSkills": "Becerileri sil…"
+          "deleteSkills": "Becerileri sil…",
+          "emptyLocalCopy": "Taranan beceri klasörleri boş. Bir beceri ekledikten sonra yenileyin."
         },
         "SkillFreshnessNudge": {
           "titleOne": "Yüklü bir Orca becerisi güncel değil",
@@ -6313,136 +6075,23 @@
           "updateServer": "Sunucudaki Orca'yı güncelle",
           "connectHost": "SSH sunucusuna bağlan"
         },
-        "SkillShareDialog": {
-          "reconnect": "Paylaşmadan önce Orca hesabınıza yeniden bağlanın.",
-          "unconfigured": "Paylaşmadan önce bir Orca Cloud hesabı bağlayın.",
-          "prepareFailed": "Bu beceri paylaşıma hazırlanamadı.",
-          "publishCancelled": "Yükleme iptal edildi. Hazırlanan kopya yeniden denemek için hala kullanılabilir.",
-          "publishFailed": "Bu beceri yayımlanamadı. Hazırlanan kopya yeniden denemek için hala kullanılabilir.",
-          "nameTaken": "“{{name}}” beceri adı zaten kullanılıyor. Paylaşmak için becerinizin adını değiştirin.",
-          "copied": "Paylaşım bağlantısı kopyalandı",
-          "preparing": "Önizleme hazırlanıyor…",
-          "ready": "Beceri bağlantısı hazır",
-          "title": "Beceriyi paylaş",
-          "0f07fa2a79": "Beceriyi yayımla",
-          "7aa4ba0dba": "Yeni sürüm yayımla",
-          "3a51d0f34f": "Yüklemeyi iptal et",
-          "e9d652ae3d": "İptal ediliyor…",
-          "30985d4fc0": "İptal",
-          "3af85f6add": "Bitti",
-          "publishBundle": "Paketi yayımla",
-          "cancelRequestFailed": "Orca iptal isteğini gönderemedi. Yükleme yine de tamamlanabilir."
-        },
         "SkillCard": {
-          "d25a1b8ae6": "Beceriyi paylaş",
           "01c5a16e01": "{{value0}} seçin"
         },
         "SkillInstallDialog": {
-          "39acb9e8f4": "Beceriyi yükle",
-          "59c3b76cdd": "Yüklemeyi yeniden dene",
-          "241e72f9d6": "Yükleniyor…",
-          "05588076a9": "Yüklemeyi iptal et",
-          "d198ec91e5": "Kapat",
-          "fcbec627cc": "Paylaşılan beceriyi yükle",
-          "01c5a14e01": "Paylaşılan becerileri yükle",
-          "opening": "Bu bağlantı açılıyor…"
+          "39acb9e8f4": "Beceriyi yükle"
         },
         "SkillInstallManagementDialog": {
           "8095927ff3": "Kapat",
           "64c71cf7b9": "Orca bu makineye henüz hiç beceri yüklemedi.",
           "6cb1fbe039": "Bu bilgisayar",
-          "3677ae58e7": "Orca'nın bir bağlantıdan yüklediği beceriler. Yeniden yükleyin, önceki bir sürüme dönün veya kaldırın.",
           "44d118a8f7": "Orca tarafından yüklendi",
-          "dab29e4b54": "{{installed}} yüklendi · {{updated}} güncellendi · {{keptLocal}} yerelde tutuldu"
-        },
-        "SkillInstallReviewContent": {
-          "89e2601162": "Sil ve değiştir",
-          "a5675fb371": "içerik buldu ve bu içeriğe dokunmadı. Bu içeriği koruyun veya açıkça silip bu sürümle değiştirin.",
-          "37d990b94c": "değiştirilmiş",
-          "2a31912f14": "Orca",
-          "651b7d8a57": "Yerel kopya için karar gerekiyor",
-          "66270286ac": "· Güvenle yeniden deneyebilirsiniz.",
-          "157de228b4": "Beceriyi incele",
-          "69236de8d6": "Kontrol ediliyor…",
-          "66cff7a804": "https://app.orca.dev/skills/share/…",
-          "93eb0fe8c7": "Orca beceri bağlantısı",
-          "releaseNotes": "Sürüm notları:",
-          "targetHeader": "Yükleme Hedefi",
-          "placementsChecked_one": "{{count}} kurulum konumu kontrol edildi.",
-          "placementsChecked_other": "{{count}} kurulum konumu kontrol edildi."
-        },
-        "SkillInstallTargetFields": {
-          "8e6a972229": "Bu makinede bilinen bir çalışma alanı yok.",
-          "7a366323e7": "Klasör",
-          "d628c416a2": "Git worktree",
-          "5845cfe543": "Bir worktree veya klasör seçin",
-          "0e5b43a9e3": "Çalışma alanı",
-          "0c10a406fb": "WSL ·",
-          "e5b0d15e64": "Ana bilgisayar işletim sistemi",
-          "cb47652227": "Yürütme ortamı",
-          "a4dfd33095": "Tek çalışma alanı",
-          "c779621aa0": "Genel beceriler",
-          "63cc9e31fe": "Hedef",
-          "0785d0a503": "- güncelleme gerekli",
-          "8562dd1e6e": "Bu bilgisayar",
-          "b8a0b706ad": "Makine"
-        },
-        "SkillInstallWorkspaceCombobox": {
-          "search": "Çalışma alanlarında ara...",
-          "empty": "Çalışma alanı bulunamadı."
-        },
-        "SkillShareReviewContent": {
-          "6d6233a3a4": "Bağlantıyı kopyala",
-          "0142581727": "Yükleniyor…",
-          "bf02d6ed9e": "Bu sürümde ne değişti?",
-          "f0c0411549": "Sürüm notları",
-          "c15d90c10b": "Bağlı bir Orca Cloud hesabı gerekiyor.",
-          "b3b1d4b911": "SHA-256",
-          "2dca0b720b": "Yeni beceri sürümü yayımla",
-          "bundleReady": "Beceri paketi bağlantısı hazır",
-          "publishBundleVersion": "Yeni beceri paketi sürümü yayımla",
-          "shareBundle": "Beceri paketini paylaş",
-          "publishingLink": "Bağlantı yayımlanıyor…",
-          "verifyingPackage": "Paket doğrulanıyor…"
-        },
-        "SkillBundleInstallFlow": {
-          "01c5a13e01": "Kapat",
-          "01c5a13e02": "Yüklemeyi iptal et",
-          "01c5a13e03": "Yükleniyor…"
-        },
-        "SkillBundleInstallOutcome": {
-          "01c5a12e01": "Yüklendi",
-          "01c5a12e02": "Güncellendi",
-          "01c5a12e03": "Değişmedi",
-          "01c5a12e04": "Yerelde tutuldu",
-          "01c5a12e07": "Paket yüklemesi dikkat gerektiriyor.",
-          "01c5a12e08": "Beceriler yüklendi ve doğrulandı.",
-          "01c5a12e10": "Yeniden deneme gerekiyor",
-          "selectedChecked_other": "Seçilen {{count}} beceri kontrol edildi.",
-          "selectedChecked_one": "Seçilen {{count}} beceri kontrol edildi."
-        },
-        "SkillBundleInstallReview": {
-          "01c5a11e09": "Sürüm notları:",
-          "01c5a11e0d": "Tümünü seç",
-          "01c5a11e11": "Yerel kopyalar için karar gerekiyor",
-          "01c5a11e12": "Orca bu yerel kopyaları varsayılan olarak koruyacaktır. Yalnızca silip değiştirmek istediğiniz kopyaları seçin.",
-          "01c5a11e13": "{{value0}} ({{value1}}) değiştir"
-        },
-        "SkillShareSelectionControls": {
-          "01c5a15e02": "Becerileri paylaş",
-          "01c5a15e06": "Paylaşmak için bu beceriyi sahibi olan makinede açın.",
-          "01c5a15e07": "Paylaşmadan önce bu beceriyi yükleyin.",
-          "01c5a15e08": "Yalnızca ana dizin ve çalışma alanı becerileri paylaşılabilir.",
-          "01c5a15e09": "Bu adla bir beceri, başka bir kaynaktan zaten seçildi."
-        },
-        "skill-install-progress-state": {
-          "currentSkill": "{{value1}} becerinin {{value0}}. tanesi yükleniyor: {{value2}}…"
+          "localDescription": "Orca’nın bu makineye yüklediği becerileri inceleyip kaldırın."
         },
         "SkillRow": {
           "updatedUnknown": "Tarih yok",
           "pathCopied": "Yol kopyalandı",
           "copyPath": "Yolu kopyala",
-          "notShareable": "Paylaşılamaz",
           "detailPath": "Yol",
           "skillActions": "{{value0}} için işlemler",
           "viewDetails": "Ayrıntıları görüntüle",
@@ -6478,18 +6127,8 @@
           "skill_one": "{{count}} beceri",
           "source_other": "{{count}} kaynak",
           "source_one": "{{count}} kaynak",
-          "file_other": "{{count}} dosya",
-          "file_one": "{{count}} dosya",
-          "link_other": "{{count}} bağlantı",
-          "link_one": "{{count}} bağlantı",
           "result_other": "{{count}} sonuç",
           "result_one": "{{count}} sonuç",
-          "share_other": "{{count}} beceriyi paylaş",
-          "share_one": "{{count}} beceriyi paylaş",
-          "install_other": "{{count}} beceriyi yükle",
-          "install_one": "{{count}} beceriyi yükle",
-          "retry_other": "{{count}} beceri için yeniden dene",
-          "retry_one": "{{count}} beceri için yeniden dene",
           "deleted_other": "{{count}} beceri silindi",
           "deleted_one": "{{count}} beceri silindi"
         },
@@ -6497,75 +6136,9 @@
           "local": "Bu makine",
           "remote": "Bağlı çalışma zamanı"
         },
-        "share": {
-          "fileExecutable": "çalıştırılabilir",
-          "fileScript": "betik",
-          "reviewFiles": "Çalıştırılabilen dosyaları incele",
-          "reviewSkills": "Dahil edilen becerileri incele",
-          "releaseNotesVersion": "Sürüm notları",
-          "releaseNotesOptional": "Sürüm notları ekleyin (isteğe bağlı)",
-          "releaseNotesFirst": "Bu sürümü açıklayın",
-          "manageLinks": "Bağlantıyı yönet",
-          "noExecutableContent": "Betik veya çalıştırılabilir dosya yok",
-          "newVersionDescriptionPlain": "Mevcut bağlantıya yeni bir sürüm ekler.",
-          "accessSummaryPlain": "Listelenmemiş bağlantı; sahip olan herkes bunu yükleyebilir.",
-          "script_other": "{{count}} betik",
-          "script_one": "{{count}} betik",
-          "executable_other": "{{count}} çalıştırılabilir dosya",
-          "executable_one": "{{count}} çalıştırılabilir dosya"
-        },
-        "description": {
-          "showLess": "Daha az göster",
-          "showMore": "Daha fazla göster"
-        },
         "install": {
-          "authorizing": "Paket erişimi yetkilendiriliyor…",
-          "installing": "İndiriliyor, doğrulanıyor ve yükleniyor…",
-          "selectSkill": "En az bir beceri seçin.",
-          "chooseWorkspace": "Bir çalışma alanı seçin.",
-          "reconnectBeforeInstalling": "Yüklemeden önce Orca hesabınıza yeniden bağlanın.",
-          "bundleVerificationFailed": "Orca istenen paketi doğrulayamadan yükleme başarısız oldu.",
-          "destinationAlreadyFinished": "Hedef bu yüklemeyi zaten tamamlamıştı.",
-          "enterShareLink": "Bir Orca beceri paylaşım bağlantısı girin.",
-          "shareUnavailable": "Bu paylaşım kullanılamıyor. Bağlantı geçersiz, süresi dolmuş veya iptal edilmiş olabilir.",
-          "requestedVersionVerificationFailed": "Orca istenen sürümü doğrulayamadan yükleme başarısız oldu.",
-          "versionVerificationFailed": "Orca istenen sürümü doğrulayamadı.",
           "inspectManagedFailed": "Orca bu makinedeki yönetilen yüklemeleri inceleyemedi.",
-          "reconnectForVersionHistory": "Sürüm geçmişini yüklemek için Orca hesabınıza yeniden bağlanın.",
-          "versionHistoryUnavailable": "Bu beceri için sürüm geçmişi kullanılamıyor.",
-          "bundleSkillsMissing": "Bu sürüm, yüklü paket becerilerinden hiçbirini içermiyor.",
-          "reconnectBeforeVersionChange": "Sürüm değiştirmeden önce Orca hesabınıza yeniden bağlanın.",
-          "removeFailed": "Orca bu beceriyi güvenle kaldıramadı.",
-          "agentsLabel": "Ajanlar",
-          "agentNotInstalled": "Yüklü değil",
-          "agentsNone": "Ajan seçilmedi",
-          "agentsSelected": "Şunlar için yükleniyor: {{value0}}",
-          "linkHint": "Bir bağlantıyı açmak hiçbir zaman bir şey yüklemez; önce siz incelersiniz.",
-          "rowNeedsDecision": "Karar gerekiyor",
-          "rowInstalled": "Zaten yüklü",
-          "rowUpdate": "Güncelle",
-          "rowNew": "Yeni",
-          "chooseSkills": "Bu bağlantıdan neyin yükleneceğini seçin.",
-          "singleRunnableWarning": "Bu beceri betikler veya ikili dosyalar içeriyor.",
-          "reviewRunnableFiles": "Betikler veya ikili dosyalar içeriyor",
-          "reviewSupportingFiles": "Destekleyici dosyaları incele",
-          "reviewInstructions": "Bu beceri hakkında",
-          "supportingFileWarning": "Seçilen beceriler, SKILL.md dışında {{fileCount}} içeriyor.",
-          "agentAccessWarning": "Beceriler, ajanınızın izleyebileceği talimatlar içerir. Yalnızca bu paylaşım bağlantısının kaynağına güveniyorsanız devam edin.",
-          "fileBinary": "ikili",
-          "fileRunnable": "çalıştırılabilir",
-          "agentsCountBadge": "{{count}} seçildi",
-          "targetAgentsHeader": "Hedef Ajanlar",
-          "deselectAll": "Tüm seçimleri kaldır",
-          "selectAll": "Tümünü seç",
-          "canonicalHeader": "Standart Ajanlar (Her Zaman Dahil)",
-          "canonicalExplanation": "Bu ajanlar, Orca'nın varsayılan yükleme konumu olan {{root}} dizinini doğrudan okur:",
-          "additionalAgentsHeader": "Ek Ajan Dizinleri",
-          "namesAndMore": "{{names}} ve {{count}} tane daha",
-          "agentCount_other": "{{count}} ajan",
-          "agentCount_one": "{{count}} ajan",
-          "runnableWarningOfSelected_other": "Seçilen {{count}} beceriden {{affectedCount}} tanesi betik veya ikili dosya içeriyor: {{affected}}.",
-          "runnableWarningOfSelected_one": "Seçilen {{count}} beceriden {{affectedCount}} tanesi betik veya ikili dosya içeriyor: {{affected}}."
+          "removeFailed": "Orca bu beceriyi güvenle kaldıramadı."
         },
         "filter": {
           "allAgents": "Tüm ajanlar",
@@ -6574,7 +6147,6 @@
         "SkillsSelectionHeader": {
           "exit": "Seçimden çık",
           "exitTooltip": "Seçimden çık · Esc",
-          "title": "Paylaşılacak becerileri seçin",
           "selectAll": "Uygun {{count}} öğenin tümünü seç",
           "clear": "Temizle",
           "deleteTitle": "Silinecek becerileri seçin"
@@ -6584,29 +6156,11 @@
           "updated": "Güncellendi",
           "copy": "Kopyala"
         },
-        "SkillSharedLinkRow": {
-          "contentsUnavailable": "Bu bağlantının içeriği yüklenemedi.",
-          "loading": "İçerik yükleniyor…",
-          "deleteFailed": "Orca bunu Cloud'dan silemedi.",
-          "deleted": "Cloud'dan silindi",
-          "moreActions": "{{name}} için diğer işlemler",
-          "deletePackage": "Cloud'dan sil"
-        },
-        "SkillSharedLinksView": {
-          "loading": "Paylaşılan bağlantılar yükleniyor…",
-          "noMatches": "Bu aramayla eşleşen bağlantı yok."
-        },
         "managedInstall": {
-          "versionLabel": "Sürüm",
           "editedWarning": "Silmeyi seçmediğiniz sürece düzenlemeleriniz korunur.",
-          "finishInstall": "Yüklemeyi tamamla",
-          "useVersion": "Bu sürümü kullan",
-          "reinstall": "Yeniden yükle",
-          "cancel": "İptal",
           "confirmRemove": "Kaldırmayı onayla",
           "remove": "Kaldır",
           "discardEditsRemove": "Değişiklikleri at ve kaldır",
-          "discardEdits": "Değişiklikleri at ve yeniden yükle",
           "titleMore": "{{name}} +{{count}}",
           "scopeWorkspace": "Bu çalışma alanı",
           "scopeGlobal": "Her yerde",
@@ -6614,16 +6168,7 @@
           "stateEdited": "Yüklendikten sonra düzenlendi",
           "stateMissing": "Dosyalar eksik",
           "skillEdited": "Düzenlendi",
-          "skillMissing": "Eksik",
-          "versionCurrent": "{{date}} (yüklü)",
-          "installElsewhere": "Başka bir yere yükle…"
-        },
-        "skillWarningPreview": {
-          "bundleDescription": "Her uyarı düzeyini kapsayan bir önizleme paketi.",
-          "instructionsOnlyDescription": "Tamamen SKILL.md içinde yer alan talimatlar.",
-          "supportingFilesDescription": "Ana talimatların ötesinde okunabilir referans dosyaları içerir.",
-          "runnableFilesDescription": "Bir ajanın erişiminizle çalıştırabileceği betikler içerir.",
-          "binaryFilesDescription": "Şeffaf olmayan varlıklar ve çalıştırılabilir bir ikili dosya içerir."
+          "skillMissing": "Eksik"
         },
         "SkillDelete": {
           "dismissResults": "Kapat",
@@ -7128,13 +6673,10 @@
           "80611a8b10": "Ara",
           "0c3395fd32": "Worktree'lerde ve tarayıcı sekmelerinde ara",
           "f323383e9a": "Otomasyonlar",
-          "e7ad3c540d": "Jira görevlerini aç",
           "c39ab10000": "Linear görevlerini aç",
-          "196c1b5362": "GitLab görevlerini aç",
           "0ccba862b8": "GitHub görevlerini aç",
           "fee535205b": "Görevler",
           "d599269755": "Kenar çubuğundan gizle",
-          "artifacts": "Artifact'ler",
           "skills": "Beceriler"
         },
         "SidebarRepositoryFilterSection": {
@@ -7225,11 +6767,9 @@
           "26c71e536c": "Notlar",
           "b8dcc6f321": "PR/MR bağlantısı",
           "ca4d3c522e": "Linear sorunu",
-          "jiraIssue": "Jira sorunu",
           "91dfc653e8": "GitHub sorunu",
           "bdd23b4e07": "GitHub issue'ları",
           "44713a5d04": "Linear sorunları",
-          "jiraIssues": "Jira sorunları",
           "host": "Ana Makine",
           "cc17bd443b": "Ayrıntılı",
           "0f9b959b31": "PR",
@@ -7348,8 +6888,7 @@
           "cliCreatedFromAgent": "`orca worktree create` ile bir ajan tarafından oluşturuldu",
           "cliCreatedFromShell": "`orca worktree create` ile oluşturuldu",
           "cliStartupAgent": "{{value0}} ile başlatıldı",
-          "cliCreated": "Orca CLI tarafından oluşturuldu",
-          "linkedJira": "Bağlı Jira {{value0}}"
+          "cliCreated": "Orca CLI tarafından oluşturuldu"
         },
         "WorktreeCardMetadataStatusBadges": {
           "fe188062a1": "Durum: Açık",
@@ -8172,9 +7711,7 @@
           "sparsePreviewMore_one": "{{preview}}, +{{count}} tane daha"
         },
         "worktreeCardPrDisplay": {
-          "mrDetailsUnavailable": "MR ayrıntıları kullanılamıyor",
           "prDetailsUnavailable": "PR ayrıntıları kullanılamıyor",
-          "loadingMr": "MR yükleniyor…",
           "loadingPr": "PR yükleniyor…"
         },
         "HostSectionHeader": {
@@ -8841,9 +8378,6 @@
             "title": "Ajan uykusu",
             "toggleLabel": "Ajan uykusunu aç/kapat"
           },
-          "ca2219fe5e": "Sağ alt köşeye sabitlenmiş küçük, animasyonlu bir evcil hayvan gösterir. Durum çubuğu evcil hayvan menüsünden bir karakter (Claudino, OpenCode, Gremlin) seçin veya kendi PNG, APNG, GIF, WebP, JPG ya da SVG dosyanızı yükleyin. Bu ayarı devre dışı bırakmadan aynı menüden istediğiniz zaman gizleyebilirsiniz.",
-          "dd6f0a1d45": "Evcil Hayvan",
-          "0e89a574ae": "Sağ alt köşede yüzen animasyonlu evcil hayvan.",
           "nativeChat": {
             "resumeTitle": "Yeniden başlatma sonrasında çalışan sohbetlere otomatik devam et",
             "resumeCopy": "Orca kapatıldığında veya güncelleme yüklediğinde, çalışmakta olan sohbetlere Orca yeniden açıldığında otomatik olarak devam edilir.",
@@ -8970,16 +8504,6 @@
           "confirm_running_work_close": "Etkin sohbetleri veya terminalleri kapatmadan önce onayla",
           "5cb5475664": "Sabitlenmiş sekmeleri kapatmadan önce onayla"
         },
-        "GeneralSupportSection": {
-          "af7d9f4396": "Desteğiniz için teşekkürler!",
-          "6922c1fa2b": "Orca'yı GitHub'da Yıldızlayın",
-          "511782265b": "GitHub'da yıldız vererek projeyi destekleyin.",
-          "55a87e5fd1": "Orca'yı Destekleyin",
-          "964acc6bb4": "Yıldızla",
-          "397719bee5": "Yıldızlanıyor...",
-          "cb65c75b11": "Açılıyor...",
-          "f2d4f877b2": "GitHub'ı Aç"
-        },
         "GeneralUpdateSettingsSection": {
           "8a52ca1d02": "Sürüm notları",
           "02dc082e70": "Güncelleme indirmesi başlatılamadı.",
@@ -9006,7 +8530,6 @@
           "externalWorktrees": "Harici worktree'ler",
           "externalWorktreesDescription": "Bu ana makinede Orca dışında oluşturulan worktree'lerden hangilerinin varsayılan olarak görüneceğini seçin.",
           "ad65d146f6": "Şunda Aç Uygulamaları",
-          "2ffd7c4fc8": "Yapıtları Silmeden Önce Sor",
           "a8ce626e4b": "Çalışma Alanlarını İç İçe Yerleştir",
           "c2d4beaf3a": "Çalışma Alanlarını Silmeden Önce Sor",
           "9d0ef6a2a6": "Çalışma Alanı Dizini",
@@ -9076,11 +8599,8 @@
         "GitPane": {
           "895d3f70b8": "gh",
           "32dca11189": "github",
-          "c4f610d057": "Mevcut olduğunda güncel GitLab CLI REST oran sınırı başlıkları.",
           "cdd793134e": "api bütçesi",
           "b9c011fbc2": "oran sınırı",
-          "3072428ac7": "glab",
-          "8a527d48e3": "gitlab",
           "aa204f185f": "Güncel GitHub CLI REST, Search ve GraphQL oran sınırları.",
           "2cde9044a8": "graphql",
           "1ec5c91e1d": "Branch adlarının Git kullanıcı adınızla mı, özel bir önekle mi yoksa öneksiz mi oluşturulacağını seçin.",
@@ -9099,14 +8619,9 @@
           "compareBaseRepositoryDefault": "Repo varsayılanı",
           "compareBaseBranchUpstream": "Branch upstream",
           "refreshLocalBaseDescription": "Bir çalışma alanı oluşturduğunuzda Orca uzak temeli yeniler ve <mainBranch>main</mainBranch> veya <masterBranch>master</masterBranch> gibi eşleşen yerel branch'inizi güvenle ileri sarar. Böylece <diffCommand>git diff main...HEAD</diffCommand> gibi komutlar eski geçmişe göre karşılaştırma yapmaz. Branch'te commit edilmemiş değişiklikler veya yalnızca yerelde bulunan commit'ler varsa Orca güncellemeyi atlar.",
-          "jiraIssueKeyCasingDescription": "Orca'nın Jira'ya bağlı yeni çalışma alanları için önerdiği çalışma alanı ve branch adlarındaki Jira sorun anahtarının harf biçimi; örneğin proj-123-fix-login yerine PROJ-123-fix-login. Mevcut çalışma alanları ve sizin yazdığınız adlar hiçbir zaman değiştirilmez.",
-          "jiraIssueKeyCasingLowercase": "Küçük harf",
-          "jiraIssueKeyCasingPreserve": "Büyük harfli anahtar",
           "d12c81a103": "Git Kullanıcı Adı",
           "53a0daed73": "Kaynak Kontrolü Grup Sırası",
           "7826f35f63": "Branch Öneki",
-          "f2765fbbf6": "GitLab API Bütçesi",
-          "8cdbaf4b03": "Jira anahtarının harf biçimi",
           "fdbcd676b0": "GitHub API Bütçesi",
           "074f7aa0d6": "Varsayılan Karşılaştırma Tabanı",
           "prAutoRefreshUpdateFailed": "Bu cihazda PR’ların otomatik yenilenmesi ayarlanamadı.",
@@ -9720,7 +9235,7 @@
           "b79b5b31e9": "Kabuklar, render motoru, oturumlar ve terminal davranışı.",
           "3de4bbb841": "Terminal",
           "cfa34f4465": "Branch adlandırması, taban ref'leri ve Git AI Yazarı.",
-          "b07041697f": "GitHub, GitLab, Linear ve kaynak barındırma hizmetlerine bağlanın.",
+          "b07041697f": "GitHub ve Linear’ı bağlayın.",
           "c9ca101a3b": "Entegrasyonlar",
           "f9b77539fd": "Çalışma alanı varsayılanları, uygulama kurulumu ve bakım.",
           "7807c11c4d": "Genel",
@@ -9971,9 +9486,7 @@
           "92ea40234c": "Değişiklikleri Kaydet"
         },
         "TasksPane": {
-          "6b23a34f6d": "Jira",
           "09ae2d7c51": "Linear",
-          "7c5d7fdc20": "GitLab",
           "e14063e727": "GitHub",
           "connectProviderTitle": "{{provider}} bağlantısı kur",
           "connectCodeHostDescription": "Orca'nın sorunları yükleyebilmesi için CLI'yi Entegrasyonlar altından kurun ve kimlik doğrulayın.",
@@ -9981,14 +9494,8 @@
           "retryConnection": "Tekrar dene",
           "openIntegrations": "Entegrasyonlar",
           "connectInIntegrations": "Entegrasyonları aç",
-          "connectJiraTitle": "Jira bağlantısı kur",
-          "connectJiraDescription": "API belirteci veya PAT ile bir Jira Cloud sitesi veya kendi barındırdığınız bir örnek ekleyin.",
-          "manageJira": "Anahtarları yönet",
-          "addJira": "Jira erişimi ekle",
           "githubDescription": "GitHub sorunlarına göz atın ve bunlardan çalışma alanları başlatın.",
-          "gitlabDescription": "GitLab sorunlarına göz atın ve bunlardan çalışma alanları başlatın.",
           "linearDescription": "Linear bağlantısı kurun, ajan becerisini yükleyin ve Görevler'de gösterin.",
-          "jiraDescription": "Jira Cloud veya kendi barındırdığınız Jira'ya bağlanın ve Görevler'de gösterin.",
           "setupTitle": "Görev yönetimi kurulumu",
           "setupDescription": "Her sağlayıcı için bağlantı ve görünürlüğü tek bir yerden tamamlayın. Linear ayrıca, kodlama ajanlarının biletleri okuyup güncelleyebilmesi için ajan becerisine ihtiyaç duyar. En az bir sağlayıcı görünür kalmalıdır.",
           "incompleteBannerTitle": "Bazı görünür sağlayıcılar hâlâ kurulum bekliyor",
@@ -10930,15 +10437,6 @@
               "worktree": "worktree",
               "worktrees": "worktree'ler"
             },
-            "9af7a518db": "karakter",
-            "791fefc0b0": "köşe",
-            "65df471ab2": "animasyonlu",
-            "9f5609bfb8": "katman",
-            "2a33975d72": "maskot",
-            "b54cea709b": "yardımcı",
-            "051203d37c": "evcil hayvan",
-            "6b5a56ac35": "Sağ alt köşede yüzen animasyonlu evcil hayvan.",
-            "87d99e634b": "Evcil Hayvan",
             "agentDashboard": {
               "description": "Worktree'ler genelinde ajanları izlemek için pencere içinde veya ayrı pencerede açılan kanban panosu.",
               "dashboard": "pano",
@@ -10997,13 +10495,6 @@
             "markdownDefaultViewDesc": "Markdown dosyalarının açılacağı görünüm. Bir Markdown sekmesinden değiştirmek için görünüm değiştiriciye sağ tıklayın.",
             "markdownSourceKw": "kaynak",
             "markdownRichKw": "zengin",
-            "bdfb6dc21b": "beğen",
-            "e6b01c8e30": "geri bildirim",
-            "b65665703a": "destek",
-            "06ea5a69a6": "github",
-            "e4fb4516d0": "yıldız",
-            "e0b8c8bc25": "gh CLI üzerinden projeye GitHub yıldızı vererek destek olun.",
-            "36a72f0d9e": "Orca'yı GitHub'da Yıldızlayın",
             "95b63edde7": "claude",
             "3462308bd3": "token'lar",
             "660528b048": "maliyet",
@@ -11159,9 +10650,6 @@
             "d088806071": "github",
             "40f9b815fd": "api bütçesi",
             "b7e52124c7": "hız sınırı",
-            "ead733645f": "glab",
-            "4808f065b3": "gitlab",
-            "2b4a72885d": "Mevcut olduğunda güncel GitLab CLI REST hız sınırı başlıkları.",
             "65b69d9f80": "graphql",
             "1139f61512": "Güncel GitHub CLI REST, Search ve GraphQL hız sınırları.",
             "035134fcd9": "worktree",
@@ -11200,16 +10688,9 @@
             "originMaster": "origin/master",
             "committedChanges": "commit edilmiş değişiklikler",
             "diffBase": "diff temeli",
-            "jiraIssueKeyCasingDescription": "Orca'nın Jira'ya bağlı yeni çalışma alanları için önerdiği çalışma alanı ve branch adlarındaki Jira sorun anahtarının harf biçimi; örneğin proj-123-fix-login yerine PROJ-123-fix-login. Mevcut çalışma alanları ve sizin yazdığınız adlar hiçbir zaman değiştirilmez.",
-            "jira": "jira",
-            "issueKey": "sorun anahtarı",
-            "uppercase": "büyük harf",
-            "lowercase": "küçük harf",
             "85983bb4f9": "Kaynak Kontrolü Grup Sırası",
             "1ad8060ddc": "Varsayılan Karşılaştırma Temeli",
-            "b7562365cd": "GitLab API Bütçesi",
             "410e821889": "Yerel Main'i Güncel Tut",
-            "f760fc929e": "Jira anahtarının harf biçimi",
             "52d52b099d": "GitHub API Bütçesi",
             "25eac7e904": "Branch Ön Eki"
           }
@@ -11239,46 +10720,11 @@
             "c450244ad7": "entegrasyon",
             "7319e3015b": "linear",
             "16a486a49d": "Issue'lara göz atmak ve bağlamak için Linear'a bağlanın.",
-            "20540996ef": "kimlik bilgileri",
-            "2ec2bd328c": "api token'ı",
-            "7345b7c3e6": "atlassian",
-            "e1263dd748": "jira",
-            "76f6af7c57": "Jira Cloud'a bağlanın veya Jira API token kimlik bilgilerini güncelleyin.",
-            "8c568d761c": "pull request",
-            "33180e8c10": "self-hosted",
-            "129fc59aa8": "gitea",
-            "d0d019dc29": "API token ortam değişkenleri aracılığıyla Gitea kimlik doğrulaması.",
-            "03a7b275be": "ado",
-            "ed63380247": "azure repos",
-            "b38b5d27f1": "azure devops",
-            "7b1f3984bb": "Token ortam değişkenleri aracılığıyla Azure DevOps Repos kimlik doğrulaması.",
-            "50d20817f7": "bitbucket",
-            "371ee914d2": "merge request",
-            "581844769a": "mr",
-            "b40cbe5de4": "glab",
-            "b939695c69": "gitlab",
-            "6e2ab619c6": "glab CLI aracılığıyla GitLab kimlik doğrulaması.",
             "41ccade05c": "gh",
             "b79c21bd42": "github",
             "7166b9090c": "gh CLI aracılığıyla GitHub kimlik doğrulaması.",
-            "760e2446e0": "Kaydedilmiş bir API token'ı veya ortam değişkenleriyle Bitbucket Cloud kimlik doğrulaması.",
-            "af5ae87847": "erişim token'ı",
-            "d8906d60a9": "Jira Entegrasyonu",
-            "9e238582e8": "Bitbucket Entegrasyonu",
             "a17a94d0b0": "GitHub Entegrasyonu",
-            "86a08aa60c": "Gitea Entegrasyonu",
-            "cd74b2f587": "GitLab Entegrasyonu",
-            "d905b3ecee": "Linear Entegrasyonu",
-            "b3efe7ab71": "Azure DevOps Entegrasyonu"
-          }
-        },
-        "jira": {
-          "integration": {
-            "card": {
-              "statusConnected": "Bağlandı",
-              "statusNotConnected": "Bağlı değil",
-              "jiraTokenName": "Jira API belirteciniz"
-            }
+            "d905b3ecee": "Linear Entegrasyonu"
           }
         },
         "machine": {
@@ -11614,10 +11060,7 @@
           "search": {
             "58cda6f9c0": "gizle",
             "44083ae418": "görüntüle",
-            "604d8e4089": "atlassian",
-            "5430396e11": "jira",
             "412ec3c702": "linear",
-            "11f001cdd4": "gitlab",
             "c10ac2125e": "github",
             "3d81c26d78": "kaynak",
             "cf0e3e0c2f": "sağlayıcı",
@@ -11968,14 +11411,7 @@
                 "cards": {
                   "d5b3be8ecd": "Yeniden kontrol et",
                   "8cbc39f862": "Daha fazla bilgi",
-                  "707180d09c": "glab auth login",
-                  "4be0616873": "GitLab CLI yüklü ancak kimliği doğrulanmamış. Bir terminalde bu komutu çalıştırın:",
-                  "54a640af7a": "GitLab CLI'yi Yükle",
-                  "b56fd5676a": "Merge request'leri, sorunları ve pipeline'ları etkinleştirmek için GitLab CLI'yi yükleyin.",
-                  "faddeb763d": "GitLab CLI durumu bu çalışma zamanında henüz kullanılamıyor.",
                   "a47f71e357": "CLI.",
-                  "2a6b359e75": "glab",
-                  "1f2b347bd3": "Merge request'ler, sorunlar, yapılacaklar ve pipeline'lar",
                   "8d90249d22": "gh auth login",
                   "2e44dda68a": "GitHub CLI yüklü ancak kimliği doğrulanmamış. Bir terminalde bu komutu çalıştırın:",
                   "7755c28af5": "GitHub CLI'yi Yükle",
@@ -11999,75 +11435,21 @@
               "cards": {
                 "c90f2ef419": "Yeniden kontrol et",
                 "dd3529015d": "{{value0}} bağlantısını kes",
-                "8b2408a8e5": "Jira bu çalışma zamanı için bağlı. Bağlı site listesi eski görünüyorsa yeniden kontrol edin.",
-                "8c20e76308": "Bağlı her Jira sitesinin, etkin çalışma zamanı tarafından saklanan bir belirteci vardır.",
                 "c24e56c532": "Test et",
                 "3e7c10d286": "Test ediliyor...",
                 "a2c0015fb8": "Doğrulandı",
-                "e2ff968276": "Jira'yı Bağla",
-                "60996beda6": "Jira sitesi ekle",
-                "7ca5ffffdb": "Jira Cloud sorunlarını görüntüleyin, oluşturun ve üzerlerinde çalışmaya başlayın.",
-                "a1093a06c7": "Kurulum eylemlerini göstermeden önce Jira erişimi kontrol ediliyor.",
                 "cef18762a2": "Linear ayarlarınızdan bir Kişisel API anahtarı ile erişim ekleyin. Tam erişimli anahtarlar, anahtar sahibinin erişebildiği her takımı görebilir.",
                 "6224fe9d34": "Bağlı her Linear çalışma alanının, etkin çalışma zamanı tarafından saklanan bir anahtarı vardır. Tam erişimli anahtarlar, anahtar sahibinin erişebildiği tüm takımları kapsayabilir; kısıtlı anahtarlar istenildiğinde değiştirilebilir.",
                 "1a12e33fe5": "Linear Erişimi Ekle",
                 "622c224082": "Çalışma alanı erişimi ekle",
                 "eae4a9f16b": "Sorunları görüntülemek ve bağlamak için Linear erişimi ekleyin.",
                 "fe9231215b": "Kurulum eylemlerini göstermeden önce Linear erişimi kontrol ediliyor.",
-                "disconnect_all": "Bağlantıyı kes",
                 "account_scope_prefix": "Hesap kapsamı",
-                "2d60ec7921": "Bir API belirteci ile Jira Cloud sitesi veya kişisel erişim belirteci ya da kullanıcı adı ve parola ile self-hosted Jira bağlayın. Kimlik bilgileri seçilen uzak çalışma zamanına gönderilir ve orada çalışma zamanının desteklediği şifrelemeyle saklanır.",
-                "977e360b71": "Bir API belirteci ile Jira Cloud sitesi veya kişisel erişim belirteci ya da kullanıcı adı ve parola ile self-hosted Jira bağlayın. Kimlik bilgileri yerel olarak saklanır ve yerel çalışma zamanı depolaması destekliyorsa şifrelenir.",
                 "statusConnected": "Bağlı",
                 "statusNotConnected": "Bağlı değil",
                 "linearTokenName": "Linear API belirteciniz",
-                "connectedSiteSingular": "{{count}} site bağlı",
-                "connectedSitePlural": "{{count}} site bağlı",
                 "connectedWorkspaceSingular": "{{count}} çalışma alanı bağlı",
                 "connectedWorkspacePlural": "{{count}} çalışma alanı bağlı"
-              }
-            }
-          }
-        },
-        "token": {
-          "source": {
-            "control": {
-              "integration": {
-                "cards": {
-                  "793a06e899": "Yeniden kontrol et",
-                  "1a9475dace": "Daha fazla bilgi",
-                  "19fb419c12": "Gitea kimlik bilgileri yapılandırılmış ancak kimlik doğrulanamadı. Belirteci, API temel URL'sini ve repository izinlerini kontrol edin, ardından ortam değişkenleri değiştiyse Orca'yı yeniden başlatın.",
-                  "60708f23da": "yalnızca Orca API URL'sini remote adresinden türetemediğinde.",
-                  "709057ad91": "ORCA_GITEA_API_BASE_URL",
-                  "6da9dfa5de": "özel repository'ler için ve şunu ayarlayın",
-                  "6d5c2a3005": "ORCA_GITEA_TOKEN",
-                  "fcbe0469fd": "Genel repository'ler git remote'larından tespit edilir. Şunu ayarlayın",
-                  "0613928cb3": "Gitea durumu bu çalışma zamanında henüz kullanılamıyor.",
-                  "05863d2599": "Gitea REST API üzerinden pull request'ler ve commit durumları.",
-                  "52f75876be": "Tespit edilen repository'ler için pull request'ler ve commit durumları",
-                  "0b5242f8a2": "{{value0}} · Pull request'ler ve commit durumları",
-                  "40f678df73": "Azure DevOps kimlik bilgileri yapılandırılmış ancak kimlik doğrulanamadı. Belirteci, API temel URL'sini ve repository izinlerini kontrol edin, ardından ortam değişkenleri değiştiyse Orca'yı yeniden başlatın.",
-                  "7bd345e3f6": "yalnızca Orca API temel URL'sini git remote'undan türetemediğinde.",
-                  "186a6689df": "ORCA_AZURE_DEVOPS_API_BASE_URL",
-                  "b8a10b07c1": ". Şunu ayarlayın",
-                  "fbfd237f5e": "ORCA_AZURE_DEVOPS_ACCESS_TOKEN",
-                  "087feb92f1": ", ya da şunu ayarlayın",
-                  "48842720d2": "ORCA_AZURE_DEVOPS_TOKEN",
-                  "7bbc9c64f0": "Şunu ayarlayın",
-                  "f3f47dc7de": "Azure DevOps durumu bu çalışma zamanında henüz kullanılamıyor.",
-                  "0eb50d5593": "Azure DevOps REST API belirteçleri üzerinden pull request'ler ve build durumları.",
-                  "54636c65d4": "Tespit edilen Azure Repos için pull request'ler ve build durumları",
-                  "ea204f5e03": "{{value0}} · Pull request'ler ve build durumları",
-                  "6154b02093": "Bitbucket kimlik bilgileri yapılandırılmış ancak kimlik doğrulanamadı. Belirteci ve repository izinlerini kontrol edin, ardından ortam değişkenleri değiştiyse Orca'yı yeniden başlatın.",
-                  "24ac1c69dc": "Bitbucket durumu bu çalışma zamanında henüz kullanılamıyor.",
-                  "0fa5629dad": "Pull request'ler ve build durumları",
-                  "statusConnected": "Bağlı",
-                  "statusUnavailable": "Kullanılamıyor",
-                  "statusNotConfigured": "Yapılandırılmadı",
-                  "statusAuthFailed": "Kimlik doğrulama başarısız",
-                  "statusConfigured": "Yapılandırıldı",
-                  "statusOptionalSetup": "İsteğe bağlı kurulum"
-                }
               }
             }
           }
@@ -12252,13 +11634,6 @@
           "notificationPlayground": "Bildirim oyun alanı",
           "notificationPlaygroundDescription": "Toast düzenini, kurtarma eylemlerini ve uzun metin sarmalamasını kontrol etmek için yalnızca geliştirmede kullanılan tetikleyiciler.",
           "devOnly": "Yalnızca geliştirme",
-          "orcaCloud": "Orca Cloud",
-          "orcaCloudDescription": "Birinci taraf bulut girişinin yalnızca geliştirme için önizlemesi. Üretimde gizlidir; geliştirmede ORCA_CLOUD_API_URL ve ORCA_CLOUD_CLIENT_ID ayarlandığında kenar çubuğu hesap değiştiricisinde de görünür.",
-          "orcaCloudStatus": "Durum",
-          "orcaCloudSignOut": "Çıkış yap",
-          "orcaCloudConnect": "Profili bağla",
-          "orcaCloudRefresh": "Durumu yenile",
-          "orcaCloudNotConfigured": "Bu geliştirme sürümünde Orca Cloud girişini önizlemek için ORCA_CLOUD_API_URL ve ORCA_CLOUD_CLIENT_ID ayarlayın.",
           "deleteAnywayClicked": "Yine de Sil'e tıklandı"
         },
         "SourceControlActionRepoOverrideNote": {
@@ -12569,72 +11944,6 @@
           "title": "macOS izinleri terminallerde uygulanmıyor",
           "63b8513f1e": "Oturumları Yönet'i aç"
         },
-        "artifacts": {
-          "signIn": "Orca'da oturum aç",
-          "title": "Artifact'ler",
-          "description": "HTML ve Markdown dosyalarını ekibinizle paylaşın ve herkese açık bağlantılarını yönetin.",
-          "howToTitle": "Artifact'ler nasıl kullanılır",
-          "howToDescription": "HTML veya Markdown dosyalarını herkese açık bağlantılar olarak yayınlayıp ekibinizle paylaşın.",
-          "shareStepTitle": "Paylaşılacak bir dosya seçin",
-          "shareStepDescription": "Bir HTML veya Markdown dosyası açıp Artifact olarak paylaş'ı seçin ya da bir ajandan paylaşmasını isteyin.",
-          "linkStepTitle": "Herkese açık bağlantıyı kopyalayın",
-          "linkStepDescription": "Yayınladıktan sonra bağlantıyı kopyalayıp ekibinize gönderin.",
-          "manageStepTitle": "Orca'da yönetin",
-          "manageStepDescription": "Bağlantıları önizlemek veya kaldırmak için Artifact'leri kenar çubuğundan açın.",
-          "showButtonDescription": "Artifact'ler kısayolunu kenar çubuğunda gösterin.",
-          "openArtifactsDescriptionV2": "Hesabınız üzerinden paylaşılan bağlantıları önizleyin, kopyalayın ve yönetin.",
-          "signInTitle": "Artifact paylaşmak için oturum açın",
-          "signInDescription": "Artifact yüklemek ve herkese açık bağlantılarını yönetmek için Orca hesabınızı kullanın.",
-          "signInAgain": "Tekrar oturum aç",
-          "enableStepTitle": "Artifact paylaşımını etkinleştir",
-          "enableStepWebDescription": "Sunucu cihazdaki Orca masaüstü uygulamasında Ayarlar → Artifact'ler'i açıp yayınlamayı etkinleştirin.",
-          "enableStepDescription": "Yukarıdaki “Herkese açık artifact bağlantıları yayınlamaya izin ver”i açın.",
-          "allowPublishing": "Herkese açık artifact bağlantıları yayınlamaya izin ver",
-          "allowPublishingWebDescription": "Yalnızca masaüstü. Bu ayarı değiştirmek için sunucu cihazda Ayarlar → Artifact'ler'i açın.",
-          "allowPublishingDescription": "HTML ve Markdown dosyalarını URL'ye sahip herkesin açabileceği bağlantılar olarak yayınlayın. Var olan bağlantılar, siz onları Artifact'lerden silene kadar kalır.",
-          "howToDescriptionDisabled": "HTML veya Markdown dosyalarını herkese açık bağlantılar olarak yayınlamak için yukarıdan artifact paylaşımını etkinleştirin.",
-          "allowPublishingSearchDescription": "Orca'nın HTML ve Markdown dosyalarını herkese açık bağlantılar olarak yayınlamasına izin verin.",
-          "keywordArtifacts": "artifact'ler",
-          "keywordShare": "paylaş",
-          "keywordPublish": "yayınla",
-          "keywordPublic": "herkese açık",
-          "keywordPermission": "izin",
-          "keywordHtml": "HTML",
-          "keywordMarkdown": "Markdown",
-          "keywordUpload": "yükle",
-          "09f41ce46c": "Artifact'ler düğmesini göster",
-          "7b2b114099": "Artifact'leri aç"
-        },
-        "orcaAccount": {
-          "connected": "Bağlı",
-          "reconnectRequired": "Oturumunuzun süresi doldu. Bulut özelliklerini kullanmak için tekrar oturum açın.",
-          "unavailable": "Orca oturum açma bu sürümde kullanılamıyor.",
-          "signedOut": "Artifact ve beceri paylaşmak için Orca hesabınızla oturum açın.",
-          "checking": "Hesap durumu kontrol ediliyor…",
-          "account": "Orca hesabı",
-          "signOut": "Oturumu kapat",
-          "signInAgain": "Tekrar oturum aç",
-          "signIn": "Orca'da oturum aç",
-          "title": "Orca Hesabı",
-          "description": "Çalışmanızı paylaşın ve başka bir Orca istemcisinden bu bilgisayara bağlanın.",
-          "searchDescription": "Artifact ve beceri paylaşımı için kullanılan hesapta oturum açın veya oturumu kapatın.",
-          "managed": "Orca ayarlarının bir kısmı ekibiniz tarafından yönetiliyor.",
-          "deviceReportNamedViewers": "{{teams}} içindeki sahipler ve yöneticiler bu cihazdan gelen raporları görüntüleyebilir.",
-          "deviceReportViewers": "Ekip sahipleri ve yöneticileri bu cihazdan gelen raporları görüntüleyebilir.",
-          "reportingDetails": "Cihaz raporlama ayrıntıları",
-          "reportingDisclosure": "Cihazlar görünümü; Orca sürümünüzü, yayın kanalını, cihaz adını, platformu, güncelleme durumunu ve cihazın en son ne zaman rapor verdiğini gösterir.",
-          "benefitsTitle": "Hesabınıza dahil",
-          "artifactsTitle": "Artifact paylaşımı",
-          "artifactsDescription": "HTML ve Markdown dosyalarını yayınlayın, ardından paylaşılan her bağlantıyı Orca'dan yönetin.",
-          "skillsTitle": "Beceri paylaşımı",
-          "skillsDescription": "Tek bir beceriyi veya bir beceri setinin tamamını listelenmeyen bir bağlantı üzerinden paylaşın ve kullandığınız her makineye yükleyin.",
-          "keywordAccount": "hesap",
-          "keywordLogin": "giriş",
-          "keywordLogout": "çıkış",
-          "keywordSignIn": "oturum aç",
-          "keywordSignOut": "oturumu kapat",
-          "keywordCloud": "bulut"
-        },
         "automations": {
           "showButtonDescription": "Otomasyonlar kısayolunu kenar çubuğunda gösterin.",
           "howItWorksTitle": "Otomasyonlar nasıl çalışır",
@@ -12677,96 +11986,6 @@
           "notEnforced": "Kaydedildi, ancak bu çalışma zamanı tarafından uygulanmıyor (karışık sürümlü sunucu).",
           "refreshAccounts": "GitHub hesaplarını yenile",
           "b3249d1abc": "GitHub Hesabı"
-        },
-        "shareSkills": {
-          "description": "Becerilerinizi listelenmeyen bir bağlantıyla paylaşın. Bağlantıya sahip herkes bunları yükleyebilir.",
-          "allowAgentPublishing": "Ajanların ve Orca CLI'nin beceri bağlantıları yayınlamasına izin ver",
-          "allowAgentPublishingDescription": "Komutların açıkça adlandırılmış yüklü becerileri yayınlamasına izin verin. Beceri klasörleri betik, yapılandırma veya gizli bilgiler içerebileceğinden bu varsayılan olarak kapalıdır.",
-          "allowAgentPublishingWebDescription": "Yalnızca masaüstü. Bu ayarı değiştirmek için sunucu cihazda Ayarlar → Becerileri paylaş bölümünü açın.",
-          "selectTitle": "Bir veya daha fazla beceri seçin",
-          "selectDescription": "Beceriler bölümünü açın, Becerileri paylaş seçeneğini seçin ve tek bir bağlantı üzerinden paylaşılacak becerileri belirleyin.",
-          "reviewTitle": "İnceleyin ve yayınlayın",
-          "reviewDescription": "Değiştirilemez paketi yüklemeden önce dahil edilen dosyaları, betikleri ve yürütülebilir dosyaları inceleyin.",
-          "copyTitle": "Listelenmeyen bağlantıyı kopyalayın",
-          "copyDescription": "Bağlantıya sahip herkes oturum açmadan tüm becerileri veya seçilenleri inceleyip yükleyebilir.",
-          "manageTitle": "Bağlantıları yönetin veya iptal edin",
-          "manageDescription": "İptal etmek gelecekteki erişimi engeller. Başka bir makineye zaten yüklenmiş beceriler orada kalır.",
-          "linkTitle": "Listelenmeyen beceri bağlantıları",
-          "linkDescription": "Paylaşılan paketler Orca'da aranamaz veya listelenmez. Bağlantı, kimlik bilgisi görevi görür; bu yüzden yalnızca güvendiğiniz kişilere gönderin.",
-          "signInTitle": "Beceri paylaşmak için oturum açın",
-          "signInWebDescription": "Yayınlama ve bağlantı yönetimi Orca masaüstü uygulamasında kullanılabilir.",
-          "signInDescription": "Paketleri yayınlamak ve bağlantılarını yönetmek için Orca hesabınızı kullanın. Alıcıların hesaba ihtiyacı yoktur.",
-          "signInAgain": "Tekrar oturum aç",
-          "signIn": "Orca'da oturum aç",
-          "howToTitle": "Beceriler nasıl paylaşılır",
-          "howToDescription": "Tek bir beceriyi veya 30 becerilik bir koleksiyon gibi bir paketi tek bir bağlantı üzerinden yayınlayın.",
-          "openSkillsDescription": "Bir paket yayınlayın, bir bağlantıdan yükleyin veya yüklü ve paylaşılan becerileri yönetin.",
-          "searchDescription": "Becerilerinizi listelenmeyen bir bağlantıyla paylaşın. Bağlantıya sahip herkes bunları yükleyebilir.",
-          "linksReconnect": "Paylaşılan bağlantıları yönetmek için tekrar oturum açın.",
-          "linksUnavailable": "Paylaşılan bağlantılar şu anda kullanılamıyor.",
-          "linkCopied": "Paylaşım bağlantısı kopyalandı",
-          "linkRevoked": "Bağlantı iptal edildi",
-          "revokeFailed": "Orca bu bağlantıyı iptal edemedi.",
-          "activeLinks": "Etkin paylaşılan bağlantılar",
-          "activeLinksDescription": "Yalnızca bağlantıya sahip kişiler onu açabilir. Gelecekteki incelemeyi ve yüklemeyi engellemek için bir bağlantıyı paylaşımdan kaldırın.",
-          "noActiveLinks": "Etkin bağlantı yok. Bir tane oluşturmak için Beceriler bölümünden bir beceri paketi yayınlayın.",
-          "copyLink": "Bağlantıyı kopyala",
-          "confirmUnshare": "Paylaşımdan kaldırmayı onayla",
-          "unshare": "Paylaşımdan kaldır",
-          "showButton": "Beceriler düğmesini göster",
-          "showButtonDescription": "Beceriler kısayolunu kenar çubuğunda gösterin.",
-          "keywordSkills": "beceriler",
-          "keywordShare": "paylaş",
-          "keywordBundle": "paket",
-          "keywordLink": "bağlantı",
-          "keywordUnlisted": "listelenmeyen",
-          "keywordRevoke": "iptal et",
-          "ca754fefa1": "Becerileri paylaş",
-          "57e360b791": "Beceriler bölümünde yönet",
-          "c07ba8ab0b": "Beceriler bölümünü aç"
-        },
-        "bitbucket": {
-          "credentials": {
-            "dialog": {
-              "title": "Bitbucket'ı bağla",
-              "authModeLabel": "Bitbucket kimlik doğrulama yöntemi",
-              "modeBasic": "E-posta ve API belirteci",
-              "modeToken": "Erişim belirteci",
-              "accessToken": "Erişim belirteci",
-              "apiToken": "API belirteci",
-              "scopeUser": "Hesap adınızı gösterme",
-              "scopeRepository": "Derleme durumlarını okuma",
-              "scopeReadPullRequest": "Pull request'leri okuma",
-              "scopeWritePullRequest": "Pull request oluşturma",
-              "scopesWriteNote": "Salt okunur kullanım için yazma kapsamını atlayın. Yazma, okumayı içermez; her kapsamı ayrı ayrı seçin.",
-              "cancel": "İptal",
-              "connect": "Bağlan",
-              "accessTokenPlaceholder": "Repository, proje veya çalışma alanı erişim belirteci",
-              "apiTokenPlaceholder": "Atlassian API belirteci",
-              "baseUrlPlaceholder": "https://api.bitbucket.org/2.0",
-              "connectFailed": "Bağlantı başarısız oldu",
-              "emailPlaceholder": "siz@ornek.com"
-            }
-          },
-          "integration": {
-            "card": {
-              "description": "Bitbucket Cloud için pull request'ler ve build durumları.",
-              "edit": "Kimlik bilgilerini düzenle",
-              "connect": "Bağlan",
-              "accountUnknown": "Bitbucket Cloud",
-              "authModeToken": "Erişim belirteci",
-              "authModeBasic": "E-posta ve API belirteci",
-              "disconnect": "Bitbucket bağlantısını kes",
-              "envManaged": "Ortam değişkenleri üzerinden yapılandırıldı. Bu kimlik bilgisini Orca'da yönetmek için ORCA_BITBUCKET_* değişkenlerinin ayarını kaldırın.",
-              "storedAuthFailed": "Kaydedilen Bitbucket kimlik bilgisi kimlik doğrulaması yapamadı. Düzenleyin veya belirtecin hâlâ pull request erişimine sahip olduğunu kontrol edin.",
-              "storedCredential": "Bu makinede Orca'da kaydedildi. Ayarlandığında ORCA_BITBUCKET_* ortam değişkenleri önceliklidir.",
-              "notConfigured": "Bir Atlassian API belirteci veya erişim belirteciyle bir Bitbucket Cloud hesabı bağlayın. ORCA_BITBUCKET_* ortam değişkenleri de çalışır ve önceliklidir.",
-              "disconnectFailed": "Kaydedilen Bitbucket kimlik bilgisi kaldırılamadı.",
-              "statusLoadFailed": "Kaydedilen bir Bitbucket kimlik bilgisi kontrol edilemedi.",
-              "replaceCredentials": "Kimlik bilgilerini yönet",
-              "credentialName": "Bitbucket kimlik bilginiz"
-            }
-          }
         },
         "GlobalWorktreeVisibilitySourcesSetting": {
           "saveFailed": "Görünürlük varsayılanları kaydedilemedi.",
@@ -13508,8 +12727,6 @@
             "7e4b2a19c0": "Yanıt verilecek GitHub PR'ı bulunamadı.",
             "430f1a62d4": "Sunucudaki seçili yorum dizisi çözüldü olarak işaretlenemedi.",
             "updateReactionFailed": "Tepki güncellenemedi.",
-            "gitlabMoreActions": "Diğer MR işlemleri",
-            "gitlabLinkAnother": "Başka bir MR bağla",
             "reviewUpdatedAt": "{{review}} {{time}} güncellendi"
           },
           "CreateHostedReviewComposer": {
@@ -14130,7 +13347,6 @@
                 "baseCommitLabel": "temel commit:",
                 "failingChecks_one": "{{count}} başarısız kontrol",
                 "failingChecks_other": "{{count}} başarısız kontrol",
-                "pipelineFailed": "{{name}} başarısız oldu",
                 "pendingChecks_one": "{{count}} kontrol bekliyor",
                 "pendingChecks_other": "{{count}} kontrol bekliyor",
                 "unresolvedChecks_one": "{{count}} çözülmemiş kontrol",
@@ -14303,44 +13519,6 @@
                 "finished": "Bitiş: {{time}}",
                 "notLatestCommitDetail": "En son commit yerine {{sha}} commit’inde çalıştı",
                 "notLatestCommit": "Önceki commit"
-              }
-            }
-          },
-          "gitlab": {
-            "mr": {
-              "merge": {
-                "state": {
-                  "04a3015a12": "Merge edilebilir",
-                  "53c6d3b7e9": "GitLab bu MR'ın merge edilebileceğini söylüyor ama pipeline hâlâ çalışıyor",
-                  "65c847ad1e": "Kontroller bekliyor",
-                  "b41fbc180c": "GitLab bu MR'ın merge edilebileceğini söylüyor ama bazı pipeline işleri başarısız oldu",
-                  "49ac4fec10": "Kontroller başarısız",
-                  "22b7e50621": "GitLab merge conflict'leri bildiriyor",
-                  "96b05e374c": "Conflict'ler",
-                  "d63bb6f76e": "Bu merge request hâlâ taslak",
-                  "b2715092c6": "Taslak",
-                  "2388413f28": "Bu merge request kapatıldı",
-                  "88d044c42f": "Kapatıldı",
-                  "ee482a2bad": "Bu merge request zaten merge edildi",
-                  "fae95ae20d": "Merge edildi",
-                  "5105b0e584": "Onay gerekiyor",
-                  "46dc85711b": "GitLab, bu MR merge edilmeden önce onay gerektiriyor",
-                  "893a999c8c": "Değişiklik istendi",
-                  "c65408a99d": "Bir inceleyici bu merge request'te değişiklik istedi",
-                  "01ab632a21": "Çözülmemiş konular",
-                  "4191fdfcec": "GitLab, merge etmeden önce çözülmemiş tartışmaların çözülmesini gerektiriyor",
-                  "bf628700f6": "Kontroller geçmeli",
-                  "37d8637c70": "GitLab, bu MR merge edilmeden önce pipeline'ın başarılı olmasını gerektiriyor",
-                  "049ea91a82": "Pipeline hâlâ çalışıyor",
-                  "382c70faeb": "Geride",
-                  "2c61100b3a": "Merge etmeden önce branch'i güncelleyin",
-                  "195917574e": "Kontrol ediliyor",
-                  "ff6db2db63": "GitLab bu merge request durumunu hâlâ hesaplıyor",
-                  "4ecc0d90ee": "Engellendi",
-                  "a0f3de7023": "GitLab bu merge request'in engellendiğini bildiriyor",
-                  "804ecf93e8": "GitLab kesin merge durumunu bildirmedi",
-                  "a5c049afe4": "GitLab bu MR'ın merge edilebileceğini söylüyor"
-                }
               }
             }
           },
@@ -15134,15 +14312,6 @@
           "usingGitHubAvatar": "GitHub avatarı kullanılıyor"
         }
       },
-      "pet": {
-        "pet": {
-          "models": {
-            "7433516faf": "Gremlin",
-            "a84d5677ff": "OpenCode",
-            "2528586aa7": "Claudino"
-          }
-        }
-      },
       "onboarding": {
         "AgentStep": {
           "e6a369bd04": "Popüler ajanlar",
@@ -15158,7 +14327,7 @@
           "showMoreAgents": "{{value0}} ajan daha göster →"
         },
         "IntegrationsStep": {
-          "277f30eb34": "Linear, GitLab, Bitbucket, Azure DevOps, Gitea ve Jira, Ayarlar > Entegrasyonlar'da bulunur.",
+          "277f30eb34": "Linear, Ayarlar > Entegrasyonlar’da kullanılabilir.",
           "3a3e360289": "Diğer görev kaynakları",
           "80e3ce0bc9": "Yeniden kontrol et",
           "04ef416712": "Linear erişimi ekle",
@@ -15316,42 +14485,20 @@
             "2c69728c2a": "Bağlantıyı tarayıcıda aç",
             "6f07a18604": "Ad",
             "2e4c7c95fe": "Branch",
-            "2cfc6be192": "GitLab",
             "7a47af0565": "Linear",
             "0a180280bd": "GitHub",
             "b3c60c2b7c": "Akıllı",
-            "26824f60dd": "Tümü",
-            "6fad211c66": "Kapatıldı",
-            "2319d87718": "Merge edildi",
-            "622864b52a": "Açık",
             "fda67f0b61": "mevcut proje",
             "3e8bb1176a": "Sorunları aramak için Ayarlar'da Linear'ı bağlayın.",
             "switchTaskSourceTitle": "Görev kaynağı değiştirilsin mi?",
             "currentTaskSource": "mevcut görev kaynağı",
-            "placeholderNameOrLinearUrl": "Bir ad, Linear URL'si veya Jira URL'si yazın",
+            "placeholderNameOrLinearUrl": "Bir ad veya Linear URL’si yazın",
             "placeholderWorkspaceName": "Bir çalışma alanı adı yazın",
-            "placeholderSmartWithBranchGitLabLinear": "Bir ad, #1234, branch, GitHub/GitLab, Linear veya Jira URL'si yazın",
-            "placeholderSmartGitLabLinear": "Bir ad, #1234, GitHub/GitLab, Linear veya Jira URL'si yazın",
-            "placeholderSmartWithBranchGitLab": "Bir ad, #1234, branch, GitHub, GitLab veya Jira URL'si yazın",
-            "placeholderSmartGitLab": "Bir ad, #1234, GitHub, GitLab veya Jira URL'si yazın",
             "unavailable": "Kullanılamıyor",
             "searchGitHub": "GitHub PR'larında ve sorunlarında ara",
-            "searchGitLab": "GitLab MR'larında ve sorunlarında ara",
             "searchBranches": "Branch'lerde ara",
             "searchLinear": "Linear sorunlarında ara",
             "workspaceName": "Çalışma alanı adı",
-            "loadingJira": "Jira sorunu yükleniyor…",
-            "jiraDisconnected": "Bu sorunu bağlamak için Ayarlar'da Jira'yı bağlayın",
-            "jiraSiteNotConnected": "Bu Jira sitesi bağlı değil",
-            "jiraRuntimeUpdate": "Jira'yı bağlamak için uzak çalışma zamanını güncelleyin",
-            "jiraReadFailed": "Bu Jira sorunu yüklenemedi",
-            "chooseJiraAccount": "Bir Jira hesabı seçin",
-            "jiraLoaded": "Jira sorunu yüklendi",
-            "openSettings": "Ayarlar",
-            "retryJira": "Yeniden dene",
-            "searchJira": "Jira sorunlarında arayın veya bir sorun URL'si yapıştırın",
-            "jiraMode": "Jira",
-            "jiraSelectBindFailed": "Bu Jira sorunu bağlanamadı. Eşleşen siteyi seçin veya Jira'yı yeniden bağlayın, sonra tekrar deneyin.",
             "emoji": "Emoji",
             "loadingLinearIssue": "Linear sorunu yükleniyor…",
             "linearLoginUnreadableTitle": "Linear'ı yeniden bağla",
@@ -15361,7 +14508,11 @@
             "crossRepoDifferentTaskSource": "GitHub URL'si, seçili görev kaynağından farklı olan {{repo}} reposunu gösteriyor.",
             "crossRepoDifferentProject": "GitHub URL'si, seçili projeden farklı olan {{repo}} reposunu gösteriyor.",
             "useAsWorkspaceName": "Çalışma alanı adı olarak <name>\"{{name}}\"</name> kullan",
-            "createNewBranchNamed": "<name>{{name}}</name> adlı yeni branch oluştur"
+            "createNewBranchNamed": "<name>{{name}}</name> adlı yeni branch oluştur",
+            "placeholderSmartGitHub": "Bir ad, #1234 veya GitHub URL’si yazın",
+            "placeholderSmartGitHubLinear": "Bir ad, #1234, GitHub veya Linear URL’si yazın",
+            "placeholderSmartWithBranchGitHub": "Bir ad, #1234, branch veya GitHub URL’si yazın",
+            "placeholderSmartWithBranchGitHubLinear": "Bir ad, #1234, branch, GitHub veya Linear URL’si yazın"
           },
           "ProjectCombobox": {
             "empty": "Aramanızla eşleşen proje yok.",
@@ -15388,31 +14539,9 @@
                 "hint": {
                   "42997fb707": "Bir ad oluşturmak veya bir kaynak bulmak için yazmaya başlayın.",
                   "b2bc38e7d7": "GitHub’daki çekme isteklerini ve iş kayıtlarını aramak için yazmaya başlayın.",
-                  "b1418294ea": "GitLab merge request'lerini ve sorunlarını aramak için yazmaya başlayın.",
                   "80e7791c93": "Eşleşen branch yok.",
-                  "b4e65d98a6": "Linear’daki iş kayıtlarını aramak için yazmaya başlayın.",
-                  "5ba5d3e516": "Jira sorunlarını aramak için yazmaya başlayın veya bir sorun URL'si yapıştırın."
+                  "b4e65d98a6": "Linear’daki iş kayıtlarını aramak için yazmaya başlayın."
                 }
-              }
-            }
-          }
-        }
-      },
-      "gitlab": {
-        "gitlab": {
-          "rate": {
-            "limit": {
-              "display": {
-                "ebc0e8ecf1": "GitLab API bütçesi yükleniyor...",
-                "a2d3d1fdde": "GitLab API bütçesi kullanılamıyor.",
-                "a2f68645ac": "GitLab API bütçesini yenile",
-                "2f9c16d6c3": "Orca, GitLab CLI üzerinden REST kullanır.",
-                "14e144f7a7": "GitLab API Bütçesi",
-                "0a891e8935": "REST API",
-                "953f7c6062": "Bu GitLab sunucusu, hız sınırı üstbilgilerini döndürmedi.",
-                "budget_scope_prefix": "Bütçe kapsamı",
-                "resetUnknown": "bilinmiyor",
-                "remainingOfLimit": "{{limit}} üzerinden {{remaining}} kaldı, {{reset}} sonra sıfırlanır"
               }
             }
           }
@@ -15789,7 +14918,7 @@
             "task_step_title": "Orca'dan çıkmadan görevleriniz üzerinde ajan başlatın",
             "reviewConnectedSummary": "İnceleme durumu için <provider>{{provider}}</provider> bağlandı",
             "tasksConnectedSummary": "<sources/> görevler için bağlandı",
-            "codeHostTasksSummary": "<provider>{{provider}}</provider> sorunları görev olarak kullanılabilir · ekibiniz çalışmalarını Linear veya Jira'da planlıyorsa ilgili hizmeti ekleyin"
+            "githubTasksSummary": "<provider>{{provider}}</provider> sorunları görev olarak kullanılabilir · ekibiniz çalışmaları Linear’da planlıyorsa Linear’ı ekleyin"
           },
           "connect": {
             "integration": {
@@ -16082,10 +15211,6 @@
           "expand": "Görseli büyüt"
         },
         "IpynbViewer": {
-          "859bf9fc21": "Hücreyi çalıştır",
-          "7f0d7077c6": "İptal",
-          "10ed04a685": "Notebook hücreleri, notebook klasöründen bu makinede yerel Python kodu çalıştırır. Yalnızca güvendiğiniz dosyalardaki hücreleri çalıştırın.",
-          "9e06ae5d36": "Notebook Kodu Çalıştırılsın mı?",
           "d6f37a640b": "Boş notebook",
           "15ec40a735": "Notebook'u kaydet",
           "c1601b23b2": "Notebook görüntülenemedi",
@@ -16102,47 +15227,7 @@
           "7005960d73": "Kod",
           "8dbe39a152": "Diğer hücre işlemleri",
           "fa8fd99cf1": "Hücre türü",
-          "kernelStarting": "Başlatılıyor…",
-          "kernelInstalling": "ipykernel yükleniyor…",
-          "kernelDead": "Çekirdek sonlandı",
-          "selectKernel": "Çekirdek Seç",
-          "notPython": "Bu dosya bir Python yorumlayıcısı değil.",
-          "interrupt": "Kes",
-          "restart": "Çekirdeği yeniden başlat",
-          "runAll": "Tümünü çalıştır",
           "clearAll": "Tüm çıktıları temizle",
-          "notResponding": "Yanıt vermiyor. Çekirdeği yeniden başlatın",
-          "findingPython": "Python ortamları bulunuyor…",
-          "recommended": "Önerilen",
-          "pythonOnPath": "PATH üzerindeki Python",
-          "browsePython": "Python için göz at…",
-          "missingIpykernelTitle": "ipykernel yüklensin mi?",
-          "missingIpykernel": "Hücreleri '{{env}}' ile çalıştırmak için ipykernel paketi gerekir.",
-          "copyCommand": "Komutu kopyala",
-          "commandCopied": "Komut kopyalandı",
-          "install": "Yükle",
-          "useAnotherPython": "Başka bir Python kullan…",
-          "venvDescription": "Orca, '{{env}}' kullanarak {{folder}} içinde bir .venv oluşturacak, içine ipykernel yükleyecek ve bu not defterini orada çalıştıracak.",
-          "installingTitle": "ipykernel yükleniyor…",
-          "installingDescription": "pip ile '{{env}}' içine ipykernel yükleniyor. Bu işlem biraz sürebilir.",
-          "creatingVenvTitle": "Sanal ortam oluşturuluyor…",
-          "creatingVenvDescription": "{{folder}} içinde .venv oluşturuluyor ve içine ipykernel yükleniyor. Bu işlem biraz sürebilir.",
-          "createVenvTitle": "Sanal ortam oluşturulsun mu?",
-          "setupFailed": "İşlem başarısız oldu. Python çıktısı:",
-          "installingButton": "Yükleniyor…",
-          "creatingButton": "Oluşturuluyor…",
-          "createVenv": ".venv oluştur",
-          "tryAgain": "Tekrar dene",
-          "kernelCreatingVenv": ".venv oluşturuluyor…",
-          "createVenvItem": "Sanal ortam oluştur…",
-          "trustFirst": "Önce bu not defterine güvenmek için bir hücre çalıştırın",
-          "kernelStartFailed": "Çekirdek başlatılamadı.",
-          "noPython": "Bu bilgisayarda Python bulunamadı. [python.org](https://www.python.org/downloads/) adresinden yükleyin, ardından hücreyi yeniden çalıştırın.",
-          "kernelDied": "Çekirdek sonlandı.",
-          "outputTruncated": "Çıktı kısaltıldı: Orca bu hücrenin çıktısının başını tuttu ve gerisini attı. Tamamını korumak için çıktıyı bir dosyaya yazın.",
-          "localOnly": "Not defteri hücreleri yalnızca bu bilgisayardaki dosyalar için çalıştırılabilir.",
-          "pythonOnly": "Orca'da yalnızca Python not defterleri çalıştırılabilir.",
-          "ownerUnresolved": "Orca bu not defterinin hangi bilgisayarda olduğunu henüz belirleyemediği için hücreleri çalıştırılamıyor.",
           "invalidNotebook": "Geçersiz notebook",
           "cellCount_other": "{{count}} hücre",
           "cellCount_one": "{{count}} hücre"
@@ -16541,7 +15626,7 @@
                   "ai": {
                     "1a8c4e2b90": "Bir AI eylemi başlatmadan önce bir çalışma alanı seçin.",
                     "4f2d9a8c17": "Bir AI eylemi başlatmadan önce bir repo seçin.",
-                    "7c3e1b5d42": "Bir AI düzeltmesi başlatmadan önce bir PR veya MR açın.",
+                    "7c3e1b5d42": "Bir AI düzeltmesi başlatmadan önce bir PR açın.",
                     "9b2f6d4a81": "Bu kontrol başarısız değil.",
                     "2ef90c9819": "Bu kontrol için bir AI ajanı başlatıldı."
                   }
@@ -18021,41 +17106,6 @@
           }
         }
       },
-      "jira": {
-        "connect": {
-          "dialog": {
-            "63ce735809": "Bağlan",
-            "4a2ab52781": "Doğrulanıyor…",
-            "79e7aaed39": "İptal",
-            "7b3967c12f": "Atlassian API belirteci",
-            "3d81bf3ab3": "API belirteci",
-            "e91b9a4073": "you@example.com",
-            "2849ddb295": "Atlassian e-posta",
-            "70fcd360c4": "https://example.atlassian.net",
-            "e176f9d0c5": "Jira Cloud site URL'si",
-            "d785c42b8b": "Sorunlara göz atmak için bir Jira Cloud site URL'si, Atlassian e-postası ve API belirteci kullanın.",
-            "8388bdea2b": "Jira sitesi bağla",
-            "2e2b69e48e": "Sorunlara göz atmak için kendi barındırdığınız bir Jira temel URL'si ve kişisel erişim belirteci kullanın.",
-            "b67e919bd5": "Jira örnek türü",
-            "17787d6e4b": "Atlassian Cloud",
-            "bc7a831773": "Kendi sunucunuzda barındırılan",
-            "3489e186d6": "Jira site URL'si",
-            "cbc27fa599": "https://jira.example.com",
-            "730d973bae": "Kişisel erişim belirteci",
-            "8b9c7b9e7b": "Jira kişisel erişim belirteci",
-            "ccfb086d3e": "Jira profilinizin Personal Access Tokens bölümünde bir kişisel erişim belirteci oluşturun.",
-            "1d947a07ab": "Sorunlara göz atmak için kendi barındırdığınız bir Jira temel URL'si, kullanıcı adı ve parola kullanın.",
-            "f49708c369": "Jira kimlik doğrulama yöntemi",
-            "84a810dd0e": "Kullanıcı adı ve parola",
-            "8d1223fa5c": "Kullanıcı adı",
-            "be9eba0a1b": "kullanıcı adı",
-            "70035652d7": "Parola",
-            "c50abbf340": "Jira hesap parolası",
-            "d8737db691": "Jira Server veya Data Center hesap kullanıcı adınızı ve parolanızı kullanın.",
-            "createTokenInSettings": "<link>Atlassian hesap ayarlarında</link> bir belirteç oluşturun."
-          }
-        }
-      },
       "rightSidebar": {
         "FolderWorkspaceWorktreesPanel": {
           "unavailable": "Çalışma alanları yalnızca klasör çalışma alanları için gösterilir.",
@@ -18156,36 +17206,13 @@
               "hostCount": "{{value0}} sunucu"
             }
           }
-        },
-        "page": {
-          "hooks": {
-            "use": {
-              "task": {
-                "page": {
-                  "jira": {
-                    "create": {
-                      "dialog": {
-                        "jiraRequiredFieldsLoadFailed": "Gerekli Jira alanları yüklenemedi."
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
         }
       },
       "taskPageEmptyState": {
         "noProjectSourcesTitle": "Proje kaynağı seçilmedi",
         "noProjectSourcesDescription": "Orca'nın görevleri hangi sunucudan/hesaptan alacağını bilmesi için en az bir proje kaynağı seçin.",
         "noMatchingGitHubWorkTitle": "Eşleşen GitHub işi yok",
-        "changeQueryDescription": "Sorguyu değiştirin veya temizleyin.",
-        "noGitLabIssuesTitle": "GitLab sorunu yok",
-        "noGitLabIssuesDescription": "Bu filtreyle eşleşen GitLab sorunu yok.",
-        "noGitLabMrsTitle": "GitLab merge request'i yok",
-        "noGitLabMrsDescription": "Bu filtreyle eşleşen GitLab MR'ı yok.",
-        "noGitLabWorkTitle": "GitLab işi yok",
-        "noGitLabWorkDescription": "Bu filtreyle eşleşen GitLab işi yok."
+        "changeQueryDescription": "Sorguyu değiştirin veya temizleyin."
       },
       "taskSourceContextSummary": {
         "sourceUnavailable": "{{value0}} kaynağı kullanılamıyor: {{value1}}",
@@ -18223,37 +17250,9 @@
       "ShortcutKeyCombo": {
         "07eb4985a1": "{{value0}} tuşuna iki kez basın"
       },
-      "star": {
-        "nag": {
-          "StarNagToastHost": {
-            "starredThanks": "Yıldızlandı, teşekkürler!",
-            "githubOpened": "GitHub açıldı",
-            "opening": "Açılıyor…",
-            "starring": "Yıldızlanıyor…",
-            "openGithub": "GitHub'ı aç",
-            "starOnGithub": "GitHub'da yıldızla",
-            "onboardingCompleted": "Kurulum tamamlandı!",
-            "body": "Orca'yı şu ana kadar beğendiyseniz bir GitHub yıldızı, diğer geliştiricilerin onu keşfetmesine yardımcı olur.",
-            "dismiss": "Kapat",
-            "later": "Daha sonra"
-          }
-        }
-      },
       "nativeChat": {
         "contextMenu": {
           "copy": "Kopyala"
-        }
-      },
-      "orca": {
-        "profiles": {
-          "signout": {
-            "confirm": {
-              "title": "Orca'dan çıkış yapılsın mı?",
-              "description": "Oturumu kapattığınızda, yeniden oturum açana kadar Artifact ve beceri paylaşımı duraklatılır.",
-              "cancel": "İptal",
-              "action": "Çıkış yap"
-            }
-          }
         }
       },
       "linear-issue-attribute-filter-dropdowns": {
@@ -18361,118 +17360,6 @@
         "streamRestartFailed": "Uzak tarayıcı akışı yeniden başlatılamadı.",
         "streamCapabilityUnsupported": "Seçilen çalışma zamanı uzak tarayıcı akışını desteklemiyor."
       },
-      "artifacts": {
-        "ArtifactsPage": {
-          "signInAgain": "Artifact'leri yüklemek için Orca'da yeniden oturum açın.",
-          "loadFailed": "Artifact'ler yüklenemedi.",
-          "deleteDescription": "\"{{name}}\" artık genel bağlantısında kullanılamayacak.",
-          "delete": "Sil",
-          "deleteFailed": "Artifact silinemedi.",
-          "title": "Artifact'ler",
-          "refresh": "Yenile",
-          "shareSignInHeading": "Artifact'leri paylaşmak için oturum açın",
-          "shareSignInCopy": "Artifact'leri yüklemek ve genel bağlantılarını yönetmek için Orca hesabınızı kullanın.",
-          "signIn": "Orca'da oturum aç",
-          "empty": "Paylaşılan artifact yok",
-          "emptyCopy": "Bir HTML veya Markdown dosyası açın ve Artifact olarak paylaş'ı seçin, ya da ajanınızdan paylaşmasını isteyin.",
-          "deleteArtifact": "Artifact'i sil",
-          "moreAvailable": "Daha fazla artifact mevcut",
-          "moreAvailableCopy": "Devam etmek için sonraki sayfayı yükleyin.",
-          "loadMoreFailed": "Daha fazla artifact yüklenemedi.",
-          "publishingOff": "Yayınlama kapalı",
-          "publishingOffCopy": "Bu cihazda henüz genel bir artifact bağlantısı oluşturabilecek bir şey yok. Ayarlar → Artifact'ler'den yayınlamaya izin verin, ardından açık bir HTML veya Markdown dosyasından paylaşın ya da ajanınızdan isteyin.",
-          "openArtifactsSettings": "Yapıt ayarları",
-          "retry": "Yeniden dene",
-          "reconnectHeading": "Orca'da yeniden oturum açın",
-          "reconnectCopy": "Hesabınız üzerinden paylaşılan artifact'leri görüntülemek ve yönetmek için yeniden oturum açın.",
-          "signInAgainAction": "Yeniden oturum aç",
-          "unconfiguredCopy": "Orca hesap girişi bu makinede henüz yapılandırılmadı.",
-          "openAccountSettings": "Hesap ayarlarını aç"
-        },
-        "copySuccess": "Artifact bağlantısı kopyalandı",
-        "copyFailed": "Artifact bağlantısı kopyalanamadı",
-        "copyLink": "Bağlantıyı kopyala",
-        "openInBrowser": "Tarayıcıda aç",
-        "preview": "Artifact önizlemesi",
-        "previewUnavailable": "Önizleme kullanılamıyor",
-        "previewUnavailableDescription": "Görüntülemek için bu artifact'i tarayıcınızda açın.",
-        "actions": "Artifact işlemleri",
-        "ArtifactActions": {
-          "more": "Daha fazla artifact işlemi"
-        },
-        "ArtifactCollection": {
-          "loadMore": "Daha fazla yükle",
-          "noMatches": "Eşleşme yok"
-        },
-        "ArtifactDetailHeader": {
-          "publicLink": "Bu bağlantıya sahip olan herkes görüntüleyebilir",
-          "close": "Kapat"
-        },
-        "updatedAt": "{{when}} güncellendi",
-        "updatedRecently": "yakın zamanda",
-        "expiryUnknown": "Son kullanma tarihi bilinmiyor",
-        "expired": "Bağlantının süresi doldu",
-        "expires": "Bağlantının süresi {{when}} doluyor",
-        "ArtifactPublishButton": {
-          "a4a49da6af": "Artifact olarak paylaş",
-          "confirmTitle": "Artifact olarak paylaş",
-          "confirmDescription": "Bu, geçerli dosyayı URL'ye sahip herkesin görüntüleyebileceği bir bağlantıda yayınlar.",
-          "accountTitle": "Orca hesabı",
-          "accountDescription": "Bu bağlantıyı oluşturmak ve yönetmek için oturum açın.",
-          "signInAgain": "Yeniden oturum aç",
-          "signIn": "Oturum aç",
-          "publishingOffTitle": "Artifact paylaşımı kapalı",
-          "publishingOffDescription": "Herkese açık bağlantılar hakkında bilgi alın ve Ayarlar bölümünde paylaşımı etkinleştirin.",
-          "openSettings": "Artifact'ler ayarlarını aç",
-          "sharing": "Paylaşılıyor…",
-          "sharePublicLink": "Bağlantı oluştur",
-          "publishedDescription": "Bu bağlantıya sahip olan herkes paylaşılan dosyayı görüntüleyebilir.",
-          "checkingLink": "Mevcut bir bağlantı kontrol ediliyor…",
-          "checkFailed": "Mevcut bir bağlantı kontrol edilemedi.",
-          "tryAgain": "Yeniden dene"
-        },
-        "artifact-publish-flow": {
-          "9a078a0c65": "Artifact paylaşımı kullanılamıyor",
-          "bba20daa6d": "Orca'da oturum açın ve tekrar deneyin.",
-          "54b1805328": "Artifact paylaşılamadı",
-          "430019efd0": "Artifact paylaşıldı",
-          "2fc727c831": "Artifact güncellendi",
-          "fbb5018602": "Bu dosya boş.",
-          "6112db5a1c": "Bu artifact paylaşılamayacak kadar büyük.",
-          "e2ed5acd8c": "Orca bu dosyayı okuyamadı. Bir çalışma alanından açın ve tekrar deneyin.",
-          "visualUnreadable": "Bu görsel paylaşılmak üzere okunamadı.",
-          "6d475e9b25": "Yalnızca yerel HTML ve Markdown dosyaları artifact olarak paylaşılabilir.",
-          "29a406be09": "Artifact'ler metin içermelidir."
-        },
-        "ArtifactPublishedLinkPanel": {
-          "copyLink": "Bağlantıyı kopyala",
-          "openLink": "Bağlantıyı aç",
-          "updating": "Güncelleniyor…",
-          "update": "Paylaşılan içeriği güncelle"
-        },
-        "ArtifactDetailDrawer": {
-          "description": "Bu paylaşılan artifact'i önizleyin ve yönetin."
-        },
-        "ArtifactListSearchField": {
-          "label": "Artifact'leri ara",
-          "placeholder": "Ara...",
-          "clear": "Aramayı temizle"
-        },
-        "ArtifactListTableHeader": {
-          "name": "Ad",
-          "type": "Tür",
-          "size": "Boyut",
-          "updated": "Güncellendi",
-          "expires": "Süresi Doluyor",
-          "actions": "İşlemler"
-        },
-        "ArtifactsPageSkeleton": {
-          "loading": "Artifact'ler yükleniyor"
-        },
-        "expiredCompact": "Süresi doldu",
-        "typeMarkdown": "Markdown",
-        "typeHtml": "HTML"
-      },
       "BrowserCookieImportMachineNotice": {
         "remoteLabel": "{{value0}} üzerindeki tarayıcılar",
         "remoteNoteRemoteStorage": "İçe aktarmalar {{value0}} üzerindeki tarayıcıları okur. Çerezler o makinede depolanır ve ekranında bir izin istemi görünebilir."
@@ -18565,18 +17452,6 @@
         "label": "{{value0}} bağlantısını çalışma alanından kaldır",
         "description": "Orca, bu çalışma alanı için {{value0}} {{value1}} ayrıntılarını gizleyecek. {{value2}} üzerindeki {{value0}} ve branch değişmeyecek."
       },
-      "UnexpectedSignoutCard": {
-        "9f2c1a4b7d": "Oturumunuz kapatıldı",
-        "3e8f5c2a91": "Kapat",
-        "7b4d9e1f2a": "Artifact ve beceri paylaşımını sürdürmek için {{value0}} olarak yeniden oturum açın.",
-        "5a1c8d3e6f": "Artifact ve beceri paylaşımını sürdürmek için yeniden oturum açın.",
-        "1f6b2c9d4e": "Geri kazandıklarınız",
-        "8d2e4f7a1b": "Artifact paylaşımı",
-        "2c9a5b6e8d": "HTML ve Markdown dosyalarını yayınlayın ve tüm paylaşılan bağlantıları Orca'dan yönetin.",
-        "9a4c6b2d7e": "Beceri paylaşımı",
-        "3d8e5f1b9c": "Becerileri listelenmemiş bir bağlantının arkasında paylaşın ve kullandığınız herhangi bir makineye kurun.",
-        "c5b3e8a17d": "Orca'da oturum aç"
-      },
       "web": {
         "preloadApi": {
           "cursorAccounts": {
@@ -18588,30 +17463,8 @@
           }
         }
       },
-      "TaskPageJiraSavedFilters": {
-        "6c381858a1": "Kayıtlı filtreler",
-        "d14121662d": "Henüz kayıtlı filtre yok.",
-        "af0dd8c528": "{{value0}} filtresini düzenle",
-        "bae9bd87bf": "En fazla {{value0}} filtre kaydedebilirsiniz.",
-        "85506127a5": "Geçerli filtreyi kaydet",
-        "7aef259c28": "Jira filtresini düzenle",
-        "4f0e55d2e5": "Jira filtresini kaydet",
-        "466c1b12ce": "Hızlı erişim için bu JQL sorgusuna bir ad verin.",
-        "e4c2f52972": "Ad",
-        "0ab71bb840": "Bu adda kayıtlı bir filtre zaten var.",
-        "42ce360813": "JQL",
-        "7b21c59a26": "Filtreyi sil",
-        "a62f9db53d": "İptal",
-        "c77189bc0c": "Filtreyi güncelle",
-        "19af906d12": "Filtreyi kaydet"
-      },
       "OrcaSignInProgress": {
-        "waiting": "Tarayıcınızda oturum açmanız bekleniyor",
-        "copyLink": "Oturum açma bağlantısını kopyala",
-        "copied": "Oturum açma bağlantısı kopyalandı",
-        "copyFailed": "Bağlantı kopyalanamadı.",
-        "signingIn": "Oturum açılıyor…",
-        "cancel": "İptal"
+        "signingIn": "Oturum açılıyor…"
       },
       "plainSshTerminal": {
         "open": "Düz SSH terminali",
@@ -18673,27 +17526,6 @@
         "checksPassingOfTotal_other": "{{count}} kontrolden {{passing}} tanesi başarılı",
         "checksPassingOfTotal_one": "{{count}} kontrolden {{passing}} tanesi başarılı",
         "noCheckDetails": "Denetim ayrıntıları yok"
-      },
-      "taskPageJiraBoard": {
-        "changeStatusFailed": "Durum değiştirilemedi."
-      },
-      "jiraIssue": {
-        "loadStatusChangesFailed": "Durum değişiklikleri yüklenemedi.",
-        "loadCommentsFailed": "Yorumlar yüklenemedi."
-      },
-      "taskPageJiraLinkedIssues": {
-        "someIssuesFailed": "Çalışma alanlarına bağlı bazı Jira sorunları yüklenemedi. Yeniden denemek için yenileyin."
-      },
-      "taskPageJiraLoadState": {
-        "failedToLoadIssues": "Jira sorunları yüklenemedi.",
-        "authFailed": "Jira kimlik doğrulaması yapılamadı. Ayarlar bölümünde Jira'ya yeniden bağlanıp tekrar deneyin.",
-        "accessDenied": "Jira bu sorun aramasına erişimi reddetti. Proje izinlerini kontrol edin veya farklı bir JQL sorgusu deneyin.",
-        "rateLimited": "Jira bu sorun aramasını istek sınırı nedeniyle kısıtladı. Biraz sonra yeniden deneyin.",
-        "serverError": "Sorunlar yüklenirken Jira sunucu hatası oluştu. Biraz sonra yeniden deneyin.",
-        "jqlFailed": "Bu JQL sorgusu Jira'da çalıştırılamadı. Sözdizimini kontrol edip yeniden deneyin.",
-        "unreachable": "Jira'ya ulaşılamadı. Bağlantınızı kontrol edip yeniden deneyin.",
-        "loadFailed": "Jira sorunları yüklenemedi. Biraz sonra yeniden deneyin.",
-        "errorWithCode": "Hata {{code}}: {{summary}}"
       },
       "cmdJ": {
         "quickActionUnavailable": {
@@ -18780,11 +17612,7 @@
           "f0a4b8c2d1": "PR",
           "e9f3a7b1c0": "pull request",
           "d8e2f6a0b9": "Pull Request",
-          "c7d1e5f9a8": "GitHub",
-          "c4e8f1a2b9": "MR",
-          "b3d7e0f1a8": "merge request",
-          "a2c6d9e0f7": "Merge Request",
-          "91b5c8d7e6": "GitLab"
+          "c7d1e5f9a8": "GitHub"
         }
       }
     },
@@ -18805,16 +17633,8 @@
         "splitSourceUnpublished": "Bölme bölünemedi: terminali henüz sunucuda başlatılmadı.",
         "terminalCreateUnconfirmed": "Orca yeni terminalin ana makinede açıldığını doğrulayamadı."
       },
-      "gitlabJobTraceClient": {
-        "loadFailed": "GitLab iş günlüğü yüklenemedi.",
-        "emptyTrace": "Bu GitLab işi için günlük mevcut değil.",
-        "timedOut": "GitLab iş günlüğü yüklenirken zaman aşımına uğradı."
-      },
       "githubCheckDetailsTimeout": {
         "timedOut": "Kontrol ayrıntıları yüklenirken zaman aşımına uğradı."
-      },
-      "gitlabIpcTimeout": {
-        "timedOut": "GitLab ile iletişim kurarken zaman aşımına uğradı."
       },
       "forgeCredentialTarget": {
         "unknownHost": "Bu reponun bulunduğu makine henüz bilinmiyor. Makineye yeniden bağlanıp tekrar deneyin.",
@@ -18832,10 +17652,6 @@
         "streamClosed": "Uzak terminalin veri akışı kapatıldı.",
         "streamEnded": "Uzak terminalin veri akışı sona erdi.",
         "streamStopped": "Uzak terminalin veri akışı yanıt vermeyi durdurdu."
-      },
-      "jira": {
-        "currentSprintNeedsUpdate": "Hazır filtrelerdeki iş kayıtlarını geçerli sprint’e göre süzmek için uzak Orca sunucusunu güncelleyin.",
-        "transitionFieldsNeedsUpdate": "Durum geçişinin zorunlu alanlarını göndermek için uzak Orca sunucusunu güncelleyin veya geçişi Jira’da tamamlayın."
       }
     },
     "ssh": {
@@ -19031,17 +17847,6 @@
         "agentMessage": "Sorunu buldum. Testte yeniden deneme zamanlayıcısının yerine bir test nesnesi kullanılmamış.",
         "cliReady": "{{agent}} CLI hazır."
       }
-    },
-    "jiraIssueAssigneeField": {
-      "label": "Atanan kişi",
-      "automatic": "Otomatik",
-      "assignToMe": "Bana ata ({{name}})"
-    },
-    "jiraUserPicker": {
-      "select": "{{value0}} seçin",
-      "search": "Kullanıcı ara",
-      "empty": "Kullanıcı bulunamadı",
-      "useKnownId": "Bilinen \"{{value0}}\" kullanıcı kimliğini kullan"
     },
     "native-chat": {
       "install": {
@@ -20736,7 +19541,6 @@
     "workspace": {
       "cleanup": {
         "presentation": {
-          "gitlabMergeRequestNumber": "MR #{{value0}}",
           "githubPullRequestNumber": "PR #{{value0}}"
         },
         "browse": {
@@ -21242,21 +20046,6 @@
       "repositoryHooks": {
         "availableEnvVars": "Kullanılabilir ortam değişkenleri"
       },
-      "bitbucket": {
-        "credentials": {
-          "dialog": {
-            "createToken": "Oluştur",
-            "environmentManagedLine": "ORCA_BITBUCKET_* ortam değişkenleriyle ayarlandı. Burada kaydetmek için bunları kaldırın.",
-            "savedLocallyOnly": "Yalnızca bu bilgisayara kaydedilir.",
-            "accessTokenNeeds": "Pull request'lere okuma erişimi gerekir.",
-            "atlassianEmail": "Atlassian e-postası",
-            "requiredScopes": "Gerekli kapsamlar",
-            "apiBaseUrl": "API temel URL'si",
-            "close": "Kapat",
-            "verifyingEllipsis": "Doğrulanıyor…"
-          }
-        }
-      },
       "recoverServer": {
         "titleOnHost": "{{host}} üzerindeki eski kilit kaldırılsın mı?",
         "titleGeneric": "Eski kilit kaldırılsın mı?",
@@ -21277,219 +20066,20 @@
       "workspaceCleanup": {
         "title": "Çalışma Alanı Temizliği",
         "description": "İşinizin bittiği çalışma alanlarını kaldırın. Orca herhangi bir şeyi kaldırmadan önce kaydedilmemiş çalışma olup olmadığını yeniden denetler.",
-        "unsupportedHost": "Bu bilgisayardaki Orca sürümü otomatik temizlemeyi desteklemiyor. Bu ayarları kullanmak için o bilgisayarda Orca’yı güncelleyin.",
-        "previewFailed": "Bu değişiklikten hangi çalışma alanlarının etkileneceği denetlenemedi.",
-        "pinFailed": "{{name}} korunamadı.",
-        "rules": {
-          "branchNote": "Merge edilmiş branch'ler çalışma alanlarıyla birlikte silinir. Merge edilmemiş branch'ler korunur.",
-          "recommended": "Önerilen",
-          "inactiveDescription": "{{count}} gündür etkinlik yok.",
-          "advancedDescription": "Otomasyonlara ve orkestrasyon alt ajanlarına ait çalışma alanları",
-          "inactiveFor": "Etkin olmadığı süre",
-          "days": "gün",
-          "then": "Ardından",
-          "archiveDescription": "Arşivleme diskte yer açar; çalışma alanı kenar çubuğunda kalır.",
-          "deleteDescription": "Silme işlemi hem çalışma alanını hem de klasörünü kaldırır.",
-          "archive": "Arşivle",
-          "delete": "Sil",
-          "matchesCount": "Şu anda {{count}} çalışma alanı eşleşiyor",
-          "hideMatches": "Gizle",
-          "showMatches": "Göster",
-          "merged": "Merge edilmiş çalışma alanlarını sil",
-          "mergedDescription": "Pull request merge edilmiş ve çalışma alanındaki tüm değişiklikleri içeriyor.",
-          "unchanged": "Değişiklik yapılmamış çalışma alanlarını sil",
-          "unchangedDescription": "Varsayılan branch'e göre ek commit veya dosya değişikliği yok.",
-          "inactiveCleanUp": "Etkin olmayan çalışma alanlarını temizle",
-          "inactive": "Etkin olmayan çalışma alanlarını sil",
-          "automationRuns": "Tamamlanmış otomasyonların çalışma alanlarını sil",
-          "automationRunsDescription": "Otomasyonun oluşturduğu çalışma alanları, çalıştırma tamamlandıktan sonra silinir.",
-          "orchestrationWorkers": "Görevi sona eren orkestrasyon alt ajanlarının çalışma alanlarını sil",
-          "orchestrationWorkersDescription": "Orkestrasyon alt ajanının kullandığı çalışma alanları, koordinatör ajanı serbest bıraktıktan sonra silinir.",
-          "inactiveDescription_one": "1 gündür etkinlik yok.",
-          "inactiveDescription_other": "{{count}} gündür etkinlik yok.",
-          "matchesCount_one": "Şu anda 1 çalışma alanı eşleşiyor",
-          "matchesCount_other": "Şu anda {{count}} çalışma alanı eşleşiyor",
-          "checking": "Hangi çalışma alanlarının eşleştiği denetleniyor…",
-          "checkFailed": "Eşleşen çalışma alanları denetlenemedi."
-        },
-        "protection": {
-          "title": "Koruma",
-          "keepIgnoredFiles": "Yok sayılan dosyalar içeren çalışma alanlarını koru",
-          "keepIgnoredFilesDescription": ".env ve yerel yapılandırma dosyaları silinirse kurtarılamaz. node_modules ve derleme çıktıları bu korumanın kapsamına girmez.",
-          "alwaysKeptLabel": "Her zaman korunur",
-          "alwaysKeptList": "Sabitlenmiş çalışma alanları, çalışan ajan veya terminaller, düzenleyicide kaydedilmemiş değişiklikler, commit edilmemiş değişiklikler ve push edilmemiş commit’ler."
-        },
-        "activity": {
-          "loadFailed": "Etkinlik yüklenemedi: {{error}}",
-          "empty": "Temizleme henüz çalıştırılmadı.",
-          "unfinished": "Tamamlanamadı",
-          "nothingRemoved": "Temizlenecek bir şey yok",
-          "removedCount": "{{count}} kaldırıldı",
-          "keptCount": "{{count}} tanesi korundu",
-          "failedCount": "Başarısız: {{count}}",
-          "removed": "Kaldırılan: {{count}}",
-          "failed": "Başarısız: {{count}}",
-          "archived": "Arşivlendi",
-          "deleted": "Silindi",
-          "kept": "Korunan: {{count}}",
-          "showMore": "{{count}} tane daha göster",
-          "waiting": "Etkin olmayan süre: {{elapsed}} gün · Eşik: {{after}} gün",
-          "title": "Etkinlik",
-          "notListed_one": "Korunan 1 çalışma alanı daha listede gösterilmiyor.",
-          "notListed_other": "Korunan {{count}} çalışma alanı daha listede gösterilmiyor.",
-          "chatsDeletedCount_one": "1 sohbet silindi",
-          "chatsDeletedCount_other": "{{count}} sohbet silindi",
-          "chatsDeleted_one": "Silinmiş bir çalışma alanına ait 1 sohbet silindi",
-          "chatsDeleted_other": "Silinmiş çalışma alanlarına ait {{count}} sohbet silindi",
-          "chatsFailed_one": "1 sohbet silinemedi",
-          "chatsFailed_other": "{{count}} sohbet silinemedi"
-        },
-        "runFailed": "Temizleme çalıştırılamadı.",
-        "updateFailed": "Temizleme kuralları kaydedilemedi.",
-        "enable": {
-          "title": "{{rule}} kuralı etkinleştirilsin mi?",
-          "description_one": "Şu anda 1 çalışma alanı bu kuralla eşleşiyor. Kuralı açtıktan birkaç saniye sonra bu alan silinecek.",
-          "description_other": "Şu anda {{count}} çalışma alanı bu kuralla eşleşiyor. Kuralı açtıktan birkaç saniye sonra bu alanlar silinecek.",
-          "summary": "{{count}} çalışma alanı silinecek",
-          "cancel": "İptal",
-          "turnOn": "Aç"
-        },
-        "reason": {
-          "merged": "Merge edildi",
-          "unchanged": "Değişmedi",
-          "inactive": "Etkin değil",
-          "automationRun": "Otomasyon çalıştırması",
-          "orchestrationWorker": "Orkestrasyon çalışanı",
-          "mergedNumber": "{{label}} · #{{number}}"
-        },
         "keep": {
-          "pinned": "Sabitlenenler",
-          "noRuleMatched": "Hiçbir kuralla eşleşmedi",
-          "recentlyActive": "Son bir saat içinde kullanıldı",
-          "activeWorkspace": "Şu anda açık",
-          "agentRunning": "Ajan çalışıyor",
-          "terminalRunning": "Terminalde bir işlem çalışıyor",
-          "terminalUnknown": "Terminalin durumu bilinmiyor",
-          "unsavedEditorChanges": "Düzenleyicide kaydedilmemiş değişiklikler var",
-          "uncommittedChanges": "Commit edilmemiş değişiklikler",
-          "unpushedCommits": "Push edilmemiş commit'ler",
-          "ignoredFiles": "Yok sayılan dosyalar",
-          "gitUnknown": "Git durumu okunamadı",
-          "archiveUnavailable": "Arşivleme kullanılamıyor",
-          "archiveScript": "Arşivleme betiği var",
-          "removing": "Kaldırma işlemi zaten sürüyor",
-          "folderWorkspaceSibling": "Bu çalışma alanındaki başka bir repository hâlâ kullanımda",
-          "waiting": "Bekliyor",
-          "notRemovable": "Ana çalışma alanı veya klasör tabanlı proje",
-          "projectOff": "Bu projede temizleme kapalı",
-          "rulesOff": "Etkin kural yok",
-          "withDetail": "{{cause}} · {{detail}}"
-        },
-        "trigger": {
-          "startup": "Başlangıçta",
-          "hourly": "Saatlik",
-          "settings": "Kural değişikliğinden sonra",
-          "runNow": "Kuralları şimdi çalıştır",
-          "cli": "CLI'den"
+          "ignoredFiles": "Yok sayılan dosyalar"
         },
         "search": {
           "cleanup": "temizlik",
           "cleanUp": "temizle",
           "delete": "sil",
-          "automatic": "otomatik",
-          "pullRequest": "PR",
-          "inactiveDescription": "Belirli sayıda gündür etkinlik yok.",
-          "stale": "uzun süredir kullanılmayan",
-          "days": "gün",
-          "automations": "otomasyonlar",
-          "orchestration": "orkestrasyon",
-          "protection": "koruma",
-          "activityDescription": "Her temizlemede nelerin kaldırıldığı ve nelerin korunduğu.",
-          "history": "geçmiş",
-          "runs": "çalıştırmalar",
-          "envFile": ".env",
-          "manual": "manuel",
-          "automaticDescription": "Otomatik temizlemenin durumunu ve bir sonraki çalışma zamanını görün veya kuralları şimdi çalıştırın.",
-          "runRulesNow": "kuralları şimdi çalıştır",
-          "cleanUpNow": "şimdi temizle",
-          "schedule": "zamanlama"
-        },
-        "status": {
-          "lastRunFailed": "Son temizleme ({{when}}) tamamlanamadı: {{error}}",
-          "lastRunNothing": "Son temizlemede ({{when}}) hiçbir şey kaldırılmadı.",
-          "lastRunFreed_one": "Son temizlemede ({{when}}) 1 çalışma alanı kaldırıldı ve diskte {{size}} yer açıldı.",
-          "lastRunFreed_other": "Son temizlemede ({{when}}) {{count}} çalışma alanı kaldırıldı ve diskte {{size}} yer açıldı.",
-          "lastRunRemoved_one": "Son temizlemede ({{when}}) 1 çalışma alanı kaldırıldı.",
-          "lastRunRemoved_other": "Son temizlemede ({{when}}) {{count}} çalışma alanı kaldırıldı.",
-          "nextRun": "Sonraki temizleme: {{when}}.",
-          "justNow": "az önce",
-          "inUnderAMinute": "bir dakikadan kısa süre içinde",
-          "lastRunChats_one": "Son temizlemede ({{when}}) silinmiş bir çalışma alanına ait 1 sohbet silindi.",
-          "lastRunChats_other": "Son temizlemede ({{when}}) silinmiş çalışma alanlarına ait {{count}} sohbet silindi."
-        },
-        "change": {
-          "title": "{{rule}} kuralı değiştirilsin mi?",
-          "description_one": "Bu değişiklikle 1 çalışma alanı daha kuralla eşleşiyor. Değişikliği uyguladıktan birkaç saniye sonra bu alan silinecek.",
-          "description_other": "Bu değişiklikle {{count}} çalışma alanı daha kuralla eşleşiyor. Değişikliği uyguladıktan birkaç saniye sonra bu alanlar silinecek.",
-          "apply": "Uygula"
-        },
-        "rulesLoadFailed": "Bu bilgisayarın temizleme kuralları yüklenemedi: {{error}}",
-        "retry": "Yeniden deneyin",
-        "summary": {
-          "merged": "Merge edilenleri sil",
-          "unchanged": "Değişmeyenleri sil",
-          "inactiveCleanUp": "Etkin olmayan alanları temizle",
-          "inactive": "Etkin olmayanları sil",
-          "automationRuns": "Otomasyon çalışma alanları",
-          "orchestrationWorkers": "Orkestrasyon çalışanları",
-          "off": "Kapalı"
-        },
-        "disableIgnoredFiles": {
-          "title": "Yok sayılan dosyaların korunması kapatılsın mı?",
-          "description": "Bu kuralları kullanan projelerde, yok sayılan dosyaların bulunması artık otomatik temizlemeyi engellemeyecek. .env ve yerel yapılandırma dosyaları gibi dosyalar silinebilir. Silinen dosyalar kurtarılamaz.",
-          "matches_one": "Sabitlenmezse {{count}} çalışma alanı daha, korumayı kapattıktan birkaç saniye sonra silinecek.",
-          "matches_other": "Sabitlenmezse {{count}} çalışma alanı daha, korumayı kapattıktan birkaç saniye sonra silinecek.",
-          "noMatches": "Şu anda eşleşen başka çalışma alanı yok. Bu ayar, bu kuralları kullanan projelerde bundan sonraki temizlemeleri etkiler.",
-          "turnOff": "Korumayı kapat"
-        },
-        "pinAndKeep": {
-          "description": "Onayladığınızda seçili çalışma alanları sabitlenir. Siz sabitlemeyi kaldırana kadar bu alanlar otomatik temizlemenin dışında kalır.",
-          "named": "{{name}} çalışma alanını sabitle ve koru",
-          "label": "Sabitle ve koru"
-        },
-        "chatHistory": {
-          "title": "Sohbet geçmişi"
+          "manual": "manuel"
         },
         "manual": {
           "title": "Elle temizleme",
           "label": "Seçtiğiniz çalışma alanlarını silin",
           "review": "Çalışma alanlarını incele",
           "description": "Tüm çalışma alanlarını görüntüleyip silmek istediklerinizi seçin."
-        },
-        "automatic": {
-          "offDetail": "Çalışma alanlarını belirli aralıklarla kaldırmak için bir kuralı etkinleştirin.",
-          "running": "Kurallarınızla eşleşen çalışma alanları kaldırılıyor…",
-          "title": "Otomatik temizleme",
-          "on": "Açık",
-          "off": "Kapalı",
-          "runningButton": "Çalıştırılıyor…",
-          "runNow": "Kuralları şimdi çalıştır"
-        }
-      },
-      "repository": {
-        "workspaceCleanup": {
-          "title": "Çalışma alanı temizliği",
-          "description": "Bu kurallar yalnızca {{name}} için geçerlidir. “Genel ayarları kullan” seçilirse Ayarlar / Çalışma alanı temizliği bölümündeki kurallar uygulanır.",
-          "usingGlobal": "Genel kurallar kullanılıyor: {{rules}}",
-          "globalDefault": "Genel varsayılan: {{rules}}",
-          "useGlobal": "Genel ayarı kullan",
-          "off": "Kapalı",
-          "custom": "Özel",
-          "rules": "Temizleme kuralları",
-          "rulesDescription": "Bu projede uygulanacak çalışma alanı temizleme kuralları.",
-          "keywordCleanup": "temizlik",
-          "keywordDelete": "sil",
-          "keywordMerged": "merge edildi"
         }
       },
       "agents": {
@@ -21534,15 +20124,6 @@
     "agentChildRow": {
       "ended": "Sona erdi"
     },
-    "jiraIssueTitleField": {
-      "generate": "Açıklamadan başlık oluştur",
-      "stop": "Başlık oluşturmayı durdur",
-      "canceled": "Oluşturma iptal edildi.",
-      "webUnavailable": "Jira başlığı oluşturma web istemcisinde kullanılamıyor.",
-      "hostUpdateRequired": "Jira başlıkları oluşturmak için daha yeni bir Orca sunucusu gerekiyor. Jira bağlantısının bulunduğu ana makineyi güncelleyip yeniden deneyin.",
-      "generating": "Başlık oluşturuluyor. Durdurmak için tıklayın.",
-      "failed": "Açıklamadan özet oluşturulamadı."
-    },
     "markdown-callout": {
       "note": "Not",
       "tip": "İpucu",
@@ -21581,26 +20162,6 @@
         "localSource": "yerel ayarlar"
       },
       "setupCheckFailed": "Kurulum yapılandırması denetlenemedi. Yeniden deneyin."
-    },
-    "JiraIssueWorkspace": {
-      "pendingChange": "Başka bir sorun değişikliği devam ediyor."
-    },
-    "jiraProjectPicker": {
-      "search": "Jira projelerinde ara",
-      "empty": "Proje bulunamadı.",
-      "label": "Jira projesi",
-      "all": "Tüm Jira projeleri"
-    },
-    "RepositoryJiraProjectSection": {
-      "saveFailed": "Varsayılan Jira projesi kaydedilemedi.",
-      "runtimeUpdate": "Varsayılan Jira projesi kaydetmek için bu çalışma zamanını güncelleyin.",
-      "title": "Varsayılan Jira projesi",
-      "description": "Jira sorun seçicisi ve Görevler listesinde varsayılan olarak bu projeyi kullanın. Her worktree için değiştirebilirsiniz.",
-      "none": "Varsayılan proje yok",
-      "connect": "Proje seçmek için Entegrasyonlar bölümünden Jira'yı bağlayın.",
-      "keywordJira": "jira",
-      "keywordDefaultProject": "varsayılan proje",
-      "keywordIssuePicker": "sorun seçicisi"
     },
     "managed-runtime": {
       "cancelled": "Kurulum iptal edildi.",
@@ -22092,11 +20653,7 @@
     },
     "createReviewFailure": {
       "authRequiredCommand": "{{providerName}} için kimlik doğrulaması yapılmamış. Sonraki adım: bu ortamda {{command}} komutunu çalıştırın.",
-      "authRequiredVariable": "{{providerName}} için kimlik doğrulaması yapılmamış. Sonraki adım: bu ortamda {{variable}} değişkenini ayarlayın.",
-      "authRequiredBitbucket": "Bitbucket için kimlik doğrulaması yapılmamış. Sonraki adım: Ayarlar > Entegrasyonlar bölümünden Bitbucket'ı bağlayın veya bu ortamda ORCA_BITBUCKET_* değişkenlerini ayarlayın.",
       "signInHintCommand": "Bu ortamda {{command}} komutunu çalıştırın",
-      "signInHintVariable": "Bu ortamda {{variable}} değişkenini ayarlayın",
-      "signInHintBitbucket": "Ayarlar > Entegrasyonlar bölümünden Bitbucket'ı bağlayın",
       "dirty": "{{reviewLabel}} oluşturmadan önce yerel değişiklikleri commit'leyin veya atın.",
       "detachedHead": "{{reviewLabel}} oluşturmadan önce bir branch'e geçin.",
       "defaultBranch": "{{reviewLabel}} oluşturmadan önce bir özellik branch'i seçin.",
@@ -22186,14 +20743,8 @@
         "emptyCommitMessageWithDetail": "{{label}} boş bir mesaj döndürdü. CLI çıktısı: {{detail}}",
         "emptyPullRequestDetails": "{{label}} boş ayrıntılar döndürdü.",
         "emptyPullRequestDetailsWithDetail": "{{label}} boş ayrıntılar döndürdü. CLI çıktısı: {{detail}}",
-        "emptyJiraSummary": "{{label}} boş bir özet döndürdü.",
-        "emptyJiraSummaryWithDetail": "{{label}} boş bir özet döndürdü. CLI çıktısı: {{detail}}",
         "commitMessageUnparseable": "Oluşturulan commit mesajı ayrıştırılamadı.",
         "pullRequestDetailsUnparseable": "Oluşturulan pull request ayrıntıları ayrıştırılamadı.",
-        "jiraSummaryEmptyAfterSanitization": "Oluşturulan özet temizleme sonrasında boş kaldı.",
-        "jiraDescriptionRequired": "Açıklama zorunludur.",
-        "jiraAccountDisconnected": "Bu ana makinede seçili Jira hesabını yeniden bağlayın.",
-        "jiraSummaryBusyInOtherDraft": "Başka bir taslakta zaten bir Jira başlığı oluşturuluyor.",
         "stagedChangesReadFailed": "Stage'e eklenen değişiklikler okunamadı.",
         "noStagedChanges": "Özetlenecek stage'e eklenmiş değişiklik yok.",
         "noBranchChanges": "Özetlenecek branch değişikliği yok.",
@@ -23166,13 +21717,7 @@
       "kind": {
         "github_pr": "GitHub PR",
         "github_issue": "GitHub sorunu",
-        "linear_task": "Linear görevi",
-        "gitlab_mr": "GitLab MR",
-        "gitlab_issue": "GitLab sorunu",
-        "jira_task_url": "Jira görevi (URL)",
-        "bitbucket_pr": "Bitbucket PR",
-        "azure_devops_pr": "Azure DevOps PR",
-        "gitea_pr": "Gitea PR"
+        "linear_task": "Linear görevi"
       },
       "mrReference": "MR !{{number}}",
       "prReference": "PR #{{number}}",
@@ -23196,7 +21741,6 @@
       "seenIn": "{{label}} içinde görüldü",
       "unavailableTab": "Sekme kullanılamıyor",
       "sessions": "Oturumlar ve terminaller",
-      "jiraModeRequired": "Bu sorunu yüklemek için Akıllı veya Jira seçeneğini seçin.",
       "linearModeRequired": "Bu sorunu yüklemek için Akıllı veya Linear seçeneğini seçin.",
       "loadingLinear": "Linear sorunu yükleniyor…",
       "linearConnectRequired": "Bu sorunu bağlamak için Ayarlar'dan Linear'ı bağlayın.",
@@ -23379,101 +21923,6 @@
       "download": "İndirmeleri aç"
     },
     "remoteUpdateBusy": "Bu sunucu zaten güncelleniyor. Güncelleme tamamlandığında yeniden kontrol edin."
-  },
-  "jira": {
-    "connect": {
-      "scopedTokenGuide": "Kapsamı belirlenmiş belirteçler için read:jira-work, write:jira-work ve read:jira-user izinleri gerekir. Bearer kimlik doğrulaması kullanmak için e-posta alanını boş bırakın.",
-      "oldHostGuide": "Bu uzak çalışma zamanı, e-posta ve kapsamı belirlenmemiş bir API belirteci gerektirir. Kapsamı belirlenmiş belirteçler kullanmak için uzak çalışma zamanını güncelleyin.",
-      "scopedDescription": "Sorunlara göz atmak için Jira Cloud site URL'si ve API belirteci kullanın. Kapsamı belirlenmiş belirteçlerde e-posta alanı boş bırakılabilir.",
-      "optionalEmail": "Atlassian e-postası (kapsamı belirlenmiş belirteçler için isteğe bağlı)"
-    },
-    "workspace": {
-      "startAnother": "Yeni çalışma alanı başlat",
-      "empty": "Bir Jira sorununu çalışma alanına bağlayın veya başka bir görünüm seçin.",
-      "openFailed": "Bu Jira sorununa bağlı çalışma alanı açılamıyor.",
-      "mode": "Çalışma alanı var",
-      "search": "Bağlı sorunlarda ara",
-      "linkedCount_other": "{{key}} ile bağlantılı {{count}} çalışma alanı",
-      "linkedCount_one": "{{key}} ile bağlantılı {{count}} çalışma alanı"
-    },
-    "prompt": {
-      "dialogTitle": "Şablondan istem kopyala",
-      "template": "Şablon",
-      "custom": "Özel şablon",
-      "templateText": "Şablon metni",
-      "variables": "Sorun bağlamı için $jira-issue, ek talimatlarınız için $other-prompt kullanın. Bu cihazda kaydedilir.",
-      "other": "Ek talimatlar (isteğe bağlı)",
-      "preview": "Önizleme",
-      "implementation": "Geliştirmeyi başlat",
-      "bug": "Hatayı araştır",
-      "testPlan": "Test planı yaz",
-      "prSummary": "PR özeti taslağı oluştur"
-    },
-    "copy": {
-      "context": "{{key}} bağlamını kopyala",
-      "actions": "Sorun bağlamını kopyala"
-    },
-    "savedFilters": {
-      "retry": "Yeniden dene",
-      "find": "Kayıtlı filtre bul",
-      "noMatch": "Eşleşen filtre yok.",
-      "loadFailed": "Kayıtlı Jira filtreleri yüklenemedi.",
-      "saveFailed": "Jira filtreleri kaydedilemedi."
-    },
-    "statusFilters": {
-      "loadFailed": "Jira durum filtreleri yüklenemedi.",
-      "saveFailed": "Jira durum filtreleri kaydedilemedi.",
-      "manualQuery": "Durum filtreleri hazır görünümlere uygulanır. Kullanmak için aramayı temizleyin.",
-      "label": "Jira sorunlarını duruma göre filtrele",
-      "clear": "Durumları temizle",
-      "jql": "Durum filtresi JQL'i",
-      "editJql": "JQL olarak düzenle",
-      "catalogHint": "Durumlar yüklenen sorunlardan alınır. Bu görünümdeki diğer durumları keşfetmek için durumları temizleyin."
-    },
-    "transitions": {
-      "changeStatus": "Durumu değiştir: {{status}}",
-      "loadError": "Durum değişiklikleri yüklenemedi.",
-      "retry": "Yeniden dene",
-      "loading": "Durum değişiklikleri yükleniyor…",
-      "completeInJira": "“{{name}}” işlemini Jira'da tamamla",
-      "unsupported": "Jira, Orca'nın henüz toplayamadığı alanları gerektiriyor: {{fields}}.",
-      "chooseResolution": "Bir çözüm seçin",
-      "comment": "Yorum",
-      "back": "Geri",
-      "apply": "Durumu değiştir",
-      "empty": "Kullanılabilir durum değişikliği yok."
-    },
-    "board": {
-      "currentSprint": "Mevcut sprint",
-      "viewMode": "Jira görünümü",
-      "list": "Liste",
-      "board": "Pano",
-      "moveIssue": "{{key}} taşı",
-      "moveTitle": "{{key}} sorununu {{column}} sütununa taşı",
-      "moveDescription": "Hangi durum değişikliklerinin kullanılabileceğini ve hangi alanları gerektirdiğini Jira belirler.",
-      "chooseTransition": "Bir durum değişikliği seçin:",
-      "cancel": "İptal",
-      "noTransition": "{{key}} için {{column}} durumuna geçiş kullanılamıyor.",
-      "queryTooLong": "Jira sorgusu çok uzun. Sorguyu kısaltın veya filtreleri temizleyin.",
-      "reorderColumn": "{{column}} sütununu yeniden sırala",
-      "reorderColumnHint": "Bu sütundaki sorun sayısı: {{count}}. Sütunu taşımak için sol ve sağ ok tuşlarını kullanın."
-    },
-    "favourites": {
-      "loadFailed": "Jira favorileri yüklenemedi.",
-      "clearFailed": "Kayıtlı filtre temizlenemedi. Yükleme veya kaydetme işlemi tamamlandıktan sonra yeniden deneyin.",
-      "applyFailed": "Jira favorisi uygulanamadı.",
-      "siteMismatch": "Favorinin Jira sitesinden bir proje seçin veya proje filtresini temizleyin.",
-      "label": "Jira favorileri",
-      "chooseSite": "Favorilerini kullanmak için bağlı Jira sitelerinden birini seçin.",
-      "unsupported": "Favorileri kullanmak için Jira'nın bağlı olduğu ana makineyi güncelleyin.",
-      "refresh": "Yenile",
-      "loading": "Favoriler yükleniyor…",
-      "find": "Jira favorisi bul",
-      "empty": "Jira favorisi bulunamadı.",
-      "truncated": "Bazı favoriler listelenemedi. Listeyi daraltmak için favorilerinizi Jira'da düzenleyin.",
-      "clear": "Jira favorisini temizle",
-      "activeLabel": "Jira favorileri: {{name}}"
-    }
   },
   "workspaceSpace": {
     "table": {
@@ -23944,11 +22393,8 @@
       "dashboardTitle": "Orca Ajan Panosu",
       "images": "Görseller",
       "importCookies": "Çerezleri İçe Aktar",
-      "importPetBundle": "Bir .codex-pet paketi seçin",
       "importWarpFolder": "Warp Tema Klasörünü İçe Aktar",
       "importWarpTheme": "Warp Temasını İçe Aktar",
-      "petImage": "Evcil hayvan görseli",
-      "pickPet": "Evcil hayvan seçin",
       "repoIconImages": "Repo simgesi görselleri",
       "spaceTitle": "Orca Space Beta",
       "warpThemeYaml": "Warp teması YAML dosyası",
@@ -23995,35 +22441,6 @@
   },
   "taskProviders": {
     "errors": {
-      "jira": {
-        "apiTokenRequired": "API belirteci gerekli.",
-        "commentBodyRequired": "Yorum metni gerekli.",
-        "commentFailed": "Yorum eklenemedi.",
-        "connectionFailed": "Bağlantı kurulamadı.",
-        "createFailed": "Sorun oluşturulamadı.",
-        "credentialsRequired": "Site URL'si, e-posta ve API belirteci gerekli.",
-        "incompleteIssuePage": "Jira eksik bir sorun sayfası döndürdü.",
-        "incompleteProjectPage": "Jira eksik bir proje sayfası döndürdü.",
-        "invalidCloudId": "Site, geçerli bir Atlassian bulut kimliği bildirmedi.",
-        "invalidIssuePage": "Jira geçersiz bir sorun sayfası döndürdü.",
-        "invalidProjectPage": "Jira geçersiz bir proje sayfası döndürdü.",
-        "invalidSiteIdentity": "Kimlik bilgileri içermeyen bir HTTP veya HTTPS Jira site URL'si girin.",
-        "invalidSiteUrl": "Geçerli bir Jira site URL'si girin.",
-        "issueKeyRequired": "Sorun anahtarı gerekli.",
-        "issueSearchLimit": "Jira sorun araması sayfa sınırını aştı. Bunun yerine JQL ile bir proje seçin.",
-        "issueTypeRequired": "Sorun türü gerekli.",
-        "labelsConflict": "labels veya labelOperations belirtin; ikisini birden belirtmeyin.",
-        "missingProjectIdentity": "Jira, kimliği ve anahtarı olmayan bir proje döndürdü.",
-        "notConnected": "Jira'ya bağlı değil.",
-        "passwordRequired": "Parola gerekli.",
-        "personalTokenRequired": "Kişisel erişim belirteci gerekli.",
-        "projectListLimit": "Jira proje listesi sayfa sınırını aştı. Bunun yerine JQL ile bir proje seçin.",
-        "projectRequired": "Proje gerekli.",
-        "repeatedIssueToken": "Jira geçersiz veya yinelenen bir sorun sayfası belirteci döndürdü.",
-        "titleRequired": "Başlık gerekli.",
-        "updateFailed": "Sorun güncellenemedi.",
-        "updatesRequired": "Güncelleme nesnesi gerekli."
-      },
       "linear": {
         "commentFailed": "Yorum oluşturulamadı",
         "createFailed": "Linear'da oluşturma işlemi gerçekleştirilemedi",
@@ -24040,11 +22457,6 @@
         "viewIdRequired": "Özel görünüm kimliği gerekli",
         "workspaceAuthExpired": "Bu çalışma alanı için Linear kimlik doğrulamasının süresi doldu."
       }
-    },
-    "jira": {
-      "connectionFailed": "Bağlantı kurulamadı",
-      "localTokenStorage": "Belirteciniz yerel olarak saklanır ve yerel çalışma zamanı depolaması destekliyorsa şifrelenir.",
-      "remoteTokenStorage": "Belirteciniz seçilen uzak çalışma zamanına gönderilir ve orada çalışma zamanının desteklediği şifrelemeyle saklanır."
     },
     "linear": {
       "addAccess": "Linear erişimi ekle",
@@ -24398,19 +22810,6 @@
         "rerunTargetNotFound": "Yeniden çalıştırılacak GitHub kaynağı bulunamadı — süresi dolmuş veya silinmiş olabilir.",
         "rerunRejected": "Kontroller yeniden çalıştırılamadı — {{detail}}",
         "rerunFailed": "Kontroller yeniden çalıştırılamadı: {{detail}}"
-      },
-      "gitlab": {
-        "projectUnresolved": "Bu repository için GitLab projesi belirlenemedi",
-        "unexpectedResponse": "GitLab'dan beklenmeyen yanıt",
-        "commentBodyRequired": "Yorum metni gerekli",
-        "discussionIdRequired": "Tartışma ID'si gerekli",
-        "readyTitleConflict": "Bir merge request hazır olarak işaretlenirken başlık güncellenemez",
-        "mergeRequestTitleUnreadable": "Merge request'in mevcut başlığı okunamadı",
-        "rateLimited": "GitLab istek sınırına ulaşıldı. Birkaç dakika sonra tekrar deneyin.",
-        "issuePermissionDenied": "Bu sorunu düzenleme izniniz yok. GitLab belirtecinizin kapsamlarını kontrol edin.",
-        "jobLogPermissionDenied": "Bu işin günlüğünü okuma izniniz yok. GitLab belirtecinizin kapsamlarını kontrol edin.",
-        "jobProjectNotFound": "Bu işin GitLab projesi bulunamadı.",
-        "jobLogFailed": "İş günlüğü yüklenemedi: {{detail}}"
       }
     },
     "startPoint": {
@@ -24423,20 +22822,7 @@
         "prHeadBranchMissing": "PR #{{number}} için head branch yok.",
         "forkHeadUnresolved": "Getirme işleminden sonra fork PR #{{number}} için head çözümlenemedi.",
         "headShaEmpty": "PR #{{number}} için head çözümlenirken boş SHA alındı."
-      },
-      "gitlab": {
-        "projectNotFound": "Bu repository için GitLab projesi bulunamadı.",
-        "mrNotFound": "MR !{{number}} bulunamadı.",
-        "mrSourceBranchMissing": "MR !{{number}} için kaynak branch yok.",
-        "forkHeadUnresolved": "Getirme işleminden sonra fork MR !{{number}} için head çözümlenemedi."
       }
-    },
-    "bitbucketConnect": {
-      "invalidInput": "Geçersiz Bitbucket kimlik bilgileri",
-      "accessTokenRequired": "Bir erişim belirteci girin.",
-      "emailAndApiTokenRequired": "Hem e-posta adresini hem de API belirtecini girin.",
-      "rejected": "Bitbucket bu kimlik bilgilerini reddetti. E-posta adresini ve belirteci kontrol edip yeniden deneyin.",
-      "unreachable": "Bitbucket'a ulaşılamadı. Bağlantınızı veya API temel URL'sini kontrol edip yeniden deneyin."
     }
   },
   "featureWall": {
@@ -24555,40 +22941,6 @@
     "repairFailed": "İzinler Orca tarafından onarılamadı. Bu genellikle klasör için yönetici yetkisi gerektiği anlamına gelir.",
     "runCommands": "Yönetici olarak açılan Komut İstemi penceresinde bu komutları çalıştırın, ardından Orca'yı yeniden başlatın:"
   },
-  "pet": {
-    "importErrors": {
-      "unsupportedFile": "Desteklenmeyen dosya. PNG, APNG, JPG, GIF, WebP veya SVG seçin.",
-      "fileUnreadable": "Seçilen dosya okunamadı.",
-      "notAFile": "Seçilen yol bir dosya değil",
-      "fileTooLarge": "Dosya çok büyük ({{size}} MB). En fazla {{max}} MB olabilir.",
-      "saveFailed": "Evcil hayvan kaydedilemedi.",
-      "pathUnreadable": "Seçilen yol okunamadı.",
-      "manifestMissing": "Pakette pet.json eksik.",
-      "manifestInvalid": "pet.json geçersiz.",
-      "manifestSymlink": "pet.json sembolik bağlantı olmamalıdır.",
-      "manifestParseFailed": "Geçersiz pet.json: {{detail}}",
-      "bundleSaveFailed": "Evcil hayvan paketi kaydedilemedi.",
-      "sheetPathNotRelative": "spritesheetPath, pakete göre göreli bir yol olmalıdır.",
-      "sheetPathIsRoot": "spritesheetPath, paket kökü yerine bir dosyayı göstermelidir.",
-      "sheetPathEscapes": "spritesheetPath paket dışına çıkıyor.",
-      "sheetSymlink": "Sprite sayfası sembolik bağlantı olmamalıdır.",
-      "sheetUnsupportedType": "Sprite sayfası PNG, APNG, JPG, GIF veya WebP olmalıdır.",
-      "sheetNotFound": "Sprite sayfası dosyası bulunamadı.",
-      "sheetNotAFile": "Sprite sayfasının yolu bir dosya değil.",
-      "sheetTooLarge": "Sprite sayfası çok büyük ({{size}} MB).",
-      "sheetSizeLimitExceeded": "Sprite sayfası boyut sınırını aştı.",
-      "sheetUndecodable": "Sprite sayfası görüntüsünün kodu çözülemedi.",
-      "sheetFrameMismatch": "Sprite sayfası boyutu {{sheetWidth}}×{{sheetHeight}}, kare boyutu {{frameWidth}}×{{frameHeight}} değerinin tam katı değil.",
-      "animationRowOutOfRange": "\"{{name}}\" animasyonu {{row}}. satıra başvuruyor, ancak sayfada {{rows}} satır var.",
-      "animationTooManyFrames": "\"{{name}}\" animasyonunda {{frames}} kare var, ancak sayfada yalnızca {{columns}} sütun var.",
-      "animationDurationMismatch": "\"{{name}}\" animasyonu {{durations}} kare süresi tanımlıyor, ancak {{frames}} kare içeriyor.",
-      "defaultAnimationMissing": "defaultAnimation \"{{name}}\", animations içinde yok."
-    },
-    "defaultLabels": {
-      "image": "Özel evcil hayvan",
-      "bundle": "Evcil hayvan paketi"
-    }
-  },
   "diffComments": {
     "lineRangeMeta": "{{start}}-{{end}}. satırlar",
     "lineMeta": "{{line}}. satır"
@@ -24605,7 +22957,6 @@
     "terminalUnverifiable": "Orca, WSL dağıtımı {{distro}} öğesinin çalışıp çalışmadığını denetleyemediği için bu terminali başlatmadı. Dağıtımı başlatıp yeniden deneyin."
   },
   "checks": {
-    "gitlabAllowedFailure": "Başarısız olmasına izin veriliyor",
     "rerunUnsuccessful": "Başarısız olanları yeniden çalıştır"
   },
   "renderer": {

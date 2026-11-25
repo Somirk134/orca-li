@@ -6,7 +6,6 @@ import type * as TuiAgentStartupModule from '../../../../../../shared/agent-laun
 import type * as DirectAgentRoutingModule from '@/lib/workspace/creation/work-item/launch-work-item-direct-agent-routing'
 import type * as RuntimeRpcSubscribeModule from '@/runtime/rpc/subscriptions/runtime-rpc-subscribe'
 import type * as WorkspaceNameModule from '../../../../../../shared/workspace/naming/workspace-name'
-import type * as WorkspaceSourceModule from '../../../../../../shared/new-workspace/workspace-source'
 
 type DirectLaunchStoreActions = {
   ensureDetectedAgents: Mock
@@ -127,7 +126,7 @@ vi.mock('@/lib/workspace/creation/new-workspace', () => ({
 vi.mock('../../../../../../shared/workspace/naming/workspace-name', async (importOriginal) => ({
   ...(await importOriginal<typeof WorkspaceNameModule>()),
   getWorkspaceIntentName: (args: {
-    workItem?: { type: 'issue' | 'pr' | 'mr'; number: number; title: string } | null
+    workItem?: { type: 'issue' | 'pr'; number: number; title: string } | null
   }) =>
     args.workItem
       ? {
@@ -142,11 +141,6 @@ vi.mock('../../../../../../shared/workspace/naming/workspace-name', async (impor
         }
       : null
 }))
-vi.mock('../../../../../../shared/new-workspace/workspace-source', async (importOriginal) => ({
-  ...(await importOriginal<typeof WorkspaceSourceModule>()),
-  isGitLabIssueUrl: vi.fn(() => false)
-}))
-
 vi.mock('../../../../../../shared/agent-launch/startup/tui-agent-startup', async () => {
   const actual = await vi.importActual<typeof TuiAgentStartupModule>(
     '../../../../../../shared/agent-launch/startup/tui-agent-startup'

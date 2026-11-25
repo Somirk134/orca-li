@@ -15,7 +15,6 @@ import {
   selectDetectedWorktreesByRepo,
   selectWorktreesByRepo
 } from '@/store/workspaces/catalog/workspace-record-fields'
-
 function visibleReviewWorkspacesForState(state: AppState) {
   const ids = new Set(state.visibleReviewCardWorktreeIds ?? [])
   // The item page is in the right sidebar, which these views hide.
@@ -31,11 +30,9 @@ function visibleReviewWorkspacesForState(state: AppState) {
     ({ worktree }) => Boolean(worktree.branch)
   )
 }
-
 export function visibleReviewWorktreeIdsForState(state: AppState): string[] {
   return [...new Set(visibleReviewWorkspacesForState(state).map(({ worktree }) => worktree.id))]
 }
-
 function reportIdentity(state: AppState): string {
   return JSON.stringify([
     state.activeWorktreeId,
@@ -58,10 +55,10 @@ function reportIdentity(state: AppState): string {
         worktree.branch,
         worktree.head,
         worktree.linkedPR,
-        worktree.linkedGitLabMR,
-        worktree.linkedBitbucketPR,
-        worktree.linkedAzureDevOpsPR,
-        worktree.linkedGiteaPR,
+        null,
+        null,
+        null,
+        null,
         candidate.connectionState,
         candidate.executionHostId,
         candidate.cacheKey,
@@ -72,7 +69,6 @@ function reportIdentity(state: AppState): string {
     })
   ])
 }
-
 const REPORT_INPUT_KEYS = [
   'activeView',
   'activeWorktreeId',
@@ -94,9 +90,7 @@ const REPORT_INPUT_KEYS = [
   'prCache',
   'hostedReviewCache'
 ] as const
-
 type ReviewReportInputs = Pick<AppState, (typeof REPORT_INPUT_KEYS)[number]>
-
 export function createVisibleReviewReportIdentitySelector(): (state: AppState) => string {
   let previous: ReviewReportInputs | null = null
   let identity = ''
@@ -131,7 +125,6 @@ export function createVisibleReviewReportIdentitySelector(): (state: AppState) =
     return identity
   }
 }
-
 export function refreshForegroundVisibleReview(state: AppState): void {
   const id = state.activeWorktreeId
   if (!id || !rightSidebarShowsPullRequestData(state)) {
@@ -164,7 +157,6 @@ export function refreshForegroundVisibleReview(state: AppState): void {
     state.enqueueGitHubPRRefresh(id, 'visible', 80)
   }
 }
-
 export function useVisibleReviewRefreshReporting(): void {
   const selectIdentity = useMemo(() => createVisibleReviewReportIdentitySelector(), [])
   const foregroundRef = useRef<string | null>(null)

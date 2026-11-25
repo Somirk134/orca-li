@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { defineFixture } from '../../../component-fixtures/component-fixture'
 import { NewWorkspaceComposerNameSection } from './NewWorkspaceComposerNameSection'
-import { buildWorkspaceSourceSelection } from '../../../../../shared/new-workspace/workspace-source'
+import { branchRefLabel } from '../../../../../shared/git/refs/branch-ref-label'
 
 function BranchReusePreview({
   busy = false,
@@ -31,10 +31,9 @@ function BranchReusePreview({
         name={name}
         onNameValueChange={setName}
         onSmartGitHubItemSelect={() => {}}
-        onSmartGitLabItemSelect={() => {}}
         onSmartBranchSelect={() => {}}
         onSmartLinearIssueSelect={() => {}}
-        smartNameSelection={buildWorkspaceSourceSelection({ linkedWorkItem: null, baseBranch })}
+        smartNameSelection={{ kind: 'branch', label: branchRefLabel(baseBranch) }}
         onClearSmartNameSelection={() => {}}
         selectedRepoRequiresConnection={false}
         selectedRepoIsGit

@@ -1,16 +1,11 @@
 import type { ChecksPanelContextState } from './use-checks-panel-context-state'
 import type { ChecksPanelControllerState } from '../panel/use-checks-panel-controller-state'
-
 export type ChecksPanelReviewStateInput = Pick<
   ChecksPanelContextState,
   | 'activeReview'
   | 'fallbackGitHubPRNumber'
   | 'hostedReview'
   | 'isFolder'
-  | 'linkedAzureDevOpsPR'
-  | 'linkedBitbucketPR'
-  | 'linkedGiteaPR'
-  | 'linkedGitLabMR'
   | 'linkedPR'
   | 'linkedReviewNumber'
   | 'pr'

@@ -8,7 +8,6 @@ import { getWorktreeGitIdentityDisplay } from '../../../../../../shared/worktree
 import { compareWorktreeDisplayName } from '../../../../../../shared/worktree/display-name-order'
 import { getParentPrChecksRefreshIdentity } from './parent-pr-checks-rows'
 import type { ParentPrChecksRefreshOutcome } from './parent-pr-checks-row-types'
-
 type FetchHostedReview = (
   repoPath: string,
   branch: string,
@@ -17,23 +16,20 @@ type FetchHostedReview = (
     repoId?: string
     staleWhileRevalidate?: boolean
     linkedGitHubPR?: number | null
-    linkedGitLabMR?: number | null
-    linkedBitbucketPR?: number | null
-    linkedAzureDevOpsPR?: number | null
-    linkedGiteaPR?: number | null
     currentHeadOid?: string | null
   }
 ) => Promise<HostedReviewInfo | null>
-
 type FetchPRChecks = (
   repoPath: string,
   prNumber: number,
   branch?: string,
   headSha?: string,
   prRepo?: GitHubRepositoryIdentity | null,
-  options?: { repoId?: string; force?: boolean }
+  options?: {
+    repoId?: string
+    force?: boolean
+  }
 ) => Promise<PRCheckDetail[]>
-
 export type ParentPrChecksRefreshCandidate = {
   identity: string
   worktree: Worktree
@@ -42,7 +38,6 @@ export type ParentPrChecksRefreshCandidate = {
   linkedReview: boolean
   knownReview: boolean
 }
-
 export type RunLimitedParentPrChecksRefreshesArgs = {
   candidates: readonly ParentPrChecksRefreshCandidate[]
   concurrency?: number
@@ -51,7 +46,6 @@ export type RunLimitedParentPrChecksRefreshesArgs = {
   fetchPRChecks?: FetchPRChecks
   onOutcome?: (identity: string, outcome: ParentPrChecksRefreshOutcome) => void
 }
-
 export function getParentPrChecksRefreshCandidates({
   worktrees,
   repos,
@@ -82,7 +76,6 @@ export function getParentPrChecksRefreshCandidates({
     .filter((candidate): candidate is ParentPrChecksRefreshCandidate => candidate !== null)
     .sort(compareRefreshCandidates)
 }
-
 export async function runLimitedParentPrChecksRefreshes({
   candidates,
   concurrency = 3,
@@ -95,7 +88,6 @@ export async function runLimitedParentPrChecksRefreshes({
   const queue = [...candidates].sort(compareRefreshCandidates)
   const workerCount = Math.max(1, Math.min(concurrency, queue.length || 1))
   let cursor = 0
-
   const runWorker = async (): Promise<void> => {
     while (cursor < queue.length) {
       const candidate = queue[cursor]
@@ -112,11 +104,9 @@ export async function runLimitedParentPrChecksRefreshes({
       onOutcome?.(candidate.identity, outcome)
     }
   }
-
   await Promise.all(Array.from({ length: workerCount }, runWorker))
   return outcomes
 }
-
 async function refreshParentPrChecksCandidate(
   candidate: ParentPrChecksRefreshCandidate,
   fetchHostedReviewForBranch: FetchHostedReview,
@@ -128,10 +118,6 @@ async function refreshParentPrChecksCandidate(
       force,
       repoId: candidate.repo.id,
       linkedGitHubPR: candidate.worktree.linkedPR ?? null,
-      linkedGitLabMR: candidate.worktree.linkedGitLabMR ?? null,
-      linkedBitbucketPR: candidate.worktree.linkedBitbucketPR ?? null,
-      linkedAzureDevOpsPR: candidate.worktree.linkedAzureDevOpsPR ?? null,
-      linkedGiteaPR: candidate.worktree.linkedGiteaPR ?? null,
       currentHeadOid: candidate.worktree.head ?? null,
       staleWhileRevalidate: true
     })
@@ -154,7 +140,6 @@ async function refreshParentPrChecksCandidate(
     return { kind: 'error', error }
   }
 }
-
 function compareRefreshCandidates(
   left: ParentPrChecksRefreshCandidate,
   right: ParentPrChecksRefreshCandidate
@@ -167,7 +152,6 @@ function compareRefreshCandidates(
     compareWorktreeDisplayName(left.worktree, right.worktree)
   )
 }
-
 function getRefreshPriority(candidate: ParentPrChecksRefreshCandidate): number {
   if (candidate.linkedReview) {
     return 0
@@ -177,19 +161,10 @@ function getRefreshPriority(candidate: ParentPrChecksRefreshCandidate): number {
   }
   return 2
 }
-
 function getBranchName(worktree: Worktree): string | null {
   const identity = getWorktreeGitIdentityDisplay(worktree)
   return identity?.kind === 'branch' ? identity.branchName : null
 }
-
 function hasLinkedReview(worktree: Worktree): boolean {
-  return Boolean(
-    worktree.linkedPR ??
-    worktree.linkedGitLabMR ??
-    worktree.linkedBitbucketPR ??
-    worktree.linkedAzureDevOpsPR ??
-    worktree.linkedGiteaPR ??
-    null
-  )
+  return worktree.linkedPR != null
 }

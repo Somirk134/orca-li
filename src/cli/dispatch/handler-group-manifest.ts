@@ -1,8 +1,6 @@
 import type { CommandHandler } from './dispatch'
-import { AUTH_HANDLER_GROUP } from '../accounts/auth-handler-group'
 import { GOOGLE_HANDLER_GROUPS } from '../google/google-handler-groups'
 import { BROWSER_HANDLER_GROUPS } from '../browser/browser-handler-groups'
-import { JIRA_HANDLER_GROUP } from '../jira/jira-handler-group'
 import { LINEAR_HANDLER_GROUP } from '../linear/linear-handler-group'
 import { REFERENCE_HANDLER_GROUP } from '../references/reference-handler-group'
 import { SERVE_PAIRING_HANDLER_GROUPS } from '../server/serve-pairing-handler-groups'
@@ -17,7 +15,6 @@ export type HandlerGroup = {
 }
 
 export const HANDLER_GROUPS: readonly HandlerGroup[] = [
-  JIRA_HANDLER_GROUP,
   LINEAR_HANDLER_GROUP,
   REFERENCE_HANDLER_GROUP,
   {
@@ -41,18 +38,6 @@ export const HANDLER_GROUPS: readonly HandlerGroup[] = [
     name: 'account',
     keys: ['account add', 'account list', 'account select', 'account rm'],
     load: async () => (await import('../accounts/account.js')).ACCOUNT_HANDLERS
-  },
-  AUTH_HANDLER_GROUP,
-  {
-    name: 'artifacts',
-    keys: [
-      'artifacts list',
-      'artifacts share',
-      'artifacts update',
-      'artifacts unshare',
-      'artifacts delete'
-    ],
-    load: async () => (await import('../artifacts/artifacts.js')).ARTIFACT_HANDLERS
   },
   {
     name: 'automations',
@@ -225,9 +210,9 @@ export const HANDLER_GROUPS: readonly HandlerGroup[] = [
   },
   ...HOST_HANDLER_GROUPS,
   {
-    name: 'skill-sharing',
-    keys: ['skills installed', 'skills share'],
-    load: async () => (await import('../skills/skill-sharing.js')).SKILL_SHARING_HANDLERS
+    name: 'installed-skills',
+    keys: ['skills installed'],
+    load: async () => (await import('../skills/installed-skills.js')).INSTALLED_SKILL_HANDLERS
   },
   {
     name: 'skills',

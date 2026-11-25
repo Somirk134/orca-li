@@ -11,17 +11,16 @@ import {
 } from 'lucide-react'
 import type { PRInfo } from '../../../../../../shared/github/pull-requests/pull-request-types'
 import type { PRCheckDetail } from '../../../../../../shared/github/checks/check-types'
-
 export const PullRequestIcon = GitPullRequest
-
 export function checkPresentationKey(check: PRCheckDetail): string {
-  return check.gitlabAllowedFailure === true && check.conclusion === 'neutral'
-    ? 'gitlabAllowedFailure'
-    : getCheckConclusion(check)
+  return getCheckConclusion(check)
 }
-
-export const CHECK_ICON: Record<string, React.ComponentType<{ className?: string }>> = {
-  gitlabAllowedFailure: AlertTriangle,
+export const CHECK_ICON: Record<
+  string,
+  React.ComponentType<{
+    className?: string
+  }>
+> = {
   success: CircleCheck,
   failure: CircleX,
   pending: LoaderCircle,
@@ -32,9 +31,7 @@ export const CHECK_ICON: Record<string, React.ComponentType<{ className?: string
   action_required: AlertTriangle,
   stale: CircleDashed
 }
-
 export const CHECK_COLOR: Record<string, string> = {
-  gitlabAllowedFailure: 'text-amber-500',
   success: 'text-emerald-500',
   failure: 'text-rose-500',
   pending: 'text-amber-500',
@@ -45,7 +42,6 @@ export const CHECK_COLOR: Record<string, string> = {
   action_required: 'text-amber-500',
   stale: 'text-muted-foreground'
 }
-
 export function prStateColor(state: PRInfo['state']): string {
   switch (state) {
     case 'merged':

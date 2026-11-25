@@ -24,7 +24,7 @@ export type PullRequestDraftContext = {
 }
 
 export type PullRequestLinkedIssue = {
-  provider: Exclude<HostedReviewProvider, 'unsupported'>
+  provider: 'github'
   number: number
   title: string
   description: string
@@ -45,27 +45,8 @@ function limitSection(value: string, maxChars: number): string {
   return `${value.slice(0, maxChars)}\n\n[truncated: ${omitted} characters omitted]`
 }
 
-const PROVIDER_LABELS: Record<HostedReviewProvider, string> = {
-  github: 'GitHub',
-  gitlab: 'GitLab',
-  bitbucket: 'Bitbucket',
-  'azure-devops': 'Azure DevOps',
-  gitea: 'Gitea',
-  unsupported: 'hosted-review'
-}
-
 function issueReferences(issue: PullRequestLinkedIssue): { complete: string; partial: string } {
-  if (issue.provider === 'gitlab') {
-    return { complete: `Closes #${issue.number}`, partial: `Related to #${issue.number}` }
-  }
-  if (issue.provider === 'azure-devops') {
-    return { complete: `Fixes AB#${issue.number}`, partial: `AB#${issue.number}` }
-  }
   return { complete: `Fixes #${issue.number}`, partial: `Refs #${issue.number}` }
-}
-
-function issueIdentifier(issue: PullRequestLinkedIssue): string {
-  return issue.provider === 'azure-devops' ? `AB#${issue.number}` : `#${issue.number}`
 }
 
 export function buildPullRequestFieldsPrompt(
@@ -75,7 +56,7 @@ export function buildPullRequestFieldsPrompt(
 ): string {
   const linkedIssue = context.linkedIssueDetails
   const provider = linkedIssue?.provider ?? context.provider ?? 'unsupported'
-  const providerLabel = PROVIDER_LABELS[provider]
+  const providerLabel = provider === 'github' ? 'GitHub' : 'hosted-review'
   const references = linkedIssue ? issueReferences(linkedIssue) : null
   const linkedIssueRule = linkedIssue
     ? `- Mention the linked ${providerLabel} issue: \`${references!.complete}\` only for a ` +
@@ -107,7 +88,7 @@ export function buildPullRequestFieldsPrompt(
     `Current title: ${context.currentTitle || '(empty)'}`,
     `Current description: ${context.currentBody || '(empty)'}`,
     `Current draft: ${context.currentDraft ? 'true' : 'false'}`,
-    `Linked ${providerLabel} issue: ${linkedIssue ? `${issueIdentifier(linkedIssue)} ${limitSection(linkedIssue.title, 500)}` : '(none)'}`,
+    `Linked ${providerLabel} issue: ${linkedIssue ? `#${linkedIssue.number} ${limitSection(linkedIssue.title, 500)}` : '(none)'}`,
     ...(linkedIssue
       ? ['Issue description:', limitSection(linkedIssue.description || '(empty)', 4_000)]
       : []),

@@ -6,12 +6,10 @@ import type { ChecksPanelCreateReviewState } from '../review-actions/use-checks-
 import type { ChecksPanelBranchActionsState } from '../review-actions/use-checks-panel-branch-actions'
 import type { ChecksPanelRefreshState } from '../refresh/use-checks-panel-manual-refresh'
 import type { ChecksPanelCheckAndReviewActionsState } from '../review-actions/use-checks-panel-check-and-review-actions'
-
 export type ChecksPanelEmptyContentModel = Pick<
   ChecksPanelContextState,
   | 'activeReview'
   | 'isFolder'
-  | 'linkedGitLabMR'
   | 'linkedPR'
   | 'linkedReviewNumber'
   | 'prNumber'

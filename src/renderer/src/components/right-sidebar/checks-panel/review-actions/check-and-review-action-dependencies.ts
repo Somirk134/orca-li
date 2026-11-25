@@ -2,18 +2,9 @@ import type { ChecksPanelContextState } from '../review-state/use-checks-panel-c
 import type { ChecksPanelControllerState } from '../panel/use-checks-panel-controller-state'
 import type { ChecksPanelComposerState } from './use-checks-panel-composer-state'
 import type { ChecksPanelReviewState } from '../review-state/use-checks-panel-review-state'
-
 export type ChecksPanelCheckAndReviewActionsInput = Pick<
   ChecksPanelContextState,
-  | 'activeReview'
-  | 'linkedAzureDevOpsPR'
-  | 'linkedBitbucketPR'
-  | 'linkedGiteaPR'
-  | 'linkedGitLabMR'
-  | 'linkedPR'
-  | 'suppressedGitHubPR'
-  | 'pr'
-  | 'prCacheKey'
+  'activeReview' | 'linkedPR' | 'suppressedGitHubPR' | 'pr' | 'prCacheKey'
 > &
   Pick<
     ChecksPanelControllerState,
@@ -27,8 +18,6 @@ export type ChecksPanelCheckAndReviewActionsInput = Pick<
     | 'fetchPRChecks'
     | 'fetchPRComments'
     | 'fetchPRForBranch'
-    | 'gitLabPipelineCheck'
-    | 'gitLabProjectRefRef'
     | 'isFixingChecksWithAI'
     | 'localExecutionScope'
     | 'openModal'

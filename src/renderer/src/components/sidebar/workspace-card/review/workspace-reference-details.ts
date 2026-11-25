@@ -60,16 +60,13 @@ export function getWorkspaceReferenceRequest(
 ): WorkspaceReferenceRequest {
   const sourceContext =
     item.taskSourceContext ??
-    (item.type !== 'issue' && repo && (item.provider === 'github' || item.provider === 'gitlab')
+    (item.type === 'pr' && repo && item.provider === 'github'
       ? buildTaskSourceContextFromRepo({
           provider: item.provider,
           projectId: workspace.projectId ?? repo.id,
           repo
         })
-      : item.provider === 'github' ||
-          item.provider === 'gitlab' ||
-          item.provider === 'linear' ||
-          item.provider === 'jira'
+      : item.provider === 'github' || item.provider === 'linear'
         ? getWorkspaceAttachmentSourceContext(item.provider, repo, workspace)
         : null)
   return {
@@ -130,7 +127,7 @@ export function workspaceReferenceReview(
   item: WorkspaceAttachment,
   details: WorkspaceReferenceDetails | undefined
 ): WorktreeCardPrDisplay | null {
-  if (item.provider === 'linear' || item.provider === 'jira' || item.type === 'issue') {
+  if (item.provider !== 'github' || item.type !== 'pr') {
     return null
   }
   return (

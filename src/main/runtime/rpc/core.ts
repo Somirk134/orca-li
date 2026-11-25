@@ -1,4 +1,3 @@
-import type { DeclareOrcaAccountParams } from '../../../shared/remote-runtime/pairing/paired-desktop-account-contract'
 import type { RuntimeClientCapabilities } from './callers/runtime-client-capabilities'
 import type { ZodError, ZodType } from 'zod'
 import type { TerminalStreamFrame } from '../../../shared/terminal/stream/terminal-stream-protocol'
@@ -35,13 +34,6 @@ import type {
 export type DeviceSelfRpcContext = {
   registerDeviceKey(params: RegisterDeviceKeyParams): RegisterDeviceKeyResult
   exchangePairingTicket(params: ExchangePairingTicketParams): ExchangePairingTicketResult
-  /** A paired desktop's claimed Orca account; ignored for any other device. */
-  declareOrcaAccount(
-    account: DeclareOrcaAccountParams['account'],
-    clientInstanceId?: DeclareOrcaAccountParams['clientInstanceId']
-  ): void
-  /** What this connection declared, so desktops sharing one paired row each name their own. */
-  orcaAccount(): DeclareOrcaAccountParams['account']
   /** The desktop installation this connection declared, if any. */
   clientInstanceId(): string | undefined
 }

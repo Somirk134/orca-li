@@ -1,34 +1,16 @@
 import type {
+  SkillBundleInstallPreviewInput,
+  SkillBundleInstallPreviewOperation,
+  SkillInstallPreviewInput,
+  SkillInstallPreviewOperation,
+  ManagedSkillInstallListOperation,
+  SkillRemoveInput,
+  SkillRemoveOperation
+} from '../../../shared/skills/sharing/skill-sharing-contract'
+import type {
   SkillDiscoveryResult,
   SkillDiscoveryTarget
 } from '../../../shared/skills/discovery/skills'
-import type {
-  SkillCloudOperation,
-  SkillCloudOwnedShare,
-  SkillCloudPackageDetails
-} from '../../../shared/skills/sharing/skill-cloud-contract'
-import type {
-  ManagedSkillInstallListOperation,
-  SkillBundleInstallPreviewInput,
-  SkillBundleInstallPreviewOperation,
-  SkillBundlePackageVersionInstallInput,
-  SkillBundleShareInstallInput,
-  SkillBundleShareInstallOperation,
-  SkillInstallCancelInput,
-  SkillInstallPreviewInput,
-  SkillInstallPreviewOperation,
-  SkillInstallProgress,
-  SkillPackageVersionInstallInput,
-  SkillRemoveInput,
-  SkillRemoveOperation,
-  SkillShareInstallInput,
-  SkillShareInstallOperation,
-  SkillSharePreview,
-  SkillShareProgress,
-  SkillSharePublishInput,
-  SkillSharePublishOperation,
-  SkillShareResolvedOperation
-} from '../../../shared/skills/sharing/skill-sharing-contract'
 import type {
   BundledSkillAutoUpdateRequest,
   LocalBundledSkillExecuteRequest,
@@ -49,28 +31,6 @@ export type SkillsApi = {
   bundledPlan: (request?: LocalBundledSkillPlanRequest) => Promise<BundledSkillPlan>
   bundledExecute: (request: LocalBundledSkillExecuteRequest) => Promise<BundledSkillInstallResult>
   bundledAutoUpdate: (request: BundledSkillAutoUpdateRequest) => Promise<BundledSkillInstallResult>
-  prepareShare: (input: {
-    skillIds: string[]
-    skillDirectories?: string[]
-    bundleName: string
-    target?: SkillDiscoveryTarget
-    packageId?: string
-  }) => Promise<SkillSharePreview>
-  publishShare: (input: SkillSharePublishInput) => Promise<SkillSharePublishOperation>
-  cancelShare: (preparationId: string) => Promise<void>
-  releaseShare: (preparationId: string) => Promise<void>
-  resolveShare: (shareId: string) => Promise<SkillShareResolvedOperation>
-  installShare: (input: SkillShareInstallInput) => Promise<SkillShareInstallOperation>
-  installBundleShare: (
-    input: SkillBundleShareInstallInput
-  ) => Promise<SkillBundleShareInstallOperation>
-  installBundlePackageVersion: (
-    input: SkillBundlePackageVersionInstallInput
-  ) => Promise<SkillBundleShareInstallOperation>
-  installPackageVersion: (
-    input: SkillPackageVersionInstallInput
-  ) => Promise<SkillShareInstallOperation>
-  cancelInstall: (input: SkillInstallCancelInput) => Promise<{ cancelled: boolean }>
   previewInstall: (input: SkillInstallPreviewInput) => Promise<SkillInstallPreviewOperation>
   previewBundleInstall: (
     input: SkillBundleInstallPreviewInput
@@ -81,11 +41,5 @@ export type SkillsApi = {
   previewDelete: (request: SkillDeleteRequest) => Promise<SkillDeletePlan>
   delete: (request: SkillDeleteRequest) => Promise<SkillDeleteResult>
   listManagedInstalls: (environmentId?: string) => Promise<ManagedSkillInstallListOperation>
-  getPackage: (packageId: string) => Promise<SkillCloudOperation<SkillCloudPackageDetails>>
-  listOwnedShares: () => Promise<SkillCloudOperation<SkillCloudOwnedShare[]>>
-  revokeShare: (shareId: string) => Promise<SkillCloudOperation<void>>
-  deletePackage: (packageId: string) => Promise<SkillCloudOperation<void>>
   listWslDistros: (environmentId?: string) => Promise<string[]>
-  onInstallProgress: (callback: (progress: SkillInstallProgress) => void) => () => void
-  onShareProgress: (callback: (progress: SkillShareProgress) => void) => () => void
 }

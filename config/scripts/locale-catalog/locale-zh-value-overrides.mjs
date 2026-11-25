@@ -2,7 +2,6 @@
 // Why: keep locale-value-overrides.mjs under max-lines while preserving exact-match repairs.
 export const ZH_VALUE_OVERRIDES = {
   phone: '手机',
-  bitbucket: 'Bitbucket',
   ios: 'iOS',
   iphone: 'iPhone',
   ipad: 'iPad',
@@ -34,8 +33,6 @@ export const ZH_VALUE_OVERRIDES = {
   'Reviewer requested': '已请求评审',
   'You can request up to 15 reviewers': '最多可请求 15 名评审人',
   'Enter a reviewer': '输入评审人',
-  'Add reviewer': '添加评审人',
-  'No reviewers.': '没有评审人',
   'Open the PR details to view current reviewers.': '打开 PR 详情以查看当前评审人',
   'Review comment added.': '已添加评审评论',
   'Loading labels': '加载标签',
@@ -54,7 +51,6 @@ export const ZH_VALUE_OVERRIDES = {
   'Markdown Review Notes': 'Markdown 评审笔记',
   'Reviewed by': '评审人',
   'Review from': '评审来自',
-  'Reviewer id is unavailable for this GitLab user.': '此 GitLab 用户无法获取评审人 ID',
   'Create a {{value0}} to start checks and review.': '创建 {{value0}} 以开始检查和评审',
   'Conflicted files are reviewed separately': '冲突文件单独评审',
   'This review snapshot no longer has any live unresolved conflicts.':
@@ -70,7 +66,6 @@ export const ZH_VALUE_OVERRIDES = {
   page: '页面',
   Annotation: '批注',
   'check #': '检查 #',
-  by: '由',
   'files viewed': '已查看文件',
   'comment L': 'comment L',
   'Note · line': '注释 · 行',
@@ -154,10 +149,8 @@ export const ZH_VALUE_OVERRIDES = {
   'Orca IDE': 'Orca IDE',
   'Orca first': 'Orca 优先',
   'Orca logo': 'Orca 标志',
-  'Enjoying Orca?': '喜欢 Orca 吗？',
   'Get to know Orca': '了解 Orca',
   'Expand Orca': '展开 Orca',
-  'Support Orca': '支持 Orca',
   'Restarting Orca…': '正在重启 Orca…',
   'Codex Accounts': 'Codex 账户',
   'Codex Account': 'Codex 账户',
@@ -234,7 +227,6 @@ export const ZH_VALUE_OVERRIDES = {
   'from Orca. It is still on your disk.': '来自 Orca。它仍保留在您的磁盘上',
   'Pull request reopened': '拉取请求已重新打开',
   'Reopen PR': '重新打开 PR',
-  'Reopened MR !{{value0}}': '已重新打开 MR !{{value0}}',
   reopen: '重新打开',
   'Replace key': '更换密钥'
 }

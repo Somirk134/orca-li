@@ -19,14 +19,12 @@ import {
   reusablePairingOffer,
   withoutExpiredUnboundOffers
 } from './pairing-offer-expiry'
-import { sameOrcaAccount } from './paired-device-typist'
 import {
   findPrincipalDevice,
   findTokenDevice,
   type AuthenticatedPrincipalBinding,
   lookupDeviceKeyRow,
   type DeviceEntry,
-  type DeviceOrcaAccount,
   type DeviceKeyLookup,
   type PendingOfferOptions,
   type TokenDeviceEntry
@@ -152,21 +150,6 @@ export class DeviceRegistry extends DeviceRegistrySightings {
 
   listExpiredPairingOffers(scope: DeviceScope): DeviceEntry[] {
     return expiredPairingOffers(this.devices, this.seenDeviceIds).filter((d) => d.scope === scope)
-  }
-
-  /** A paired desktop's claimed Orca account; null forgets it (signed out). */
-  setOrcaAccount(deviceId: string, account: DeviceOrcaAccount | null): boolean {
-    const current = this.getDevice(deviceId)
-    if (current?.scope !== 'runtime') {
-      return false
-    }
-    if (sameOrcaAccount(current.orcaAccount, account)) {
-      return true
-    }
-    return this.replaceRow(deviceId, (device) => {
-      const { orcaAccount: _dropped, ...rest } = device
-      return account ? { ...rest, orcaAccount: account } : rest
-    })
   }
 
   setOriginClientInstance(deviceId: string, originClientInstanceId: string): boolean {

@@ -73,12 +73,6 @@
 1 src/main/antigravity/native-file-credentials.ts
 12 src/main/antigravity/native-windows-credentials.ts
 1 src/main/antigravity/native-wsl-credentials.ts
-6 src/main/artifacts/artifact-cloud-auth-context.ts
-7 src/main/artifacts/artifact-cloud-service.ts
-2 src/main/artifacts/artifact-create-intent-store.ts # sign-out clear (bestEffortFsyncDirectorySync) plus writeArtifactFileWhileCurrent, whose only sync step is the fenced renameSync; was 8
-1 src/main/artifacts/artifact-guarded-secure-write.ts # per artifact write: writeSecureFileAsync keeps only its renameSync in the fence-check turn so a sign-out clear cannot land between; replaces sync reads, stage and fsync
-1 src/main/artifacts/artifact-publisher.ts
-8 src/main/artifacts/artifact-share-record-store.ts
 1 src/main/automations/external-managers/external-manager-discovery.ts
 1 src/main/automations/external-managers/scoped-external-automations.ts
 1 src/main/automations/launch/automation-run-setup-skip.ts
@@ -461,7 +455,6 @@
 1 src/main/git/command-runner/hosted-cli/default-wsl-cli-fallback.ts
 2 src/main/git/command-runner/hosted-cli/gh-exec-file.ts
 2 src/main/git/command-runner/hosted-cli/gh-executable-absence-batch.ts
-2 src/main/git/command-runner/hosted-cli/glab-exec-file.ts
 4 src/main/git/command-runner/process-capture/command-exec-file.ts
 1 src/main/git/command-runner/process-capture/exec-file-capture-to-termination.ts
 2 src/main/git/command-runner/process-capture/exec-file-capture.ts
@@ -557,8 +550,7 @@
 1 src/main/ipc/preflight/preflight-local-env.ts
 1 src/main/ipc/preflight/preflight-wsl-agent-detection.ts
 1 src/main/ipc/preflight/preflight-wsl-command.ts
-5 src/main/ipc/profiles/orca-profile-org-members-handlers.ts
-12 src/main/ipc/profiles/orca-profiles.ts
+11 src/main/ipc/profiles/orca-profiles.ts
 2 src/main/ipc/pty/delivery/producer-sync.ts
 2 src/main/ipc/pty/delivery/wire-session.ts
 8 src/main/ipc/pty/host-env/assembly.ts
@@ -579,7 +571,7 @@
 1 src/main/ipc/pty/runtime/spawn-options.ts
 1 src/main/ipc/pty/spawn/spawn-begin.ts
 1 src/main/ipc/pty/spawn/spawn-options-assembly.ts
-14 src/main/ipc/register-core-handlers/register-core-handlers.ts # clipboard path authorization moved here from window/clipboard/clipboard-ipc-handlers.ts
+13 src/main/ipc/register-core-handlers/register-core-handlers.ts # clipboard path authorization moved here from window/clipboard/clipboard-ipc-handlers.ts
 1 src/main/ipc/register-core-handlers/runtime-host-handler-registration.ts
 5 src/main/ipc/repos.ts
 1 src/main/ipc/repos/local-repo-registration.ts
@@ -591,7 +583,6 @@
 1 src/main/ipc/repos/repo-update-handler.ts
 1 src/main/ipc/runtime-environments/catalog/runtime-environment-paired-server-source.ts
 2 src/main/ipc/runtime-environments/catalog/runtime-environment-preference.ts
-2 src/main/ipc/runtime-environments/connections/paired-desktop-account-declaration.ts
 1 src/main/ipc/runtime-environments/managed-orcad/managed-orcad-actions.ts
 1 src/main/ipc/runtime-environments/managed-orcad/orcad-runtime-lifecycle-handlers.ts
 1 src/main/ipc/runtime-environments/runtime-environments.ts
@@ -776,23 +767,6 @@
 2 src/main/opencode/transcripts/opencode-transcript-import.ts
 7 src/main/orca-profiles/catalog/other-profile-workspace-catalog.ts
 2 src/main/orca-profiles/catalog/profile-project-presence.ts
-11 src/main/orca-profiles/cloud-auth/profile-artifact-cloud-cleanup.ts
-1 src/main/orca-profiles/cloud-auth/profile-cloud-auth-status.ts
-3 src/main/orca-profiles/cloud-auth/profile-cloud-capability-refresh.ts
-3 src/main/orca-profiles/cloud-auth/profile-cloud-code-sign-in.ts
-11 src/main/orca-profiles/cloud-auth/profile-cloud-dev-service.ts
-19 src/main/orca-profiles/cloud-auth/profile-cloud-index.ts
-29 src/main/orca-profiles/cloud-auth/profile-cloud-service.ts
-1 src/main/orca-profiles/cloud-console/cloud-console-link.ts # click-time console link reads the profile index once
-5 src/main/orca-profiles/cloud-org/profile-cloud-org-members-service.ts
-2 src/main/orca-profiles/cloud-org/profile-cloud-org-selection.ts
-9 src/main/orca-profiles/cloud-session/profile-cloud-session-commit.ts
-21 src/main/orca-profiles/cloud-session/profile-cloud-session-owner.ts
-6 src/main/orca-profiles/cloud-session/profile-cloud-session-refresh.ts
-6 src/main/orca-profiles/cloud-session/profile-cloud-session-store.ts
-8 src/main/orca-profiles/orca-account-service.ts # +1 openConsole: click-time console link reads the profile index once
-2 src/main/orca-profiles/profile-account-identity.ts # Active account id/name lookups moved unchanged from connector-token-mint.ts
-1 src/main/orca-profiles/profile-account-user-id.ts
 21 src/main/orca-profiles/profile-index-store.ts # writeRollingFileBackup replaces copyFileSync (main-sync-fs 12 -> 11)
 1 src/main/orca-profiles/profile-storage-paths.ts
 6 src/main/orca-profiles/project-transfer/profile-active-transfer.ts
@@ -818,7 +792,7 @@
 3 src/main/orcad/browser-providers/orcad-browser-provider.ts
 1 src/main/orcad/browser-providers/orcad-browser-startup.ts
 1 src/main/orcad/browser-providers/orcad-sidecar-runtime-client.ts
-7 src/main/orcad/credentials/orcad-plaintext-credential-migration.ts
+6 src/main/orcad/credentials/orcad-plaintext-credential-migration.ts
 7 src/main/orcad/credentials/orcad-secret-key-record.ts
 10 src/main/orcad/credentials/orcad-secret-key-resolution.ts
 2 src/main/orcad/credentials/orcad-secret-store-startup.ts
@@ -965,7 +939,7 @@
 1 src/main/ports/local-workspace-port-scanner.ts
 1 src/main/ports/port-scan-command-client.ts
 3 src/main/preflight/agent-command-detection.ts
-2 src/main/preflight/agent-detection.ts # glab auth env = the same cached /proc/mounts read the exec helper does by default
+1 src/main/preflight/agent-detection.ts # glab auth env = the same cached /proc/mounts read the exec helper does by default
 1 src/main/preflight/installed-agent-detection.ts
 1 src/main/project-groups/nested-repo-discovery.ts
 2 src/main/provider-process/managed-provider-process.ts
@@ -1054,7 +1028,6 @@
 1 src/main/runtime/agent-session/records/local-agent-session-record-store-startup-open.ts
 4 src/main/runtime/browser/commands/browser-profiles.ts
 1 src/main/runtime/client/settings/runtime-client-settings.ts
-2 src/main/runtime/construction/orca-runtime-agent-transitions.ts # Profile lookups retained from orca-runtime-bots.ts and connector-cloud-install.ts
 1 src/main/runtime/construction/runtime-identity-state.ts
 2 src/main/runtime/files/chat-scratch-file-root.ts
 4 src/main/runtime/files/file-mutations.ts
@@ -1203,8 +1176,6 @@
 2 src/main/runtime/workspaces/removal/workspace-registration-removal.ts
 2 src/main/runtime/workspaces/removal/workspace-removal.ts
 1 src/main/runtime/workspaces/workspace-removal-target.ts
-2 src/main/skills/cloud/skill-cloud-auth.ts
-1 src/main/skills/cloud/skill-cloud-package-service.ts
 1 src/main/skills/discovery/claude-plugin-skill-sources-wsl.ts
 1 src/main/skills/discovery/skill-discovery-sources.ts
 1 src/main/skills/discovery/skill-discovery-wsl.ts
@@ -1308,7 +1279,6 @@
 1 src/main/text-generation/models/commit-message-model-discovery-policy.ts
 4 src/main/text-generation/models/commit-message-model-discovery.ts
 1 src/main/text-generation/policies/source-control-read-only-policy.ts
-1 src/main/text-generation/requests/jira-issue-summary-requests.ts
 1 src/main/tray/system-tray.ts
 2 src/main/updater/lifecycle/main-window-updater.ts
 1 src/main/updater/lifecycle/updater-check-state.ts
@@ -1349,8 +1319,6 @@
 1 src/main/workspaces/catalog/folder-upgrade-worktree-path.ts
 2 src/main/workspaces/catalog/repo-worktree-catalog-owner.ts
 5 src/main/workspaces/catalog/repo-worktrees.ts
-1 src/main/workspaces/cleanup/chat-history/deleted-workspace-chat-history.ts
-4 src/main/workspaces/cleanup/workspace-cleanup-removal-step.ts # folder workspace group (#44715): decideWorkspaceCleanups wraps the per-workspace decision; same orca.yaml read, now also for folder siblings in the re-check
 3 src/main/workspaces/creation/preparation/worktree-create-preparation-pool.ts
 2 src/main/workspaces/creation/preparation/worktree-create-preparation-stale-cleanup.ts
 2 src/main/workspaces/creation/preparation/worktree-create-preparation.ts

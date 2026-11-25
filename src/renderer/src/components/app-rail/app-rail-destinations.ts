@@ -1,7 +1,6 @@
 import type { AppState } from '@/store/types'
 import { useAppStore } from '@/store/index'
 import {
-  shouldShowArtifactsButton,
   shouldShowAutomationsButton,
   shouldShowSkillsButton
 } from '@/components/sidebar/chrome/SidebarNav'
@@ -17,14 +16,12 @@ const DESTINATION_VISIBLE: Record<
 > = {
   tasks: (settings) => settings?.showTasksButton !== false,
   automations: shouldShowAutomationsButton,
-  artifacts: shouldShowArtifactsButton,
   skills: shouldShowSkillsButton
 }
 
 const DESTINATION_OPEN: Record<AppRailDestinationId, (state: AppState) => void> = {
   tasks: (state) => state.openTaskPage(),
   automations: (state) => state.openAutomationsPage(),
-  artifacts: (state) => state.openArtifactsPage(),
   skills: (state) => state.openSkillsPage()
 }
 

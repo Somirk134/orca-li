@@ -92,7 +92,6 @@ export function normalizeLoadedUiState(
   const rawCardProps = parsed.ui?.worktreeCardProperties
   const inlineAgentsMigrated = parsed.ui?._inlineAgentsDefaultedForAllUsers === true
   const expandedCardPropsMigrated = parsed.ui?._expandedWorktreeCardPropertiesDefaulted === true
-  const jiraIssueCardPropDefaulted = parsed.ui?._jiraIssueWorktreeCardPropertyDefaulted === true
   const hostCardPropDefaulted = parsed.ui?._hostWorktreeCardPropertyDefaulted === true
   const hadExperimentOn = readDeprecatedExperimentFlag(parsed)
   const deliberateUncheck =
@@ -133,16 +132,11 @@ export function normalizeLoadedUiState(
       }
       return next
     })()
-    // Jira arrived after the expansion migration, so it needs a separate backfill guard.
-    const jiraCandidate =
-      jiraIssueCardPropDefaulted || expandedCandidate.includes('jira-issue')
-        ? expandedCandidate
-        : [...expandedCandidate, 'jira-issue' as const]
     // Preserve the formerly unconditional host pill once when making it configurable.
     const hostCandidate =
-      hostCardPropDefaulted || jiraCandidate.includes('host')
-        ? jiraCandidate
-        : [...jiraCandidate, 'host' as const]
+      hostCardPropDefaulted || expandedCandidate.includes('host')
+        ? expandedCandidate
+        : [...expandedCandidate, 'host' as const]
     const normalized = normalizeWorktreeCardProperties(hostCandidate)
     const changed =
       normalized.length !== rawCardProps.length ||
@@ -153,7 +147,6 @@ export function normalizeLoadedUiState(
     migratedCardProps !== undefined ||
     !inlineAgentsMigrated ||
     !expandedCardPropsMigrated ||
-    !jiraIssueCardPropDefaulted ||
     !hostCardPropDefaulted
   ) {
     markNeedsSave()

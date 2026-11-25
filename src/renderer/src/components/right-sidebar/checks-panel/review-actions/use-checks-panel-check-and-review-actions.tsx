@@ -1,5 +1,4 @@
 import { getRepoExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
-import { forgeOwnerHostIdForWorkspace } from '@/runtime/source-control/forge/forge-credential-target'
 import React, { useCallback } from 'react'
 import { toast } from 'sonner'
 import { refreshHostedReviewCard } from '@/store/slices/hosted-review/hosted-review-card-refresh'
@@ -11,8 +10,6 @@ import {
   getBrokenChecks,
   hasGitHubCheckHandle
 } from '../../../../../../shared/source-control/checks/pr-checks-fix-prompt'
-
-import { loadGitLabJobLogDetails } from '@/runtime/repository-gitlab/gitlab-job-trace-client'
 import { startFixChecksAgent } from '@/lib/source-control/checks/fix-checks-agent-launch'
 import { openChecksPanelHostedReviewUrl } from './checks-panel-hosted-review-click-routing'
 import { isMacPlatform } from '../../../terminal-pane/links/terminal-link-open-hints'
@@ -20,11 +17,9 @@ import { translate } from '@/i18n/i18n'
 import type { GitHubPRStackMapNavigationModifiers } from '../../hosted-review/provider-actions/GitHubPRStackMap'
 import type { ChecksPanelCheckAndReviewActionsInput } from './check-and-review-action-dependencies'
 import { useChecksPanelReviewLinkActions } from './use-checks-panel-review-link-actions'
-
 export function useChecksPanelCheckAndReviewActions(model: ChecksPanelCheckAndReviewActionsInput) {
   const {
     activeReview,
-    activeWorktree,
     activeWorktreeId,
     asyncResultKeyRef,
     branch,
@@ -34,14 +29,8 @@ export function useChecksPanelCheckAndReviewActions(model: ChecksPanelCheckAndRe
     fetchPRChecks,
     fetchPRComments,
     fetchPRForBranch,
-    gitLabPipelineCheck,
-    gitLabProjectRefRef,
     isCurrentAsyncResult,
     isFixingChecksWithAI,
-    linkedAzureDevOpsPR,
-    linkedBitbucketPR,
-    linkedGiteaPR,
-    linkedGitLabMR,
     panelContextKey,
     panelContextKeyRef,
     pr,
@@ -68,7 +57,7 @@ export function useChecksPanelCheckAndReviewActions(model: ChecksPanelCheckAndRe
       return
     }
     // A failed parent pipeline joins the prompt by name and link; it has no job log to load.
-    const fixChecks = gitLabPipelineCheck ? [gitLabPipelineCheck, ...checks] : checks
+    const fixChecks = checks
     const broken = getBrokenChecks(fixChecks)
     if (broken.length === 0) {
       toast.message(
@@ -85,34 +74,21 @@ export function useChecksPanelCheckAndReviewActions(model: ChecksPanelCheckAndRe
       const checkRunDetailsByCheckKey = await collectFixChecksPromptDetails(
         fixChecks,
         async (check) => {
-          const isGitLabJob = Boolean(check.gitlabJobId)
-          if (
-            !isGitLabJob &&
-            (activeReview.provider === 'gitlab' || !hasGitHubCheckHandle(check))
-          ) {
+          if (!hasGitHubCheckHandle(check)) {
             return null
           }
           try {
-            // Give GitLab fix prompts the same failure logs as the sidebar, not just check names.
-            return isGitLabJob
-              ? await loadGitLabJobLogDetails({
-                  repoPath: repo.path,
-                  repoId: repo.id,
-                  repoOwnerExecutionHostId: forgeOwnerHostIdForWorkspace(repo, activeWorktree),
-                  check,
-                  projectRef: gitLabProjectRefRef.current
-                })
-              : await fetchPRCheckDetails(
-                  repo.path,
-                  {
-                    checkRunId: check.checkRunId,
-                    workflowRunId: check.workflowRunId,
-                    checkName: check.name,
-                    url: check.url,
-                    prRepo: pr?.prRepo ?? null
-                  },
-                  { repoId: repo.id, repoOwnerExecutionHostId: getRepoExecutionHostId(repo) }
-                )
+            return await fetchPRCheckDetails(
+              repo.path,
+              {
+                checkRunId: check.checkRunId,
+                workflowRunId: check.workflowRunId,
+                checkName: check.name,
+                url: check.url,
+                prRepo: pr?.prRepo ?? null
+              },
+              { repoId: repo.id, repoOwnerExecutionHostId: getRepoExecutionHostId(repo) }
+            )
           } catch {
             console.warn('[ChecksPanel] failed to load check details for AI fix prompt')
             return null
@@ -123,7 +99,7 @@ export function useChecksPanelCheckAndReviewActions(model: ChecksPanelCheckAndRe
         return
       }
       const basePrompt = buildFixBrokenChecksPrompt({
-        reviewKind: activeReview.provider === 'gitlab' ? 'MR' : 'PR',
+        reviewKind: 'PR',
         reviewNumber: activeReview.number,
         reviewTitle: activeReview.title,
         reviewUrl: activeReview.url,
@@ -153,18 +129,14 @@ export function useChecksPanelCheckAndReviewActions(model: ChecksPanelCheckAndRe
     activeWorktreeId,
     checks,
     fetchPRCheckDetails,
-    gitLabPipelineCheck,
     isCurrentAsyncResult,
     isFixingChecksWithAI,
     pr?.prRepo,
     repo,
-    activeWorktree,
     sourceControlAiActionsVisible,
     stateRequestKey,
-    setIsFixingChecksWithAI,
-    gitLabProjectRefRef
+    setIsFixingChecksWithAI
   ])
-
   const refreshLinkedGitHubPullRequest = useCallback(
     async (linkedPRNumber: number): Promise<void> => {
       if (!repo || !branch) {
@@ -199,11 +171,7 @@ export function useChecksPanelCheckAndReviewActions(model: ChecksPanelCheckAndRe
           repoOwnerExecutionHostId: getRepoExecutionHostId(repo),
           branch,
           linkedGitHubPR: linkedPRNumber,
-          userRefresh: true,
-          linkedGitLabMR,
-          linkedBitbucketPR,
-          linkedAzureDevOpsPR,
-          linkedGiteaPR
+          userRefresh: true
         }).catch(() => null)
         if (!isCurrentRequestContext()) {
           return
@@ -319,10 +287,6 @@ export function useChecksPanelCheckAndReviewActions(model: ChecksPanelCheckAndRe
       fetchPRComments,
       fetchPRForBranch,
       isCurrentAsyncResult,
-      linkedAzureDevOpsPR,
-      linkedBitbucketPR,
-      linkedGiteaPR,
-      linkedGitLabMR,
       panelContextKey,
       prCacheKey,
       repo,
@@ -337,7 +301,6 @@ export function useChecksPanelCheckAndReviewActions(model: ChecksPanelCheckAndRe
       stateRequestKey
     ]
   )
-
   const handleOpenPR = useCallback(
     (event: React.MouseEvent<HTMLButtonElement>) => {
       if (activeReview?.url) {
@@ -352,7 +315,6 @@ export function useChecksPanelCheckAndReviewActions(model: ChecksPanelCheckAndRe
     },
     [activeReview, activeWorktreeId]
   )
-
   const handleOpenStackPR = useCallback(
     (url: string, modifiers: GitHubPRStackMapNavigationModifiers) => {
       openChecksPanelHostedReviewUrl({
@@ -364,7 +326,6 @@ export function useChecksPanelCheckAndReviewActions(model: ChecksPanelCheckAndRe
     },
     [activeWorktreeId]
   )
-
   const { handleUnlinkReview, handleLinkAnotherReview, handleLinkSuppressedPullRequest } =
     useChecksPanelReviewLinkActions(model, refreshLinkedGitHubPullRequest)
   return {
@@ -377,7 +338,6 @@ export function useChecksPanelCheckAndReviewActions(model: ChecksPanelCheckAndRe
     handleLinkSuppressedPullRequest
   }
 }
-
 export type ChecksPanelCheckAndReviewActionsState = ReturnType<
   typeof useChecksPanelCheckAndReviewActions
 >

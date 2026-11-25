@@ -6,14 +6,6 @@ export type GitHubTaskProviderIdentity = ProjectProviderIdentity & {
   provider: 'github'
 }
 
-export type GitLabTaskProviderIdentity = {
-  provider: 'gitlab'
-  projectId?: string | null
-  namespace?: string | null
-  project?: string | null
-  webUrl?: string | null
-}
-
 export type LinearTaskProviderIdentity = {
   provider: 'linear'
   workspaceId?: string | null
@@ -22,18 +14,7 @@ export type LinearTaskProviderIdentity = {
   teamKey?: string | null
 }
 
-export type JiraTaskProviderIdentity = {
-  provider: 'jira'
-  siteId?: string | null
-  siteUrl?: string | null
-  projectKey?: string | null
-}
-
-export type TaskProviderIdentity =
-  | GitHubTaskProviderIdentity
-  | GitLabTaskProviderIdentity
-  | LinearTaskProviderIdentity
-  | JiraTaskProviderIdentity
+export type TaskProviderIdentity = GitHubTaskProviderIdentity | LinearTaskProviderIdentity
 
 export function normalizeTaskProviderIdentity(
   provider: TaskProvider,
@@ -56,14 +37,6 @@ export function normalizeTaskProviderIdentity(
       const host = normalizeNonEmptyString(raw.host)
       return { provider, owner, repo, ...(host ? { host } : {}) }
     }
-    case 'gitlab':
-      return {
-        provider,
-        projectId: normalizeNonEmptyString(raw.projectId),
-        namespace: normalizeNonEmptyString(raw.namespace),
-        project: normalizeNonEmptyString(raw.project),
-        webUrl: normalizeNonEmptyString(raw.webUrl)
-      }
     case 'linear':
       return {
         provider,
@@ -71,13 +44,6 @@ export function normalizeTaskProviderIdentity(
         workspaceName: normalizeNonEmptyString(raw.workspaceName),
         teamId: normalizeNonEmptyString(raw.teamId),
         teamKey: normalizeNonEmptyString(raw.teamKey)
-      }
-    case 'jira':
-      return {
-        provider,
-        siteId: normalizeNonEmptyString(raw.siteId),
-        siteUrl: normalizeNonEmptyString(raw.siteUrl),
-        projectKey: normalizeNonEmptyString(raw.projectKey)
       }
   }
 }
@@ -102,24 +68,16 @@ export function isStoredTaskProviderIdentity(provider: TaskProvider, identity: u
         raw.repo.trim().length > 0 &&
         isNullableOptionalString(raw.host)
       )
-    case 'gitlab':
-      return ['projectId', 'namespace', 'project', 'webUrl'].every((key) =>
-        isNullableOptionalString(raw[key])
-      )
     case 'linear':
       return ['workspaceId', 'workspaceName', 'teamId', 'teamKey'].every((key) =>
         isNullableOptionalString(raw[key])
       )
-    case 'jira':
-      return ['siteId', 'siteUrl', 'projectKey'].every((key) => isNullableOptionalString(raw[key]))
   }
 }
 
 const TASK_PROVIDER_IDENTITY_FIELDS: Record<TaskProvider, readonly string[]> = {
   github: ['owner', 'repo', 'host'],
-  gitlab: ['projectId', 'namespace', 'project', 'webUrl'],
-  linear: ['workspaceId', 'workspaceName', 'teamId', 'teamKey'],
-  jira: ['siteId', 'siteUrl', 'projectKey']
+  linear: ['workspaceId', 'workspaceName', 'teamId', 'teamKey']
 }
 
 export function areTaskProviderIdentitiesEqual(
@@ -151,12 +109,8 @@ export function taskProviderIdentityCachePart(
   switch (identity.provider) {
     case 'github':
       return githubRepoIdentityKey(identity)
-    case 'gitlab':
-      return identity.projectId ?? [identity.namespace, identity.project].filter(Boolean).join('/')
     case 'linear':
       return [identity.workspaceId, identity.teamId ?? identity.teamKey].filter(Boolean).join('/')
-    case 'jira':
-      return [identity.siteId ?? identity.siteUrl, identity.projectKey].filter(Boolean).join('/')
   }
 }
 

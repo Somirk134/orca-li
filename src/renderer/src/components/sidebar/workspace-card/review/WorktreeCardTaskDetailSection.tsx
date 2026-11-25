@@ -20,7 +20,6 @@ import {
 } from './worktree-task-state'
 import type {
   WorktreeCardIssueDisplay,
-  WorktreeCardJiraIssueDisplay,
   WorktreeCardLinearIssueDisplay
 } from '../metadata/worktree-card-meta-types'
 
@@ -35,7 +34,6 @@ type CardTask = {
 function getCardTasks(
   issue: WorktreeCardIssueDisplay | null | undefined,
   linearIssue: WorktreeCardLinearIssueDisplay | null | undefined,
-  jiraIssue: WorktreeCardJiraIssueDisplay | null | undefined,
   t?: Translate
 ): CardTask[] {
   const tasks: CardTask[] = []
@@ -59,19 +57,6 @@ function getCardTasks(
       title: linearIssue.title,
       state: getLinearTaskState(linearIssue.stateName, linearIssue.stateType, t),
       labels: linearIssue.labels
-    })
-  }
-  if (jiraIssue) {
-    tasks.push({
-      item: {
-        provider: 'jira',
-        type: 'issue',
-        number: 0,
-        identifier: jiraIssue.identifier,
-        url: jiraIssue.url
-      },
-      title: jiraIssue.title,
-      state: null
     })
   }
   return tasks
@@ -148,7 +133,6 @@ export function WorktreeCardTaskActions({
 export function WorktreeCardTaskDetailSection({
   issue,
   linearIssue,
-  jiraIssue,
   actions,
   onMenuOpenChange,
   onOpenLink,
@@ -156,14 +140,13 @@ export function WorktreeCardTaskDetailSection({
 }: {
   issue?: WorktreeCardIssueDisplay | null
   linearIssue?: WorktreeCardLinearIssueDisplay | null
-  jiraIssue?: WorktreeCardJiraIssueDisplay | null
   actions: WorktreeCardTaskActionHandlers
   onMenuOpenChange: (open: boolean) => void
   onOpenLink: (url: string, event: MouseEvent) => void
   onManageLinks?: (event: MouseEvent) => void
 }): React.JSX.Element | null {
   const t = useTranslate()
-  const tasks = getCardTasks(issue, linearIssue, jiraIssue, t)
+  const tasks = getCardTasks(issue, linearIssue, t)
   if (!tasks.length) {
     return null
   }

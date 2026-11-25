@@ -2,9 +2,7 @@ import { useCallback, useLayoutEffect, useRef } from 'react'
 import { openGitHubPRLinkModal } from '../../hosted-review/provider-actions/github-pr-link-modal'
 import type { ChecksPanelCheckAndReviewActionsInput } from './check-and-review-action-dependencies'
 import { useUnlinkGitHubPullRequest } from './use-unlink-github-pull-request'
-
 type RefreshLinkedGitHubPullRequest = (linkedPRNumber: number) => Promise<void>
-
 export function useChecksPanelReviewLinkActions(
   model: ChecksPanelCheckAndReviewActionsInput,
   refreshLinkedGitHubPullRequest: RefreshLinkedGitHubPullRequest
@@ -14,8 +12,6 @@ export function useChecksPanelReviewLinkActions(
     activeWorktree,
     activeWorktreeId,
     branch,
-    fetchHostedReviewForBranch,
-    linkedGitLabMR,
     linkedPR,
     localExecutionScope,
     openModal,
@@ -42,7 +38,6 @@ export function useChecksPanelReviewLinkActions(
   useLayoutEffect(() => {
     reviewLinkScopeKeyRef.current = reviewLinkScopeKey
   }, [reviewLinkScopeKey])
-
   const unlinkGitHubPullRequest = useUnlinkGitHubPullRequest({
     activeReview,
     activeWorktree,
@@ -50,33 +45,13 @@ export function useChecksPanelReviewLinkActions(
     linkedPR,
     updateWorktreeMeta
   })
-
   const handleUnlinkReview = useCallback(() => {
     if (!activeWorktreeId || !activeWorktree || !activeReview) {
       return
     }
     reviewLinkActionGenerationRef.current += 1
-    if (activeReview.provider === 'github') {
-      void unlinkGitHubPullRequest()
-      return
-    }
-    if (linkedGitLabMR === null) {
-      return
-    }
-    void updateWorktreeMeta(
-      activeWorktreeId,
-      { linkedGitLabMR: null },
-      { executionHostId: activeWorktree.hostId }
-    )
-  }, [
-    activeReview,
-    activeWorktree,
-    activeWorktreeId,
-    linkedGitLabMR,
-    unlinkGitHubPullRequest,
-    updateWorktreeMeta
-  ])
-
+    void unlinkGitHubPullRequest()
+  }, [activeReview, activeWorktree, activeWorktreeId, unlinkGitHubPullRequest])
   const openLinkPullRequestModal = useCallback(
     (currentPR: number) => {
       if (!activeWorktreeId || !activeWorktree) {
@@ -110,74 +85,17 @@ export function useChecksPanelReviewLinkActions(
       reviewLinkScopeKey
     ]
   )
-
   const handleLinkAnotherReview = useCallback(() => {
     if (!activeWorktreeId || !activeWorktree || !activeReview || !repo || !branch) {
       return
     }
-    if (activeReview.provider === 'github') {
-      openLinkPullRequestModal(activeWorktree.linkedPR ?? activeReview.number)
-      return
-    }
-    const openedScopeKey = reviewLinkScopeKey
-    openModal('edit-meta', {
-      worktreeId: activeWorktreeId,
-      // Pin the dialog owner because workspace IDs can repeat across hosts.
-      repoId: activeWorktree.repoId,
-      executionHostId: activeWorktree.hostId,
-      currentDisplayName: activeWorktree.displayName,
-      currentIssue: activeWorktree.linkedIssue,
-      reviewProvider: 'gitlab',
-      currentReview: activeWorktree.linkedGitLabMR ?? activeReview.number,
-      currentComment: activeWorktree.comment,
-      focus: 'pr',
-      suppressHostedReviewRefresh: true,
-      afterSave: async ({
-        updates
-      }: {
-        updates?: { linkedPR?: unknown; linkedGitLabMR?: unknown }
-      }) => {
-        const actionGeneration = reviewLinkActionGenerationRef.current + 1
-        reviewLinkActionGenerationRef.current = actionGeneration
-        const isActionCurrent = (): boolean =>
-          reviewLinkScopeKeyRef.current === openedScopeKey &&
-          reviewLinkActionGenerationRef.current === actionGeneration
-        if (!isActionCurrent()) {
-          return
-        }
-        const nextMR = updates?.linkedGitLabMR
-        if (typeof nextMR !== 'number') {
-          return
-        }
-        await fetchHostedReviewForBranch(repo.path, branch, {
-          repoId: repo.id,
-          repoOwnerExecutionHostId: activeWorktree.hostId,
-          linkedGitHubPR: null,
-          linkedGitLabMR: nextMR,
-          linkedBitbucketPR: null,
-          linkedAzureDevOpsPR: null,
-          linkedGiteaPR: null
-        })
-      }
-    })
-  }, [
-    activeReview,
-    activeWorktree,
-    activeWorktreeId,
-    branch,
-    fetchHostedReviewForBranch,
-    openModal,
-    openLinkPullRequestModal,
-    repo,
-    reviewLinkScopeKey
-  ])
-
+    openLinkPullRequestModal(activeWorktree.linkedPR ?? activeReview.number)
+  }, [activeReview, activeWorktree, activeWorktreeId, branch, openLinkPullRequestModal, repo])
   const handleLinkSuppressedPullRequest = useCallback(() => {
     if (linkedPR !== null || typeof suppressedGitHubPR !== 'number') {
       return
     }
     openLinkPullRequestModal(suppressedGitHubPR)
   }, [linkedPR, openLinkPullRequestModal, suppressedGitHubPR])
-
   return { handleUnlinkReview, handleLinkAnotherReview, handleLinkSuppressedPullRequest }
 }

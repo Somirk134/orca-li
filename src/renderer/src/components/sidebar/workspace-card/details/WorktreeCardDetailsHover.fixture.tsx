@@ -87,12 +87,6 @@ const linearIssue = {
   labels: ['design', 'sidebar']
 }
 
-const jiraIssue = {
-  identifier: 'PLAT-2087',
-  title: 'Rotate staging webhook signing secrets',
-  url: 'https://orca.atlassian.net/browse/PLAT-2087'
-}
-
 function workspaceWith(linkedItems: WorkspaceAttachment[]): Worktree {
   return makeWorktree('repo-1::/tmp/fixture', 'Fixture', { linkedItems })
 }
@@ -144,19 +138,6 @@ export const linearIssueWithReview = defineFixture({
       onManageLinks={noop}
       onOpenLinearIssueInOrca={noop}
       onOpenReviewInOrca={noop}
-    />
-  )
-})
-
-export const jiraIssueOnly = defineFixture({
-  width: 400,
-  render: () => (
-    <OpenHover
-      issue={null}
-      linearIssue={null}
-      jiraIssue={jiraIssue}
-      review={null}
-      onManageLinks={noop}
     />
   )
 })
@@ -219,7 +200,6 @@ export const narrowLongMetadata = defineFixture({
           labels: ['needs-investigation-from-platform', 'regression', 'p1']
         }}
         linearIssue={{ ...linearIssue, stateName: 'Backlog', stateType: 'backlog' }}
-        jiraIssue={jiraIssue}
         review={review}
         onManageLinks={noop}
         onEditIssue={noop}

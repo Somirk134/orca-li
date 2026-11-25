@@ -1,5 +1,4 @@
 import { isDeepStrictEqual } from 'node:util'
-import type { OrcaCloudTeamPolicy } from '../../../shared/orca-profiles/orca-cloud-team-policy'
 import type { UpdateCheckVariant } from '../lifecycle/updater-types'
 import { compareVersions, isPrereleaseVersion, isValidVersion } from './updater-fallback'
 import {
@@ -8,16 +7,14 @@ import {
   type ReleaseChannel
 } from '../../../shared/updater/release-channel'
 
-export type TeamUpdatePolicy = Pick<
-  OrcaCloudTeamPolicy,
-  | 'updateChannel'
-  | 'updateDelayDays'
-  | 'minimumVersion'
-  | 'forceUpdates'
-  | 'forceUpdateDelayDays'
-  | 'forceUsesMemberDelay'
-  | 'restartDeadlineHours'
-> & {
+export type TeamUpdatePolicy = {
+  updateChannel?: 'stable' | 'rc'
+  updateDelayDays?: number
+  minimumVersion?: string
+  forceUpdates?: boolean
+  forceUpdateDelayDays?: number
+  forceUsesMemberDelay?: boolean
+  restartDeadlineHours?: number
   orgIds: readonly string[]
   emergency?: true
 }

@@ -21,9 +21,6 @@ export function createUiTaskActions(set: UISliceSet, get: UISliceGet): Partial<U
     previousViewBeforeAutomations: 'terminal',
     previousViewBeforeSpace: 'terminal',
     previousViewBeforeSkills: 'terminal',
-    pendingSkillShareId: null,
-    pendingSkillsSharedView: false,
-    previousViewBeforeArtifacts: 'terminal',
     setActiveView: (view) => set({ activeView: view }),
     taskPageData: {},
     taskResumeState: undefined,
@@ -47,14 +44,8 @@ export function createUiTaskActions(set: UISliceSet, get: UISliceGet): Partial<U
       if (data.openGitHubWorkItem) {
         get().recordFeatureInteraction?.('github-tasks')
       }
-      if (data.openGitLabWorkItem) {
-        get().recordFeatureInteraction?.('gitlab-tasks')
-      }
       if (data.openLinearIssue) {
         get().recordFeatureInteraction?.('linear-tasks')
-      }
-      if (data.openJiraIssue) {
-        get().recordFeatureInteraction?.('jira-tasks')
       }
       // Why: record a Tasks visit in shared back/forward history; all task-source variants collapse to one deduped 'tasks' entry.
       const detailEntry = data.openGitHubWorkItem
@@ -65,28 +56,14 @@ export function createUiTaskActions(set: UISliceSet, get: UISliceGet): Partial<U
             sourceContext: data.openGitHubSourceContext,
             initialTab: data.openGitHubInitialTab
           } as const)
-        : data.openGitLabWorkItem
+        : data.openLinearIssue
           ? ({
               kind: 'task-detail',
-              source: 'gitlab',
-              workItem: data.openGitLabWorkItem,
-              sourceContext: data.openGitLabSourceContext
+              source: 'linear',
+              issue: data.openLinearIssue,
+              sourceContext: data.openLinearSourceContext
             } as const)
-          : data.openLinearIssue
-            ? ({
-                kind: 'task-detail',
-                source: 'linear',
-                issue: data.openLinearIssue,
-                sourceContext: data.openLinearSourceContext
-              } as const)
-            : data.openJiraIssue
-              ? ({
-                  kind: 'task-detail',
-                  source: 'jira',
-                  issue: data.openJiraIssue,
-                  sourceContext: data.openJiraSourceContext
-                } as const)
-              : null
+          : null
       const currentEntry = get().worktreeNavHistory[get().worktreeNavHistoryIndex]
       const currentIsTaskStack =
         currentEntry === 'tasks' ||
@@ -111,7 +88,6 @@ export function createUiTaskActions(set: UISliceSet, get: UISliceGet): Partial<U
       const visibleTaskProviders = restoreAvailableDefaultTaskProvider(
         preferredVisibleTaskProviders,
         {
-          gitlabInstalled: state.preflightStatus?.glab?.installed === true,
           linearConnected: state.linearStatus?.connected === true
         },
         state.settings?.defaultTaskSource

@@ -25,7 +25,6 @@ export function formatHostedReviewLabel(
     resolveSupportedHostedReviewCopyProvider(review.provider),
     t
   )
-  const symbol = review.provider === 'gitlab' ? '!' : '#'
   const status =
     review.status === 'failure' ||
     review.status === 'pending' ||
@@ -34,5 +33,5 @@ export function formatHostedReviewLabel(
       ? getProviderChecksOutcome(review.checksSummary, review.status)
       : review.status
   const statusSuffix = status && status !== 'none' ? `, ${status}` : ''
-  return `${shortLabel} ${symbol}${review.number} ${formatReviewState(review.state)}${statusSuffix}`
+  return `${shortLabel} #${review.number} ${formatReviewState(review.state)}${statusSuffix}`
 }

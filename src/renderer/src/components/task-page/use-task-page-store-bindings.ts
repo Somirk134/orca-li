@@ -69,27 +69,21 @@ export function useTaskPageStoreBindings() {
   const expectedPreflightContextKey = useAppStore((s) =>
     localPreflightContextKey(getLocalPreflightContext(s))
   )
-  const jiraStatus = useAppStore((s) => s.jiraStatus)
-  const jiraStatusChecked = useAppStore((s) => s.jiraStatusChecked)
-  const jiraStatusContextKey = useAppStore((s) => s.jiraStatusContextKey)
-  const selectJiraSite = useAppStore((s) => s.selectJiraSite)
-  const searchJiraIssues = useAppStore((s) => s.searchJiraIssues)
-  const listJiraIssues = useAppStore((s) => s.listJiraIssues)
-  const checkJiraConnection = useAppStore((s) => s.checkJiraConnection)
+
   const providerRuntimeContextKey = getProviderRuntimeContextKey(settings)
   const providerRuntimeContextKeyRef = useRef(providerRuntimeContextKey)
   // Submit handlers must fence against the current provider context immediately.
   // react-doctor-disable-next-line react-doctor/no-ref-current-in-render
   providerRuntimeContextKeyRef.current = providerRuntimeContextKey
   const linearStatusCurrent = linearStatusContextKey === providerRuntimeContextKey
-  const jiraStatusCurrent = jiraStatusContextKey === providerRuntimeContextKey
+
   const preflightStatusCurrent = preflightStatusContextKey === expectedPreflightContextKey
   // Why: the shared preflight follows the focused host; only a local one answers for desktop-owned repos.
   const preflightDescribesDesktop = !isEnvironmentRuntimeContextKey(expectedPreflightContextKey)
   const linearStatusReady = linearStatusCurrent && linearStatusChecked
-  const jiraStatusReady = jiraStatusCurrent && jiraStatusChecked
+
   const linearConnected = linearStatusCurrent && linearStatus.connected
-  const jiraConnected = jiraStatusCurrent && jiraStatus.connected
+
   const submitShortcutLabel = getScreenSubmitShortcutLabel()
   return {
     settings,
@@ -143,23 +137,17 @@ export function useTaskPageStoreBindings() {
     checkLinearConnection,
     refreshPreflightStatus,
     expectedPreflightContextKey,
-    jiraStatus,
-    jiraStatusChecked,
-    jiraStatusContextKey,
-    selectJiraSite,
-    searchJiraIssues,
-    listJiraIssues,
-    checkJiraConnection,
+
     providerRuntimeContextKey,
     providerRuntimeContextKeyRef,
     linearStatusCurrent,
-    jiraStatusCurrent,
+
     preflightStatusCurrent,
     preflightDescribesDesktop,
     linearStatusReady,
-    jiraStatusReady,
+
     linearConnected,
-    jiraConnected,
+
     submitShortcutLabel
   }
 }

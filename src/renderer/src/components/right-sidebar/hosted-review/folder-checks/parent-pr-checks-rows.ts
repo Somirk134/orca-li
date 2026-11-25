@@ -36,9 +36,7 @@ import {
   getParentPrChecksGitHubPRCacheEntry
 } from './parent-pr-checks-github-pr-cache'
 import { canUseParentPrChecksHostedReviewCacheEntry } from './parent-pr-checks-hosted-review-cache'
-
 type ParentPrChecksRowSourceArgs = Omit<BuildParentPrChecksRowsArgs, 'repos'>
-
 export function buildParentPrChecksProjection(
   args: BuildParentPrChecksRowsArgs
 ): ParentPrChecksProjection {
@@ -51,9 +49,10 @@ export function buildParentPrChecksProjection(
   })).filter((group) => group.rows.length > 0)
   return { rows, groups, summary: summarizeParentPrChecksRows(rows) }
 }
-
 export function buildParentPrChecksRows(
-  args: ParentPrChecksRowSourceArgs & { repoById: ReadonlyMap<string, Repo> }
+  args: ParentPrChecksRowSourceArgs & {
+    repoById: ReadonlyMap<string, Repo>
+  }
 ): ParentPrChecksRow[] {
   return args.worktrees.map((worktree) =>
     buildParentPrChecksRow({
@@ -63,7 +62,6 @@ export function buildParentPrChecksRows(
     })
   )
 }
-
 export function summarizeParentPrChecksRows(
   rows: readonly ParentPrChecksRow[]
 ): ParentPrChecksSummary {
@@ -86,7 +84,6 @@ export function summarizeParentPrChecksRows(
     ).length
   }
 }
-
 export function getParentPrChecksRefreshIdentity(
   worktree: Worktree,
   repo: Repo | null,
@@ -97,26 +94,22 @@ export function getParentPrChecksRefreshIdentity(
     worktree.instanceId ?? '',
     repo?.id ?? worktree.repoId,
     branch ?? '',
-    linkedReviewHintKey(getLinkedReviewHints(worktree))
+    linkedReviewHintKey({ linkedGitHubPR: worktree.linkedPR ?? null })
   ].join('::')
 }
-
 function buildParentPrChecksRow(
-  args: ParentPrChecksRowSourceArgs & { worktree: Worktree; repo: Repo | null }
+  args: ParentPrChecksRowSourceArgs & {
+    worktree: Worktree
+    repo: Repo | null
+  }
 ): ParentPrChecksRow {
   const branch = getBranchName(args.worktree)
   const refreshIdentity = getParentPrChecksRefreshIdentity(args.worktree, args.repo, branch)
   const outcome = args.refreshOutcomes?.get(refreshIdentity)
   const reviewSnapshot = getReviewSnapshot(args, branch, outcome)
-  const fallbackDisplay = getWorktreeCardPrDisplay(
-    reviewSnapshot.review,
-    args.worktree.linkedPR,
-    args.worktree.linkedGitLabMR ?? null,
-    args.worktree.linkedBitbucketPR ?? null,
-    args.worktree.linkedAzureDevOpsPR ?? null,
-    args.worktree.linkedGiteaPR ?? null,
-    { suppressedGitHubPR: args.worktree.suppressedGitHubPR ?? null }
-  )
+  const fallbackDisplay = getWorktreeCardPrDisplay(reviewSnapshot.review, args.worktree.linkedPR, {
+    suppressedGitHubPR: args.worktree.suppressedGitHubPR ?? null
+  })
   const review = reviewSnapshot.review
   const status = classifyParentPrChecksRowStatus({
     isUnavailable: !args.repo || isFolderRepo(args.repo) || args.worktree.isBare || !branch,
@@ -127,7 +120,6 @@ function buildParentPrChecksRow(
   })
   const checkDetails = getCheckDetails(args, review, branch)
   const detailNames = getCheckDetailNames(checkDetails, status)
-
   return {
     id: args.worktree.id,
     refreshIdentity,
@@ -150,15 +142,20 @@ function buildParentPrChecksRow(
     detailNames,
     checks: checkDetails,
     isRefreshing: outcome?.kind === 'loading',
-    hasLinkedReview: hasLinkedReview(args.worktree)
+    hasLinkedReview: args.worktree.linkedPR != null
   }
 }
-
 function getReviewSnapshot(
-  args: ParentPrChecksRowSourceArgs & { worktree: Worktree; repo: Repo | null },
+  args: ParentPrChecksRowSourceArgs & {
+    worktree: Worktree
+    repo: Repo | null
+  },
   branch: string | null,
   outcome: ParentPrChecksRefreshOutcome | undefined
-): { review: HostedReviewInfo | null | undefined; hasCacheEntry: boolean } {
+): {
+  review: HostedReviewInfo | null | undefined
+  hasCacheEntry: boolean
+} {
   if (
     outcome?.kind === 'found' &&
     !isStaleMergedGitHubReviewForHead({ data: outcome.review }, args.worktree.head) &&
@@ -199,7 +196,6 @@ function getReviewSnapshot(
     hasCacheEntry: hostedReviewEntry !== undefined
   }
 }
-
 function getReviewLabel(
   review: HostedReviewInfo | null | undefined,
   fallback: ReturnType<typeof getWorktreeCardPrDisplay>
@@ -209,11 +205,12 @@ function getReviewLabel(
   if (provider === undefined || number === undefined) {
     return null
   }
-  return provider === 'gitlab' ? `!${number}` : `#${number}`
+  return `#${number}`
 }
-
 function getCheckDetails(
-  args: ParentPrChecksRowSourceArgs & { repo: Repo | null },
+  args: ParentPrChecksRowSourceArgs & {
+    repo: Repo | null
+  },
   review: HostedReviewInfo | null | undefined,
   branch: string | null
 ): PRCheckDetail[] {
@@ -222,7 +219,6 @@ function getCheckDetails(
   }
   return getGitHubChecksEntry({ ...args, repo: args.repo }, review)?.data ?? []
 }
-
 function getCheckDetailNames(
   checks: readonly PRCheckDetail[],
   status: ParentPrChecksRowStatus
@@ -244,9 +240,10 @@ function getCheckDetailNames(
   ]
   return ordered.slice(0, 2).map((check) => check.name)
 }
-
 function getGitHubChecksEntry(
-  args: ParentPrChecksRowSourceArgs & { repo: Repo },
+  args: ParentPrChecksRowSourceArgs & {
+    repo: Repo
+  },
   review: HostedReviewInfo
 ): ParentPrChecksCacheEntry<PRCheckDetail[]> | undefined {
   const prRepo = review.githubRepository ?? null
@@ -270,9 +267,10 @@ function getGitHubChecksEntry(
   )
   return args.checksCache[withHead] ?? args.checksCache[withoutHead]
 }
-
 function getHostedReviewKey(
-  args: ParentPrChecksRowSourceArgs & { repo: Repo },
+  args: ParentPrChecksRowSourceArgs & {
+    repo: Repo
+  },
   branch: string
 ): string {
   return getHostedReviewCacheKey(
@@ -285,29 +283,7 @@ function getHostedReviewKey(
     true
   )
 }
-
 function getBranchName(worktree: Worktree): string | null {
   const identity = getWorktreeGitIdentityDisplay(worktree)
   return identity?.kind === 'branch' ? identity.branchName : null
-}
-
-function hasLinkedReview(worktree: Worktree): boolean {
-  return Boolean(
-    worktree.linkedPR ??
-    worktree.linkedGitLabMR ??
-    worktree.linkedBitbucketPR ??
-    worktree.linkedAzureDevOpsPR ??
-    worktree.linkedGiteaPR ??
-    null
-  )
-}
-
-function getLinkedReviewHints(worktree: Worktree): Parameters<typeof linkedReviewHintKey>[0] {
-  return {
-    linkedGitHubPR: worktree.linkedPR ?? null,
-    linkedGitLabMR: worktree.linkedGitLabMR ?? null,
-    linkedBitbucketPR: worktree.linkedBitbucketPR ?? null,
-    linkedAzureDevOpsPR: worktree.linkedAzureDevOpsPR ?? null,
-    linkedGiteaPR: worktree.linkedGiteaPR ?? null
-  }
 }

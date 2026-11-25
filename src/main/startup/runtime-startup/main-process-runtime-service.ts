@@ -1,7 +1,4 @@
-import {
-  desktopWorkspaceSleepPlatform,
-  configureDesktopCloudServices
-} from '../../runtime/construction/desktop-workspace-services'
+import { desktopWorkspaceSleepPlatform } from '../../runtime/construction/desktop-workspace-services'
 
 import { wireGitHubIssueLinkTitleFill } from '../../github/workspace-links/github-issue-link-title-wiring'
 import {
@@ -49,8 +46,6 @@ import { startAgentStateRulesLiveUpdates } from '../../runtime/agent-state-rules
 import { recordDurableCrashBreadcrumb } from '../../crash-reporting/breadcrumbs/durable-crash-breadcrumb'
 import { ORCA_LAYOUT_OWNER_IS_MAIN } from '../../../shared/workspace-layout/layout-owner-switch'
 
-import { providePairedDesktopComputerName } from '../../ipc/runtime-environments/connections/paired-desktop-account-declaration'
-
 export type DesktopRuntimeServiceDeps = {
   store: Store
   stats: StatsCollector
@@ -94,8 +89,8 @@ export function initializeMainProcessRuntime(
     // Resolve per call: the RPC server/device registry is constructed later with this runtime.
     getPairedDeviceName: (pairedDeviceId) =>
       core.runtimeRpc?.getDeviceRegistry()?.getDevice(pairedDeviceId)?.name ?? null,
-    getPairedDeviceAccount: (pairedDeviceId, connectionClaim) =>
-      core.runtimeRpc?.pairedDeviceTypist(pairedDeviceId, connectionClaim) ?? null,
+    getPairedDeviceTypist: (pairedDeviceId) =>
+      core.runtimeRpc?.pairedDeviceTypist(pairedDeviceId) ?? null,
     // Provide managed Codex homes here for desktop and headless session discovery; core IPC registration is window-only.
     getAdditionalAiVaultCodexHomePaths: () =>
       core.codexRuntimeHome?.getHostCodexHomePathsForSessionDiscovery() ?? [],
@@ -137,7 +132,6 @@ export function initializeMainProcessRuntime(
   deps.registerCleanup(disposeIssueLinkTitleFill)
   bindTerminalPaneStatusLifecycle(runtime, store)
   core.runtime = runtime
-  providePairedDesktopComputerName(() => runtime.readMachineName())
   runtime.attachAgentStatusStore(agentHookServer)
   agentHookServer.subscribeEnrichedStatus((enriched) =>
     recordObservedAgentStatusPaneIdentity(observedPaneIdentities, enriched, runtime)
@@ -162,7 +156,7 @@ export function initializeMainProcessRuntime(
 export function configureRuntimeServices(
   core: DesktopCore,
   runtime: OrcaRuntimeService,
-  { store, userDataPath }: Pick<DesktopRuntimeServiceDeps, 'store' | 'userDataPath'>
+  { store }: Pick<DesktopRuntimeServiceDeps, 'store' | 'userDataPath'>
 ): void {
   const claudeAccounts = core.claudeAccounts
   const codexAccounts = core.codexAccounts
@@ -170,7 +164,6 @@ export function configureRuntimeServices(
   if (!claudeAccounts || !codexAccounts || !rateLimits) {
     throw new Error('Account services must be initialized before runtime wiring')
   }
-  configureDesktopCloudServices(runtime, () => store.getSettings(), userDataPath)
 
   runtime.setAccountServices({ claudeAccounts, codexAccounts, rateLimits })
   installWslOrcadAccountShim(store)

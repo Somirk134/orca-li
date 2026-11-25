@@ -133,10 +133,6 @@ function ActivityThreadHoverCardContent({
     isFolder: review.isFolder,
     hostedReviewCacheKey: review.hostedReviewCacheKey,
     cachedBranchFallbackGitHubPRNumber: review.cachedBranchFallbackGitHubPRNumber,
-    linkedGitLabMR: review.linkedGitLabMR,
-    linkedBitbucketPR: review.linkedBitbucketPR,
-    linkedAzureDevOpsPR: review.linkedAzureDevOpsPR,
-    linkedGiteaPR: review.linkedGiteaPR,
     branch: review.branch,
     fetchHostedReviewForBranch: foundation.fetchHostedReviewForBranch,
     shouldRefreshHostedReview: false,
@@ -158,7 +154,6 @@ function ActivityThreadHoverCardContent({
     showStatus: true,
     showIssue: true,
     showLinearIssue: true,
-    showJiraIssue: true,
     showPR: true,
     showAutomation: true,
     showCli: true,
@@ -167,12 +162,7 @@ function ActivityThreadHoverCardContent({
     issueDisplay: linked.issueDisplay,
     linearIssue: linked.linearIssue,
     linearIssueDisplay: linked.linearIssueDisplay,
-    jiraIssueDisplay: linked.jiraIssueDisplay,
     prDisplay: review.prDisplay,
-    linkedGitLabMR: review.linkedGitLabMR,
-    linkedBitbucketPR: review.linkedBitbucketPR,
-    linkedAzureDevOpsPR: review.linkedAzureDevOpsPR,
-    linkedGiteaPR: review.linkedGiteaPR,
     newCardStyle: foundation.newCardStyle,
     compactCards: foundation.compactCards,
     cardDetails: foundation.cardDetails,
@@ -233,7 +223,6 @@ function ActivityThreadHoverCardContent({
         <WorktreeCardTaskDetailSection
           issue={secondary.hoverIssue}
           linearIssue={secondary.hoverLinearIssue}
-          jiraIssue={secondary.hoverJiraIssue}
           actions={taskActions}
           onMenuOpenChange={detailsHoverControl.handleIssueMenuOpenChange}
           onOpenLink={onOpenLink}

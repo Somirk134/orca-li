@@ -99,11 +99,6 @@ export type WorktreeCreationRequest = {
   /** Parent picked in the composer's Advanced drawer. Sidebar nesting only, no git effect. */
   parentWorktreeId?: string
   workspaceStatus?: WorkspaceStatus
-  linkedGitLabMR?: number
-  linkedGitLabIssue?: number
-  linkedBitbucketPR?: number | null
-  linkedAzureDevOpsPR?: number | null
-  linkedGiteaPR?: number | null
   // Backend startup payload exists only for self-contained launch; otherwise startupPlan drives it in renderer.
   startup?: WorktreeStartupLaunch
   // Trust-gated repo issue command runs in a split after the first terminal, matching the composer.

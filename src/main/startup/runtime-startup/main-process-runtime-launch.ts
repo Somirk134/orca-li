@@ -30,7 +30,6 @@ import { prepareCodexSessionResumeForLaunch } from '../agent-accounts/codex-sess
 import { startWindowsDesktopBeforeShellPathReady } from '../shell-environment/windows-desktop-shell-path-startup'
 import { repairKnownPoisonedInstallDirBeforeWindow } from '../windows-install-permissions/windows-install-dir-acl-recovery'
 import { installServeQuitHandling } from '../serve-launch/serve-quit-handling'
-import { installCloudSessionShutdownFlush } from '../cloud-startup/cloud-session-shutdown-flush'
 import { registerHeadlessServeSshHandlers } from '../serve-launch/headless-serve-ssh-registration'
 import { recordRuntimeRpcStartFailure } from '../../runtime/rpc/server/runtime-rpc-startup-failure'
 import { showRuntimeRpcStartupFailureDialog } from '../../host/electron-runtime-rpc-startup-failure-dialog'
@@ -257,7 +256,6 @@ export async function initializeMainProcessRuntimeLaunch(
     return
   }
   state.serveOptions = serveOptions
-  installCloudSessionShutdownFlush()
   const runtimeRpc = installRuntimeRpc(runtime, serveOptions)
   const shellPathReady = shellPathHydration.whenReady()
   // Publish the same shell-PATH generation to renderer Git and terminal startup barriers.

@@ -1,4 +1,3 @@
-import type { SkillCloudVersion } from '../../../../../shared/skills/sharing/skill-cloud-contract'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import { groupInstallState, type SkillManagedInstallGroup } from './skill-managed-install-groups'
@@ -76,21 +75,4 @@ export function managedSkillStateNote(state: string, t: Translate = translate): 
   return state === 'missing'
     ? t('auto.components.skills.managedInstall.skillMissing', 'Missing')
     : null
-}
-
-/** Identify opaque versions by date and mark the installed one without repeating its label. */
-export function managedVersionLabel(
-  version: SkillCloudVersion,
-  installedVersionId: string,
-  t: Translate = translate,
-  intlLocale?: string
-): string {
-  const date =
-    formatDate(version.createdAt, intlLocale) ??
-    t('auto.components.skills.SkillRow.updatedUnknown', 'No date')
-  return version.versionId === installedVersionId
-    ? t('auto.components.skills.managedInstall.versionCurrent', '{{date}} (installed)', {
-        date
-      })
-    : date
 }

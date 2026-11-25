@@ -16,11 +16,6 @@ const UpdateCard = lazy(() =>
     default: module.UpdateCard
   }))
 )
-const UnexpectedSignoutCard = lazy(() =>
-  import('../../components/unexpected-signout/UnexpectedSignoutCard').then((module) => ({
-    default: module.UnexpectedSignoutCard
-  }))
-)
 
 /** The bottom-right notification stack and every card that shares it. */
 export function AppNotificationCards({
@@ -50,11 +45,6 @@ export function AppNotificationCards({
           </OverlayBoundary>
         </Suspense>
       ) : null}
-      <Suspense fallback={null}>
-        <OverlayBoundary boundaryId="overlay.unexpected-signout" resetKey={activeView}>
-          <UnexpectedSignoutCard />
-        </OverlayBoundary>
-      </Suspense>
       <OverlayBoundary boundaryId="overlay.workspace-cleanup-run" resetKey={activeView}>
         <WorkspaceCleanupRunCard />
       </OverlayBoundary>

@@ -1,7 +1,6 @@
 import {
   ChevronDown,
   CircleDot,
-  GitMerge,
   GitPullRequestArrow,
   GitPullRequestClosed,
   LoaderCircle,
@@ -19,7 +18,6 @@ import {
   RIGHT_SIDEBAR_PRIMARY_BUTTON_LABEL_CLASS,
   RIGHT_SIDEBAR_SPLIT_ACTION_ROW_CLASS
 } from '../../right-sidebar-primary-action-layout'
-
 export function HostedReviewActionError({
   message
 }: {
@@ -27,11 +25,9 @@ export function HostedReviewActionError({
 }): React.JSX.Element | null {
   return message ? <div className="text-[10px] text-rose-500 break-words">{message}</div> : null
 }
-
 export function DraftReviewActions({
   shortLabel,
   reviewLabel,
-  isGitLab,
   readying,
   stateUpdating,
   actionError,
@@ -40,7 +36,6 @@ export function DraftReviewActions({
 }: {
   shortLabel: string
   reviewLabel: string
-  isGitLab: boolean
   readying: boolean
   stateUpdating: 'open' | 'closed' | null
   actionError: string | null
@@ -49,7 +44,7 @@ export function DraftReviewActions({
 }): React.JSX.Element {
   const t = useTranslate()
   const disabled = readying || stateUpdating !== null
-  const ReadyIcon = isGitLab ? GitMerge : GitPullRequestArrow
+  const ReadyIcon = GitPullRequestArrow
   return (
     <div className="space-y-1.5">
       <div className={RIGHT_SIDEBAR_SPLIT_ACTION_ROW_CLASS}>
@@ -113,7 +108,6 @@ export function DraftReviewActions({
     </div>
   )
 }
-
 export function ClosedReviewActions({
   shortLabel,
   stateUpdating,
@@ -151,7 +145,6 @@ export function ClosedReviewActions({
     </div>
   )
 }
-
 export function MergedReviewActions({
   isMainWorktree,
   isDeletingWorktree,

@@ -1,5 +1,5 @@
 import React, { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { BookOpen, CalendarClock, CircleHelp, Files, Layers, List, Settings } from 'lucide-react'
+import { BookOpen, CalendarClock, CircleHelp, Layers, List, Settings } from 'lucide-react'
 import { useAppStore } from '@/store/index'
 import { useTranslate } from '@/i18n/use-translate'
 import { SettingsTooltipLabel } from '@/components/sidebar/chrome/SidebarSettingsHelpMenu'
@@ -176,8 +176,6 @@ export function AppRail({
         return t('auto.components.sidebar.SidebarNav.fee535205b', 'Tasks')
       case 'automations':
         return t('auto.components.sidebar.SidebarNav.f323383e9a', 'Automations')
-      case 'artifacts':
-        return t('auto.components.sidebar.SidebarNav.artifacts', 'Artifacts')
       case 'skills':
         return t('auto.components.sidebar.SidebarNav.skills', 'Skills')
     }
@@ -192,8 +190,6 @@ export function AppRail({
         return <List size={size} strokeWidth={strokeWidth} aria-hidden />
       case 'automations':
         return <CalendarClock size={size} strokeWidth={strokeWidth} aria-hidden />
-      case 'artifacts':
-        return <Files size={size} strokeWidth={strokeWidth} aria-hidden />
       case 'skills':
         return <BookOpen size={size} strokeWidth={strokeWidth} aria-hidden />
     }

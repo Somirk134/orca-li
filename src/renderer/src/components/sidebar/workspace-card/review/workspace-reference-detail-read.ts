@@ -21,11 +21,7 @@ import {
 type Entry<T> = { data: T | null; fetchedAt: number; stale?: boolean }
 const reads = new PrioritySemaphore(3)
 
-type ReferenceCache =
-  | 'hostedReviewCache'
-  | 'linearIssueCache'
-  | 'jiraIssueSummaryCache'
-  | 'issueCache'
+type ReferenceCache = 'hostedReviewCache' | 'linearIssueCache' | 'issueCache'
 
 // Keep long-lived readers out of the read closures' store-snapshot scope.
 function cacheEntryReader<K extends ReferenceCache>(cache: K, key: string) {
@@ -66,11 +62,7 @@ export function getWorkspaceReferenceLookup(request: WorkspaceReferenceRequest, 
           repoOwnerExecutionHostId: getRepoExecutionHostId(repo),
           admissionTier: request.admissionTier ?? 'interactive',
           background: request.background,
-          linkedGitHubPR: item.provider === 'github' ? item.number : null,
-          linkedGitLabMR: item.provider === 'gitlab' ? item.number : null,
-          linkedBitbucketPR: item.provider === 'bitbucket' ? item.number : null,
-          linkedAzureDevOpsPR: item.provider === 'azure-devops' ? item.number : null,
-          linkedGiteaPR: item.provider === 'gitea' ? item.number : null
+          linkedGitHubPR: item.number
         }),
       (review) =>
         matchWorkspaceReferenceReview(item, review)
@@ -82,7 +74,7 @@ export function getWorkspaceReferenceLookup(request: WorkspaceReferenceRequest, 
     return null
   }
   const scope = getTaskSourceCacheScope(sourceContext)
-  const identifier = item.identifier ?? item.linearIdentifier ?? item.jiraIdentifier
+  const identifier = item.identifier ?? item.linearIdentifier
   if (item.provider === 'linear' && identifier && sourceContext.provider === 'linear') {
     const workspaceId = getWorkspaceReferenceLinearWorkspaceId(
       item.linearWorkspaceId,
@@ -113,37 +105,6 @@ export function getWorkspaceReferenceLookup(request: WorkspaceReferenceRequest, 
               url: issue.url,
               stateName: issue.state.name,
               stateType: issue.state.type
-            }
-          : null
-    )
-  }
-  if (item.provider === 'jira' && identifier && sourceContext.provider === 'jira') {
-    const identity = sourceContext.providerIdentity
-    const siteId = identity?.provider === 'jira' ? identity.siteId : null
-    if (!siteId) {
-      return null
-    }
-    const cacheKey = `${scope}::${siteId}::${identifier.toUpperCase()}`
-    return lookup(
-      state,
-      cacheEntryReader('jiraIssueSummaryCache', cacheKey),
-      () => state.lookupJiraIssueSummary(sourceContext, identifier, siteId),
-      (issue) =>
-        issue.key.toLowerCase() === identifier.toLowerCase() &&
-        issue.siteId === siteId &&
-        matchesWorkspaceReferenceUrl(item, issue.url)
-          ? {
-              title: issue.title,
-              url: issue.url,
-              stateName: issue.status.name,
-              stateType:
-                issue.status.categoryKey === 'done'
-                  ? 'completed'
-                  : issue.status.categoryKey === 'indeterminate'
-                    ? 'started'
-                    : issue.status.categoryKey === 'new'
-                      ? 'unstarted'
-                      : undefined
             }
           : null
     )

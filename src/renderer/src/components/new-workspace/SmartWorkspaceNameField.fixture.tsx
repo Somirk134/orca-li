@@ -6,12 +6,6 @@ import { getLocalPreflightContext } from '@/runtime/hosts/preflight/local-prefli
 import { localPreflightContextKey } from '@/runtime/hosts/preflight/local-preflight-context-key'
 import { useAppStore } from '@/store'
 import { defineFixture } from '../../component-fixtures/component-fixture'
-import { buildTaskSourceContextFromRepo } from '../../../../shared/work-items/task-source-context'
-import type {
-  JiraConnectionStatus,
-  JiraIssue,
-  JiraProject
-} from '../../../../shared/jira/jira-types'
 import type { LinearIssue } from '../../../../shared/linear/issue-types'
 import type { LinearConnectionStatus } from '../../../../shared/linear/workspace-types'
 import type { Repo } from '../../../../shared/repository/repo-types'
@@ -25,12 +19,6 @@ const repo: Repo = {
   badgeColor: '#64748b',
   addedAt: 0
 }
-
-const jiraSourceContext = buildTaskSourceContextFromRepo({
-  provider: 'jira',
-  projectId: repo.id,
-  repo
-})
 
 const linearStatusFixture: LinearConnectionStatus = {
   connected: true,
@@ -102,82 +90,6 @@ const linearIssuesFixture: LinearIssue[] = [
   )
 ]
 
-const jiraProjectsFixture: JiraProject[] = [
-  {
-    id: '100',
-    key: 'ORCA',
-    name: 'Orca Desktop',
-    siteId: 'site-1',
-    siteName: 'stably.atlassian.net'
-  },
-  {
-    id: '101',
-    key: 'INFRA',
-    name: 'Runtime Infra',
-    siteId: 'site-1',
-    siteName: 'stably.atlassian.net'
-  }
-]
-
-const jiraStatusFixture: JiraConnectionStatus = {
-  connected: true,
-  viewer: null,
-  selectedSiteId: 'site-1',
-  activeSiteId: 'site-1',
-  sites: [
-    {
-      id: 'site-1',
-      siteUrl: 'https://stably.atlassian.net',
-      email: 'dev@stably.ai',
-      displayName: 'stably.atlassian.net',
-      accountId: 'acc-1'
-    }
-  ]
-}
-
-function makeJiraIssue(id: string, key: string, title: string, project: JiraProject): JiraIssue {
-  return {
-    id,
-    key,
-    siteId: 'site-1',
-    siteName: 'stably.atlassian.net',
-    title,
-    url: `https://stably.atlassian.net/browse/${key}`,
-    project,
-    issueType: { id: '1', name: 'Task' },
-    status: {
-      id: '1',
-      name: 'In Progress',
-      categoryKey: 'indeterminate',
-      categoryName: 'In Progress'
-    },
-    labels: [],
-    updatedAt: '2026-11-12T00:00:00.000Z',
-    createdAt: '2026-11-11T00:00:00.000Z'
-  }
-}
-
-const jiraIssuesFixture: JiraIssue[] = [
-  makeJiraIssue(
-    'jira-1',
-    'ORCA-412',
-    'Align scope pickers inside workspace source results popover',
-    jiraProjectsFixture[0]
-  ),
-  makeJiraIssue(
-    'jira-2',
-    'ORCA-389',
-    'Keep composer search input stationary across provider tabs',
-    jiraProjectsFixture[0]
-  ),
-  makeJiraIssue(
-    'jira-3',
-    'INFRA-104',
-    'Preserve remote SSH runtime capabilities across daemon upgrades',
-    jiraProjectsFixture[1]
-  )
-]
-
 function seedSourceProviders(): void {
   window.api = {
     ...window.api,
@@ -194,12 +106,6 @@ function seedSourceProviders(): void {
         payload.workspaceId && payload.workspaceId !== 'all'
           ? linearIssuesFixture.filter((issue) => issue.workspaceId === payload.workspaceId)
           : linearIssuesFixture
-    },
-    jira: {
-      ...window.api.jira,
-      status: async () => jiraStatusFixture,
-      listProjects: async () => jiraProjectsFixture,
-      searchIssues: async () => jiraIssuesFixture
     }
   }
 
@@ -213,17 +119,14 @@ function seedSourceProviders(): void {
     checkLinearConnection: async () => {},
     preflightStatus: {
       git: { installed: true },
-      gh: { installed: true, authenticated: true },
-      glab: { installed: true, authenticated: true }
+      gh: { installed: true, authenticated: true }
     },
     preflightStatusChecked: true,
     preflightStatusContextKey: localPreflightContextKey(getLocalPreflightContext(currentState)),
     refreshPreflightStatus: async () => {},
     fetchWorkItems: async () => {},
     fetchWorkItemsAcrossRepos: async () => {},
-    getCachedWorkItems: () => [],
-    readJiraStatus: async () => jiraStatusFixture,
-    searchJiraIssues: async () => jiraIssuesFixture
+    getCachedWorkItems: () => []
   })
 }
 
@@ -245,7 +148,6 @@ function ComposerSurfacePreview({ initialQuery = '' }: { initialQuery?: string }
           value={value}
           onValueChange={setValue}
           onGitHubItemSelect={() => {}}
-          onGitLabItemSelect={() => {}}
           onBranchSelect={() => {}}
           onLinearIssueSelect={(issue) =>
             setSelectedSource({
@@ -254,16 +156,8 @@ function ComposerSurfacePreview({ initialQuery = '' }: { initialQuery?: string }
               url: issue.url
             })
           }
-          onJiraIssueSelect={(issue) =>
-            setSelectedSource({
-              kind: 'jira',
-              label: `${issue.key} ${issue.title}`,
-              url: issue.url
-            })
-          }
           selectedSource={selectedSource}
           onClearSelectedSource={() => setSelectedSource(null)}
-          jiraSourceContext={jiraSourceContext}
           branchesEnabled
         />
       </div>
@@ -318,13 +212,6 @@ function openScopeDropdown(ariaLabel: string): void {
   pressControl(trigger)
 }
 
-export const gitlab = defineFixture({
-  width: 480,
-  setup: seedSourceProviders,
-  render: () => <ComposerSurfacePreview />,
-  interact: (frame) => selectMode(frame, 'gitlab')
-})
-
 export const linear = defineFixture({
   width: 480,
   setup: seedSourceProviders,
@@ -367,27 +254,6 @@ export const linearFilteredWorkspace = defineFixture({
     }
     if (document.activeElement?.getAttribute('data-workspace-name-input') !== 'true') {
       throw new Error('Focus did not return to workspace search input after workspace selection')
-    }
-  }
-})
-
-export const jira = defineFixture({
-  width: 480,
-  setup: seedSourceProviders,
-  render: () => <ComposerSurfacePreview initialQuery="ORCA" />,
-  interact: (frame) => selectMode(frame, 'jira')
-})
-
-export const jiraDropdownOpen = defineFixture({
-  width: 480,
-  setup: seedSourceProviders,
-  render: () => <ComposerSurfacePreview initialQuery="ORCA" />,
-  interact: async (frame) => {
-    await selectMode(frame, 'jira')
-    openScopeDropdown('Jira project')
-    await wait(80)
-    if (!document.querySelector('[data-workspace-source-suggestions="true"]')) {
-      throw new Error('Source suggestions popover closed when opening Jira project dropdown')
     }
   }
 })

@@ -31,7 +31,7 @@ type SkillPhaseStart = {
   phase: SkillOperationPhase
   platform?: 'darwin' | 'linux' | 'win32' | 'other'
   packageKind?: 'single' | 'bundle'
-  transport?: 'download-grant' | 'staged-upload' | 'local-file' | 'runtime-rpc'
+  transport?: 'staged-upload' | 'local-file' | 'runtime-rpc'
   destination?: 'startup' | 'transaction' | 'provider-placement' | 'remote-runtime'
   compressedBytes?: number
   skillCount?: number

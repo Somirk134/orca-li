@@ -18,8 +18,6 @@ type GitHubProviderSelectionInput = Pick<
   | 'setBranchNameOverridePreservesNameEdits'
   | 'setCompareBaseRef'
   | 'setForkPushWarning'
-  | 'setLinkedGitLabIssue'
-  | 'setLinkedGitLabMR'
   | 'setLinkedIssue'
   | 'setLinkedPR'
   | 'setLinkedTaskSourceContext'
@@ -66,8 +64,6 @@ export function useGitHubProviderSelection(input: GitHubProviderSelectionInput) 
     setBranchNameOverridePreservesNameEdits,
     setCompareBaseRef,
     setForkPushWarning,
-    setLinkedGitLabIssue,
-    setLinkedGitLabMR,
     setLinkedIssue,
     setLinkedPR,
     setLinkedTaskSourceContext,
@@ -91,8 +87,6 @@ export function useGitHubProviderSelection(input: GitHubProviderSelectionInput) 
         const linkedItem = toGitHubLinkedWorkItem(normalizedItem)
         setLinkedIssue(identity.type === 'issue' ? String(identity.number) : '')
         setLinkedPR(identity.type === 'pr' ? identity.number : null)
-        setLinkedGitLabIssue(null)
-        setLinkedGitLabMR(null)
         setLinkedWorkItem(linkedItem)
         setLinkedTaskSourceContext(selectedRepoGitHubSourceContext)
         const nextName = getLinkedItemDisplayName(linkedItem)
@@ -192,8 +186,6 @@ export function useGitHubProviderSelection(input: GitHubProviderSelectionInput) 
       setBranchNameOverridePreservesNameEdits,
       setCompareBaseRef,
       setForkPushWarning,
-      setLinkedGitLabIssue,
-      setLinkedGitLabMR,
       setLinkedIssue,
       setLinkedPR,
       setLinkedTaskSourceContext,

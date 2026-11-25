@@ -13,7 +13,6 @@ import type { SourceControlWorktreeContext } from '../listing/use-worktree-conte
 import type { SourceControlCreatePrIntentTarget } from './use-create-pr-intent-target'
 import type { SourceControlHostedReviewState } from './use-hosted-review-state'
 import type { SourceControlLinkedReviews } from './use-linked-reviews'
-
 /** Pin between-step probes to the run’s worktree/host so navigation cannot retarget them. */
 export function useSourceControlCreatePrIntentProbes({
   activeRepo,
@@ -22,11 +21,7 @@ export function useSourceControlCreatePrIntentProbes({
   getCreatePrIntentOperationTarget,
   getHostedReviewCreationEligibility,
   isFolder,
-  linkedAzureDevOpsPR,
-  linkedBitbucketPR,
   linkedGitHubPR,
-  linkedGitLabMR,
-  linkedGiteaPR,
   setGitBranchCompareResult,
   setGitStatus,
   setHostedReviewCreationState,
@@ -39,11 +34,7 @@ export function useSourceControlCreatePrIntentProbes({
   getCreatePrIntentOperationTarget: SourceControlCreatePrIntentTarget['getCreatePrIntentOperationTarget']
   getHostedReviewCreationEligibility: SourceControlStoreActions['getHostedReviewCreationEligibility']
   isFolder: boolean
-  linkedAzureDevOpsPR: SourceControlLinkedReviews['linkedAzureDevOpsPR']
-  linkedBitbucketPR: SourceControlLinkedReviews['linkedBitbucketPR']
   linkedGitHubPR: SourceControlLinkedReviews['linkedGitHubPR']
-  linkedGitLabMR: SourceControlLinkedReviews['linkedGitLabMR']
-  linkedGiteaPR: SourceControlLinkedReviews['linkedGiteaPR']
   setGitBranchCompareResult: SourceControlStoreActions['setGitBranchCompareResult']
   setGitStatus: SourceControlStoreActions['setGitStatus']
   setHostedReviewCreationState: SourceControlHostedReviewState['setHostedReviewCreationState']
@@ -68,7 +59,6 @@ export function useSourceControlCreatePrIntentProbes({
     },
     [beginGitBranchCompareRequest, getCreatePrIntentOperationTarget, setGitBranchCompareResult]
   )
-
   const readHostedReviewCreationEligibilityForIntent = useCallback(
     async ({
       token,
@@ -98,10 +88,6 @@ export function useSourceControlCreatePrIntentProbes({
           behind: upstreamStatus?.behind,
           linkedGitHubPR,
           fallbackGitHubPR: fallbackGitHubPRNumber,
-          linkedGitLabMR,
-          linkedBitbucketPR,
-          linkedAzureDevOpsPR,
-          linkedGiteaPR,
           // Read after the run's git refresh so a merged review from before the new commits cannot block.
           currentHeadOid:
             findWorktreeById(
@@ -138,15 +124,10 @@ export function useSourceControlCreatePrIntentProbes({
       activeRepo,
       fallbackGitHubPRNumber,
       getHostedReviewCreationEligibility,
-      linkedAzureDevOpsPR,
-      linkedBitbucketPR,
-      linkedGiteaPR,
       linkedGitHubPR,
-      linkedGitLabMR,
       setHostedReviewCreationState
     ]
   )
-
   const refreshGitStatusForCreatePrIntent = useCallback(
     async (token: CreatePrIntentRunToken) => {
       if (isFolder) {
@@ -176,14 +157,12 @@ export function useSourceControlCreatePrIntentProbes({
       updateWorktreeGitIdentity
     ]
   )
-
   return {
     readHostedReviewCreationEligibilityForIntent,
     refreshBranchCompareForCreatePrIntent,
     refreshGitStatusForCreatePrIntent
   }
 }
-
 export type SourceControlCreatePrIntentProbes = ReturnType<
   typeof useSourceControlCreatePrIntentProbes
 >

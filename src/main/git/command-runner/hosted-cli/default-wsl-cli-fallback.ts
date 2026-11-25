@@ -11,12 +11,12 @@ import {
 } from '../host-routing/wsl-command-resolution'
 
 /**
- * The default distro's gh/glab for a cwd-less call whose host CLI is missing. Background work must
+ * The default distro's gh for a cwd-less call whose host CLI is missing. Background work must
  * not boot a stopped distro (E9), so a stopped or unverifiable one refuses with its own error rather
  * than "not installed"; inside a user act for that distro it may still start it.
  */
 export async function resolveDefaultWslCliFallback(
-  command: 'gh' | 'glab',
+  command: 'gh',
   args: string[]
 ): Promise<ResolvedCommand | null> {
   const resolved = resolveDefaultWslCli(command, args)
@@ -34,7 +34,7 @@ export async function resolveDefaultWslCliFallback(
 
 /**
  * Runs a user's click (star, auth diagnosis, a project-board action) as a user act on the distro a
- * cwd-less gh/glab call would fall back to, so it may start that distro when it is stopped.
+ * cwd-less gh call would fall back to, so it may start that distro when it is stopped.
  */
 export function runAsDefaultWslCliUserAct<T>(act: () => Promise<T>): Promise<T> {
   return runAsWslUserAct(process.platform === 'win32' ? defaultWslCliDistro() : null, act)

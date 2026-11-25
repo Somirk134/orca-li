@@ -28,19 +28,12 @@ export type WorktreeCardLinearIssueDisplay = {
   labels?: string[]
 }
 
-export type WorktreeCardJiraIssueDisplay = {
-  identifier: string
-  title: string
-  url: string
-}
-
 export type WorktreeCardMetaBadgesProps = {
   referenceItems?: readonly WorkspaceAttachment[]
   referenceDetails?: WorkspaceReferenceDetailsMap
   linkedItemCount?: number
   issue: WorktreeCardIssueDisplay | null
   linearIssue: WorktreeCardLinearIssueDisplay | null
-  jiraIssue?: WorktreeCardJiraIssueDisplay | null
   review: WorktreeCardPrDisplay | null
   comment: string | null
   automationProvenance?: AutomationWorkspaceProvenance | null

@@ -1,6 +1,6 @@
 import type { ClassifiedError } from '../errors/classified-error'
 
-// One English table for GitHub/GitLab operation failures: main builds the wire `error`, the renderer translates by code.
+// Main builds the wire error; the renderer translates by code.
 export const CODE_HOST_FAILURE_COPY = {
   titleRequired: 'Title is required',
   networkError: 'Network error — check your connection.',
@@ -36,25 +36,12 @@ export const CODE_HOST_FAILURE_COPY = {
   'github.rerunTargetNotFound':
     'GitHub resource to rerun was not found — it may have expired or been deleted.',
   'github.rerunRejected': 'Could not rerun checks — {{detail}}',
-  'github.rerunFailed': 'Failed to rerun checks: {{detail}}',
-  'gitlab.projectUnresolved': 'Could not resolve GitLab project for this repository',
-  'gitlab.unexpectedResponse': 'Unexpected response from GitLab',
-  'gitlab.commentBodyRequired': 'Comment body is required',
-  'gitlab.discussionIdRequired': 'Discussion id is required',
-  'gitlab.readyTitleConflict': 'Cannot update the title while marking a merge request ready',
-  'gitlab.mergeRequestTitleUnreadable': 'Could not read the current merge request title',
-  'gitlab.rateLimited': 'GitLab rate limit hit. Try again in a few minutes.',
-  'gitlab.issuePermissionDenied':
-    "You don't have permission to edit this issue. Check your GitLab token scopes.",
-  'gitlab.jobLogPermissionDenied':
-    "You don't have permission to read this job's log. Check your GitLab token scopes.",
-  'gitlab.jobProjectNotFound': "Could not find this job's GitLab project.",
-  'gitlab.jobLogFailed': 'Failed to load the job log: {{detail}}'
+  'github.rerunFailed': 'Failed to rerun checks: {{detail}}'
 } as const
 
 export type CodeHostFailureCode = keyof typeof CODE_HOST_FAILURE_COPY
 
-/** Wire shape: `error` stays English for older clients; `errorDetail` is verbatim gh/glab text. */
+/** Wire shape: `error` stays English for older clients; `errorDetail` is verbatim gh text. */
 export type CodeHostFailure = {
   ok: false
   error: string
@@ -88,7 +75,7 @@ export function classifiedCodeHostError(
   }
 }
 
-/** Carries a classified gh/glab failure onto an `{ ok: false }` result. */
+/** Carries a classified gh failure onto an `{ ok: false }` result. */
 export function classifiedFailure(classified: ClassifiedError): CodeHostFailure {
   return {
     ok: false,

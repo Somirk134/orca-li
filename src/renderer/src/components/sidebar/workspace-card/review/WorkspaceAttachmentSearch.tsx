@@ -54,9 +54,7 @@ export function WorkspaceAttachmentSearch({
   const contexts = useMemo(
     () => ({
       github: getWorkspaceAttachmentSourceContext('github', props.repo, props.workspace),
-      gitlab: getWorkspaceAttachmentSourceContext('gitlab', props.repo, props.workspace),
-      linear: getWorkspaceAttachmentSourceContext('linear', props.repo, props.workspace),
-      jira: getWorkspaceAttachmentSourceContext('jira', props.repo, props.workspace)
+      linear: getWorkspaceAttachmentSourceContext('linear', props.repo, props.workspace)
     }),
     [props.repo, props.workspace]
   )
@@ -73,10 +71,6 @@ export function WorkspaceAttachmentSearch({
     (mode: SmartNameMode): void => {
       if (mode === 'linear') {
         onKindChange('linear-issue')
-      } else if (mode === 'jira') {
-        onKindChange('jira-issue')
-      } else if (mode === 'gitlab') {
-        onKindChange(kind === 'gitlab-issue' ? 'gitlab-issue' : 'gitlab-mr')
       } else if (mode === 'github' && kind !== 'github-pr' && kind !== 'github-issue') {
         onKindChange('github-issue')
       }
@@ -92,9 +86,7 @@ export function WorkspaceAttachmentSearch({
     repoBackedSourcesDisabled: !props.repo,
     crossRepoSwitchTarget: 'task-source',
     githubSourceContext: contexts.github,
-    linearSourceContext: contexts.linear,
-    gitlabSourceContext: contexts.gitlab,
-    jiraSourceContext: contexts.jira
+    linearSourceContext: contexts.linear
   })
   const toAttachment = controller.resolveRow
   const linked = (row: RowEntry): boolean => {
@@ -103,10 +95,6 @@ export function WorkspaceAttachmentSearch({
   }
   const selectRow = (row: RowEntry): void => {
     if (controller.isQueryStale) {
-      return
-    }
-    if (row.kind === 'jira-account') {
-      controller.selectJiraAccount(row.site.id)
       return
     }
     const item = toAttachment(row)
@@ -131,8 +119,7 @@ export function WorkspaceAttachmentSearch({
   const directValue = direct ? `attachment-direct:${getWorkspaceAttachmentKey(direct)}` : ''
   const ambiguousNumber = /^#?\d+$/.test(query.trim())
   const taskUrlProvider =
-    /^https?:\/\//i.test(query.trim()) &&
-    (parsedDirect?.provider === 'linear' || parsedDirect?.provider === 'jira')
+    /^https?:\/\//i.test(query.trim()) && parsedDirect?.provider === 'linear'
       ? parsedDirect.provider
       : null
   const directEnabled = Boolean(
@@ -142,8 +129,6 @@ export function WorkspaceAttachmentSearch({
     !scopeError &&
     !controller.blockingTaskUrlResolution &&
     (!taskUrlProvider || resolvedDirectRow) &&
-    (taskUrlProvider !== 'jira' ||
-      (!controller.jiraSource.loading && !controller.jiraSource.errorKind)) &&
     !controller.unresolvedLinearUrlIntent &&
     (!ambiguousNumber || (!controller.isQueryStale && !controller.loading))
   )
@@ -260,10 +245,7 @@ export function WorkspaceAttachmentSearch({
         <div className="mt-2 flex max-h-60 min-h-0 shrink flex-col overflow-hidden">
           <SmartWorkspaceSourceResultList
             focusBehavior="page"
-            // Jira URL status owns its message; a Linear read of that URL cannot diagnose it.
-            model={
-              taskUrlProvider === 'jira' ? { ...controller, linearReadError: null } : controller
-            }
+            model={controller}
             onSelect={selectRow}
             isLinked={linked}
             isRowDisabled={() => props.disabled || controller.isQueryStale}

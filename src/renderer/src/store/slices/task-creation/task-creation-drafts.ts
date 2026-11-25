@@ -1,10 +1,9 @@
 import type { StateCreator } from 'zustand'
 import type { AppState } from '../../types'
 
-/** Session-only text drafts for Linear/Jira creation dialogs; picker selections stay fresh. */
+/** Session-only text drafts for Linear creation dialogs; picker selections stay fresh. */
 export type NewLinearIssueDraft = { title: string; body: string }
 export type NewLinearProjectDraft = { name: string; description: string; content: string }
-export type NewJiraIssueDraft = { title: string; body: string }
 
 /** Empty forms do not replace a later open with a meaningless draft. */
 export function isTaskCreationDraftContentful(fields: Record<string, string>): boolean {
@@ -18,9 +17,6 @@ export type TaskCreationDraftsSlice = {
   newLinearProjectDraft: NewLinearProjectDraft | null
   setNewLinearProjectDraft: (draft: NewLinearProjectDraft) => void
   clearNewLinearProjectDraft: () => void
-  newJiraIssueDraft: NewJiraIssueDraft | null
-  setNewJiraIssueDraft: (draft: NewJiraIssueDraft) => void
-  clearNewJiraIssueDraft: () => void
 }
 
 export const createTaskCreationDraftsSlice: StateCreator<
@@ -34,8 +30,5 @@ export const createTaskCreationDraftsSlice: StateCreator<
   clearNewLinearIssueDraft: () => set({ newLinearIssueDraft: null }),
   newLinearProjectDraft: null,
   setNewLinearProjectDraft: (draft) => set({ newLinearProjectDraft: draft }),
-  clearNewLinearProjectDraft: () => set({ newLinearProjectDraft: null }),
-  newJiraIssueDraft: null,
-  setNewJiraIssueDraft: (draft) => set({ newJiraIssueDraft: draft }),
-  clearNewJiraIssueDraft: () => set({ newJiraIssueDraft: null })
+  clearNewLinearProjectDraft: () => set({ newLinearProjectDraft: null })
 })

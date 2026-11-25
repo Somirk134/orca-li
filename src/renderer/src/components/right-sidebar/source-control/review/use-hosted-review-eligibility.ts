@@ -9,7 +9,6 @@ import type { SourceControlWorktreeContext } from '../listing/use-worktree-conte
 import type { SourceControlHostedReviewState } from './use-hosted-review-state'
 import type { SourceControlLinkedReviews } from './use-linked-reviews'
 import type { SourceControlHostedReviewProviderHint } from './use-hosted-review-provider-hint'
-
 export function useSourceControlHostedReviewEligibility({
   activeRepoConnectionId,
   activeRepoExecutionHostId,
@@ -26,11 +25,7 @@ export function useSourceControlHostedReviewEligibility({
   isCreatePrIntentInFlight,
   isCreatingPr,
   isFolder,
-  linkedAzureDevOpsPR,
-  linkedBitbucketPR,
   linkedGitHubPR,
-  linkedGitLabMR,
-  linkedGiteaPR,
   prGenerating,
   provisionalHostedReviewProvider,
   remoteStatus,
@@ -54,11 +49,7 @@ export function useSourceControlHostedReviewEligibility({
   isCreatePrIntentInFlight: boolean
   isCreatingPr: boolean
   isFolder: boolean
-  linkedAzureDevOpsPR: SourceControlLinkedReviews['linkedAzureDevOpsPR']
-  linkedBitbucketPR: SourceControlLinkedReviews['linkedBitbucketPR']
   linkedGitHubPR: SourceControlLinkedReviews['linkedGitHubPR']
-  linkedGitLabMR: SourceControlLinkedReviews['linkedGitLabMR']
-  linkedGiteaPR: SourceControlLinkedReviews['linkedGiteaPR']
   prGenerating: boolean
   provisionalHostedReviewProvider: SourceControlHostedReviewProviderHint['provisionalHostedReviewProvider']
   remoteStatus: SourceControlWorktreeContext['remoteStatus']
@@ -82,7 +73,6 @@ export function useSourceControlHostedReviewEligibility({
     resolveProviderRef.current = resolveProvider
     currentHeadOidRef.current = currentHeadOid
   })
-
   useEffect(() => {
     if (
       !isBranchVisible ||
@@ -122,10 +112,6 @@ export function useSourceControlHostedReviewEligibility({
       behind: remoteStatus?.behind,
       linkedGitHubPR,
       fallbackGitHubPR: fallbackGitHubPRNumber,
-      linkedGitLabMR,
-      linkedBitbucketPR,
-      linkedAzureDevOpsPR,
-      linkedGiteaPR,
       currentHeadOid: currentHeadOidRef.current
     })
       .then((result) => {
@@ -195,10 +181,6 @@ export function useSourceControlHostedReviewEligibility({
     isFolder,
     linkedGitHubPR,
     fallbackGitHubPRNumber,
-    linkedGitLabMR,
-    linkedBitbucketPR,
-    linkedAzureDevOpsPR,
-    linkedGiteaPR,
     prGenerating,
     remoteStatus?.ahead,
     remoteStatus?.behind,

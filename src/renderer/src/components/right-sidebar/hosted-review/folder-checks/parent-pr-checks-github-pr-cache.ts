@@ -14,7 +14,6 @@ import {
   getLegacyGitHubPRCacheKey
 } from '../../../../../../shared/github/cache/github-cache-key'
 import type { ParentPrChecksCacheEntry } from './parent-pr-checks-row-types'
-
 export function canUseParentPrChecksGitHubPRCacheEntry(
   worktree: Worktree,
   prEntry: ParentPrChecksCacheEntry<PRInfo> | undefined,
@@ -51,7 +50,6 @@ export function canUseParentPrChecksGitHubPRCacheEntry(
   }
   return true
 }
-
 export function getParentPrChecksGitHubPRCacheEntry({
   prCache,
   repo,
@@ -87,7 +85,6 @@ export function getParentPrChecksGitHubPRCacheEntry({
     (legacyPathKey ? prCache[legacyPathKey] : undefined)
   )
 }
-
 function hasNonGitHubLinkedReview(worktree: Worktree): boolean {
   return (
     worktree.linkedGitLabMR != null ||

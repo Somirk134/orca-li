@@ -1,3 +1,4 @@
+import { isSupportedWorkspaceAttachment } from '../metadata/worktree-attachment-editing'
 import { getWorkspaceAttachments } from '../../../../../../shared/workspace-attachments/workspace-attachments'
 import type { WorktreeCardProperty } from '../../../../../../shared/ui-chrome/ui-chrome-types'
 import type {
@@ -22,7 +23,6 @@ function showOptions(cardProps: readonly WorktreeCardProperty[]): WorkspaceCardS
     branch: has('branch'),
     issue: has('issue'),
     linearIssue: has('linear-issue'),
-    jiraIssue: has('jira-issue'),
     pr: has('pr'),
     automation: has('automation'),
     cli: has('cli'),
@@ -94,10 +94,9 @@ export function buildWorkspaceCardFacts(card: WorktreeCardController): Workspace
       pending: card.reviewChecks.pending
     },
     links: {
-      count: getWorkspaceAttachments(worktree).length,
+      count: getWorkspaceAttachments(worktree).filter(isSupportedWorkspaceAttachment).length,
       issue: Boolean(card.hoverIssue),
-      linearIssue: Boolean(card.hoverLinearIssue),
-      jiraIssue: Boolean(card.hoverJiraIssue)
+      linearIssue: Boolean(card.hoverLinearIssue)
     },
     provenance: {
       automation: Boolean(worktree.automationProvenance),

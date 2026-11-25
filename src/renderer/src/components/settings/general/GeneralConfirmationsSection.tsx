@@ -50,12 +50,6 @@ export function GeneralConfirmationsSection({
       ...entries.chat,
       checked: !settings.skipDeleteChatConfirm,
       onChange: () => updateSettings({ skipDeleteChatConfirm: !settings.skipDeleteChatConfirm })
-    },
-    {
-      ...entries.artifact,
-      checked: !settings.skipDeleteArtifactConfirm,
-      onChange: () =>
-        updateSettings({ skipDeleteArtifactConfirm: !settings.skipDeleteArtifactConfirm })
     }
   ].filter((row) => matchesSettingsSearch(query, row))
   if (rows.length === 0) {

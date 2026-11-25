@@ -18,9 +18,6 @@ import {
   getSourceOptions,
   getGitHubModeButtons,
   getLinearModeOptions,
-  getJiraPresets,
-  getGitLabIssueFilters,
-  getGitLabMRFilters,
   getLinearViewOptions,
   getLinearGroupOptions,
   getLinearOrderOptions,
@@ -36,9 +33,7 @@ export function useTaskPageRepoSelection(model: TaskPageStoreBindingsModel) {
     repos,
     updateSettings,
     linearStatus,
-    preflightStatus,
-    jiraStatus,
-    preflightStatusCurrent,
+
     linearConnected
   } = model
   const eligibleRepos = useMemo(() => getTaskEligibleRepos(repos), [repos])
@@ -98,7 +93,6 @@ export function useTaskPageRepoSelection(model: TaskPageStoreBindingsModel) {
     [eligibleRepos, repoSelection]
   )
 
-  // Reuse this provider-independent key while GitLab supplies no projectRef; adding one requires GitLab provider identity in the key.
   const selectedReposKey = useMemo(
     () => buildSelectedReposKey(selectedRepos, (r) => getTaskPageRepoSourceContext(r, 'github')),
     [selectedRepos]
@@ -115,13 +109,7 @@ export function useTaskPageRepoSelection(model: TaskPageStoreBindingsModel) {
     selectedLinearWorkspaceId && selectedLinearWorkspaceId !== 'all'
       ? (linearWorkspaces.find((workspace) => workspace.id === selectedLinearWorkspaceId) ?? null)
       : null
-  const jiraSites = useMemo(() => jiraStatus.sites ?? [], [jiraStatus.sites])
-  const selectedJiraSiteId =
-    jiraStatus.selectedSiteId ?? jiraStatus.activeSiteId ?? jiraSites[0]?.id ?? null
-  const selectedJiraSite =
-    selectedJiraSiteId && selectedJiraSiteId !== 'all'
-      ? (jiraSites.find((site) => site.id === selectedJiraSiteId) ?? null)
-      : null
+
   const preferredVisibleTaskProviders = useMemo(
     () => normalizeVisibleTaskProviders(settings?.visibleTaskProviders),
     [settings?.visibleTaskProviders]
@@ -132,25 +120,16 @@ export function useTaskPageRepoSelection(model: TaskPageStoreBindingsModel) {
       restoreAvailableDefaultTaskProvider(
         preferredVisibleTaskProviders,
         {
-          gitlabInstalled: preflightStatusCurrent && preflightStatus?.glab?.installed === true,
           linearConnected: linearConnected === true
         },
         defaultTaskSource
       ),
-    [
-      defaultTaskSource,
-      linearConnected,
-      preferredVisibleTaskProviders,
-      preflightStatusCurrent,
-      preflightStatus?.glab?.installed
-    ]
+    [defaultTaskSource, linearConnected, preferredVisibleTaskProviders]
   )
   const sourceOptions = getSourceOptions()
   const githubModeButtons = getGitHubModeButtons()
   const linearModeOptions = getLinearModeOptions()
-  const jiraPresets = getJiraPresets()
-  const gitLabIssueFilters = getGitLabIssueFilters()
-  const gitLabMRFilters = getGitLabMRFilters()
+
   const linearViewOptions = getLinearViewOptions()
   const linearGroupOptions = getLinearGroupOptions()
   const linearOrderOptions = getLinearOrderOptions()
@@ -200,18 +179,14 @@ export function useTaskPageRepoSelection(model: TaskPageStoreBindingsModel) {
     linearWorkspaces: typeof linearWorkspaces
     selectedLinearWorkspaceId: typeof selectedLinearWorkspaceId
     selectedLinearWorkspace: typeof selectedLinearWorkspace
-    jiraSites: typeof jiraSites
-    selectedJiraSiteId: typeof selectedJiraSiteId
-    selectedJiraSite: typeof selectedJiraSite
+
     preferredVisibleTaskProviders: typeof preferredVisibleTaskProviders
     defaultTaskSource: typeof defaultTaskSource
     visibleTaskProviders: typeof visibleTaskProviders
     sourceOptions: typeof sourceOptions
     githubModeButtons: typeof githubModeButtons
     linearModeOptions: typeof linearModeOptions
-    jiraPresets: typeof jiraPresets
-    gitLabIssueFilters: typeof gitLabIssueFilters
-    gitLabMRFilters: typeof gitLabMRFilters
+
     linearViewOptions: typeof linearViewOptions
     linearGroupOptions: typeof linearGroupOptions
     linearOrderOptions: typeof linearOrderOptions
@@ -232,18 +207,14 @@ export function useTaskPageRepoSelection(model: TaskPageStoreBindingsModel) {
   nextModel.linearWorkspaces = linearWorkspaces
   nextModel.selectedLinearWorkspaceId = selectedLinearWorkspaceId
   nextModel.selectedLinearWorkspace = selectedLinearWorkspace
-  nextModel.jiraSites = jiraSites
-  nextModel.selectedJiraSiteId = selectedJiraSiteId
-  nextModel.selectedJiraSite = selectedJiraSite
+
   nextModel.preferredVisibleTaskProviders = preferredVisibleTaskProviders
   nextModel.defaultTaskSource = defaultTaskSource
   nextModel.visibleTaskProviders = visibleTaskProviders
   nextModel.sourceOptions = sourceOptions
   nextModel.githubModeButtons = githubModeButtons
   nextModel.linearModeOptions = linearModeOptions
-  nextModel.jiraPresets = jiraPresets
-  nextModel.gitLabIssueFilters = gitLabIssueFilters
-  nextModel.gitLabMRFilters = gitLabMRFilters
+
   nextModel.linearViewOptions = linearViewOptions
   nextModel.linearGroupOptions = linearGroupOptions
   nextModel.linearOrderOptions = linearOrderOptions

@@ -22,19 +22,12 @@ function isDesktopOwnedHost(hostId: TaskSourceContext['hostId']): boolean {
 }
 
 function getRepoBackedProviderToolStatus(
-  provider: Extract<TaskProvider, 'github' | 'gitlab'>,
   preflightStatus: PreflightStatus | null
 ): ProviderAvailabilityStatus | null {
   if (!preflightStatus) {
     return null
   }
-  if (provider === 'github') {
-    return preflightStatus.gh
-  }
-  // Older servers can lack GitLab preflight; report a capability gap instead of a fixable missing glab install.
-  return Object.hasOwn(preflightStatus, 'glab')
-    ? (preflightStatus.glab ?? { installed: false, authenticated: false })
-    : 'unsupported'
+  return preflightStatus.gh
 }
 
 function getProviderReason(
@@ -53,7 +46,7 @@ function getProviderReason(
 }
 
 export function getRepoBackedProviderAvailability(args: {
-  provider: Extract<TaskProvider, 'github' | 'gitlab'>
+  provider: Extract<TaskProvider, 'github'>
   contexts: readonly TaskSourceContext[]
   preflightStatus: PreflightStatus | null
   preflightReady: boolean
@@ -69,7 +62,7 @@ export function getRepoBackedProviderAvailability(args: {
     if (!hostPreflight?.checked) {
       return []
     }
-    const status = getRepoBackedProviderToolStatus(args.provider, hostPreflight.status)
+    const status = getRepoBackedProviderToolStatus(hostPreflight.status)
     const reason = status ? getProviderReason(status) : null
     return reason ? [{ hostId: context.hostId, reason }] : []
   })

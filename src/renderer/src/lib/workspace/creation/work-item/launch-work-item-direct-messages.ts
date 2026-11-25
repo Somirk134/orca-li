@@ -8,20 +8,7 @@ import { getAgentLabel } from '../../../agent-catalog/agent-catalog'
 import type { TuiAgent } from '../../../../../../shared/agent-launch/catalog/tui-agent'
 
 import '@/lib/workspace/creation/new-workspace'
-import { isGitLabIssueUrl } from '../../../../../../shared/new-workspace/workspace-source'
 import { translate } from '@/i18n/i18n'
-
-export type DirectLaunchIssueLike = {
-  type: string
-  number?: number | null
-  url?: string
-}
-
-export function gitLabIssueNumber(item: DirectLaunchIssueLike): number | undefined {
-  return item.type === 'issue' && item.number != null && item.url && isGitLabIssueUrl(item.url)
-    ? item.number
-    : undefined
-}
 
 export const resolvePrHeadErrorMessage = (): string =>
   translate(

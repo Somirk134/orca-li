@@ -62,7 +62,6 @@ const WorktreeMetaDialogDraft = React.memo(function WorktreeMetaDialogDraft() {
       : typeof modalData.currentPR === 'number'
         ? modalData.currentPR
         : null
-  const suggestedReviewProvider = modalData.reviewProvider === 'gitlab' ? 'gitlab' : 'github'
   const { worktree, isFolderWorkspace } = useWorktreeMetaWorkspace({
     worktreeId,
     ownerRepoId,
@@ -239,23 +238,18 @@ const WorktreeMetaDialogDraft = React.memo(function WorktreeMetaDialogDraft() {
             isFolderWorkspace={isFolderWorkspace}
             inputRef={linkInputRef}
             initialInput={
+              (!modalData.reviewProvider || modalData.reviewProvider === 'github') &&
               suggestedReviewNumber !== null &&
               !items.some(
                 (item) =>
-                  item.provider === suggestedReviewProvider &&
+                  item.provider === 'github' &&
                   item.type !== 'issue' &&
                   item.number === suggestedReviewNumber
               )
                 ? String(suggestedReviewNumber)
                 : ''
             }
-            initialKind={
-              focusField === 'pr'
-                ? modalData.reviewProvider === 'gitlab'
-                  ? 'gitlab-mr'
-                  : 'github-pr'
-                : 'github-issue'
-            }
+            initialKind={focusField === 'pr' ? 'github-pr' : 'github-issue'}
             disabled={saving}
           />
           <div className="space-y-2">

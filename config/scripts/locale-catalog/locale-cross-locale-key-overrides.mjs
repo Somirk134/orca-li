@@ -8,42 +8,14 @@ export const CROSS_LOCALE_KEY_OVERRIDES = {
     es: 'Pensando'
   },
   'auto.components.feature.wall.WorkbenchAnimatedVisual.633a91e358': { zh: '思考中…' },
-  'auto.components.GitLabItemDialog.4168eb2c51': {
-    zh: '解决',
-    ja: '解決'
-  },
   'auto.components.TaskPage.524f095d55': {
     zh: '待评审',
     ja: 'レビュー待ち'
-  },
-  'auto.components.TaskPage.9cd11ba218': {
-    zh: 'Jira',
-    ja: 'Jira'
   },
   // ko/zh put the quoted query before the verb phrase; MT tends to move it after.
   'auto.components.settings.Settings.noSettingsFoundForQuery': {
     ko: '"{{value0}}"에 대한 설정을 찾을 수 없습니다.',
     zh: '找不到“{{value0}}”的设置'
-  },
-  'auto.components.settings.TasksPane.6b23a34f6d': {
-    zh: 'Jira',
-    ja: 'Jira'
-  },
-  'auto.components.settings.integrations.search.03a7b275be': {
-    zh: 'ADO',
-    ja: 'ADO'
-  },
-  'auto.components.settings.integrations.search.129fc59aa8': {
-    zh: 'Gitea',
-    ja: 'Gitea'
-  },
-  'auto.components.settings.integrations.search.20540996ef': {
-    zh: '凭据',
-    ja: '認証情報'
-  },
-  'auto.components.settings.integrations.search.581844769a': {
-    zh: 'MR',
-    ja: 'MR'
   },
   'auto.components.settings.integrations.search.617603509b': {
     zh: 'Jira 集成',
@@ -65,10 +37,6 @@ export const CROSS_LOCALE_KEY_OVERRIDES = {
     zh: 'Linear 集成',
     ja: 'Linear 連携'
   },
-  'auto.components.settings.integrations.search.b40cbe5de4': {
-    zh: 'glab',
-    ja: 'glab'
-  },
   'auto.components.settings.integrations.search.b50b71ef9d': {
     zh: 'GitLab 集成',
     ja: 'GitLab 連携'
@@ -80,10 +48,6 @@ export const CROSS_LOCALE_KEY_OVERRIDES = {
   'auto.components.settings.integrations.search.c450244ad7': {
     zh: '集成',
     ja: '連携'
-  },
-  'auto.components.settings.integrations.search.e1263dd748': {
-    zh: 'Jira',
-    ja: 'Jira'
   },
   'auto.components.settings.integrations.search.f16e41cc72': {
     zh: 'GitHub 集成',
@@ -106,10 +70,6 @@ export const CROSS_LOCALE_KEY_OVERRIDES = {
     ja: 'レビュー中'
   },
   'auto.components.status.bar.WorkspaceSpaceCompactPanel.c361440dc0': {
-    zh: '测试版',
-    ja: 'ベータ'
-  },
-  'auto.hooks.useSettingsNavigationMetadata.40d80bad8a': {
     zh: '测试版',
     ja: 'ベータ'
   },

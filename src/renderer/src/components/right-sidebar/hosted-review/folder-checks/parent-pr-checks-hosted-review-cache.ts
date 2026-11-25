@@ -7,7 +7,6 @@ import {
 } from '@/components/sidebar/workspace-card/review/worktree-card-pr-display'
 import type { ParentPrChecksCacheEntry } from './parent-pr-checks-row-types'
 import type { Translate } from '@/i18n/use-translate'
-
 export function canUseParentPrChecksHostedReviewCacheEntry(
   worktree: Worktree,
   review: HostedReviewInfo,
@@ -17,7 +16,6 @@ export function canUseParentPrChecksHostedReviewCacheEntry(
   if (review.provider === 'github' && isGitHubPRSuppressed(worktree, review.number)) {
     return false
   }
-  // Why: only GitHub proves merged-head containment; other providers follow the child card's rule.
   if (
     review.provider === 'github' &&
     review.state === 'merged' &&
@@ -35,10 +33,6 @@ export function canUseParentPrChecksHostedReviewCacheEntry(
   const display = getWorktreeCardPrDisplay(
     review,
     worktree.linkedPR,
-    worktree.linkedGitLabMR ?? null,
-    worktree.linkedBitbucketPR ?? null,
-    worktree.linkedAzureDevOpsPR ?? null,
-    worktree.linkedGiteaPR ?? null,
     {
       reviewHintKey: entry.linkedReviewHintKey,
       suppressedGitHubPR: worktree.suppressedGitHubPR ?? null
@@ -47,7 +41,6 @@ export function canUseParentPrChecksHostedReviewCacheEntry(
   )
   return display?.provider === review.provider && display.number === review.number
 }
-
 function getLinkedReviewNumberForProvider(
   worktree: Worktree,
   provider: HostedReviewInfo['provider']
@@ -55,25 +48,10 @@ function getLinkedReviewNumberForProvider(
   switch (provider) {
     case 'github':
       return worktree.linkedPR
-    case 'gitlab':
-      return worktree.linkedGitLabMR ?? null
-    case 'bitbucket':
-      return worktree.linkedBitbucketPR ?? null
-    case 'azure-devops':
-      return worktree.linkedAzureDevOpsPR ?? null
-    case 'gitea':
-      return worktree.linkedGiteaPR ?? null
-    case 'unsupported':
+    default:
       return null
   }
 }
-
 function hasLinkedReview(worktree: Worktree): boolean {
-  return (
-    worktree.linkedPR != null ||
-    worktree.linkedGitLabMR != null ||
-    worktree.linkedBitbucketPR != null ||
-    worktree.linkedAzureDevOpsPR != null ||
-    worktree.linkedGiteaPR != null
-  )
+  return worktree.linkedPR != null
 }

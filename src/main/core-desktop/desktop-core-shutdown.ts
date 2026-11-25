@@ -22,7 +22,6 @@ import { worktreeRemovalLifetime } from '../workspaces/removal/worktree-removal-
 import { cancelHistoryGc } from '../pty/history/terminal-history-gc'
 
 import { getCanonicalUserDataPath } from '../persistence/loading-store/user-data-path'
-import { flushUnsavedCloudSessions } from '../orca-profiles/cloud-session/profile-cloud-session-owner'
 import { shutdownWatchersOnce } from '../startup/quit/filesystem-watcher-quit-shutdown'
 
 // Config deletion is best effort, not durable state.
@@ -45,7 +44,6 @@ export type DesktopCoreShutdownNative = {
 
 /** Before-quit: fence new work while a renderer can still veto. `releaseAgentAwake` keeps its place. */
 export function fenceDesktopCore(core: DesktopCore, releaseAgentAwake: () => void): void {
-  flushUnsavedCloudSessions()
   core.uninstallHookStatusRepublish?.()
   core.uninstallHookStatusRepublish = null
   releaseAgentAwake()
@@ -66,8 +64,6 @@ function stopSessions(
 } {
   // Final stats flush closes working sessions synchronously; quit supplies no terminating hook to preserve their duration.
   core.automations?.stop()
-  core.stopTeamPolicyRefresh?.()
-  core.stopTeamPolicyRefresh = null
   const codexBackfillRecoveryShutdown = stopCodexStateDbBackfillRecoveries()
   stopCodexAccountHistoryWork()
   // Stamp resume reasons before stopping sessions; an update restart was not a user quit.

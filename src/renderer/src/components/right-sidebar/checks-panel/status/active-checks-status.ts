@@ -8,7 +8,6 @@ type CheckStatus = CoarseCheckStatus | 'cancelled'
 import { getGitHubPRCacheKey } from '../../../../../../shared/github/cache/github-cache-key'
 import { getHostedReviewCacheKey } from '../../../../store/slices/hosted-review/hosted-review-cache-identity'
 import { isGitHubPRSuppressed } from '../../../../../../shared/worktree/hosted-review/github-pr-suppression'
-
 // Derive input types and cache keys together so a newly read field must also invalidate the cache.
 const REQUIRED_INPUT_KEYS = [
   'activeWorktreeId',
@@ -25,23 +24,19 @@ export const ACTIVE_CHECKS_STATUS_INPUT_KEYS = [
   ...REQUIRED_INPUT_KEYS,
   ...OPTIONAL_INPUT_KEYS
 ] as const
-
 type ActiveChecksStatusState = Pick<AppState, (typeof REQUIRED_INPUT_KEYS)[number]> &
   Partial<Pick<AppState, (typeof OPTIONAL_INPUT_KEYS)[number]>>
 type ActiveChecksStatusInputs = {
   [K in (typeof ACTIVE_CHECKS_STATUS_INPUT_KEYS)[number]]: ActiveChecksStatusState[K]
 }
-
 function branchDisplayName(branch: string): string {
   return branch.replace(/^refs\/heads\//, '')
 }
-
 // The always-mounted sidebar runs this on every store write; cache by input references to avoid rebuilding keys.
 let activeChecksStatusCache: {
   inputs: ActiveChecksStatusInputs
   status: CheckStatus | null
 } | null = null
-
 function hasSameInputs(inputs: ActiveChecksStatusInputs, state: ActiveChecksStatusState): boolean {
   for (const key of ACTIVE_CHECKS_STATUS_INPUT_KEYS) {
     if (inputs[key] !== state[key]) {
@@ -50,7 +45,6 @@ function hasSameInputs(inputs: ActiveChecksStatusInputs, state: ActiveChecksStat
   }
   return true
 }
-
 export function getActiveChecksStatus(state: ActiveChecksStatusState): CheckStatus | null {
   const cached = activeChecksStatusCache
   if (cached && hasSameInputs(cached.inputs, state)) {
@@ -63,7 +57,6 @@ export function getActiveChecksStatus(state: ActiveChecksStatusState): CheckStat
   activeChecksStatusCache = { inputs, status }
   return status
 }
-
 function computeActiveChecksStatus(state: ActiveChecksStatusState): CheckStatus | null {
   const activeWorktree = state.activeWorktreeId
     ? (getIndexedWorktreeMap(selectWorktreesByRepo(state)).get(state.activeWorktreeId) ?? null)
@@ -71,17 +64,14 @@ function computeActiveChecksStatus(state: ActiveChecksStatusState): CheckStatus 
   if (!activeWorktree) {
     return null
   }
-
   const activeRepo = getIndexedRepoMap(state.repos).get(activeWorktree.repoId)
   if (!activeRepo) {
     return null
   }
-
   const branch = branchDisplayName(activeWorktree.branch)
   if (!branch) {
     return null
   }
-
   // Repo-ID-scoped refresh keys survive path changes and legacy duplicates.
   const prCacheKey = getGitHubPRCacheKey(
     activeRepo.path,
@@ -102,17 +92,6 @@ function computeActiveChecksStatus(state: ActiveChecksStatusState): CheckStatus 
     true
   )
   const hostedReview = state.hostedReviewCache?.[hostedReviewCacheKey]?.data ?? null
-  if (hostedReview && hostedReview.provider !== 'github') {
-    return getProviderChecksOutcome(hostedReview.checksSummary, hostedReview.status)
-  }
-  if (
-    (activeWorktree.linkedGitLabMR ?? null) !== null ||
-    (activeWorktree.linkedBitbucketPR ?? null) !== null ||
-    (activeWorktree.linkedAzureDevOpsPR ?? null) !== null ||
-    (activeWorktree.linkedGiteaPR ?? null) !== null
-  ) {
-    return null
-  }
   const branchPR = state.prCache[prCacheKey]?.data ?? null
   if (branchPR && !isGitHubPRSuppressed(activeWorktree, branchPR.number)) {
     return getProviderChecksOutcome(branchPR.checksSummary, branchPR.checksStatus)

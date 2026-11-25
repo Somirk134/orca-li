@@ -51,7 +51,6 @@ import type { WorktreeMeta } from '../../../shared/worktree/meta-types'
 import type {
   DetectedWorktreeListResult,
   GitHubPrStartPoint,
-  GitPushTarget,
   GitStatusMetadataChangedEvent,
   GitWorktreeInfo,
   Worktree,
@@ -92,18 +91,6 @@ export type WorktreeApi = {
     /** The user creating or launching from the PR: it may start a stopped WSL distro. */
     wakeWslDistro?: boolean
   }) => Promise<GitHubPrStartPoint | { error: string }>
-  /** Same-project MRs return a remote branch; forks fetch the MR head ref and return its SHA. */
-  resolveMrBase: (args: {
-    repoId: string
-    mrIid: number
-    sourceBranch?: string
-    targetBranch?: string
-    isCrossRepository?: boolean
-    /** The user creating from the MR: it may start a stopped WSL distro. */
-    wakeWslDistro?: boolean
-  }) => Promise<
-    { baseBranch: string; compareBaseRef?: string; pushTarget?: GitPushTarget } | { error: string }
-  >
   previewNestedRemoval?: (args: {
     worktreeId: string
     hostId?: ExecutionHostId

@@ -10,7 +10,6 @@ import {
   readChecksPanelRefreshGitIdentitySnapshot,
   shouldCommitChecksPanelGitStatusSnapshot
 } from './checks-panel-git-status-snapshot'
-
 import { checksPanelAsyncResultKey } from './checks-panel-async-result-key'
 import { checksPanelLoadErrorMessage } from '../review-data/checks-panel-forge-owner'
 import { recordChecksPanelPRRefreshBreadcrumb } from './checks-panel-pr-refresh-breadcrumb'
@@ -23,13 +22,11 @@ import {
   useChecksPanelManualRefreshFailure
 } from './hosted-review-manual-refresh'
 import type { ChecksPanelManualRefreshInput } from './manual-refresh-dependencies'
-
 // The manual Refresh is a user act: it may start a stopped WSL distro (E9).
 const MANUAL_STATUS_READ = { admissionTier: 'interactive', wakeWslDistro: true } as const
 export function useChecksPanelManualRefresh(model: ChecksPanelManualRefreshInput) {
   const {
     activeConnectionId,
-    activeGitLabReview,
     activeWorktreeId,
     activeWorktreePath,
     activeWorktreePushTarget,
@@ -104,8 +101,8 @@ export function useChecksPanelManualRefresh(model: ChecksPanelManualRefreshInput
       worktreeId: activeWorktreeId,
       branch,
       prCacheKey,
-      prNumber: activeGitLabReview?.number ?? prNumber,
-      prState: activeGitLabReview?.state ?? pr?.state,
+      prNumber: prNumber,
+      prState: pr?.state,
       prChecksStatus: pr?.checksStatus,
       refreshState: prCacheKey ? useAppStore.getState().prRefreshStates[prCacheKey] : null
     })
@@ -276,8 +273,8 @@ export function useChecksPanelManualRefresh(model: ChecksPanelManualRefreshInput
             )
             pollIntervalRef.current =
               signature === prevChecksRef.current
-                ? Math.min(pollIntervalRef.current * 2, 120_000)
-                : 30_000
+                ? Math.min(pollIntervalRef.current * 2, 120000)
+                : 30000
             prevChecksRef.current = signature
           },
           (err) => {
@@ -340,8 +337,8 @@ export function useChecksPanelManualRefresh(model: ChecksPanelManualRefreshInput
         worktreeId: activeWorktreeId,
         branch,
         prCacheKey,
-        prNumber: activeGitLabReview?.number ?? prNumber,
-        prState: activeGitLabReview?.state ?? pr?.state,
+        prNumber: prNumber,
+        prState: pr?.state,
         prChecksStatus: pr?.checksStatus,
         refreshState: prCacheKey ? useAppStore.getState().prRefreshStates[prCacheKey] : null,
         outcome: refreshOutcome,
@@ -366,7 +363,6 @@ export function useChecksPanelManualRefresh(model: ChecksPanelManualRefreshInput
     activeWorktreeId,
     activeWorktreePath,
     activeWorktreePushTarget,
-    activeGitLabReview,
     prNumber,
     pr?.checksStatus,
     pr?.headSha,
@@ -407,5 +403,4 @@ export function useChecksPanelManualRefresh(model: ChecksPanelManualRefreshInput
     manualRefreshError
   }
 }
-
 export type ChecksPanelRefreshState = ReturnType<typeof useChecksPanelManualRefresh>

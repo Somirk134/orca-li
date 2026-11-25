@@ -17,8 +17,6 @@ type GitHubSubmitResolutionInput = Pick<
   | 'setBranchNameOverridePreservesNameEdits'
   | 'setCompareBaseRef'
   | 'setForkPushWarning'
-  | 'setLinkedGitLabIssue'
-  | 'setLinkedGitLabMR'
   | 'setLinkedIssue'
   | 'setLinkedPR'
   | 'setLinkedTaskSourceContext'
@@ -73,8 +71,6 @@ export function useGitHubSubmitResolution(input: GitHubSubmitResolutionInput) {
     setBranchNameOverridePreservesNameEdits,
     setCompareBaseRef,
     setForkPushWarning,
-    setLinkedGitLabIssue,
-    setLinkedGitLabMR,
     setLinkedIssue,
     setLinkedPR,
     setLinkedTaskSourceContext,
@@ -240,8 +236,6 @@ export function useGitHubSubmitResolution(input: GitHubSubmitResolutionInput) {
         resolution.linkedIssueNumber !== null ? String(resolution.linkedIssueNumber) : ''
       )
       setLinkedPR(resolution.linkedPR)
-      setLinkedGitLabIssue(null)
-      setLinkedGitLabMR(null)
       setLinkedWorkItem(resolution.linkedWorkItem)
       setLinkedTaskSourceContext(selectedRepoGitHubSourceContext)
       setName(resolution.workspaceName)
@@ -282,8 +276,6 @@ export function useGitHubSubmitResolution(input: GitHubSubmitResolutionInput) {
       setBranchNameOverridePreservesNameEdits,
       setCompareBaseRef,
       setForkPushWarning,
-      setLinkedGitLabIssue,
-      setLinkedGitLabMR,
       setLinkedIssue,
       setLinkedPR,
       setLinkedTaskSourceContext,

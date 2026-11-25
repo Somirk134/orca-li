@@ -28,8 +28,7 @@ import {
 } from './workspace-hover-attachments'
 import type {
   WorktreeCardIssueDisplay,
-  WorktreeCardLinearIssueDisplay,
-  WorktreeCardJiraIssueDisplay
+  WorktreeCardLinearIssueDisplay
 } from '../metadata/worktree-card-meta-types'
 import type { WorktreeCardPrDisplay } from './worktree-card-pr-display'
 import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
@@ -57,7 +56,6 @@ export function WorktreeCardLinkedItemsSection({
   review,
   issue,
   linearIssue,
-  jiraIssue,
   showItems,
   onManage,
   onOpen,
@@ -69,7 +67,6 @@ export function WorktreeCardLinkedItemsSection({
   review: WorktreeCardPrDisplay | null
   issue?: WorktreeCardIssueDisplay | null
   linearIssue?: WorktreeCardLinearIssueDisplay | null
-  jiraIssue?: WorktreeCardJiraIssueDisplay | null
   showItems: boolean
   onManage?: (event: React.MouseEvent) => void
   onOpen?: (url: string, event: React.MouseEvent) => void
@@ -85,7 +82,7 @@ export function WorktreeCardLinkedItemsSection({
   }
   const rows = getWorkspaceLinkedItemRows(
     workspace,
-    { review, issue, linearIssue, jiraIssue },
+    { review, issue, linearIssue },
     referenceDetails
   )
   const groups = [
@@ -100,7 +97,7 @@ export function WorktreeCardLinkedItemsSection({
       rows: rows.filter((row) => row.item.type === 'issue')
     }
   ].filter((group) => group.rows.length)
-  if (!showItems && (rows.length > 0 || review || issue || linearIssue || jiraIssue || !onManage)) {
+  if (!showItems && (rows.length > 0 || review || issue || linearIssue || !onManage)) {
     return null
   }
   const open = (item: WorkspaceAttachment, event: React.MouseEvent): void => {

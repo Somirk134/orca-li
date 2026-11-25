@@ -1,3 +1,4 @@
+import { isSupportedWorkspaceAttachment } from '../metadata/worktree-attachment-editing'
 import { useEffect, useMemo } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import { useAppStore } from '@/store'
@@ -30,10 +31,12 @@ export function useWorkspaceReferenceDetails(
   const hostOff = useWslHostOffForRepo(repo)
   const requests = useMemo(
     () =>
-      getWorkspaceAttachments(workspace).map((item) => ({
-        ...getWorkspaceReferenceRequest(item, workspace, repo, runtimeVersion),
-        knownProvider: review?.state ? review.provider : undefined
-      })),
+      getWorkspaceAttachments(workspace)
+        .filter(isSupportedWorkspaceAttachment)
+        .map((item) => ({
+          ...getWorkspaceReferenceRequest(item, workspace, repo, runtimeVersion),
+          knownProvider: review?.state ? review.provider : undefined
+        })),
     [workspace, repo, runtimeVersion, review?.state, review?.provider]
   )
   const cacheReads = useMemo(

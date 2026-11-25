@@ -40,7 +40,7 @@ import {
   type RuntimeServiceCommandSurface,
   installRuntimeServiceCommandSurface
 } from './runtime-service-command-surface'
-import { RuntimeSkillCommands } from '../integrations/skill/runtime-skill-command-surface'
+import { RuntimeSkillInstallQueries } from '../integrations/skill/runtime-skill-install-queries'
 import {
   type RuntimeSkillCommandSurface,
   installRuntimeSkillCommandSurface
@@ -89,7 +89,7 @@ export abstract class OrcaRuntimeWithStateFields extends OrcaRuntimeWithLinearCo
   declare protected readonly dropAgentStatusForRemovedWorktreeFn: HostServices['dropAgentStatusForRemovedWorktreeFn']
   declare protected readonly canRecoverPersistentLocalPtysFn: HostServices['canRecoverPersistentLocalPtysFn']
   declare protected readonly getPairedDeviceNameFn: HostServices['getPairedDeviceNameFn']
-  declare protected readonly getPairedDeviceAccountFn: Bindings['getPairedDeviceAccount']
+  declare protected readonly getPairedDeviceTypistFn: Bindings['getPairedDeviceTypist']
   declare protected readonly buildAgentHookPtyEnv: HostServices['buildAgentHookPtyEnv']
   declare protected readonly getDesktopWindowStatusFn: HostServices['getDesktopWindowStatusFn']
   protected readonly headlessTerminalScrollbackRows: number
@@ -175,8 +175,6 @@ export abstract class OrcaRuntimeWithStateFields extends OrcaRuntimeWithLinearCo
       repositoryIssueCommand: this.repositoryIssueCommand
     })
     installRuntimeReviewCommandSurface(this, {
-      gitLabQueries: this.gitLabQueryCommands,
-      gitLabMutations: this.gitLabMutationCommands,
       gitHubReviewQueries: this.gitHubReviewQueries,
       gitHubReviewMutations: this.gitHubReviewMutations,
       gitHubIssueComments: this.gitHubIssueComments,
@@ -195,11 +193,9 @@ export abstract class OrcaRuntimeWithStateFields extends OrcaRuntimeWithLinearCo
       accounts: this.accounts,
       messageWaiters: this.messageWaiters
     })
-    this.skillCommands = new RuntimeSkillCommands({
+    this.skillCommands = new RuntimeSkillInstallQueries({
       getRuntimeId: () => this.runtimeId,
       getUserDataPath: () => getAppEnvironment().getPath('userData'),
-      isPackaged: () => getAppEnvironment().isPackaged(),
-      getSettings: () => this.store?.getSettings?.() ?? {},
       listRepos: () => this.listRepos(),
       listFolderWorkspaces: () =>
         (this.store?.getFolderWorkspaces?.() ?? []).map((workspace) => ({
@@ -224,10 +220,6 @@ export abstract class OrcaRuntimeWithStateFields extends OrcaRuntimeWithLinearCo
     this.clientSettings = new RuntimeClientSettingsController(
       store,
       () => this.notifyReposChanged(),
-      {
-        artifacts: () => this.artifacts.hasService(),
-        skills: () => this.skillCommands.hasSkillCloudService()
-      },
       () => this.authoritativeWindowId === HEADLESS_RUNTIME_WINDOW_ID
     )
     this.automation = new RuntimeAutomationController(store, {
@@ -276,7 +268,7 @@ export abstract class OrcaRuntimeWithStateFields extends OrcaRuntimeWithLinearCo
     this.dropAgentStatusForRemovedWorktreeFn = deps?.dropAgentStatusForRemovedWorktree ?? null
     this.canRecoverPersistentLocalPtysFn = deps?.canRecoverPersistentLocalPtys ?? (() => true)
     this.getPairedDeviceNameFn = deps?.getPairedDeviceName ?? (() => null)
-    this.getPairedDeviceAccountFn = deps?.getPairedDeviceAccount ?? (() => null)
+    this.getPairedDeviceTypistFn = deps?.getPairedDeviceTypist ?? (() => null)
     // Headless serve skips registerCoreHandlers but still needs managed-Codex/WSL AiVault sources.
     if (deps?.getAdditionalAiVaultCodexHomePaths) {
       configureAiVaultSessionSources({

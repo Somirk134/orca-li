@@ -3,7 +3,6 @@ import { Circle, GitMerge, GitPullRequest } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { GitHubIcon } from '@/components/icons/GitHubIcon'
-import { JiraIcon } from '@/components/icons/JiraIcon'
 import { LinearIcon } from '@/components/icons/LinearIcon'
 import { FilePathCursorTooltip } from '@/components/file-actions/file-path-cursor-tooltip'
 import { HoverScrollText } from '@/components/hover-scroll-text'
@@ -14,7 +13,7 @@ import {
   ReviewChecksIndicator,
   reviewStateLabel
 } from '../metadata/WorktreeCardMetadataStatusBadges'
-import { getReviewLabel, ReviewIcon, STALE_REVIEW_SHIMMER } from './worktree-review-presentation'
+import { ReviewIcon, STALE_REVIEW_SHIMMER } from './worktree-review-presentation'
 import { handleShimmerAnimationStart } from '@/components/ui/shared-animation-clock'
 import type { WorktreeCardPrDisplay } from './worktree-card-pr-display'
 import type { WorktreeTaskState } from './worktree-task-state'
@@ -23,8 +22,7 @@ const PROVIDER_MARKS: Partial<
   Record<string, (props: { className?: string }) => React.JSX.Element>
 > = {
   GitHub: GitHubIcon,
-  Linear: LinearIcon,
-  Jira: JiraIcon
+  Linear: LinearIcon
 }
 
 function StateGlyph({
@@ -93,7 +91,7 @@ export function WorktreeCardReferenceRow({
       ) : null}
       <div className="mt-0.5 flex w-3.5 shrink-0 items-center">
         {review ? (
-          <StateGlyph label={reviewStateLabel(review.state, getReviewLabel(review), t)}>
+          <StateGlyph label={reviewStateLabel(review.state, 'PR', t)}>
             <ReviewIcon review={review} className="size-3.5" showChecks={false} />
           </StateGlyph>
         ) : taskState ? (

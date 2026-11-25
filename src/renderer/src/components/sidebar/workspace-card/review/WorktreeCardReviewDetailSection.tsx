@@ -4,7 +4,6 @@ import { useTranslate } from '@/i18n/use-translate'
 import { WorktreeCardDetailSection } from '../details/WorktreeCardDetailSection'
 import { DetailHeader } from '../metadata/WorktreeCardMetadataControls'
 import type { WorktreeCardPrDisplay } from './worktree-card-pr-display'
-import { getProviderName, getReviewLabel } from './worktree-review-presentation'
 import { WorktreeCardReferenceRow } from './WorktreeCardReferenceRow'
 import { WorktreeCardReviewActions } from './WorktreeCardReviewActions'
 import { getWorkspaceAttachmentSourceLabel } from './workspace-attachment-source-label'
@@ -29,19 +28,15 @@ export function WorktreeCardReviewDetailSection({
   onManageLinks?: (event: MouseEvent) => void
 }): React.JSX.Element | null {
   const t = useTranslate()
-  if (!review) {
+  if (!review || review.provider !== 'github') {
     return null
   }
-  const label = getReviewLabel(review)
-  const source =
-    review.provider === 'unsupported'
-      ? null
-      : getWorkspaceAttachmentSourceLabel({
-          provider: review.provider,
-          type: label === 'MR' ? 'mr' : 'pr',
-          number: review.number,
-          url: review.url
-        })
+  const source = getWorkspaceAttachmentSourceLabel({
+    provider: review.provider,
+    type: 'pr',
+    number: review.number,
+    url: review.url
+  })
   return (
     <WorktreeCardDetailSection>
       <DetailHeader
@@ -52,18 +47,18 @@ export function WorktreeCardReviewDetailSection({
       <div className="py-1.5">
         <WorktreeCardReferenceRow
           review={review}
-          kind={label === 'MR' ? 'mr' : 'pr'}
+          kind="pr"
           title={review.title}
-          label={`${label} ${label === 'MR' ? '!' : '#'}${review.number}`}
-          provider={getProviderName(review)}
+          label={t('workspace.links.prReference', 'PR #{{number}}', { number: review.number })}
+          provider="GitHub"
           source={source}
           url={review.url}
           onOpen={onOpenLink}
           actions={
             <WorktreeCardReviewActions
-              label={label}
+              label={t('auto.i18n.hostedReview.copy.f0a4b8c2d1', 'PR')}
               number={review.number}
-              provider={getProviderName(review)}
+              provider="GitHub"
               open={reviewMenuOpen}
               onOpenChange={onReviewMenuOpenChange}
               onOpenInOrca={

@@ -30,14 +30,12 @@ import { FeatureSetupInlineTerminal } from '../../../onboarding/FeatureSetupInli
 import { buildAgentFeatureSkillInstallCommand } from '@/lib/skills/installation/agent-feature-install-commands'
 import { buildSkillCommandForRuntime } from '../../../../lib/skills/runtime/skill-runtime-command'
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Check, Download, Loader2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
 import { useAppStore } from '@/store/index'
-import { useOrcaTeamFeatureBlocked } from '@/lib/orca-team-policy'
-import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../../../../../shared/orca-profiles/orca-cloud-team-policy'
 import { AgentCapabilityStatusNote, AgentCapabilityStatusPill } from './AgentCapabilityStatusBadges'
 
 import { BundledSkillInstallStatus } from '../../../skills/setup/BundledSkillInstallStatus'
@@ -66,17 +64,13 @@ function AgentCapabilitiesSetupForRuntime(
   }
 ): React.JSX.Element {
   const { onBrowserUseSkillInstalledChange, onOrchestrationSkillInstalledChange } = props
-  const computerUseBlocked = useOrcaTeamFeatureBlocked(ORCA_CLOUD_TEAM_POLICY_FLAGS.computerUse)
-  const { readiness, installStatus } = useAgentCapabilitySetupStatus(computerUseBlocked)
+  const { readiness, installStatus } = useAgentCapabilitySetupStatus(false)
   const featureSetupDefaultsAppliedRef = useRef(false)
   const featureSetupChangedByUserRef = useRef(false)
   const [requestedSetup, setFeatureSetup] = useState<OnboardingFeatureSetupSelection>(
     DEFAULT_ONBOARDING_FEATURE_SETUP_SELECTION
   )
-  const featureSetup = useMemo(
-    () => (computerUseBlocked ? { ...requestedSetup, computerUse: false } : requestedSetup),
-    [computerUseBlocked, requestedSetup]
-  )
+  const featureSetup = requestedSetup
   const [setupBusyLabel, setSetupBusyLabel] = useState<string | null>(null)
   const recordFeatureInteraction = useAppStore((s) => s.recordFeatureInteraction)
   const activeRuntime = props.runtime
@@ -112,15 +106,10 @@ function AgentCapabilitiesSetupForRuntime(
     featureSetupDefaultsAppliedRef.current = true
     setFeatureSetup(getDefaultAgentCapabilitySetupSelection(readiness))
   }, [readiness])
-  const handleFeatureSetupChange = useCallback(
-    (value: OnboardingFeatureSetupSelection): void => {
-      featureSetupChangedByUserRef.current = true
-      setFeatureSetup((previous) =>
-        computerUseBlocked ? { ...value, computerUse: previous.computerUse } : value
-      )
-    },
-    [computerUseBlocked]
-  )
+  const handleFeatureSetupChange = useCallback((value: OnboardingFeatureSetupSelection): void => {
+    featureSetupChangedByUserRef.current = true
+    setFeatureSetup(value)
+  }, [])
   const handleStartFeatureSetup = useCallback(async (): Promise<void> => {
     if (setupBusyLabel !== null) {
       return
@@ -210,7 +199,7 @@ function AgentCapabilitiesSetupForRuntime(
           onStartFeatureSetup={() => void handleStartFeatureSetup()}
           allReady={isAgentCapabilityReadinessComplete(readiness)}
           installStatus={installStatus}
-          computerUseBlocked={computerUseBlocked}
+          computerUseBlocked={false}
         />
       )}
     </div>

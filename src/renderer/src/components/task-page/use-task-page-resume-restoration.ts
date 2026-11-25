@@ -1,11 +1,11 @@
-import type { TaskPageJiraListStateModel } from './jira/use-task-page-jira-list-state'
+import type { TaskPageLinearViewStateModel } from './linear/use-task-page-linear-view-state'
 import { useEffect } from 'react'
 import { resolveVisibleTaskProvider } from '../../../../shared/work-items/task-providers'
 import { normalizeGitHubTaskPreset } from '../../../../shared/work-items/task-github-search'
 import { getTaskPresetQuery } from '../../../../shared/work-items/task-preset-query'
 import { loadLinearIssueView } from './linear/filters/linear-issue-view-storage'
 import { translate } from '@/i18n/i18n'
-export function useTaskPageResumeRestoration(model: TaskPageJiraListStateModel) {
+export function useTaskPageResumeRestoration(model: TaskPageLinearViewStateModel) {
   const {
     settings,
     persistedUIReady,
@@ -45,10 +45,7 @@ export function useTaskPageResumeRestoration(model: TaskPageJiraListStateModel) 
     setLinearCustomViewsError,
     setSelectedLinearCustomView,
     setLinearProjectParentView,
-    linearContextResumeAttemptedRef,
-    setJiraSearchInput,
-    setAppliedJiraSearch,
-    setActiveJiraPreset
+    linearContextResumeAttemptedRef
   } = model
   useEffect(() => {
     if (taskResumeAppliedRef.current || !persistedUIReady || !settings) {
@@ -87,11 +84,6 @@ export function useTaskPageResumeRestoration(model: TaskPageJiraListStateModel) 
     setLinearDisplayProperties(new Set(linearIssueView.displayProperties))
     setLinearTeamPropertyTouched(linearIssueView.teamPropertyTouched)
     setLinearIssueFiltersByWorkspaceId(linearIssueView.filtersByWorkspaceId)
-    const jiraPreset = taskResumeState?.jiraPreset ?? 'assigned'
-    const jiraQuery = taskResumeState?.jiraQuery ?? ''
-    setActiveJiraPreset(jiraPreset)
-    setJiraSearchInput(jiraQuery)
-    setAppliedJiraSearch(jiraQuery)
 
     // Restore async-hydrated context once so later source/filter choices remain local.
     taskResumeAppliedRef.current = true
@@ -106,20 +98,20 @@ export function useTaskPageResumeRestoration(model: TaskPageJiraListStateModel) 
     setTaskSearchInput,
     setActiveTaskPreset,
     taskResumeAppliedRef,
-    setActiveJiraPreset,
+
     setLinearMode,
     setLinearSearchInput,
     setAppliedLinearSearch,
     setAppliedTaskSearch,
     setTaskSource,
-    setJiraSearchInput,
+
     setLinearOrderBy,
     setRepoSelection,
     setLinearDisplayProperties,
     setLinearIssueFiltersByWorkspaceId,
     setGithubMode,
     setLinearTeamPropertyTouched,
-    setAppliedJiraSearch,
+
     setTaskResumeApplied,
     setLinearGroupBy,
     setLinearViewMode

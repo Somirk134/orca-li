@@ -51,7 +51,7 @@ export function useTaskPageRuntimeHosts(model: TaskPageRepoSelectionModel) {
   )
   const taskSourceRepoContexts = useMemo(
     () =>
-      taskSource === 'github' || taskSource === 'gitlab'
+      taskSource === 'github'
         ? selectedRepos
             .map((repo) => getTaskPageRepoSourceContext(repo, taskSource))
             .filter((context): context is TaskSourceContext => context !== null)
@@ -88,7 +88,7 @@ export function useTaskPageRuntimeHosts(model: TaskPageRepoSelectionModel) {
     [hostRegistryById, t]
   )
   const runtimeTaskSourceHostIds = useMemo(() => {
-    if (taskSource !== 'github' && taskSource !== 'gitlab') {
+    if (taskSource !== 'github') {
       return []
     }
     const hostIds = new Set<TaskSourceContext['hostId']>()
@@ -132,7 +132,7 @@ export function useTaskPageRuntimeHosts(model: TaskPageRepoSelectionModel) {
       if (parsed?.kind !== 'runtime') {
         continue
       }
-      // Why: task sources can span multiple runtime hosts; each runtime owns its own gh/glab install and auth state.
+      // Why: task sources can span multiple runtime hosts; each runtime owns its own gh install and auth state.
       void callRuntimeRpc<PreflightStatus>(
         {
           kind: 'environment',

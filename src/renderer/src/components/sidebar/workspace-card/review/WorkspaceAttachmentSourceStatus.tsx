@@ -1,7 +1,6 @@
 import type React from 'react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
-import { getJiraSourceStatusMessage } from '../../../new-workspace/source-search/jira-source-status-message'
 import type { WorkItemSourceSearch } from '../../../new-workspace/source-search/use-work-item-source-search'
 
 export function WorkspaceAttachmentSourceStatus({
@@ -12,7 +11,7 @@ export function WorkspaceAttachmentSourceStatus({
   onRetry
 }: {
   controller: WorkItemSourceSearch
-  taskUrlProvider: 'linear' | 'jira' | null
+  taskUrlProvider: 'linear' | null
   resolved: boolean
   error: string | null
   onRetry: () => void
@@ -23,17 +22,7 @@ export function WorkspaceAttachmentSourceStatus({
   let message: string | null =
     error ?? t('workspace.links.inlineSearchHint', 'Select a result to attach it.')
   let retry: (() => void) | null = null
-  if (!error && taskUrlProvider === 'jira') {
-    if (controller.jiraSource.intent) {
-      message = getJiraSourceStatusMessage(controller.jiraSource, t)
-      if (controller.jiraSource.errorKind) {
-        retry = controller.jiraSource.retry
-      }
-    } else {
-      message = t('workspace.links.jiraModeRequired', 'Select Smart or Jira to load this issue.')
-      retry = () => controller.setMode('jira')
-    }
-  } else if (!error && taskUrlProvider === 'linear' && !resolved) {
+  if (!error && taskUrlProvider === 'linear' && !resolved) {
     if (!controller.linearUrlIntentOwnsInput) {
       message = t(
         'workspace.links.linearModeRequired',
@@ -61,7 +50,7 @@ export function WorkspaceAttachmentSourceStatus({
     }
   }
   // Retain row layout so the sibling Reference type button cannot shift.
-  if (!error && linearReadFailed && taskUrlProvider !== 'jira') {
+  if (!error && linearReadFailed) {
     message = null
   }
   return (

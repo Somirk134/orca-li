@@ -1,6 +1,5 @@
 import type { RelayDeviceBinding } from './pairing/relay-revoke-outbox'
-import type { DeviceEntry, DeviceOrcaAccount, PairedDeviceTypist } from './pairing/device-entry'
-import type { DeviceSelfRpcContext } from '../core'
+import type { DeviceEntry, PairedDeviceTypist } from './pairing/device-entry'
 import { pairedDeviceTypistOf } from './pairing/paired-device-typist'
 import { RuntimeRpcRequestAdmission } from './runtime-rpc-request-admission'
 import { settleRemovedPairedClient } from '../../orchestration/federation/client-asks/client-ask-queue'
@@ -64,41 +63,9 @@ export class RuntimeRpcPairedDevices extends RuntimeRpcRequestAdmission {
     return true
   }
 
-  /** Who typed a paired device's message; see `pairedDeviceTypistOf`. */
-  pairedDeviceTypist(
-    deviceId: string,
-    connectionClaim?: DeviceOrcaAccount | null
-  ): PairedDeviceTypist | null {
+  pairedDeviceTypist(deviceId: string): PairedDeviceTypist | null {
     const registry = this.deviceRegistry
-    return registry
-      ? pairedDeviceTypistOf(
-          deviceId,
-          (id) => registry.getDevice(id),
-          connectionClaim ?? null,
-          (ownerId, instance) => this.declaredDesktopClients.accountOfInstance(ownerId, instance)
-        )
-      : null
-  }
-
-  /** A desktop socket's account claim: on its row (Slack naming) and the socket (who typed what). */
-  protected desktopAccountSelf(
-    device: Pick<DeviceEntry, 'deviceId' | 'scope'>,
-    connectionId: string
-  ): Pick<DeviceSelfRpcContext, 'declareOrcaAccount' | 'orcaAccount' | 'clientInstanceId'> {
-    return {
-      declareOrcaAccount: (account, clientInstanceId) => {
-        this.deviceRegistry?.setOrcaAccount(device.deviceId, account)
-        if (device.scope === 'runtime') {
-          this.declaredDesktopClients.declareAccount(connectionId, {
-            deviceId: device.deviceId,
-            account,
-            ...(clientInstanceId ? { clientInstanceId } : {})
-          })
-        }
-      },
-      orcaAccount: () => this.declaredDesktopClients.accountOf(connectionId),
-      clientInstanceId: () => this.declaredDesktopClients.instanceOf(connectionId)
-    }
+    return registry ? pairedDeviceTypistOf(deviceId, (id) => registry.getDevice(id)) : null
   }
 
   /** Best-effort: a failed enqueue must never block the revoke the user asked for. */

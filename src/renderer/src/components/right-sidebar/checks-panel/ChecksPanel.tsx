@@ -23,7 +23,6 @@ import { ChecksPanelActiveContent } from './presentation/active-content'
 import { ChecksPanelLoadingAnnouncement } from './presentation/checks-panel-loading-announcement'
 import { getChecksPanelRefreshErrorBannerLine } from '../hosted-review/provider-actions/github-refresh-error-copy'
 import { useTranslate } from '@/i18n/use-translate'
-
 export default function ChecksPanel(): React.JSX.Element {
   const t = useTranslate()
   const baseModel = useChecksPanelControllerState()
@@ -63,22 +62,20 @@ export default function ChecksPanel(): React.JSX.Element {
     useChecksPanelBranchActions(reviewActionsModel)
   )
   const model = Object.assign(branchActionsModel, useChecksPanelCreateReview(branchActionsModel))
-
   const showActive = Boolean(model.activeWorktree && !model.isFolder && model.activeReview)
   // A classified GitHub failure says more than a manual one, so it wins; one banner either way.
   const refreshError =
     (model.activeReview?.provider === 'github' && model.prRefreshState?.status === 'error'
       ? getChecksPanelRefreshErrorBannerLine(model.prRefreshState.errorType, t)
       : null) ?? model.manualRefreshError
-  const canReadDetails = Boolean(model.repo && (model.prNumber || model.activeGitLabReview))
+  const canReadDetails = Boolean(model.repo && model.prNumber)
   const canShowLoading =
     showActive &&
     model.isPanelVisible &&
     canReadDetails &&
     Boolean(model.stateRequestKey) &&
     !refreshError
-  const coldChecks =
-    canShowLoading && !model.checksLoaded && !model.gitLabPipelineCheck && !model.checksError
+  const coldChecks = canShowLoading && !model.checksLoaded && !model.checksError
   const commentsError =
     model.commentsError ??
     (model.commentsUnavailable && !model.commentsLoading

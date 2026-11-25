@@ -16,13 +16,6 @@ export const SkillPackageIdentitySchema = z
   .strict()
 
 const SkillInstallIngressSchema = z.discriminatedUnion('kind', [
-  z
-    .object({
-      kind: z.literal('download-grant'),
-      url: z.url(),
-      expiresAt: z.iso.datetime({ offset: true })
-    })
-    .strict(),
   z.object({ kind: z.literal('staged-upload'), uploadId: z.string().min(1).max(128) }).strict(),
   z.object({ kind: z.literal('local-file'), path: z.string().min(1) }).strict()
 ])

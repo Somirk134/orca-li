@@ -3,24 +3,18 @@ import type {
   GitUpstreamStatus
 } from '../../../../../../shared/git/status/git-status-types'
 import type { GitPushTarget } from '../../../../../../shared/worktree/types'
-
 export type ChecksPanelGitStatusContextInput = {
   repoId: string | null | undefined
   worktreeId: string | null | undefined
   worktreePath: string | null | undefined
   branch: string
   linkedGitHubPR?: number | null
-  linkedGitLabMR?: number | null
-  linkedBitbucketPR?: number | null
-  linkedAzureDevOpsPR?: number | null
-  linkedGiteaPR?: number | null
   runtimeEnvironmentId: string | null
   repoConnectionId: string | null
   pushTarget: GitPushTarget | null | undefined
   // Separate local host/WSL distro contexts; SSH/runtime scopes already use host IDs.
   localExecutionScope?: string | null
 }
-
 export type ChecksPanelGitStatusSnapshot = {
   contextKey: string
   hasUncommittedChanges: boolean
@@ -30,12 +24,10 @@ export type ChecksPanelGitStatusSnapshot = {
     branch?: string | null
   }
 }
-
 export type ChecksPanelGitStatusInputs = {
   hasUncommittedChanges: boolean | undefined
   remoteStatus: GitUpstreamStatus | undefined
 }
-
 export type ChecksPanelRefreshGitIdentitySnapshot =
   | {
       kind: 'missing'
@@ -72,7 +64,6 @@ export function buildChecksPanelEligibilityGitFingerprint(input: {
     localExecutionScope: input.localExecutionScope ?? null
   })
 }
-
 export function buildChecksPanelGitStatusContextKey(
   input: ChecksPanelGitStatusContextInput
 ): string {
@@ -83,10 +74,6 @@ export function buildChecksPanelGitStatusContextKey(
     branch: input.branch,
     // Link/unlink must stale pending PR refreshes even when repo and branch stay unchanged.
     linkedGitHubPR: input.linkedGitHubPR ?? null,
-    linkedGitLabMR: input.linkedGitLabMR ?? null,
-    linkedBitbucketPR: input.linkedBitbucketPR ?? null,
-    linkedAzureDevOpsPR: input.linkedAzureDevOpsPR ?? null,
-    linkedGiteaPR: input.linkedGiteaPR ?? null,
     runtimeEnvironmentId: input.runtimeEnvironmentId ?? '',
     repoConnectionId: input.repoConnectionId ?? '',
     localExecutionScope: input.localExecutionScope ?? null,
@@ -100,7 +87,6 @@ export function buildChecksPanelGitStatusContextKey(
       : null
   })
 }
-
 export function shouldPollChecksPanelRuntimeSshStatus(input: {
   isPanelVisible: boolean
   runtimeEnvironmentId: string | null
@@ -110,28 +96,24 @@ export function shouldPollChecksPanelRuntimeSshStatus(input: {
     input.isPanelVisible && input.runtimeEnvironmentId !== null && input.repoConnectionId !== null
   )
 }
-
 export function shouldCommitChecksPanelGitStatusSnapshot(
   currentContextKey: string,
   requestContextKey: string
 ): boolean {
   return currentContextKey === requestContextKey
 }
-
 export function shouldCoalesceChecksPanelGitStatusSnapshotRefresh(
   inFlightContextKey: string | null,
   requestContextKey: string
 ): boolean {
   return inFlightContextKey === requestContextKey
 }
-
 export function shouldClearChecksPanelGitStatusSnapshot(
   snapshot: ChecksPanelGitStatusSnapshot | null,
   contextKey: string
 ): boolean {
   return snapshot?.contextKey !== contextKey
 }
-
 export function readChecksPanelGitStatusSnapshot(
   snapshot: ChecksPanelGitStatusSnapshot | null,
   contextKey: string
@@ -142,13 +124,11 @@ export function readChecksPanelGitStatusSnapshot(
       remoteStatus: undefined
     }
   }
-
   return {
     hasUncommittedChanges: snapshot.hasUncommittedChanges,
     remoteStatus: snapshot.remoteStatus
   }
 }
-
 export function readChecksPanelPublishActionGitStatus(input: {
   snapshot: ChecksPanelGitStatusSnapshot | null
   contextKey: string
@@ -159,17 +139,14 @@ export function readChecksPanelPublishActionGitStatus(input: {
   if (snapshotInputs.hasUncommittedChanges !== undefined || !input.fallbackRemoteStatus) {
     return snapshotInputs
   }
-
   return {
     hasUncommittedChanges: (input.fallbackEntries?.length ?? 0) > 0,
     remoteStatus: input.fallbackRemoteStatus
   }
 }
-
 function canonicalBranchIdentity(branch: string | null | undefined): string {
   return (branch ?? '').replace(/^refs\/heads\//, '').trim()
 }
-
 export function readChecksPanelRefreshGitIdentitySnapshot(input: {
   snapshot: ChecksPanelGitStatusSnapshot | null
   contextKey: string
@@ -183,21 +160,18 @@ export function readChecksPanelRefreshGitIdentitySnapshot(input: {
   ) {
     return { kind: 'missing' }
   }
-
   if (
     canonicalBranchIdentity(input.snapshot.gitIdentity.branch) ===
     canonicalBranchIdentity(input.currentBranch)
   ) {
     return { kind: 'same' }
   }
-
   return {
     kind: 'changed',
     head: input.snapshot.gitIdentity.head,
     branch: input.snapshot.gitIdentity.branch
   }
 }
-
 export function hasChecksPanelGitStatusBranchChanged(input: {
   observedBranch: string | null | undefined
   currentBranch: string

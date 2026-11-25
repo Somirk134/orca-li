@@ -104,7 +104,7 @@ async function mutateReferences(context: HandlerContext, operation: 'add' | 'rem
     throw new RuntimeClientError(
       'invalid_argument',
       operation === 'add'
-        ? 'Pass at least one full URL or Jira issue key.'
+        ? 'Pass at least one full GitHub or Linear URL.'
         : 'Pass at least one full URL or --key.'
     )
   }

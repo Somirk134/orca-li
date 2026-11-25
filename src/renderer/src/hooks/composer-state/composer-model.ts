@@ -26,8 +26,6 @@ export type QuickCreationExecutionInput = Pick<
   | 'createMultiple'
   | 'effectivePresetId'
   | 'isSubmissionCancelled'
-  | 'linkedGitLabIssue'
-  | 'linkedGitLabMR'
   | 'normalizedSparseDirectories'
   | 'onCreated'
   | 'parentWorktreeId'

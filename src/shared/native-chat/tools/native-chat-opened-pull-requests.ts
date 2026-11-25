@@ -1,18 +1,19 @@
 import { parseGitHubIssueOrPRLink, type RepoSlug } from '../../github/repositories/links'
-import { parseGitLabIssueOrMRLink, type ProjectSlug } from '../../new-workspace/gitlab-links'
 import type { NativeChatMessage } from '../native-chat-types'
 import { nativeChatToolCallScript } from './native-chat-tool-call-script'
 import { pairToolBlocks } from './native-chat-tool-pairs'
 
-export type NativeChatOpenedPullRequest =
-  | { provider: 'github'; url: string; slug: RepoSlug; number: number }
-  | { provider: 'gitlab'; url: string; slug: ProjectSlug; number: number }
+export type NativeChatOpenedPullRequest = {
+  provider: 'github'
+  url: string
+  slug: RepoSlug
+  number: number
+}
 
 type Provider = NativeChatOpenedPullRequest['provider']
 
 const CREATE_COMMANDS: readonly { provider: Provider; command: RegExp }[] = [
-  { provider: 'github', command: /\bgh\s+pr\s+create\b/u },
-  { provider: 'gitlab', command: /\bglab\s+mr\s+create\b/u }
+  { provider: 'github', command: /\bgh\s+pr\s+create\b/u }
 ]
 
 // Where a shell starts a command, past `NAME=value` assignments and wrappers like `timeout 60`.
@@ -33,8 +34,7 @@ const HEREDOC_BODY =
 const QUOTED_OR_COMMENT = /'[^']*'|"(?:\\[\s\S]|[^"\\])*"|(?<=^|[\s;&|(])#[^\n]*|\\\n|\\[\s\S]/gmu
 const COMMAND_SEPARATOR = /&&|\|\||[;|\n]/u
 // Commands that print other change requests' URLs, so output beside them proves nothing.
-const LISTS_CHANGE_REQUESTS =
-  /\b(?:gh\s+(?:pr\s+(?:list|status)|search\s+prs|api)|glab\s+(?:mr\s+list|api))\b/u
+const LISTS_CHANGE_REQUESTS = /\bgh\s+(?:pr\s+(?:list|status)|search\s+prs|api)\b/u
 const URL_LINE = /^[ \t]*(https?:\/\/\S+)[ \t]*$/gmu
 function createCount(code: string): number {
   return CREATE_RUNS.reduce((count, { run }) => count + [...code.matchAll(run)].length, 0)
@@ -167,10 +167,7 @@ export function shellSegments(script: string): string[] {
 
 /** One pull request however its URL was printed (`/pull/12` and `/pull/12/files`). */
 export function nativeChatOpenedPullRequestKey(pullRequest: NativeChatOpenedPullRequest): string {
-  const repo =
-    pullRequest.provider === 'github'
-      ? `${pullRequest.slug.host ?? 'github.com'}/${pullRequest.slug.owner}/${pullRequest.slug.repo}`
-      : `${pullRequest.slug.host}/${pullRequest.slug.path}`
+  const repo = `${pullRequest.slug.host ?? 'github.com'}/${pullRequest.slug.owner}/${pullRequest.slug.repo}`
   return `${pullRequest.provider}:${repo.toLowerCase()}#${pullRequest.number}`
 }
 
@@ -179,10 +176,7 @@ function parseChangeRequestUrl(url: string): NativeChatOpenedPullRequest | null 
   if (github?.type === 'pr') {
     return { provider: 'github', url, slug: github.slug, number: github.number }
   }
-  const gitlab = parseGitLabIssueOrMRLink(url)
-  return gitlab?.type === 'mr'
-    ? { provider: 'gitlab', url, slug: gitlab.slug, number: gitlab.number }
-    : null
+  return null
 }
 
 /**
@@ -234,8 +228,7 @@ export function pullRequestsOpenedBy(
 }
 
 // Commands after which a pull request's title, counts or state may have changed.
-const CHANGES_PULL_REQUEST =
-  /\b(?:git\s+push|gh\s+pr\s+(?:merge|edit|close|reopen|ready)|glab\s+mr\s+(?:merge|update|close|reopen))\b/u
+const CHANGES_PULL_REQUEST = /\b(?:git\s+push|gh\s+pr\s+(?:merge|edit|close|reopen|ready))\b/u
 
 export type NativeChatTurnOpenedPullRequests = {
   byTurn: ReadonlyMap<string, readonly NativeChatOpenedPullRequest[]>

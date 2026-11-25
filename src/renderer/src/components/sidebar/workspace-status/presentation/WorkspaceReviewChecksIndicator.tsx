@@ -44,11 +44,6 @@ export function WorkspaceReviewChecksIndicator({
   className?: string
 }): React.JSX.Element {
   return (
-    <ReviewIcon
-      review={{ state: summary.reviewState }}
-      className={className}
-      variant="generic"
-      showChecks={false}
-    />
+    <ReviewIcon review={{ state: summary.reviewState }} className={className} showChecks={false} />
   )
 }

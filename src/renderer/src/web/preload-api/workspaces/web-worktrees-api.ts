@@ -73,11 +73,6 @@ export function createWorktreesApi(): NonNullable<Partial<PreloadApi>['worktrees
         linkedLinearIssue: args.linkedLinearIssue,
         linkedLinearIssueWorkspaceId: args.linkedLinearIssueWorkspaceId,
         linkedLinearIssueOrganizationUrlKey: args.linkedLinearIssueOrganizationUrlKey,
-        linkedGitLabIssue: args.linkedGitLabIssue,
-        linkedGitLabMR: args.linkedGitLabMR,
-        linkedBitbucketPR: args.linkedBitbucketPR,
-        linkedAzureDevOpsPR: args.linkedAzureDevOpsPR,
-        linkedGiteaPR: args.linkedGiteaPR,
         displayName: args.displayName,
         sparseCheckout: args.sparseCheckout,
         pushTarget: args.pushTarget,
@@ -137,22 +132,6 @@ export function createWorktreesApi(): NonNullable<Partial<PreloadApi>['worktrees
         prNumber,
         headRefName,
         baseRefName,
-        isCrossRepository,
-        ...(wakeWslDistro ? { wakeWslDistro } : {})
-      }),
-    resolveMrBase: async ({
-      repoId,
-      mrIid,
-      sourceBranch,
-      targetBranch,
-      isCrossRepository,
-      wakeWslDistro
-    }) =>
-      callRuntimeResult('worktree.resolveMrBase', {
-        repo: repoId,
-        mrIid,
-        sourceBranch,
-        targetBranch,
         isCrossRepository,
         ...(wakeWslDistro ? { wakeWslDistro } : {})
       }),

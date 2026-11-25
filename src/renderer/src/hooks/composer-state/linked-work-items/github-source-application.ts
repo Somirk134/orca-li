@@ -9,8 +9,6 @@ type GitHubSourceApplicationInput = Pick<
   | 'selectedRepoGitHubSourceContext'
   | 'setBranchNameOverride'
   | 'setBranchNameOverridePreservesNameEdits'
-  | 'setLinkedGitLabIssue'
-  | 'setLinkedGitLabMR'
   | 'setLinkedIssue'
   | 'setLinkedPR'
   | 'setLinkedTaskSourceContext'
@@ -37,8 +35,6 @@ export function useGitHubSourceApplication(input: GitHubSourceApplicationInput) 
     selectedRepoGitHubSourceContext,
     setBranchNameOverride,
     setBranchNameOverridePreservesNameEdits,
-    setLinkedGitLabIssue,
-    setLinkedGitLabMR,
     setLinkedIssue,
     setLinkedPR,
     setLinkedTaskSourceContext,
@@ -61,8 +57,6 @@ export function useGitHubSourceApplication(input: GitHubSourceApplicationInput) 
         setLinkedIssue('')
         setLinkedPR(identity.number)
       }
-      setLinkedGitLabIssue(null)
-      setLinkedGitLabMR(null)
       setLinkedWorkItem({
         type: identity.type,
         provider: 'github',
@@ -100,8 +94,6 @@ export function useGitHubSourceApplication(input: GitHubSourceApplicationInput) 
       lastAutoNameRef,
       setBranchNameOverride,
       setBranchNameOverridePreservesNameEdits,
-      setLinkedGitLabIssue,
-      setLinkedGitLabMR,
       setLinkedIssue,
       setLinkedPR,
       setLinkedTaskSourceContext,

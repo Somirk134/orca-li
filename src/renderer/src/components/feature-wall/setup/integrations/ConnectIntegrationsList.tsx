@@ -1,15 +1,6 @@
 import { Fragment, useState } from 'react'
 import { Trans } from 'react-i18next'
-import {
-  AzureDevOpsIntegrationCard,
-  GiteaIntegrationCard
-} from '@/components/integrations/source-control/token-source-control-integration-cards'
-import { BitbucketIntegrationCard } from '@/components/integrations/source-control/bitbucket-integration-card'
-import {
-  GitHubIntegrationCard,
-  GitLabIntegrationCard
-} from '@/components/integrations/source-control/cli-source-control-integration-cards'
-import { JiraIntegrationCard } from '@/components/integrations/task-trackers/jira-integration-card'
+import { GitHubIntegrationCard } from '@/components/integrations/source-control/cli-source-control-integration-cards'
 import { LinearIntegrationCard } from '@/components/integrations/task-trackers/linear-integration-card'
 import {
   IntegrationCardGroup,
@@ -105,10 +96,6 @@ export function ConnectIntegrationsList(): React.JSX.Element {
         >
           <IntegrationCardGroup>
             <GitHubIntegrationCard />
-            <GitLabIntegrationCard />
-            <BitbucketIntegrationCard />
-            <AzureDevOpsIntegrationCard />
-            <GiteaIntegrationCard />
           </IntegrationCardGroup>
         </IntegrationStep>
 
@@ -138,8 +125,8 @@ export function ConnectIntegrationsList(): React.JSX.Element {
               <Trans
                 i18n={i18n}
                 defaults={t(
-                  'auto.components.feature.wall.ConnectIntegrationsList.codeHostTasksSummary',
-                  '<provider>{{provider}}</provider> issues available as tasks · add Linear or Jira if your team plans work there',
+                  'auto.components.feature.wall.ConnectIntegrationsList.githubTasksSummary',
+                  '<provider>{{provider}}</provider> issues available as tasks · add Linear if your team plans work there',
                   { provider: status.codeHostTaskProviderName }
                 )}
                 components={{ provider: <span className="font-semibold text-foreground" /> }}
@@ -156,7 +143,6 @@ export function ConnectIntegrationsList(): React.JSX.Element {
         >
           <IntegrationCardGroup>
             <LinearIntegrationCard />
-            <JiraIntegrationCard />
           </IntegrationCardGroup>
           <p className="px-1 pt-0.5 text-[12px] leading-snug text-muted-foreground">
             {t(
@@ -166,7 +152,6 @@ export function ConnectIntegrationsList(): React.JSX.Element {
           </p>
           <IntegrationCardGroup>
             <GitHubIntegrationCard />
-            <GitLabIntegrationCard />
           </IntegrationCardGroup>
         </IntegrationStep>
       </div>

@@ -1,7 +1,6 @@
 import { defaultSchema, type Options as SanitizeSchema } from 'rehype-sanitize'
 import { defaultUrlTransform, type Options as MarkdownOptions } from 'react-markdown'
 import { GITHUB_CALLOUT_SANITIZE_ATTRIBUTE } from '../../../../shared/github/markdown/github-callouts'
-import { jiraImageReference } from '../../../../shared/jira/jira-attachment-image'
 
 export function isTrustedCompactImageSrc(src: string | undefined): src is string {
   if (!src) {
@@ -9,9 +8,7 @@ export function isTrustedCompactImageSrc(src: string | undefined): src is string
   }
   const normalized = src.trim().toLowerCase()
   return (
-    jiraImageReference(src) !== null ||
-    normalized.startsWith('blob:') ||
-    /^data:image\/(?:png|jpe?g|gif|webp);base64,/.test(normalized)
+    normalized.startsWith('blob:') || /^data:image\/(?:png|jpe?g|gif|webp);base64,/.test(normalized)
   )
 }
 
@@ -56,7 +53,7 @@ export const commentMarkdownSanitizeSchema: SanitizeSchema = {
     ...defaultSchema.protocols,
     // Allow file links through sanitize for native chat; other surfaces still strip them in URL transformation.
     href: [...(defaultSchema.protocols?.href ?? []), 'file'],
-    src: [...(defaultSchema.protocols?.src ?? []), 'data', 'blob', 'orca-jira-image']
+    src: [...(defaultSchema.protocols?.src ?? []), 'data', 'blob']
   }
 }
 

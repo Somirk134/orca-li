@@ -1,7 +1,10 @@
 import React, { useCallback } from 'react'
 import type { WorkspaceAttachment } from '../../../../../../shared/worktree/types'
 import { getWorkspaceAttachmentKey } from '../../../../../../shared/workspace-attachments/workspace-attachment-normalization'
-import { buildWorkspaceAttachmentEdits } from '../metadata/worktree-attachment-editing'
+import {
+  buildWorkspaceAttachmentEdits,
+  isSupportedWorkspaceAttachment
+} from '../metadata/worktree-attachment-editing'
 import type { WorktreeCardPrDisplay } from '../review/worktree-card-pr-display'
 import { getWorkspaceAttachments } from '../../../../../../shared/workspace-attachments/workspace-attachments'
 import { toast } from 'sonner'
@@ -21,7 +24,6 @@ export function useWorktreeCardSecondaryDetails({
   showStatus,
   showIssue,
   showLinearIssue,
-  showJiraIssue,
   showPR,
   showAutomation,
   showCli,
@@ -30,12 +32,7 @@ export function useWorktreeCardSecondaryDetails({
   issueDisplay,
   linearIssue,
   linearIssueDisplay,
-  jiraIssueDisplay,
   prDisplay,
-  linkedGitLabMR,
-  linkedBitbucketPR,
-  linkedAzureDevOpsPR,
-  linkedGiteaPR,
   newCardStyle,
   compactCards,
   cardDetails,
@@ -49,13 +46,11 @@ export function useWorktreeCardSecondaryDetails({
   const showUnreadEmphasis = showStatus && worktree.isUnread
   const hoverIssue = issueDisplay
   const hoverLinearIssue = linearIssueDisplay
-  const hoverJiraIssue = jiraIssueDisplay
   const hoverReview = prDisplay
   const statusLaneReview = statusPrDisplay ?? hoverReview
   const hoverComment = worktree.comment
   const metaIssue = showIssue ? hoverIssue : null
   const metaLinearIssue = showLinearIssue ? hoverLinearIssue : null
-  const metaJiraIssue = showJiraIssue ? hoverJiraIssue : null
   const metaReview = showPR ? hoverReview : null
   const metaAutomationProvenance = showAutomation ? worktree.automationProvenance : null
   const metaCliProvenance = showCli ? worktree.cliProvenance : null
@@ -122,18 +117,8 @@ export function useWorktreeCardSecondaryDetails({
   const handleOpenIssueInBrowser = openLinkedUrlInBrowser
   const handleOpenReviewInBrowser = openLinkedUrlInBrowser
   const hoverReviewProvider = hoverReview?.provider
-  const canUnlinkReview =
-    hoverReviewProvider === 'github' ||
-    (hoverReviewProvider === 'gitlab' && linkedGitLabMR !== null) ||
-    (hoverReviewProvider === 'bitbucket' && linkedBitbucketPR !== null) ||
-    (hoverReviewProvider === 'azure-devops' && linkedAzureDevOpsPR !== null) ||
-    (hoverReviewProvider === 'gitea' && linkedGiteaPR !== null)
-  const hasExplicitLinkedReview =
-    (hoverReviewProvider === 'github' && worktree.linkedPR !== null) ||
-    (hoverReviewProvider === 'gitlab' && linkedGitLabMR !== null) ||
-    (hoverReviewProvider === 'bitbucket' && linkedBitbucketPR !== null) ||
-    (hoverReviewProvider === 'azure-devops' && linkedAzureDevOpsPR !== null) ||
-    (hoverReviewProvider === 'gitea' && linkedGiteaPR !== null)
+  const canUnlinkReview = hoverReviewProvider === 'github'
+  const hasExplicitLinkedReview = hoverReviewProvider === 'github' && worktree.linkedPR != null
   const handleUnlinkReview = useCallback(
     async (item?: WorkspaceAttachment) => {
       const options = { executionHostId: worktree.hostId ?? 'local' }
@@ -159,37 +144,18 @@ export function useWorktreeCardSecondaryDetails({
         }
         return
       }
-      switch (hoverReviewProvider) {
-        case 'github':
-          if (hoverReview) {
-            const result = await updateWorktreeMeta(
-              worktree.id,
-              { linkedPR: null, suppressedGitHubPR: hoverReview.number },
-              options
-            )
-            if (!result.ok) {
-              toast.error(result.error)
-            }
-          }
-          return
-        case 'gitlab':
-          void updateWorktreeMeta(worktree.id, { linkedGitLabMR: null }, options)
-          return
-        case 'bitbucket':
-          void updateWorktreeMeta(worktree.id, { linkedBitbucketPR: null }, options)
-          return
-        case 'azure-devops':
-          void updateWorktreeMeta(worktree.id, { linkedAzureDevOpsPR: null }, options)
-          return
-        case 'gitea':
-          void updateWorktreeMeta(worktree.id, { linkedGiteaPR: null }, options)
-          break
-        case 'unsupported':
-        case undefined:
-          break
+      if (hoverReview?.provider === 'github') {
+        const result = await updateWorktreeMeta(
+          worktree.id,
+          { linkedPR: null, suppressedGitHubPR: hoverReview.number },
+          options
+        )
+        if (!result.ok) {
+          toast.error(result.error)
+        }
       }
     },
-    [hoverReview, hoverReviewProvider, updateWorktreeMeta, worktree]
+    [hoverReview, updateWorktreeMeta, worktree]
   )
   const handleOpenLinearIssueInOrca = useCallback(
     (e: React.MouseEvent) => {
@@ -204,11 +170,10 @@ export function useWorktreeCardSecondaryDetails({
   // The experimental card draws the PR in its status lane; Classic lists it with the other details.
   const reviewInStatusLane = newCardStyle
   const hasDetails =
-    getWorkspaceAttachments(worktree).length > 0 ||
+    getWorkspaceAttachments(worktree).filter(isSupportedWorkspaceAttachment).length > 0 ||
     hasWorktreeCardDetails({
       issue: metaIssue,
       linearIssue: metaLinearIssue,
-      jiraIssue: metaJiraIssue,
       review: reviewInStatusLane ? null : metaReview,
       comment: metaComment,
       automationProvenance: metaAutomationProvenance,
@@ -223,13 +188,11 @@ export function useWorktreeCardSecondaryDetails({
     showUnreadEmphasis,
     hoverIssue,
     hoverLinearIssue,
-    hoverJiraIssue,
     hoverReview,
     statusLaneReview,
     hoverComment,
     metaIssue,
     metaLinearIssue,
-    metaJiraIssue,
     metaReview,
     metaAutomationProvenance,
     metaCliProvenance,

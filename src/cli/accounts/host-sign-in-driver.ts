@@ -1,5 +1,4 @@
-// Drives a sign-in the host runs (`orca auth login`, `orca google connect`): waits for its prompt, shows
-// it, waits for the end, and on Ctrl+C stops it on the host and says whether it had already finished.
+// Waits for host sign-in and cancels it on interruption.
 import type { HostAccountSignInPhase } from '../../shared/agent-accounts/host-account-sign-in-types'
 import type { RuntimeStatus } from '../../shared/remote-runtime/session-graph/runtime-session-contracts'
 import type { HandlerContext } from '../dispatch/dispatch'

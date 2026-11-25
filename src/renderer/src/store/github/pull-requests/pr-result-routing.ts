@@ -11,7 +11,6 @@ import {
   withHostedReviewCacheEntry
 } from '../../slices/hosted-review/hosted-review-cache-state'
 import type { GitHubPRFallbackSource } from '../cache/cache-model'
-
 export function githubHostedReviewFallbackPRNumber(
   state: AppState,
   repoPath: string,
@@ -33,7 +32,6 @@ export function githubHostedReviewFallbackPRNumber(
   const hostedReview = state.hostedReviewCache[hostedReviewCacheKey]?.data
   return hostedReview?.provider === 'github' ? hostedReview.number : null
 }
-
 export function shouldClearHostedReviewForNoGitHubPR(
   entry: AppState['hostedReviewCache'][string] | undefined
 ): boolean {
@@ -46,11 +44,9 @@ export function shouldClearHostedReviewForNoGitHubPR(
   }
   return entry.data === null && isGitHubLinkedReviewHintKey(entry.linkedReviewHintKey)
 }
-
 export function isGitHubLinkedReviewHintKey(hintKey: string | undefined): boolean {
   return hintKey?.split('|').some((key) => key.startsWith('github:')) ?? false
 }
-
 export function prLookupHintKey(
   linkedPRNumber: number | null,
   fallbackPRNumber: number | null
@@ -60,7 +56,6 @@ export function prLookupHintKey(
   }
   return fallbackPRNumber !== null ? `fallback:${fallbackPRNumber}` : ''
 }
-
 export function linkedReviewHintKeyForNoGitHubPR(
   entry: AppState['hostedReviewCache'][string] | undefined
 ): string | undefined {
@@ -71,7 +66,6 @@ export function linkedReviewHintKeyForNoGitHubPR(
   }
   return entry?.linkedReviewHintKey
 }
-
 export function syncHostedReviewCacheFromGitHubPRResult(args: {
   cache: AppState['hostedReviewCache']
   repoPath: string
@@ -89,7 +83,10 @@ export function syncHostedReviewCacheFromGitHubPRResult(args: {
   preserveExistingPRForFallbackMiss?: boolean
   requestStartedAt?: number
   requestStartedEntry?: AppState['hostedReviewCache'][string]
-}): { cache: AppState['hostedReviewCache']; accepted: boolean } {
+}): {
+  cache: AppState['hostedReviewCache']
+  accepted: boolean
+} {
   const hostedReviewCacheKey = getHostedReviewCacheKey(
     args.repoPath,
     args.branch,
@@ -159,7 +156,6 @@ export function syncHostedReviewCacheFromGitHubPRResult(args: {
     accepted: true
   }
 }
-
 export function shouldWritePRCacheForHostedReviewSync(args: {
   hostedReviewSyncAccepted: boolean
   hostedReviewEntry: AppState['hostedReviewCache'][string] | undefined
@@ -179,7 +175,6 @@ export function shouldWritePRCacheForHostedReviewSync(args: {
     args.hostedReviewEntry.data.number === exactPRNumber
   )
 }
-
 function canPreserveReviewForFallbackMiss(state: PRInfo['state'] | undefined): boolean {
   return state === 'closed' || state === 'merged'
 }

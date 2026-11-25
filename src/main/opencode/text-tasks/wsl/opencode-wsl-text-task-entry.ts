@@ -20,13 +20,7 @@ const request = z.object({
   commandEnv: z.record(z.string(), z.string()).optional(),
   legacyVariantFlag: z.boolean().optional(),
   operation: z
-    .enum([
-      'commit-message',
-      'pull-request-fields',
-      'branch-name',
-      'jira-issue-summary',
-      'conversation-name'
-    ])
+    .enum(['commit-message', 'pull-request-fields', 'branch-name', 'conversation-name'])
     .optional(),
   timeoutMs: z.number().int().positive()
 })

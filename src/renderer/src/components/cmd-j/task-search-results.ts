@@ -1,6 +1,4 @@
 import type { GitHubWorkItem } from '../../../../shared/github/work-items/work-item-types'
-import type { GitLabWorkItem } from '../../../../shared/gitlab/gitlab-types'
-import type { JiraIssue } from '../../../../shared/jira/jira-types'
 import type { LinearIssue } from '../../../../shared/linear/issue-types'
 import {
   getTaskSourceCacheScope,
@@ -11,9 +9,7 @@ import { isWorktreePaletteQueryTooLarge } from '../../../../shared/palette-match
 
 export type CmdJTask =
   | { provider: 'linear'; issue: LinearIssue }
-  | { provider: 'jira'; issue: JiraIssue }
   | { provider: 'github'; issue: GitHubWorkItem }
-  | { provider: 'gitlab'; issue: GitLabWorkItem }
 
 export type CmdJTaskSearchResult = {
   id: string
@@ -42,18 +38,8 @@ export function makeCmdJTaskSearchResult(
   initialRepoId: string | null,
   hostLabel: string
 ): CmdJTaskSearchResult {
-  const identifier =
-    task.provider === 'linear'
-      ? task.issue.identifier
-      : task.provider === 'jira'
-        ? task.issue.key
-        : `#${task.issue.number}`
-  const status =
-    task.provider === 'linear'
-      ? task.issue.state.name
-      : task.provider === 'jira'
-        ? task.issue.status.name
-        : task.issue.state
+  const identifier = task.provider === 'linear' ? task.issue.identifier : `#${task.issue.number}`
+  const status = task.provider === 'linear' ? task.issue.state.name : task.issue.state
   return {
     id: `task:${getTaskSourceCacheScope(sourceContext)}:${task.issue.url}`,
     task,

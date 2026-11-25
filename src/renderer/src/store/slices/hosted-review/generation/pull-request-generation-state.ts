@@ -18,7 +18,6 @@ export type PullRequestGenerationContext = {
   requestId: number
   repoId: string
   branch: string
-  jiraIssueKey?: string | null
   /** The worktree owner's transport, captured when the request started. */
   runtimeTarget: RuntimeClientTarget
   /** The copy `runtimeTarget` answers for, so a same-path twin isn't patched with its result. */
