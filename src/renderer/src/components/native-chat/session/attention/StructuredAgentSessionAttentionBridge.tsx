@@ -35,7 +35,7 @@ import {
   subscribeBotBackgroundSessionTabs
 } from '../../../bots/bot-background-sessions'
 
-/** Subscribe per open tab: attention needs that tab’s surface/liveness, and reading it retires its host-pushed phone alerts. */
+/** Subscribe per open tab so reading a session retires its host's alerts. */
 function StructuredAgentSessionAttention({
   tab
 }: {
@@ -60,7 +60,7 @@ function StructuredAgentSessionOwnedAttention({
   const readFrontier = useRef<StructuredSubjectRead | undefined>(undefined)
   // Where the newest edge this tab was handed sits in the journal: what lit its row.
   const surfaced = useRef<AgentJournalCursor | undefined>(undefined)
-  // A remote prompt this desktop relayed to its phones, until the host says none is pending.
+  // A relayed remote prompt stays active until the host says none is pending.
   const relayedPrompt = useRef<
     { scope: AgentSessionExecutionLocation; raisedAt: number } | undefined
   >(undefined)

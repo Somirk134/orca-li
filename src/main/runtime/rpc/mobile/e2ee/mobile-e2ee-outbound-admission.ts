@@ -13,7 +13,6 @@ import type {
   MobileE2EEOutboundSocketMemory
 } from './mobile-e2ee-outbound-memory-budget'
 
-import { MOBILE_RPC_METHOD_ALLOWLIST } from '../../server/runtime-rpc-mobile-method-allowlist'
 import { classifyJsonRpcPrefix } from '../../../../../shared/json-stream/json-rpc-record-prefix'
 
 export type MobileE2EEOutboundBudgetClose = {
@@ -36,7 +35,9 @@ export function mobileE2EEReplyMethod(request: string): string {
   // Top-level keys only, so a nested params.method can't stand in for the request's.
   const envelope = classifyJsonRpcPrefix(request.slice(0, 512))
   const method = 'method' in envelope ? envelope.method : undefined
-  return method && MOBILE_RPC_METHOD_ALLOWLIST.has(method) ? method : 'other'
+  return typeof method === 'string' && /^[a-zA-Z][a-zA-Z0-9.]{0,95}$/.test(method)
+    ? method
+    : 'other'
 }
 
 export function mobileE2EETextPayloadAdmissionBytes(value: string): number {

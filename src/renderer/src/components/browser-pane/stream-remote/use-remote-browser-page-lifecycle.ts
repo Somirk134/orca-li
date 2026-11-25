@@ -302,7 +302,6 @@ export function useRemoteBrowserPageLifecycle({
     // Only the live stream's report is current; a new stream's ready replaces it.
     pagePointer: streamStatus.kind === 'live' ? viewer.pagePointer : null,
     // Kept through drops: the phone still holds the page, and the next stream's `driver` follows its ready.
-    pageDriver: viewer.pageDriver,
     runtimeWorktree,
     runtimeTarget,
     createRemoteOperationToken,

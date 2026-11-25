@@ -52,17 +52,14 @@ export function BrowserPagePane({
   isActive,
   chromeShortcutScope,
   isAutomationVisible,
-  isMobileDriven,
   isRemotelyViewed,
   isMountAdmitted = false,
-  inputLocked,
   onUpdatePageState,
   onSetUrl
 }: BrowserPagePaneProps): React.JSX.Element {
   const isPaintable = isBrowserPagePanePaintable({
     isActive,
     isAutomationVisible,
-    isMobileDriven,
     hasRemoteViewer: isRemotelyViewed
   })
   const pageViewport = ensureBrowserPageViewport(browserTab.id, workspaceId)
@@ -133,7 +130,7 @@ export function BrowserPagePane({
   // Why: presets and remote viewers override the guest's metrics, so the box no longer is its viewport.
   useBrowserPageViewportSizeFeedback(
     pageViewport?.content ?? null,
-    isActive && !browserTab.viewportPresetId && !isMobileDriven && !isRemotelyViewed,
+    isActive && !browserTab.viewportPresetId && !isRemotelyViewed,
     webviewRef,
     zoom
   )
@@ -149,8 +146,7 @@ export function BrowserPagePane({
     isActive,
     chromeShortcutScope,
     addressBarInputRef,
-    guestFocus,
-    inputLocked
+    guestFocus
   })
   const markup = useBrowserPageMarkupCapture(webviewRef)
   // Why: a blank tab reads as 'about:blank' or the resolved data: URL, so match both to keep the "New Browser Tab" overlay visible.
@@ -222,7 +218,6 @@ export function BrowserPagePane({
     setFindOpen,
     focusAddressBarNow,
     focusWebviewNow,
-    inputLocked,
     faviconUrl: browserTab.faviconUrl,
     webviewRef,
     lastKnownWebviewUrlRef,
@@ -287,15 +282,6 @@ export function BrowserPagePane({
     failedNavigationUrl
   )
   const showFailureOverlay = Boolean(browserTab.loadError) && !isBlankTab
-
-  useEffect(() => {
-    const webview = webviewRef.current
-    if (!webview) {
-      return
-    }
-    // Why: Electron webviews keep receiving native input under a React overlay unless their own hit testing is disabled.
-    webview.style.pointerEvents = inputLocked ? 'none' : 'auto'
-  }, [inputLocked])
 
   useEffect(() => {
     const webview = webviewRef.current
@@ -378,7 +364,7 @@ export function BrowserPagePane({
               sshRouted={sshRouted}
               autoRetry={{
                 active: isPaintable,
-                whileWindowHidden: isMobileDriven || isRemotelyViewed
+                whileWindowHidden: isRemotelyViewed
               }}
               isBlankTab={isBlankTab}
               containerRef={containerRef}

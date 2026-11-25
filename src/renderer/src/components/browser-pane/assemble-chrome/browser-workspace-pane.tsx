@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import { useAppStore } from '@/store/index'
 import { runtimeEnvironmentIdOrLocalUnlessTwin } from '@/lib/workspace/ownership/worktree-runtime-owner'
 import { isClientHostedBrowserPageHandle } from '@/store/slices/browser/hosts/browser-host-state'
@@ -6,12 +6,6 @@ import type { BrowserWorkspace as BrowserWorkspaceState } from '../../../../../s
 import { replacePersistentWebview } from '../host-guest/browser-webview-disposal'
 import { useBrowserAutomationVisiblePageIds } from '../host-guest/retention/browser-automation-visibility'
 import { getBrowserPagesForWorkspace } from './browser-pane-page-selection'
-import { BrowserMobileDriverOverlay } from './feedback/BrowserMobileDriverOverlay'
-import {
-  useBrowserDriverForPage,
-  useBrowserMobileDrivenPageIds
-} from '@/runtime/browser/ownership/browser-mobile-driver-state'
-import { IDLE_BROWSER_DRIVER } from '@/runtime/browser/ownership/browser-mobile-driver-store'
 import { useBrowserRemotelyViewedPageIds } from '@/runtime/browser/ownership/browser-remote-viewer-state'
 import { useContextualTour } from '@/components/contextual-tours/use-contextual-tour'
 import { getBrowserPageRuntimeEnvironmentId } from '../../../../../shared/browser/browser-page-runtime-owner'
@@ -28,7 +22,6 @@ import {
   useManagedBrowserProfileStatus
 } from './profile-routing/managed-browser-profile-hold'
 import { useBrowserPageMountAdmissions } from '../host-guest/retention/browser-page-mount-admission'
-import { takeBackAllFromPhone } from '../../terminal-pane/viewport/take-back-all-from-phone'
 
 export default function BrowserPane({
   browserTab,
@@ -64,7 +57,6 @@ export default function BrowserPane({
   )
   const browserPageIds = useMemo(() => browserPages.map((page) => page.id), [browserPages])
   const automationVisiblePageIds = useBrowserAutomationVisiblePageIds(browserPageIds)
-  const mobileDrivenPageIds = useBrowserMobileDrivenPageIds(browserPageIds)
   const remotelyViewedPageIds = useBrowserRemotelyViewedPageIds(browserPageIds)
   const localBrowserPages = useMemo(
     () =>
@@ -80,10 +72,6 @@ export default function BrowserPane({
   )
   const mountAdmissions = useBrowserPageMountAdmissions(localBrowserPageIds)
   const managedProfileStatus = useManagedBrowserProfileStatus(browserTab.sessionProfileId)
-  const pageDriver = useBrowserDriverForPage(activeBrowserPageId)
-  // Why: a runtime-backed page is streamed, never locally driven, so its driver must read idle.
-  const activeBrowserDriver = runtimeEnvironmentActive ? IDLE_BROWSER_DRIVER : pageDriver
-
   useEffect(() => {
     if (!runtimeEnvironmentActive) {
       return
@@ -98,26 +86,6 @@ export default function BrowserPane({
   const localBrowserPageVisible =
     isActive && activeBrowserPage !== null && !runtimeEnvironmentActive
   useContextualTour('browser', localBrowserPageVisible, 'browser_visible')
-
-  const reclaimActiveBrowserForDesktop = useCallback(async (): Promise<void> => {
-    if (!activeBrowserPageId) {
-      return
-    }
-    const { reclaimed } = await window.api.runtime.reclaimBrowserForDesktop(activeBrowserPageId)
-    if (!reclaimed) {
-      throw new Error('Could not reclaim browser control')
-    }
-  }, [activeBrowserPageId])
-
-  const takeBackAllForDesktop = useCallback(async (): Promise<void> => {
-    const { reclaimedBrowserPageIds } = await takeBackAllFromPhone(
-      useAppStore.getState().settings ?? undefined,
-      { includeBrowserPages: true }
-    )
-    if (activeBrowserPageId && !reclaimedBrowserPageIds.has(activeBrowserPageId)) {
-      throw new Error('Could not reclaim browser control')
-    }
-  }, [activeBrowserPageId])
 
   if (activeBrowserRuntimeEnvironmentId) {
     const environmentHandle =
@@ -186,7 +154,6 @@ export default function BrowserPane({
                       (isActive && page.id === activeBrowserPageId) ||
                       mountAdmissions[index] === '1',
                     isAutomationVisible: automationVisiblePageIds.has(page.id),
-                    isMobileDriven: mobileDrivenPageIds.has(page.id),
                     hasRemoteViewer: remotelyViewedPageIds.has(page.id)
                   })}
                 >
@@ -207,21 +174,14 @@ export default function BrowserPane({
                         page.id === activeBrowserPage?.id ? resolvedChromeShortcutScope : 'inactive'
                       }
                       isAutomationVisible={automationVisiblePageIds.has(page.id)}
-                      isMobileDriven={mobileDrivenPageIds.has(page.id)}
                       isRemotelyViewed={remotelyViewedPageIds.has(page.id)}
                       isMountAdmitted={mountAdmissions[index] === '1'}
-                      inputLocked={activeBrowserDriver.kind === 'mobile'}
                       onUpdatePageState={updateBrowserPageState}
                       onSetUrl={setBrowserPageUrl}
                     />
                   )}
                 </DeferredBrowserContent>
               ))}
-              <BrowserMobileDriverOverlay
-                driver={activeBrowserDriver}
-                onTakeBack={reclaimActiveBrowserForDesktop}
-                onTakeBackAll={takeBackAllForDesktop}
-              />
             </div>
           )}
         </SshRoutedBrowserPageGate>

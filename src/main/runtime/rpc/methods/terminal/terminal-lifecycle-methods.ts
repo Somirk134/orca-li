@@ -19,7 +19,6 @@ import {
   TerminalWait
 } from '../../../../../shared/rpc-contract/terminal/terminal-unary-params'
 import { TerminalSplit } from '../../../../../shared/rpc-contract/terminal/terminal-split-params'
-import { TerminalResizeForClient } from '../../../../../shared/rpc-contract/terminal/terminal-stream-params'
 
 export const TERMINAL_LIFECYCLE_METHODS = [
   defineMethod({
@@ -185,31 +184,6 @@ export const TERMINAL_LIFECYCLE_METHODS = [
     }
   }),
   ...TERMINAL_WORKSPACE_STOP_METHODS,
-  defineMethod({
-    name: 'terminal.resizeForClient',
-    permission: 'workspace',
-    params: TerminalResizeForClient,
-    handler: async (params, { runtime }) => {
-      // Reject stale handles before resize can reach the wrong PTY (#7718).
-      const leaf = runtime.resolveLiveLeafForHandle(params.terminal)
-      if (!leaf?.ptyId) {
-        throw new Error('no_connected_pty')
-      }
-      const result = await runtime.resizeForClient(
-        leaf.ptyId,
-        params.mode,
-        params.clientId,
-        params.mode === 'mobile-fit' ? params.cols : undefined,
-        params.mode === 'mobile-fit' ? params.rows : undefined
-      )
-      return {
-        terminal: {
-          handle: params.terminal,
-          ...result
-        }
-      }
-    }
-  }),
   defineMethod({
     name: 'terminal.focus',
     permission: 'workspace',

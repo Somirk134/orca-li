@@ -1,14 +1,14 @@
 import { useEffect } from 'react'
 import { stripSshReconnectOwnedErrorLines } from './terminal-error-display'
 import { mapPaneTerminalErrors } from './terminal-error-accumulation'
-import type { TerminalPaneMobileController } from '../controller/use-terminal-pane-mobile-actions'
+import type { TerminalPaneInputController } from '../controller/use-terminal-pane-input-actions'
 
 export function useSshReconnectErrorOwnership({
   setTerminalError,
   setTerminalErrorsByPaneId,
   sshReconnectOwnsTerminalErrors
 }: Pick<
-  TerminalPaneMobileController,
+  TerminalPaneInputController,
   'setTerminalError' | 'setTerminalErrorsByPaneId' | 'sshReconnectOwnsTerminalErrors'
 >) {
   // SSH reconnect owns its errors even while hidden; clear only those lines after recovery.

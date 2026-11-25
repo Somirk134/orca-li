@@ -35,7 +35,7 @@ const REF_MAINTENANCE_QUIT_DEADLINE_MS = 2_000
 /** Native steps that sit between core steps today; each runs synchronously at its point. */
 export type DesktopCoreShutdownNative = {
   /** Before schedulers, plugins and sessions stop: native observers, diagnostics and tray. */
-  afterPushStopped(): void
+  stopNativeObservers(): void
   /** Before the final save: browser guests, cookies and routes. */
   retireBrowsers(): NamedQuitTeardown[]
   /** After the final-save chain starts: the usage child and paired browser client hosts. */
@@ -49,7 +49,6 @@ export type DesktopCoreShutdownNative = {
 export function fenceDesktopCore(core: DesktopCore, releaseAgentAwake: () => void): void {
   flushUnsavedCloudSessions()
   fenceMainProcessCloudOnQuit()
-  core.runtimeRpc?.setMobileRelayPairingProvider(null)
   core.uninstallHookStatusRepublish?.()
   core.uninstallHookStatusRepublish = null
   releaseAgentAwake()
@@ -137,7 +136,6 @@ export function beginDesktopCoreShutdown(
   const paneGridFlush = runtime?.flushPaneGrids() ?? null
   // Before the daemon detaches: the next run reads quiet agents' retained frames from it.
   const paintLedgerSave = runtime?.saveReattachedPaintLedger() ?? null
-  // A renderer can veto before-quit; push must survive until quit is committed.
   markHostShuttingDown()
   const profileCheckpoint = core.checkpointProfile(profile.store, () => paneGridFlush)
   const removalShutdown = worktreeRemovalLifetime.close()
@@ -148,8 +146,7 @@ export function beginDesktopCoreShutdown(
       return false
     }
   )
-  core.desktopPushService?.stop()
-  native.afterPushStopped()
+  native.stopNativeObservers()
   const { pluginHostShutdown, codexBackfillRecoveryShutdown, structuredAgentSessionShutdown } =
     stopPluginsAndSessions(core, trigger)
   // Wait briefly for ref maintenance instead of killing mid-prune and stranding its lock; an orphan can finish safely.

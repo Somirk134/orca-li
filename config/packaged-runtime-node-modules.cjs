@@ -33,7 +33,6 @@ const PACKAGED_RUNTIME_PACKAGE_ROOTS = [
   'jsonc-parser',
   'node-pty',
   'proper-lockfile',
-  'qrcode',
   'smol-toml',
   'ssh2',
   'tweetnacl',

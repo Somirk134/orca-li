@@ -275,3 +275,5 @@ export function normalizePairedServerRow(
     activity: reportedActivity(parsed.data)
   }
 }
+
+export type PairedServerWorktreeRow = Record<string, unknown> & { hostId: `runtime:${string}` }

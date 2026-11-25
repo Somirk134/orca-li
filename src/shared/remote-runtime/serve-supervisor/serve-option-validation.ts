@@ -4,21 +4,13 @@ export type ServeOptionValidationInput = {
   /** Explicit --bind value; undefined/null means the host's default listener. */
   bind?: string | null
   noPairing: boolean
-  mobilePairing: boolean
   grantDesktopControl?: boolean
   allowPublic?: boolean
   refusePublic?: boolean
 }
 
 export function getServeOptionValidationError(options: ServeOptionValidationInput): string | null {
-  if (options.noPairing && options.mobilePairing) {
-    return 'Use either --mobile-pairing or --no-pairing, not both.'
-  }
-  if (options.mobilePairing && options.bind && options.bind !== '0.0.0.0') {
-    // Mobile offers widen the listener to all interfaces, which a pinned --bind refuses, so the QR could never be served.
-    return '--mobile-pairing needs --bind 0.0.0.0 (or no --bind); a narrower --bind cannot serve the mobile pairing offer.'
-  }
-  if (options.grantDesktopControl && (options.noPairing || options.mobilePairing)) {
+  if (options.grantDesktopControl && options.noPairing) {
     return '--grant-desktop-control applies only to the default runtime pairing offer.'
   }
   if (options.allowPublic && options.refusePublic) {
@@ -30,8 +22,6 @@ export function getServeOptionValidationError(options: ServeOptionValidationInpu
 const SERVE_SECURITY_FLAG_NAMES = [
   '--no-pairing',
   '--serve-no-pairing',
-  '--mobile-pairing',
-  '--serve-mobile-pairing',
   '--grant-desktop-control',
   '--serve-grant-desktop-control',
   '--pairing-address',

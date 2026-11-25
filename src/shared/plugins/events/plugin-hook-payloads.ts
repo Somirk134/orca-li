@@ -132,7 +132,7 @@ export const PLUGIN_HOOK_SPECS = {
     mutable: ['text', 'enter'],
     deadlineMs: PLUGIN_HOOK_DEFAULT_DEADLINE_MS,
     summary:
-      'Text Orca, the CLI or a plugin is about to send to a terminal. A person typing (on the desktop, a phone or a paired client) is never hooked, and prompts Orca submits to an agent take `agent.prompt.before` instead. Writes to one terminal stay in order while a hook decides. Rewrite `text` or `enter` with `next`, or return `{ deny }` to refuse the send.'
+      'Text Orca, the CLI or a plugin is about to send to a terminal. A person typing on the desktop or a paired client is never hooked, and prompts Orca submits to an agent take `agent.prompt.before` instead. Writes to one terminal stay in order while a hook decides. Rewrite `text` or `enter` with `next`, or return `{ deny }` to refuse the send.'
   },
   'workspace.create.before': {
     payload: workspaceCreateBeforeHookPayloadSchema,

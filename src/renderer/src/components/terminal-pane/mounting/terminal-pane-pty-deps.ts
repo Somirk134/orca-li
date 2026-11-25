@@ -85,7 +85,7 @@ export function createTerminalPanePtyDeps(args: {
     clearExitedPanePtyLayoutBinding: deps.clearExitedPanePtyLayoutBinding,
     clearExitedPanePtyLayoutBindingForLeaf: deps.clearExitedPanePtyLayoutBindingForLeaf,
     onStartupBound: deps.onStartupBound,
-    refreshMobileOverlays: deps.refreshMobileOverlays,
+    refreshTerminalViewport: deps.refreshTerminalViewport,
     deferPtyInput: (paneId, data, forward) => {
       const suppression =
         refs.httpLinkClickFallbackDisposablesRef.current.get(paneId)?.ptyMouseSuppression

@@ -96,11 +96,11 @@ export function parseHostAccessLink(input: string): ParseHostAccessLinkResult {
       message: 'Enter an Orca access link or bare pairing code.'
     }
   }
-  if (pairing.scope === 'mobile') {
+  if (pairing.scope !== 'runtime') {
     return {
       ok: false,
       kind: 'mobile-only',
-      message: 'This link grants mobile-only access. Generate a link for another Orca client.'
+      message: 'Phone access has been retired. Generate an access link for another Orca desktop.'
     }
   }
   let endpoint: URL

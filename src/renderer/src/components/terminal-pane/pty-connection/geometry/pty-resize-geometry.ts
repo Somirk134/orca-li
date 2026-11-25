@@ -2,8 +2,7 @@ import { isRemoteRuntimePtyId } from '../../../../../../shared/remote-runtime/re
 import type { ManagedPaneInternal } from '@/lib/pane-manager/pane-manager-types'
 import { safeFit } from '@/lib/pane-manager/terminal-fit/pane-fit'
 import { requestStablePaneFit } from '@/lib/pane-manager/terminal-fit/pane-fit-resize-observer'
-import { getFitOverrideForPty } from '@/lib/pane-manager/terminal-fit/mobile-fit-overrides'
-import { isPtyLocked } from '@/lib/pane-manager/mobile-driver-state'
+import { getFitOverrideForPty } from '@/lib/pane-manager/terminal-fit/terminal-fit-overrides'
 import { reconcilePtySizeAcrossFrames } from '../../viewport/pty-size-reconcile'
 import { shouldClaimRemoteDesktopViewport } from '../../viewport/remote-desktop-viewport-claim'
 import { deferTerminalGeometryMutationDuringRebuild } from '@/lib/pane-manager/terminal-scroll/terminal-scroll-intent-rebuild'
@@ -134,7 +133,7 @@ export function installPtyResizeGeometry(session: ConnectPanePtySession): void {
       spawnRows,
       isAlive: () => !session.disposed && session.transport.getPtyId() === ptyId,
       // Skip mobile-owned frames without cancelling the reconcile window.
-      isParked: () => Boolean(getFitOverrideForPty(ptyId)) || isPtyLocked(ptyId),
+      isParked: () => Boolean(getFitOverrideForPty(ptyId)),
       // Hand off only after visible grid stability; hidden mounts still need late-layout correction.
       isAuthoritative: () => session.isRendererPtyResizeAuthoritative(),
       measure: () => {

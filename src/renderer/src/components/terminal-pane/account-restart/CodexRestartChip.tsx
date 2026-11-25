@@ -3,7 +3,7 @@ import { RefreshCw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useAppStore } from '../../../store/index'
 import { useTranslate } from '@/i18n/use-translate'
-import { shouldFocusMobileDriverAction } from '../mobile-driver/mobile-driver-overlay-focus'
+import { shouldFocusTerminalAction } from '../viewport/terminal-action-focus'
 import { awaitsCodexRestartAnswer } from './codex-restart-notice-state'
 
 function isInsideHiddenTree(element: HTMLElement): boolean {
@@ -88,7 +88,7 @@ function LoudRestartOverlay({
       return
     }
     const paneScope = root.parentElement
-    if (shouldFocusMobileDriverAction(document.activeElement, document.body, paneScope)) {
+    if (shouldFocusTerminalAction(document.activeElement, document.body, paneScope)) {
       root.focus()
     }
   }, [

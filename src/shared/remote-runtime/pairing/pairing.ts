@@ -15,7 +15,7 @@ export function encodePairingOffer(offer: PairingOffer): string {
   if (base64url.length > PAIRING_CODE_MAX_CHARACTERS) {
     throw new Error('Pairing offer exceeds safe size')
   }
-  // Android camera intents and Expo Router retain custom-scheme query parameters more reliably than fragments.
+  // Keep copied access links compatible with previously issued query-parameter links.
   return `orca://pair?code=${base64url}`
 }
 
@@ -51,7 +51,7 @@ function extractPairingCodeFromUrl(url: string): string | null {
   return parsed.hash ? parsed.hash.slice(1) || null : null
 }
 
-// Mobile paste accepts either the copied deep link or bare base64 code.
+// Accept copied access links and bare pairing codes.
 export function parsePairingCode(input: string): PairingOffer | null {
   if (input.length > PAIRING_INPUT_MAX_CHARACTERS) {
     return null

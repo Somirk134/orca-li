@@ -10,7 +10,7 @@ import {
 } from '../../../../shared/remote-runtime/pairing/device-key-proof'
 import { DeviceRegistry } from '../server/pairing/device-registry'
 import { DEVICE_REGISTRY_FILENAME } from '../server/pairing/mobile-pairing-files'
-import { SimulatedMobileE2EEV2Peer } from '../../mobile-cloud-relay/testing/simulated-mobile-e2ee-v2-peer'
+import { SimulatedPairedE2EEV2Peer } from './testing/simulated-paired-e2ee-v2-peer'
 import { registerSocketDeviceKey } from '../server/runtime-rpc-device-key-registration'
 import { generateKeyPair } from '../../../../shared/remote-runtime/e2ee/node/e2ee-crypto'
 import {
@@ -70,7 +70,7 @@ function harness(registry: DeviceRegistry, metadata?: MobileSocketTransportMetad
   /** Opens a direct v2 socket and sends `auth(transcriptHashB64)`; returns the decoded verdict. */
   function connect(auth: (transcriptHashB64: string) => Record<string, unknown>) {
     const ws = new FakeSocket()
-    const peer = new SimulatedMobileE2EEV2Peer(
+    const peer = new SimulatedPairedE2EEV2Peer(
       nacl.box.keyPair(),
       desktop.publicKey,
       metadata?.transport === 'relay' ? metadata.relayHostId : null
@@ -99,10 +99,10 @@ describe('device-key authentication (host)', () => {
     // Rows paired before single-use tickets may be shared by several installations.
     const dir = mkdtempSync(join(tmpdir(), 'orca-device-key-'))
     const legacy = {
-      deviceId: 'legacy-phone',
-      name: 'Phone',
+      deviceId: 'legacy-desktop',
+      name: 'Desktop',
       token: 'legacy-token',
-      scope: 'mobile' as const,
+      scope: 'runtime' as const,
       pairedAt: 1,
       lastSeenAt: 2
     }
@@ -116,7 +116,7 @@ describe('device-key authentication (host)', () => {
     const params = {
       devicePublicKeyB64: Buffer.from(key.publicKey).toString('base64'),
       deviceProofB64: sign(key, 'register', migrating.transcriptHashB64),
-      deviceLabel: 'Pixel‮ evil\u0007'
+      deviceLabel: 'Desktop‮ evil\u0007'
     }
     const forked = registerSocketDeviceKey(registry, migrating.socket!, params)
     // A lost reply retried with the same key returns the same row.
@@ -124,8 +124,8 @@ describe('device-key authentication (host)', () => {
     expect(registry.getDevice(forked.deviceId)).toMatchObject({
       credentialKind: 'device-key',
       forkedFrom: legacy.deviceId,
-      name: 'Pixel evil',
-      scope: 'mobile'
+      name: 'Desktop evil',
+      scope: 'runtime'
     })
     expect(registry.getDevice(forked.deviceId)?.token).toBeUndefined()
 
@@ -151,7 +151,7 @@ describe('device-key authentication (host)', () => {
     })
     expect(otherFork.deviceId).not.toBe(forked.deviceId)
 
-    registry.rotatePendingDevice('New QR', 'mobile')
+    registry.rotatePendingDevice('New QR', 'runtime')
     expect(
       connect((keyedHash) => ({
         deviceId: forked.deviceId,
@@ -186,7 +186,7 @@ describe('device-key authentication (host)', () => {
 
   it('refuses a keyed row presented with a token, a replayed proof and a wrong-purpose proof', () => {
     const registry = freshRegistry()
-    const legacy = registry.addDevice('Phone', 'mobile')
+    const legacy = registry.addDevice('Desktop', 'runtime')
     const { connect } = harness(registry)
     const migrating = connect(() => ({ deviceToken: legacy.token }))
     const key = nacl.sign.keyPair()
@@ -222,13 +222,13 @@ describe('device-key authentication (host)', () => {
 
   it("accepts a fork over its token row's Relay binding and refuses other bindings without a revocation verdict", () => {
     const registry = freshRegistry()
-    const legacy = registry.addDevice('Phone', 'mobile')
-    const stranger = registry.addDevice('Other phone', 'mobile')
+    const legacy = registry.addDevice('Desktop', 'runtime')
+    const stranger = registry.addDevice('Other desktop', 'runtime')
     const key = nacl.sign.keyPair()
     const forked = registry.forkDeviceKey(
       legacy.deviceId,
       Buffer.from(key.publicKey).toString('base64'),
-      'Phone'
+      'Desktop'
     )
     const relay = (relayDeviceId: string): MobileSocketTransportMetadata => ({
       transport: 'relay',

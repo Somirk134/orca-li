@@ -12,7 +12,7 @@ import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/h
 import type { AgentJournalCursor } from '../../../../../shared/agent-session/journal/agent-session-journal-identity'
 import { structuredAgentSessionHostSupports } from '../host-capabilities/structured-agent-session-host-support'
 
-/** The user read this chat: the owning host withdraws the phone alerts it pushed for it. An older
+/** The user read this chat: the owning host retires its notifications. An older
  *  host has no such method and is skipped; a failure is bookkeeping and only logged. */
 export async function acknowledgeStructuredAgentSessionAttention(
   target: RuntimeClientTarget,

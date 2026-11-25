@@ -18,7 +18,6 @@ import type { BrowserOverlayViewport } from '../describe-page/browser-annotation
 import type { BrowserGuestAnnotationViewportBridge } from '../annotate/use-browser-guest-annotate-tools'
 import { attachBrowserPageWebview } from './lifecycle/attach-browser-page-webview'
 import { webviewRegistry } from './webview-registry'
-import { setBrowserPageWebviewInputLock } from './lifecycle/browser-page-webview'
 import type {
   BrowserPageRecoveryNavigationValidation,
   BrowserPageUrlSetter,
@@ -53,7 +52,6 @@ export function useBrowserPageWebviewLifecycle({
   setFindOpen,
   focusAddressBarNow,
   focusWebviewNow,
-  inputLocked,
   faviconUrl,
   webviewRef,
   lastKnownWebviewUrlRef,
@@ -91,7 +89,6 @@ export function useBrowserPageWebviewLifecycle({
   setFindOpen: Dispatch<SetStateAction<boolean>>
   focusAddressBarNow: () => boolean
   focusWebviewNow: () => boolean
-  inputLocked: boolean
   faviconUrl: string | null
   webviewRef: MutableRefObject<Electron.WebviewTag | null>
   lastKnownWebviewUrlRef: MutableRefObject<string | null>
@@ -105,7 +102,6 @@ export function useBrowserPageWebviewLifecycle({
   const guestRecoveryPendingRef = useRef(false)
   const validateVisibleGuestRegistrationRef = useRef<() => void>(() => {})
   const wasPaintableForGuestValidationRef = useRef(isPaintable)
-  const inputLockedRef = useRef(inputLocked)
   const faviconUrlRef = useRef<string | null>(faviconUrl)
   const initialBrowserUrlRef = useRef(browserTabUrl)
   // Why: CDP viewport emulation doesn't survive renderer process swaps, so reapply the preset from this ref on every dom-ready.
@@ -121,17 +117,9 @@ export function useBrowserPageWebviewLifecycle({
   } = annotationViewportBridge
 
   useLayoutEffect(() => {
-    inputLockedRef.current = inputLocked
     viewportPresetIdRef.current = viewportPresetId
     isPaintableRef.current = isPaintable
-  }, [inputLocked, isPaintable, viewportPresetId])
-
-  useLayoutEffect(() => {
-    const webview = webviewRef.current
-    if (webview) {
-      setBrowserPageWebviewInputLock(webview, inputLocked)
-    }
-  }, [inputLocked, webviewRef])
+  }, [isPaintable, viewportPresetId])
 
   useEffect(() => {
     initialBrowserUrlRef.current = browserTabUrl
@@ -166,7 +154,6 @@ export function useBrowserPageWebviewLifecycle({
       webviewPartition,
       isActive,
       isPaintable,
-      inputLockedRef,
       webviewRef,
       handleInternalFileDragOverRef,
       handleInternalFileDropRef,

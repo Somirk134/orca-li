@@ -1290,7 +1290,6 @@
       },
       "askNewHomeChat": "开始新的主聊天前询问",
       "askNewHomeChatDescription": "在“新的主聊天”替换 bot 当前的对话之前进行确认",
-      "notifyCouldNotFinishOnHostDescription": "当自动化运行或工作者失败时。只有与 {{host}} 配对的手机会收到通知",
       "group": {
         "noAccount": "Orca 账户",
         "notSignedIn": "未登录 · {{computers}}",
@@ -1341,6 +1340,9 @@
     },
     "artifacts": {
       "teamDisabled": "你的团队已关闭产物分享"
+    },
+    "runtimePairing": {
+      "retiredPhoneGrant": "手机访问已停用。撤销会移除本地访问权限，并将云端清理加入队列。"
     }
   },
   "menu": {
@@ -2458,11 +2460,8 @@
         "a8d2bf8e9e": "没有可关闭的活动浏览器选项卡",
         "f000b2ff76": "没有活动的工作树",
         "7a64b31991": "当远程运行时处于活动状态时，本地终端创建不可用",
-        "ef223fbb6b": "有设备尝试连接但未配对",
         "unresolvedTerminalWorktreeOwner": "由于无法解析工作树所有者，终端创建不可用",
-        "unsent_notes_close_canceled": "浏览器标签页 {{value0}} 有未发送的注释，用户选择保持其打开",
-        "repairClientFromRuntimeSettings": "请在“设置 → 运行环境”中重新配对 Orca 客户端。",
-        "openRemoteSettings": "打开远程设置"
+        "unsent_notes_close_canceled": "浏览器标签页 {{value0}} 有未发送的注释，用户选择保持其打开"
       },
       "useSettingsNavigationMetadata": {
         "4a728cd56b": "仍在完善中的新功能，欢迎试用",
@@ -4341,18 +4340,6 @@
           "CloseTerminalDialog": {
             "1d1a7a9c1f": "取消",
             "stop_agent_title": "停止此代理？"
-          },
-          "MobileDriverOverlay": {
-            "c6460cf584": "收回",
-            "c44659e09f": "手机控制中",
-            "c7e4a2b8f1": "手机正在控制",
-            "4b7e1c9a20": "尺寸仍适合您的手机",
-            "9d2f6a3e58": "您的手机会话结束了，恢复以适合此窗口",
-            "1e5c8b7d43": "恢复",
-            "6a3d9f2c71": "全部恢复",
-            "8c1a5e9f36": "桌面打字已暂停，输出持续流动",
-            "2f7b4d1e95": "全部收回",
-            "3a9c5f7e12": "最小化"
           },
           "TerminalAgentSessionForkDialog": {
             "17fc841e59": "复制上下文",
@@ -8651,7 +8638,7 @@
           "c258cb96dc": "选择通知声音",
           "2a2033c388": "选择发送桌面通知时 Orca 播放的警报",
           "b6fc369244": "后台终端发出响铃字符",
-          "e4b5e909ff": "关闭时，被侧边栏“筛选条件”菜单中的隐藏开关隐藏的工作区不显示未读圆点，也不会向这台电脑或你的手机发送通知",
+          "e4b5e909ff": "关闭时，被侧边栏“筛选条件”菜单中的隐藏开关隐藏的工作区不显示未读圆点，也不会向这台电脑发送通知",
           "55f901a59b": "编码代理完成并变得空闲",
           "deff6d30da": "后台事件的本机系统通知",
           "0fadad17ce": "无法播放通知声音",
@@ -11406,7 +11393,7 @@
         },
         "agent-workspace-trust-copy": {
           "title": "Orca 启动智能体时信任该文件夹",
-          "description": "Orca 启动的智能体可以跳过“Do you trust this folder?”提示，因此项目的智能体钩子和设置会立即运行。你可以在某个仓库的设置中为该仓库关闭此项。关闭此项可让智能体始终自行询问。在你没有看着时运行的智能体（例如编排工作进程、自动化以及从手机启动的智能体）如果发出询问，会一直等待，直到你在它的终端中作答。已信任的文件夹仍保持信任。"
+          "description": "Orca 启动的智能体可以跳过“Do you trust this folder?”提示，因此项目的智能体钩子和设置会立即运行。你可以在某个仓库的设置中为该仓库关闭此项。关闭此项可让智能体始终自行询问。在你没有看着时运行的智能体（例如编排工作进程、自动化以及从其他客户端启动的智能体）如果发出询问，会一直等待，直到你在它的终端中作答。已信任的文件夹仍保持信任。"
         },
         "agent-generated-tab-title-copy": {
           "19ad21615a": "自动生成标签页标题",
@@ -12384,7 +12371,7 @@
           "connected": "已连接",
           "reconnectRequired": "会话已过期，请重新登录以使用云功能",
           "unavailable": "此构建不支持 Orca 登录",
-          "signedOut": "登录以启用 Orca 云功能，包括产物和 Orca Relay",
+          "signedOut": "登录 Orca 账户以分享产物和技能",
           "checking": "正在检查账户状态…",
           "account": "Orca 账户",
           "signOut": "退出登录",
@@ -12392,7 +12379,7 @@
           "signIn": "登录 Orca",
           "title": "Orca 账户",
           "description": "分享工作，并从另一个 Orca 客户端连接到此电脑。",
-          "searchDescription": "登录或退出产物和 Orca Relay 使用的账户",
+          "searchDescription": "登录或退出用于分享产物和技能的账户",
           "managed": "你的团队管理着部分 Orca 设置",
           "deviceReportNamedViewers": "{{teams}} 的所有者和管理员可以查看此设备的报告",
           "deviceReportViewers": "团队所有者和管理员可以查看此设备的报告",
@@ -12401,8 +12388,6 @@
           "benefitsTitle": "账户已包含",
           "artifactsTitle": "产物分享",
           "artifactsDescription": "发布 HTML 和 Markdown 文件，然后在 Orca 中管理所有分享链接",
-          "relayTitle": "Orca Relay",
-          "relayDescription": "让另一个 Orca 客户端跨网络连接到此电脑。",
           "skillsTitle": "技能分享",
           "skillsDescription": "通过非公开链接分享单个技能或整套技能，并在你使用的任何设备上安装",
           "keywordAccount": "账户",
@@ -12410,7 +12395,6 @@
           "keywordLogout": "退出登录",
           "keywordSignIn": "登录",
           "keywordSignOut": "退出登录",
-          "keywordRelay": "中继",
           "keywordCloud": "云"
         },
         "automations": {
@@ -17136,13 +17120,6 @@
             "02e89014c5": "从 {{value1}}{{value2}} 导入 {{value0}} cookie",
             "d40d584769": "已从文件导入 {{value0}} 个 Cookie"
           },
-          "BrowserMobileDriverOverlay": {
-            "a6914ee43f": "收回",
-            "f4ecd61552": "该选项卡由您的手机控制，收回来在桌面上使用它",
-            "d9768ec642": "浏览器输入已暂停",
-            "20539eca03": "移动端正在控制此浏览器",
-            "7c31b0da94": "无法收回此标签页，请检查手机会话后重试"
-          },
           "BrowserPane": {
             "1ded0d3168": "复制截图",
             "f30d2d35a7": "截图",
@@ -18299,7 +18276,7 @@
           "signout": {
             "confirm": {
               "title": "退出 Orca？",
-              "description": "重新登录前，产物和 Orca Relay 将不可用，本地项目和工作树不会受到影响",
+              "description": "退出登录后，产物和技能分享将暂停，直到你再次登录",
               "cancel": "取消",
               "action": "退出登录"
             }
@@ -18655,13 +18632,11 @@
       "UnexpectedSignoutCard": {
         "9f2c1a4b7d": "你已退出登录",
         "3e8f5c2a91": "关闭",
-        "7b4d9e1f2a": "以 {{value0}} 重新登录以恢复产物分享、Orca Relay 和技能分享",
-        "5a1c8d3e6f": "重新登录以恢复产物分享、Orca Relay 和技能分享",
+        "7b4d9e1f2a": "以 {{value0}} 重新登录以恢复产物和技能分享",
+        "5a1c8d3e6f": "重新登录以恢复产物和技能分享",
         "1f6b2c9d4e": "重新登录后可用",
         "8d2e4f7a1b": "产物分享",
         "2c9a5b6e8d": "发布 HTML 和 Markdown 文件，并在 Orca 中管理所有分享链接",
-        "6e3f1a9c5b": "Orca Relay",
-        "4b7d2e8f1a": "让另一个 Orca 客户端跨网络连接到此电脑。",
         "9a4c6b2d7e": "技能分享",
         "3d8e5f1b9c": "通过非公开链接分享技能，并在你使用的任何计算机上安装",
         "c5b3e8a17d": "登录 Orca"
@@ -21725,7 +21700,7 @@
           "fallbackHost": "此服务器",
           "updateFailed": "无法更新 {{host}} 上的通知设置",
           "unsupported": "请更新 {{host}} 上的 Orca 以在这里更改其通知设置",
-          "enabledDescription": "{{host}} 为其智能体和终端发出的通知，包括发送到你手机的推送",
+          "enabledDescription": "{{host}} 为其智能体和终端发出的通知",
           "sectionDescription": "{{host}} 为其智能体和终端发出的通知"
         }
       },

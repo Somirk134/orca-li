@@ -25,7 +25,6 @@ export async function initializeMultiplexStream(
   onInstalled: (stream: TerminalMultiplexStream) => void
 ): Promise<TerminalMultiplexStream | null> {
   const { runtime, connectionId, streams, registerBinaryStreamHandler } = state
-  const isMobile = request.client?.type === 'mobile'
   const remoteDesktopSubscriptionKey = `multiplex:${connectionId}:${request.streamId}`
   const supportsOutputCadence =
     request.capabilities?.outputCadence === 1 &&
@@ -36,7 +35,7 @@ export async function initializeMultiplexStream(
     terminal: request.terminal,
     ptyId,
     client: request.client,
-    isMobile,
+    isMobile: false,
     ackOutput: request.capabilities?.ackOutput === 1,
     ackInFlightBytes: 0,
     ackWindowBytes: TERMINAL_MULTIPLEX_ACK_STREAM_INITIAL_WINDOW_BYTES,
@@ -121,11 +120,11 @@ export async function initializeMultiplexStream(
       stream.outputBatcher.flush()
     }
   })
-  // Remote xterm answers delivered queries; paused streams and unelected phones return reply authority to main.
+  // Paused remote views return terminal query reply authority to main.
   const releaseViewSubscriber = runtime.registerRemoteTerminalViewSubscriber(
     ptyId,
     () => stream.outputPaused,
-    isMobile ? request.client?.id : undefined,
+    undefined,
     stream.supportsOutputPause && request.capabilities?.paneVisibility === 1,
     state.viewer
   )
@@ -143,15 +142,12 @@ export async function initializeMultiplexStream(
     unsubscribeEndpointLoss()
   }
 
-  if (isMobile && request.client?.id) {
-    await runtime.handleMobileSubscribe(ptyId, request.client.id, request.viewport)
-  } else if (request.client?.id && request.viewport) {
+  if (request.client?.id && request.viewport) {
     // Subscribe records cleanup/geometry without ownership; later activity claims it.
     stream.registeredRemoteDesktopDriver = true
     stream.pendingRemoteDesktopViewport = request.viewport
   }
   if (
-    !isMobile &&
     request.client?.id &&
     stream.registeredRemoteDesktopDriver &&
     stream.pendingRemoteDesktopViewport

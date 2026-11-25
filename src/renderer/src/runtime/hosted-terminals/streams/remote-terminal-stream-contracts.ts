@@ -39,13 +39,10 @@ export type RemoteRuntimeMultiplexedTerminalCallbacks = {
   onEnd?: (verdict: TerminalStreamEndVerdict) => void
   onError?: (message: string) => void
   onFitOverrideChanged?: (event: {
-    mode: 'mobile-fit' | 'remote-desktop-fit' | 'desktop-fit'
+    mode: 'remote-desktop-fit' | 'desktop-fit'
     cols: number
     rows: number
   }) => void
-  onDriverChanged?: (
-    driver: { kind: 'idle' } | { kind: 'desktop' } | { kind: 'mobile'; clientId: string }
-  ) => void
   onWriteUnavailable?: () => void
   /** Cumulative host ack of sequenced input through `appliedSeq` (negotiated streams only). */
   onInputAck?: (appliedSeq: number, kind: TerminalInputAckKind) => void

@@ -191,7 +191,6 @@ export abstract class OrcaRuntimeWithStateFields extends OrcaRuntimeWithBots {
       subscriptions: this.subscriptions,
       mobileNotifications: this.mobileNotifications,
       accounts: this.accounts,
-      browserDrivers: this.browserDrivers,
       messageWaiters: this.messageWaiters
     })
     this.skillCommands = new RuntimeSkillCommands({

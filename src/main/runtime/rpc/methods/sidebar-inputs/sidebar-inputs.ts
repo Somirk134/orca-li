@@ -1,7 +1,6 @@
 import { defineMethod } from '../../core'
 import { requireSwitchedOn } from '../../../construction/require-sidebar-inputs-enabled'
 import { readRuntimeDesktopSidebarFacts } from '../../../sidebar-inputs/sidebar-inputs-feed-domains'
-import { isHostOwnPhone } from '../../callers/host-own-phone'
 import { SidebarInputsReadParams } from '../../../../../shared/sidebar-list/feed/sidebar-inputs-feed-contract'
 import { SidebarSessionBeginParams } from '../../../../../shared/rpc-contract/client-ui/sidebar-session-params'
 import { SetCollapsedParams } from '../../../../../shared/rpc-contract/workspaces/workspace-view-collapse-params'
@@ -63,18 +62,15 @@ export const SIDEBAR_INPUT_METHODS = [
     name: 'sidebarInputs.read',
     permission: 'workspace',
     params: SidebarInputsReadParams,
-    // Serve only this host's window/own phone; delegated phones use their desktop feed, while other desktops/web build their own.
+    // Paired desktops build their own feed from this host's facts.
     handler: async (params, context) => {
       const feed = requireSwitchedOn(context.runtime.sidebarInputsFeed)
       const { connectionId } = context
-      const ownView = isHostOwnPhone(context) || context.caller?.kind === 'desktop'
+      const ownView = context.caller?.kind === 'desktop'
       if (!ownView || connectionId === undefined) {
-        throw Object.assign(
-          new Error('Only this host’s own window and phone read its sidebar feed.'),
-          {
-            code: 'forbidden'
-          }
-        )
+        throw Object.assign(new Error('Only this host’s own window reads its sidebar feed.'), {
+          code: 'forbidden'
+        })
       }
       // A connection already closed has run its cleanups; subscribing it now would never release.
       if (context.signal?.aborted) {

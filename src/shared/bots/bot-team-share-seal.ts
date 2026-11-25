@@ -5,7 +5,6 @@ import {
   encodeDeviceProofMessage,
   verifyDeviceProof
 } from '../remote-runtime/pairing/device-key-proof'
-import { PAIRING_RELAY_OFFER_FIELDS } from '../remote-runtime/pairing/mobile-relay-pairing-offer'
 import { AGENT_SESSION_MESSAGE_IMAGE_MAX_COUNT } from '../agent-session/agent-session-attachments'
 import {
   Identifier,
@@ -20,12 +19,35 @@ const Id = Identifier('Invalid id', 128)
 // Canonical padded base64 of 32 bytes (the contract's CANONICAL_KEY_B64).
 const Curve25519Key = z.string().regex(/^[A-Za-z0-9+/]{42}[AEIMQUYcgkosw048]=$/)
 
+function isCanonicalHttpsOrigin(value: string): boolean {
+  if (value.length > 2048 || new TextEncoder().encode(value).length > 2048) {
+    return false
+  }
+  try {
+    const parsed = new URL(value)
+    return parsed.protocol === 'https:' && value === parsed.origin
+  } catch {
+    return false
+  }
+}
+
+const BotTeamShareRelayOffer = z.object({
+  v: z.literal(1),
+  directorUrl: z.string().min(1).refine(isCanonicalHttpsOrigin, 'Expected canonical HTTPS origin'),
+  cellUrl: z.string().min(1).refine(isCanonicalHttpsOrigin, 'Expected canonical HTTPS origin'),
+  assignmentEpoch: z.number().int().min(0).max(Number.MAX_SAFE_INTEGER),
+  relayHostId: z.string().regex(/^[A-Za-z0-9_-]{16}$/),
+  inviteToken: z.string().regex(/^[A-Za-z0-9_-]{43}$/),
+  e2eeFraming: z.literal(2),
+  inviteExpiresAt: z.number().int()
+})
+
 // The host's answer to a share_accept: how the device reaches the bot over the relay, the host key it
 // pins there, and its share device id. The device checks the invite's expiry when it connects and
 // accepts again once it has passed.
 export const BotTeamShareOffer = z.object({
   v: z.literal(1),
-  relay: z.object({ ...PAIRING_RELAY_OFFER_FIELDS, inviteExpiresAt: z.number().int() }),
+  relay: BotTeamShareRelayOffer,
   hostPublicKeyB64: Curve25519Key,
   deviceId: Id,
   botId: Id

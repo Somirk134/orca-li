@@ -50,8 +50,8 @@ describe('device registry auth checks see edits made on disk', () => {
 
   it('does not read its own quarantine as a delete when the write after it failed', () => {
     const first = new DeviceRegistry(dir)
-    const phone = first.addDevice('phone', 'mobile')
-    first.updateLastSeen(phone.deviceId)
+    const secondDesktop = first.addDevice('second desktop', 'runtime')
+    first.updateLastSeen(secondDesktop.deviceId)
     const rows: unknown[] = JSON.parse(readFileSync(registryPath(), 'utf8'))
     writeFileSync(registryPath(), JSON.stringify([...rows, { deviceId: 'x', bogus: true }]))
     const registry = new DeviceRegistry(dir)
@@ -61,6 +61,31 @@ describe('device registry auth checks see edits made on disk', () => {
 
     expect(() => registry.addDevice('desktop', 'runtime')).toThrow('disk full')
 
-    expect(registry.validateToken(phone.token)?.deviceId).toBe(phone.deviceId)
+    expect(registry.validateToken(secondDesktop.token)?.deviceId).toBe(secondDesktop.deviceId)
+  })
+
+  it('refuses a runtime key fork when its bearer ancestor is removed on disk', () => {
+    const registry = new DeviceRegistry(dir)
+    const parent = registry.addDevice('Parent desktop', 'runtime')
+    registry.updateLastSeen(parent.deviceId)
+    const fork = registry.forkDeviceKey(
+      parent.deviceId,
+      Buffer.alloc(32, 1).toString('base64'),
+      'Migrated desktop'
+    )
+    const principal = { deviceId: fork.deviceId, credentialRevision: 0 }
+    expect(registry.lookupDeviceKey(fork.deviceId)).toMatchObject({ kind: 'found' })
+    expect(registry.resolveAuthenticatedPrincipal(principal)?.deviceId).toBe(fork.deviceId)
+
+    const rows: { deviceId: string }[] = JSON.parse(readFileSync(registryPath(), 'utf8'))
+    writeFileSync(
+      registryPath(),
+      JSON.stringify(rows.filter((row) => row.deviceId !== parent.deviceId))
+    )
+    vi.advanceTimersByTime(1_000)
+
+    expect(registry.lookupDeviceKey(fork.deviceId)).toEqual({ kind: 'refused' })
+    expect(registry.resolveAuthenticatedPrincipal(principal)).toBeNull()
+    expect(registry.getDevice(fork.deviceId)).not.toBeNull()
   })
 })

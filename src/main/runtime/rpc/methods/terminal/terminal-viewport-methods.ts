@@ -1,13 +1,11 @@
 import { defineMethod } from '../../core'
 import { TerminalHandle } from '../../../../../shared/rpc-contract/terminal/terminal-unary-params'
 import {
-  TerminalSetAutoRestoreFit,
   TerminalSetDisplayMode,
   TerminalUnsubscribe,
   TerminalUpdateViewport
 } from '../../../../../shared/rpc-contract/terminal/terminal-viewport-schemas-params'
 import { updateViewportForClient } from './terminal-viewport-update'
-import { TerminalGetAutoRestoreFitParams } from '../../../../../shared/rpc-contract/terminal/terminal-viewport-methods-params'
 import { TerminalAckOutput } from '../../../../../shared/rpc-contract/terminal/terminal-stream-params'
 import { acknowledgeTerminalStreamOutput } from './terminal-stream-tokens'
 
@@ -26,25 +24,9 @@ export const TERMINAL_VIEWPORT_METHODS_BEFORE_STREAMS = [
       if (params.viewport && params.client?.id) {
         runtime.updateMobileSubscriberViewport(leaf.ptyId, params.client.id, params.viewport)
       }
-      if (params.client && params.client.type === 'mobile' && params.mode !== 'desktop') {
-        runtime.markMobileActor(leaf.ptyId, params.client.id)
-      }
       runtime.setMobileDisplayMode(leaf.ptyId, params.mode)
       await runtime.applyMobileDisplayMode(leaf.ptyId)
       return { mode: params.mode, seq: runtime.getLayout(leaf.ptyId)?.seq }
-    }
-  }),
-  defineMethod({
-    name: 'terminal.restoreFit',
-    permission: 'workspace',
-    params: TerminalHandle,
-    handler: async (params, { runtime }) => {
-      // Reject stale handles before reclaiming the wrong PTY to desktop size (#7718).
-      const leaf = runtime.resolveLiveLeafForHandle(params.terminal)
-      if (!leaf?.ptyId) {
-        throw new Error('no_connected_pty')
-      }
-      return { restored: await runtime.reclaimTerminalForDesktop(leaf.ptyId) }
     }
   }),
   defineMethod({
@@ -74,7 +56,7 @@ export const TERMINAL_VIEWPORT_METHODS_BEFORE_STREAMS = [
         `viewport:${params.client.id}`,
         params.client,
         params.viewport,
-        'mobile',
+        'desktop',
         // One-shot RPC owns no disconnect cleanup; refresh an existing stream floor only.
         'refresh',
         params.claim === true
@@ -113,22 +95,6 @@ export const TERMINAL_VIEWPORT_METHODS_AFTER_STREAMS = [
       }
       return { unsubscribed }
     }
-  }),
-  defineMethod({
-    name: 'terminal.getAutoRestoreFit',
-    permission: 'workspace',
-    params: TerminalGetAutoRestoreFitParams,
-    handler: async (_params, { runtime }) => ({
-      ms: runtime.getMobileAutoRestoreFitMs()
-    })
-  }),
-  defineMethod({
-    name: 'terminal.setAutoRestoreFit',
-    permission: 'workspace',
-    params: TerminalSetAutoRestoreFit,
-    handler: async (params, { runtime }) => ({
-      ms: runtime.setMobileAutoRestoreFitMs(params.ms)
-    })
   }),
   defineMethod({
     name: 'terminal.ackOutput',

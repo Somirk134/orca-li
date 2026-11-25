@@ -172,6 +172,14 @@ export function RuntimeAccessGrantList({
                           'Not used yet'
                         )}
                   </div>
+                  {grant.scope === 'mobile' ? (
+                    <p className="text-muted-foreground text-xs">
+                      {t(
+                        'settings.runtimePairing.retiredPhoneGrant',
+                        'Retired phone access. Revoke removes local access and queues cloud cleanup.'
+                      )}
+                    </p>
+                  ) : null}
                   {grant.usesLegacyEncryption ? (
                     <LegacyEncryptionNotice
                       message={t(

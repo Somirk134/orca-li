@@ -133,12 +133,9 @@ function dispatchStructuredAttention(
         {
           source: 'agent-task-complete',
           surface: 'agent-session',
-          // Shared phone/desktop ids let subject-based acknowledgment retire both notifications.
           notificationId: attentionKey,
           attentionKey,
           structuredOrigin: origin,
-          // A local session's host is this app's own main, which already pushed its phones.
-          ...(subscriptionTarget?.kind === 'local' ? { mobileDeliveredByHost: true } : {}),
           worktreeId: request.workspaceId,
           workspaceExecutionHostId: notificationWorkspaceExecutionHostForOwner(owner),
           ...(executionHost ? { executionHost } : {}),

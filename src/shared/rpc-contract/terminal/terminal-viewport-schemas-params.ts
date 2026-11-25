@@ -10,16 +10,16 @@ import { requiredString } from '../rpc-param-primitives'
 export const TerminalHandle = z.object({ terminal: requiredString('Missing terminal handle') })
 
 export const TerminalSetDisplayMode = TerminalHandle.extend({
-  // Why: 'auto' = mobile drives dims while subscribed (desktop restores on last-leave); 'desktop' = no resize, mobile scales to fit.
+  // 'auto' follows a subscribed viewer's viewport; 'desktop' preserves desktop dimensions.
   mode: z.enum(['auto', 'desktop']),
-  // Why: identifies the caller for the driver state machine; optional for older mobile clients.
+  // Identify the viewer changing display mode.
   client: z
     .object({
       id: requiredString('Missing client ID'),
-      type: z.enum(['mobile', 'desktop']).default('desktop').optional()
+      type: z.literal('desktop').default('desktop').optional()
     })
     .optional(),
-  // Why: carries the measured viewport so an 'auto' toggle on a viewport-less record can phone-fit instead of no-op'ing.
+  // Carry the measured viewport when enabling automatic sizing.
   viewport: z
     .object({
       cols: z.number().int().positive(),
@@ -30,7 +30,7 @@ export const TerminalSetDisplayMode = TerminalHandle.extend({
 
 export const TerminalUnsubscribe = z.object({
   subscriptionId: requiredString('Missing subscription ID'),
-  // Rebuild terminal:clientId cleanup keys for older bare subscription IDs (docs/mobile-presence-lock.md).
+  // Rebuild cleanup keys for older bare subscription IDs.
   client: z
     .object({
       id: requiredString('Missing client ID')
@@ -40,20 +40,15 @@ export const TerminalUnsubscribe = z.object({
   requestId: z.string().min(1).optional()
 })
 
-// Update in place: resubscribe flashed lock banners and stranded phone dimensions (docs/mobile-presence-lock.md).
+// Update in place to preserve the active terminal stream.
 export const TerminalUpdateViewport = TerminalHandle.extend({
   client: z.object({
     id: requiredString('Missing client ID'),
-    type: z.enum(['mobile', 'desktop']).default('mobile').optional()
+    type: z.literal('desktop').default('desktop').optional()
   }),
   viewport: z.object({
     cols: z.number().int().min(TERMINAL_VIEWPORT_MIN_COLS).max(TERMINAL_VIEWPORT_MAX_COLS),
     rows: z.number().int().min(TERMINAL_VIEWPORT_MIN_ROWS).max(TERMINAL_VIEWPORT_MAX_ROWS)
   }),
   claim: z.boolean().optional()
-})
-
-// Why: phone-fit auto-restore preference (docs/mobile-fit-hold.md); `null` = Indefinite, finite ms clamped to [5_000, 60min] server-side.
-export const TerminalSetAutoRestoreFit = z.object({
-  ms: z.number().nullable()
 })

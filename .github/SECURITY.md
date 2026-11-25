@@ -10,7 +10,7 @@ Only you and the maintainers can see the report. The maintainers may invite you 
 
 Please include:
 
-- the affected component (for example: desktop app, CLI, `orca serve`, SSH relay, mobile app or pairing, runtime RPC, browser pane, agent hooks, Orca Cloud relay)
+- the affected component (for example: desktop app, CLI, `orca serve`, SSH relay, pairing, runtime RPC, browser pane, agent hooks, Orca Cloud relay)
 - the Orca version or commit, and the operating system
 - steps to reproduce, or a proof of concept
 - the impact: what an attacker could do, and what access they need first (local user, same network, a malicious repository, a malicious web page, a compromised SSH host)

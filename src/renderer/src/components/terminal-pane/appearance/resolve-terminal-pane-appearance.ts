@@ -8,7 +8,7 @@ import {
   resolveOpaqueTerminalBackground
 } from '../../../../../shared/terminal-themes/terminal-title-contrast'
 import type { CSSProperties } from 'react'
-import type { TerminalPaneMobileController } from '../controller/use-terminal-pane-mobile-actions'
+import type { TerminalPaneInputController } from '../controller/use-terminal-pane-input-actions'
 
 export function resolveTerminalPaneAppearance({
   isVisible,
@@ -16,7 +16,7 @@ export function resolveTerminalPaneAppearance({
   shouldMeasureHiddenStartup,
   systemPrefersDark
 }: Pick<
-  TerminalPaneMobileController,
+  TerminalPaneInputController,
   'isVisible' | 'settings' | 'shouldMeasureHiddenStartup' | 'systemPrefersDark'
 >) {
   const effectiveAppearance = settings

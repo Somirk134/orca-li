@@ -1,4 +1,3 @@
-import { isPtyLocked } from '@/lib/pane-manager/mobile-driver-state'
 import type { ConnectPanePtySession } from '../connect-pane-pty-session'
 import { useAppStore } from '@/store'
 import { isPaneReplaying } from '../../snapshots/replay-guard'
@@ -13,11 +12,7 @@ import { PROGRAM_STATUS_RUNTIME_CAPABILITY } from '../../../../../../shared/prog
 import { readCachedRuntimeEnvironmentCapability } from '../../../../runtime/rpc/compatibility/runtime-compatibility-cache'
 
 export function bindDesktopCapabilityReplyGate(session: ConnectPanePtySession): void {
-  session.canSendDesktopQueryReply = (): boolean => {
-    const ptyId = session.transport.getPtyId()
-    return !ptyId || !isPtyLocked(ptyId)
-  }
-  // Capability handlers bypass onData; mobile ownership must silence desktop replies here too.
+  session.canSendDesktopQueryReply = (): boolean => true
   session.sendDesktopQueryReplyImmediate = (data: string): boolean =>
     session.canSendDesktopQueryReply() && session.transport.sendInputImmediate(data)
 }

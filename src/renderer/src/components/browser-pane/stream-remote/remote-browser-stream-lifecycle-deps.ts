@@ -24,5 +24,5 @@ export type RemoteBrowserStreamLifecycleDeps = Omit<RemoteBrowserPageSessionDeps
     clearFrame: () => void
     handleFrameBytes: (token: RemoteBrowserStreamToken, bytes: Uint8Array<ArrayBufferLike>) => void
     /** What the stream reports beyond frames: the page's cursor, an agent's pointer and its driver. */
-    viewerEvents: Pick<RemoteBrowserScreencastEvents, 'onPointer' | 'onAgentCursor' | 'onDriver'>
+    viewerEvents: Pick<RemoteBrowserScreencastEvents, 'onPointer' | 'onAgentCursor'>
   }

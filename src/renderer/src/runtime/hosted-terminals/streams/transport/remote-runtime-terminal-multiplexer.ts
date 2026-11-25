@@ -19,7 +19,7 @@ import { translate } from '@/i18n/i18n'
 export class RemoteRuntimeTerminalMultiplexer extends RemoteRuntimeTerminalBinaryController {
   async subscribeTerminal(args: {
     terminal: string
-    client: { id: string; type: 'desktop' | 'mobile' }
+    client: { id: string; type: 'desktop' }
     viewport?: { cols: number; rows: number }
     /** Stable across this pane's reattaches so the host can dedupe replayed input. */
     inputSessionId?: string

@@ -194,7 +194,6 @@ export type RuntimeNotifier = {
     tabId: string,
     resolution: { text: string; createdAt: number }
   ): void
-  browserDriverChanged?(browserPageId: string, driver: RuntimeTerminalDriverState): void
   browserRemoteViewersChanged?(browserPageId: string, hasRemoteViewers: boolean): void
   clientHostedBrowserRowsChanged?(event: ClientHostedBrowserRowsEvent): void
   claudeAccountSelected?(change: ClaudeAccountSelectionChange): void

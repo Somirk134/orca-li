@@ -7,10 +7,10 @@ import {
   normalizePairedServerRow,
   type PairedServerRowsSnapshot
 } from '../../../../shared/sidebar-list/feed-facts/paired-server-rows'
-import type { MobileDesktopRelayListing } from '../../mobile-desktop-relay/mobile-desktop-relay-hosts'
+import type { PairedServerListing } from '../../hosts/paired-server-source'
 import type { ServerEntry } from './paired-server-rows-state'
 export function pairedServerRowsSnapshot(
-  listing: MobileDesktopRelayListing | null,
+  listing: PairedServerListing | null,
   servers: Iterable<ServerEntry>,
   revision: number,
   hostLabelOverrides: ReadonlyMap<ExecutionHostId, string>

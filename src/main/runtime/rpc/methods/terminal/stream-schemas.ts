@@ -8,7 +8,7 @@ export const TerminalMultiplexSubscribeFrame = TerminalHandle.extend({
   client: z
     .object({
       id: requiredString('Missing client ID'),
-      type: z.enum(['mobile', 'desktop']).default('desktop')
+      type: z.literal('desktop').default('desktop')
     })
     .optional(),
   viewport: TerminalViewport.optional(),

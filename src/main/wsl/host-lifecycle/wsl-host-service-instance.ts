@@ -1,5 +1,5 @@
 import type { WslHostService } from './wsl-host-service'
-import type { WslHostPhoneGate } from './wsl-host-phone-reach'
+import type { WslHostBackgroundGate } from './wsl-host-background-reach'
 
 let instance: WslHostService | null = null
 
@@ -28,13 +28,13 @@ export function onWslHostStatusesChanged(listener: () => void): () => void {
   return () => statusListeners.delete(listener)
 }
 
-let phoneGate: WslHostPhoneGate | null = null
+let backgroundGate: WslHostBackgroundGate | null = null
 
 /** Null wherever the service is. */
-export function getWslHostPhoneGate(): WslHostPhoneGate | null {
-  return phoneGate
+export function getWslHostBackgroundGate(): WslHostBackgroundGate | null {
+  return backgroundGate
 }
 
-export function setWslHostPhoneGate(gate: WslHostPhoneGate | null): void {
-  phoneGate = gate
+export function setWslHostBackgroundGate(gate: WslHostBackgroundGate | null): void {
+  backgroundGate = gate
 }

@@ -5,21 +5,7 @@ import type { TerminalStreamFrame } from '../../../shared/terminal/stream/termin
 import type { OrcaRuntimeService } from '../orca-runtime'
 import type { OrchestrationCompatibilityCallerAuthority } from '../orchestration/terminal-authority/orchestration-compatibility-authority'
 import type { StructuredAgentCliSourceEvidence } from '../../native-chat/conversation-adoption/structured-agent-cli-source'
-import type {
-  DeviceCredentialInstalled,
-  PairingGetEndpointsParams,
-  PairingGetEndpointsResult,
-  PairingProvisionRelayParams
-} from '../../../shared/remote-runtime/relay/mobile-relay-credential-contract'
 import type { RuntimeCapability } from '../../../shared/remote-runtime/protocol/protocol-version'
-import type {
-  MobileRelayHostsListResult,
-  MobileRelayHostWorktreesResult
-} from '../../../shared/remote-runtime/relay/mobile-relay-hosts-contract'
-import type {
-  DelegatedPhone,
-  DelegatedMobileDeviceSyncResult
-} from '../../../shared/remote-runtime/pairing/delegated-mobile-device-contract'
 import type { OrchestrationCompatibilityEvidence } from '../../../shared/orchestration/orchestration-compatibility-evidence'
 import type { OrchestrationEntryCaller } from '../orchestration/addressing/orchestration-caller-identity'
 import type { RpcCallerIdentity } from './callers/rpc-caller-identity'
@@ -58,11 +44,6 @@ export type DeviceSelfRpcContext = {
   orcaAccount(): DeclareOrcaAccountParams['account']
   /** The desktop installation this connection declared, if any. */
   clientInstanceId(): string | undefined
-}
-
-export type PairingRpcContext = {
-  getEndpoints(params: PairingGetEndpointsParams): Promise<PairingGetEndpointsResult>
-  provisionRelay(params: PairingProvisionRelayParams): Promise<DeviceCredentialInstalled>
 }
 
 // Mints new pairing credentials, so only the host owner's local transport provides it.
@@ -113,8 +94,6 @@ export type RpcRequest = {
   orchestrationCompatibilityEvidence?: OrchestrationCompatibilityEvidence
   // Untrusted wire evidence; runtime-source-admission validates it.
   expectedRuntimeSource?: unknown
-  // Phone-supplied runtime target; validate at its point of use.
-  executionHost?: unknown
 }
 
 export type LegacyCoordinatorAuthorityProof = Readonly<{
@@ -140,8 +119,6 @@ export type RpcContext = {
   clientId?: string
   // Key navigation by revocable device identity, never bearer token or socket id.
   pairedDeviceId?: string
-  // Delegated phones use their parent desktop's workspaces.
-  pairedDeviceParentId?: string
   // Host-assigned transport identity; absent means the caller could not be established.
   caller?: RpcCallerIdentity
   // Set only by the in-process plugin host: the plugin a call acts for, kept as provenance.
@@ -154,8 +131,6 @@ export type RpcContext = {
   capabilitySource?: RuntimeClientCapabilities
   // Trust socket-negotiated capabilities, never destructive request assertions.
   clientCapabilities?: readonly RuntimeCapability[]
-  // Capability upgrades mutate only the authenticated socket after exact-key v2 auth.
-  updateClientCapabilities?: (capabilities: readonly RuntimeCapability[]) => void
   // Durable mutation acceptance may precede a long-lived waiter's settlement.
   recordMutationReceipt?: (receipt: unknown) => void
   // Only local worker_done can prove its atomic settlement transaction never committed.
@@ -182,23 +157,13 @@ export type RpcContext = {
   orchestrationCompatibilityCallerAuthority?: OrchestrationCompatibilityCallerAuthority
   // Pin authenticated federation identity without exposing its token to handlers or storage.
   authenticatedCallerFingerprint?: string
-  pairing?: PairingRpcContext
   pairingOffers?: PairingOffersRpcContext
   deviceSelf?: DeviceSelfRpcContext
-  // Available only on a desktop relay for its configured servers.
-  mobileRelayHosts?: {
-    list(): MobileRelayHostsListResult | Promise<MobileRelayHostsListResult>
-    worktrees(hostId: string): Promise<MobileRelayHostWorktreesResult>
-  }
   // Authenticated runtime devices see which other desktops share this server.
   peerDesktops?: {
     list(callerClientInstanceId?: string): OrcadPeerDesktopsResult
     /** Tags this socket with the caller's installation until it closes. */
     declare(clientInstanceId: string): void
-  }
-  // Authenticated runtime devices may manage only their own delegated phones.
-  delegatedMobileDevices?: {
-    sync(phones: readonly DelegatedPhone[]): DelegatedMobileDeviceSyncResult
   }
   // Binary terminal transport is absent on Unix and non-E2EE WebSocket paths.
   sendBinary?: RpcBinarySender

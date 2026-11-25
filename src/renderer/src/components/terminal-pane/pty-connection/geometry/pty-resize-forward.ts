@@ -1,7 +1,6 @@
 import { isRemoteRuntimePtyId } from '../../../../../../shared/remote-runtime/remote-runtime-pty-id'
 import { safeFitAndThen } from '@/lib/pane-manager/terminal-fit/pane-fit'
-import { getFitOverrideForPty } from '@/lib/pane-manager/terminal-fit/mobile-fit-overrides'
-import { isPtyLocked } from '@/lib/pane-manager/mobile-driver-state'
+import { getFitOverrideForPty } from '@/lib/pane-manager/terminal-fit/terminal-fit-overrides'
 import { getAppliedSizeReadE2eDelayMs } from './pty-applied-size-read-e2e-delay'
 import { createPtySizeReassertion } from '../../viewport/pty-size-reassertion'
 import {
@@ -16,9 +15,7 @@ import type { ConnectPanePtySession } from '../connect-pane-pty-session'
 export function installPtyResizeForward(session: ConnectPanePtySession): void {
   session.shouldSuppressDesktopPtyResize = (): boolean => {
     const currentPtyId = session.transport.getPtyId()
-    return Boolean(
-      currentPtyId && (getFitOverrideForPty(currentPtyId) || isPtyLocked(currentPtyId))
-    )
+    return Boolean(currentPtyId && getFitOverrideForPty(currentPtyId))
   }
 
   session.isRendererPtyResizeAuthoritative = (): boolean => {
@@ -33,7 +30,7 @@ export function installPtyResizeForward(session: ConnectPanePtySession): void {
     if (!session.isRendererPtyResizeAuthoritative()) {
       return
     }
-    // Suppress desktop resize under phone-fit or mobile-driver ownership, including transitions without an override (docs/mobile-presence-lock.md).
+    // Preserve the paired desktop owner's grid until this window claims the viewport.
     if (session.shouldSuppressDesktopPtyResize()) {
       return
     }

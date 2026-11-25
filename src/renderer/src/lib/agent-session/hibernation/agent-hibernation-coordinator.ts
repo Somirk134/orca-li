@@ -6,7 +6,6 @@ import {
 import type { AgentHibernationCandidate } from './agent-hibernation-planner'
 import { confirmAgentHibernationCandidates } from './agent-hibernation-confirmation'
 import type { AgentHibernationConfirmationState } from './agent-hibernation-confirmation'
-import { getAllDrivers } from '../../pane-manager/mobile-driver-state'
 import {
   getForegroundTerminalTabIds,
   getForegroundTerminalTabLastSeenAtById
@@ -81,9 +80,7 @@ function snapshotFromState(
         ...getRuntimeLivenessTargetWorktrees(state, targetWorktreeId).keys()
       ])
     ],
-    inUsePtyIds: [...getAllDrivers()]
-      .filter(([, driver]) => driver.kind === 'mobile')
-      .map(([ptyId]) => ptyId),
+    inUsePtyIds: [],
     agentStatusByPaneKey: state.agentStatusByPaneKey,
     sleepingAgentSessionsByPaneKey: state.sleepingAgentSessionsByPaneKey,
     // Why: input stamps are coalesced, so planning must see the not-yet-flushed keystroke.

@@ -22,6 +22,7 @@ it('keeps a legacy VM host accessible through ordinary pairing and preserves its
   try {
     const offer = {
       v: 2 as const,
+      scope: 'runtime' as const,
       endpoint: 'wss://legacy.example/runtime',
       deviceToken: 'existing-device-token',
       publicKeyB64: Buffer.alloc(32, 1).toString('base64'),

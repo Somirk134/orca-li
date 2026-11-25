@@ -93,7 +93,7 @@ import { plainSshTerminalApi } from './api/terminal/plain-ssh-terminal-bridge'
 import { legacyRelayBridgeApi } from './api/mobile/legacy-relay-bridge-api'
 import { automationsApi } from './api/automations/automations-bridge'
 import { e2eApi } from './api/diagnostics/e2e-bridge'
-import { mobileApi } from './api/mobile/mobile-bridge'
+import { runtimePairingApi } from './api/runtime-pairing/runtime-pairing-bridge'
 import { agentStatusApi } from './api/agent-status/agent-status-bridge'
 
 installBrowserFindListener()
@@ -193,7 +193,7 @@ const api = {
   legacyRelayBridge: legacyRelayBridgeApi,
   automations: automationsApi,
   e2e: e2eApi,
-  mobile: mobileApi,
+  runtimePairing: runtimePairingApi,
   agentStatus: agentStatusApi
 } satisfies PreloadApi
 

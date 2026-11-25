@@ -24,11 +24,11 @@ export type RuntimeClientEvent =
   | { type: 'reposChanged' }
   | { type: 'nativeChatQueueFollowUpsChanged'; queueFollowUps: boolean }
   | { type: 'nativeChatCiResultLinesChanged'; ciResultLines: boolean }
-  /** The Workspace options UI state changed; a mirroring phone re-reads it. */
+  /** The Workspace options UI state changed; paired clients re-read it. */
   | { type: 'workspaceViewChanged' }
   // Index, HEAD or refs moved in a watched local repo; without `worktreeIds` any of its checkouts may have changed.
   | { type: 'gitStatusChanged'; repoId: string; worktreeIds?: string[] }
-  /** Top-level settings whose values changed; a phone re-reads only the settings it shows. */
+  /** Top-level settings whose values changed. */
   | { type: 'settingsChanged'; keys: string[] }
   /** The desktop Agents list's verdicts changed; worktree.ps carries them. */
   | { type: 'agentListChanged' }
@@ -39,19 +39,17 @@ export type RuntimeClientEvent =
       // Why: lets a client patch an order save in place instead of refetching the repo (#27268).
       sortOrders?: WorktreeSortOrderUpdate[]
     }
-  /** An agent row changed (coalesced, no ids); phones re-read worktree.ps. Sent only while the sidebar feed is off. */
+  /** An agent row changed; clients re-read worktree.ps while the sidebar feed is off. */
   | { type: 'worktreeRowsChanged' }
   // Why: addressed workspace metadata; old clients drop the unknown type and see it on their next listing.
   | ({ type: 'workspaceMetadataSet' } & WorkspaceMetadataSet)
-  /** What mobileRelay.hosts.list answers changed; phones re-read it instead of polling. */
-  | { type: 'relayHostsChanged' }
   /** An update of the user's own agent CLI on this host finished; clients check again. */
   | { type: 'agentCliUpdateFinished'; agent: string }
-  /** A desktop PR refresh found this checkout's PR (or its absence) changed; phones re-read it. */
+  /** A desktop PR refresh found this checkout's PR (or its absence) changed. */
   | { type: 'pullRequestChanged'; worktreeId: string; repoId: string; branch: string }
   | ({ type: 'nativeChatLaunchDraftResolved' } & RuntimeNativeChatLaunchDraftResolution)
   | { type: 'terminalSideEffects'; batch: TerminalSideEffectBatch }
-  /** Only while this host's own phone reads the sidebar feed; every other reader drops it. */
+  /** Sidebar feed updates for subscribed clients. */
   | SidebarInputsChangedEvent
   // Paired clients lack ssh:state-changed IPC; publish host SSH transitions so their reconnect overlays update (STA-1468).
   | { type: 'sshStateChanged'; targetId: string; state: SshConnectionState }

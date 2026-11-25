@@ -10,15 +10,13 @@ import { OrcaRuntimeRpcServer } from '../../runtime/rpc/server/runtime-rpc'
 import { resolveServePinnedBindHost } from '../serve-launch/serve-pinned-bind-host'
 import { isOrcadSidecarLaunch } from '../../window/activation/foreground-activation-policy'
 import type { MainWindowOpenOptions } from '../../window/main-window/main-window-contracts'
-import { registerMobileHandlers } from '../../ipc/mobile'
-import { createRuntimeEnvironmentMobileRelayHosts } from '../../ipc/runtime-environments/mobile-relay/runtime-environment-mobile-relay-hosts'
+import { registerRuntimePairingHandlers } from '../../ipc/runtime-pairing'
+import { createRuntimeEnvironmentPairedServerSource } from '../../ipc/runtime-environments/catalog/runtime-environment-paired-server-source'
 import { registerHeadlessPtyRuntime } from '../../ipc/pty/register-headless-runtime'
 import { publishHeadlessRuntimeGraph } from '../../runtime/session-graph/headless-runtime-graph'
 import { OffscreenBrowserBackend } from '../../browser/backends/offscreen-browser-backend'
 import { memorySaverIdleMs } from '../../browser/backends/offscreen-page-idle-freeing'
 import { browserManager } from '../../browser/guest-lifecycle/manager/browser-manager'
-import { getDesktopRelayStatus } from '../cloud-startup/main-process-relay-status'
-import { startMainProcessRelayService } from '../cloud-startup/main-process-relay-startup'
 import { getServeOptions } from '../serve-launch/serve-options'
 import { getBundledWebClientRoot, printServeReady } from '../serve-launch/main-process-serve'
 import {
@@ -40,7 +38,6 @@ import { registerCliForHeadlessServe } from '../serve-launch/serve-cli-registrat
 import { startAppImageCopyPreExtraction } from '../../cli/appimage/appimage-copy-pre-extraction'
 import { scheduleAllPendingHistoryTreeRemovals } from '../../pty/history/terminal-history-deletion'
 import { triggerStartupNotificationRegistration } from '../../ipc/notifications/startup-notification-registration'
-import { startDesktopPushService } from '../cloud-startup/main-process-push-startup'
 import {
   connectMainProcessConnectorCloud,
   installMainProcessConnectorCloud
@@ -114,34 +111,12 @@ function installRuntimeRpc(
   })
   state.core.runtimeRpc = runtimeRpc
   runtime.setAgentSenderPeerKey(() => runtimeRpc.getE2EEPublicKey())
-  runtimeRpc.setMobileDesktopRelayHosts(createRuntimeEnvironmentMobileRelayHosts())
-  registerMobileHandlers(runtimeRpc, {
-    getRelayStatus: getDesktopRelayStatus,
-    consumePendingUnpairedDeviceAuthFailure: (webContentsId) => {
-      if (
-        !state.mainWindow ||
-        state.mainWindow.isDestroyed() ||
-        state.mainWindow.webContents.id !== webContentsId ||
-        !state.core.pendingUnpairedDeviceAuthFailure
-      ) {
-        return false
-      }
-      state.core.pendingUnpairedDeviceAuthFailure = false
-      return true
-    }
-  })
+  runtimeRpc.setPairedServerSource(createRuntimeEnvironmentPairedServerSource())
+  registerRuntimePairingHandlers(runtimeRpc)
   // Pairing and revocation complete in main with no renderer call, so push them to open lists.
   runtimeRpc.setOnPairedDevicesChanged(() => {
     if (state.mainWindow && !state.mainWindow.isDestroyed()) {
-      state.mainWindow.webContents.send('mobile:devicesChanged')
-    }
-  })
-  // Repeated direct-auth failures need a re-pairing explanation rather than silent nonconnection.
-  runtimeRpc.setOnUnpairedDeviceAuthFailure(() => {
-    // Retain the one-shot across the runtime-start/renderer-mount race.
-    state.core.pendingUnpairedDeviceAuthFailure = true
-    if (state.mainWindow && !state.mainWindow.isDestroyed()) {
-      state.mainWindow.webContents.send('mobile:unpairedDeviceAuthFailure')
+      state.mainWindow.webContents.send('runtimePairing:devicesChanged')
     }
   })
   return runtimeRpc
@@ -201,11 +176,8 @@ async function launchServeMode(
     console.error('[runtime] Failed to start headless RPC transport:', error)
     throw error
   })
-  // After RPC has its pairing identity, so a signed-in server reaches phones through the relay too.
-  startMainProcessRelayService(runtimeRpc)
   scheduleAgentLaunchRecordWarmup(null)
   // Serve pushes like the desktop: its own attention (chat turns, bot runs) reaches paired phones through this service.
-  startDesktopPushService(runtimeRpc)
   settleDesktopActivation()
   installServeQuitHandling()
   await registerCliForHeadlessServe()
@@ -256,13 +228,10 @@ async function launchDesktopMode(
       showRuntimeRpcStartupFailureDialog(win, runtimeRpcStartResult.error)
     )
   }
-  // Register before proxy await so concurrent token mints wait rather than fail provider_missing; installer requests are already guarded.
-  startMainProcessRelayService(runtimeRpc)
   connectMainProcessConnectorCloud()
   // Create the window before awaiting proxy readiness; the request guard already fences fetches.
   await state.initialProxyApplicationReady
   // Apply persisted proxy before the push gateway's first request.
-  startDesktopPushService(runtimeRpc)
   // Request macOS notification permission after reveal or the maximized window can hide it.
   win.once('show', () => {
     // Await i18n so the one-time prompt is not stuck in the English fallback.

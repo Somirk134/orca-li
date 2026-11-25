@@ -5,7 +5,7 @@ import {
   resolveNativeChatLeafRoute
 } from '../../native-chat/pane/routing/native-chat-leaf-routing'
 import { canContinueAgentSessionInNewSession } from '../session-continuation/terminal-agent-session-continuation'
-import type { TerminalPaneMobileController } from '../controller/use-terminal-pane-mobile-actions'
+import type { TerminalPaneInputController } from '../controller/use-terminal-pane-input-actions'
 import { shallow } from 'zustand/shallow'
 import { useAppStoreWithHostStatuses } from '@/store/slices/runtime-status/views/use-runtime-status-view'
 import { makePaneKey } from '../../../../../shared/workspace-layout/stable-pane-id'
@@ -38,7 +38,7 @@ export function useTerminalPaneChatProjection({
   activePane,
   managedPanes
 }: Pick<
-  TerminalPaneMobileController,
+  TerminalPaneInputController,
   | 'applyNativeChatLeafRoute'
   | 'canToggleChatForLeaf'
   | 'chatLeafId'
@@ -59,12 +59,10 @@ export function useTerminalPaneChatProjection({
   | 'worktreeId'
 > & {
   activePane:
-    | ReturnType<
-        NonNullable<TerminalPaneMobileController['managerRef']['current']>['getActivePane']
-      >
+    | ReturnType<NonNullable<TerminalPaneInputController['managerRef']['current']>['getActivePane']>
     | undefined
   managedPanes: ReturnType<
-    NonNullable<TerminalPaneMobileController['managerRef']['current']>['getPanes']
+    NonNullable<TerminalPaneInputController['managerRef']['current']>['getPanes']
   >
 }) {
   const chatLeafStillMounted = chatLeafId

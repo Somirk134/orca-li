@@ -1,12 +1,10 @@
 /** Pairing offers requested by this host's owner: the desktop's Settings and `orca pair` mint the same offers. */
-import type { MobilePairingConnectionMode } from '../../../../../shared/remote-runtime/pairing/mobile-pairing-connection-mode'
 import type {
   PairingCreateOfferParams,
   PairingCreateOfferResult
 } from '../../../../../shared/remote-runtime/pairing/pairing-create-offer-contract'
 import { classifyRemotePairingHostname } from '../../../../../shared/remote-runtime/pairing/remote-pairing-address'
 import type { RuntimePairingReach } from '../../../../../shared/remote-runtime/pairing/runtime-pairing-reach'
-import { renderServePairingQr } from '../../../../server/serve-pairing-output'
 import { NETWORK_EXPOSURE_FAILED_GUIDANCE } from './network/network-exposure-guidance'
 import { resolveAdvertisedPairingHostname } from './network/pairing-endpoint'
 import {
@@ -15,27 +13,13 @@ import {
 } from './network/pairing-network-interfaces'
 import type { RuntimeDeviceGrant } from '../../callers/rpc-method-permission'
 import type { RuntimeRpcPairing } from '../runtime-rpc-pairing'
-import {
-  pairingUnavailable,
-  type MobilePairingOffer,
-  type MobilePairingOfferAvailable,
-  type PairingOfferUnavailable
-} from '../runtime-rpc-pairing-types'
+import { pairingUnavailable } from '../runtime-rpc-pairing-types'
 import { getWindowsDefaultRouteInterfaceNames } from './network/windows-default-route-interfaces'
 
 export type PairingOfferServer = Pick<
   RuntimeRpcPairing,
   'getNetworkExposureBindHost' | 'ensureNetworkExposure' | 'createPairingOffer'
-> & {
-  createMobilePairingOffer(args: {
-    address?: string | null
-    connectionMode?: MobilePairingConnectionMode
-    name?: string
-    rotate?: boolean
-    offerTtlMs?: number
-    createdByDeviceId?: string
-  }): Promise<MobilePairingOffer>
-}
+>
 
 const NO_PAIRING_ADDRESS_GUIDANCE =
   'No reachable network address is available for pairing. Connect to Wi‑Fi or Tailscale, or pick an address manually.'
@@ -56,42 +40,6 @@ async function pairingAddress(
 ): Promise<string | null> {
   // Explicit interfaces support overlay networks unreachable through the default LAN candidate.
   return address ?? (await getDefaultPairingAddress(server.getNetworkExposureBindHost(), lookup))
-}
-
-export async function requestMobilePairingOffer(
-  server: PairingOfferServer,
-  args: {
-    address?: string
-    connectionMode?: MobilePairingConnectionMode
-    rotate?: boolean
-    // Unset leaves the offer without an expiry, as headless serve/orcad mint today.
-    offerTtlMs?: number
-    createdByDeviceId?: string
-  },
-  lookup: DefaultRouteInterfaceLookup = getWindowsDefaultRouteInterfaceNames
-): Promise<
-  | PairingOfferUnavailable
-  | (Omit<MobilePairingOfferAvailable, 'endpoint'> & { endpoint: string | null })
-> {
-  const ip = await pairingAddress(server, args.address, lookup)
-  // Relay works without a direct candidate; LAN-only must refuse when none is usable.
-  if (!ip && args.connectionMode === 'local-only') {
-    return pairingUnavailable('invalid_advertised_endpoint', NO_PAIRING_ADDRESS_GUIDANCE)
-  }
-  // Reuse never-scanned tokens until explicit rotation; authenticated entries remain independent.
-  const offer = await server.createMobilePairingOffer({
-    address: ip,
-    connectionMode: args.connectionMode,
-    rotate: args.rotate,
-    name: `Mobile ${new Date().toLocaleDateString()}`,
-    offerTtlMs: args.offerTtlMs,
-    createdByDeviceId: args.createdByDeviceId
-  })
-  if (!offer.available) {
-    return offer
-  }
-  // Unadvertised loopback fallback points at the scanning device; omit it from UI endpoints.
-  return { ...offer, endpoint: ip ? offer.endpoint : null }
 }
 
 export async function requestRuntimePairingOffer(
@@ -143,32 +91,6 @@ export async function createOwnerPairingOffer(
   lookup?: DefaultRouteInterfaceLookup,
   createdByDeviceId?: string
 ): Promise<PairingCreateOfferResult> {
-  if (params.scope === 'mobile') {
-    const offer = await requestMobilePairingOffer(
-      server,
-      {
-        address: params.address,
-        // Relay stays an explicit opt-in here, as on the desktop.
-        connectionMode: params.relay ? 'automatic' : 'local-only',
-        rotate: params.rotate,
-        createdByDeviceId
-      },
-      lookup
-    )
-    if (!offer.available) {
-      return { available: false, reason: offer.reason, guidance: offer.guidance }
-    }
-    return {
-      available: true,
-      scope: 'mobile',
-      pairingUrl: offer.pairingUrl,
-      endpoint: offer.endpoint,
-      deviceId: offer.deviceId,
-      webClientUrl: offer.webClientUrl,
-      connectionMode: offer.connectionMode,
-      qr: await renderServePairingQr(offer.pairingUrl)
-    }
-  }
   const offer = await requestRuntimePairingOffer(
     server,
     {
@@ -187,9 +109,6 @@ export async function createOwnerPairingOffer(
     scope: 'runtime',
     pairingUrl: offer.pairingUrl,
     endpoint: offer.endpoint,
-    deviceId: offer.deviceId,
-    webClientUrl: offer.webClientUrl,
-    connectionMode: null,
-    qr: null
+    deviceId: offer.deviceId
   }
 }

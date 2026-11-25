@@ -1,6 +1,5 @@
 import type { RuntimeAccountController } from '../agent-session/environment/runtime-account-controller'
 import type { RuntimeAiVaultCommands } from '../integrations/ai-vault/runtime-ai-vault-commands'
-import type { RuntimeBrowserDriverController } from '../browser/driver/runtime-browser-driver-controller'
 import type { RuntimeClientEventBus } from '../client/events/runtime-client-event-bus'
 import type { RuntimeMessageWaiters } from '../orchestration/mailbox/runtime-message-waiters'
 import type { RuntimeMobileNotificationController } from '../push/notifications/runtime-mobile-notification-controller'
@@ -42,11 +41,6 @@ export type RuntimeServiceCommandSurface = {
   reconcileStructuredPromptAttention: RuntimeMobileNotificationController['reconcileStructuredPromptAttention']
   dispatchPluginNotification: RuntimeMobileNotificationController['dispatchPlugin']
   dispatchOwnerNotice: RuntimeMobileNotificationController['dispatchOwnerNotice']
-  setMobilePushRegistrar: RuntimeMobileNotificationController['setPushRegistrar']
-  testMobilePushDevice: RuntimeMobileNotificationController['testPushDevice']
-  registerMobilePushDevice: RuntimeMobileNotificationController['registerPushDevice']
-  unregisterMobilePushDevice: RuntimeMobileNotificationController['unregisterPushDevice']
-  coveredMobilePushTokenDigests: RuntimeMobileNotificationController['coveredPushTokenDigests']
   setAccountServices: RuntimeAccountController['setServices']
   getDataAccountsSnapshot: RuntimeAccountController['dataAccountsSnapshot']
   setCommitMessageAgentEnvironmentResolvers: RuntimeAccountController['setCommitMessageAgentEnvironment']
@@ -75,8 +69,6 @@ export type RuntimeServiceCommandSurface = {
   onAccountsChanged: RuntimeAccountController['onChanged']
   setHostAccountLaunchEnv: RuntimeAccountController['setHostLaunchEnv']
   restoreHostAccountLaunchEnv: RuntimeAccountController['restoreHostLaunchEnv']
-  getAllBrowserDrivers: RuntimeBrowserDriverController['getAll']
-  reclaimBrowserForDesktop: RuntimeBrowserDriverController['reclaimForDesktop']
   notifyMessageArrived(handle: string, messageType?: string): void
   waitForMessage: RuntimeMessageWaiters['wait']
   notifyMessageWaiters: RuntimeMessageWaiters['notify']
@@ -91,7 +83,6 @@ type RuntimeServiceCommandOwners = {
   subscriptions: RuntimeSubscriptionRegistry
   mobileNotifications: RuntimeMobileNotificationController
   accounts: RuntimeAccountController
-  browserDrivers: RuntimeBrowserDriverController
   messageWaiters: RuntimeMessageWaiters
 }
 
@@ -106,7 +97,6 @@ export function installRuntimeServiceCommandSurface(
   const subscriptions = owners.subscriptions
   const notifications = owners.mobileNotifications
   const accounts = owners.accounts
-  const browsers = owners.browserDrivers
   const waiters = owners.messageWaiters
   Object.assign(target, {
     listAiVaultSessions: vault.list.bind(vault),
@@ -146,11 +136,6 @@ export function installRuntimeServiceCommandSurface(
       notifications.reconcileStructuredPromptAttention.bind(notifications),
     dispatchPluginNotification: notifications.dispatchPlugin.bind(notifications),
     dispatchOwnerNotice: notifications.dispatchOwnerNotice.bind(notifications),
-    setMobilePushRegistrar: notifications.setPushRegistrar.bind(notifications),
-    testMobilePushDevice: notifications.testPushDevice.bind(notifications),
-    registerMobilePushDevice: notifications.registerPushDevice.bind(notifications),
-    unregisterMobilePushDevice: notifications.unregisterPushDevice.bind(notifications),
-    coveredMobilePushTokenDigests: notifications.coveredPushTokenDigests.bind(notifications),
     setAccountServices: accounts.setServices.bind(accounts),
     getDataAccountsSnapshot: accounts.dataAccountsSnapshot.bind(accounts),
     setCommitMessageAgentEnvironmentResolvers:
@@ -181,8 +166,6 @@ export function installRuntimeServiceCommandSurface(
     onAccountsChanged: accounts.onChanged.bind(accounts),
     setHostAccountLaunchEnv: accounts.setHostLaunchEnv.bind(accounts),
     restoreHostAccountLaunchEnv: accounts.restoreHostLaunchEnv.bind(accounts),
-    getAllBrowserDrivers: browsers.getAll.bind(browsers),
-    reclaimBrowserForDesktop: browsers.reclaimForDesktop.bind(browsers),
     waitForMessage: waiters.wait.bind(waiters),
     notifyMessageWaiters: waiters.notify.bind(waiters),
     cancelMessageWaiters: waiters.cancel.bind(waiters)

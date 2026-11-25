@@ -265,7 +265,7 @@ export type UiCommandEventApi = {
     callback: (request: TerminalPaneMoveToNewTabRequest) => void
   ) => () => void
   replyTerminalPaneMoveToNewTab?: (reply: TerminalPaneMoveToNewTabReply) => void
-  onOpenFileFromMobile: (
+  onOpenFileFromRuntime: (
     callback: (data: {
       worktreeId: string
       filePath: string
@@ -276,7 +276,7 @@ export type UiCommandEventApi = {
     }) => void
   ) => () => void
   onRevealEditorTabFromRuntime: (callback: (data: RuntimeEditorTabReveal) => void) => () => void
-  onOpenDiffFromMobile: (
+  onOpenDiffFromRuntime: (
     callback: (data: {
       worktreeId: string
       filePath: string

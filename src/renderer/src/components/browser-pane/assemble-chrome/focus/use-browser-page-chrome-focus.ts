@@ -33,8 +33,7 @@ export function useBrowserPageChromeFocus({
   isActive,
   chromeShortcutScope,
   addressBarInputRef,
-  guestFocus,
-  inputLocked = false
+  guestFocus
 }: {
   browserTabId: string
   workspaceId: string
@@ -43,7 +42,6 @@ export function useBrowserPageChromeFocus({
   addressBarInputRef: RefObject<HTMLInputElement | null>
   guestFocus: BrowserPageGuestFocus
   /** A phone is driving the page; the desktop keyboard must not reach it. */
-  inputLocked?: boolean
 }): {
   focusAddressBarNow: (selection?: BrowserAddressBarSelection) => boolean
   focusGuestNow: () => boolean
@@ -316,7 +314,7 @@ export function useBrowserPageChromeFocus({
     const cancelGuestFocus = startGuestFocusRetry({
       firstAttempt: 'now',
       focusAtRequest: activationFocusAtRequestRef.current.element,
-      stillWanted: () => !inputLocked && isSplitFocused() && !keepAddressBarFocusRef.current
+      stillWanted: () => isSplitFocused() && !keepAddressBarFocusRef.current
     })
     return () => {
       // Why: no requeue, since leaving the tab drops an activation; but a re-run that cancels it while waiting for the guest to attach (StrictMode remount as Settings closes) must retry.
@@ -324,7 +322,7 @@ export function useBrowserPageChromeFocus({
         focusedForActivationRef.current = false
       }
     }
-  }, [dragPassthroughActive, inputLocked, isActive, startGuestFocusRetry])
+  }, [dragPassthroughActive, isActive, startGuestFocusRetry])
 
   return { focusAddressBarNow, focusGuestNow, startAddressBarFocusGrab, keepAddressBarFocusRef }
 }

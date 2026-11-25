@@ -1184,6 +1184,9 @@
       "keywordDelay": "延遲",
       "keywordCooldown": "等待",
       "keywordSecurity": "安全性"
+    },
+    "runtimePairing": {
+      "retiredPhoneGrant": "手機存取已停用。撤銷會移除本機存取權限，並將雲端清理加入佇列。"
     }
   },
   "menu": {
@@ -2167,10 +2170,7 @@
         "a8d2bf8e9e": "沒有可關閉的作用中瀏覽器分頁",
         "f000b2ff76": "沒有作用中的工作樹",
         "7a64b31991": "遠端執行環境運作時，無法建立本機終端機",
-        "ef223fbb6b": "有裝置嘗試連線但未配對",
-        "unresolvedTerminalWorktreeOwner": "由於無法解析工作樹擁有者，無法建立終端機",
-        "repairClientFromRuntimeSettings": "請在「設定 → 執行環境」中重新配對 Orca 用戶端。",
-        "openRemoteSettings": "開啟遠端設定"
+        "unresolvedTerminalWorktreeOwner": "由於無法解析工作樹擁有者，無法建立終端機"
       },
       "useSettingsNavigationMetadata": {
         "4a728cd56b": "仍在完善中的新功能。嘗試一下。",
@@ -4034,18 +4034,6 @@
           "CloseTerminalDialog": {
             "1d1a7a9c1f": "取消",
             "stop_agent_title": "停止此代理程式？"
-          },
-          "MobileDriverOverlay": {
-            "c6460cf584": "收回",
-            "c44659e09f": "手機控制中",
-            "c7e4a2b8f1": "手機正在控制",
-            "4b7e1c9a20": "尺寸仍適合您的手機",
-            "9d2f6a3e58": "您的手機工作階段已結束。恢復大小以符合此視窗。",
-            "1e5c8b7d43": "恢復",
-            "6a3d9f2c71": "全部恢復",
-            "8c1a5e9f36": "桌面輸入已暫停。輸出仍會持續顯示。",
-            "2f7b4d1e95": "全部收回",
-            "3a9c5f7e12": "最小化"
           },
           "TerminalAgentSessionForkDialog": {
             "17fc841e59": "複製上下文",
@@ -8272,7 +8260,7 @@
           "c258cb96dc": "選擇通知聲音",
           "2a2033c388": "選擇傳送桌面通知時 Orca 播放的警報。",
           "b6fc369244": "背景終端機發出響鈴字元。",
-          "e4b5e909ff": "關閉時，被側邊欄「篩選條件」選單中的「隱藏」開關隱藏的工作區不顯示未讀圓點，也不會向這臺電腦或你的手機傳送通知。",
+          "e4b5e909ff": "關閉時，被側邊欄「篩選條件」選單中的「隱藏」開關隱藏的工作區不顯示未讀圓點，也不會向這臺電腦傳送通知。",
           "55f901a59b": "程式設計代理程式完成工作並進入閒置狀態。",
           "deff6d30da": "背景事件的原生系統通知。",
           "0fadad17ce": "無法播放通知聲音",
@@ -10965,7 +10953,7 @@
         },
         "agent-workspace-trust-copy": {
           "title": "Orca 啟動代理程式時信任該資料夾",
-          "description": "Orca 啟動的代理程式可以略過「是否信任此資料夾？」的詢問，因此專案的代理程式鉤子和設定會立即執行。你可以在某個存放庫的設定中為該存放庫關閉此項。關閉此項可讓代理程式一律自行詢問。在你沒有看著時執行的代理程式（例如編排工作行程、自動化以及從手機啟動的代理程式）若發出詢問，會一直等待，直到你在它的終端機中作答。已信任的資料夾仍保持信任。"
+          "description": "Orca 啟動的代理程式可以略過「是否信任此資料夾？」的詢問，因此專案的代理程式鉤子和設定會立即執行。你可以在某個存放庫的設定中為該存放庫關閉此項。關閉此項可讓代理程式一律自行詢問。在你沒有看著時執行的代理程式（例如編排工作行程、自動化以及從其他用戶端啟動的代理程式）若發出詢問，會一直等待，直到你在它的終端機中作答。已信任的資料夾仍保持信任。"
         },
         "agent-generated-tab-title-copy": {
           "19ad21615a": "自動產生分頁標題",
@@ -11809,7 +11797,7 @@
           "connected": "已連線",
           "reconnectRequired": "您的工作階段已過期。重新登入即可使用雲端功能。",
           "unavailable": "Orca 登入在此版本中不可用。",
-          "signedOut": "登入以使用成品和 Orca Relay 等雲端功能。",
+          "signedOut": "登入 Orca 帳戶以分享成品和技能。",
           "checking": "檢查帳戶狀態...",
           "account": "Orca 帳戶",
           "signOut": "登出",
@@ -11817,7 +11805,7 @@
           "signIn": "登入 Orca",
           "title": "Orca 帳戶",
           "description": "分享工作，並從另一個 Orca 用戶端連線至這部電腦。",
-          "searchDescription": "登入或登出使用成品與 Orca Relay 的帳戶。",
+          "searchDescription": "登入或登出用於分享成品和技能的帳戶。",
           "managed": "您的團隊管理部分 Orca 設定。",
           "deviceReportNamedViewers": "{{teams}} 的擁有者和管理員可以檢視此裝置的報告。",
           "deviceReportViewers": "團隊擁有者和管理員可以檢視此裝置的報告。",
@@ -11826,8 +11814,6 @@
           "benefitsTitle": "包含在您的帳戶中",
           "artifactsTitle": "成品分享",
           "artifactsDescription": "發布 HTML 和 Markdown 檔案，並管理 Orca 中的分享連結。",
-          "relayTitle": "Orca Relay",
-          "relayDescription": "讓另一個 Orca 用戶端跨網路連線至這部電腦。",
           "skillsTitle": "技能分享",
           "skillsDescription": "透過未公開列出的連結分享單項或整套技能，並安裝到您使用的任何電腦上。",
           "keywordAccount": "帳戶",
@@ -11835,7 +11821,6 @@
           "keywordLogout": "登出",
           "keywordSignIn": "登入",
           "keywordSignOut": "登出",
-          "keywordRelay": "中繼",
           "keywordCloud": "雲"
         },
         "automations": {
@@ -16466,13 +16451,6 @@
             "02e89014c5": "從 {{value1}}{{value2}} 匯入 {{value0}} 個 Cookie。",
             "d40d584769": "已從檔案匯入 {{value0}} 個 Cookie。"
           },
-          "BrowserMobileDriverOverlay": {
-            "a6914ee43f": "收回",
-            "f4ecd61552": "此分頁目前由您的手機控制。按一下「收回控制權」，即可在桌面上使用。",
-            "d9768ec642": "瀏覽器輸入已暫停",
-            "20539eca03": "行動版正在控制此瀏覽器",
-            "7c31b0da94": "無法收回此分頁。檢查手機工作階段，然後再試一次。"
-          },
           "BrowserPane": {
             "1ded0d3168": "複製截圖",
             "f30d2d35a7": "已截圖",
@@ -17563,7 +17541,7 @@
           "signout": {
             "confirm": {
               "title": "登出 Orca？",
-              "description": "重新登入之前，成品和 Orca Relay 將無法使用。你的本機專案和工作樹不會受到影響。",
+              "description": "登出後，成品和技能分享將暫停，直到你再次登入。",
               "cancel": "取消",
               "action": "登出"
             }
@@ -17897,13 +17875,11 @@
       "UnexpectedSignoutCard": {
         "9f2c1a4b7d": "你已登出",
         "3e8f5c2a91": "關閉",
-        "7b4d9e1f2a": "重新以 {{value0}} 登入，以恢復成品分享、Orca Relay 和技能分享。",
-        "5a1c8d3e6f": "重新登入以恢復成品分享、Orca Relay 和技能分享。",
+        "7b4d9e1f2a": "重新以 {{value0}} 登入，以恢復成品和技能分享。",
+        "5a1c8d3e6f": "重新登入以恢復成品和技能分享。",
         "1f6b2c9d4e": "重新登入後可使用的功能",
         "8d2e4f7a1b": "成品分享",
         "2c9a5b6e8d": "發布 HTML 和 Markdown 檔案，並在 Orca 中管理所有分享連結。",
-        "6e3f1a9c5b": "Orca Relay",
-        "4b7d2e8f1a": "讓另一個 Orca 用戶端跨網路連線至這部電腦。",
         "9a4c6b2d7e": "技能分享",
         "3d8e5f1b9c": "透過不公開列出的連結分享技能，並在你使用的任何電腦安裝。",
         "c5b3e8a17d": "登入 Orca"

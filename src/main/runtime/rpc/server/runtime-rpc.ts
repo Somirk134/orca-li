@@ -1,5 +1,5 @@
 // Why: the single security boundary for the bundled CLI — auth-token enforcement, metadata publication, transport orchestration.
-import { RuntimeRpcMobilePairing } from './runtime-rpc-mobile-pairing'
+import { RuntimeRpcOwnerPairing } from './runtime-rpc-owner-pairing'
 import { publishHostDescriptor } from '../../hosts/platform-probe/host-descriptor'
 import type { OrcaRuntimeRpcServerOptions } from './runtime-rpc-pairing-types'
 import {
@@ -13,7 +13,7 @@ export type RuntimeRpcClientActivity = {
   lastRequestAt: number
 }
 
-export class OrcaRuntimeRpcServer extends RuntimeRpcMobilePairing {
+export class OrcaRuntimeRpcServer extends RuntimeRpcOwnerPairing {
   constructor(options: OrcaRuntimeRpcServerOptions) {
     super(options)
   }
@@ -64,8 +64,6 @@ export class OrcaRuntimeRpcServer extends RuntimeRpcMobilePairing {
     this.mobileSocketWiring = null
     this.detachPairedServerRows?.()
     this.detachPairedServerRows = null
-    this.detachRelayHostsChanges?.()
-    this.detachRelayHostsChanges = null
     this.detachWebSocketWiring = null
     const stopResults = await Promise.allSettled(
       transports.map(async (transport) => transport.stop())

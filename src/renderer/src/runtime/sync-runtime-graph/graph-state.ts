@@ -1,4 +1,3 @@
-import type { MobileProjectSectionCatalog } from '../../../../shared/sidebar-list/catalog/mobile-project-sections-contract'
 import { createNonSecureContextUuid as createBrowserUuid } from '../../../../shared/identifiers/non-secure-context-uuid'
 import type { AppState } from '@/store/types'
 import type { TerminalTab } from '../../../../shared/workspace-layout/terminal-tab-types'
@@ -30,10 +29,6 @@ export const EMPTY_WORKTREE_TAB_GROUPS: AppState['groupsByWorktree'][string] = [
 export const EMPTY_WORKTREE_OPEN_FILE_IDS: readonly string[] = []
 
 export const mobilePublicationEpoch = `renderer:${createBrowserUuid()}`
-
-function noPublishedProjectSectionCatalog(): MobileProjectSectionCatalog | null {
-  return null
-}
 
 function noMobileSessionPublicationSources(): MobileSessionPublicationSources | null {
   return null
@@ -70,8 +65,6 @@ export const graphState = {
   mobileSessionSnapshotVersion: 0,
   /** Last group grid sizes main accepted, so a refit republishes only when one changed. */
   publishedTerminalGroupGridSizesKey: '',
-  /** Last sidebar Project catalog main accepted, so the graph carries it only when it changed. */
-  publishedProjectSectionCatalog: noPublishedProjectSectionCatalog(),
   /** Each workspace's active group as main last accepted it (layout-owner builds). */
   publishedActiveGroups: NO_PUBLISHED_ACTIVE_GROUPS
 }

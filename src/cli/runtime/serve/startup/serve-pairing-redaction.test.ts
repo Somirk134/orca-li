@@ -1,9 +1,5 @@
-import '../../../../shared/remote-runtime/host-store/environment-store-worker-test-fixture'
-import { PassThrough } from 'node:stream'
-import { ChildProcess } from 'node:child_process'
-import { once } from 'node:events'
-import { afterEach, describe, expect, it, vi } from 'vitest'
-import { createPairingRedactor, redactingSpawn } from './serve-pairing-redaction'
+import { describe, expect, it } from 'vitest'
+import { createPairingRedactor } from './serve-pairing-redaction'
 
 const READY = [
   'Orca server ready',
@@ -17,13 +13,10 @@ const READY = [
 ]
 
 describe('supervised pairing redaction', () => {
-  afterEach(() => vi.restoreAllMocks())
-
   it('drops every line that carries the offer and keeps the rest', () => {
     const redact = createPairingRedactor()
     const kept = READY.map(redact).filter((line) => line !== null)
     expect(kept.join('\n')).not.toContain('secret')
-    expect(kept.join('\n')).not.toContain('█')
   })
 
   it('blanks the pairing offer in the JSON readiness line', () => {
@@ -38,27 +31,5 @@ describe('supervised pairing redaction', () => {
       endpoint: 'ws://x',
       pairing: { available: false }
     })
-  })
-
-  it('pipes only stdout through the redactor and keeps the ipc slot', async () => {
-    const stdout = new PassThrough()
-    const child = new ChildProcess()
-    child.stdout = stdout
-    const spawn = vi.fn((): ChildProcess => child)
-    const written: string[] = []
-    vi.spyOn(process.stdout, 'write').mockImplementation((chunk) => {
-      written.push(String(chunk))
-      return true
-    })
-    redactingSpawn(spawn)({ program: 'orca', stdio: ['inherit', 'inherit', 'inherit', 'ipc'] })
-    expect(spawn).toHaveBeenCalledWith({
-      program: 'orca',
-      stdio: ['inherit', 'pipe', 'inherit', 'ipc']
-    })
-    const drained = once(stdout, 'end')
-    stdout.end(`${READY.join('\n')}\n`)
-    await drained
-    expect(written.join('')).toContain('later log line')
-    expect(written.join('')).not.toContain('secret')
   })
 })

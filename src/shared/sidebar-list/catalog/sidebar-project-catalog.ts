@@ -9,10 +9,7 @@ import {
 } from '../../project/catalog/endpoint-catalog-adoption'
 import { applyManualRepoOrder } from '../../repository/manual-repo-order'
 import { applyInheritedProjectGroups } from '../../project/groups/project-group-inheritance'
-import {
-  buildMobileProjectSectionCatalog,
-  type MobileProjectSectionCatalog
-} from './mobile-project-sections-contract'
+import { buildProjectSectionCatalog, type ProjectSectionCatalog } from './project-section-catalog'
 import type { ProjectCatalogRows } from '../../project/catalog/project-compatibility-merge'
 import { mergeFetchedHostProjectCatalog } from '../../project/catalog/project-compatibility-host-merge'
 import type { ProjectGroup } from '../../project/groups/project-group-types'
@@ -43,7 +40,7 @@ export function buildSidebarProjectCatalog(
   own: OwnProjectCatalog,
   servers: readonly PairedServerCatalog[],
   ui: Pick<PersistedUIState, 'manualRepoOrder' | 'projectOrderBy'> | undefined
-): MobileProjectSectionCatalog {
+): ProjectSectionCatalog {
   const local = { kind: 'local' } as const
   // Fold each server into project groups established by earlier copies, matching mergeFetchedReposForHost.
   let merged: Repo[] = own.repos.map((repo) => adoptEndpointRepo(local, repo))
@@ -62,7 +59,7 @@ export function buildSidebarProjectCatalog(
   for (const { hostId, projection } of hosts) {
     rows = mergeFetchedHostProjectCatalog({ previous: rows, fetched: projection, repos, hostId })
   }
-  return buildMobileProjectSectionCatalog(
+  return buildProjectSectionCatalog(
     repos,
     resolveProjectHostSetupProjection(repos, rows.projects, rows.projectHostSetups),
     ui?.projectOrderBy ?? 'manual',

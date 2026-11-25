@@ -2,7 +2,6 @@ import {
   cleanCloudServiceUrl as cleanUrl,
   cleanCloudServiceOrigin as cleanOrigin
 } from '../../../shared/network/cloud-service-url'
-import { resolvePushGatewayOrigin } from '../../runtime/push/push-gateway-origin'
 import { getAppEnvironment, hasAppEnvironment } from '../../../shared/app-lifecycle/app-environment'
 
 export type OrcaCloudAuthConfig = {
@@ -96,14 +95,6 @@ export function getOrcaCloudAuthConfig(
       scope: env.ORCA_CLOUD_AUTH_SCOPE?.trim() || DEFAULT_SCOPE
     }
   }
-}
-
-/** Host-key authentication keeps phone push available without a signed-in account. */
-export function getOrcaPushGatewayUrl(
-  env: NodeJS.ProcessEnv = process.env,
-  packaged: boolean = isPackagedOrcaBuild()
-): string {
-  return resolvePushGatewayOrigin(env, packaged)
 }
 
 export function allowsPlaintextOrcaCloudSession(

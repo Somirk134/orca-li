@@ -29,7 +29,6 @@ import { getBrowserHostLeaseRegistry } from '../../browser-host/leases/browser-h
 import { getRuntimeBrowserPageRegistry } from '../../browser/client-pages/runtime-browser-page-registry'
 import { getBrowserHostRequestRegistry } from '../../browser-host/leases/browser-host-request-registry'
 
-import { RuntimeBrowserDriverController } from '../../browser/driver/runtime-browser-driver-controller'
 import { RemoteDesktopTerminalFloor } from '../layout/remote-desktop-terminal-floor'
 import { HEADLESS_RUNTIME_WINDOW_ID } from '../../../../shared/remote-runtime/session-graph/runtime-session-contracts'
 import type { StatsCollector } from '../../../stats/collector'
@@ -218,8 +217,6 @@ export abstract class OrcaRuntimeWithTerminalDrivers extends OrcaRuntimeWithFitO
       registerSubscriptionCleanup: (subscriptionId, cleanup, connectionId) =>
         this.registerSubscriptionCleanup(subscriptionId, cleanup, connectionId),
       cleanupSubscription: (subscriptionId) => this.cleanupSubscription(subscriptionId),
-      getDriver: (browserPageId) => this.browserDrivers.get(browserPageId),
-      setDriver: (browserPageId, next) => this.browserDrivers.set(browserPageId, next),
       notifyRemoteViewersChanged: (browserPageId, hasRemoteViewers) =>
         this.notifier?.browserRemoteViewersChanged?.(browserPageId, hasRemoteViewers)
     },
@@ -228,12 +225,6 @@ export abstract class OrcaRuntimeWithTerminalDrivers extends OrcaRuntimeWithFitO
 
   // Tests and diagnostics replace screencast startup; other edge methods stay pre-bound.
   protected browserCommands = this.edgeCommands.getBrowserCommands()
-
-  protected readonly browserDrivers = new RuntimeBrowserDriverController({
-    notifyChanged: (browserPageId, next) =>
-      this.notifier?.browserDriverChanged?.(browserPageId, next),
-    screencasts: this.edgeCommands
-  })
 
   protected readonly remoteDesktopFloor = new RemoteDesktopTerminalFloor({
     isMobileDriven: (ptyId) => this.getDriver(ptyId).kind === 'mobile',

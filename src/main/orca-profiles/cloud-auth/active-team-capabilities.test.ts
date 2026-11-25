@@ -22,7 +22,7 @@ it('keeps membership policy on the personal account without carrying it across a
   }
   const profile = { ...createDefaultLocalOrcaProfile(1), cloud }
   const capabilities = {
-    flags: { team_settings: true, 'relay.use': false },
+    flags: { team_settings: true, 'desktop.computerUse': false },
     teamPolicy: { orgIds: ['org_a'] },
     refreshedAt: 1
   }
@@ -39,7 +39,7 @@ it('keeps membership policy on the personal account without carrying it across a
   })
 
   observeActiveTeamProfile('/orca', profile)
-  expect(isTeamFeatureBlocked(flags.mobileRelay)).toBe(true)
+  expect(isTeamFeatureBlocked(flags.computerUse)).toBe(true)
   expect(
     isOrcaCloudTeamFeatureBlocked(
       {
@@ -50,12 +50,12 @@ it('keeps membership policy on the personal account without carrying it across a
         cloud,
         capabilities
       },
-      flags.mobileRelay
+      flags.computerUse
     )
   ).toBe(true)
 
   observeActiveTeamProfile('/orca', { ...profile, cloud: { ...cloud, userId: 'user_b' } })
-  expect(isTeamFeatureBlocked(flags.mobileRelay)).toBe(false)
+  expect(isTeamFeatureBlocked(flags.computerUse)).toBe(false)
 })
 
 it('discovers new policies on a connected account and cancels discovery at sign-out', async () => {
@@ -77,7 +77,7 @@ it('discovers new policies on a connected account and cancels discovery at sign-
     organizations: [{ orgId: 'org_a', name: 'Acme' }]
   }
   const governed = {
-    flags: { team_settings: true, 'relay.use': false },
+    flags: { team_settings: true, 'desktop.computerUse': false },
     teamPolicy: { orgIds: ['org_a'] },
     refreshedAt: 2
   }
@@ -102,7 +102,7 @@ it('discovers new policies on a connected account and cancels discovery at sign-
     connect(session)
     await vi.advanceTimersByTimeAsync(15_000)
     expect(refreshAuth).toHaveBeenCalledTimes(1)
-    expect(isTeamFeatureBlocked(flags.mobileRelay)).toBe(true)
+    expect(isTeamFeatureBlocked(flags.computerUse)).toBe(true)
     await vi.advanceTimersByTimeAsync(15 * 60_000)
     expect(refreshAuth).toHaveBeenCalledTimes(2)
 

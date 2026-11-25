@@ -169,12 +169,6 @@ export const TerminalSetPaneTitle = TerminalHandle.extend({
 })
 
 export const TerminalSend = TerminalHandle.extend({
-  inputSequence: z
-    .object({
-      sessionId: z.string().min(1).max(128),
-      seq: z.number().int().positive().max(Number.MAX_SAFE_INTEGER)
-    })
-    .optional(),
   text: OptionalString,
   enter: z.unknown().optional(),
   interrupt: z.unknown().optional(),
@@ -197,13 +191,11 @@ export const TerminalSend = TerminalHandle.extend({
     .min(1)
     .max(AGENT_STATUS_INTERACTIVE_PROMPT_MAX_LENGTH)
     .optional(),
-  // Why: terminal-generated replies are valid input but must not transfer the shared terminal floor.
-  inputKind: z.enum(['query-reply']).optional(),
-  // Identify the driver; older clients fall back to the latest mobile actor (docs/mobile-presence-lock.md).
+  // Identify the desktop viewer issuing the write.
   client: z
     .object({
       id: requiredString('Missing client ID'),
-      type: z.enum(['mobile', 'desktop']).default('desktop').optional()
+      type: z.literal('desktop').default('desktop').optional()
     })
     .optional(),
   viewport: z
@@ -213,10 +205,6 @@ export const TerminalSend = TerminalHandle.extend({
     })
     .optional(),
   claimViewport: z.literal(true).optional()
-})
-
-export const TerminalOpenInputSession = TerminalHandle.extend({
-  client: z.object({ id: requiredString('Missing client ID'), type: z.literal('mobile') })
 })
 
 export const TerminalViewport = z.object({

@@ -126,8 +126,7 @@ import {
 import {
   replaceFitOverridePtyId,
   setFitOverride
-} from '@/lib/pane-manager/terminal-fit/mobile-fit-overrides'
-import { replaceDriverPtyId, setDriverForPty } from '@/lib/pane-manager/mobile-driver-state'
+} from '@/lib/pane-manager/terminal-fit/terminal-fit-overrides'
 import {
   isWebTerminalSurfaceTabId,
   toHostSessionTabId,
@@ -1818,7 +1817,6 @@ export function createRemoteRuntimePtyTransport(
         ) {
           if (replacedPtyId !== remotePtyId) {
             replaceFitOverridePtyId(replacedPtyId, remotePtyId)
-            replaceDriverPtyId(replacedPtyId, remotePtyId)
           }
           if (authoritativePtyIncarnationId) {
             onPtyRebind?.(remotePtyId, replacedPtyId, authoritativePtyIncarnationId)
@@ -2612,7 +2610,6 @@ export function createRemoteRuntimePtyTransport(
     if (replacedPtyId && (changed || nextIncarnationId !== null)) {
       if (replacedPtyId !== remotePtyId) {
         replaceFitOverridePtyId(replacedPtyId, remotePtyId)
-        replaceDriverPtyId(replacedPtyId, remotePtyId)
       }
       if (nextIncarnationId) {
         onPtyRebind?.(remotePtyId, replacedPtyId, nextIncarnationId)
@@ -3275,14 +3272,6 @@ export function createRemoteRuntimePtyTransport(
           }
           if (isCurrentSubscription() && subscribedPtyId) {
             setFitOverride(subscribedPtyId, event.mode, event.cols, event.rows)
-          }
-        },
-        onDriverChanged: (driver) => {
-          if (driver.kind === 'mobile') {
-            unconfirmedClaim = null
-          }
-          if (isCurrentSubscription() && subscribedPtyId) {
-            setDriverForPty(subscribedPtyId, driver)
           }
         },
         onWriteUnavailable: () => {

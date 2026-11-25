@@ -4,31 +4,18 @@ import type { OrcaRuntimeService } from '../runtime/orca-runtime'
 import type {
   RuntimeRendererSyncWindowGraph,
   RuntimeStatus,
-  RuntimeSyncWindowGraphResult,
-  RuntimeTerminalDriverState
+  RuntimeSyncWindowGraphResult
 } from '../../shared/remote-runtime/session-graph/runtime-session-contracts'
 import type { RuntimeRpcResponse } from '../../shared/remote-runtime/rpc/runtime-rpc-envelope'
 import type { ClientHostedBrowserRowsEvent } from '../../shared/browser/client-hosting/client-hosted-browser-rows'
-import { TERMINAL_FIT_RESTORE_DEADLINE_MS } from '../../shared/terminal/viewport/terminal-fit-restore-deadline'
 import { DESKTOP_RENDERER_RUNTIME_CLIENT_CAPABILITIES } from './runtime-client/desktop-renderer-runtime-capabilities'
 import { RpcDispatcher } from '../runtime/rpc/dispatcher'
 import { DESKTOP_RPC_CALLER } from '../runtime/rpc/callers/rpc-caller-identity'
 import { ORCHESTRATION_CONTRACT_VERSION } from '../../shared/orchestration/orchestration-runtime-capabilities'
 import { ALL_RPC_METHODS } from '../runtime/rpc/methods/rpc-method-registry'
 import { DesktopRuntimeSenderLifecycle } from './runtime-client/desktop-runtime-sender-lifecycle'
-import { publishMobileProjectSections } from '../runtime/sidebar-inputs/catalog/mobile-project-sections-snapshot'
-
-function boundTerminalFitRestore(pending: Promise<boolean>): Promise<boolean> {
-  let timer: ReturnType<typeof setTimeout> | undefined
-  const deadline = new Promise<boolean>((resolve) => {
-    timer = setTimeout(() => resolve(false), TERMINAL_FIT_RESTORE_DEADLINE_MS)
-    timer.unref?.()
-  })
-  return Promise.race([pending, deadline]).finally(() => clearTimeout(timer))
-}
 
 export function registerRuntimeHandlers(runtime: OrcaRuntimeService): void {
-  const pendingTerminalFitRestores = new Map<string, Promise<boolean>>()
   const desktopSenders = new DesktopRuntimeSenderLifecycle(runtime)
   ipcMain.removeHandler('runtime:syncWindowGraph')
   ipcMain.removeHandler('runtime:getStatus')
@@ -54,14 +41,6 @@ export function registerRuntimeHandlers(runtime: OrcaRuntimeService): void {
       const result = await runtime.syncWindowGraph(window.id, graph)
       if (window.isDestroyed() || frame !== event.sender.mainFrame) {
         throw new Error('Runtime graph sender changed during publication')
-      }
-      // Only the authoritative window's accepted graph may publish its project catalog.
-      if (
-        graph.projectSectionCatalog &&
-        publishMobileProjectSections(graph.projectSectionCatalog)
-      ) {
-        // Why: phones re-read on main's reposChanged before this publish landed (#37067); every client version handles reposChanged.
-        runtime.notifyReposChangedForRemoteClients()
       }
       return result
     }
@@ -177,36 +156,16 @@ export function registerRuntimeHandlers(runtime: OrcaRuntimeService): void {
     'runtime:getTerminalFitOverrides',
     (): {
       ptyId: string
-      mode: 'mobile-fit' | 'remote-desktop-fit'
+      mode: 'remote-desktop-fit'
       cols: number
       rows: number
     }[] => {
       const overrides = runtime.getAllTerminalFitOverrides()
-      return Array.from(overrides.entries()).map(([ptyId, override]) => ({
-        ptyId,
-        ...override
-      }))
-    }
-  )
-
-  ipcMain.removeHandler('runtime:getTerminalDrivers')
-  ipcMain.handle(
-    'runtime:getTerminalDrivers',
-    (): { ptyId: string; driver: RuntimeTerminalDriverState }[] => {
-      const drivers = runtime.getAllTerminalDrivers()
-      return Array.from(drivers.entries()).map(([ptyId, driver]) => ({ ptyId, driver }))
-    }
-  )
-
-  ipcMain.removeHandler('runtime:getBrowserDrivers')
-  ipcMain.handle(
-    'runtime:getBrowserDrivers',
-    (): { browserPageId: string; driver: RuntimeTerminalDriverState }[] => {
-      const drivers = runtime.getAllBrowserDrivers()
-      return Array.from(drivers.entries()).map(([browserPageId, driver]) => ({
-        browserPageId,
-        driver
-      }))
+      return Array.from(overrides.entries()).flatMap(([ptyId, override]) =>
+        override.mode === 'remote-desktop-fit'
+          ? [{ ptyId, ...override, mode: 'remote-desktop-fit' as const }]
+          : []
+      )
     }
   )
 
@@ -219,50 +178,5 @@ export function registerRuntimeHandlers(runtime: OrcaRuntimeService): void {
   ipcMain.removeHandler('runtime:getClientHostedBrowserRows')
   ipcMain.handle('runtime:getClientHostedBrowserRows', (): ClientHostedBrowserRowsEvent[] =>
     runtime.listClientHostedBrowserRows()
-  )
-
-  // Restore desktop dimensions through the mobile display-mode path so subscribers receive resize events.
-  ipcMain.removeHandler('runtime:restoreTerminalFit')
-  ipcMain.handle('runtime:restoreTerminalFit', async (_event, args: { ptyId: string }) => {
-    // Take back input and sizing for desktop (docs/mobile-presence-lock.md).
-    // Keep one reclaim per PTY through caller timeouts; retries cannot bypass layout serialization.
-    let pending = pendingTerminalFitRestores.get(args.ptyId)
-    if (!pending) {
-      try {
-        let tracked!: Promise<boolean>
-        const clearTrackedRestore = (): void => {
-          if (pendingTerminalFitRestores.get(args.ptyId) === tracked) {
-            pendingTerminalFitRestores.delete(args.ptyId)
-          }
-        }
-        tracked = runtime.reclaimTerminalForDesktop(args.ptyId).then(
-          (restored) => {
-            clearTrackedRestore()
-            return restored
-          },
-          () => {
-            clearTrackedRestore()
-            return false
-          }
-        )
-        pending = tracked
-        pendingTerminalFitRestores.set(args.ptyId, pending)
-      } catch {
-        return { restored: false }
-      }
-    }
-    return { restored: await boundTerminalFitRestore(pending) }
-  })
-
-  ipcMain.removeHandler('runtime:reclaimBrowserForDesktop')
-  ipcMain.handle(
-    'runtime:reclaimBrowserForDesktop',
-    (_event, args: { browserPageId: string }): { reclaimed: boolean } => {
-      try {
-        return { reclaimed: runtime.reclaimBrowserForDesktop(args.browserPageId) }
-      } catch {
-        return { reclaimed: false }
-      }
-    }
   )
 }

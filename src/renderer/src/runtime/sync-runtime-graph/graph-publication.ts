@@ -16,7 +16,6 @@ import { isWebOnlyMirroredTerminalTab } from './mobile-session-surfaces'
 import { resolveRuntimeTerminalTitle } from './sync-projections'
 import { measureTerminalGroupGridSizes } from './terminal-group-grid-sizes'
 import { deliveredAgentSenderRevision } from '../native-chat/agent-senders/agent-sender-publication-patch'
-import { getProjectSectionCatalogFromState } from './project-section-catalog'
 import {
   addMountedPanes,
   addParkedPanes,
@@ -34,7 +33,6 @@ import {
   getMountedTerminalTabRegisteredAt,
   mountedTerminalTabEntries
 } from '../hosted-terminals/mounted-surfaces/mounted-terminal-tab-registry'
-import { ORCA_SIDEBAR_INPUTS_IS_MAIN } from '../../../../shared/sidebar-list/feed/sidebar-inputs-switch'
 import { ORCA_LAYOUT_OWNER_IS_MAIN } from '../../../../shared/workspace-layout/layout-owner-switch'
 import { changedActiveGroups } from './active-group-publication'
 import {
@@ -64,10 +62,6 @@ export async function syncRuntimeGraph(): Promise<void> {
   )
   const publication = partitionMobileSessionPublication(mobileSessionTabs)
   const gridSizes = measureTerminalGroupGridSizes(state.settings?.terminalFontSize ?? 14)
-  // Switch point: main answers mobileRelay.projectSections from its own catalog.
-  const projectSectionCatalog = ORCA_SIDEBAR_INPUTS_IS_MAIN
-    ? null
-    : getProjectSectionCatalogFromState(state)
   // Switch point: main opens files in the group the window shows, so it hears of each change.
   const activeGroupByWorkspace = ORCA_LAYOUT_OWNER_IS_MAIN
     ? changedActiveGroups(state.activeGroupIdByWorktree, graphState.publishedActiveGroups)
@@ -84,9 +78,6 @@ export async function syncRuntimeGraph(): Promise<void> {
     ...(gridSizes ? { terminalGroupGridSizes: gridSizes.groups } : {}),
     ...(gridSizes?.singleGroupWorkspace
       ? { singleGroupWorkspaceGridSize: gridSizes.singleGroupWorkspace }
-      : {}),
-    ...(projectSectionCatalog && projectSectionCatalog !== graphState.publishedProjectSectionCatalog
-      ? { projectSectionCatalog }
       : {}),
     ...(activeGroupByWorkspace ? { activeGroupByWorkspace } : {}),
     // Only what this window applied: main then answers "unchanged" instead of resending rows.
@@ -230,8 +221,6 @@ export async function syncRuntimeGraph(): Promise<void> {
     const result = await window.api.runtime.syncWindowGraph(graph)
     rendererStatusGraphAccepted()
     graphState.publishedTerminalGroupGridSizesKey = JSON.stringify(gridSizes ?? null)
-    graphState.publishedProjectSectionCatalog =
-      projectSectionCatalog ?? graphState.publishedProjectSectionCatalog
     if (activeGroupByWorkspace) {
       graphState.publishedActiveGroups = state.activeGroupIdByWorktree
     }

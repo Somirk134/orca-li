@@ -14,7 +14,7 @@ import {
 import { useAppStore } from '../../store/index'
 import { isPairedWebClientWindow } from '../../app-shell/chrome/desktop-window-chrome'
 
-/** Keeps the mobile runtime graph republished as the store's session-visible state changes. */
+/** Keeps the runtime session graph republished as the store's session-visible state changes. */
 export function useRuntimeGraphSync(): void {
   const workspaceSessionReady = useAppStore((s) => s.workspaceSessionReady)
 
@@ -54,23 +54,6 @@ export function useRuntimeGraphSync(): void {
       scheduleRuntimeGraphSync()
     })
   }, [])
-
-  useEffect(
-    () =>
-      useAppStore.subscribe((state, previousState) => {
-        // Publish project-catalog changes to paired phones.
-        if (
-          state.repos !== previousState.repos ||
-          state.projects !== previousState.projects ||
-          state.projectHostSetups !== previousState.projectHostSetups ||
-          state.projectOrderBy !== previousState.projectOrderBy ||
-          state.projectGroups !== previousState.projectGroups
-        ) {
-          scheduleRuntimeGraphSync()
-        }
-      }),
-    []
-  )
 
   useEffect(() => {
     // Why: a paired web client has no local main to publish status to.

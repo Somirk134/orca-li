@@ -10,11 +10,8 @@ import type { StructuredConversationCommandCauses } from '../../session/structur
 type ComposerErrorLine = NativeChatComposerNoticeContent &
   Pick<NativeChatComposerErrorDetail, 'refusedWhile'>
 
-/** The composer's own paste and attachment notice, after the chat's notices and the input hold. */
-export function useNativeChatComposerNotice(
-  chatNotices?: readonly NativeChatComposerNotice[],
-  holdNotice?: NativeChatComposerNotice | null
-): {
+/** The composer's own paste and attachment notice, after the chat's notices. */
+export function useNativeChatComposerNotice(chatNotices?: readonly NativeChatComposerNotice[]): {
   notices: readonly NativeChatComposerNotice[]
   setNotice: (text: string | null, errorText?: string) => void
 } {
@@ -27,7 +24,6 @@ export function useNativeChatComposerNotice(
   const notices = useMemo(
     () => [
       ...(chatNotices ?? []),
-      ...(holdNotice ? [holdNotice] : []),
       ...(notice
         ? [
             {
@@ -39,7 +35,7 @@ export function useNativeChatComposerNotice(
           ]
         : [])
     ],
-    [chatNotices, holdNotice, notice, setNotice]
+    [chatNotices, notice, setNotice]
   )
   return { notices, setNotice }
 }

@@ -32,7 +32,7 @@ export function OrcaProfileSignOutConfirmDialog({
           <DialogDescription>
             {t(
               'auto.components.orca.profiles.signout.confirm.description',
-              "Artifacts and Orca Relay will be unavailable until you sign in again. Your local projects and worktrees won't be affected."
+              'Signing out pauses Artifact and skill sharing until you sign in again.'
             )}
           </DialogDescription>
         </DialogHeader>

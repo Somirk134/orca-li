@@ -20,7 +20,7 @@ import type { PreparedAgentSessionFork } from '../session-fork/terminal-agent-se
 import type { AgentSessionContinuationRequest } from '../../../../../shared/agent-session/conversation-context/agent-session-continuation'
 import { createTerminalQuickCommandDraft } from '@/components/terminal-quick-commands/TerminalQuickCommandDialog'
 import { useDaemonActions } from '@/components/shared/useDaemonActions'
-import { useMobileOverlayTicks } from '../mobile-driver/use-mobile-overlay-ticks'
+import { useTerminalViewportTicks } from '../viewport/use-terminal-viewport-ticks'
 import type { TerminalPaneProps } from './terminal-pane-types'
 import { useVisibleTerminalTabClaim } from '../viewport/visibility/use-visible-terminal-tab-claim'
 import type { VisiblePtyRecoveryState } from '../pty-transport/remote-runtime/recovery/terminal-remote-runtime-recovery-ui-state'
@@ -156,7 +156,7 @@ export function useTerminalPaneFoundation(props: TerminalPaneProps) {
     string | null
   >(null)
   const daemonActions = useDaemonActions()
-  const { refreshMobileOverlays } = useMobileOverlayTicks({
+  const { refreshTerminalViewport } = useTerminalViewportTicks({
     managerRef,
     paneTransportsRef
   })
@@ -242,7 +242,7 @@ export function useTerminalPaneFoundation(props: TerminalPaneProps) {
     sessionStateSaveFailureMessage,
     setSessionStateSaveFailureMessage,
     daemonActions,
-    refreshMobileOverlays
+    refreshTerminalViewport
   }
 }
 

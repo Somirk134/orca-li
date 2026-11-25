@@ -101,7 +101,7 @@ On the computer you want to use as the client:
   caption="Share an Orca desktop runtime with another client over a private network."
 />
 
-Adding a server saves it without forcing every new project onto it. Open **Advanced → Default host for new projects** only when you want server-routed projects, terminals, provider checks, and browser or mobile handoff to use that server by default.
+Adding a server saves it without forcing every new project onto it. Open **Advanced → Default host for new projects** only when you want server-routed projects, terminals, provider checks, and browser handoff to use that server by default.
 
 ## Use the remote server
 
@@ -150,8 +150,7 @@ orca-ide serve --pairing-address <server-tailscale-ip-or-hostname>
 Use `--bind <literal-ip>` to choose the interface that accepts runtime connections. For a
 server reached through an SSH tunnel or reverse proxy, bind locally; use a Tailscale or LAN IP
 when the client should connect directly. `--pairing-address` still controls only the address
-embedded in pairing links. `--mobile-pairing` needs all interfaces, so use it without `--bind` or with
-`--bind 0.0.0.0`.
+embedded in pairing links.
 
 ```bash
 orca-ide serve --bind 127.0.0.1 --pairing-address 127.0.0.1
@@ -253,30 +252,17 @@ Copies of a machine image share the server identity: the pairing key, the paired
 - `orca serve reset-identity` does the same reset on demand. Stop Orca on that machine first; the command asks for confirmation, or pass `--yes`.
 - Each reset moves the replaced files into a new folder under `orca-identity-backups` in the Orca data directory (the five most recent are kept). To undo an unwanted reset, stop Orca and copy the files from that folder back into the data directory.
 
-### Mobile from a headless server
-
-For the Orca mobile app, request a mobile-scoped QR code and link:
-
-```bash
-orca serve --pairing-address 100.64.1.20 --mobile-pairing
-# Linux
-orca-ide serve --pairing-address 100.64.1.20 --mobile-pairing
-```
-
-Keep the phone on the same tailnet, open Orca Mobile, choose **Pair**, and scan the terminal QR code or paste the printed link.
-
 ### Pair without restarting the server
 
 `orca pair` asks the Orca already running on this machine for a new pairing, so you do not have to stop a service or restart `orca serve`. Run it on the server, as the user Orca runs as:
 
 ```bash
-orca pair --mobile --address 100.64.1.20   # QR code and link for Orca Mobile
-orca pair --address 100.64.1.20            # access link for another Orca
+orca pair --address 100.64.1.20
 # Linux
-orca-ide pair --mobile --address 100.64.1.20
+orca-ide pair --address 100.64.1.20
 ```
 
-It works the same against the desktop app, a foreground `orca serve`, or `orca serve service install`. Only the machine's own user can run it; paired clients and phones cannot create pairings.
+It works the same against the desktop app, a foreground `orca serve`, or `orca serve service install`. Only the machine's own user can run it; paired clients cannot create pairings.
 
 ### A Mac reached only over SSH
 
@@ -300,7 +286,7 @@ ORCA_SERVE_RUNTIME=orcad orca serve --pairing-address 100.64.1.20
 
 Use [SSH worktrees](/docs/ssh) when Orca on your laptop should own the runtime and use another machine only to run selected worktrees and terminals.
 
-Use a Remote Orca Server when the other machine should own the full Orca runtime and preserve shared sessions for desktop, browser, mobile, or automation clients.
+Use a Remote Orca Server when the other machine should own the full Orca runtime and preserve shared sessions for desktop, browser, or automation clients.
 
 See [Ways to run Orca](/docs/ways-to-run) for the full comparison.
 

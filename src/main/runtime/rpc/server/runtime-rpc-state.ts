@@ -16,9 +16,7 @@ import {
   isIdlePassiveControlSocket,
   isIdlePassiveSocket
 } from '../mobile/mobile-socket-idle-passive'
-import type { MobileDesktopRelay } from '../../mobile-desktop-relay/mobile-desktop-relay'
-import type { MobileRelayHostCatalog } from '../../mobile-desktop-relay/mobile-relay-host-catalog'
-import { RelayRevokeOutbox } from '../../mobile-cloud-relay/pairing/relay-revoke-outbox'
+import { RelayRevokeOutbox } from './pairing/relay-revoke-outbox'
 import { PushUnregisterOutbox } from '../../push/push-unregister-outbox'
 import { RuntimeBinaryMessageRouter } from './runtime-binary-message-router'
 import { eraseRpcMethods, isStreamingMethod, type RpcResponse } from '../core'
@@ -41,8 +39,6 @@ import {
 } from './runtime-rpc-long-poll'
 
 import {
-  type MobilePairingOffer,
-  type MobileRelayPairingProvider,
   type OrcaRuntimeRpcServerOptions,
   type PairingOfferUnavailable,
   DEFAULT_WS_PORT
@@ -95,25 +91,9 @@ export class RuntimeRpcState {
   protected clientConnectionLog: RuntimeClientConnectionLog | null = null
   // Rebind swaps transports inside session wiring so captured relay sockets remain attached.
   protected detachWebSocketWiring: (() => void) | null = null
-  protected mobileRelayPairingProvider: MobileRelayPairingProvider | null = null
-  // Why nullable: launch sets both for every runtime process; in-process test servers may not.
-  protected mobileDesktopRelay: MobileDesktopRelay | null = null
-  protected mobileRelayHostCatalog: MobileRelayHostCatalog | null = null
   protected detachPairedServerRows: (() => void) | null = null
-  protected detachRelayHostsChanges: (() => void) | null = null
   protected readonly declaredDesktopClients = new DeclaredDesktopClients()
   protected readonly authenticatedSourceRecorder: AuthenticatedSourceRecorder
-  // Why: lets an automatic mint install a provider whose launch-time construction failed.
-  protected mobileRelayPairingProviderInstaller: (() => Promise<unknown>) | null = null
-  protected mobileRelayPairingOfferQueue: Promise<void> = Promise.resolve()
-  protected mobileRelayPairingOfferInFlight: {
-    generation: number
-    createdByDeviceId: string | undefined
-    address: string | null
-    rotate: boolean
-    request: Promise<MobilePairingOffer>
-  } | null = null
-  protected mobilePairingOfferGeneration = 0
   protected onUnpairedDeviceAuthFailure: (() => void) | null = null
   protected onPairedDevicesChanged: (() => void) | null = null
   protected unpairedDeviceAuthThrottle: UnpairedDeviceAuthThrottle | null = null

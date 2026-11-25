@@ -57,7 +57,6 @@
 11 src/renderer/src/components/browser-pane/annotate/browser-guest-annotate-overlays.tsx
 5 src/renderer/src/components/browser-pane/annotate/grab/use-browser-page-grab-annotations.ts
 4 src/renderer/src/components/browser-pane/assemble-chrome/address-bar/BrowserAddressBar.tsx
-1 src/renderer/src/components/browser-pane/assemble-chrome/feedback/BrowserMobileDriverOverlay.tsx
 1 src/renderer/src/components/browser-pane/assemble-chrome/toolbar/BrowserToolbarMenu.tsx
 1 src/renderer/src/components/browser-pane/assemble-chrome/toolbar/browser-chrome-toolbar.tsx
 1 src/renderer/src/components/browser-pane/assemble-chrome/toolbar/browser-toolbar-menu-dropdown.tsx
@@ -210,7 +209,6 @@
 1 src/renderer/src/components/native-chat/conversation/projection/use-native-chat-context-clear-floor.ts
 2 src/renderer/src/components/native-chat/conversation/projection/use-native-chat-transcript-projection.ts
 4 src/renderer/src/components/native-chat/host-access/NativeChatSessionGate.tsx
-1 src/renderer/src/components/native-chat/host-access/use-native-chat-mobile-hold-notice.ts
 2 src/renderer/src/components/native-chat/host-access/use-native-chat-provisional-launch.ts
 1 src/renderer/src/components/native-chat/media/images/NativeChatImageAttachments.tsx
 4 src/renderer/src/components/native-chat/media/text/NativeChatTextAttachmentPreview.tsx
@@ -629,8 +627,6 @@
 1 src/renderer/src/components/terminal-pane/layout/ownership/use-layout-owner-pane-tree.ts
 1 src/renderer/src/components/terminal-pane/layout/reconciliation/use-host-terminal-layout-reconciliation.ts
 1 src/renderer/src/components/terminal-pane/links/use-terminal-link-routing-preference.ts
-2 src/renderer/src/components/terminal-pane/mobile-driver/MobileDriverOverlay.tsx
-1 src/renderer/src/components/terminal-pane/mobile-driver/TerminalPaneMobileDriverPortals.tsx
 1 src/renderer/src/components/terminal-pane/mounting/use-terminal-pane-mount-lifecycle.ts
 1 src/renderer/src/components/terminal-pane/parking/lifecycle/use-terminal-tab-cold-parking.ts
 1 src/renderer/src/components/terminal-pane/parking/retention/terminal-pending-startup-park-presence.ts

@@ -15,7 +15,7 @@ import { useTerminalPaneGlobalListeners } from './use-terminal-pane-global-liste
 import { useTerminalPanePasteListeners } from '../input/paste/use-terminal-pane-paste-listeners'
 import { useTerminalPaneTitleEffects } from './use-terminal-pane-title-effects'
 import { useTerminalPaneContextActions } from './use-terminal-pane-context-actions'
-import { useTerminalPaneMobileActions } from './use-terminal-pane-mobile-actions'
+import { useTerminalPaneInputActions } from './use-terminal-pane-input-actions'
 import { useTerminalPaneProjection } from './use-terminal-pane-projection'
 import { useLayoutOwnerPaneTree } from '../layout/ownership/use-layout-owner-pane-tree'
 import { ORCA_LAYOUT_OWNER_IS_MAIN } from '../../../../../shared/workspace-layout/layout-owner-switch'
@@ -46,8 +46,8 @@ export function useTerminalPaneController(props: TerminalPaneProps) {
   useTerminalPanePasteListeners(reconciliation)
   useTerminalPaneTitleEffects(reconciliation)
   const context = Object.assign(reconciliation, useTerminalPaneContextActions(reconciliation))
-  const mobile = Object.assign(context, useTerminalPaneMobileActions(context))
-  return Object.assign(mobile, useTerminalPaneProjection(mobile))
+  const input = Object.assign(context, useTerminalPaneInputActions(context))
+  return Object.assign(input, useTerminalPaneProjection(input))
 }
 
 export type TerminalPaneController = ReturnType<typeof useTerminalPaneController>

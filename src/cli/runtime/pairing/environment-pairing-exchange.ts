@@ -27,7 +27,7 @@ export async function exchangeCliPairingCode(
     // The store reports the invalid code.
     return pairingCode
   }
-  // A phone's pairing is the phone app's alone; the host takes its calls as the person's.
+  // Retired phone credentials cannot authorize another client.
   if (offer.scope === 'mobile') {
     throw new RuntimeClientError(
       'invalid_argument',

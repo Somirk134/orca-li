@@ -12,19 +12,14 @@ export type RpcDispatchStreamingOptions = Pick<
   | 'signal'
   | 'clientId'
   | 'pairedDeviceId'
-  | 'pairedDeviceParentId'
   | 'caller'
   | 'plugin'
   | 'clientKind'
   | 'clientCapabilities'
   | 'capabilitySource'
-  | 'updateClientCapabilities'
-  | 'pairing'
   | 'pairingOffers'
   | 'deviceSelf'
-  | 'mobileRelayHosts'
   | 'peerDesktops'
-  | 'delegatedMobileDevices'
   | 'sendBinary'
   | 'registerBinaryStreamHandler'
   | 'registerBinaryMessageHandler'
@@ -67,21 +62,16 @@ export function rpcContextFromTransport(
         : undefined,
     clientId: options?.clientId,
     pairedDeviceId: options?.pairedDeviceId,
-    pairedDeviceParentId: options?.pairedDeviceParentId,
     caller: resolveRpcCallerIdentity(options),
     plugin: options?.plugin,
     clientKind: options?.clientKind,
     callerScope: options?.callerScope,
     clientCapabilities: options?.clientCapabilities,
     capabilitySource: options?.capabilitySource,
-    updateClientCapabilities: options?.updateClientCapabilities,
     authenticatedCallerFingerprint: options?.authenticatedCallerFingerprint,
-    pairing: options?.pairing,
     pairingOffers: options?.pairingOffers,
     deviceSelf: options?.deviceSelf,
-    mobileRelayHosts: options?.mobileRelayHosts,
     peerDesktops: options?.peerDesktops,
-    delegatedMobileDevices: options?.delegatedMobileDevices,
     sendBinary: options?.sendBinary,
     registerBinaryStreamHandler: options?.registerBinaryStreamHandler,
     registerBinaryMessageHandler: options?.registerBinaryMessageHandler,

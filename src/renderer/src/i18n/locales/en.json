@@ -1781,7 +1781,6 @@
         "now": "Tidy now",
         "undoStale": "A newer tidy-up ran since. Review it before undoing."
       },
-      "notifyCouldNotFinishOnHostDescription": "An automation run or worker fails. Only phones paired to {{host}} hear of it.",
       "group": {
         "noAccount": "Orca account",
         "notSignedIn": "Not signed in · {{computers}}",
@@ -2030,6 +2029,9 @@
       "accounts": {
         "description": "Optional account switching and usage setup for Claude, Codex, Antigravity, OpenCode Go, MiniMax, and Grok."
       }
+    },
+    "runtimePairing": {
+      "retiredPhoneGrant": "Retired phone access. Revoke removes local access and queues cloud cleanup."
     }
   },
   "menu": {
@@ -3149,10 +3151,7 @@
         "a8d2bf8e9e": "No active browser tab to close",
         "f000b2ff76": "No active worktree",
         "7a64b31991": "Local terminal creation is unavailable while a remote runtime is active",
-        "ef223fbb6b": "A device tried to connect but is not paired",
-        "unresolvedTerminalWorktreeOwner": "Terminal creation is unavailable because the worktree owner could not be resolved",
-        "repairClientFromRuntimeSettings": "Re-pair the Orca client from Settings → Runtime Environments.",
-        "openRemoteSettings": "Open Remote Settings"
+        "unresolvedTerminalWorktreeOwner": "Terminal creation is unavailable because the worktree owner could not be resolved"
       },
       "useSettingsNavigationMetadata": {
         "4a728cd56b": "New features that are still taking shape. Give them a try.",
@@ -5067,18 +5066,6 @@
           "CloseTerminalDialog": {
             "1d1a7a9c1f": "Cancel",
             "stop_agent_title": "Stop this agent?"
-          },
-          "MobileDriverOverlay": {
-            "c6460cf584": "Take back",
-            "c44659e09f": "Phone driving",
-            "c7e4a2b8f1": "Your phone is in control",
-            "4b7e1c9a20": "Still sized for your phone",
-            "9d2f6a3e58": "Your phone session ended. Restore to fit this window.",
-            "1e5c8b7d43": "Restore",
-            "6a3d9f2c71": "Restore all",
-            "8c1a5e9f36": "Desktop typing is paused. Output keeps streaming.",
-            "2f7b4d1e95": "Take back all",
-            "3a9c5f7e12": "Minimize"
           },
           "TerminalAgentSessionForkDialog": {
             "17fc841e59": "Copy context",
@@ -9532,7 +9519,7 @@
           "c258cb96dc": "Choose notification sound",
           "2a2033c388": "Choose the alert Orca plays when a desktop notification is delivered.",
           "b6fc369244": "A background terminal emits a bell character.",
-          "e4b5e909ff": "When off, workspaces hidden by a Hide switch in the sidebar's Filters menu show no unread dot and send no notifications to this computer or your phone.",
+          "e4b5e909ff": "When off, workspaces hidden by a Hide switch in the sidebar's Filters menu show no unread dot and send no notifications to this computer.",
           "55f901a59b": "A coding agent finishes and becomes idle.",
           "deff6d30da": "Native system notifications for background events.",
           "0fadad17ce": "Notification sound could not be played",
@@ -12280,7 +12267,7 @@
         },
         "agent-workspace-trust-copy": {
           "title": "Trust the folder when Orca starts an agent",
-          "description": "Agents Orca starts can skip their \"Do you trust this folder?\" prompt, so the project's agent hooks and settings run right away. You can turn this off for one repository in that repository's settings. Turn this off to let agents always ask. An agent that asks while running without you watching, such as an orchestration worker, an automation or an agent started from your phone, waits until you answer in its terminal. Folders already trusted stay trusted."
+          "description": "Agents Orca starts can skip their \"Do you trust this folder?\" prompt, so the project's agent hooks and settings run right away. You can turn this off for one repository in that repository's settings. Turn this off to let agents always ask. An agent that asks while running without you watching, such as an orchestration worker, an automation or an agent started from another client, waits until you answer in its terminal. Folders already trusted stay trusted."
         },
         "agent-generated-tab-title-copy": {
           "19ad21615a": "Auto-generate tab titles",
@@ -13129,7 +13116,7 @@
           "connected": "Connected",
           "reconnectRequired": "Your session expired. Sign in again to use cloud features.",
           "unavailable": "Orca sign-in is unavailable in this build.",
-          "signedOut": "Sign in to extend Orca with cloud features, including Artifacts and Orca Relay.",
+          "signedOut": "Sign in to share Artifacts and skills with your Orca account.",
           "checking": "Checking account status…",
           "account": "Orca account",
           "signOut": "Sign out",
@@ -13137,7 +13124,7 @@
           "signIn": "Sign in to Orca",
           "title": "Orca Account",
           "description": "Share work and connect to this computer from another Orca client.",
-          "searchDescription": "Sign in or out of the account used by Artifacts and Orca Relay.",
+          "searchDescription": "Sign in or out of the account used for Artifact and skill sharing.",
           "managed": "Your team manages some Orca settings.",
           "deviceReportNamedViewers": "Owners and admins at {{teams}} can view reports from this device.",
           "deviceReportViewers": "Team owners and admins can view reports from this device.",
@@ -13146,8 +13133,6 @@
           "benefitsTitle": "Included with your account",
           "artifactsTitle": "Artifact sharing",
           "artifactsDescription": "Publish HTML and Markdown files, then manage every shared link from Orca.",
-          "relayTitle": "Orca Relay",
-          "relayDescription": "Connect another Orca client to this computer across networks.",
           "skillsTitle": "Skill sharing",
           "skillsDescription": "Share one skill or a whole set behind an unlisted link, and install them on any machine you use.",
           "keywordAccount": "account",
@@ -13155,7 +13140,6 @@
           "keywordLogout": "logout",
           "keywordSignIn": "sign in",
           "keywordSignOut": "sign out",
-          "keywordRelay": "relay",
           "keywordCloud": "cloud"
         },
         "automations": {
@@ -18045,13 +18029,6 @@
             "02e89014c5": "Imported {{value0}} cookies from {{value1}}{{value2}}.",
             "d40d584769": "Imported {{value0}} cookies from file."
           },
-          "BrowserMobileDriverOverlay": {
-            "a6914ee43f": "Take back",
-            "f4ecd61552": "This tab is being controlled from your phone. Take back to use it on desktop.",
-            "d9768ec642": "Browser input is paused",
-            "20539eca03": "Mobile is driving this browser",
-            "7c31b0da94": "Couldn't take back this tab. Check the phone session, then try again."
-          },
           "BrowserPane": {
             "1ded0d3168": "Copy Screenshot",
             "f30d2d35a7": "Screenshotted",
@@ -19236,7 +19213,7 @@
           "signout": {
             "confirm": {
               "title": "Sign out of Orca?",
-              "description": "Artifacts and Orca Relay will be unavailable until you sign in again. Your local projects and worktrees won't be affected.",
+              "description": "Signing out pauses Artifact and skill sharing until you sign in again.",
               "cancel": "Cancel",
               "action": "Sign out"
             }
@@ -19575,13 +19552,11 @@
       "UnexpectedSignoutCard": {
         "9f2c1a4b7d": "You've been signed out",
         "3e8f5c2a91": "Dismiss",
-        "7b4d9e1f2a": "Sign in again as {{value0}} to restore Artifact sharing, Orca Relay, and skill sharing.",
-        "5a1c8d3e6f": "Sign in again to restore Artifact sharing, Orca Relay, and skill sharing.",
+        "7b4d9e1f2a": "Sign in again as {{value0}} to restore Artifact and skill sharing.",
+        "5a1c8d3e6f": "Sign in again to restore Artifact and skill sharing.",
         "1f6b2c9d4e": "What you get back",
         "8d2e4f7a1b": "Artifact sharing",
         "2c9a5b6e8d": "Publish HTML and Markdown files and manage every shared link from Orca.",
-        "6e3f1a9c5b": "Orca Relay",
-        "4b7d2e8f1a": "Connect another Orca client to this computer across networks.",
         "9a4c6b2d7e": "Skill sharing",
         "3d8e5f1b9c": "Share skills behind an unlisted link and install them on any machine you use.",
         "c5b3e8a17d": "Sign in to Orca"
@@ -22810,7 +22785,7 @@
           "fallbackHost": "this server",
           "updateFailed": "Couldn't update notifications on {{host}}.",
           "unsupported": "Update Orca on {{host}} to change its notifications here.",
-          "enabledDescription": "Alerts {{host}} sends for its agents and terminals, including pushes to your phones.",
+          "enabledDescription": "Alerts {{host}} sends for its agents and terminals.",
           "sectionDescription": "Alerts {{host}} sends for its agents and terminals."
         }
       },

@@ -86,7 +86,7 @@ export async function createRuntimeDesktopPairingOffer(
   hubPage: Page
 ): Promise<RuntimeDesktopPairingOffer> {
   return hubPage.evaluate(async () => {
-    const offer = await window.api.mobile.getRuntimePairingUrl({
+    const offer = await window.api.runtimePairing.getRuntimePairingUrl({
       address: '127.0.0.1',
       rotate: true
     })
@@ -97,22 +97,6 @@ export async function createRuntimeDesktopPairingOffer(
       pairingUrl: offer.pairingUrl,
       ...(offer.webClientUrl ? { webClientUrl: offer.webClientUrl } : {})
     }
-  })
-}
-
-/** The phone QR a desktop shows in Settings, minted LAN-only so no Relay is involved. */
-export async function createDesktopMobilePairingOffer(
-  desktopPage: Page
-): Promise<RuntimeDesktopPairingOffer> {
-  return desktopPage.evaluate(async () => {
-    const offer = await window.api.mobile.getPairingQR({
-      address: '127.0.0.1',
-      connectionMode: 'local-only'
-    })
-    if (!offer.available) {
-      throw new Error(`Desktop did not mint a mobile pairing offer: ${JSON.stringify(offer)}`)
-    }
-    return { pairingUrl: offer.pairingUrl }
   })
 }
 

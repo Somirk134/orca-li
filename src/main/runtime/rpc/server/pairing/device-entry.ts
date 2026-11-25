@@ -1,8 +1,7 @@
 import type { DeviceScope } from '../../../../../shared/remote-runtime/session-graph/runtime-session-contracts'
-import type { MobilePairingConnectionMode } from '../../../../../shared/remote-runtime/pairing/mobile-pairing-connection-mode'
 import type { MobilePushRegistration } from '../../../../../shared/notifications/mobile-push-contract'
 import type { RuntimePairingReach } from '../../../../../shared/remote-runtime/pairing/runtime-pairing-reach'
-import type { RelayDeviceBinding } from '../../../mobile-cloud-relay/pairing/relay-revoke-outbox'
+import type { RelayDeviceBinding } from './relay-revoke-outbox'
 import type { RuntimeDeviceGrant } from '../../callers/rpc-method-permission'
 import type { NetworkSourceClass } from '../../transports/websocket/source-admission/network-source-class'
 
@@ -27,7 +26,7 @@ export type DeviceEntry = {
   // Where its latest direct (non-Relay) connection came from; absent until one after this field shipped.
   lastSourceClass?: NetworkSourceClass
   relayBinding?: RelayDeviceBinding
-  mobilePairingConnectionMode?: MobilePairingConnectionMode
+  mobilePairingConnectionMode?: 'automatic' | 'local-only'
   // STA-2370: local-only grants prove no off-host reach for listener binding.
   pairingReach?: RuntimePairingReach
   // Persist push across desktop restart; older registries have none.
@@ -117,6 +116,9 @@ export function lookupDeviceKeyRow(
   if (!device) {
     return { kind: 'unknown' }
   }
+  if (device.scope !== 'runtime') {
+    return { kind: 'refused' }
+  }
   if (device.credentialKind !== 'device-key' || !device.devicePublicKeyB64) {
     return { kind: 'not-keyed' }
   }
@@ -152,7 +154,7 @@ function withPairedParent(
   devices: readonly DeviceEntry[],
   ancestors = new Set<string>()
 ): DeviceEntry | null {
-  if (ancestors.has(device.deviceId)) {
+  if (device.scope !== 'runtime' || ancestors.has(device.deviceId)) {
     return null
   }
   ancestors.add(device.deviceId)
@@ -193,14 +195,4 @@ export function findPrincipalDevice(
   return device && isStillAuthenticated(device, principal)
     ? withPairedParent(device, devices)
     : null
-}
-
-export function mobilePairingConnectionModeOf(
-  device: DeviceEntry | null
-): MobilePairingConnectionMode | null {
-  if (device?.scope !== 'mobile') {
-    return null
-  }
-  // Legacy pairings used automatic direct-first Relay fallback.
-  return device.mobilePairingConnectionMode === 'local-only' ? 'local-only' : 'automatic'
 }

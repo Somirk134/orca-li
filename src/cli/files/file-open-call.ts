@@ -14,7 +14,6 @@ function isRendererUnavailable(error: unknown): boolean {
   )
 }
 
-/** Keep renderer_unavailable on the wire for mobile fallback; add CLI-specific recovery here. */
 export async function callFileOpen(
   ctx: HandlerContext,
   method: 'files.open' | 'files.openDiff',
@@ -28,7 +27,7 @@ export async function callFileOpen(
     }
     throw new RuntimeClientError('renderer_unavailable', NO_APP_WINDOW_MESSAGE, {
       nextSteps: [
-        'Open the file from the file explorer of an Orca app or mobile app connected to this server.',
+        'Open the file from the file explorer of an Orca app connected to this server.',
         'To point a user at the file, give its path in your reply instead of opening a tab.'
       ]
     })

@@ -50,7 +50,7 @@ export function activeWorkspaceSelectorScopes(
     : [{ requiredHostId: hostId }]
 }
 
-/** What `MobileRelayHostCatalog.workspaceContext` answers: a paired server's listed workspace. */
+/** What `PairedServerWorkspaceContext.workspaceContext` answers: a paired server's listed workspace. */
 export type PairedWorkspaceContextSource = {
   workspaceContext(
     hostId: ExecutionHostId,

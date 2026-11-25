@@ -1,8 +1,5 @@
+import { withWslHostIdleStop } from '../../wsl/host-lifecycle/wsl-host-idle-stop'
 import { canCreateWslHostService } from './wsl-host-service-availability'
-import {
-  isWslHostIdleStopped,
-  withWslHostIdleStop
-} from '../../wsl/host-lifecycle/wsl-host-idle-stop'
 import { WSL_HOST_HANDLER_CHANNELS } from './wsl-host-handler-channels'
 export { WSL_HOST_HANDLER_CHANNELS } from './wsl-host-handler-channels'
 import { ipcMain } from 'electron'
@@ -35,10 +32,10 @@ import {
 import { wslHostAddRefusal } from '../../wsl/host-lifecycle/wsl-host-add-admission'
 import {
   getWslHostService,
-  setWslHostPhoneGate,
+  setWslHostBackgroundGate,
   setWslHostService
 } from '../../wsl/host-lifecycle/wsl-host-service-instance'
-import { WslHostPhoneGate } from '../../wsl/host-lifecycle/wsl-host-phone-reach'
+import { WslHostBackgroundGate } from '../../wsl/host-lifecycle/wsl-host-background-reach'
 import { readWslHostRecordsQuietly } from '../../wsl/host-lifecycle/wsl-host-connection-record'
 import { retireRemovedRuntimeEnvironment } from '../runtime-environments/catalog/runtime-environment-removal-cleanup'
 import { getRuntimeEnvironmentStatus } from '../runtime-environments/status/runtime-environment-status-probe'
@@ -121,19 +118,11 @@ async function createService(args: WslHostHandlerArgs): Promise<WslHostService |
         runtime
       })
   created.attach(connector)
-  setWslHostPhoneGate(
-    new WslHostPhoneGate({
+  setWslHostBackgroundGate(
+    new WslHostBackgroundGate({
       statuses: () => created.getStatuses(),
       records: async () => await readWslHostRecordsQuietly(args.getUserDataPath()),
       connector,
-      // A phone may wake a host Orca itself stopped idle, never one the user stopped.
-      wakeIdleStopped: async (environmentId) => {
-        if (!isWslHostIdleStopped(environmentId)) {
-          return false
-        }
-        await created.ensureForRuntimeCall(environmentId, () => true, true)
-        return true
-      },
       ...runGate
     })
   )

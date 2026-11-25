@@ -2,7 +2,7 @@ import { isRemoteRuntimePtyId } from '../../../../../../shared/remote-runtime/re
 import {
   getFitOverrideForPty,
   onOverrideChange
-} from '@/lib/pane-manager/terminal-fit/mobile-fit-overrides'
+} from '@/lib/pane-manager/terminal-fit/terminal-fit-overrides'
 import type { ConnectPanePtySession } from '../connect-pane-pty-session'
 import { isPassiveTerminalInputReport } from '../../input/terminal-passive-input-report'
 

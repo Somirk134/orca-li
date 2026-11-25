@@ -230,9 +230,6 @@ export function registerNotificationHandlers(store: Store, runtime?: OrcaRuntime
     isWindowVisible: isMainWindowVisible,
     setTrayAttention,
     isNotificationSupported: () => Notification.isSupported(),
-    dispatchMobileNotification: runtime
-      ? (payload) => runtime.dispatchMobileNotification(payload)
-      : null,
     readAuthorizationStatus: readNotificationAuthorizationStatus,
     recordDeliveryOutcome: recordNotificationDeliveryOutcome,
     deliverNative: deliverNativeNotification,

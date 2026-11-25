@@ -18,7 +18,7 @@ import type {
 import type { PreloadApi } from '../../api-types'
 
 export const uiClipboardAndWindowControlsApi = {
-  onOpenDiffFromMobile: (
+  onOpenDiffFromRuntime: (
     callback: (data: {
       worktreeId: string
       filePath: string
@@ -41,8 +41,8 @@ export const uiClipboardAndWindowControlsApi = {
         navigation?: RuntimeNavigationTarget
       }
     ) => callback(data)
-    ipcRenderer.on('ui:openDiffFromMobile', listener)
-    return () => ipcRenderer.removeListener('ui:openDiffFromMobile', listener)
+    ipcRenderer.on('ui:openDiffFromRuntime', listener)
+    return () => ipcRenderer.removeListener('ui:openDiffFromRuntime', listener)
   },
   onCloseTerminal: (callback: (target: TerminalSurfaceCloseTarget) => void): (() => void) => {
     const listener = (_event: Electron.IpcRendererEvent, target: TerminalSurfaceCloseTarget) =>

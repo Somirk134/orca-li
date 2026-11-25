@@ -114,7 +114,7 @@ function installWillQuitHandler(): void {
       },
       updateQuitInProgress ? 'update' : 'quit',
       {
-        afterPushStopped: () => stopNativeObserversAndTray(updateQuitInProgress),
+        stopNativeObservers: () => stopNativeObserversAndTray(updateQuitInProgress),
         retireBrowsers,
         stopUsageBackend: () => state.backend?.stop(),
         retireBrowserClientHosts: () => {

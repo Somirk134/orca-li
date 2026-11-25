@@ -8,7 +8,6 @@ import {
   recordComposingKeyboardProxyAnchor
 } from '@/lib/text-input/ime/composing-keyboard-proxy'
 import { Button } from '@/components/ui/button'
-import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import { isBlankBrowserUrl } from '@/lib/browser/palette/browser-palette-search'
 import type {
@@ -46,8 +45,6 @@ import {
   type BrowserPageFeedbackBadgeHandle
 } from '../assemble-chrome/feedback/browser-page-feedback-badge'
 import { useBrowserAgentCursor } from '../agent-cursor/use-browser-agent-cursor'
-import { RemoteBrowserPageDriverOverlay } from './remote-browser-page-driver-overlay'
-import type { RemoteBrowserPageDriver } from './use-remote-browser-stream-viewer-state'
 
 export function RemoteBrowserPageViewport({
   remoteViewportRef,
@@ -59,7 +56,6 @@ export function RemoteBrowserPageViewport({
   frameUrl,
   frameMetadata,
   pagePointer,
-  pageDriver,
   busy,
   markup,
   browserTab,
@@ -95,8 +91,6 @@ export function RemoteBrowserPageViewport({
   frameMetadata: BrowserScreencastFrameMetadata | null
   /** The host page's cursor and hovered link; null from hosts that don't report them. */
   pagePointer: BrowserScreencastPointer | null
-  /** Who drives the page on its host; null from hosts that don't report it. */
-  pageDriver: RemoteBrowserPageDriver | null
   busy: boolean
   markup: MarkupModeController
   browserTab: BrowserPageState
@@ -164,24 +158,16 @@ export function RemoteBrowserPageViewport({
   const remoteFailureUrl = loadError?.validatedUrl ?? browserTab.url
   const remoteFailureExternalUrl = resolveRemoteFailureExternalUrl(remoteFailureUrl)
   const showRemoteFailureOverlay = Boolean(loadError) && !isBlankBrowserUrl(remoteFailureUrl)
-  const phoneDriven = pageDriver?.driver.kind === 'mobile'
 
   return (
     <div
       ref={attachFileDrop}
       tabIndex={-1}
       // Why a size container: the frame letterboxes itself in cq units of this pane.
-      className={cn(
-        '@container-size relative min-h-0 flex-1 overflow-hidden bg-background',
-        // The phone has the page; only the overlay's Take back stays clickable.
-        phoneDriven && 'pointer-events-none'
-      )}
+      className="@container-size relative min-h-0 flex-1 overflow-hidden bg-background"
       onPointerDownCapture={recordComposingKeyboardProxyAnchor}
       {...fileDrop}
     >
-      {pageDriver ? (
-        <RemoteBrowserPageDriverOverlay pageDriver={pageDriver} runtimeTarget={runtimeTarget} />
-      ) : null}
       <BrowserPageFeedbackBadge ref={feedbackBadgeRef} />
       <BrowserFind
         browserPageId={browserTab.id}
@@ -208,8 +194,6 @@ export function RemoteBrowserPageViewport({
             src={frameUrl}
             alt=""
             tabIndex={0}
-            // Keys and paste reach the page through the proxy, so the phone's lock takes its focus too.
-            inert={phoneDriven}
             style={remoteImageStyle}
             className="absolute top-0 left-0 max-w-none bg-white outline-none"
             onPointerDown={handleRemotePointerDown}
@@ -224,7 +208,6 @@ export function RemoteBrowserPageViewport({
           <ComposingKeyboardProxy
             ref={keyboardProxyRef}
             data-browser-keyboard-proxy=""
-            inert={phoneDriven}
             aria-label={t('auto.components.browser.pane.BrowserPane.572046436a', 'Remote browser')}
             onKeyDown={(event) => {
               // An Escape that cancels a composition belongs to the input method.

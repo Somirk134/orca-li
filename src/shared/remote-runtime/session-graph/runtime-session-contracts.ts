@@ -3,7 +3,6 @@ import type {
   AgentSenderPublication,
   AgentSenderRevision
 } from '../../orchestration/mailbox/agent-sender-associations'
-import type { MobileProjectSectionCatalog } from '../../sidebar-list/catalog/mobile-project-sections-contract'
 import type { AgentStatusOrchestrationContext } from '../../agent-status/contracts/agent-status-types'
 import type { RemoteServerUpdateSupport } from '../host-catalog/remote-server-update'
 import type { RemoteRuntimeSharedConnectionDiagnostics } from '../control/remote-runtime-shared-control-types'
@@ -182,8 +181,6 @@ export type RuntimeSyncWindowGraph = {
   agentSenderBase?: AgentSenderRevision
   /** The orchestration revision this window last applied; main omits an unchanged projection. */
   agentOrchestrationBase?: number
-  /** The sidebar's Project grouping inputs for paired phones; sent only when they changed. */
-  projectSectionCatalog?: MobileProjectSectionCatalog
 }
 
 export type RuntimeRendererSyncWindowGraph = RuntimeSyncWindowGraph & {

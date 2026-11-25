@@ -5,22 +5,23 @@ import { createInterface } from 'node:readline'
 export const PAIRING_HIDDEN_LINE =
   'Pairing URL: hidden because this supervised server is not writing to a terminal. Pair from the desktop app, or run `orca serve` in a terminal.'
 
-/** Remove readiness pairing secrets, retaining state for multiline QR output. */
+/** Remove readiness pairing secrets from supervised service output. */
 export function createPairingRedactor(): (line: string) => string | null {
-  let inQr = false
+  let inLegacyQr = false
   return (line) => {
     if (line.startsWith('{') && line.includes('"orca_server_ready"')) {
       return redactReadyJson(line)
     }
+    // A supervised update can briefly launch an older server that still emits QR secrets.
     if (line.startsWith('Mobile pairing QR:')) {
-      inQr = true
+      inLegacyQr = true
       return null
     }
     if (line.startsWith('Pairing URL: ')) {
-      inQr = false
+      inLegacyQr = false
       return PAIRING_HIDDEN_LINE
     }
-    if (inQr || line.startsWith('Web client URL: ')) {
+    if (inLegacyQr || line.startsWith('Web client URL: ')) {
       return null
     }
     return line

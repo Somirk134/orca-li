@@ -23,7 +23,7 @@ import { PAIRING_TICKET_EXCHANGE_RUNTIME_CAPABILITIES } from '../pairing/ticket-
 import { PAIRING_OFFER_CREATOR_RUNTIME_CAPABILITY } from '../pairing/pairing-offer-creator-capability'
 import { FILES_RUNTIME_CAPABILITIES } from '../../file-access/files-runtime-capabilities'
 import { HOST_RUNTIME_CAPABILITIES } from './host-runtime-capabilities'
-import { MOBILE_RUNTIME_CAPABILITIES } from './mobile-runtime-capabilities'
+import { NOTIFICATIONS_DESKTOP_PRESENCE_RUNTIME_CAPABILITY } from '../../app-lifecycle/presence/desktop-client-presence'
 import { ORCAD_RUNTIME_CAPABILITIES } from './orcad-runtime-capabilities'
 import { ORCHESTRATION_RUNTIME_CAPABILITIES } from '../../orchestration/orchestration-runtime-capabilities'
 import { PREFLIGHT_RUNTIME_CAPABILITIES } from './preflight-runtime-capabilities'
@@ -45,11 +45,11 @@ import {
   WORKTREE_VISIBILITY_SOURCE_DEFAULTS_RUNTIME_CAPABILITY
 } from './worktree-runtime-capabilities'
 
-// Runtime protocol ranges permit app-version drift across desktop/server/CLI/mobile. Bump for removed methods/required params,
+// Runtime protocol ranges permit app-version drift across desktop/server/CLI. Bump for removed methods/required params,
 // changed field meaning (units/nullability), framing or auth; optional fields, new methods and ignorable events are additive.
 // Raise minimum client/server versions to refuse unsupported peers; never require equal app versions.
 
-export const RUNTIME_PROTOCOL_VERSION = 5
+export const RUNTIME_PROTOCOL_VERSION = 6
 export const MIN_COMPATIBLE_RUNTIME_CLIENT_VERSION = 2
 export const MIN_COMPATIBLE_RUNTIME_SERVER_VERSION = 2
 
@@ -79,7 +79,7 @@ export const RUNTIME_CAPABILITIES = /* @__PURE__ */ (() =>
     E2EE_V2_TOKEN_CAPABILITIES_RUNTIME_CAPABILITY,
     ...PAIRING_TICKET_EXCHANGE_RUNTIME_CAPABILITIES,
     PAIRING_OFFER_CREATOR_RUNTIME_CAPABILITY,
-    ...MOBILE_RUNTIME_CAPABILITIES,
+    NOTIFICATIONS_DESKTOP_PRESENCE_RUNTIME_CAPABILITY,
     ...ORCAD_RUNTIME_CAPABILITIES,
     ...ORCHESTRATION_RUNTIME_CAPABILITIES,
     ...agentLaunchCapabilities.AGENT_LAUNCH_RUNTIME_CAPABILITIES,
@@ -103,8 +103,3 @@ export const RUNTIME_CAPABILITIES = /* @__PURE__ */ (() =>
   ] as const)()
 
 export type RuntimeCapability = (typeof RUNTIME_CAPABILITIES)[number] | (string & {})
-
-// COMPAT(mobileProtocolAliases): added 2026-05-15 for mobile builds that
-// still read desktop/mobile names; remove once mobile reads runtime names.
-export const DESKTOP_PROTOCOL_VERSION = RUNTIME_PROTOCOL_VERSION
-export const MIN_COMPATIBLE_MOBILE_VERSION = MIN_COMPATIBLE_RUNTIME_CLIENT_VERSION

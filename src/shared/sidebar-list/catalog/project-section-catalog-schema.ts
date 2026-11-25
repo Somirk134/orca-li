@@ -9,7 +9,7 @@ import type { RepoKind } from '../../repository/repo-types'
 import type { ProjectOrderBy } from '../../ui-chrome/ui-chrome-types'
 import { hostUnionArms, salvagedOptional, salvagingArray } from '../../validation/zod-salvage'
 
-// Read sidebar-feed/mobileRelay.projectSections catalogs; MobileProjectSectionCatalog is the sender shape.
+// Read sidebar feed catalogs; ProjectSectionCatalog is the sender shape.
 
 const SETUP_METHOD_ARMS = hostUnionArms<ProjectHostSetupMethod>({
   'legacy-repo': true,

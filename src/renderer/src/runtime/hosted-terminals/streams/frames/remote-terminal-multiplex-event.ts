@@ -22,28 +22,10 @@ export type TerminalMultiplexEvent =
   | {
       type: 'fit-override-changed'
       streamId: number
-      mode: 'mobile-fit' | 'remote-desktop-fit' | 'desktop-fit'
+      mode: 'remote-desktop-fit' | 'desktop-fit'
       cols: number
       rows: number
-    }
-  | {
-      type: 'driver-changed'
-      streamId: number
-      driver: { kind: 'idle' } | { kind: 'desktop' } | { kind: 'mobile'; clientId: string }
     }
   | { type: string; streamId?: number; [key: string]: unknown }
 
 export const CONTROL_STREAM_ID = 0
-
-export function isTerminalDriverState(
-  value: unknown
-): value is { kind: 'idle' } | { kind: 'desktop' } | { kind: 'mobile'; clientId: string } {
-  if (!value || typeof value !== 'object' || !('kind' in value)) {
-    return false
-  }
-  return (
-    value.kind === 'idle' ||
-    value.kind === 'desktop' ||
-    (value.kind === 'mobile' && 'clientId' in value && typeof value.clientId === 'string')
-  )
-}

@@ -197,7 +197,7 @@ export function registerRuntimeWindowLifecycle(
       send('ui:moveSessionTab', { worktreeId, ...move }),
     movePaneToNewTab: (move) => requestTerminalPaneMoveFromRenderer(mainWindow, move),
     openFile: (worktreeId, filePath, relativePath, runtimeEnvironmentId?, navigation?, position?) =>
-      send('ui:openFileFromMobile', {
+      send('ui:openFileFromRuntime', {
         worktreeId,
         filePath,
         relativePath,
@@ -215,7 +215,7 @@ export function registerRuntimeWindowLifecycle(
       navigation?,
       oldPath?
     ) =>
-      send('ui:openDiffFromMobile', {
+      send('ui:openDiffFromRuntime', {
         worktreeId,
         filePath,
         relativePath,
@@ -237,8 +237,6 @@ export function registerRuntimeWindowLifecycle(
       send('runtime:terminalDriverChanged', { ptyId, driver }),
     nativeChatLaunchDraftResolved: (tabId, resolution) =>
       send('runtime:nativeChatLaunchDraftResolved', { tabId, ...resolution }),
-    browserDriverChanged: (browserPageId, driver) =>
-      send('runtime:browserDriverChanged', { browserPageId, driver }),
     browserRemoteViewersChanged: (browserPageId, hasRemoteViewers) =>
       send('runtime:browserRemoteViewersChanged', { browserPageId, hasRemoteViewers }),
     clientHostedBrowserRowsChanged: (event) =>

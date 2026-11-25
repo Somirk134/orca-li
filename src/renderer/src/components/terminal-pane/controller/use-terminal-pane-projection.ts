@@ -5,9 +5,9 @@ import { useTerminalPaneChatProjection } from '../chat/use-terminal-pane-chat-pr
 import { agentLaunchPaneOutcomeForLeaf } from '../launch-outcome/agent-launch-pane-notice-text'
 import { terminalErrorForPane } from '../errors/terminal-error-accumulation'
 
-import type { TerminalPaneMobileController } from './use-terminal-pane-mobile-actions'
+import type { TerminalPaneInputController } from './use-terminal-pane-input-actions'
 
-export function useTerminalPaneProjection(controller: TerminalPaneMobileController) {
+export function useTerminalPaneProjection(controller: TerminalPaneInputController) {
   const {
     applyNativeChatLeafRoute,
     canToggleChatForLeaf,
@@ -150,5 +150,5 @@ export function useTerminalPaneProjection(controller: TerminalPaneMobileControll
   }
 }
 
-export type TerminalPaneProjectionController = TerminalPaneMobileController &
+export type TerminalPaneProjectionController = TerminalPaneInputController &
   ReturnType<typeof useTerminalPaneProjection>

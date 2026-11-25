@@ -2230,6 +2230,9 @@
     },
     "artifacts": {
       "teamDisabled": "O compartilhamento de Artefatos foi desativado pela sua equipe."
+    },
+    "runtimePairing": {
+      "retiredPhoneGrant": "O acesso por celular foi descontinuado. Revogar remove o acesso local e coloca a limpeza na nuvem na fila."
     }
   },
   "auto": {
@@ -2674,10 +2677,7 @@
         "a8d2bf8e9e": "Nenhuma aba do navegador ativa para fechar",
         "f000b2ff76": "Nenhuma worktree ativa",
         "7a64b31991": "A criação de terminal local não está disponível enquanto um runtime remoto está ativo",
-        "ef223fbb6b": "Um dispositivo tentou se conectar, mas não está pareado",
-        "unresolvedTerminalWorktreeOwner": "A criação de terminal não está disponível porque não foi possível determinar o proprietário da worktree",
-        "repairClientFromRuntimeSettings": "Emparelhe novamente o cliente Orca em Configurações → Ambientes de execução.",
-        "openRemoteSettings": "Abrir configurações remotas"
+        "unresolvedTerminalWorktreeOwner": "A criação de terminal não está disponível porque não foi possível determinar o proprietário da worktree"
       },
       "useSettingsNavigationMetadata": {
         "4a728cd56b": "Novos recursos que ainda estão sendo moldados. Experimente-os.",
@@ -6826,7 +6826,7 @@
           "7f45542625": "Notificação de teste solicitada",
           "98d70fb261": "Não foi possível reproduzir o som de notificação personalizado",
           "c83b05a055": "As notificações não são suportadas neste sistema",
-          "e4b5e909ff": "Quando desativado, os espaços de trabalho ocultos por uma opção Ocultar no menu Filtros da barra lateral não mostram o ponto de não lido nem enviam notificações para este computador ou seu celular.",
+          "e4b5e909ff": "Quando desativado, os espaços de trabalho ocultos por uma opção Ocultar no menu Filtros da barra lateral não mostram o ponto de não lido nem enviam notificações para este computador.",
           "e1b1724793": "Um agente de codificação pede permissão ou tem uma dúvida.",
           "6bc7bd7b6e": "Sino do Terminal",
           "0acae1066d": "Tarefa do Agente Concluída",
@@ -7251,7 +7251,7 @@
           "connected": "Conectado",
           "reconnectRequired": "Sua sessão expirou. Entre novamente para usar os recursos na nuvem.",
           "unavailable": "O login do Orca não está disponível nesta versão.",
-          "signedOut": "Entre para estender o Orca com recursos na nuvem, incluindo Artefatos e Orca Relay.",
+          "signedOut": "Entre com sua conta Orca para compartilhar artefatos e skills.",
           "checking": "Verificando o status da conta…",
           "account": "Conta do Orca",
           "signOut": "Sair",
@@ -7259,7 +7259,7 @@
           "signIn": "Entrar no Orca",
           "title": "Conta do Orca",
           "description": "Compartilhe seu trabalho e conecte-se a este computador a partir de outro cliente Orca.",
-          "searchDescription": "Entre ou saia da conta usada por Artefatos e Orca Relay.",
+          "searchDescription": "Entre ou saia da conta usada para compartilhar artefatos e skills.",
           "managed": "Sua equipe gerencia algumas configurações do Orca.",
           "deviceReportNamedViewers": "Proprietários e administradores de {{teams}} podem ver os relatórios deste dispositivo.",
           "deviceReportViewers": "Proprietários e administradores da equipe podem ver os relatórios deste dispositivo.",
@@ -7268,8 +7268,6 @@
           "benefitsTitle": "Incluído na sua conta",
           "artifactsTitle": "Compartilhamento de Artefatos",
           "artifactsDescription": "Publique arquivos HTML e Markdown e depois gerencie todos os links compartilhados a partir do Orca.",
-          "relayTitle": "Orca Relay",
-          "relayDescription": "Conecte outro cliente Orca a este computador entre redes diferentes.",
           "skillsTitle": "Compartilhamento de Skills",
           "skillsDescription": "Compartilhe uma skill ou um conjunto inteiro por trás de um link não listado, e instale-as em qualquer máquina que você use.",
           "keywordAccount": "conta",
@@ -7277,7 +7275,6 @@
           "keywordLogout": "logout",
           "keywordSignIn": "entrar",
           "keywordSignOut": "sair",
-          "keywordRelay": "relay",
           "keywordCloud": "nuvem"
         },
         "GeneralUpdateSettingsSection": {
@@ -8799,7 +8796,7 @@
         },
         "agent-workspace-trust-copy": {
           "title": "Confiar na pasta quando o Orca iniciar um agente",
-          "description": "Os agentes iniciados pelo Orca podem pular a pergunta “Você confia nesta pasta?”, para que os hooks e configurações de agentes do projeto sejam executados imediatamente. Você pode desativar isso para um repositório nas configurações desse repositório. Desative para que os agentes sempre perguntem. Um agente que pergunta enquanto é executado sem sua supervisão, como um worker de orquestração, uma automação ou um agente iniciado pelo celular, espera até você responder no terminal dele. As pastas já confiáveis continuam confiáveis."
+          "description": "Os agentes iniciados pelo Orca podem pular a pergunta “Você confia nesta pasta?”, para que os hooks e configurações de agentes do projeto sejam executados imediatamente. Você pode desativar isso para um repositório nas configurações desse repositório. Desative para que os agentes sempre perguntem. Um agente que pergunta enquanto é executado sem sua supervisão, como um worker de orquestração, uma automação ou um agente iniciado de outro cliente, espera até você responder no terminal dele. As pastas já confiáveis continuam confiáveis."
         },
         "MachineNameField": {
           "label": "Nome da máquina",
@@ -16633,18 +16630,6 @@
             "copiedFilePath": "Caminho do arquivo copiado",
             "copyFilePathFailed": "Falha ao copiar o caminho do arquivo"
           },
-          "MobileDriverOverlay": {
-            "c6460cf584": "Retomar",
-            "c44659e09f": "Dirigindo pelo celular",
-            "c7e4a2b8f1": "Seu celular está no controle",
-            "4b7e1c9a20": "Ainda dimensionado para seu celular",
-            "9d2f6a3e58": "Sua sessão no celular terminou. Restaure para ajustar a esta janela.",
-            "1e5c8b7d43": "Restaurar",
-            "6a3d9f2c71": "Restaurar todos",
-            "8c1a5e9f36": "A digitação pelo computador está pausada. A saída continua sendo transmitida.",
-            "2f7b4d1e95": "Retomar controle de todos",
-            "3a9c5f7e12": "Minimizar"
-          },
           "TerminalErrorToast": {
             "title": "Problema no terminal",
             "errorTitle": "Erro no terminal",
@@ -17493,13 +17478,6 @@
             "636a69cd66": "Buscar na página...",
             "7baca7b1b8": "Nenhuma correspondência",
             "fc63f336aa": "{{value0}} de {{value1}}"
-          },
-          "BrowserMobileDriverOverlay": {
-            "a6914ee43f": "Retomar",
-            "f4ecd61552": "Esta aba está sendo controlada pelo seu celular. Retome para usá-la no desktop.",
-            "d9768ec642": "A entrada do navegador está pausada",
-            "20539eca03": "O celular está controlando este navegador",
-            "7c31b0da94": "Não foi possível retomar esta aba. Verifique a sessão do celular e tente novamente."
           },
           "navigate": {
             "use": {
@@ -19137,13 +19115,11 @@
       "UnexpectedSignoutCard": {
         "9f2c1a4b7d": "Você foi desconectado",
         "3e8f5c2a91": "Descartar",
-        "7b4d9e1f2a": "Entre novamente como {{value0}} para restaurar o compartilhamento de artefatos, o Orca Relay, e o compartilhamento de skills.",
-        "5a1c8d3e6f": "Entre novamente para restaurar o compartilhamento de artefatos, o Orca Relay, e o compartilhamento de skills.",
+        "7b4d9e1f2a": "Entre novamente como {{value0}} para retomar o compartilhamento de artefatos e skills.",
+        "5a1c8d3e6f": "Entre novamente para retomar o compartilhamento de artefatos e skills.",
         "1f6b2c9d4e": "O que você recupera",
         "8d2e4f7a1b": "Compartilhamento de artefatos",
         "2c9a5b6e8d": "Publique arquivos HTML e Markdown e gerencie todos os links compartilhados a partir do Orca.",
-        "6e3f1a9c5b": "Orca Relay",
-        "4b7d2e8f1a": "Conecte outro cliente Orca a este computador entre redes diferentes.",
         "9a4c6b2d7e": "Compartilhamento de skills",
         "3d8e5f1b9c": "Compartilhe skills através de um link não listado e instale-as em qualquer máquina que você use.",
         "c5b3e8a17d": "Entrar no Orca"
@@ -19434,7 +19410,7 @@
           "signout": {
             "confirm": {
               "title": "Sair do Orca?",
-              "description": "Os artefatos e o Orca Relay ficarão indisponíveis até você entrar novamente. Seus projetos e worktrees locais não serão afetados.",
+              "description": "Sair pausa o compartilhamento de artefatos e skills até você entrar novamente.",
               "cancel": "Cancelar",
               "action": "Sair"
             }

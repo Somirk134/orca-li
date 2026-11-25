@@ -38,7 +38,6 @@ import {
   setOrcaCloudSignInLink,
   startOrcaCloudSignInProgress
 } from './profile-cloud-sign-in-progress'
-import { clearRelayRegionPreferenceCache } from '../../runtime/mobile-cloud-relay/region-selection/relay-region-preference'
 
 import './profile-cloud-capability-refresh'
 import {
@@ -178,11 +177,6 @@ export async function signOutCurrentOrcaProfile(
   }
   signOutCloudSession(active.profile.id, userDataPath)
   const list = unlinkOrcaProfileFromCloud(active.profile.id, userDataPath)
-  try {
-    clearRelayRegionPreferenceCache(userDataPath)
-  } catch {
-    // A leftover latency cache must not fail the sign-out itself.
-  }
   return {
     status: 'signed-out',
     auth: getCurrentOrcaProfileAuthStatus(userDataPath),

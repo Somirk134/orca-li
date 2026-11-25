@@ -25,8 +25,8 @@ import { registerBrowserTabActivateIpcBridge } from './browser/browser-tab-activ
 import { registerBrowserStateIpcBridge } from './browser/browser-state-ipc-bridge'
 import { registerDirectSshStateIpcBridge } from './direct-ssh/direct-ssh-state-ipc-bridge'
 import { registerRuntimePortForwardsIpcBridge } from './runtime-events/runtime-port-forwards-ipc-bridge'
-import { registerMobileAndTerminalCloseIpcBridge } from './mobile-driver/mobile-terminal-close-ipc-bridge'
-import { registerMobileDriverIpcBridge } from './mobile-driver/mobile-driver-ipc-bridge'
+import { registerRuntimeNavigationAndTerminalCloseIpcBridge } from './runtime-events/runtime-navigation-and-terminal-close-ipc-bridge'
+import { registerRuntimeSurfaceIpcBridge } from './runtime-events/runtime-surface-ipc-bridge'
 import { registerOrcaProfileAuthIpcBridge } from '../../components/orca-profiles/orca-profile-auth-ipc-bridge'
 import { registerPluginViewIpcBridge } from '../../components/plugins/view/plugin-view-ipc-bridge'
 import { registerPreflightWslRetryIpcBridge } from '../../runtime/hosts/wsl/preflight-wsl-retry-ipc-bridge'
@@ -177,7 +177,7 @@ export function installAppLifetimeIpcEvents(): () => void {
   registerTerminalPaneRevealIpcBridge(unsubs)
   registerAgentPaneActivityIpcBridge(unsubs)
   registerSessionTabIpcBridge(unsubs)
-  registerMobileAndTerminalCloseIpcBridge(unsubs, backgroundWakeDispatcher.request)
+  registerRuntimeNavigationAndTerminalCloseIpcBridge(unsubs, backgroundWakeDispatcher.request)
   registerUpdaterStatusIpcBridge(unsubs)
   registerBrowserStateIpcBridge(unsubs, isRuntimeEnvironmentActive)
   registerBrowserRequestIpcBridge(unsubs)
@@ -190,14 +190,14 @@ export function installAppLifetimeIpcEvents(): () => void {
   const stopDirectSshStateBridge = registerDirectSshStateIpcBridge(unsubs)
   registerZoomIpcBridge(unsubs)
   const agentStatusBridge = registerAgentStatusIpcBridge(unsubs)
-  const disposeMobileDriverHydration = registerMobileDriverIpcBridge(
+  const disposeRuntimeSurfaceHydration = registerRuntimeSurfaceIpcBridge(
     unsubs,
     isRuntimeEnvironmentActive
   )
 
   return () => {
     agentStatusBridge.disposeAsyncState()
-    disposeMobileDriverHydration()
+    disposeRuntimeSurfaceHydration()
     unsubscribeRuntimeEnvironmentStore()
     agentStatusBridge.unsubscribeStore()
     unsubs.forEach((unsubscribe) => unsubscribe())

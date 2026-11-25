@@ -1231,6 +1231,9 @@
       "keywordDelay": "Verzögerung",
       "keywordCooldown": "Wartezeit",
       "keywordSecurity": "Sicherheit"
+    },
+    "runtimePairing": {
+      "retiredPhoneGrant": "Der Telefonzugriff wurde eingestellt. Widerrufen entfernt den lokalen Zugriff und reiht die Cloud-Bereinigung ein."
     }
   },
   "menu": {
@@ -2215,10 +2218,7 @@
         "a8d2bf8e9e": "Kein aktiver Browser-Tab zum Schließen",
         "f000b2ff76": "Kein aktiver Worktree",
         "7a64b31991": "Bei aktiver entfernter Laufzeitumgebung können keine lokalen Terminals erstellt werden",
-        "ef223fbb6b": "Ein Gerät hat versucht, eine Verbindung herzustellen, ist aber nicht gekoppelt",
-        "unresolvedTerminalWorktreeOwner": "Terminals können nicht erstellt werden, da der zuständige Host für den Worktree nicht ermittelt werden konnte",
-        "repairClientFromRuntimeSettings": "Den Orca-Client unter Einstellungen → Laufzeitumgebungen erneut koppeln.",
-        "openRemoteSettings": "Remote-Einstellungen öffnen"
+        "unresolvedTerminalWorktreeOwner": "Terminals können nicht erstellt werden, da der zuständige Host für den Worktree nicht ermittelt werden konnte"
       },
       "useSettingsNavigationMetadata": {
         "4a728cd56b": "Neue Funktionen, die noch in Entwicklung sind. Einfach ausprobieren.",
@@ -4101,18 +4101,6 @@
           "CloseTerminalDialog": {
             "1d1a7a9c1f": "Abbrechen",
             "stop_agent_title": "Diesen Agenten stoppen?"
-          },
-          "MobileDriverOverlay": {
-            "c6460cf584": "Steuerung zurückholen",
-            "c44659e09f": "Steuerung per Smartphone",
-            "c7e4a2b8f1": "Das Smartphone hat die Steuerung",
-            "4b7e1c9a20": "Noch an die Smartphone-Größe angepasst",
-            "9d2f6a3e58": "Die Smartphone-Sitzung wurde beendet. Größe wiederherstellen, um das Terminal an dieses Fenster anzupassen.",
-            "1e5c8b7d43": "Wiederherstellen",
-            "6a3d9f2c71": "Alle wiederherstellen",
-            "8c1a5e9f36": "Die Tastatureingabe am Desktop ist pausiert. Die Ausgabe wird weiter übertragen.",
-            "2f7b4d1e95": "Steuerung für alle zurücknehmen",
-            "3a9c5f7e12": "Minimieren"
           },
           "TerminalAgentSessionForkDialog": {
             "17fc841e59": "Kontext kopieren",
@@ -8441,7 +8429,7 @@
           "c258cb96dc": "Benachrichtigungston auswählen",
           "2a2033c388": "Den Ton auswählen, den Orca beim Zustellen einer Desktop-Benachrichtigung abspielt.",
           "b6fc369244": "Ein Terminal im Hintergrund gibt ein Signalzeichen aus.",
-          "e4b5e909ff": "Wenn deaktiviert, zeigen Arbeitsbereiche, die über einen „Ausblenden“-Schalter im Filtermenü der Seitenleiste ausgeblendet wurden, keinen Ungelesen-Punkt und senden keine Benachrichtigungen an diesen Computer oder das Smartphone.",
+          "e4b5e909ff": "Wenn deaktiviert, zeigen Arbeitsbereiche, die über einen „Ausblenden“-Schalter im Filtermenü der Seitenleiste ausgeblendet wurden, keinen Ungelesen-Punkt und senden keine Benachrichtigungen an diesen Computer.",
           "55f901a59b": "Ein Coding-Agent schließt seine Aufgabe ab und wird inaktiv.",
           "deff6d30da": "Native Systembenachrichtigungen für Ereignisse im Hintergrund.",
           "0fadad17ce": "Benachrichtigungston konnte nicht abgespielt werden",
@@ -11134,7 +11122,7 @@
         },
         "agent-workspace-trust-copy": {
           "title": "Dem Ordner vertrauen, wenn Orca einen Agenten startet",
-          "description": "Von Orca gestartete Agenten können die Abfrage „Do you trust this folder?“ überspringen, sodass die Agenten-Hooks und Einstellungen des Projekts sofort ausgeführt werden. In den Einstellungen eines Repositorys lässt sich das für dieses Repository ausschalten. Ausgeschaltet fragen Agenten immer selbst nach. Ein Agent, der unbeaufsichtigt läuft und nachfragt, etwa ein Orchestrierungs-Worker, eine Automatisierung oder ein vom Smartphone gestarteter Agent, wartet, bis die Frage in seinem Terminal beantwortet wird. Bereits als vertrauenswürdig eingestufte Ordner bleiben vertrauenswürdig."
+          "description": "Von Orca gestartete Agenten können die Abfrage „Do you trust this folder?“ überspringen, sodass die Agenten-Hooks und Einstellungen des Projekts sofort ausgeführt werden. In den Einstellungen eines Repositorys lässt sich das für dieses Repository ausschalten. Ausgeschaltet fragen Agenten immer selbst nach. Ein Agent, der unbeaufsichtigt läuft und nachfragt, etwa ein Orchestrierungs-Worker, eine Automatisierung oder ein von einem anderen Client gestarteter Agent, wartet, bis die Frage in seinem Terminal beantwortet wird. Bereits als vertrauenswürdig eingestufte Ordner bleiben vertrauenswürdig."
         },
         "agent-generated-tab-title-copy": {
           "19ad21615a": "Tab-Titel automatisch generieren",
@@ -11978,7 +11966,7 @@
           "connected": "Verbunden",
           "reconnectRequired": "Die Sitzung ist abgelaufen. Erneut anmelden, um Cloud-Funktionen zu nutzen.",
           "unavailable": "Die Orca-Anmeldung ist in diesem Build nicht verfügbar.",
-          "signedOut": "Anmelden, um Orca um Cloud-Funktionen wie Artefakte und Orca Relay zu erweitern.",
+          "signedOut": "Melde dich mit deinem Orca-Konto an, um Artefakte und Skills zu teilen.",
           "checking": "Kontostatus wird geprüft…",
           "account": "Orca-Konto",
           "signOut": "Abmelden",
@@ -11986,7 +11974,7 @@
           "signIn": "Bei Orca anmelden",
           "title": "Orca-Konto",
           "description": "Arbeit teilen und von einem anderen Orca-Client eine Verbindung zu diesem Computer herstellen.",
-          "searchDescription": "Beim Konto für Artefakte und Orca Relay anmelden oder abmelden.",
+          "searchDescription": "Beim Konto zum Teilen von Artefakten und Skills anmelden oder abmelden.",
           "managed": "Das Team verwaltet einige Orca-Einstellungen.",
           "deviceReportNamedViewers": "Inhaber und Administratoren von {{teams}} können Berichte dieses Geräts einsehen.",
           "deviceReportViewers": "Team-Inhaber und -Administratoren können Berichte dieses Geräts einsehen.",
@@ -11995,8 +11983,6 @@
           "benefitsTitle": "Im Konto enthalten",
           "artifactsTitle": "Teilen von Artefakten",
           "artifactsDescription": "HTML- und Markdown-Dateien veröffentlichen und alle geteilten Links in Orca verwalten.",
-          "relayTitle": "Orca Relay",
-          "relayDescription": "Einen anderen Orca-Client über Netzwerkgrenzen hinweg mit diesem Computer verbinden.",
           "skillsTitle": "Teilen von Skills",
           "skillsDescription": "Einen Skill oder eine ganze Sammlung über einen nicht gelisteten Link teilen und auf allen verwendeten Computern installieren.",
           "keywordAccount": "Konto",
@@ -12004,7 +11990,6 @@
           "keywordLogout": "Abmeldung",
           "keywordSignIn": "anmelden",
           "keywordSignOut": "abmelden",
-          "keywordRelay": "Relay",
           "keywordCloud": "Cloud"
         },
         "automations": {
@@ -16688,13 +16673,6 @@
             "02e89014c5": "{{value0}} Cookies aus {{value1}}{{value2}} importiert.",
             "d40d584769": "{{value0}} Cookies aus Datei importiert."
           },
-          "BrowserMobileDriverOverlay": {
-            "a6914ee43f": "Steuerung zurückholen",
-            "f4ecd61552": "Dieser Tab wird vom Smartphone aus gesteuert. Zur Verwendung auf dem Desktop die Steuerung zurückholen.",
-            "d9768ec642": "Browser-Eingabe ist pausiert",
-            "20539eca03": "Mobilgerät steuert diesen Browser",
-            "7c31b0da94": "Steuerung dieses Tabs konnte nicht zurückgeholt werden. Sitzung auf dem Smartphone prüfen und erneut versuchen."
-          },
           "BrowserPane": {
             "1ded0d3168": "Screenshot kopieren",
             "f30d2d35a7": "Screenshot erstellt",
@@ -17811,7 +17789,7 @@
           "signout": {
             "confirm": {
               "title": "Von Orca abmelden?",
-              "description": "Artefakte und Orca Relay sind bis zur erneuten Anmeldung nicht verfügbar. Lokale Projekte und Worktrees sind davon nicht betroffen.",
+              "description": "Beim Abmelden wird das Teilen von Artefakten und Skills bis zur erneuten Anmeldung pausiert.",
               "cancel": "Abbrechen",
               "action": "Abmelden"
             }
@@ -18145,13 +18123,11 @@
       "UnexpectedSignoutCard": {
         "9f2c1a4b7d": "Die Anmeldung wurde beendet",
         "3e8f5c2a91": "Ausblenden",
-        "7b4d9e1f2a": "Erneut als {{value0}} anmelden, um das Teilen von Artefakten und Skills sowie Orca Relay wieder zu nutzen.",
-        "5a1c8d3e6f": "Erneut anmelden, um das Teilen von Artefakten und Skills sowie Orca Relay wieder zu nutzen.",
+        "7b4d9e1f2a": "Erneut als {{value0}} anmelden, um wieder Artefakte und Skills zu teilen.",
+        "5a1c8d3e6f": "Erneut anmelden, um wieder Artefakte und Skills zu teilen.",
         "1f6b2c9d4e": "Wieder verfügbare Funktionen",
         "8d2e4f7a1b": "Teilen von Artefakten",
         "2c9a5b6e8d": "HTML- und Markdown-Dateien veröffentlichen und alle geteilten Links in Orca verwalten.",
-        "6e3f1a9c5b": "Orca Relay",
-        "4b7d2e8f1a": "Einen anderen Orca-Client über Netzwerkgrenzen hinweg mit diesem Computer verbinden.",
         "9a4c6b2d7e": "Teilen von Skills",
         "3d8e5f1b9c": "Skills über einen nicht gelisteten Link teilen und auf allen verwendeten Computern installieren.",
         "c5b3e8a17d": "Bei Orca anmelden"

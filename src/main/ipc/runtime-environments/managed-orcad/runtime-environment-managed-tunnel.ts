@@ -35,15 +35,12 @@ import {
 import { getSshTargetRegistryStore } from '../../../ssh/targets/ssh-target-registry'
 import { connectionManager } from '../../ssh/ssh-ipc-context'
 import {
-  getWslHostPhoneGate,
+  getWslHostBackgroundGate,
   getWslHostService
 } from '../../../wsl/host-lifecycle/wsl-host-service-instance'
 import { assertWslHostReachable } from '../../../wsl/host-lifecycle/wsl-host-gate'
 import { isWslHostIdleStopped } from '../../../wsl/host-lifecycle/wsl-host-idle-stop'
-import {
-  type PhoneWake,
-  wslHostPhoneRefusal
-} from '../../../wsl/host-lifecycle/wsl-host-phone-reach'
+import { wslHostBackgroundRefusal } from '../../../wsl/host-lifecycle/wsl-host-background-reach'
 import { broadcastSshState } from '../../ssh/ssh-renderer-broadcast'
 import { restoreManagedHostPortForwards } from '../../ssh/ssh-managed-port-forward-restore'
 
@@ -60,10 +57,10 @@ export async function resolveManagedRuntimeEnvironment(
   userDataPath: string,
   selector: string,
   preparation?: ManagedRuntimeCallPreparation,
-  method?: string,
+  _method?: string,
   signal?: AbortSignal
 ): Promise<Awaited<ReturnType<typeof resolveEnvironment>>> {
-  return (await prepareManagedRuntimeRequest(userDataPath, selector, preparation, method, signal))
+  return (await prepareManagedRuntimeRequest(userDataPath, selector, preparation, _method, signal))
     .environment
 }
 
@@ -72,7 +69,7 @@ export async function prepareManagedRuntimeRequest(
   userDataPath: string,
   selector: string,
   preparation?: ManagedRuntimeCallPreparation,
-  method?: string,
+  _method?: string,
   signal?: AbortSignal
 ): Promise<PreparedManagedRuntimeRequest> {
   const environment = await resolveEnvironment(userDataPath, selector)
@@ -82,12 +79,7 @@ export async function prepareManagedRuntimeRequest(
   const host = classifyRuntimeEnvironmentHost(environment)
   switch (host.kind) {
     case 'wsl':
-      await prepareWslHostForCall(
-        environment,
-        preparation,
-        // No method (a grant resync) is nobody asking, so it never wakes.
-        method === undefined ? 'never' : method === 'status.get' ? 'status' : 'call'
-      )
+      await prepareWslHostForCall(environment, preparation)
       break
     case 'network':
     case 'ssh':
@@ -127,18 +119,16 @@ export async function wakeIdleStoppedWslHost(environmentId: string): Promise<voi
 
 async function prepareWslHostForCall(
   environment: KnownRuntimeEnvironment,
-  preparation: ManagedRuntimeCallPreparation | undefined,
-  /** What a phone's request may do to an idle-stopped host; a status read wakes only rarely. */
-  phoneWake: PhoneWake = 'never'
+  preparation: ManagedRuntimeCallPreparation | undefined
 ): Promise<void> {
   if (preparation?.wslStart === 'never') {
-    const gate = getWslHostPhoneGate()
+    const gate = getWslHostBackgroundGate()
     if (!gate) {
       const distro =
         environment.orcadDeployment?.kind === 'wsl' ? environment.orcadDeployment.distro : null
-      throw wslHostPhoneRefusal('unavailable', distro ?? environment.id)
+      throw wslHostBackgroundRefusal('unavailable', distro ?? environment.id)
     }
-    await gate.requireRunningWithoutStart(environment.id, phoneWake)
+    await gate.requireRunningWithoutStart(environment.id)
     return
   }
   // Reached over the wsl.exe bridge; connects only when an open project or terminal needs it.

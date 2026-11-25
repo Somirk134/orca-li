@@ -41,9 +41,7 @@ export function observeQuestionAnswerSend(
 ): <T extends { accepted?: boolean }>(result: T) => T {
   // Desktop renderers infer answers from their own input; other writers rely on the host.
   const baseline =
-    params.inputKind === 'query-reply' ||
-    params.interrupt === true ||
-    params.client?.type === 'desktop'
+    params.interrupt === true || params.client?.type === 'desktop'
       ? null
       : captureQuestionAnsweredBaseline(
           `${params.text ?? ''}${params.enter === true ? '\r' : ''}`,

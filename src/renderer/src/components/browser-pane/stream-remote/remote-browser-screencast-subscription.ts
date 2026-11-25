@@ -1,7 +1,6 @@
 import type { RuntimeRpcResponse } from '../../../../../shared/remote-runtime/rpc/runtime-rpc-envelope'
 import type { BrowserAgentPointerPoint } from '../../../../../shared/browser/automation/browser-agent-activity-contract'
 import type {
-  BrowserScreencastDriverResult,
   BrowserScreencastPointer,
   BrowserScreencastReadyResult,
   BrowserScreencastResult
@@ -70,8 +69,6 @@ export type RemoteBrowserScreencastEvents = {
   hostContextMenus: Pick<RemoteBrowserHostContextMenus, 'setSupported' | 'deliver'>
   /** Where an agent points or presses on the page; hosts without `agentCursor` send none. */
   onAgentCursor: (point: BrowserAgentPointerPoint) => void
-  /** Who drives the page, from `ready` on; hosts without `driverEvents` send none. */
-  onDriver: (event: Omit<BrowserScreencastDriverResult, 'type'>) => void
   onClosed: () => void
   /** This stream's view of the page's dialog and prompts; they close with the stream. */
   pagePrompts: RemoteBrowserPagePrompts
@@ -116,7 +113,6 @@ export async function openRemoteBrowserScreencastStream(
         // A web client's picked files have no paths to stage on the host, and it can't save a printed PDF or a download.
         ...(isWebClientLocation() ? {} : { fileChoosers: 1, prints: 1, downloadCopyStreams: 1 }),
         agentCursor: 1,
-        driverEvents: 1,
         downloads: 1,
         // Frame credit keeps a slow link from queueing seconds of frames, and lowers quality while the page moves.
         frameAck: 1
@@ -223,8 +219,6 @@ function dispatchScreencastResponse(
   } else if (event.type === 'agentCursor') {
     const { x, y, viewportWidth, viewportHeight, press } = event
     events.onAgentCursor({ x, y, viewportWidth, viewportHeight, press })
-  } else if (event.type === 'driver') {
-    events.onDriver({ browserPageId: event.browserPageId, driver: event.driver })
   } else if (
     (event.type === 'downloadRequested' || event.type === 'downloadFinished') &&
     dialogPage.target.kind === 'environment'

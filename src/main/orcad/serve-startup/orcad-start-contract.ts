@@ -6,8 +6,6 @@ export type OrcadOptions = {
   json?: boolean
   noPairing?: boolean
   pairingAddress?: string
-  /** Request a mobile-scoped pairing offer and terminal QR. */
-  mobilePairing?: boolean
   grantDesktopControl?: boolean
   bind?: string
   /** Accept clients from public addresses, not only localhost, LAN and Tailscale. */

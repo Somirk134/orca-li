@@ -33,7 +33,7 @@ export function RuntimeShareComputerSection(): React.JSX.Element {
   const loadRuntimeAccessGrants = useCallback(async () => {
     const request = ++accessGrantRequest.current
     const { runtimePairingDeviceId } = runtimePairingLinkCache
-    const result = await window.api.mobile.listRuntimeAccessGrants().catch(() => null)
+    const result = await window.api.runtimePairing.listRuntimeAccessGrants().catch(() => null)
     if (mountedRef.current && request === accessGrantRequest.current) {
       if (
         result &&
@@ -54,7 +54,7 @@ export function RuntimeShareComputerSection(): React.JSX.Element {
   }, [mountedRef])
   useEffect(() => {
     const refresh = (): void => void loadRuntimeAccessGrants()
-    const unsubscribe = window.api.mobile.onDevicesChanged(refresh)
+    const unsubscribe = window.api.runtimePairing.onDevicesChanged(refresh)
     window.addEventListener('focus', refresh)
     refresh()
     return () => {

@@ -236,7 +236,7 @@ export const uiTerminalAndSessionTabsApi = {
     ipcRenderer.on('ui:moveSessionTab', listener)
     return () => ipcRenderer.removeListener('ui:moveSessionTab', listener)
   },
-  onOpenFileFromMobile: (
+  onOpenFileFromRuntime: (
     callback: (data: {
       worktreeId: string
       filePath: string
@@ -257,8 +257,8 @@ export const uiTerminalAndSessionTabsApi = {
         position?: RuntimeFileOpenPosition
       }
     ) => callback(data)
-    ipcRenderer.on('ui:openFileFromMobile', listener)
-    return () => ipcRenderer.removeListener('ui:openFileFromMobile', listener)
+    ipcRenderer.on('ui:openFileFromRuntime', listener)
+    return () => ipcRenderer.removeListener('ui:openFileFromRuntime', listener)
   },
   onRevealEditorTabFromRuntime: (
     callback: (data: RuntimeEditorTabReveal) => void

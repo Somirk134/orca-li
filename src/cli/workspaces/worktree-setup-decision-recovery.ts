@@ -6,7 +6,7 @@ const SETUP_DECISION_REQUIRED = 'Setup decision required for this repository'
 const SETUP_DECISION_NEXT_STEP =
   'Pass --setup run to run the setup script, or --setup skip to create without it.'
 
-/** Only the CLI answers setup prompts with --setup; desktop and mobile have their own UI. */
+/** Only the CLI answers setup prompts with --setup; the desktop has its own UI. */
 export async function withSetupDecisionRecovery<T>(
   create: Promise<T>,
   replayingLaunch = false

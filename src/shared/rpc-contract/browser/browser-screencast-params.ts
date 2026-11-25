@@ -29,8 +29,6 @@ export const Screencast = BrowserTarget.extend({
   contextMenus: z.literal(1).optional(),
   // Ask where an agent points and presses on the page as `agentCursor` events. Old hosts strip it.
   agentCursor: z.literal(1).optional(),
-  // Ask who drives the page (a phone or nobody) as `driver` events, from `ready` on. Old hosts strip it.
-  driverEvents: z.literal(1).optional(),
   // Hear the page's downloads start and end as `download*` events. Old hosts strip it.
   downloads: z.literal(1).optional(),
   // With `downloads`: each finished download carries a `copyId` this device can stream here with
@@ -48,12 +46,6 @@ export const ScreencastAck = z.object({
   subscriptionId: z.string().min(1, 'Missing required --subscription-id'),
   // Cumulative: the newest frame seq the viewer has received.
   seq: z.number().int().nonnegative()
-})
-
-// A `driver` event's page, which a phone drives; `all` also takes back the host's other phone-held pages.
-export const ScreencastReclaimForDesktop = z.object({
-  browserPageId: z.string().min(1),
-  all: z.literal(true).optional()
 })
 
 // A `pagePrompt` event's requestId; `answer` is checked by the prompt's own kind, and null declines it.

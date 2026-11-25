@@ -1,4 +1,4 @@
-import type { FitHoldMode } from '@/lib/pane-manager/terminal-fit/mobile-fit-overrides'
+import type { FitHoldMode } from '@/lib/pane-manager/terminal-fit/terminal-fit-overrides'
 
 type TerminalGrid = { cols: number; rows: number }
 

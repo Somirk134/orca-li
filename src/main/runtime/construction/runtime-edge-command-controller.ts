@@ -1,4 +1,3 @@
-import type { RuntimeTerminalDriverState } from '../../../shared/remote-runtime/session-graph/runtime-session-contracts'
 import type { BrowserScreencastResult } from '../../../shared/browser/runtime/runtime-browser-contracts'
 import { runWithRequestedPageUrl } from '../../browser/cdp/input/browser-expected-page-url'
 import type { RuntimeBrowserCommandHost } from '../browser/commands/browser-command-contracts'
@@ -15,7 +14,6 @@ type BrowserSurface = Omit<PublicMethods<RuntimeBrowserCommands>, 'browserScreen
     options: {
       connectionId?: string
       pairedDeviceId?: string
-      clientKind?: 'mobile' | 'runtime'
       sendBinary?: RpcBinarySender
       signal?: AbortSignal
       emit: (result: BrowserScreencastResult) => void
@@ -186,14 +184,6 @@ export class RuntimeEdgeCommandController {
       ...bindBrowserMethods(this.browser, BROWSER_COMMAND_NAMES),
       browserScreencast: (params, options) => this.screencasts.start(params, options)
     } as RuntimeEdgeCommandSurface
-  }
-
-  cancelScreencast(browserPageId: string): void {
-    this.screencasts.cancelMobilePage(browserPageId, true)
-  }
-
-  publishBrowserDriver(browserPageId: string, driver: RuntimeTerminalDriverState): void {
-    this.screencasts.publishDriver(browserPageId, driver)
   }
 
   getBrowserRemoteViewerPages(): string[] {

@@ -1,25 +1,22 @@
-import type { MobileRelayServerWorktreeRow } from '../../../../shared/remote-runtime/relay/mobile-relay-hosts-contract'
-import type {
-  MobileDesktopRelayHostListing,
-  MobileDesktopRelayHostWatch
-} from '../../mobile-desktop-relay/mobile-desktop-relay-hosts'
+import type { PairedServerWorktreeRow } from '../../../../shared/sidebar-list/feed-facts/paired-server-rows'
+import type { PairedServerListingEntry, PairedServerWatch } from '../../hosts/paired-server-source'
 import type { PairedServerCatalog } from '../../../../shared/sidebar-list/catalog/sidebar-project-catalog'
 export type ServerEntry = {
   environmentId: string
   fence: string
-  identity: Pick<MobileDesktopRelayHostListing, 'pairingRevision' | 'runtimeId'>
+  identity: Pick<PairedServerListingEntry, 'pairingRevision' | 'runtimeId'>
   inContact: boolean
   /** Moves on every contact change, so an answer can tell it predates a gap. */
   contactGeneration: number
   /** Null until a fetch under this pairing answered. */
-  rows: MobileRelayServerWorktreeRow[] | null
+  rows: PairedServerWorktreeRow[] | null
   /** The rows are the server's answer since it last came into contact; else unverifiable. */
   confirmed: boolean
   /** Its repos and project groups as last fetched under this pairing; null until one answered. */
   catalog: PairedServerCatalog | null
   /** A catalog change may have gone unread: set on contact and on a catalog change event. */
   catalogStale: boolean
-  watch: MobileDesktopRelayHostWatch | null
+  watch: PairedServerWatch | null
   watchSetup: object | null
   refreshing: Promise<void> | null
   refreshAgain: boolean

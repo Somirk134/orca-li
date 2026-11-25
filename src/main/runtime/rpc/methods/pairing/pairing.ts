@@ -8,10 +8,6 @@ import {
   pairedCreatorOfTerminal
 } from '../../server/pairing/paired-terminal-creators'
 import {
-  DELEGATED_MOBILE_DEVICE_SYNC_METHOD,
-  DelegatedMobileDeviceSyncParamsSchema
-} from '../../../../../shared/remote-runtime/pairing/delegated-mobile-device-contract'
-import {
   ORCAD_DECLARE_CLIENT_METHOD,
   ORCAD_PEER_DESKTOPS_METHOD,
   OrcadDeclareClientParamsSchema,
@@ -21,10 +17,6 @@ import { RegisterDeviceKeyParamsSchema } from '../../../../../shared/remote-runt
 import { REGISTER_DEVICE_KEY_METHOD } from '../../../../../shared/remote-runtime/pairing/device-key-capability'
 import { EXCHANGE_PAIRING_TICKET_METHOD } from '../../../../../shared/remote-runtime/pairing/ticket-exchange-capability'
 import { ExchangePairingTicketParamsSchema } from '../../../../../shared/remote-runtime/pairing/ticket-exchange-contract'
-import {
-  PairingGetEndpointsParamsSchema,
-  PairingProvisionRelayParamsSchema
-} from '../../../../../shared/remote-runtime/relay/mobile-relay-credential-contract'
 import {
   PAIRING_CREATE_OFFER_METHOD,
   PairingCreateOfferParamsSchema
@@ -46,28 +38,6 @@ export const PAIRING_METHODS = [
         pairedCreatorOfTerminal(callerTerminalHandle),
         pairedCreatorInstanceOfTerminal(callerTerminalHandle)
       )
-    }
-  }),
-  defineMethod({
-    name: 'pairing.getEndpoints',
-    permission: 'pairing-admin',
-    params: PairingGetEndpointsParamsSchema,
-    handler: async (params, ctx) => {
-      if (!ctx.pairing) {
-        throw new Error('pairing_context_unavailable')
-      }
-      return await ctx.pairing.getEndpoints(params)
-    }
-  }),
-  defineMethod({
-    name: 'pairing.provisionRelay',
-    permission: 'pairing-admin',
-    params: PairingProvisionRelayParamsSchema,
-    handler: async (params, ctx) => {
-      if (!ctx.pairing) {
-        throw new Error('pairing_context_unavailable')
-      }
-      return await ctx.pairing.provisionRelay(params)
     }
   }),
   defineMethod({
@@ -123,18 +93,6 @@ export const PAIRING_METHODS = [
       }
       ctx.peerDesktops.declare(params.clientInstanceId)
       return {}
-    }
-  }),
-  defineMethod({
-    name: DELEGATED_MOBILE_DEVICE_SYNC_METHOD,
-    // Paired desktops lack pairing-admin but must manage their children within rpc-caller-scope.
-    permission: 'workspace',
-    params: DelegatedMobileDeviceSyncParamsSchema,
-    handler: (params, ctx) => {
-      if (!ctx.delegatedMobileDevices) {
-        throw new Error('runtime_device_required')
-      }
-      return ctx.delegatedMobileDevices.sync(params.phones)
     }
   })
 ]

@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
 import { safeFitAndThen } from '@/lib/pane-manager/terminal-fit/pane-fit'
-import { getFitOverrideForPty } from '@/lib/pane-manager/terminal-fit/mobile-fit-overrides'
-import { isPtyLocked } from '@/lib/pane-manager/mobile-driver-state'
+import { getFitOverrideForPty } from '@/lib/pane-manager/terminal-fit/terminal-fit-overrides'
 import type { PaneManager } from '@/lib/pane-manager/pane-manager'
 import type { PtyTransport } from '../pty-transport/pty-transport-types'
 
@@ -40,7 +39,7 @@ export function useWebClientTerminalResize({
             return
           }
           const ptyId = transport.getPtyId()
-          if (!ptyId || getFitOverrideForPty(ptyId) || isPtyLocked(ptyId)) {
+          if (!ptyId || getFitOverrideForPty(ptyId)) {
             return
           }
           if (pane.terminal.cols < 8 || pane.terminal.rows < 4) {

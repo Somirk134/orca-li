@@ -6,22 +6,18 @@ import { ProducerRevision } from '../producer-revision'
 import { environmentStoreWriteCount } from '../../../../shared/remote-runtime/host-store/runtime-environment-store-worker-client'
 import type { ExecutionHostId } from '../../../../shared/execution-host/execution-host'
 import { describePairedServerHosts } from '../../../../shared/remote-runtime/host-catalog/paired-server-hosts'
-import type { MobileRelayServerWorktreeRow } from '../../../../shared/remote-runtime/relay/mobile-relay-hosts-contract'
-import type { PairedServerRowsSnapshot } from '../../../../shared/sidebar-list/feed-facts/paired-server-rows'
 import type {
-  MobileDesktopRelayListing,
-  MobileDesktopRelayHosts
-} from '../../mobile-desktop-relay/mobile-desktop-relay-hosts'
-import {
-  describeRelayHostListing,
-  relayHostFence
-} from '../../mobile-desktop-relay/mobile-relay-host-descriptions'
-import type { ServerWorktreeRows } from '../../mobile-desktop-relay/mobile-relay-host-catalog'
+  PairedServerRowsSnapshot,
+  PairedServerWorktreeRow
+} from '../../../../shared/sidebar-list/feed-facts/paired-server-rows'
+import type { PairedServerListing, PairedServerSource } from '../../hosts/paired-server-source'
+import { describePairedServerListing, pairedServerFence } from '../../hosts/paired-server-identity'
+import type { ServerWorktreeRows } from '../../hosts/paired-server-workspace-context'
 import {
   SERVER_WORKTREE_LIMIT,
   WorktreePsReplySchema,
   stampServerWorktreeRows
-} from '../../mobile-desktop-relay/server-worktree-fetch'
+} from '../../hosts/server-worktree-fetch'
 import type { PairedServerCatalog } from '../../../../shared/sidebar-list/catalog/sidebar-project-catalog'
 import { fetchPairedServerCatalog } from '../../../../shared/sidebar-list/catalog/paired-server-catalog'
 
@@ -31,7 +27,7 @@ export const FALLBACK_REFRESH_MS = 30_000
 /** Cache paired-server rows without a window; refresh on contact/events/reads and every 30s while visible. Contact gaps make rows unverifiable until a post-gap fetch; only removal/re-pair drops them. */
 export class PairedServerRowsProducer implements ServerWorktreeRows {
   private readonly servers = new Map<string, ServerEntry>()
-  private hosts: MobileDesktopRelayHosts | null = null
+  private hosts: PairedServerSource | null = null
   private attachment: object | null = null
   private sourceGeneration = 0
   private detachHosts: (() => void) | null = null
@@ -47,7 +43,7 @@ export class PairedServerRowsProducer implements ServerWorktreeRows {
     }
   ) {}
 
-  attach(hosts: MobileDesktopRelayHosts): () => void {
+  attach(hosts: PairedServerSource): () => void {
     this.detachHosts?.()
     const attachment = {}
     this.attachment = attachment
@@ -143,7 +139,7 @@ export class PairedServerRowsProducer implements ServerWorktreeRows {
   }
 
   private async withPreparedListing<T>(
-    consume: (listing: MobileDesktopRelayListing | null) => T
+    consume: (listing: PairedServerListing | null) => T
   ): Promise<T> {
     for (;;) {
       const hosts = this.hosts
@@ -175,9 +171,9 @@ export class PairedServerRowsProducer implements ServerWorktreeRows {
     this.revision.bump()
   }
 
-  private syncListing(hosts: MobileDesktopRelayHosts, listing: MobileDesktopRelayListing): void {
+  private syncListing(hosts: PairedServerSource, listing: PairedServerListing): void {
     const fences = new Map(
-      listing.environments.map((environment) => [environment.id, relayHostFence(environment)])
+      listing.environments.map((environment) => [environment.id, pairedServerFence(environment)])
     )
     for (const [environmentId, entry] of this.servers) {
       if (fences.get(environmentId) !== entry.fence) {
@@ -185,7 +181,7 @@ export class PairedServerRowsProducer implements ServerWorktreeRows {
       }
     }
     const shown = new Map(
-      describeRelayHostListing(listing).map((host) => [host.environmentId, host])
+      describePairedServerListing(listing).map((host) => [host.environmentId, host])
     )
     const displayed = JSON.stringify(
       describePairedServerHosts({
@@ -201,7 +197,7 @@ export class PairedServerRowsProducer implements ServerWorktreeRows {
       if (!this.servers.has(host.environmentId)) {
         this.servers.set(
           host.environmentId,
-          newPairedServerEntry(host.environmentId, relayHostFence(host.identity), host.identity)
+          newPairedServerEntry(host.environmentId, pairedServerFence(host.identity), host.identity)
         )
         this.revision.bump()
       }
@@ -251,12 +247,12 @@ export class PairedServerRowsProducer implements ServerWorktreeRows {
   }
 
   /** The server's raw rows as last fetched under this pairing; null when none were. */
-  rows(environmentId: string, fence: string): readonly MobileRelayServerWorktreeRow[] | null {
+  rows(environmentId: string, fence: string): readonly PairedServerWorktreeRow[] | null {
     const entry = this.servers.get(environmentId)
     return entry && entry.fence === fence ? entry.rows : null
   }
 
-  private snapshotFromListing(listing: MobileDesktopRelayListing | null): PairedServerRowsSnapshot {
+  private snapshotFromListing(listing: PairedServerListing | null): PairedServerRowsSnapshot {
     return listing
       ? pairedServerRowsSnapshot(
           listing,
@@ -279,14 +275,14 @@ export class PairedServerRowsProducer implements ServerWorktreeRows {
     }
   }
 
-  private async fetchUntilCurrent(hosts: MobileDesktopRelayHosts, entry: ServerEntry) {
+  private async fetchUntilCurrent(hosts: PairedServerSource, entry: ServerEntry) {
     do {
       entry.refreshAgain = false
       await this.fetch(hosts, entry)
     } while (entry.refreshAgain && this.servers.get(entry.environmentId) === entry)
   }
 
-  private async fetch(hosts: MobileDesktopRelayHosts, entry: ServerEntry): Promise<void> {
+  private async fetch(hosts: PairedServerSource, entry: ServerEntry): Promise<void> {
     const { contactGeneration } = entry
     const call = async (method: string, params?: unknown) =>
       hosts.call({ environmentId: entry.environmentId }, method, params, {

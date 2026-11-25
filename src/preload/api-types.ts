@@ -37,7 +37,7 @@ import type { GitLabApi } from './api/gitlab/gitlab-api'
 import type { BitbucketApi, HostedReviewApi } from './api/hosted-review/hosted-review-api'
 import type { JiraApi } from './api/work-items/jira-api'
 import type { LinearApi } from './api/work-items/linear-api'
-import type { MobileApi } from './api/mobile/mobile-api'
+import type { RuntimePairingApi } from './api/runtime-pairing/runtime-pairing-api'
 import type { NativeChatApi } from './api/native-chat/native-chat-api'
 import type { OnboardingApi, StarNagApi } from './api/onboarding/onboarding-api'
 import type { OrcaProfileApi } from './api/profiles/orca-profile-api'
@@ -191,7 +191,7 @@ export type PreloadApi = {
   gitBash: RuntimeApi['gitBash']
   plugins: PluginsApi
   agentStatus: AgentStatusApi
-  mobile: MobileApi
+  runtimePairing: RuntimePairingApi
 }
 
 declare global {

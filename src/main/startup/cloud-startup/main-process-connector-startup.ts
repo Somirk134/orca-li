@@ -47,13 +47,12 @@ export function mainProcessConnectorCloud(): ConnectorCloud | null {
   return state.core.runtime?.getConnectorCloud() ?? null
 }
 
-/** Quit and relaunch: the relay host and the connector stop taking cloud work before teardown. */
+/** Quit and relaunch stop the connector taking cloud work before teardown. */
 export function fenceMainProcessCloudOnQuit(): void {
-  state.core.relayHost?.fence()
   mainProcessConnectorCloud()?.fence()
 }
 
-// Registered with the relay; like it, the first request waits for the persisted proxy.
+// The first request waits for the persisted proxy.
 export function connectMainProcessConnectorCloud(): void {
   void state.initialProxyApplicationReady.then(() => mainProcessConnectorCloud()?.connect())
 }

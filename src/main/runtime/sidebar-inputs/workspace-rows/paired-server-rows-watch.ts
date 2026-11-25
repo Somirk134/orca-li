@@ -1,10 +1,7 @@
-import type {
-  MobileDesktopRelayHosts,
-  MobileDesktopRelayHostWatch
-} from '../../mobile-desktop-relay/mobile-desktop-relay-hosts'
+import type { PairedServerSource, PairedServerWatch } from '../../hosts/paired-server-source'
 import type { ServerEntry } from './paired-server-rows-state'
 export function watchPairedServerRows(
-  hosts: MobileDesktopRelayHosts,
+  hosts: PairedServerSource,
   entry: ServerEntry,
   owner: {
     attachment: () => object | null
@@ -17,7 +14,7 @@ export function watchPairedServerRows(
   const contactGeneration = entry.contactGeneration
   entry.watchSetup = setup
   let closed = false
-  let installed: MobileDesktopRelayHostWatch | null = null
+  let installed: PairedServerWatch | null = null
   const current = (): boolean =>
     owner.attachment() === attachment &&
     owner.current(entry) &&

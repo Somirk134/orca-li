@@ -5,17 +5,13 @@ import {
   mutateJiraSavedFilterState
 } from '../../../../../shared/jira/jira-saved-filters'
 import { JiraSavedFilterMutationParam } from '../../../../../shared/rpc-contract/jira/jira-saved-filter-params'
-import {
-  omitPairingLocalUiFields,
-  type PairedUiState
-} from '../../../../../shared/remote-runtime/pairing/pairing-local-ui-fields'
+import { omitPairingLocalUiFields } from '../../../../../shared/remote-runtime/pairing/pairing-local-ui-fields'
 import type { PersistedUIState } from '../../../../../shared/orca-profiles/persisted-ui-state-types'
 import { isWorkspaceHostScope } from '../../../../../shared/orcad-migration/orcad-migration-client-state-value-validation'
-import { defineMethod, type RpcContext } from '../../core'
+import { defineMethod } from '../../core'
 import { keepSessionPicksOnBot } from '../../../../bots/bot-session-option-picks'
 import { assertTeamAllowsBots, botsBlockedByTeam } from '../../../../bots/bot-team-policy'
 import { withoutSendCheckedEffortPicks } from '../../../../native-chat/agent-session-wire/options/send-checked-effort-picks'
-import { isHostOwnPhone } from '../../callers/host-own-phone'
 import {
   NativeChatSessionOptionsMutation,
   PRBotAuthorOverrideUpdate,
@@ -33,17 +29,6 @@ import {
   assertTerminalQuickCommandMutationReadableForClient,
   projectTerminalQuickCommandsForClient
 } from '../terminal/terminal-quick-command-client-capabilities'
-
-function uiForCaller(
-  state: PersistedUIState,
-  context: Pick<RpcContext, 'clientKind' | 'pairedDeviceParentId'>
-): PairedUiState & Pick<PersistedUIState, 'hideWorkspacesFromOtherDevices'> {
-  const ui = omitPairingLocalUiFields(state)
-  // Presence tells the phone this host shares the filter; older hosts omit it, preserving the phone's local value.
-  return isHostOwnPhone(context)
-    ? { ...ui, hideWorkspacesFromOtherDevices: state.hideWorkspacesFromOtherDevices === true }
-    : ui
-}
 
 export const CLIENT_UI_METHODS = [
   defineMethod({
@@ -174,7 +159,7 @@ export const CLIENT_UI_METHODS = [
     name: 'ui.get',
     permission: 'workspace',
     params: null,
-    handler: (_params, context) => ({ ui: uiForCaller(context.runtime.getUIState(), context) })
+    handler: (_params, context) => ({ ui: omitPairingLocalUiFields(context.runtime.getUIState()) })
   }),
   defineMethod({
     name: 'ui.set',
@@ -182,19 +167,14 @@ export const CLIENT_UI_METHODS = [
     params: UiUpdate,
     // Keep pairing-local keys in the strict schema for older clients, then strip them here instead of rejecting their whole payload.
     handler: (params, context) => {
-      const ownPhoneFilter =
-        isHostOwnPhone(context) && params.hideWorkspacesFromOtherDevices !== undefined
-          ? { hideWorkspacesFromOtherDevices: params.hideWorkspacesFromOtherDevices }
-          : {}
       // Why: the wire schema keeps workspaceHostScope a plain string for older clients; drop unknown scopes.
       const { workspaceHostScope, ...uiUpdates } = omitPairingLocalUiFields(params)
       // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: keys match PersistedUIState (ui-state-schema-parity-checks.ts); wider wire values such as host-id lists are not narrowed here.
       const updates = {
         ...uiUpdates,
-        ...(isWorkspaceHostScope(workspaceHostScope) ? { workspaceHostScope } : {}),
-        ...ownPhoneFilter
+        ...(isWorkspaceHostScope(workspaceHostScope) ? { workspaceHostScope } : {})
       } as Partial<PersistedUIState>
-      return { ui: uiForCaller(context.runtime.updateUIState(updates), context) }
+      return { ui: omitPairingLocalUiFields(context.runtime.updateUIState(updates)) }
     }
   }),
   defineMethod({
@@ -202,7 +182,7 @@ export const CLIENT_UI_METHODS = [
     permission: 'workspace',
     params: FeatureInteractionIdParam,
     handler: (params, context) => ({
-      ui: uiForCaller(context.runtime.recordFeatureInteraction(params), context)
+      ui: omitPairingLocalUiFields(context.runtime.recordFeatureInteraction(params))
     })
   })
 ]

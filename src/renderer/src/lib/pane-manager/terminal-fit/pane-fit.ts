@@ -5,7 +5,7 @@ import {
   type ScrollState
 } from '../terminal-scroll/pane-scroll-snapshot'
 import { isManagedPaneDisplayNone } from './pane-display-visibility'
-import { getFitOverrideForPty } from './mobile-fit-overrides'
+import { getFitOverrideForPty } from './terminal-fit-overrides'
 import {
   armPaneFitContinuationRetry,
   clearPaneFitContinuationRetry

@@ -1,4 +1,4 @@
-import type { MobileProjectSectionCatalog } from '../../../../shared/sidebar-list/catalog/mobile-project-sections-contract'
+import type { ProjectSectionCatalog } from '../../../../shared/sidebar-list/catalog/project-section-catalog'
 import type { PersistedUIState } from '../../../../shared/orca-profiles/persisted-ui-state-types'
 import {
   buildSidebarProjectCatalog,
@@ -23,7 +23,7 @@ export type SidebarProjectCatalogStore = Pick<
 export function readSidebarProjectCatalog(
   store: SidebarProjectCatalogStore,
   servers: readonly PairedServerCatalog[]
-): MobileProjectSectionCatalog {
+): ProjectSectionCatalog {
   return buildSidebarProjectCatalog(
     {
       repos: runtimeVisibleRepos(store),

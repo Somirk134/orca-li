@@ -944,6 +944,9 @@
       "keywordDelay": "délai",
       "keywordCooldown": "attente",
       "keywordSecurity": "sécurité"
+    },
+    "runtimePairing": {
+      "retiredPhoneGrant": "L’accès depuis un téléphone a été supprimé. La révocation retire l’accès local et met le nettoyage du cloud en attente."
     }
   },
   "menu": {
@@ -1939,10 +1942,7 @@
         "a8d2bf8e9e": "Aucun onglet de navigateur actif à fermer",
         "f000b2ff76": "Aucun worktree actif",
         "7a64b31991": "La création d'un terminal local est indisponible tant qu'un runtime distant est actif",
-        "ef223fbb6b": "Un appareil a tenté de se connecter mais n'est pas jumelé",
-        "unresolvedTerminalWorktreeOwner": "La création de terminal est indisponible car le propriétaire du worktree n'a pas pu être déterminé",
-        "repairClientFromRuntimeSettings": "Associez à nouveau le client Orca dans Paramètres → Environnements d’exécution.",
-        "openRemoteSettings": "Ouvrir les paramètres distants"
+        "unresolvedTerminalWorktreeOwner": "La création de terminal est indisponible car le propriétaire du worktree n'a pas pu être déterminé"
       },
       "useSettingsNavigationMetadata": {
         "4a728cd56b": "Nouvelles fonctionnalités encore en cours de construction. Essayez-les.",
@@ -3843,18 +3843,6 @@
           "CloseTerminalDialog": {
             "1d1a7a9c1f": "Annuler",
             "stop_agent_title": "Arrêter cet agent ?"
-          },
-          "MobileDriverOverlay": {
-            "c6460cf584": "Reprendre",
-            "c44659e09f": "Pilotage par téléphone",
-            "c7e4a2b8f1": "Votre téléphone a le contrôle",
-            "4b7e1c9a20": "Toujours dimensionné pour votre téléphone",
-            "9d2f6a3e58": "Votre session téléphonique est terminée. Restaurer pour s'adapter à cette fenêtre.",
-            "1e5c8b7d43": "Restaurer",
-            "6a3d9f2c71": "Tout restaurer",
-            "8c1a5e9f36": "La saisie sur le bureau est suspendue. La sortie continue à diffuser.",
-            "2f7b4d1e95": "Reprenez tout",
-            "3a9c5f7e12": "Minimiser"
           },
           "TerminalAgentSessionForkDialog": {
             "17fc841e59": "Copier le contexte",
@@ -8303,7 +8291,7 @@
           "c258cb96dc": "Choisir le son de notification",
           "2a2033c388": "Choisissez l'alerte jouée par Orca lors d'une notification bureau.",
           "b6fc369244": "Un terminal en arrière-plan émet un caractère de sonnerie.",
-          "e4b5e909ff": "Si cette option est désactivée, les espaces de travail masqués par un interrupteur Masquer du menu Filtres de la barre latérale n’affichent pas de point non lu et n’envoient aucune notification à cet ordinateur ni à votre téléphone.",
+          "e4b5e909ff": "Si cette option est désactivée, les espaces de travail masqués par un interrupteur Masquer du menu Filtres de la barre latérale n’affichent pas de point non lu et n’envoient aucune notification à cet ordinateur.",
           "55f901a59b": "Un agent de codage termine et devient inactif.",
           "deff6d30da": "Notifications système natives pour les événements en arrière-plan.",
           "0fadad17ce": "Impossible de lire le son de notification",
@@ -10997,7 +10985,7 @@
         },
         "agent-workspace-trust-copy": {
           "title": "Faire confiance au dossier quand Orca lance un agent",
-          "description": "Les agents lancés par Orca peuvent ignorer leur question « Do you trust this folder? » : les hooks et paramètres d'agent du projet s'exécutent donc tout de suite. Vous pouvez désactiver cette option pour un dépôt dans les paramètres de ce dépôt. Désactivez cette option pour que les agents posent toujours la question. Un agent qui pose la question alors qu'il tourne sans que vous le surveilliez, comme un worker d'orchestration, une automatisation ou un agent lancé depuis votre téléphone, attend que vous répondiez dans son terminal. Les dossiers déjà approuvés le restent."
+          "description": "Les agents lancés par Orca peuvent ignorer leur question « Do you trust this folder? » : les hooks et paramètres d'agent du projet s'exécutent donc tout de suite. Vous pouvez désactiver cette option pour un dépôt dans les paramètres de ce dépôt. Désactivez cette option pour que les agents posent toujours la question. Un agent qui pose la question alors qu'il tourne sans que vous le surveilliez, comme un worker d'orchestration, une automatisation ou un agent lancé depuis un autre client, attend que vous répondiez dans son terminal. Les dossiers déjà approuvés le restent."
         },
         "agent-generated-tab-title-copy": {
           "19ad21615a": "Générer automatiquement les titres des onglets",
@@ -11893,7 +11881,7 @@
           "connected": "Connecté",
           "reconnectRequired": "Votre session a expiré. Reconnectez-vous pour utiliser les fonctions cloud.",
           "unavailable": "La connexion Orca n'est pas disponible dans ce build.",
-          "signedOut": "Connectez-vous pour étendre Orca avec des fonctions cloud, dont Artifacts et Orca Relay.",
+          "signedOut": "Connectez-vous avec votre compte Orca pour partager des artefacts et des compétences.",
           "checking": "Vérification de l'état du compte…",
           "account": "Compte Orca",
           "signOut": "Se déconnecter",
@@ -11901,7 +11889,7 @@
           "signIn": "Se connecter à Orca",
           "title": "Compte Orca",
           "description": "Partagez votre travail et connectez-vous à cet ordinateur depuis un autre client Orca.",
-          "searchDescription": "Connectez-vous ou déconnectez-vous du compte utilisé par Artifacts et Orca Relay.",
+          "searchDescription": "Connectez-vous ou déconnectez-vous du compte utilisé pour partager des artefacts et des compétences.",
           "managed": "Votre équipe gère certains paramètres d’Orca.",
           "deviceReportNamedViewers": "Les propriétaires et administrateurs de {{teams}} peuvent consulter les rapports de cet appareil.",
           "deviceReportViewers": "Les propriétaires et administrateurs de l’équipe peuvent consulter les rapports de cet appareil.",
@@ -11910,8 +11898,6 @@
           "benefitsTitle": "Inclus avec votre compte",
           "artifactsTitle": "Partage d'artifacts",
           "artifactsDescription": "Publiez des fichiers HTML et Markdown, puis gérez chaque lien partagé depuis Orca.",
-          "relayTitle": "Orca Relay",
-          "relayDescription": "Connectez un autre client Orca à cet ordinateur à travers différents réseaux.",
           "skillsTitle": "Partage de skills",
           "skillsDescription": "Partagez une skill ou tout un ensemble derrière un lien non répertorié, et installez-les sur toutes les machines que vous utilisez.",
           "keywordAccount": "compte",
@@ -11919,7 +11905,6 @@
           "keywordLogout": "déconnexion",
           "keywordSignIn": "se connecter",
           "keywordSignOut": "se déconnecter",
-          "keywordRelay": "relais",
           "keywordCloud": "nuage"
         },
         "automations": {
@@ -16648,13 +16633,6 @@
             "02e89014c5": "{{value0}} cookies importés depuis {{value1}}{{value2}}.",
             "d40d584769": "{{value0}} cookies importés depuis un fichier."
           },
-          "BrowserMobileDriverOverlay": {
-            "a6914ee43f": "Reprendre",
-            "f4ecd61552": "Cet onglet est contrôlé depuis votre téléphone. Reprenez-le pour l'utiliser sur ordinateur.",
-            "d9768ec642": "Saisie du navigateur en pause",
-            "20539eca03": "Le mobile contrôle ce navigateur",
-            "7c31b0da94": "Impossible de reprendre cet onglet. Vérifiez la session sur le téléphone, puis réessayez."
-          },
           "BrowserPane": {
             "addToDictionary": "Ajouter au dictionnaire",
             "undo": "Annuler",
@@ -17804,7 +17782,7 @@
           "signout": {
             "confirm": {
               "title": "Se déconnecter d'Orca ?",
-              "description": "Les artifacts et Orca Relay seront indisponibles jusqu'à votre reconnexion. Vos projets et worktrees locaux ne seront pas affectés.",
+              "description": "La déconnexion suspend le partage d’artefacts et de compétences jusqu’à votre prochaine connexion.",
               "cancel": "Annuler",
               "action": "Se déconnecter"
             }
@@ -18155,13 +18133,11 @@
       "UnexpectedSignoutCard": {
         "9f2c1a4b7d": "Vous avez été déconnecté",
         "3e8f5c2a91": "Rejeter",
-        "7b4d9e1f2a": "Connectez-vous à nouveau en tant que {{value0}} pour restaurer le partage d'artefacts, Orca Relay et le partage de compétences.",
-        "5a1c8d3e6f": "Connectez-vous à nouveau pour restaurer le partage d'artefacts, Orca Relay et le partage de compétences.",
+        "7b4d9e1f2a": "Reconnectez-vous en tant que {{value0}} pour rétablir le partage d’artefacts et de compétences.",
+        "5a1c8d3e6f": "Reconnectez-vous pour rétablir le partage d’artefacts et de compétences.",
         "1f6b2c9d4e": "Ce que tu récupères",
         "8d2e4f7a1b": "Partage d'artefacts",
         "2c9a5b6e8d": "Publiez des fichiers HTML et Markdown et gérez chaque lien partagé depuis Orca.",
-        "6e3f1a9c5b": "Relais Orque",
-        "4b7d2e8f1a": "Connectez un autre client Orca à cet ordinateur à travers différents réseaux.",
         "9a4c6b2d7e": "Partage de compétences",
         "3d8e5f1b9c": "Partagez vos compétences derrière un lien non répertorié et installez-les sur n'importe quelle machine que vous utilisez.",
         "c5b3e8a17d": "Connectez-vous à Orca"

@@ -1,11 +1,10 @@
 import { useMemo } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import { useAppStore } from '../../../../store/index'
-import { useBrowserMobileDriverForAny } from '../../../../runtime/browser/ownership/browser-mobile-driver-state'
 import { useBrowserRemoteViewerForAny } from '../../../../runtime/browser/ownership/browser-remote-viewer-state'
 import { useBrowserAutomationVisibilityForAny } from './browser-automation-visibility'
 
-// Every ancestor must avoid display:none for retained guests; a pane cannot override hidden parents to keep mobile/agent/paired screencasts producing frames.
+// Every ancestor must avoid display:none for retained guests; a pane cannot override hidden parents to keep agent/paired screencasts producing frames.
 
 type BrowserTabPageIdSource = {
   id: string
@@ -37,12 +36,11 @@ export function useWorktreeBrowserPageIds(worktreeId: string): readonly string[]
 
 export function useBrowserGuestPaintRetention(browserPageIds: readonly string[]): boolean {
   const hasAutomationVisibleBrowser = useBrowserAutomationVisibilityForAny(browserPageIds)
-  const hasMobileDrivenBrowser = useBrowserMobileDriverForAny(browserPageIds)
   const hasRemotelyViewedBrowser = useBrowserRemoteViewerForAny(browserPageIds)
-  return hasAutomationVisibleBrowser || hasMobileDrivenBrowser || hasRemotelyViewedBrowser
+  return hasAutomationVisibleBrowser || hasRemotelyViewedBrowser
 }
 
-// Scan only for hidden callers. Include automation bootstrap: mobile driving starts after guest registration, so driver-only gating would deadlock a cold phone screencast.
+// Scan only for hidden callers. Include automation bootstrap: automation can start before guest registration.
 export function useAnyBrowserGuestNeedsPaint(enabled: boolean): boolean {
   const browserTabsByWorktree = useAppStore((state) =>
     enabled ? state.browserTabsByWorktree : NO_BROWSER_TABS_BY_WORKTREE

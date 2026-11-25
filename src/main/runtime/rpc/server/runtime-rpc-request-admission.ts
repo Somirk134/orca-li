@@ -64,7 +64,7 @@ export class RuntimeRpcRequestAdmission extends RuntimeRpcBinaryRouting {
     }
   }
 
-  // Pairing lives above this class in the server chain; RuntimeRpcMobilePairing provides it.
+  // Pairing lives above this class in the server chain.
   protected ownerPairingOffers(): PairingOffersRpcContext | undefined {
     return undefined
   }

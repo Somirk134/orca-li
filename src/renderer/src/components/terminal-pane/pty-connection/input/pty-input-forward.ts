@@ -4,7 +4,6 @@ import { isPassiveTerminalInputReport } from '../../input/terminal-passive-input
 import { installTerminalImeCompositionRoute } from '../../input/ime/terminal-ime-composition-route'
 import { useAppStore } from '@/store/index'
 import { isTerminalQueryReply } from '../../../../../../shared/terminal/protocol/queries/terminal-query-reply'
-import { isPtyLocked } from '@/lib/pane-manager/mobile-driver-state'
 import { isPaneReplaying } from '../../snapshots/replay-guard'
 import {
   isXtermMouseReport,
@@ -48,11 +47,6 @@ export function installPtyInputForward(session: ConnectPanePtySession): void {
         panePtyId: currentPtyId
       })
     ) {
-      session.clearPendingTerminalInputIntent()
-      return
-    }
-    // Mobile driver lock withholds desktop input until explicit Take back restores input and dimensions.
-    if (currentPtyId && isPtyLocked(currentPtyId)) {
       session.clearPendingTerminalInputIntent()
       return
     }

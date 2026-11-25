@@ -1935,7 +1935,6 @@
       "composioKeyDescription": "Composio’dan bağladığınız uygulamalar için bu bilgisayardaki tüm botlar tek anahtar kullanır. Uygulamaların oturum bilgilerini Composio saklar.",
       "askNewHomeChat": "Yeni ana sohbet açmadan önce sor",
       "askNewHomeChatDescription": "Yeni ana sohbet, botun sürdürdüğü konuşmanın yerini almadan önce onay iste.",
-      "notifyCouldNotFinishOnHostDescription": "Bir otomasyon çalıştırması veya çalışan başarısız olduğunda yalnızca {{host}} ile eşleştirilmiş telefonlara bildirim gönderir.",
       "group": {
         "noAccount": "Orca hesabı",
         "notSignedIn": "Oturum açılmadı · {{computers}}",
@@ -2025,6 +2024,9 @@
       "results": "Ayar arama sonuçları",
       "noResults": "“{{value0}}” ile eşleşen ayar yok",
       "moreResults": "{{value0}} sonuç daha var · daraltmak için yazmaya devam edin"
+    },
+    "runtimePairing": {
+      "retiredPhoneGrant": "Telefon erişimi kaldırıldı. İptal, yerel erişimi kaldırır ve bulut temizliğini kuyruğa alır."
     }
   },
   "menu": {
@@ -3143,11 +3145,8 @@
         "a8d2bf8e9e": "Kapatılacak etkin bir tarayıcı sekmesi yok",
         "f000b2ff76": "Etkin worktree yok",
         "7a64b31991": "Uzak bir çalışma zamanı etkinken yerel terminal oluşturma kullanılamaz",
-        "ef223fbb6b": "Bir cihaz bağlanmayı denedi ancak eşlenmemiş",
         "unresolvedTerminalWorktreeOwner": "Worktree sahibi belirlenemediği için terminal oluşturma kullanılamıyor",
-        "unsent_notes_close_canceled": "{{value0}} tarayıcı sekmesinde gönderilmemiş notlar var. Kullanıcı sekmeyi açık bıraktı.",
-        "repairClientFromRuntimeSettings": "Orca istemcisini Ayarlar → Çalışma Zamanı Ortamları bölümünden yeniden eşleştirin.",
-        "openRemoteSettings": "Uzak Ayarları Aç"
+        "unsent_notes_close_canceled": "{{value0}} tarayıcı sekmesinde gönderilmemiş notlar var. Kullanıcı sekmeyi açık bıraktı."
       },
       "useSettingsNavigationMetadata": {
         "4a728cd56b": "Henüz şekillenmekte olan yeni özellikler. Bir deneyin.",
@@ -5062,18 +5061,6 @@
           "CloseTerminalDialog": {
             "1d1a7a9c1f": "İptal",
             "stop_agent_title": "Bu ajan durdurulsun mu?"
-          },
-          "MobileDriverOverlay": {
-            "c6460cf584": "Geri al",
-            "c44659e09f": "Telefon kontrolde",
-            "c7e4a2b8f1": "Telefonunuz kontrolde",
-            "4b7e1c9a20": "Hâlâ telefonunuzun boyutlarına göre ayarlı",
-            "9d2f6a3e58": "Telefon oturumunuz sona erdi. Bu pencereye sığdırmak için geri yükleyin.",
-            "1e5c8b7d43": "Geri yükle",
-            "6a3d9f2c71": "Tümünü geri yükle",
-            "8c1a5e9f36": "Masaüstünden yazı girişi duraklatıldı. Çıktı akışı devam ediyor.",
-            "2f7b4d1e95": "Tümünün kontrolünü geri al",
-            "3a9c5f7e12": "Simge durumuna küçült"
           },
           "TerminalAgentSessionForkDialog": {
             "17fc841e59": "Bağlamı kopyala",
@@ -9530,7 +9517,7 @@
           "c258cb96dc": "Bildirim sesini seçin",
           "2a2033c388": "Orca'nın masaüstü bildirimi teslim edildiğinde çalacağı uyarı sesini seçin.",
           "b6fc369244": "Arka plandaki bir terminal zil karakteri yayınlar.",
-          "e4b5e909ff": "Kapalı olduğunda, kenar çubuğunun Filtreler menüsündeki Gizle anahtarıyla gizlenen çalışma alanlarında okunmamış göstergesi görünmez; bu bilgisayara veya telefonunuza bildirim gönderilmez.",
+          "e4b5e909ff": "Kapalı olduğunda, kenar çubuğunun Filtreler menüsündeki Gizle anahtarıyla gizlenen çalışma alanlarında okunmamış göstergesi görünmez; bu bilgisayara bildirim gönderilmez.",
           "55f901a59b": "Bir kodlama ajanı işini bitirip boşa geçer.",
           "deff6d30da": "Arka plan olayları için yerel sistem bildirimleri.",
           "0fadad17ce": "Bildirim sesi çalınamadı",
@@ -12278,7 +12265,7 @@
         },
         "agent-workspace-trust-copy": {
           "title": "Orca bir ajan başlattığında klasöre güven",
-          "description": "Orca'nın başlattığı ajanlar \"Bu klasöre güveniyor musunuz?\" sorusunu atlayabilir; böylece projenin ajan kancaları ve ayarları hemen çalışır. Bunu bir repository için o repository'nin ayarlarından kapatabilirsiniz. Ajanların her zaman sorması için bunu kapatın. Orkestrasyon çalışanı, otomasyon veya telefonunuzdan başlatılan bir ajan gibi gözetiminiz dışında çalışırken soru soran bir ajan, terminalinde yanıt verene kadar bekler. Zaten güvenilen klasörlere güvenilmeye devam edilir."
+          "description": "Orca'nın başlattığı ajanlar \"Bu klasöre güveniyor musunuz?\" sorusunu atlayabilir; böylece projenin ajan kancaları ve ayarları hemen çalışır. Bunu bir repository için o repository'nin ayarlarından kapatabilirsiniz. Ajanların her zaman sorması için bunu kapatın. Orkestrasyon çalışanı, otomasyon veya başka bir istemciden başlatılan bir ajan gibi gözetiminiz dışında çalışırken soru soran bir ajan, terminalinde yanıt verene kadar bekler. Zaten güvenilen klasörlere güvenilmeye devam edilir."
         },
         "agent-generated-tab-title-copy": {
           "19ad21615a": "Sekme başlıklarını otomatik oluştur",
@@ -13126,7 +13113,7 @@
           "connected": "Bağlı",
           "reconnectRequired": "Oturumunuzun süresi doldu. Bulut özelliklerini kullanmak için tekrar oturum açın.",
           "unavailable": "Orca oturum açma bu sürümde kullanılamıyor.",
-          "signedOut": "Artifact'ler ve Orca Relay dahil bulut özellikleriyle Orca'yı genişletmek için oturum açın.",
+          "signedOut": "Artifact ve beceri paylaşmak için Orca hesabınızla oturum açın.",
           "checking": "Hesap durumu kontrol ediliyor…",
           "account": "Orca hesabı",
           "signOut": "Oturumu kapat",
@@ -13134,7 +13121,7 @@
           "signIn": "Orca'da oturum aç",
           "title": "Orca Hesabı",
           "description": "Çalışmanızı paylaşın ve başka bir Orca istemcisinden bu bilgisayara bağlanın.",
-          "searchDescription": "Artifact'ler ve Orca Relay tarafından kullanılan hesapta oturum açın veya kapatın.",
+          "searchDescription": "Artifact ve beceri paylaşımı için kullanılan hesapta oturum açın veya oturumu kapatın.",
           "managed": "Orca ayarlarının bir kısmı ekibiniz tarafından yönetiliyor.",
           "deviceReportNamedViewers": "{{teams}} içindeki sahipler ve yöneticiler bu cihazdan gelen raporları görüntüleyebilir.",
           "deviceReportViewers": "Ekip sahipleri ve yöneticileri bu cihazdan gelen raporları görüntüleyebilir.",
@@ -13143,8 +13130,6 @@
           "benefitsTitle": "Hesabınıza dahil",
           "artifactsTitle": "Artifact paylaşımı",
           "artifactsDescription": "HTML ve Markdown dosyalarını yayınlayın, ardından paylaşılan her bağlantıyı Orca'dan yönetin.",
-          "relayTitle": "Orca Relay",
-          "relayDescription": "Başka bir Orca istemcisini farklı ağlar üzerinden bu bilgisayara bağlayın.",
           "skillsTitle": "Beceri paylaşımı",
           "skillsDescription": "Tek bir beceriyi veya bir beceri setinin tamamını listelenmeyen bir bağlantı üzerinden paylaşın ve kullandığınız her makineye yükleyin.",
           "keywordAccount": "hesap",
@@ -13152,7 +13137,6 @@
           "keywordLogout": "çıkış",
           "keywordSignIn": "oturum aç",
           "keywordSignOut": "oturumu kapat",
-          "keywordRelay": "relay",
           "keywordCloud": "bulut"
         },
         "automations": {
@@ -18035,13 +18019,6 @@
             "02e89014c5": "{{value1}}{{value2}} konumundan {{value0}} çerez içe aktarıldı.",
             "d40d584769": "Dosyadan {{value0}} çerez içe aktarıldı."
           },
-          "BrowserMobileDriverOverlay": {
-            "a6914ee43f": "Geri al",
-            "f4ecd61552": "Bu sekme telefonunuzdan kontrol ediliyor. Masaüstünde kullanmak için geri alın.",
-            "d9768ec642": "Tarayıcı girişi duraklatıldı",
-            "20539eca03": "Bu tarayıcı mobil cihaz tarafından kontrol ediliyor",
-            "7c31b0da94": "Bu sekme geri alınamadı. Telefon oturumunu kontrol edip tekrar deneyin."
-          },
           "BrowserPane": {
             "1ded0d3168": "Ekran Görüntüsünü Kopyala",
             "f30d2d35a7": "Ekran görüntüsü alındı",
@@ -19226,7 +19203,7 @@
           "signout": {
             "confirm": {
               "title": "Orca'dan çıkış yapılsın mı?",
-              "description": "Yeniden oturum açana kadar Artifact'ler ve Orca Relay kullanılamayacak. Yerel projeleriniz ve worktree'leriniz etkilenmeyecek.",
+              "description": "Oturumu kapattığınızda, yeniden oturum açana kadar Artifact ve beceri paylaşımı duraklatılır.",
               "cancel": "İptal",
               "action": "Çıkış yap"
             }
@@ -19565,13 +19542,11 @@
       "UnexpectedSignoutCard": {
         "9f2c1a4b7d": "Oturumunuz kapatıldı",
         "3e8f5c2a91": "Kapat",
-        "7b4d9e1f2a": "Artifact paylaşımını, Orca Relay'i ve beceri paylaşımını geri yüklemek için {{value0}} olarak yeniden oturum açın.",
-        "5a1c8d3e6f": "Artifact paylaşımını, Orca Relay'i ve beceri paylaşımını geri yüklemek için yeniden oturum açın.",
+        "7b4d9e1f2a": "Artifact ve beceri paylaşımını sürdürmek için {{value0}} olarak yeniden oturum açın.",
+        "5a1c8d3e6f": "Artifact ve beceri paylaşımını sürdürmek için yeniden oturum açın.",
         "1f6b2c9d4e": "Geri kazandıklarınız",
         "8d2e4f7a1b": "Artifact paylaşımı",
         "2c9a5b6e8d": "HTML ve Markdown dosyalarını yayınlayın ve tüm paylaşılan bağlantıları Orca'dan yönetin.",
-        "6e3f1a9c5b": "Orca Relay",
-        "4b7d2e8f1a": "Başka bir Orca istemcisini farklı ağlar üzerinden bu bilgisayara bağlayın.",
         "9a4c6b2d7e": "Beceri paylaşımı",
         "3d8e5f1b9c": "Becerileri listelenmemiş bir bağlantının arkasında paylaşın ve kullandığınız herhangi bir makineye kurun.",
         "c5b3e8a17d": "Orca'da oturum aç"
@@ -22788,7 +22763,7 @@
           "fallbackHost": "bu sunucu",
           "updateFailed": "{{host}} üzerindeki bildirim ayarları güncellenemedi.",
           "unsupported": "Bildirimleri buradan değiştirebilmek için {{host}} üzerinde Orca’yı güncelleyin.",
-          "enabledDescription": "{{host}} üzerindeki ajan ve terminaller için gönderilen uyarılar. Telefonlarınıza gönderilen anlık bildirimler de buna dâhildir.",
+          "enabledDescription": "{{host}} üzerindeki ajan ve terminaller için gönderilen uyarılar.",
           "sectionDescription": "{{host}} üzerindeki ajan ve terminaller için gönderilen uyarılar."
         }
       },

@@ -12,7 +12,6 @@ import {
   ReleasePrintPdf,
   Screencast,
   ScreencastAck,
-  ScreencastReclaimForDesktop,
   ScreencastUnsubscribe
 } from '../../../../../shared/rpc-contract/browser/browser-screencast-params'
 import { acknowledgeBrowserScreencastFrame } from '../../../browser/screencast/browser-screencast-frame-credit'
@@ -36,16 +35,10 @@ export const BROWSER_SCREENCAST_METHODS = [
     name: 'browser.screencast',
     permission: 'workspace',
     params: Screencast,
-    handler: async (
-      params,
-      { runtime, connectionId, pairedDeviceId, clientKind, sendBinary, signal },
-      emit
-    ) =>
+    handler: async (params, { runtime, connectionId, pairedDeviceId, sendBinary, signal }, emit) =>
       runtime.browserScreencast(params, {
         connectionId,
         pairedDeviceId,
-        // Pairing scope distinguishes phone drivers from desktop/web viewers of the same stream.
-        clientKind,
         sendBinary,
         signal,
         emit
@@ -116,23 +109,6 @@ export const BROWSER_SCREENCAST_METHODS = [
     handler: async (params, context) => {
       ownerOnly(context, DOWNLOAD_COPY_OWNER_ONLY)
       return releaseBrowserDownloadCopy(context.pairedDeviceId, params)
-    }
-  }),
-  defineMethod({
-    name: 'browser.screencast.reclaimForDesktop',
-    permission: 'workspace',
-    params: ScreencastReclaimForDesktop,
-    // A desktop viewer's Take back, as on the host's own window; ends the phone's streams of the page.
-    handler: async (params, context) => {
-      ownerOnly(context, 'Only a person at a desktop can take a page back from the phone.')
-      const { runtime } = context
-      // Only pages a phone holds; a page it already left needs nothing.
-      for (const [browserPageId, driver] of runtime.getAllBrowserDrivers()) {
-        if (driver.kind === 'mobile' && (params.all || browserPageId === params.browserPageId)) {
-          runtime.reclaimBrowserForDesktop(browserPageId)
-        }
-      }
-      return { reclaimed: true }
     }
   }),
   defineMethod({

@@ -1,7 +1,6 @@
 import type { CommandHandler } from '../dispatch/dispatch'
 import { getOptionalStringFlag } from '../arguments/flags'
 import { printResult } from '../output/command-result-output'
-import { RuntimeClientError } from '../runtime/connection/types'
 import type { RuntimeClient } from '../runtime/client'
 import type { RuntimeStatus } from '../../shared/remote-runtime/session-graph/runtime-session-contracts'
 import { PAIRING_OFFER_CREATOR_RUNTIME_CAPABILITY } from '../../shared/remote-runtime/pairing/pairing-offer-creator-capability'
@@ -29,44 +28,21 @@ export function formatPairingOffer(offer: PairingCreateOfferResult): string {
   if (!offer.available) {
     return `Pairing is unavailable (${offer.reason}). ${offer.guidance}`
   }
-  const lines: string[] = []
-  if (offer.scope === 'mobile') {
-    if (offer.qr) {
-      lines.push(offer.qr.trimEnd(), '')
-    }
-    lines.push('Scan with Orca Mobile (Pair), or paste this link:', offer.pairingUrl)
-  } else {
-    lines.push(
-      'Paste this link in Orca: Settings → Remote Orca Servers → Add Server.',
-      offer.pairingUrl
-    )
-    if (offer.webClientUrl) {
-      lines.push('', 'Or open it in a browser:', offer.webClientUrl)
-    }
-  }
-  if (offer.endpoint) {
-    lines.push('', `The client will connect to ${offer.endpoint}.`)
-  }
+  const lines = [
+    'Paste this link in Orca: Settings → Remote Orca Servers → Add Server.',
+    offer.pairingUrl,
+    '',
+    `The client will connect to ${offer.endpoint}.`
+  ]
   lines.push('Treat the link like a password: it grants access to this Orca.')
   return lines.join('\n')
 }
 
 export const PAIR_HANDLERS: Record<string, CommandHandler> = {
   pair: async ({ client, flags, json }) => {
-    const mobile = flags.get('mobile') === true
-    if (flags.get('relay') === true && !mobile) {
-      throw new RuntimeClientError('invalid_argument', '--relay applies only with --mobile')
-    }
-    if (flags.get('grant-desktop-control') === true && mobile) {
-      throw new RuntimeClientError(
-        'invalid_argument',
-        '--grant-desktop-control applies only to an access link, not --mobile'
-      )
-    }
     const params: PairingCreateOfferParams = {
-      scope: mobile ? 'mobile' : 'runtime',
+      scope: 'runtime',
       address: getOptionalStringFlag(flags, 'address'),
-      relay: flags.get('relay') === true,
       grantDesktopControl: flags.get('grant-desktop-control') === true,
       rotate: flags.get('rotate') === true,
       ...(await callerTerminal(client))

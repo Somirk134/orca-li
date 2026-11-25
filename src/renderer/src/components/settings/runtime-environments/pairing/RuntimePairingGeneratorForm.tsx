@@ -250,7 +250,7 @@ export function RuntimePairingGeneratorForm({
                   )
                 }}
               />
-              {/* Refresh shared Mobile interfaces because VPN/tailnet addresses can appear after opening Settings. */}
+              {/* Refresh network interfaces because VPN/tailnet addresses can appear after opening Settings. */}
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Button

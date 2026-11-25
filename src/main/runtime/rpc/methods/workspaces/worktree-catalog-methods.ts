@@ -3,7 +3,6 @@ import { readCallerStoreInstallationId } from '../../../hosts/platform-probe/hos
 import { getCanonicalUserDataPath } from '../../../../persistence/loading-store/user-data-path'
 import { resolveWorktreeCatalogSnapshot } from '../../workspace-client-views/worktree-catalog-snapshot'
 import { coarsenWorktreePsActivity } from '../../workspace-client-views/worktree-ps-coarse-activity'
-import { markWorktreePsOtherClientRows } from '../../workspace-client-views/worktree-ps-other-client-marks'
 import { supportsWorktreeVisibilitySourceDefaults } from '../../workspace-client-views/worktree-visibility-client-capability'
 import {
   projectWorktreeListRemovals,
@@ -23,20 +22,17 @@ export const WORKTREE_CATALOG_METHODS = [
     params: WorktreePsParams,
     handler: async (params, context) => {
       const pendingAtScan = snapshotPendingWorktreeRemovals()
-      const result = markWorktreePsOtherClientRows(
-        projectWorktreePsRemovals(
-          await context.runtime.getWorktreePs(
-            params.limit,
-            supportsWorktreeVisibilitySourceDefaults(
-              context,
-              params.supportsWorktreeVisibilitySourceDefaults
-            ),
-            params.includeAgentWait === true
+      const result = projectWorktreePsRemovals(
+        await context.runtime.getWorktreePs(
+          params.limit,
+          supportsWorktreeVisibilitySourceDefaults(
+            context,
+            params.supportsWorktreeVisibilitySourceDefaults
           ),
-          context,
-          pendingAtScan
+          params.includeAgentWait === true
         ),
-        context
+        context,
+        pendingAtScan
       )
       // Why: legacy callers keep exact activity; only snapshot pollers are coarsened.
       if (params.afterSnapshotId === undefined && params.acceptRowDelta !== true) {

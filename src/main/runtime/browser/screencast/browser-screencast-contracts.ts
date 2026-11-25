@@ -36,8 +36,6 @@ export type BrowserScreencastParams = {
   contextMenus?: 1
   // The viewer draws where an agent points and presses on the page: `agentCursor` events.
   agentCursor?: 1
-  // The viewer locks its input while a phone drives the page: `driver` events.
-  driverEvents?: 1
   // The viewer hears the page's downloads start and end: `downloadRequested`, `downloadFinished`.
   downloads?: 1
   // With `downloads`: each finished download this host saved carries a `copyId` only this device can stream.

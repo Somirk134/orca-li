@@ -110,7 +110,7 @@ export type UseTerminalPaneLifecycleDeps = {
   /** Settles the captured one-shot startup only after a pane owns a concrete PTY. */
   onStartupBound?: () => void
   /** Re-renders mobile lock overlays for fit/driver state that arrived before a pane bound its PTY. */
-  refreshMobileOverlays?: () => void
+  refreshTerminalViewport?: () => void
   setTabPaneExpanded: (tabId: string, expanded: boolean) => void
   setTabCanExpandPane: (tabId: string, canExpand: boolean) => void
   setExpandedPane: (paneId: number | null) => void
