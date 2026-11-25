@@ -4,7 +4,6 @@ import {
   runtimeTargetEnvironmentId,
   runtimeTargetForOwnerEnvironment
 } from '@/runtime/rpc/targets/runtime-client-target'
-import { onWorkspaceCleanupRunFinished } from '@/components/workspace-cleanup/events/workspace-cleanup-run-finished-window-event'
 import {
   getWindowParkVisible,
   subscribeWindowParkVisibility
@@ -29,28 +28,15 @@ export function useCodexHistoryDiskUsage(
     getWindowParkVisible,
     getWindowParkVisible
   )
-  // `revision` counts cleanup runs that may have freed history; each is read at most once.
-  const [revision, setRevision] = useState(0)
   const [state, setState] = useState<{
     ownerKey: string
-    revision: number
     usage: CodexHistoryDiskUsage | null
   } | null>(null)
-  const readRevision = state?.ownerKey === ownerKey ? state.revision : null
-
-  useEffect(
-    () =>
-      onWorkspaceCleanupRunFinished((detail) => {
-        if ((detail.environmentId ?? 'local') === ownerKey) {
-          setRevision((value) => value + 1)
-        }
-      }),
-    [ownerKey]
-  )
+  const hasRead = state?.ownerKey === ownerKey
 
   useEffect(() => {
-    // A hidden window or row waits; it reads once when shown if a run finished meanwhile.
-    if (!shown || !windowVisible || readRevision === revision) {
+    // A hidden window or row waits until it becomes visible.
+    if (!shown || !windowVisible || hasRead) {
       return
     }
     const target = runtimeTargetForOwnerEnvironment(environmentId)
@@ -67,14 +53,14 @@ export function useCodexHistoryDiskUsage(
       (usage) => {
         settled = true
         if (current) {
-          setState({ ownerKey, revision, usage })
+          setState({ ownerKey, usage })
         }
       },
       // An older host lacks the method; a failed walk shows no line.
       () => {
         settled = true
         if (current) {
-          setState({ ownerKey, revision, usage: null })
+          setState({ ownerKey, usage: null })
         }
       }
     )
@@ -87,7 +73,7 @@ export function useCodexHistoryDiskUsage(
         }).catch(() => undefined)
       }
     }
-  }, [environmentId, ownerKey, revision, readRevision, shown, windowVisible])
+  }, [environmentId, ownerKey, hasRead, shown, windowVisible])
 
   return state?.ownerKey === ownerKey ? state.usage : null
 }

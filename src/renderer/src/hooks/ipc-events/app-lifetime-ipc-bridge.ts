@@ -7,7 +7,6 @@ import { emitPeerMailReturnedWindowEvent } from '@/lib/peer-mail-returned-window
 import { emitMcpServersChangedWindowEvent } from '@/lib/mcp-servers-changed-window-event'
 import { getTabIdsAwaitingHostHydrationRemount } from '@/components/terminal-pane/mounting/parked-terminal-host-hydration'
 import { emitAutomationsChangedWindowEvent } from '@/components/automations/events/automations-changed-window-event'
-import { emitWorkspaceCleanupRunFinishedWindowEvent } from '@/components/workspace-cleanup/events/workspace-cleanup-run-finished-window-event'
 import { createBackgroundSleepingAgentWakeDispatcher } from '@/lib/agent-session/resume/wake-sleeping-agents-in-background'
 import { remoteRuntimeTerminalColorPush } from '@/runtime/hosted-terminals/streams/remote-runtime-terminal-color-push'
 import { resetAgentHookCompletionNotificationCoordinators } from '../../components/terminal-pane/agent-completion/hook-lane/agent-hook-completion-notifications'
@@ -88,11 +87,6 @@ export function installAppLifetimeIpcEvents(): () => void {
   if (stopMcpServerChanges) {
     unsubs.push(stopMcpServerChanges)
   }
-  unsubs.push(
-    window.api.workspaceCleanup.onRunFinished((run) =>
-      emitWorkspaceCleanupRunFinishedWindowEvent({ environmentId: null, run })
-    )
-  )
 
   const worktreeRuntime = createWorktreeEventRuntime(unsubs, isRuntimeEnvironmentActive)
   const statusApi = window.api.runtimeEnvironments

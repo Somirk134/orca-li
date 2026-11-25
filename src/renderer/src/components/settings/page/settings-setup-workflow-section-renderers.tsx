@@ -13,8 +13,7 @@ import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import type { SettingsRenderContext } from './settings-render-context'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
-import { WorkspaceCleanupSettingsPane } from '../workspace-cleanup/WorkspaceCleanupSettingsPane'
-import { runtimeTargetEnvironmentId } from '@/runtime/rpc/targets/runtime-client-target'
+import { WorkspaceCleanupManualSection } from '../workspace-cleanup/workspace-cleanup-manual-section'
 
 export function renderOrcaAccountSettingsSection(
   context: SettingsRenderContext,
@@ -227,7 +226,6 @@ export function renderWorkspaceCleanupSettingsSection(
   t: Translate = translate
 ): React.JSX.Element | null {
   const { model, navigation, view } = context
-  // A paired browser's settings are its own; the cleanup rules live on the host it pairs with.
   return model.showDesktopOnlySettings ? (
     <SettingsSection
       id="workspace-cleanup"
@@ -238,15 +236,7 @@ export function renderWorkspaceCleanupSettingsSection(
       )}
       searchEntries={navigation.getSectionSearchEntries('workspace-cleanup')}
     >
-      {view.isSectionMounted('workspace-cleanup') ? (
-        <WorkspaceCleanupSettingsPane
-          // A change waiting on its preview belongs to the host it was made for.
-          key={runtimeTargetEnvironmentId(model.settingsHostScope.target) ?? 'local'}
-          hostScope={model.settingsHostScope}
-          settings={model.settings}
-          updateSettings={model.updateSettingsOrThrow}
-        />
-      ) : null}
+      {view.isSectionMounted('workspace-cleanup') ? <WorkspaceCleanupManualSection /> : null}
     </SettingsSection>
   ) : null
 }

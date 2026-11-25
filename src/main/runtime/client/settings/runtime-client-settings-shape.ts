@@ -3,7 +3,6 @@
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
 import type { HostOwnedSettings } from '../../../../shared/settings/host-owned-settings'
 import type { ExecutionHostId } from '../../../../shared/execution-host/execution-host'
-import type { WorkspaceCleanupRules } from '../../../../shared/workspace-cleanup/workspace-cleanup-policy'
 import type { SourceControlAiActionDefaults } from '../../../../shared/source-control/ai/recipes/source-control-ai-actions'
 import type { HostNotificationSettings } from '../../../../shared/notifications/notification-settings-types'
 import type { NativeChatDefaultSettings } from '../../../../shared/agent-launch/choices/structured-native-chat-launch-route'
@@ -49,8 +48,6 @@ export type RuntimeClientSettings = Pick<
   | 'newTabMenuLayout'
   | 'floatingTerminalNewTabMenuLayout'
 > & {
-  /** Always set; older hosts omit it, so clients must not write it to them (settings.update is strict). */
-  workspaceCleanupPolicy: WorkspaceCleanupRules
   hostSettingOverrides: RuntimeHostDisplayLabelOverrides
   sourceControlAi: RuntimeClientSourceControlAi
   /** This host's Chat or CLI choice for new agents; null on a headless host nobody set one on. Absent on older hosts. */
@@ -103,7 +100,6 @@ export type RuntimeClientSettingsUpdate = Pick<
   | 'nativeChatQueueFollowUps'
   | 'nativeChatCiResultLines'
   | 'nativeChatAutoName'
-  | 'workspaceCleanupPolicy'
   | 'prAutoRefresh'
   | 'newTabMenuLayout'
   | 'floatingTerminalNewTabMenuLayout'

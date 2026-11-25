@@ -9,7 +9,7 @@ import {
 import { defineMethod } from '../../core'
 import { resolvePairedCallerHostId } from '../pairing/paired-caller-host-id'
 
-// Not on the mobile allowlist or in the CLI until archive ships (WORKSPACE_ARCHIVE_SUPPORTED).
+// Not in the CLI until archive ships.
 export const WORKTREE_ARCHIVE_METHODS = [
   defineMethod({
     name: 'worktree.archive',

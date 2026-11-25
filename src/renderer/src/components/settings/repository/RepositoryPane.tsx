@@ -43,7 +43,6 @@ import { RepositoryWindowsRuntimeSection } from './runtime/RepositoryWindowsRunt
 import { matchesRepositoryIdentitySearch } from './identity/repository-identity-search'
 import { RepositoryWorktreeDefaultsSection } from './worktrees/RepositoryWorktreeDefaultsSection'
 import { RepositoryJiraProjectSection } from './RepositoryJiraProjectSection'
-import { RepositoryWorkspaceCleanupSection } from './workspace-cleanup/RepositoryWorkspaceCleanupSection'
 import { getProjectRuntimeSessionSummary } from './runtime/repository-runtime-session-summary'
 import { getRepoOwnerWorktreeVisibilityDefaults } from '../../../store/slices/worktrees/listing/worktree-visibility-defaults-by-host'
 import {
@@ -361,12 +360,6 @@ export function RepositoryPane({
         ) : null}
       </SettingsGroup>
     ) : null,
-    <RepositoryWorkspaceCleanupSection
-      key={`workspace-cleanup:${selectedHostId}:${repo.id}`}
-      repo={repo}
-      updateRepo={updateSelectedRepo}
-      forceVisible={forceFullPaneForRepoMatch}
-    />,
     hooksSection,
     forceFullPaneForRepoMatch ||
     matchesSettingsSearch(searchQuery, [getRepositoryFormatterSearchEntry(t)]) ? (

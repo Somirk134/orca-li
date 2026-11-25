@@ -10,7 +10,6 @@ import {
 } from '../../worktree/visibility/visibility-sources'
 import { OptionalFiniteNumber, OptionalString } from '../rpc-param-primitives'
 import { editorFormatterSchema } from '../../editor/formatting/editor-formatter'
-import { RepoWorkspaceCleanupPolicyParam } from '../workspace-cleanup/workspace-cleanup-policy-params'
 
 export const RepoSourceControlAiOverrides = z
   .unknown()
@@ -95,8 +94,7 @@ export function createRepoUpdateSchema<T extends Readonly<Record<string, z.ZodTy
       projectGroupId: OptionalString.nullable().optional(),
       browserProfileId: OptionalString.nullable().optional(),
       projectGroupOrder: OptionalFiniteNumber.nullable().optional(),
-      sourceControlAi: RepoSourceControlAiOverrides,
-      workspaceCleanupPolicy: RepoWorkspaceCleanupPolicyParam.optional()
+      sourceControlAi: RepoSourceControlAiOverrides
     })
   })
 }

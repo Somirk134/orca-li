@@ -23,7 +23,6 @@ import { cancelHistoryGc } from '../pty/history/terminal-history-gc'
 
 import { getCanonicalUserDataPath } from '../persistence/loading-store/user-data-path'
 import { flushUnsavedCloudSessions } from '../orca-profiles/cloud-session/profile-cloud-session-owner'
-import { getWorkspaceCleanupRunner } from '../workspaces/cleanup/workspace-cleanup-runner-registry'
 import { shutdownWatchersOnce } from '../startup/quit/filesystem-watcher-quit-shutdown'
 
 // Config deletion is best effort, not durable state.
@@ -70,9 +69,6 @@ function stopSessions(
   core.automations?.stop()
   core.stopTeamPolicyRefresh?.()
   core.stopTeamPolicyRefresh = null
-  if (core.runtime) {
-    getWorkspaceCleanupRunner(core.runtime)?.stop()
-  }
   const codexBackfillRecoveryShutdown = stopCodexStateDbBackfillRecoveries()
   stopCodexAccountHistoryWork()
   // Stamp resume reasons before stopping sessions; an update restart was not a user quit.

@@ -805,11 +805,8 @@ import {
 import { UpdaterCheckParams } from './updater/updater-params'
 import {
   WorkspaceCleanupCodexHistoryDiskUsageParams,
-  WorkspaceCleanupPreviewParams,
-  WorkspaceCleanupReleaseCodexHistoryDiskUsageParams,
-  WorkspaceCleanupReportUnsavedEditorsParams,
-  WorkspaceCleanupRunNowParams
-} from './workspace-cleanup/workspace-cleanup-runner-params'
+  WorkspaceCleanupReleaseCodexHistoryDiskUsageParams
+} from './workspace-cleanup/codex-history-disk-usage-params'
 import { WorkspaceCleanupScanParams } from './workspace-cleanup/workspace-cleanup-scan-params'
 import { LayoutReopenHeldPanesParams } from './workspace-layout/workspace-layout-held-panes-params'
 import {
@@ -1789,12 +1786,8 @@ export const RPC_PARAMS_BY_METHOD = {
   'updater.install': null,
   'usage.call': UsageCallParams,
   'workspaceCleanup.codexHistoryDiskUsage': WorkspaceCleanupCodexHistoryDiskUsageParams,
-  'workspaceCleanup.preview': WorkspaceCleanupPreviewParams,
   'workspaceCleanup.releaseCodexHistoryDiskUsage':
     WorkspaceCleanupReleaseCodexHistoryDiskUsageParams,
-  'workspaceCleanup.report': null,
-  'workspaceCleanup.reportUnsavedEditors': WorkspaceCleanupReportUnsavedEditorsParams,
-  'workspaceCleanup.runNow': WorkspaceCleanupRunNowParams,
   'workspaceCleanup.scan': WorkspaceCleanupScanParams,
   'workspacePorts.kill': WorkspacePortKillParams,
   'workspacePorts.killHost': WorkspacePortKillHostParams,

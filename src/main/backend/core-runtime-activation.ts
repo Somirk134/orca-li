@@ -329,7 +329,7 @@ export async function activateBackendRuntime(
     rpc,
     agentStates: () => agentHookServer.getStatusSnapshot(),
     hasStagedMigration: () => profileStore.hasStagedOrcadMigrationCatalog(),
-    automationsBusy: () => orcadSchedulersKeepHostBusy(runtime, profileStore),
+    automationsBusy: () => orcadSchedulersKeepHostBusy(profileStore),
     registerCleanup
   })
   return { readiness }

@@ -199,7 +199,6 @@ export function createRepoUpdateActions(
                 ghAccount,
                 externalWorktreeVisibility,
                 agentWorktreeVisibility,
-                workspaceCleanupPolicy,
                 browserProfileId,
                 ...updatesWithoutClearSentinels
               } = sanitizedUpdates
@@ -245,12 +244,6 @@ export function createRepoUpdateActions(
                 mergedRepo = repoWithoutGhAccount
               } else if (ghAccount !== undefined) {
                 mergedRepo = { ...mergedRepo, ghAccount }
-              }
-              if (workspaceCleanupPolicy === null) {
-                const { workspaceCleanupPolicy: _policy, ...repoWithoutCleanupPolicy } = mergedRepo
-                mergedRepo = repoWithoutCleanupPolicy
-              } else if (workspaceCleanupPolicy !== undefined) {
-                mergedRepo = { ...mergedRepo, workspaceCleanupPolicy }
               }
               if (browserProfileId === null) {
                 const { browserProfileId: _browserProfileId, ...repoWithoutBrowserProfile } =

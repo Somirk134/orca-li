@@ -13,7 +13,6 @@ import type { WorktreeSortOrderUpdate } from '../../worktree/metadata/sort-order
 import type { WorkspaceMetadataSet } from '../../worktree/metadata/workspace-metadata-set'
 import type { SidebarInputsChangedEvent } from '../../sidebar-list/feed/sidebar-inputs-feed-contract'
 import type { BrowserClientHostRequestEvent } from '../../browser/client-hosting/browser-client-host-request-protocol'
-import type { WorkspaceCleanupRunFinishedEvent } from '../../workspace-cleanup/workspace-cleanup-run'
 
 export type RuntimeClientEvent =
   | {
@@ -75,7 +74,6 @@ export type RuntimeClientEvent =
   /** This host's MCP server list changed; clients showing it re-read. Old clients drop it. */
   | { type: 'mcpServersChanged' }
   // Old clients drop the unknown type; the report RPC has the same run.
-  | WorkspaceCleanupRunFinishedEvent
   | {
       type: 'linearLinkedIssueUpdated'
       worktreeId: string

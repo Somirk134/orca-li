@@ -7,7 +7,7 @@ import { SettingsGroup } from '../section-layout/SettingsGroup'
 import { SearchableSetting } from '../section-layout/SearchableSetting'
 import { getWorkspaceCleanupSettingsSearchParts } from './workspace-cleanup-settings-search'
 
-/** Deleting workspaces by hand, whether or not any rule is on. */
+/** Review and explicitly select workspaces to delete. */
 export function WorkspaceCleanupManualSection(): React.JSX.Element {
   const t = useTranslate()
   const openModal = useAppStore((state) => state.openModal)
