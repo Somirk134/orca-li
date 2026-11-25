@@ -154,7 +154,6 @@ export const UI_STATE_GLOBAL_FIELDS = [
   'usagePercentageDisplayChangeNoticeDismissed',
   'statusBarCompactChangeNoticeDismissed',
   'usageEmptyStateDismissed',
-  'pluginsAlphaNoticeDismissed',
   'codexTerminalServerIsolationNoticeSeen',
   'codexSharedSettingsNoticeSeen',
   'worktreeCardsUpdateNoticeSeen',
@@ -226,7 +225,6 @@ export const SETTINGS_KEYS_NAMING_A_PATH = {
   workspaceDir: 'Desktop default for new workspaces; the host has its own.',
   floatingTerminalCwd: 'The floating terminal stays a desktop terminal; D4 rewrites a UNC cwd.',
   floatingTerminalTrustedCwds: 'Same as floatingTerminalCwd.',
-  devPluginPaths: 'Desktop plugin paths.',
   agentStateRulesPath: 'Desktop file.',
   codexSessionSourceHome:
     "Per-distro Codex history home; the host's own history scan needs it (Track E), the mover does not."

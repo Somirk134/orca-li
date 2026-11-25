@@ -40,7 +40,6 @@ import {
   deleteFolderWorkspaceRow,
   type FolderWorkspaceDeleteOptions
 } from './folder-workspace-deletion'
-import { createFolderWorkspaceWithPluginHooks } from '../../plugins/hooks/workspace-create-plugin-hook'
 import {
   assertWslMoveRepoWritable,
   isLocalWslMoveRow,
@@ -197,12 +196,10 @@ export class RuntimeProjectGroupController {
       throw new FolderWorkspaceCreateRefusedError(pathRefusal)
     }
     const { terminalImageViewerSupported: _viewer, ...createInput } = input
-    const workspace = await createFolderWorkspaceWithPluginHooks(createInput, (request) =>
-      createFolder({
-        ...request,
-        creatorProvenance: request.creatorProvenance ?? { kind: 'host' }
-      })
-    )
+    const workspace = createFolder({
+      ...createInput,
+      creatorProvenance: createInput.creatorProvenance ?? { kind: 'host' }
+    })
     input.onWorkspaceCreated?.(`folder:${workspace.id}`)
     this.deps.notifyReposChanged()
     try {

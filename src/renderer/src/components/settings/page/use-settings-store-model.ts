@@ -6,7 +6,6 @@ import type { ProjectHostSetup } from '../../../../../shared/project/project-typ
 import { DEFAULT_APP_FONT_FAMILY } from '../../../../../shared/app-lifecycle/appearance/app-font-family'
 import { useAppStore } from '../../../store/index'
 import { useProjectHostSetupProjection } from '@/store/projects/use-project-host-setup-projection'
-import { usePluginFontFamilies } from '@/store/plugins/appearance/plugin-fonts'
 import { useSystemPrefersDark } from '@/hooks/theme/use-system-prefers-dark'
 import { isMacUserAgent, isWindowsUserAgent } from '@/app-shell/platform/user-agent-platform'
 import { useConfirmationDialog } from '@/components/dismiss/confirmation/confirmation-dialog-context'
@@ -26,8 +25,7 @@ import { useLinearProviderConnected } from '@/lib/work-items/linear/useLinearPro
 import { useSkillFreshness } from '@/hooks/skills/freshness/useSkillFreshness'
 import {
   getFallbackTerminalFonts,
-  mergeFontSuggestions,
-  withPluginFontSuggestions
+  mergeFontSuggestions
 } from '../appearance/fonts/font-suggestions'
 import { useTerminalConfigImport } from '../terminal/configuration/useTerminalConfigImport'
 import { useWarpThemeImport } from '../terminal/themes/useWarpThemeImport'
@@ -144,12 +142,7 @@ export function useSettingsStoreModel() {
   const [installedFontSuggestions, setInstalledFontSuggestions] = useState<string[]>(
     mergeFontSuggestions([], getFallbackTerminalFonts())
   )
-  const pluginFontFamilies = usePluginFontFamilies()
-  // Why after the default: plugin fonts are few and would otherwise sink into the installed list.
-  const fontSuggestions = useMemo(
-    () => withPluginFontSuggestions(installedFontSuggestions, pluginFontFamilies),
-    [installedFontSuggestions, pluginFontFamilies]
-  )
+  const fontSuggestions = installedFontSuggestions
   const terminalFontSuggestions = useMemo(
     () => fontSuggestions.filter((font) => font !== DEFAULT_APP_FONT_FAMILY),
     [fontSuggestions]

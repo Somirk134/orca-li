@@ -1,13 +1,13 @@
-import type { CustomEditorBinaryDocument } from '../../plugin-editors/plugin-custom-editor-host-types'
+import type { EditorBytesDocument } from './editor-bytes-document'
 
 /**
- * A binary custom editor's bytes last read or saved, and the unsaved edit. Kept apart from the
+ * A binary document's bytes last read or saved, and the unsaved edit. Kept apart from the
  * text drafts so a text save can never write bytes as text; not kept across restarts.
  */
 export type BytesDocument = {
-  saved: CustomEditorBinaryDocument
+  saved: EditorBytesDocument
   savedSha256: string
-  draft: CustomEditorBinaryDocument | null
+  draft: EditorBytesDocument | null
 }
 
 // Why a shared box: tabs of one file share one dirty flag, so they must share one draft too.

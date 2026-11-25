@@ -1,4 +1,3 @@
-// @protected-copy
 import { useId, type JSX } from 'react'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import type { Worktree } from '../../../../../../shared/worktree/types'

@@ -6,7 +6,6 @@ import { disposeDesktopBrowserBridge } from '../../ipc/browser/desktop-browser-b
 import { browserManager } from '../../browser/guest-lifecycle/manager/browser-manager'
 import { settleTeardownWithinDeadline, type NamedQuitTeardown } from './quit-teardown-deadline'
 import { quitTeardownStartGate } from './quit-teardown-start-gate'
-import { abortPluginGitForShutdown } from '../../plugins/installation/plugin-git-repository'
 import { destroySystemTray } from '../../tray/system-tray'
 import { shutdownObservability } from '../../observability/index'
 import { applyTeamPolicyBeforeQuit, isQuittingForUpdate } from '../../updater/updater-service'
@@ -100,8 +99,6 @@ function installWillQuitHandler(): void {
     if (!quitTeardownStartGate.tryStart(event)) {
       return
     }
-    // Not awaited: signals catalog git to stop without delaying quit; the startup sweep catches leftovers.
-    abortPluginGitForShutdown()
     const updateQuitInProgress = isQuittingForUpdate()
     const coreTeardowns = beginDesktopCoreShutdown(
       state.core,

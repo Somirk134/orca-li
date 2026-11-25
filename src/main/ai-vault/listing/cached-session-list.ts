@@ -39,7 +39,7 @@ import {
 
 // Desktop and runtime RPC share this cache to avoid duplicate scans when mobile and desktop open together.
 const AI_VAULT_CACHE_TTL_MS = 60_000
-// Why several: readers with other scopes (a plugin, the mobile app) must not evict the panel's list.
+// Readers with other scopes must not evict the panel's list.
 const AI_VAULT_CACHE_MAX_ENTRIES = 4
 
 export class AiVaultLocalScanError extends Error {

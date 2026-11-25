@@ -1,4 +1,3 @@
-// @protected-copy: drawn inside the security-surface setup dialog
 import React from 'react'
 import { useTranslate } from '@/i18n/use-translate'
 import { refreshBotLinear } from '@/lib/bot-linear-state'

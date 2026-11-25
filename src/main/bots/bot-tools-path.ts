@@ -3,6 +3,7 @@
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { z } from 'zod'
+import { isAppPluginMcpServer } from '../mcp-servers/retired-app-plugin-mcp-servers'
 
 export const botToolsPath = (folder: string): string => join(folder, '.orca', 'bot-tools.json')
 
@@ -21,6 +22,9 @@ export async function botToolUrlOf(folder: string, credentialId: string): Promis
   }
   const parsed = ToolsFile.safeParse(file)
   for (const server of parsed.success ? parsed.data.servers : []) {
+    if (isAppPluginMcpServer(server)) {
+      continue
+    }
     const tool = NamedTool.safeParse(server)
     if (tool.success && tool.data.credential === credentialId) {
       return tool.data.url

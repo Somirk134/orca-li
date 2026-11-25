@@ -5,7 +5,6 @@ import type { TabBarProps } from './tab-bar-props'
 import type { TabBarItem } from './model/tab-bar-item-model'
 import { useTabBarRuntimeModel } from './model/use-tab-bar-runtime-model'
 import { useTabBarCreateMenuController } from './create-menu/use-tab-bar-create-menu-controller'
-import { usePluginNewFileMenuOptions } from './create-menu/use-plugin-new-file-menu-options'
 import { useTabBarItemProjection } from './model/use-tab-bar-item-projection'
 import { renderTabBarSurface } from './strip/tab-bar-surface'
 import { useTabBarItemActions } from './model/use-tab-bar-item-actions'
@@ -51,7 +50,7 @@ function TabBarInner(props: TabBarProps): React.JSX.Element {
   } = props
   const runtime = useTabBarRuntimeModel({ worktreeId, groupId })
   const botGroup = useBotGroupForWorkspace(worktreeId)
-  const baseCreateMenu = useTabBarCreateMenuController({
+  const createMenu = useTabBarCreateMenuController({
     worktreeId,
     resolvedGroupId: runtime.resolvedGroupId,
     showAgentLaunchItems: props.showAgentLaunchItems,
@@ -69,16 +68,6 @@ function TabBarInner(props: TabBarProps): React.JSX.Element {
     onNewFileTab,
     onOpenFileTab
   })
-  const pluginCreateMenu = usePluginNewFileMenuOptions(
-    baseCreateMenu.createMenuOptions,
-    baseCreateMenu.handleSelectCreateMenuOption,
-    runtime.resolvedGroupId
-  )
-  const createMenu = {
-    ...baseCreateMenu,
-    createMenuOptions: pluginCreateMenu.menuOptions,
-    handleSelectCreateMenuOption: pluginCreateMenu.onSelectMenuOption
-  }
   const projectedItems = useTabBarItemProjection({
     props,
     resolvedGroupId: runtime.resolvedGroupId,

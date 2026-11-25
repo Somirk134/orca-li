@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type React from 'react'
 import { Trash2 } from 'lucide-react'
-import { ThemeColorSwatch } from '../../../plugins/page/PluginThemeSwatch'
+import { ThemeColorSwatch } from '../../appearance/themes/ThemeColorSwatch'
 import { SettingsRow } from '../../form-controls/SettingsFormControls'
 import { SettingsSearchableSelect } from '../../form-controls/SettingsSearchableSelect'
 import { useTranslate } from '@/i18n/use-translate'
@@ -51,10 +51,6 @@ export function ThemePicker({
     {
       key: 'imported',
       heading: importedLabel
-    },
-    {
-      key: 'plugin',
-      heading: t('auto.components.settings.SettingsFormControls.plugin_themes', 'Plugins')
     }
   ].map((group) => ({
     ...group,

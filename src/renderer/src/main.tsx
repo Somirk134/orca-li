@@ -11,9 +11,9 @@ import { installRendererCrashDiagnostics } from './diagnostics/crash-reporting/c
 import { recordRendererCrashBreadcrumb } from './diagnostics/crash-reporting/crash-breadcrumb-recorder'
 import { installAutomationHostDiagnostic } from './components/automations/hosts/automation-host-diagnostics'
 import {
-  applyCachedPluginAppTheme,
+  applyCachedAppTheme,
   applyDocumentTheme,
-  readCachedPluginAppTheme
+  readCachedAppTheme
 } from './app-shell/appearance/document-theme'
 import { installTypingLatencyDiagnostic } from './diagnostics/typing-latency/diagnostic'
 import { installFocusedHostGestureWake } from './runtime/rpc/calls/focused-host-gesture-wake'
@@ -62,10 +62,10 @@ if (
 }
 
 applyWindowMaterialToDocument()
-const cachedPluginTheme = readCachedPluginAppTheme()
-applyDocumentTheme(cachedPluginTheme?.base ?? 'system', { disableTransitions: false })
-if (cachedPluginTheme) {
-  applyCachedPluginAppTheme(cachedPluginTheme)
+const cachedAppTheme = readCachedAppTheme()
+applyDocumentTheme(cachedAppTheme?.base ?? 'system', { disableTransitions: false })
+if (cachedAppTheme) {
+  applyCachedAppTheme(cachedAppTheme)
 }
 registerBrowserClientPageGuestMessageHandler(handleGuestWindowCloseMessage)
 const browserClientPageRenderer = installBrowserClientPageRenderer()

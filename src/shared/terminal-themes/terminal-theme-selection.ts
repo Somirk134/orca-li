@@ -1,6 +1,5 @@
 import type { ITheme } from '@xterm/xterm'
 import type { GlobalSettings } from '../settings/global-settings-types'
-import { isPluginContentSwitchedOff } from '../plugins/plugin-system-settings'
 import {
   hasTerminalColorOverrides,
   TERMINAL_COLOR_OVERRIDES_SETTING,
@@ -10,9 +9,7 @@ import {
   type TerminalThemeSlot
 } from './terminal-color-overrides'
 import {
-  hasUsableTerminalThemeColors,
   makeCustomTerminalThemeSelection,
-  normalizeTerminalColorOverrides,
   normalizeTerminalCustomThemes,
   parseCustomTerminalThemeSelection,
   terminalCustomThemeToXtermTheme
@@ -47,25 +44,13 @@ export function selectTerminalTheme(
   return { mode, useLightVariant, themeName }
 }
 
-/** Settings a terminal theme lookup reads; plugin switches decide whether a plugin palette paints. */
-export type TerminalThemeLookupSettings = Pick<
-  GlobalSettings,
-  'terminalCustomThemes' | 'terminalPluginPalettes'
-> &
-  Partial<Pick<GlobalSettings, 'pluginSystemEnabled' | 'disabledPlugins'>>
+export type TerminalThemeLookupSettings = Pick<GlobalSettings, 'terminalCustomThemes'>
 
-/** A selection names a plugin, user-imported or built-in theme; one lookup for all three. */
+/** Resolves a user-imported or built-in terminal theme. */
 export function lookupTerminalTheme(
   settings: TerminalThemeLookupSettings | undefined,
   selection: string
 ): TerminalThemeMap[string] | null {
-  if (selection.startsWith('plugin:')) {
-    // Why: like app and icon themes, a switched-off plugin's palette falls back to the default
-    // but stays saved, so turning the plugin back on restores it.
-    return isPluginContentSwitchedOff(settings, selection)
-      ? null
-      : pluginPalette(settings?.terminalPluginPalettes, selection)
-  }
   const customId = parseCustomTerminalThemeSelection(selection)
   const custom =
     customId && settings
@@ -76,24 +61,6 @@ export function lookupTerminalTheme(
   return custom
     ? terminalCustomThemeToXtermTheme(custom)
     : (TERMINAL_THEME_CATALOG[selection] ?? null)
-}
-
-// Why re-validate: settings are persisted and synced, so a snapshot is untrusted input here.
-function pluginPalette(palettes: unknown, selection: string): TerminalThemeMap[string] | null {
-  if (!Array.isArray(palettes)) {
-    return null
-  }
-  const entry: unknown = palettes.find(
-    (candidate: unknown) =>
-      typeof candidate === 'object' &&
-      candidate !== null &&
-      'id' in candidate &&
-      candidate.id === selection
-  )
-  const colors = normalizeTerminalColorOverrides(
-    typeof entry === 'object' && entry !== null && 'colors' in entry ? entry.colors : undefined
-  )
-  return hasUsableTerminalThemeColors(colors) ? colors : null
 }
 
 export type TerminalPaletteSettings = TerminalThemeSelectionSettings &

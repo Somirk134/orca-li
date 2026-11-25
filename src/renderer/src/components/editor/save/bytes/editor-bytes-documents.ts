@@ -4,7 +4,7 @@ import type { OpenFile } from '@/store/slices/editor/types/open-file'
 import { editorTabFileAccess } from '@/lib/files/access/local-file-access'
 import type { RuntimeFileOperationArgs } from '@/runtime/files/runtime-file-client-types'
 import { writeRuntimeFileBytes } from '@/runtime/files/mutations/runtime-file-bytes-write'
-import type { CustomEditorBinaryDocument } from '../../plugin-editors/plugin-custom-editor-host-types'
+import type { EditorBytesDocument } from './editor-bytes-document'
 import type { EditorSaveResult, EditorSaveTrigger } from '../queue/editor-save-disk-precondition'
 import {
   clearSelfWrite,
@@ -106,7 +106,7 @@ function recordEditingView(fileId: string): symbol | undefined {
 }
 
 /** The document the editor shows: the unsaved edit, else the bytes on disk. */
-export function editorBytesDocument(fileId: string): CustomEditorBinaryDocument | null {
+export function editorBytesDocument(fileId: string): EditorBytesDocument | null {
   const document = recordBytesBox(fileId)?.current
   return document ? (document.draft ?? document.saved) : null
 }
@@ -114,7 +114,7 @@ export function editorBytesDocument(fileId: string): CustomEditorBinaryDocument 
 /** The bytes just read from disk; a pending edit survives so a reload never drops it. */
 export function loadEditorBytes(
   fileId: string,
-  saved: CustomEditorBinaryDocument,
+  saved: EditorBytesDocument,
   savedSha256: string,
   /** `editorBytesEdits` when the read started. */
   editsAtRead: number | undefined
@@ -147,7 +147,7 @@ export function loadEditorBytes(
   }
 }
 
-export function setEditorBytesDraft(fileId: string, draft: CustomEditorBinaryDocument): void {
+export function setEditorBytesDraft(fileId: string, draft: EditorBytesDocument): void {
   const box = recordBytesBox(fileId)
   if (!box) {
     return

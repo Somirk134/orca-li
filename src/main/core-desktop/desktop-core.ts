@@ -11,13 +11,6 @@ import type { RateLimitService } from '../rate-limits/service/rate-limit-service
 import type { OrcaRuntimeRpcServer } from '../runtime/rpc/server/runtime-rpc'
 import type { StarNagService } from '../star-nag/service'
 import type { AutomationService } from '../automations/automation-service'
-import type { PluginService } from '../plugins/plugin-service'
-import type { PluginKillListService } from '../plugins/catalog/plugin-kill-list-service'
-import type { PluginInstallStatsService } from '../plugins/catalog/plugin-install-stats-service'
-import type { PluginAutoUpdater } from '../plugins/catalog/plugin-auto-updater'
-import type { PluginUpdateReviewNotices } from '../plugins/catalog/plugin-update-review-notices'
-import type { PluginMarketplaceService } from '../plugins/catalog/plugin-marketplace-service'
-import type { PluginMarketplaceInstaller } from '../plugins/catalog/plugin-marketplace-installer'
 import type { KeybindingService } from '../keybindings/keybinding-service'
 import type { createCodexSessionMigrationScheduler } from '../codex/history/backfill/codex-session-migration-scheduler'
 import type { Store } from '../persistence/loading-store/store'
@@ -49,14 +42,6 @@ export class DesktopCore {
   repoMaintenanceShutdown: Promise<void> = Promise.resolve()
   watcherShutdownDone = false
   automations: AutomationService | null = null
-  pluginService: PluginService | null = null
-  stopTeamPluginPolicy: (() => void) | null = null
-  pluginKillListService: PluginKillListService | null = null
-  pluginInstallStatsService: PluginInstallStatsService | null = null
-  pluginMarketplaceService: PluginMarketplaceService | null = null
-  pluginMarketplaceInstaller: PluginMarketplaceInstaller | null = null
-  pluginAutoUpdater: PluginAutoUpdater | null = null
-  pluginUpdateReviewNotices: PluginUpdateReviewNotices | null = null
   keybindings: KeybindingService | null = null
   skillTransactionRecovery: Promise<unknown> = Promise.resolve()
   rendererCheckpoint: RendererShutdownCheckpointService | null = null

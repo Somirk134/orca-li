@@ -55,7 +55,6 @@ const SHARED_PACKAGE_PREFIXES = [
   'config/scripts/orcad-distribution/prebuilds/build-',
   'config/scripts/orcad-distribution/template/build-',
   'config/scripts/orcad-distribution/server-bundle/build-',
-  'config/scripts/plugin-build/declarative-runtime/build-',
   'config/scripts/terminal-dependencies/serialize-addon/build-',
   'config/scripts/build-identity/build-',
   'config/scripts/native-build/posix/unpackaged-provider-exec',
@@ -78,7 +77,6 @@ const SHARED_PACKAGE_PREFIXES = [
   'resources/build/',
   'resources/native-chat-visuals/',
   'resources/onboarding/',
-  'resources/plugins/',
   'resources/skills/',
   // Packaged CLI startup, skills resolution, and Electron entry/native loading.
   'src/cli/index.ts',

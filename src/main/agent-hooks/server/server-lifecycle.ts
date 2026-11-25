@@ -159,20 +159,20 @@ export abstract class AgentHookServerLifecycle extends AgentHookServerClaudeStat
           source === 'codex'
             ? await this.codexRolloutPrefetcher.prefetch(this.state, aliasedBody)
             : undefined
-        let toolCallOwner: NormalizedLocalHook['event'] = null
+        let acceptedEvent: NormalizedLocalHook['event'] = null
         try {
           if (!isStatusCurrent()) {
             res.writeHead(204)
             res.end()
             return
           }
-          toolCallOwner = withPrefetchedRolloutReads(prefetch?.reads, () =>
+          acceptedEvent = withPrefetchedRolloutReads(prefetch?.reads, () =>
             this.ingestLocalHook(source, aliasedBody)
           )
         } finally {
           prefetch?.release()
         }
-        await this.respondToHook(req, res, source, aliasedBody, toolCallOwner)
+        await this.respondToHook(req, res, source, acceptedEvent)
       } catch (error) {
         if (pathname === OPENCODE_STARTUP_PROMPT_CLAIM_PATH) {
           if (isHookRequestTruncatedError(error) && !destroyedBySlowlorisCap) {

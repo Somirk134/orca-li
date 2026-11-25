@@ -20,7 +20,6 @@ import type {
 import { useAppStore } from '../../../store/index'
 import { useMountedRef } from '@/hooks/useMountedRef'
 import { useTranslate } from '@/i18n/use-translate'
-import { useEditablePluginCommands } from '@/store/plugins/catalog/plugin-contribution-catalog'
 import { EMPTY_DISABLED_TUI_AGENTS } from './shortcut-groups'
 import { buildShortcutDefinitionCatalog } from './shortcut-definition-catalog'
 import { useMacCapturedDigitChords } from './use-mac-captured-digit-chords'
@@ -52,7 +51,6 @@ export function useKeybindingActionEditor() {
   )
   const setKeybindingOverride = useAppStore((state) => state.setKeybindingOverride)
   const resetKeybindingOverride = useAppStore((state) => state.resetKeybindingOverride)
-  const pluginCommands = useEditablePluginCommands()
   const mountedRef = useMountedRef()
   const [errors, setErrors] = useState<KeybindingActionErrors>({})
   const macCapturedDigitChords = useMacCapturedDigitChords({ enabled: isMac })
@@ -66,7 +64,6 @@ export function useKeybindingActionEditor() {
       buildShortcutDefinitionCatalog(
         {
           disabledTuiAgents,
-          pluginCommands,
           keybindings,
           platform,
           macCapturedDigitChords,
@@ -80,7 +77,6 @@ export function useKeybindingActionEditor() {
       macCapturedDigitChords,
       missionControlConflictMessage,
       platform,
-      pluginCommands,
       t
     ]
   )

@@ -1,4 +1,3 @@
-// @protected-copy: drawn inside the security-surface setup dialog
 // One run of "Add <bot> to Slack": its steps from the cloud's state, Slack's install page, and the
 // token form; the dialog draws them.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'

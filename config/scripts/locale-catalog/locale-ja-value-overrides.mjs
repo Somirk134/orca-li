@@ -383,8 +383,6 @@ const JA_AUDIT_OVERRIDES = {
     'ターミナル内のプログラムが、OSC 52 を使ってシステムのクリップボードにコピーできるようにします（SSH 経由を含む）。',
   'Choose which optional saved Codex account powers live quota reads.':
     'ライブクォータの取得に使用する、保存済みの Codex アカウント（任意）を選択します。',
-  'This plugin has no worker process. Its instructional content can still cause actions when you or an agent use it. Review the instructions and commands below before enabling it.':
-    'このプラグインにはワーカープロセスがありません。それでも、ユーザーや Agent が使用したときに、記載された手順が操作を引き起こす可能性があります。有効にする前に、以下の手順とコマンドを確認してください。',
   'This removes the saved SSH host and its credentials from this computer. Remote files are not deleted.':
     '保存済みの SSH ホストとその認証情報を、このコンピュータから削除します。リモートのファイルは削除されません。',
   'Your new worktree is current, but local {{value0}} is {{value1}} {{value2}} behind. AI diffs may miss recent commits.':
@@ -459,8 +457,6 @@ const JA_AUDIT_OVERRIDES = {
     'ダークモードでのペイン間の分割線を制御します。',
   'Countdown timer showing time until prompt cache expires (Claude agents).':
     'プロンプトキャッシュが期限切れになるまでの時間を示すカウントダウンタイマー（Claude Agent ）。',
-  'Install and manage Orca plugins (Alpha).':
-    'Orca プラグインをインストール・管理します（アルファ版）。',
   "Resident memory held by Orca plus the processes under each worktree's terminals.":
     'Orca が保持する常駐メモリと、各ワークツリーのターミナル配下で実行中のプロセス。',
   'No local Claude, Codex, or OpenCode usage found yet. The overview will populate after the next agent session writes token logs.':

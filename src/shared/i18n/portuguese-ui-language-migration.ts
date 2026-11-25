@@ -1,5 +1,6 @@
 import type { GlobalSettings } from '../settings/global-settings-types'
 import { normalizeUiLanguage } from './ui-language'
+import { retireAppPluginSettings } from '../settings/retired-app-plugin-settings'
 
 type PortugueseUiLanguageSettings = Pick<
   GlobalSettings,
@@ -9,12 +10,9 @@ type PortugueseUiLanguageSettings = Pick<
 export function migratePortugueseUiLanguageOnLoad(
   settings: Partial<PortugueseUiLanguageSettings> | undefined
 ): PortugueseUiLanguageSettings {
+  const current = retireAppPluginSettings(settings)
   return {
-    uiLanguage:
-      settings?.uiLanguagePortugueseMigrationApplied !== true &&
-      settings?.uiLanguage === 'plugin:stablyai.orca-portuguese/pt-BR'
-        ? 'pt'
-        : normalizeUiLanguage(settings?.uiLanguage),
+    uiLanguage: normalizeUiLanguage(current.uiLanguage),
     uiLanguagePortugueseMigrationApplied: true
   }
 }

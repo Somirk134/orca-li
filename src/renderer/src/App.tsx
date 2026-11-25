@@ -1,4 +1,3 @@
-import { PluginUpdateReviewHost } from './components/plugins/dialogs/PluginUpdateReviewHost'
 import { useCallback, useEffect, useLayoutEffect } from 'react'
 import { createPortal } from 'react-dom'
 import { Toaster } from '@/components/ui/sonner'
@@ -40,7 +39,6 @@ import { useRuntimeGraphSync } from './runtime/sync-runtime-graph/use-runtime-gr
 import { useWindowVisibilityEffects } from './app-shell/chrome/use-window-visibility-effects'
 import { SpaceWindowStatePublisher } from './components/workspace-space/SpaceWindowStatePublisher'
 import { PlainSshTerminalPanels } from './components/plain-ssh-terminal/PlainSshTerminalPanels'
-import { PluginShotReplayMount } from './components/plugins/view/PluginShotReplayMount'
 import { AddToChatPointMenuHost } from './components/native-chat/selection-quotes/AddToChatMenu'
 import { installActiveWorktreeRemovalSuccessor } from './lib/workspace/activation/active-worktree-removal-successor'
 import { useAppStore } from './store'
@@ -126,8 +124,6 @@ function App(): React.JSX.Element {
           document.body
         )}
         <PlainSshTerminalPanels />
-        <PluginShotReplayMount />
-        <PluginUpdateReviewHost />
       </TooltipProvider>
       <SkillFreshnessNudge />
       {/* One account-link confirm at a time, over whatever screen the owner is on. */}

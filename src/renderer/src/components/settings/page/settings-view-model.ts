@@ -186,15 +186,13 @@ export function buildSettingsViewModel(
   const isFocusedSetupGuidePane =
     model.activeSectionId === 'setup-guide' && model.settingsSearchQuery.trim() === ''
   // Why no query check: search still shows only the active section.
-  const isWidePluginsPane = model.activeSectionId === 'plugins'
 
   return {
     generalNavGroups,
     repoNavSections,
     isSectionMounted,
     isFocusedShortcutsPane,
-    isFocusedSetupGuidePane,
-    isWidePluginsPane
+    isFocusedSetupGuidePane
   }
 }
 

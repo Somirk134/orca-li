@@ -6,7 +6,7 @@ import {
   over,
   type Rgba
 } from '../../../../shared/color/rgba-contrast'
-import { safePluginThemeTokens, type ColorProbe } from './plugin-theme-tokens'
+import { safeAppThemeTokens, type ColorProbe } from './app-theme-tokens'
 import { UNFOCUSED_SPLIT_GROUP_OPACITY } from '../../components/tab-group/panel/split-group-dim'
 import { tabContrastTokens } from './tab-contrast-mix'
 
@@ -50,9 +50,9 @@ const unfocusedRatio = (fill: Rgba, label: Rgba, page: string) => {
   return contrastRatio(dim(fill), dim(label))
 }
 
-/** Safe tokens and the mix painted for them, as applyPluginAppTheme computes both. */
+/** Safe tokens and the mix painted for them, as applyAppTheme computes both. */
 function paint(tokens: Record<string, string>, base: 'light' | 'dark') {
-  const safe = safePluginThemeTokens(tokens, base, BUILT_INS[base], probe)
+  const safe = safeAppThemeTokens(tokens, base, BUILT_INS[base], probe)
   const styles = tabContrastTokens(safe, base, BUILT_INS[base], probe)
   return { safe, styles, mix: Number.parseInt(styles['--tab-contrast-mix'], 10) }
 }

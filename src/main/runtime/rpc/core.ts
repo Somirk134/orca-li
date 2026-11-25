@@ -121,8 +121,6 @@ export type RpcContext = {
   pairedDeviceId?: string
   // Host-assigned transport identity; absent means the caller could not be established.
   caller?: RpcCallerIdentity
-  // Set only by the in-process plugin host: the plugin a call acts for, kept as provenance.
-  plugin?: { key: string; name: string; assertActive?: () => void }
   // Only phones receive truncated payloads; undefined in-process callers remain unclipped.
   clientKind?: 'mobile' | 'runtime'
   /** What the transport proved this caller may do; absent means this host's owner. */

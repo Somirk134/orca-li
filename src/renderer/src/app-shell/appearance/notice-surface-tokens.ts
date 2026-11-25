@@ -1,5 +1,5 @@
-import { MIN_TEXT_CONTRAST } from './plugin-theme-contrast-rules'
-import { paintedThemeColors, type ColorProbe } from './plugin-theme-tokens'
+import { MIN_TEXT_CONTRAST } from './app-theme-contrast-rules'
+import { paintedThemeColors, type ColorProbe } from './app-theme-tokens'
 import {
   contrastRatio,
   hexToRgb,
@@ -127,7 +127,7 @@ export function noticeSurfaceTokensFor(
   }
 }
 
-/** noticeSurfaceTokensFor a theme's tokens, which already passed safePluginThemeTokens. */
+/** noticeSurfaceTokensFor a theme's tokens, which already passed safeAppThemeTokens. */
 export function noticeSurfaceTokens(
   tokens: Readonly<Record<string, string>>,
   base: 'light' | 'dark',

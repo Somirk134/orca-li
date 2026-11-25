@@ -20,7 +20,6 @@ const CANONICAL_GUIDE_NAMES = [
   'orca-cli',
   'orca-jira',
   'orca-linear',
-  'orca-plugin-authoring',
   'orchestration'
 ]
 
@@ -32,7 +31,6 @@ const GUIDE_ALIASES = {
   'orca-cli': [],
   'orca-jira': [],
   'orca-linear': [],
-  'orca-plugin-authoring': [],
   orchestration: []
 }
 
@@ -45,7 +43,6 @@ const STUB_TOPICS = [
   'orca-cli',
   'orca-jira',
   'orca-linear',
-  'orca-plugin-authoring',
   'orchestration'
 ]
 

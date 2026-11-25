@@ -157,7 +157,7 @@ export function ExternalFileChangeBanner({
   currentContent: string
   /** Refetch file content for edit tabs or diff content for unstaged tabs. */
   reloadContent: (file: OpenFile) => void
-  /** A binary custom editor's tab: its edits can't be compared or kept as text. */
+  /** A binary document's edits cannot be compared or kept as text. */
   binary?: boolean
 }): React.JSX.Element {
   const t = useTranslate()

@@ -13,10 +13,6 @@ export const MAIN_BUILD_ENTRY_POINTS: Record<string, string> = {
     'src/main/browser/extensions/native-messaging/browser-extension-native-host-supervisor-entry.ts'
   ),
   'daemon-entry': resolve('src/main/daemon/daemon-entry.ts'),
-  'plugin-host-entry': resolve('src/main/plugins/workers/plugin-host-entry.ts'),
-  'plugin-source-transpile-worker-entry': resolve(
-    'src/main/plugins/panels/plugin-source-transpile-worker-entry.ts'
-  ),
   'computer-sidecar': resolve('src/main/computer/computer-sidecar.ts'),
   'claude-conversation-fork-worker-entry': resolve(
     'src/main/claude/transcripts/claude-conversation-fork-worker-entry.ts'

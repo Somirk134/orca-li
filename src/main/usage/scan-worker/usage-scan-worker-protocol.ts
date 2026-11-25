@@ -11,7 +11,6 @@ import type {
 
 // #20940: synchronous history/SQLite scans share one worker. Keep this boundary Electron-free and structured-cloneable plain data.
 
-/** Plugin providers supply their own scan functions and cannot be named in this bundled-worker protocol. */
 export type UsageScanWorkerProviderId = 'claude' | 'codex' | 'opencode' | 'muse'
 
 /** Worker-owned sourceCache records never cross to main. */

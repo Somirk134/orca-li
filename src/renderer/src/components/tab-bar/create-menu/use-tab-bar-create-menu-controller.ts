@@ -191,7 +191,6 @@ export function useTabBarCreateMenuController({
       case 'open-markdown':
         onOpenFileTab?.()
         break
-      case 'new-plugin-file': // usePluginNewFileMenuOptions handles these first.
     }
   }
   const launchAgentRow = useTabAgentMenuLaunch({

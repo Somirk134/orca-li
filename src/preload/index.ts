@@ -12,7 +12,6 @@ import { wslDriveProjectApi } from './api/wsl/wsl-drive-project-bridge'
 import { wslDriveUncConversionApi } from './api/wsl/wsl-drive-unc-conversion-bridge'
 import { pwshApi } from './api/terminal/pwsh-bridge'
 import { gitBashApi } from './api/terminal/git-bash-bridge'
-import { pluginsApi } from './api/plugins/plugins-bridge'
 import { reposApi } from './api/projects/repos-bridge'
 import { projectsApi } from './api/projects/projects-bridge'
 import { projectGroupsApi } from './api/projects/project-groups-bridge'
@@ -111,7 +110,6 @@ const api = {
   wslDriveUnc: wslDriveUncConversionApi,
   pwsh: pwshApi,
   gitBash: gitBashApi,
-  plugins: pluginsApi,
   repos: reposApi,
   projects: projectsApi,
   projectGroups: projectGroupsApi,

@@ -83,7 +83,7 @@ const dialogContentVariants = cva('', {
       panel: 'gap-0 p-0',
       /** `panel`, opaque: content scrolling under sticky headings (`bg-popover`) must not show through. */
       'opaque-panel': 'gap-0 bg-popover p-0',
-      /** Trust, consent and provenance decisions: host-owned tokens a plugin theme cannot restyle. */
+      /** Host-owned contrast for trust, consent and provenance decisions. */
       security: SECURITY_SURFACE_CLASS,
       media: MEDIA_SURFACE_CLASS,
       /** `media` stepping through a set: focus can rest on the dialog, whose ring the content draws

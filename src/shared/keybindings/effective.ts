@@ -153,7 +153,7 @@ export function getEffectiveKeybindingsForDefinition(
   if (cached) {
     return cached
   }
-  // Why: main routes its chords from the static registry, so plugin claims can't make them yield there.
+  // Main-process chords must resolve conflicts against the same registry that routes them.
   const claimants = isKeybindingInterceptedByMainProcess(definition)
     ? KEYBINDING_DEFINITIONS
     : definitions

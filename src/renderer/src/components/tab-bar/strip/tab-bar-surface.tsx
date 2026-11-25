@@ -222,8 +222,8 @@ export function renderTabBarSurface(
                   {clientHostedBrowserRows.length > 0 ? (
                     <ClientHostedBrowserTabRows
                       rows={clientHostedBrowserRows}
-                      worktreeId={worktreeId}
                       groupId={resolvedGroupId}
+                      worktreeId={worktreeId}
                       groupActiveTabId={props.groupActiveTabId ?? null}
                       includeTopTabBorder={includeTopTabBorder}
                     />
@@ -321,9 +321,9 @@ export function renderTabBarSurface(
                 <>
                   <TabBarAgentPickerEntry
                     inventory={agentPickerInventory}
+                    groupId={resolvedGroupId}
                     terminalPending={agentMenu.state === 'settled' && agentMenu.terminalPending}
                     worktreeId={worktreeId}
-                    groupId={resolvedGroupId}
                     excludedTabId={
                       activeClientHostedBrowserRowId === null
                         ? itemProjection.activeUnifiedTabId
@@ -364,7 +364,6 @@ export function renderTabBarSurface(
               {showStaticCreateMenuItems ? (
                 <TabBarStaticCreateMenu
                   props={props}
-                  groupId={resolvedGroupId}
                   terminalOnly={terminalOnly}
                   managedBrowserCreationEnabled={managedBrowserCreationEnabled}
                   windowsShellEntries={windowsShellEntries}

@@ -1,3 +1,4 @@
+import { retireAppPluginSettings } from '../../../../shared/settings/retired-app-plugin-settings'
 import { decodeSavedLocalPtyReference } from '../../restoring-sessions/saved-local-terminal-ids'
 import { normalizePersistedMobileClientTabSelections } from '../../../runtime/client/navigation/client-session-tab-selection-persistence'
 import type { SshRemotePtyLease } from '../../../../shared/remote-runtime/ssh/ssh-types'
@@ -56,9 +57,17 @@ export function normalizeLoadedProfileState(
       'mobileEmulatorRecentDevices',
       'androidSdkPath'
     ].some((key) => Object.hasOwn(parsed.settings ?? {}, key)) ||
-    ['mobileEmulatorTabIntroDismissed', 'mobileEmulatorAgentSetupDismissed'].some((key) =>
-      Object.hasOwn(parsed.ui ?? {}, key)
-    )
+    [
+      'pluginsAlphaNoticeDismissed',
+      'mobileEmulatorTabIntroDismissed',
+      'mobileEmulatorAgentSetupDismissed'
+    ].some((key) => Object.hasOwn(parsed.ui ?? {}, key))
+  ) {
+    markNeedsSave()
+  }
+  if (
+    JSON.stringify(retireAppPluginSettings(parsed.settings)) !==
+    JSON.stringify(parsed.settings ?? {})
   ) {
     markNeedsSave()
   }

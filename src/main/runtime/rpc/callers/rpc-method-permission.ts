@@ -15,7 +15,7 @@ export type RpcMethodPermission =
   | 'skills-admin'
   /** Pairing offers, relay credentials and push registration for paired devices. */
   | 'pairing-admin'
-  /** Updates, managed servers, SSH connections, plugins and network tunnels on this host. */
+  /** Updates, managed servers, SSH connections and network tunnels on this host. */
   | 'host-admin'
   /** Changes only the caller's own paired-device credential (never another device's). */
   | 'device-self'

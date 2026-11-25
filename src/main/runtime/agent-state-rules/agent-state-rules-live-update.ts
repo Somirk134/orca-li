@@ -5,7 +5,7 @@ import { readFetchResponseTextWithinLimit } from '../../../shared/network/fetch-
 import type { GlobalSettings } from '../../../shared/settings/global-settings-types'
 import { getVersionChannel, MAIN_RELEASE_REPO } from '../../../shared/updater/release-channel'
 import { getMainHttpClient } from '../../network/http-client'
-import { writePluginFileAtomically } from '../../plugins/installation/plugin-atomic-file-write'
+import { writeFileAtomicallyAsync } from '../../filesystem/atomic-file-publication-async'
 import {
   activateAgentStateRules,
   BUNDLED_AGENT_STATE_RULES,
@@ -167,7 +167,7 @@ export class AgentStateRulesLiveUpdater {
     this.downloaded = bundle
     this.activate()
     try {
-      await writePluginFileAtomically(this.cachePath(run.channel), text)
+      await writeFileAtomicallyAsync(this.cachePath(run.channel), text)
     } catch (error) {
       warn(`downloaded rules not cached: ${describeError(error)}`)
     }

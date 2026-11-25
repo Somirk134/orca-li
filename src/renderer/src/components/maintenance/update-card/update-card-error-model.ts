@@ -1,4 +1,3 @@
-// @protected-copy scope=file
 import { getUpdateInstallBlockGuidance } from './update-install-block-guidance'
 import type { UpdateStatus } from '../../../../../shared/updater/update-status-types'
 import type { UpdateErrorCardModel } from './UpdateErrorCardContent'

@@ -237,27 +237,7 @@ export class RuntimeMobileNotificationController {
     }
   }
 
-  async dispatchPlugin(input: {
-    pluginId: string
-    title: string
-    body?: string
-  }): Promise<{ delivered: boolean }> {
-    const title = `${input.pluginId}: ${input.title}`
-    const body = input.body ?? ''
-    let delivered = false
-    try {
-      delivered = getRuntimeDesktopSurface().showNotification({ title, body })
-    } catch {
-      // Headless runtimes still relay the notification to mobile clients.
-    }
-    this.dispatch({ type: 'notification', source: 'plugin', title, body })
-    return { delivered }
-  }
-
-  /**
-   * A banner here and a push to phones, under the notifications switch, once per cooldown for each id.
-   * Phones get the 'plugin' source, which every gateway takes and which carries no agent state.
-   */
+  /** Shows and relays owner notices once per cooldown for each id. */
   dispatchOwnerNotice(
     notice: OwnerNotice,
     settings: Pick<NotificationSettings, 'enabled'> | undefined
@@ -274,7 +254,7 @@ export class RuntimeMobileNotificationController {
       try {
         getRuntimeDesktopSurface().showNotification({ title, body })
       } catch {
-        // Headless runtimes still relay the notice to phones.
+        // Headless runtimes still relay the notice to paired desktops.
       }
     }
     if (notice.phone === false) {

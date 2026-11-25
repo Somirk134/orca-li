@@ -1,4 +1,3 @@
-// @protected-copy: drawn inside the security-surface setup dialog
 // A paired computer's app is made: open Slack's approval page on that computer, or copy its link
 // for another device. Slack returns to Orca Cloud, never to a computer, so either way finishes it.
 import React, { useId, useState } from 'react'

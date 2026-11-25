@@ -1,5 +1,4 @@
 import { canShowRightSidebarForView } from '@/components/right-sidebar/visibility/right-sidebar-visibility'
-import { runBuiltInOrReplacement } from '@/lib/plugins/commands/plugin-command-replacements'
 import { isFloatingWorkspacePanelFocused } from '@/components/floating-terminal/workspace/floating-workspace-terminal-actions'
 import { hasVisibleOverlay } from '@/lib/overlay-interaction/visible-overlay'
 import { requestScrollToCurrentWorkspaceRevealAndRename } from '@/lib/workspace/navigation/scroll-to-current-workspace-status'
@@ -19,11 +18,8 @@ import { requestTerminalTabRename } from '../../components/tab-bar/terminal-tabs
 import { useAppStore } from '../../store/index'
 import { showWorkspaceListThen } from '../../components/app-rail/app-rail-navigation'
 import { readRuntimeStatuses } from '@/store/slices/runtime-status/views/runtime-status-owner'
-import type { usePluginCommands } from '@/store/plugins/catalog/plugin-contribution-catalog'
 import { isGitRepoKind } from '../../../../shared/repository/repo-kind'
-import { openPluginsSettings } from '@/components/settings/navigation/open-plugins-settings'
 import { resolveActiveTabRenameTarget } from './active-tab-rename-target'
-import { createPluginsSettingsShortcutHandler } from './plugin-settings-shortcut-handler'
 import type {
   KeybindingActionId,
   KeybindingContext,
@@ -63,7 +59,6 @@ export type AppShortcutState = {
   floatingVisibleTabCount: number
   keybindings: AppStoreState['keybindings']
   openFloatingWorkspaceMaximized: () => void
-  pluginCommands: ReturnType<typeof usePluginCommands>
   setFloatingTerminalOpen: (open: boolean) => void
   terminalShortcutPolicy: NonNullable<AppStoreState['settings']>['terminalShortcutPolicy']
   workspaceChromeActive: boolean
@@ -78,9 +73,7 @@ export function getKeybindingContext(target: EventTarget | null): KeybindingCont
 export function createAppCommandHandlers(
   state: AppShortcutState,
   input?: ShortcutDispatchInput,
-  keybindingContext: KeybindingContext = 'app',
-  /** A plugin's `commands.run`: Orca's own action, never a plugin replacement (no loops). */
-  builtInOnly = false
+  keybindingContext: KeybindingContext = 'app'
 ): Map<KeybindingActionId, () => boolean> {
   const {
     activeView,
@@ -109,12 +102,7 @@ export function createAppCommandHandlers(
         keybindings
       })
     }
-    // A plugin command may replace the action; it falls back to `run`.
-    if (builtInOnly) {
-      run()
-    } else {
-      runBuiltInOrReplacement(actionId, run)
-    }
+    run()
     return true
   }
   const revealRightSidebarTab = (
@@ -269,12 +257,6 @@ export function createAppCommandHandlers(
         }
         return claim('view.tasks', () => store.openTaskPage())
       }
-    ],
-    [
-      'view.plugins',
-      createPluginsSettingsShortcutHandler(input?.target, () =>
-        claim('view.plugins', openPluginsSettings)
-      )
     ],
     [
       'sidebar.right.toggle',

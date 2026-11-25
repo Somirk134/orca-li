@@ -4,26 +4,13 @@ import { useRepoById } from '@/store/repos/use-repository-catalog'
 import { isFolderRepo } from '../../../../../shared/repository/repo-kind'
 import { parseWorkspaceKey } from '../../../../../shared/workspace/identity/workspace-scope'
 import { getVisibleRightSidebarActivityItems } from './right-sidebar-activity-visibility'
-import {
-  builtInTabNames,
-  getPluginPanelActivityItems,
-  withDistinctPluginPanelNames
-} from '../plugin-panels/plugin-panel-activity-items'
 import { getDefaultRightSidebarActivityItems } from './right-sidebar-default-activity-items'
 import {
   getPortsPanelOwnerKey,
   portsPanelHostForOwnerKey,
   portsPanelReachesRemoteHost
 } from '../ports/ports-panel-host'
-import {
-  collectInstalledPluginTabKeys,
-  usePluginPanels,
-  usePluginPanelsStore,
-  type PluginPanelsFetchStatus
-} from '@/store/plugins/catalog/plugin-contribution-catalog'
 import { useShortcutLabel } from '@/lib/keyboard/useShortcutLabel'
-import { selectWorktreeCreationSurfaceShown } from '@/lib/workspace/creation/worktree-creation-surface'
-import { getActiveChecksStatus } from '../checks-panel/status/active-checks-status'
 import { useTranslate } from '@/i18n/use-translate'
 import { useUiLanguageRevision } from '@/i18n/use-ui-language-revision'
 import type { ActivityBarItem } from './activity-bar-buttons'
@@ -46,9 +33,6 @@ function useGroupMembers(group: BotGroup | null): readonly Bot[] {
 export type RightSidebarActivityItems = {
   visibleItems: ActivityBarItem[]
   activeFolderWorkspaceKey: string | null
-  pluginSystemEnabled: boolean
-  pluginFetchStatus: PluginPanelsFetchStatus
-  installedPluginTabKeys: Set<string>
   isBotPage: boolean
 }
 
@@ -94,25 +78,6 @@ export function useRightSidebarActivityItems({
       portsPanelHostForOwnerKey(getPortsPanelOwnerKey(s, activeWorktreeId))
     )
   )
-  const pluginSystemEnabled = useAppStore((s) => s.settings?.pluginSystemEnabled === true)
-  const pluginPanels = usePluginPanels()
-  const visiblePluginPanels = useMemo(
-    () => (pluginSystemEnabled ? pluginPanels : []),
-    [pluginPanels, pluginSystemEnabled]
-  )
-  const installedPlugins = usePluginPanelsStore((s) => s.plugins)
-  const pluginFetchStatus = usePluginPanelsStore((s) => s.fetchStatus)
-  const pluginPanelErrors = usePluginPanelsStore((s) => s.panelErrors)
-  const installedPluginTabKeys = useMemo(
-    () => collectInstalledPluginTabKeys(installedPlugins),
-    [installedPlugins]
-  )
-  // Why here: the checks tab announces this status, so a plugin tab's name is judged against it.
-  const creatingWorktree = useAppStore(selectWorktreeCreationSurfaceShown)
-  const checksStatus = useAppStore((s) =>
-    s.rightSidebarOpen && !creatingWorktree ? getActiveChecksStatus(s) : null
-  )
-
   // A bot's page labels every tab (labeledTab): Home, Connectors, Chats, Files.
   const activityItems = useMemo<ActivityBarItem[]>(() => {
     const builtInItems = getDefaultRightSidebarActivityItems({
@@ -126,25 +91,11 @@ export function useRightSidebarActivityItems({
       needsYou,
       connectorsNeedingOwner
     })
-    return [
-      ...builtInItems,
-      // Append plugin tabs to preserve built-in navigation positions. Checked against every built-in
-      // label, not only the visible ones, so a plugin tab's name never depends on what is shown.
-      ...getPluginPanelActivityItems(
-        visiblePluginPanels,
-        pluginPanelErrors,
-        builtInTabNames(builtInItems, t)
-      ).map((item) => ({
-        ...item,
-        labeledTab: isBot
-      }))
-    ]
+    return builtInItems
     // oxlint-disable-next-line react-hooks/exhaustive-deps -- translate() reads the UI language implicitly.
   }, [
     checksShortcut,
     explorerShortcut,
-    pluginPanelErrors,
-    visiblePluginPanels,
     portsShortcut,
     sourceControlShortcut,
     isBot,
@@ -155,30 +106,17 @@ export function useRightSidebarActivityItems({
     t
   ])
 
-  // Why after visibility: only tabs on screen together need names a screen reader can tell apart.
   const visibleItems = useMemo(
     () =>
-      withDistinctPluginPanelNames(
-        getVisibleRightSidebarActivityItems(activityItems, {
-          isFolder,
-          isFolderWorkspace,
-          hasRemoteHost,
-          isBot,
-          isGroupHome,
-          hasChatWorkers
-        }),
-        (item) => item.statusIndicator ?? (item.id === 'checks' ? checksStatus : null)
-      ),
-    [
-      activityItems,
-      isFolder,
-      isFolderWorkspace,
-      hasRemoteHost,
-      isBot,
-      isGroupHome,
-      hasChatWorkers,
-      checksStatus
-    ]
+      getVisibleRightSidebarActivityItems(activityItems, {
+        isFolder,
+        isFolderWorkspace,
+        hasRemoteHost,
+        isBot,
+        isGroupHome,
+        hasChatWorkers
+      }),
+    [activityItems, isFolder, isFolderWorkspace, hasRemoteHost, isBot, isGroupHome, hasChatWorkers]
   )
 
   const activeFolderWorkspaceKey = isFolderWorkspace ? (activeWorktreeId ?? null) : null
@@ -186,9 +124,6 @@ export function useRightSidebarActivityItems({
   return {
     visibleItems,
     activeFolderWorkspaceKey,
-    pluginSystemEnabled,
-    pluginFetchStatus,
-    installedPluginTabKeys,
     isBotPage: isBot
   }
 }

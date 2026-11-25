@@ -50,8 +50,7 @@ export function normalizeNewTabMenuLayout(value: unknown): NewTabMenuLayout | un
 export type NewTabMenuArrangeable = { id: string; locked?: boolean }
 
 /**
- * Orders the available items by the saved layout and splits off hidden ones. Items the layout has
- * never seen (a newly installed plugin file type) land right after their default predecessor.
+ * Orders the available items by the saved layout and splits off hidden ones. New items land right after their default predecessor.
  */
 export function arrangeNewTabMenuItems<T extends NewTabMenuArrangeable>(
   items: readonly T[],

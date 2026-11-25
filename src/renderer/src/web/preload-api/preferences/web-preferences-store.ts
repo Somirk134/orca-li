@@ -69,8 +69,8 @@ export function getStoredSettings(): GlobalSettings {
       stored.terminalCustomThemes !== migratedStored.terminalCustomThemes ||
       stored.terminalColorOverridesSplit !== migratedStored.terminalColorOverridesSplit ||
       stored.uiLanguage !== migratedStored.uiLanguage ||
-      stored.pluginAppThemeLight !== migratedStored.pluginAppThemeLight ||
-      stored.pluginAppThemeDark !== migratedStored.pluginAppThemeDark ||
+      stored.appThemeLight !== migratedStored.appThemeLight ||
+      stored.appThemeDark !== migratedStored.appThemeDark ||
       stored.experimentalAppRail !== migratedStored.experimentalAppRail ||
       needsChatUiChoiceCarry(stored) ||
       stored.uiLanguagePortugueseMigrationApplied !== true)

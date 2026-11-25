@@ -1,7 +1,4 @@
-export function arrangeActivityItems<T extends { id: string; pluginKey?: string }>(
-  items: T[],
-  order: string[]
-): T[] {
+export function arrangeActivityItems<T extends { id: string }>(items: T[], order: string[]): T[] {
   const byId = new Map(items.map((item) => [item.id, item]))
   const result: T[] = []
   for (const id of order) {
@@ -11,13 +8,10 @@ export function arrangeActivityItems<T extends { id: string; pluginKey?: string 
       byId.delete(id)
     }
   }
-  const savedBuiltins = new Set(result.filter((item) => !item.pluginKey).map((item) => item.id))
+  const savedBuiltins = new Set(result.map((item) => item.id))
   let anchor: T | undefined
   let insertionTail: T | undefined
   for (const item of items) {
-    if (item.pluginKey) {
-      continue
-    }
     if (savedBuiltins.has(item.id)) {
       anchor = item
       insertionTail = undefined
@@ -27,14 +21,11 @@ export function arrangeActivityItems<T extends { id: string; pluginKey?: string 
       // Only saved built-ins anchor new built-ins; preserve all saved relative positions.
       const previous = insertionTail ?? anchor
       const firstSavedBuiltin = result.findIndex((entry) => savedBuiltins.has(entry.id))
-      const firstPlugin = result.findIndex((entry) => entry.pluginKey)
       const index = previous
         ? result.indexOf(previous) + 1
         : firstSavedBuiltin !== -1
           ? firstSavedBuiltin
-          : firstPlugin !== -1
-            ? firstPlugin
-            : result.length
+          : result.length
       result.splice(index, 0, item)
       byId.delete(item.id)
       insertionTail = item

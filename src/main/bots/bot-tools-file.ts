@@ -1,16 +1,10 @@
 // A bot's own tools: a file in its home folder that Orca hands each of the bot's chats at launch (Claude
 // as extra MCP config, Codex as thread config), so nothing is written to the owner's own agent config.
-import { mkdir, readFile } from 'node:fs/promises'
+import { mkdir } from 'node:fs/promises'
 import { dirname } from 'node:path'
-import { z } from 'zod'
-import { createHash } from 'node:crypto'
 import { writeFileAtomicallyIfUnchanged } from '../filesystem/atomic-file-publication'
-import {
-  BotToolServerSchema,
-  botToolDetail,
-  type BotOwnTool,
-  type BotToolServer
-} from '../../shared/bot-tools'
+import { retiredAppPluginMcpCredentialIds } from '../mcp-servers/retired-app-plugin-mcp-servers'
+import { botToolDetail, type BotOwnTool, type BotToolServer } from '../../shared/bot-tools'
 import type { Bot } from '../../shared/bot-types'
 import { folderWorkspaceKey } from '../../shared/workspace/identity/workspace-scope'
 import { BotLaunchTools } from './bot-launch-tools'
@@ -22,13 +16,13 @@ import {
 } from './bot-tools-revision'
 import { botToolRelay, type BotToolRelay } from './tool-relay/bot-tool-relay'
 import { botToolsPath } from './bot-tools-path'
+import { credentialsOf, readRawSnapshot, type BotToolsSnapshot } from './bot-tools-snapshot'
 import { botToolEntryExtras, type BotToolEntry } from './bot-tool-entry-extras'
 import {
   botToolCredentialsTransaction,
   changeBotToolCredentials,
   commitBotToolOAuth,
   newBotToolCredentialId,
-  botToolCredentialsFingerprint,
   readBotToolCredential,
   readBotToolOAuth,
   type BotToolCredential
@@ -39,67 +33,15 @@ export type BotToolNewCredential = BotToolCredential | { url: string; signIn: tr
 import { revokeBotToolSignIns } from './tool-oauth/bot-tool-oauth-revoke'
 import { botToolSignInState } from './tool-oauth/bot-tool-oauth-tokens'
 
-const BotToolsFile = z.looseObject({ servers: z.array(z.record(z.string(), z.unknown())) })
 const stale = () =>
   new Error('Tools changed since this editor opened. Close and reopen it before saving.')
 
 export { botToolsPath }
 
-export type BotToolsSnapshot = {
-  text: string | null
-  file: z.infer<typeof BotToolsFile>
-  servers: BotToolServer[]
-  version: string
-}
-
-async function readRawSnapshot(folder: string): Promise<BotToolsSnapshot> {
-  let text: string | null
-  try {
-    text = await readFile(botToolsPath(folder), 'utf8')
-  } catch (error) {
-    if (!(error instanceof Error && 'code' in error && error.code === 'ENOENT')) {
-      throw error
-    }
-    text = null
-  }
-  const parsed = BotToolsFile.safeParse(
-    text === null
-      ? { servers: [] }
-      : (() => {
-          try {
-            return JSON.parse(text)
-          } catch {
-            return null
-          }
-        })()
-  )
-  if (
-    !parsed.success ||
-    parsed.data.servers.some((server) => !BotToolServerSchema.safeParse(server).success) ||
-    new Set(parsed.data.servers.map((server) => server.name)).size !== parsed.data.servers.length
-  ) {
-    throw new Error('The bot tools file is invalid. Repair it before editing tools.')
-  }
-  const servers = parsed.data.servers.map((server) => BotToolServerSchema.parse(server))
-  return {
-    text,
-    file: parsed.data,
-    servers,
-    // A header-only edit keeps the file and its credential id, so the saved values count too.
-    version: createHash('sha256')
-      .update(text ?? '')
-      .update(botToolCredentialsFingerprint(folder, credentialsOf(servers)))
-      .digest('hex')
-  }
-}
+export type { BotToolsSnapshot } from './bot-tools-snapshot'
 
 const hasInlineHeaders = (server: BotToolServer): boolean =>
   'url' in server && Object.keys(server.headers ?? {}).length > 0
-
-const credentialsOf = (servers: readonly BotToolServer[]): Set<string> =>
-  new Set(
-    servers.flatMap((server) => ('url' in server && server.credential ? [server.credential] : []))
-  )
 
 /** Each server with its extra keys; `file.servers` and `servers` list the same entries in order. */
 export const botToolEntries = (snapshot: BotToolsSnapshot): BotToolEntry[] =>
@@ -154,9 +96,12 @@ function writeServers(
     }
     return { ...unknown, ...rest, ...(credential ? { credential } : {}) }
   })
-  const kept = new Set(
-    stored.flatMap((server) => (typeof server.credential === 'string' ? [server.credential] : []))
-  )
+  const kept = new Set([
+    ...stored.flatMap((server) =>
+      typeof server.credential === 'string' ? [server.credential] : []
+    ),
+    ...retiredAppPluginMcpCredentialIds(snapshot.file)
+  ])
   const removed = new Set([...credentialsOf(snapshot.servers)].filter((id) => !kept.has(id)))
   const replaced = new Map(
     [...added.keys()].flatMap((id) => {

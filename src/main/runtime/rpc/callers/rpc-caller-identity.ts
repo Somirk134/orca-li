@@ -22,7 +22,7 @@ export function isAgentRpcCaller(caller: RpcCallerIdentity | undefined): boolean
 }
 
 /** Trust explicit transport identity; unnamed declared clients have none. Temporarily, no declared client means local CLI.
- * The runtime socket stamps local-cli explicitly; plugin approval never trusts identity alone (it needs the approve fingerprint). */
+ * The runtime socket stamps local-cli explicitly. */
 export function resolveRpcCallerIdentity(
   transport:
     | Pick<

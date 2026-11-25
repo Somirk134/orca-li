@@ -1,10 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { useAppStore } from '@/store/index'
 import type { ActiveRightSidebarTab } from '../../../../../shared/ui-chrome/ui-chrome-types'
-import type { PluginPanelsFetchStatus } from '@/store/plugins/catalog/plugin-contribution-catalog'
 import { normalizeRightSidebarRoute } from '@/store/slices/right-sidebar/right-sidebar-route'
 import { resolveRightSidebarEffectiveTab } from './right-sidebar-effective-tab'
-import { useInstalledPluginRouteReconciliation } from '../plugin-panels/use-installed-plugin-route-reconciliation'
 import type { ActivityBarItem } from './activity-bar-buttons'
 import { openBotConnectorPage } from '@/components/bots/bot-connector-page'
 
@@ -20,17 +18,11 @@ export type RightSidebarTabRouting = {
 export function useRightSidebarTabRouting({
   visibleItems,
   activeFolderWorkspaceKey,
-  pluginSystemEnabled,
-  pluginFetchStatus,
-  installedPluginTabKeys,
   isBotPage
 }: {
   visibleItems: ActivityBarItem[]
   isBotPage: boolean
   activeFolderWorkspaceKey: string | null
-  pluginSystemEnabled: boolean
-  pluginFetchStatus: PluginPanelsFetchStatus
-  installedPluginTabKeys: Set<string>
 }): RightSidebarTabRouting {
   const rightSidebarTab = useAppStore((s) => s.rightSidebarTab)
   const rightSidebarRouteRequestId = useAppStore((s) => s.rightSidebarRouteRequestId)
@@ -41,11 +33,7 @@ export function useRightSidebarTabRouting({
   const rememberedFolderTabByWorkspaceKeyRef = useRef<Record<string, ActiveRightSidebarTab>>({})
   const lastRightSidebarRouteRequestIdRef = useRef(seenRouteRequestId ?? rightSidebarRouteRequestId)
 
-  // Preserve stored routes when hidden; folder effective-tab memory keeps parent overviews, while authoritative installed-panel keys discard uninstalled plugin routes.
-  const normalizedActiveTab = normalizeRightSidebarRoute(rightSidebarTab, undefined, {
-    installedPluginTabKeys:
-      pluginSystemEnabled && pluginFetchStatus === 'ready' ? installedPluginTabKeys : undefined
-  }).rightSidebarTab
+  const normalizedActiveTab = normalizeRightSidebarRoute(rightSidebarTab).rightSidebarTab
   const rememberedFolderTab = activeFolderWorkspaceKey
     ? rememberedFolderTabByWorkspaceKeyRef.current[activeFolderWorkspaceKey]
     : null
@@ -60,14 +48,6 @@ export function useRightSidebarTabRouting({
     activeFolderWorkspaceKey,
     rememberedFolderTab: requestedFolderTab ?? rememberedFolderTab,
     leadWithFirstTab: isBotPage
-  })
-
-  useInstalledPluginRouteReconciliation({
-    pluginSystemEnabled,
-    fetchStatus: pluginFetchStatus,
-    storedTab: rightSidebarTab,
-    normalizedTab: normalizedActiveTab,
-    setStoredTab: setRightSidebarTab
   })
 
   // Watch the displayed panel, including fallbacks for hidden stored tabs.

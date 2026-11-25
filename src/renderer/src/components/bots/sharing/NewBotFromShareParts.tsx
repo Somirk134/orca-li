@@ -1,4 +1,3 @@
-// @protected-copy scope=file
 // New bot's parts that only a bot from someone else's link has: its copy is fixed, as the dialog's is.
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'

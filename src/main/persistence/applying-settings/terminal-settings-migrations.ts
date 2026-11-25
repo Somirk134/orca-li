@@ -1,3 +1,4 @@
+import { retireAppPluginSettings } from '../../../shared/settings/retired-app-plugin-settings'
 import { featureEducationSettingsSchema } from '../../../shared/feature-education/feature-education-settings'
 import { homedir } from 'node:os'
 import type { GlobalSettings } from '../../../shared/settings/global-settings-types'
@@ -122,8 +123,6 @@ type RetiredGlobalSettings = {
   experimentalNativeChat?: unknown
   orchestrationHeartbeatsEnabled?: unknown
   orchestrationHeartbeatIntervalMinutes?: unknown
-  // Full-access plugins now need only their own approval.
-  pluginFullAccessEnabled?: unknown
   // Extensions left Experimental and default on; browserExtensionsEnabled replaces this.
   experimentalBrowserExtensions?: unknown
   // Gemini CLI support was removed along with its usage credentials switch.
@@ -133,6 +132,7 @@ type RetiredGlobalSettings = {
 export function stripRetiredGlobalSettings(
   settings: Partial<GlobalSettings> | undefined
 ): Partial<GlobalSettings> {
+  const retired: Partial<GlobalSettings> & RetiredGlobalSettings = retireAppPluginSettings(settings)
   const {
     experimentalEphemeralVms: _retiredVmExperiment,
     mobileEmulatorEnabled: _retiredEmulatorEnabled,
@@ -153,7 +153,6 @@ export function stripRetiredGlobalSettings(
     experimentalNativeChat: _retiredChatUiExperiment,
     orchestrationHeartbeatsEnabled: _retiredHeartbeatsEnabled,
     orchestrationHeartbeatIntervalMinutes: _retiredHeartbeatInterval,
-    pluginFullAccessEnabled: _retiredPluginFullAccessSwitch,
     experimentalBrowserExtensions: _retiredBrowserExtensionsExperiment,
     geminiCliOAuthEnabled: _retiredGeminiCliOAuth,
     voice: _retiredVoice,
@@ -165,7 +164,7 @@ export function stripRetiredGlobalSettings(
     mobilePairingCustomAddresses: _retiredMobilePairingAddresses,
     featureEducation: rawEducation,
     ...rest
-  } = (settings ?? {}) as Partial<GlobalSettings> & RetiredGlobalSettings
+  } = retired
   void _retiredVmExperiment
   void _retiredEmulatorEnabled
   void _retiredEmulatorDefaultDevice
@@ -191,7 +190,6 @@ export function stripRetiredGlobalSettings(
   void _retiredChatUiExperiment
   void _retiredHeartbeatsEnabled
   void _retiredHeartbeatInterval
-  void _retiredPluginFullAccessSwitch
   void _retiredBrowserExtensionsExperiment
   void _retiredGeminiCliOAuth
   const legacyEducation = featureEducationSettingsSchema.safeParse(retiredTelemetry)

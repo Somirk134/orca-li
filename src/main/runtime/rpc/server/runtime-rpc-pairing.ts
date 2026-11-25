@@ -10,9 +10,6 @@ import type { RuntimePairingReach } from '../../../../shared/remote-runtime/pair
 import { resolveAdvertisedPairingEndpoint } from './pairing/network/pairing-endpoint'
 import { RuntimeRpcNetworkExposure } from './runtime-rpc-network-exposure'
 import type { PairedServerSource } from '../../hosts/paired-server-source'
-import { PairedServerWorkspaceContext } from '../../hosts/paired-server-workspace-context'
-import { OnDemandServerWorktreeRows } from '../../hosts/on-demand-server-worktree-rows'
-import { getHostDisplayLabelOverrides } from '../../../../shared/execution-host/host-setting-overrides'
 import {
   createWebClientUrl,
   DEVICE_REGISTRY_UNAVAILABLE_GUIDANCE,
@@ -52,15 +49,6 @@ export class RuntimeRpcPairing extends RuntimeRpcNetworkExposure {
     const { pairedServerRows } = this.runtime
     this.detachPairedServerRows?.()
     this.detachPairedServerRows = hosts && pairedServerRows ? pairedServerRows.attach(hosts) : null
-    const workspaceContext = hosts
-      ? new PairedServerWorkspaceContext({
-          hosts,
-          serverRows: pairedServerRows ?? new OnDemandServerWorktreeRows(hosts),
-          hostLabelOverrides: () =>
-            getHostDisplayLabelOverrides(this.runtime.requireStore().getSettings())
-        })
-      : null
-    this.runtime.setPairedWorkspaceContextSource(workspaceContext)
   }
 
   getWebSocketEndpoint(): string | null {

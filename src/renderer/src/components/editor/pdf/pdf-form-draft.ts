@@ -1,5 +1,5 @@
 import type * as pdfjsLib from 'pdfjs-dist'
-import type { CustomEditorBinaryDocument } from '../plugin-editors/plugin-custom-editor-host-types'
+import type { EditorBytesDocument } from '../save/bytes/editor-bytes-document'
 import {
   editorBytesEditingView,
   holdEditorBytesEdits,
@@ -35,7 +35,7 @@ export function attachPdfFormDraft({
   view: symbol
   /** The bytes this document was loaded from when they already back the tab's bytes document. */
   baseline: 'tracked' | { editsAtLoad: number | undefined }
-  onDraft: (draft: CustomEditorBinaryDocument) => void
+  onDraft: (draft: EditorBytesDocument) => void
 }): { detach: () => Promise<void> } {
   const storage = doc.annotationStorage
   let baselineRecorded: Promise<void> | null = baseline === 'tracked' ? Promise.resolve() : null

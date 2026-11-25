@@ -259,7 +259,7 @@ export async function uploadDesktopReportAfterCapabilityRefresh(
   session: OrcaCloudSession,
   capabilities: OrcaCloudCapabilities
 ): Promise<void> {
-  const reportHeaders = collectAuthorizedDesktopReport(capabilities, session.identity)
+  const reportHeaders = collectAuthorizedDesktopReport(capabilities)
   if (reportHeaders) {
     await postJson(
       config.capabilitiesEndpoint,

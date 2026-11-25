@@ -1,4 +1,3 @@
-// @protected-copy scope=file
 // A permission's name and description: a language pack must never make Full access read as Ask.
 import type { LucideIcon } from 'lucide-react'
 import { FilePenLine, Hand, ShieldAlert, ShieldCheck } from 'lucide-react'

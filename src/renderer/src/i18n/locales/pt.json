@@ -1606,6 +1606,9 @@
           "remote": "remoto",
           "gpu": "GPU"
         }
+      },
+      "theme": {
+        "builtIn": "Integrado"
       }
     },
     "browser": {
@@ -2274,8 +2277,7 @@
       "fe21e8f6f5": "Voltar ({{value0}})",
       "064bd07810": "Voltar",
       "ce37cf5279": "Alternar barra lateral ({{value0}})",
-      "e4b9e7dff7": "Alternar barra lateral",
-      "pluginCommandFailed": "Não foi possível executar o comando do plugin."
+      "e4b9e7dff7": "Alternar barra lateral"
     },
     "web": {
       "WebConnect": {
@@ -2628,16 +2630,8 @@
           }
         }
       },
-      "pluginNewFile": {
-        "unavailable": "{{value0}} não está mais disponível. Ative o plugin dele novamente.",
+      "newFile": {
         "failed": "Não foi possível criar o arquivo."
-      },
-      "pluginAutoUpdates": {
-        "one": "{{value0}} atualizado para {{value1}}",
-        "many": "{{value0}} plugins atualizados"
-      },
-      "pluginInstallLink": {
-        "invalid": "Esse link de plugin não é válido."
       }
     },
     "hooks": {
@@ -2744,8 +2738,6 @@
         "projectHostsSummary": "{{value0}} hosts",
         "linearTitle": "Linear",
         "linearDescription": "Como o Linear funciona no Orca, checklist de configuração, skill de agente e exemplos de prompts.",
-        "pluginsTitle": "Plugins",
-        "pluginsDescription": "Instale e gerencie plugins experimentais do Orca.",
         "tasksDescription": "Conecte provedores, instale a skill do Linear e escolha o que aparece em Tarefas.",
         "artifactsTitle": "Artefatos",
         "artifactsDescription": "Compartilhe arquivos HTML e Markdown com sua equipe e gerencie seus links públicos.",
@@ -3161,9 +3153,6 @@
             }
           }
         }
-      },
-      "pluginCommandKeybindings": {
-        "group": "Plugins"
       },
       "feedback": {
         "image": {
@@ -6838,27 +6827,6 @@
           "b3c7207c8f": "Som de Notificação",
           "38e3bbeb25": "Escolher Arquivo Personalizado"
         },
-        "PluginConsentDialog": {
-          "reconsent": "Mudou desde que você aprovou",
-          "instructionalWarning": "Os comandos podem agir por você ou seus agentes",
-          "declarativeWarning": "Somente conteúdo. Nenhum código é executado.",
-          "enable": "Ativar plugin",
-          "capability": {
-            "workspaceRead": "Ler nomes, branches e terminais dos espaços de trabalho",
-            "notificationsShow": "Mostrar notificações na área de trabalho",
-            "storage": "Guardar os próprios dados",
-            "secrets": "Guardar os próprios segredos criptografados",
-            "settingsOwn": "Ler e alterar as próprias configurações",
-            "terminalRun": "Executar comandos nos seus terminais, incluindo SSH",
-            "agentsRead": "Receber notificações quando o status do agente mudar",
-            "terminalRead": "Leia a saída dos seus terminais, incluindo SSH",
-            "workspaceWrite": "Abra seus espaços de trabalho e arquivos e execute comandos integrados",
-            "agentLaunch": "Inicie agentes em seus espaços de trabalho, incluindo SSH"
-          },
-          "decisionFailed": "Não foi possível salvar a decisão de permissão. Tente novamente.",
-          "fullAccessWarning": "Acesso total: é executado como um programa normal e pode ler seus arquivos, usar seus logins salvos e chaves SSH, usar a rede, executar outros programas e controlar o Orca, incluindo seus terminais e agentes.",
-          "uiWarning": "Executa o código do editor dentro do Orca para desenhar a visualização. O Orca mostra a que ele pode acessar e pergunta antes de ativá-lo."
-        },
         "SparsePresetSettingsSection": {
           "6fa754d20f": "Excluir",
           "fe1f2c6572": "Editar {{value0}}",
@@ -6915,19 +6883,6 @@
             "6d258d2ed6": "Diagnósticos",
             "ead1deded2": "compartilhar"
           }
-        },
-        "PluginSettingsRow": {
-          "loadingLogs": "Carregando logs…",
-          "noLogs": "Nenhum log ainda",
-          "logCount": "Últimas {{value0}} linhas",
-          "bundled": "Incluído",
-          "killListMessage": "A lista de segurança do Orca desativou este plugin: {{value0}}",
-          "moreActions": "Mais ações para {{value0}}",
-          "viewLogs": "Ver logs",
-          "disableLabel": "Desativar {{value0}}",
-          "enableLabel": "Ativar {{value0}}",
-          "invalidPluginError": "O manifesto do plugin ou os arquivos instalados são inválidos. Corrija o plugin e atualize.",
-          "syntaxFailed": "O realce parou: esta gramática falhou."
         },
         "WslCliRegistration": {
           "c6f6f89d7c": "Cancelar",
@@ -7264,7 +7219,7 @@
           "deviceReportNamedViewers": "Proprietários e administradores de {{teams}} podem ver os relatórios deste dispositivo.",
           "deviceReportViewers": "Proprietários e administradores da equipe podem ver os relatórios deste dispositivo.",
           "reportingDetails": "Detalhes do relatório do dispositivo",
-          "reportingDisclosure": "A visualização Dispositivos mostra a versão do Orca, o canal de versão, o nome do dispositivo, a plataforma, o status da atualização, os plugins obrigatórios que o Orca não conseguiu instalar e quando o dispositivo enviou o último relatório.",
+          "reportingDisclosure": "A visualização Dispositivos mostra a versão do Orca, o canal de versão, o nome do dispositivo, a plataforma, o status da atualização e quando o dispositivo enviou o último relatório.",
           "benefitsTitle": "Incluído na sua conta",
           "artifactsTitle": "Compartilhamento de Artefatos",
           "artifactsDescription": "Publique arquivos HTML e Markdown e depois gerencie todos os links compartilhados a partir do Orca.",
@@ -7401,29 +7356,6 @@
             "004ef87a84": "Adicionar Destino SSH"
           }
         },
-        "PluginMarketplaceSourceDialog": {
-          "addFailed": "Não foi possível adicionar este catálogo. Verifique a URL e a ref.",
-          "refreshFailed": "Não foi possível atualizar este catálogo. Tente novamente.",
-          "removeFailed": "Não foi possível remover este catálogo.",
-          "title": "Origens do catálogo",
-          "description": "Repositórios Git que listam plugins",
-          "urlLabel": "URL do Git",
-          "urlDescription": "HTTPS ou SSH, com um orca-catalog.json",
-          "urlPlaceholder": "https://git.example.com/team/plugins.git",
-          "refLabel": "Ref do Git",
-          "refDescription": "Branch, tag ou commit",
-          "adding": "Adicionando…",
-          "add": "Adicionar origem",
-          "configured": "Fontes",
-          "empty": "Nenhuma fonte ainda",
-          "official": "Oficial",
-          "owner": "Proprietário: {{value0}}",
-          "pinnedCommit": "Fixado em {{value0}}",
-          "stale": "Não foi possível atualizar. Pode estar desatualizado.",
-          "refreshLabel": "Atualizar {{value0}}",
-          "removeLabel": "Remover {{value0}}",
-          "done": "Concluído"
-        },
         "AgentSkillSetupPanel": {
           "5289300939": "Não instalado",
           "9fcebceb2a": "Instalado",
@@ -7481,55 +7413,6 @@
           "livePaneOne": "1 painel ativo",
           "livePanes": "{{value0}} painéis ativos",
           "dca6780b3a": "Atualizar Servidores Orca Remotos"
-        },
-        "PluginInstallDialog": {
-          "localRequired": "Digite o caminho da pasta do plugin.",
-          "gitUrlRequired": "Digite uma URL de repositório.",
-          "gitUrlInvalid": "Use um link de repositório como https://github.com/owner/repo, owner/repo ou uma URL SSH.",
-          "title": "Instalar plugin",
-          "description": "Nada é executado até você ativar.",
-          "source": "Origem da instalação",
-          "localTab": "Pasta local",
-          "gitTab": "URL do Git",
-          "localLabel": "Caminho da pasta do plugin",
-          "localPlaceholder": "Caminho para uma pasta de plugin",
-          "localHelp": "A pasta com orca-plugin.json",
-          "gitLabel": "URL do repositório",
-          "gitPlaceholder": "https://github.com/acme/orca-notes",
-          "gitHelp": "Cole um link de repositório, release ou tag. Sem #tag ou #commit, o Orca usa a tag de versão mais recente.",
-          "cancel": "Cancelar",
-          "installing": "Instalando…",
-          "install": "Instalar",
-          "installFailed": "Falha na instalação do plugin. Verifique a origem e tente novamente.",
-          "checking": "Verificando…",
-          "continue": "Continuar",
-          "gitUrlCredentials": "Remova o nome de usuário ou o token da URL. O Orca usa seu login do Git.",
-          "gitRefInvalid": "A versão após # não é um nome válido de tag, branch ou commit.",
-          "gitRefNotFound": "Este repositório não tem nenhuma tag ou branch chamada {{value0}}.",
-          "gitUnreachable": "Não foi possível ler este repositório. Verifique a URL e se sua conta do Git tem acesso.",
-          "resolvedLatestTag": "Instala {{value0}}, a versão mais recente, no commit {{value1}}.",
-          "resolvedTag": "Instala {{value0}} no commit {{value1}}.",
-          "resolvedBranch": "Instala a branch {{value0}} como está agora, no commit {{value1}}.",
-          "resolvedCommit": "Instala o commit {{value0}}.",
-          "resolvedDefaultBranch": "Nenhuma tag de versão encontrada, então será instalado o commit mais recente, {{value0}}."
-        },
-        "PluginMarketplaceBrowser": {
-          "loadFailed": "Não foi possível carregar os plugins do catálogo.",
-          "refreshFailed": "Não foi possível atualizar os catálogos. Tente novamente.",
-          "manageSources": "Gerenciar origens",
-          "refreshing": "Atualizando…",
-          "refresh": "Atualizar",
-          "noInstalledTitle": "Nenhum plugin instalado",
-          "noInstalled": "Os plugins que você instalar aparecem aqui.",
-          "loading": "Carregando plugins do catálogo…",
-          "tryAgain": "Tentar novamente",
-          "noSourcesTitle": "Nenhum catálogo configurado",
-          "addSource": "Adicionar catálogo",
-          "noResultsTitle": "Nenhum plugin correspondente",
-          "noResults": "Nenhum plugin do catálogo corresponde a esta busca.",
-          "clearSearch": "Limpar busca",
-          "emptyTitle": "Nada listado ainda",
-          "empty": "Os catálogos configurados não listam nenhum plugin."
         },
         "ReleaseChannelSection": {
           "switchFailed": "Não foi possível mudar para essa versão.",
@@ -7589,7 +7472,6 @@
           "ceefb9d7f1": "Nenhum tema encontrado.",
           "imported_themes": "Importado",
           "search_terminal_themes": "Pesquisar temas de terminal",
-          "plugin_themes": "Plugins",
           "delete_imported_theme": "Excluir {{value0}}"
         },
         "auto": {
@@ -7802,24 +7684,6 @@
             "connect": "conectar",
             "12d2fdff3c": "Provedores de Tarefas"
           }
-        },
-        "PluginsSettingsSection": {
-          "systemLabel": "Sistema de plugins",
-          "loading": "Carregando plugins…",
-          "noInstalledResultsTitle": "Nenhum plugin correspondente",
-          "noInstalledResults": "Nenhum plugin instalado corresponde a esta busca.",
-          "emptyTitle": "Nenhum plugin instalado ainda",
-          "empty": "Navegue pela aba Todos para instalar plugins de um catálogo.",
-          "loadFailed": "Não foi possível carregar os plugins.",
-          "settingsUpdateFailed": "Não foi possível salvar as configurações do plugin.",
-          "install": "Instalar plugin",
-          "title": "Plugins",
-          "description": "Temas, idiomas, comandos e mais.",
-          "logsFailed": "Não foi possível carregar os logs do plugin.",
-          "rollbackFailed": "Não foi possível reverter este plugin. Uma versão imutável anterior pode não estar disponível.",
-          "alpha": "Alfa",
-          "fileTypeSuggestionsLabel": "Sugerir plugins para arquivos desconhecidos",
-          "restartFailed": "Não foi possível reiniciar {{value0}}."
         },
         "OpenInMenuSetting": {
           "03b00b1f64": "App personalizado",
@@ -8266,20 +8130,6 @@
           "tooltipTitle": "Substituições de repositório",
           "surface": "Chat ou CLI"
         },
-        "pluginError": {
-          "installManifestMissing": "Nenhum orca-plugin.json legível foi encontrado. Escolha a pasta raiz do plugin.",
-          "installManifestInvalid": "orca-plugin.json é inválido. Peça ao autor do plugin para corrigir o manifesto.",
-          "incompatible": "Este plugin requer uma versão diferente do Orca.",
-          "installUnsafePath": "O plugin contém um caminho de arquivo ou link simbólico inseguro e não foi instalado.",
-          "installLimit": "O plugin excede os limites de tamanho de instalação ou contagem de arquivos do Orca.",
-          "installGit": "O Orca não conseguiu obter a revisão Git fixada. Verifique a URL, o #ref, o acesso e a configuração do Git do sistema.",
-          "invalidManifestMissing": "A raiz do plugin está sem o orca-plugin.json. Adicione-o e depois atualize os plugins.",
-          "invalidManifest": "orca-plugin.json é inválido. Corrija-o e depois atualize os plugins.",
-          "installedManifestUnloadable": "Esta versão não pode ser carregada neste Orca. Atualize-a ou reinstale-a.",
-          "invalidArtifact": "Um arquivo de worker ou painel declarado está ausente ou é inseguro. Corrija os arquivos do plugin e depois atualize.",
-          "consentChanged": "O plugin mudou enquanto você o revisava. Feche esta caixa de diálogo e revise as permissões atualizadas.",
-          "installGitMoved": "O repositório mudou depois que o Orca o verificou. Tente novamente."
-        },
         "TaskSourceProviderCard": {
           "statusChecking": "Verificando…",
           "statusReady": "Pronto",
@@ -8342,17 +8192,6 @@
           "howToUseDescription": "Clique em um cartão para copiar um prompt. Use-os em uma worktree vinculada ao Linear depois que a skill for instalada.",
           "manageConnectionHint": "Revise os espaços de trabalho do Linear conectados e as chaves de API em",
           "manageConnectionLink": "Integrações"
-        },
-        "PluginConsentProvenance": {
-          "official": "Oficial",
-          "bundled": "Incluído com o Orca",
-          "local": "Pasta local",
-          "community": "Comunidade",
-          "source": "Origem",
-          "sourceLabel": "Origem",
-          "commit": "Commit fixado",
-          "localCommit": "Pasta local — sem commit",
-          "indexCommit": "Commit do índice"
         },
         "TaskSourceShowInTasksStep": {
           "shown": "Exibido",
@@ -8455,18 +8294,6 @@
           "distroRequired": "Escolha uma distro do WSL antes que os projetos possam herdar o WSL.",
           "wslDescription": "Detecta e inicia agentes em {{value0}} via WSL para projetos que não substituem seu runtime."
         },
-        "PluginDevelopmentSection": {
-          "saveFailed": "Não foi possível salvar os caminhos de plugin de desenvolvimento.",
-          "pathRequired": "Digite o caminho da pasta do plugin.",
-          "title": "Desenvolvimento",
-          "remove": "Remover",
-          "pathLabel": "Caminho da pasta do plugin de desenvolvimento",
-          "placeholder": "Caminho para uma pasta de plugin",
-          "add": "Adicionar caminho",
-          "teamDisabled": "As pastas de desenvolvimento foram desativadas pela sua equipe.",
-          "reviewHelp": "Revisado uma vez. Edições de código depois rodam sem perguntar.",
-          "dialogTitle": "Pastas de desenvolvimento"
-        },
         "GeneralPane": {
           "confirm_running_work_close": "Confirmar antes de fechar chats ou terminais ativos",
           "5cb5475664": "Confirmar antes de fechar abas fixadas",
@@ -8474,10 +8301,6 @@
         },
         "RepositorySourceControlAiSection": {
           "112f3b934f": "IA de Controle de Versão"
-        },
-        "PluginMarketplaceListingRow": {
-          "blocked": "Bloqueado pela lista de segurança do Orca: {{value0}}",
-          "install": "Instalar"
         },
         "useWarpThemeImport": {
           "unknown_error": "Erro desconhecido",
@@ -8543,17 +8366,6 @@
           "remoteServerCredentialsNewProjects": "As credenciais e verificações de conta deste provedor são gerenciadas por este servidor remoto. Para usar outro host, altere Configurações > Servidores Orca remotos > Novos projetos abrem em.",
           "localCredentialsNewProjects": "As credenciais e verificações de conta deste provedor são gerenciadas por este cliente desktop. Para usar um servidor, altere Configurações > Servidores Orca remotos > Novos projetos abrem em."
         },
-        "plugins": {
-          "search": {
-            "title": "Plugins",
-            "description": "Instale e gerencie plugins experimentais do Orca.",
-            "install": "instalar plugin",
-            "permissions": "permissões de plugin",
-            "logs": "logs de plugin",
-            "development": "plugins de desenvolvimento",
-            "aliases": "plugins extensões complementos mods extensions"
-          }
-        },
         "BrowserHomePageSetting": {
           "d4ddcd0056": "Salvar",
           "37a30c5bfd": "https://google.com",
@@ -8610,23 +8422,6 @@
         "BrowserLinkRoutingBackgroundSetting": {
           "title": "Abrir links em segundo plano",
           "description": "Links do terminal, do chat e do markdown abrem no navegador sem tirar o foco de onde você clicou."
-        },
-        "PluginKeybindingConsentPreview": {
-          "worktree": "Somente em um espaço de trabalho"
-        },
-        "PluginRemoveDialog": {
-          "title": "Remover {{value0}}?",
-          "description": "Os dados também são removidos.",
-          "cancel": "Cancelar",
-          "remove": "Remover",
-          "pausesAutomations": "As automações que ele criou ficam pausadas e continuam pausadas se você instalá-lo novamente."
-        },
-        "PluginRollbackDialog": {
-          "title": "Reverter {{value0}}?",
-          "description": "Restaura a versão anterior.",
-          "cancel": "Cancelar",
-          "confirm": "Reverter",
-          "descriptionVersion": "Restaura a versão {{value0}}."
         },
         "AppIconSelector": {
           "d5a112dc9b": "Próximo ícone",
@@ -9335,196 +9130,12 @@
           "searchPlaceholder": "Pesquisar versões…",
           "noMatches": "Nenhuma versão correspondente."
         },
-        "pluginInstallAction": {
-          "installed": "{{value0}} instalado",
-          "tryIt": "Experimentar",
-          "mismatch": "O download não corresponde ao catálogo. Nada foi instalado.",
-          "catalogChanged": "O catálogo mudou. Atualize e tente de novo.",
-          "blocked": "A lista de segurança do Orca bloqueia este plugin.",
-          "downloadFailed": "Não foi possível baixar. Verifique sua conexão."
-        },
-        "PluginContributionActionCommand": {
-          "needsWorkspace": "Requer um espaço de trabalho aberto",
-          "seeLogs": "Veja os logs abaixo",
-          "run": "Executar",
-          "runName": "Executar {{value0}}",
-          "ran": "{{value0}} executado",
-          "failed": "{{value0}} falhou"
-        },
-        "PluginContributionActionPanel": {
-          "open": "Abrir painel",
-          "openName": "Abrir painel: {{value0}}",
-          "needsWorkspace": "Requer um espaço de trabalho aberto"
-        },
-        "PluginDetailPage": {
-          "stoppedBody": "Continuou falhando. Reinicie para tentar de novo.",
-          "needsOrcaBody": "Você tem o Orca {{value0}}.",
-          "back": "Plugins",
-          "info": "Informações",
-          "version": "Versão",
-          "latest": "Mais recente",
-          "requires": "Requer",
-          "requiresValue": "Orca {{value0}} ou posterior",
-          "categories": "Categorias",
-          "pluginId": "ID do plugin",
-          "repository": "Repositório",
-          "newerBody": "O catálogo mudou enquanto você estava aqui.",
-          "showNewer": "Ver a nova",
-          "stoppedDataBody": "Não foi possível carregar os arquivos. Reinicie para tentar de novo.",
-          "bundled": "Incluído no Orca",
-          "localFolder": "Pasta local",
-          "gitUrl": "URL do Git",
-          "stoppedTitle": "Parado após um erro",
-          "invalidTitle": "O Orca não consegue carregar este plugin",
-          "needsOrcaTitle": "Requer o Orca {{value0}} ou posterior",
-          "newerTitle": "Versão mais recente disponível",
-          "alsoListedBy": "Também listado por {{value0}}. As atualizações vêm apenas do catálogo de onde foi instalado; para trocar, remova-o e instale-o novamente.",
-          "backToPlugin": "Voltar"
-        },
-        "PluginDetailSections": {
-          "typeLanguagePack": "Idioma da interface",
-          "typeAppTheme": "Tema do app",
-          "typeTerminalTheme": "Tema do terminal",
-          "typeIconTheme": "Tema de ícones de arquivo",
-          "typeSyntax": "Realce de sintaxe",
-          "typeInstructions": "Instruções para agentes",
-          "typePanel": "Painel lateral",
-          "typeWorker": "Código em segundo plano",
-          "adds": "Adiciona ao Orca",
-          "replaces": "Substitui seu atalho de {{value0}}",
-          "changeShortcuts": "Alterar em Atalhos",
-          "command": "Comando",
-          "access": "Pode acessar",
-          "accessLoading": "Lendo o plugin…",
-          "accessFailed": "Não foi possível ler o acesso",
-          "retry": "Tentar de novo",
-          "noAccessReach": "Nada fora dos próprios arquivos",
-          "customEditor": "Editor",
-          "panel": "Painel da barra lateral",
-          "logs": "Logs",
-          "copyLogs": "Copiar"
-        },
-        "PluginInstallConsent": {
-          "noOtherAccess": "Nenhum outro acesso",
-          "replacesShortcut": "{{value0}} ({{value1}}) substitui seu atalho para {{value2}}.",
-          "updatesKeepApproval": "Atualizações só perguntam de novo por novo acesso",
-          "fullAccessUpdates": "Atualizações podem mudar o código sem perguntar",
-          "editsFileTypes": "Abre e edita arquivos {{value0}} no Orca. Pode ler os arquivos que abre.",
-          "install": "Instalar e ativar",
-          "keepOff": "Manter desativado",
-          "replacesAction": "{{value0}} é executado em vez do {{value1}} do Orca. Você pode alterná-lo novamente na página do plugin."
-        },
-        "PluginManagerRows": {
-          "requiredByTeam": "Exigido pela sua equipe",
-          "reinstall": "Reinstalar",
-          "crashedCount": "Falhou {{value0}} vezes seguidas",
-          "crashed": "Falhou ao iniciar",
-          "remove": "Remover…",
-          "review": "Revisar",
-          "restart": "Reiniciar",
-          "viewError": "Ver erro",
-          "copyId": "Copiar ID do plugin",
-          "checkUpdate": "Verificar atualização",
-          "bundledWithOrca": "Incluído com o Orca",
-          "installName": "Instalar {{value0}}",
-          "crashedOnce": "Falhou uma vez",
-          "updateLabel": "Atualizar {{value0}} para {{value1}}",
-          "update": "Atualizar para {{value0}}",
-          "needsOrca": "Requer Orca {{value0}}",
-          "rollbackTo": "Reverter para {{value0}}…",
-          "copyContentHash": "Copiar hash do conteúdo",
-          "reviewUpdate": "Revisar atualização",
-          "dataLoadFailed": "Não foi possível carregar os arquivos",
-          "copied": "ID do plugin copiado",
-          "copyFailed": "Não foi possível copiar o ID do plugin.",
-          "details": "Detalhes",
-          "unverified": "Não verificado",
-          "updateAvailable": "atualização {{value0}} disponível",
-          "updateNeedsReview": "atualização {{value0}} precisa de revisão",
-          "updatedTo": "atualizado para {{value0}}"
-        },
-        "PluginPageAction": {
-          "contentOnly": "Somente conteúdo",
-          "failedTitle": "Não foi possível instalar {{value0}}"
-        },
-        "PluginSettingsMenu": {
-          "autoUpdateHint": "Só pergunta de novo por novo acesso",
-          "label": "Configurações de plugins",
-          "development": "Pastas de desenvolvimento…",
-          "autoUpdateLabel": "Atualizar plugins automaticamente"
-        },
-        "PluginUpdateAllDialog": {
-          "allAccess": "Ver todo o acesso",
-          "current": "Já instalado",
-          "needsOrca": "Requer Orca {{value0}} ou posterior",
-          "newCommands": "Comandos",
-          "newContributions": "Recursos que agem por você",
-          "newEvents": "Reage a mais eventos do Orca",
-          "newPanels": "Adiciona painéis",
-          "newShortcuts": "Atalhos de teclado",
-          "previewError": "Não foi possível ler esta atualização",
-          "update": "Atualizar",
-          "failed": "Não foi possível atualizar {{value0}}. Os outros foram atualizados.",
-          "cancel": "Cancelar",
-          "updateOne": "Atualizar 1 plugin",
-          "updateMany": "Atualizar {{value0}} plugins",
-          "failedAll": "Não foi possível atualizar {{value0}}. Nada foi atualizado.",
-          "close": "Fechar",
-          "retry": "Tentar novamente",
-          "updated": "Atualizado",
-          "replacesAction": "{{value0}} é executado em vez do {{value1}} do Orca",
-          "newFileTypes": "Muda quais arquivos ele abre",
-          "newHooks": "Pode alterar ou interromper o que o Orca e seus agentes fazem",
-          "newSettings": "Uma página de configurações",
-          "newStatusBarItems": "Itens da barra de status",
-          "opensFileTypes": "Abre novos tipos de arquivo: {{value0}}",
-          "becomesDefaultEditor": "Passa a ser o editor padrão para {{value0}}",
-          "needApproval": "Precisam da sua aprovação",
-          "readyToUpdate": "Prontas para atualizar",
-          "movedRepository": "Vem de outro repositório"
-        },
-        "PluginThemeUseNow": {
-          "useForLight": "Usar no claro:",
-          "useForDark": "Usar no escuro:",
-          "assignedLight": "{{value0}} definido como tema claro",
-          "assignedDark": "{{value0}} definido como tema escuro",
-          "saveFailed": "Não foi possível salvar o tema. Tente novamente.",
-          "label": "Usar agora:"
-        },
         "AppearanceInterfaceSection": {
           "lightTheme": "Tema claro",
           "darkTheme": "Tema escuro",
           "themeSlot": {
             "description": "Cores do app para este modo."
-          },
-          "pluginIconTheme": {
-            "title": "Tema de ícones",
-            "description": "Ícones de arquivos e pastas de um plugin ativado.",
-            "builtIn": "Integrado",
-            "search": "Buscar temas de ícones…"
           }
-        },
-        "PluginInUseAction": {
-          "inUseDark": "Em uso · Escuro",
-          "inUseLight": "Em uso · Claro",
-          "inUse": "Em uso",
-          "useName": "Usar {{value0}}",
-          "use": "Usar"
-        },
-        "PluginsAlphaNotice": {
-          "label": "Alpha:",
-          "body": "A interface de plugins pode mudar. Espere nuances.",
-          "dismiss": "Dispensar aviso Alpha"
-        },
-        "PluginStatus": {
-          "needsReview": "Precisa de revisão",
-          "restarting": "Reiniciando",
-          "running": "Em execução",
-          "blocked": "Bloqueado",
-          "stopped": "Parado",
-          "cantLoad": "Não carrega",
-          "off": "Desativado",
-          "on": "Ativado"
         },
         "notification": {
           "settings": {
@@ -9564,215 +9175,12 @@
             "shortcut": "atalho"
           }
         },
-        "PluginUpdateReview": {
-          "title": "Revisar a atualização de {{value0}}",
-          "approve": "Aprovar e atualizar",
-          "uncompared": "O Orca não conseguiu comparar esta versão com a que você aprovou. Confira o que ela pode acessar antes de atualizar.",
-          "newInVersion": "Novidades nesta versão:",
-          "titleMany": "Revisar {{value0}} atualizações",
-          "history": "Ver as alterações no GitHub"
-        },
-        "PluginNotOfficialWarning": {
-          "unknownPublisher": "seu editor",
-          "install": "Confirme que você confia em {{value0}} antes de instalar. Este plugin executa o código do editor dentro do Orca.",
-          "update": "Confirme que você confia em {{value0}} antes de atualizar. Este plugin executa o código do editor dentro do Orca.",
-          "installed": "Confirme que você confia em {{value0}}. Este plugin executa o código do editor dentro do Orca.",
-          "label": "Não é um plugin oficial:",
-          "translations": "Traduções podem alterar qualquer texto do Orca. Confirme que você confia em {{value0}}.",
-          "community": "Plugin da comunidade"
-        },
-        "PluginCardAction": {
-          "installed": "Instalado",
-          "installing": "Instalando…",
-          "reviewLabel": "Revisar e instalar {{value0}}",
-          "review": "Revisar e instalar",
-          "retry": "Tentar novamente"
-        },
-        "PluginContributionActionLanguage": {
-          "switch": "Mudar idioma",
-          "switchTo": "Mudar o idioma para {{value0}}",
-          "switchBack": "Voltar",
-          "switchBackFrom": "Voltar de {{value0}}",
-          "failed": "Não foi possível mudar o idioma"
-        },
-        "PluginContributionActionSyntax": {
-          "openExtension": "Abrir qualquer arquivo {{value0}}",
-          "openFilename": "Abrir {{value0}}"
-        },
-        "PluginDetailInfo": {
-          "previous": "Anterior",
-          "updated": "Atualizado",
-          "license": "Licença",
-          "whatsNew": "Novidades",
-          "installs": "Instalações",
-          "hashCopied": "Hash de conteúdo copiado",
-          "hashCopyFailed": "Não foi possível copiar o hash.",
-          "readme": "Ler o README no {{value0}}"
-        },
-        "PluginFilterPopover": {
-          "kind": "Categoria",
-          "catalog": "Catálogo",
-          "clear": "Limpar filtros",
-          "themes": "Temas",
-          "codeLanguages": "Linguagens",
-          "translations": "Traduções",
-          "icons": "Ícones",
-          "commands": "Comandos e painéis",
-          "catalogLabel": "Filtrar por catálogo",
-          "editors": "Editores",
-          "games": "Jogos",
-          "agents": "Agentes",
-          "integrations": "Integrações"
-        },
-        "PluginListEmptyStates": {
-          "noFilterMatches": "Nenhum plugin corresponde a estes filtros",
-          "clearBoth": "Limpar busca e filtros",
-          "pageGone": "Este plugin não está mais instalado nem listado."
-        },
-        "PluginManager": {
-          "retry": "Tentar de novo",
-          "installed": "Instalados",
-          "installedFailedTitle": "Não foi possível ler seus plugins instalados.",
-          "updatesTitle": "Atualizações",
-          "refreshLabel": "Atualizar catálogos",
-          "noResultsTitle": "Nenhum plugin corresponde a “{{value0}}”",
-          "noneInstalledTitle": "Nenhum plugin instalado",
-          "browseAll": "Ver todos os plugins",
-          "resultCount": "{{value0}} plugins correspondem",
-          "resultCountOne": "1 plugin corresponde",
-          "updateAll": "Atualizar tudo…",
-          "notFromCatalog": "fora de catálogo",
-          "allInstalledTitle": "Todos os plugins do catálogo estão instalados",
-          "showInstalled": "Mostrar plugins instalados",
-          "verified": "verificado",
-          "unverified": "não verificado",
-          "catalogLoading": "Catálogo",
-          "catalogFailedTitle": "Não foi possível carregar o catálogo de plugins.",
-          "catalogFailedBody": "Seus plugins instalados continuam funcionando.",
-          "sourceFailedTitle": "Não foi possível carregar este catálogo.",
-          "sourceFailedBody": "Seus plugins instalados continuam funcionando.",
-          "sources": "Fontes…",
-          "sourceStaleTitle": "Não foi possível atualizar este catálogo.",
-          "sourceStaleBody": "Mostrando a cópia de {{value0}}.",
-          "shownOf": "{{value0}} de {{value1}}"
-        },
-        "pluginThemeApply": {
-          "nowUsing": "Usando {{value0}}",
-          "switchBack": "Voltar"
-        },
-        "pluginConsentCopy": {
-          "addsCommands": "Adiciona comandos",
-          "addsPanel": "Adiciona um painel",
-          "contentOnly": "Somente conteúdo",
-          "fullAccess": "Acesso total",
-          "opensAndEditsFiles": "Abre e edita arquivos",
-          "runsPluginCode": "Executa código do plugin"
-        },
-        "pluginTryAction": {
-          "incompleteLanguage": "Este pacote de idioma está incompleto demais para mudar para ele."
-        },
-        "PluginUpdateReviewToast": {
-          "movedTitle": "{{value0}} {{value1}} vem de outro repositório",
-          "accessTitle": "{{value0}} {{value1}} quer mais acesso",
-          "manyTitle": "{{value0}} atualizações de plugins precisam da sua revisão",
-          "dismiss": "Dispensar",
-          "movedInstalled": "Ele fica desativado até você revisá-lo.",
-          "approveAll": "Aprovar e atualizar tudo",
-          "approveOne": "Aprovar e atualizar",
-          "details": "Detalhes",
-          "failed": "Não foi possível atualizar {{value0}}",
-          "morePlugins": "e mais {{value0}} plugins",
-          "uncompared": "O Orca não conseguiu compará-la com a versão que você aprovou.",
-          "held": "{{value0}} mudou depois da sua revisão, então aguarda sua revisão em Configurações → Plugins."
-        },
-        "PluginInstallTrustDialog": {
-          "titleFolder": "Confirme que você confia nesta pasta",
-          "title": "Confirme que você confia em {{value0}}",
-          "theme": "Este tema é de {{value0}}, não do Orca. Instale apenas plugins de autores em quem você confia.",
-          "content": "Este plugin é de {{value0}}, não do Orca. Instale apenas plugins de autores em quem você confia.",
-          "translations": "Esta tradução é de {{value0}}, não do Orca. Traduções podem alterar qualquer texto do Orca, então instale-as apenas de autores em quem você confia.",
-          "code": "Este plugin é de {{value0}}, não do Orca. Ele executa o código do publicador dentro do Orca, então instale-o apenas se você confia em {{value0}}.",
-          "git": "O Orca não verificou este repositório. Um plugin dele pode executar o código do publicador dentro do Orca, então instale-o apenas se você confia em {{value0}}.",
-          "localFolder": "Esta é uma pasta local não verificada. Um plugin dela pode executar código dentro do Orca, então instale-o apenas se você confia na origem.",
-          "devFolder": "Esta é uma pasta local não verificada. O Orca carrega o plugin como está, e edições de código posteriores são executadas sem perguntar, então adicione apenas pastas em que você confia.",
-          "publisher": "Publicador",
-          "repository": "Repositório",
-          "folder": "Pasta",
-          "catalog": "Catálogo",
-          "cancel": "Cancelar",
-          "addFolder": "Adicionar pasta",
-          "install": "Instalar"
-        },
-        "PluginAddMenu": {
-          "add": "Adicionar plugin",
-          "folder": "De uma pasta…",
-          "git": "De uma URL do Git…",
-          "sources": "Fontes do catálogo…"
-        },
-        "PluginSettingsOverview": {
-          "offTitle": "Os plugins estão desativados",
-          "offAutomations": "As automações criadas por plugins ficam pausadas e continuam pausadas quando os plugins são reativados."
-        },
-        "pluginContributions": {
-          "dark": "Escuro",
-          "light": "Claro",
-          "languageIncomplete": "{{value0}}% traduzido, incompleto demais para usar como idioma do Orca",
-          "languageCoverage": "Idioma da interface · {{value0}}% traduzido",
-          "newFileMenu": "Adiciona ao menu +",
-          "editorReplacesViewer": "Abre {{value0}} em vez do visualizador do Orca",
-          "editorMayReplaceViewer": "Pode abrir {{value0}} em vez do visualizador do Orca",
-          "statusBar": "Barra de status"
-        },
-        "PluginPageHero": {
-          "screenshots": "Capturas de tela",
-          "openScreenshot": "Abrir captura: {{value0}}",
-          "position": "{{value0}} de {{value1}}",
-          "previous": "Captura anterior",
-          "next": "Próxima captura"
-        },
-        "PluginContributionActionEvents": {
-          "worktreeCreated": "Quando um espaço de trabalho é criado",
-          "worktreeRemoved": "Quando um espaço de trabalho é removido",
-          "agentStatusChanged": "Quando o status de um agente muda",
-          "detail": "Código em segundo plano é executado",
-          "workspaceChanged": "Quando você muda de espaço de trabalho ou seus terminais mudam"
-        },
-        "PluginChips": {
-          "updateNeedsReview": "Atualização precisa de revisão",
-          "updatedTo": "Atualizado para {{value0}}",
-          "devUnverified": "Dev · não verificado"
-        },
-        "PluginContributionActionNewFile": {
-          "create": "Criar"
-        },
         "AppearanceThemeControl": {
-          "dynamic": "dinâmico",
           "searchThemes": "Buscar temas…",
-          "noThemes": "Nenhum tema corresponde à sua busca.",
-          "useTerminalTheme": "Usar cores do tema",
-          "browseThemes": "Explorar temas",
-          "moreThemes": "Mais temas",
-          "moreThemesLoading": "Carregando temas…",
-          "installingTheme": "Instalando {{value0}}…",
           "7ad388ec82": "Combinar com o Terminal"
         },
         "SettingsSearchableSelect": {
           "noMatches": "Nenhum resultado."
-        },
-        "PluginAuthor": {
-          "catalogClaim": "Publicador listado por {{catalog}}. A autoria não foi verificada.",
-          "unnamedCatalogClaim": "Publicador listado pelo catálogo. A autoria não foi verificada.",
-          "gitClaim": "Publicador obtido pelo Orca a partir da URL do repositório. A autoria não foi verificada.",
-          "unknownClaim": "A origem do publicador é desconhecida. A autoria não foi verificada.",
-          "manifestClaim": "Publicador declarado pelo plugin. A autoria não foi verificada.",
-          "publisher": "Publicador",
-          "catalogByline": "Listado como {{publisher}} por {{catalog}}",
-          "publisherByline": "Publicador: {{publisher}}",
-          "declaredByline": "Publicador declarado: {{publisher}}",
-          "shownPluginCount_one": "{{count}} plugin correspondente exibido, incluindo este",
-          "shownPluginCount_other": "{{count}} plugins correspondentes exibidos, incluindo este",
-          "samePublisher": "Mais itens listados como {{value0}}",
-          "shownPluginCount_many": "{{count}} plugins correspondentes exibidos, incluindo este"
         },
         "editorTypography": {
           "fontSizeUnit": "px",
@@ -9801,10 +9209,6 @@
           "smoothingKw": "suavização",
           "antialiasingKw": "suavização",
           "thinKw": "texto fino"
-        },
-        "PluginSettingsSection": {
-          "reset": "Restaurar",
-          "title": "Configurações"
         },
         "FontAutocomplete": {
           "installedFontsUnavailable": "Não foi possível listar as fontes instaladas. Digite qualquer nome de fonte instalada para usá-la."
@@ -11310,14 +10714,6 @@
             "8c2d5fab13": "Copiar hash do commit",
             "9d3e60bc24": "Copiar mensagem do commit",
             "ae4f71cd35": "Explicar alterações"
-          },
-          "PluginPanel": {
-            "unavailable": "Este painel de plugin não está mais disponível.",
-            "loading": "Carregando painel de plugin...",
-            "unresponsive": "Este painel de plugin parou de responder e foi suspenso.",
-            "loadFailed": "Não foi possível carregar o painel de plugin.",
-            "needsDesktop": "Este painel funciona apenas no aplicativo Orca para desktop.",
-            "needsIsolatedFrames": "Este painel não está disponível porque precisa de quadros isolados de plugins, que estão desativados."
           },
           "CreateHostedReviewBasePicker": {
             "205ef284fa": "Branch base",
@@ -13769,8 +13165,7 @@
                 "action": "Salvar como UTF-8"
               }
             },
-            "bytesUpdateRequired": "Salvar arquivos binários aqui requer um servidor Orca mais recente. Atualize o servidor Orca e tente novamente.",
-            "deniedByPlugin": "O plugin {{plugin}} recusou este salvamento: {{reason}}"
+            "bytesUpdateRequired": "Salvar arquivos binários aqui requer um servidor Orca mais recente. Atualize o servidor Orca e tente novamente."
           }
         },
         "CheckRunAnnotations": {
@@ -13851,34 +13246,6 @@
         },
         "richMarkdownBlobImagePaste": {
           "saveFailed": "Não foi possível salvar a imagem colada ao lado do documento. Ela pode não carregar após reiniciar o Orca."
-        },
-        "PluginFileTypeSuggestion": {
-          "message": "Um plugin pode abrir arquivos .{{value0}}: {{value1}}",
-          "view": "Ver plugin",
-          "notNow": "Agora não",
-          "never": "Não sugerir para .{{value0}}",
-          "editorMessage": "Um plugin adiciona um editor para arquivos .{{value0}}: {{value1}}"
-        },
-        "PluginCustomEditorFrame": {
-          "loading": "Carregando editor…",
-          "unresponsive": "{{value0}} parou de responder. Mude para Código-fonte para continuar editando.",
-          "loadFailed": "Não foi possível carregar {{value0}}. Mude para Código-fonte para editar este arquivo.",
-          "editTooLarge": "Este arquivo é grande demais para {{value0}} salvar alterações. Use Código-fonte.",
-          "saveBlocked": "Não foi possível salvar as alterações mais recentes de {{value0}}.",
-          "editsHeld": "{{value0}} está enviando alterações rápido demais; o Orca aplicará a mais recente em breve.",
-          "largeFile": "Arquivo grande — pode levar um momento."
-        },
-        "PluginBytesCustomEditorSurface": {
-          "retry": "Tentar novamente",
-          "tooLarge": "{{value0}} é grande demais para abrir no {{value1}} ({{value2}}; o limite é {{value3}}).",
-          "unsupported": "{{value0}} não consegue ler este arquivo de onde ele está armazenado. Atualize o servidor do Orca que o hospeda ou mude para Código-fonte.",
-          "readFailed": "Não foi possível ler {{value0}} para {{value1}}. {{value2}}"
-        },
-        "PluginEditorNeedsDesktopNotice": {
-          "browser": "{{value0}} funciona apenas em um quadro isolado, indisponível nos clientes de navegador.",
-          "isolationOff": "{{value0}} funciona apenas em um quadro isolado, mas os quadros isolados de plugins estão desativados.",
-          "heading": "Este editor precisa do aplicativo de desktop Orca",
-          "openSource": "Abrir código-fonte"
         },
         "MarkdownDefaultViewContextMenu": {
           "label": "Visualização Markdown padrão"
@@ -18189,22 +17556,9 @@
             "unavailable": "Indisponível"
           }
         },
-        "pluginPanelBridgeHost": {
-          "actionsUnavailable": "As ações de plugin não estão disponíveis neste cliente.",
-          "messageTooLarge": "A mensagem excede o limite de tamanho.",
-          "tooManyRequests": "Muitas requisições."
-        },
         "FolderWorkspaceSourceControl": {
           "openWorktree": "Abrir este worktree",
           "reconnect": "Reconecte para ver as alterações deste worktree."
-        },
-        "PluginDeclarativePanel": {
-          "dismissLoadError": "Descartar",
-          "invalidTree": "O painel enviou um layout que o Orca não pode mostrar.",
-          "loadFailed": "{{value0}} falhou ao carregar.",
-          "loadFailedKeptLastGood": "{{value0}} falhou ao carregar. Mostrando a última versão carregada.",
-          "pluginMessage": "Mensagem de {{value0}}: {{value1}}",
-          "reloaded": "Recarregado"
         }
       },
       "cmd": {
@@ -18267,11 +17621,6 @@
                 "project": "Projeto"
               }
             }
-          },
-          "pluginQuickActions": {
-            "description": "Comando de plugin {{value0}}",
-            "keyword": "comando de plugin",
-            "newFileDescription": "Cria um arquivo {{value0}} sem título no espaço de trabalho ativo."
           }
         }
       },
@@ -18417,7 +17766,6 @@
         "projectsGroupsHeader": "Projetos e Grupos",
         "projectBadge": "Projeto",
         "repoGroupBadge": "Grupo de repositório",
-        "pluginCommandFailed": "Não foi possível executar o comando do plugin.",
         "recentChatsTerminalsHeader": "Chats e Terminais Recentes",
         "27f10cca63": "Buscar chats, terminais, worktrees, configurações e ações...",
         "2770f02910": "Buscar chats, terminais, worktrees, configurações e ações",
@@ -19338,26 +18686,6 @@
         "04d73b72dc": "Título da issue",
         "1e08a1ec80": "O título é obrigatório"
       },
-      "pluginCatalog": {
-        "PluginCatalogLayout": {
-          "title": "Plugins",
-          "filter": "Filtro de plugin",
-          "all": "Todos",
-          "installed": "Instalados",
-          "searchLabel": "Buscar plugins",
-          "searchPlaceholder": "Pesquisar plugins",
-          "updates": "Atualizações",
-          "clearSearch": "Limpar busca",
-          "notInstalled": "Não instalado"
-        },
-        "PluginListRow": {
-          "official": "Oficial"
-        },
-        "PluginListGroup": {
-          "showAll": "Mostrar mais {{value0}}",
-          "showAllTotal": "Mostrar todos os {{value0}} plugins"
-        }
-      },
       "native": {
         "chat": {
           "NativeChatLaunchRetry": {
@@ -19724,52 +19052,6 @@
           "clientUnsupported": "Não é possível executar “{{action}}” — este cliente e este runtime não oferecem suporte a essa ação."
         }
       },
-      "plugins": {
-        "list": {
-          "PluginsSectionDescription": {
-            "openWith": "Abrir com (exceto ao digitar em um campo de texto do Orca)"
-          }
-        },
-        "pluginInstallCount": {
-          "installs": "{{value0}} instalações"
-        },
-        "PluginCatalogLinkDialog": {
-          "failed": "Não foi possível adicionar este catálogo.",
-          "title": "Adicionar o catálogo {{value0}}?",
-          "cancel": "Cancelar",
-          "add": "Adicionar catálogo",
-          "body": "Um link pediu para mostrar {{value0}} deste catálogo. Adicione catálogos apenas de pessoas em quem você confia."
-        },
-        "pluginNameDisambiguation": {
-          "nameWithPublisher": "{{value0}} ({{value1}})"
-        },
-        "declarative": {
-          "PluginDeclarativeView": {
-            "unsupported": "{{value0}} não está disponível nesta versão do Orca"
-          },
-          "KeyValue": {
-            "yes": "Sim",
-            "no": "Não"
-          },
-          "Skeleton": {
-            "loading": "Carregando"
-          },
-          "Table": {
-            "yes": "Sim",
-            "empty": "Nenhuma linha",
-            "loading": "Carregando mais…"
-          },
-          "Tree": {
-            "loading": "Carregando…"
-          }
-        },
-        "PluginCommandReplacementRow": {
-          "title": "{{value0}} é executado em vez do {{value1}} do Orca",
-          "conflict": "Não usado: {{value0}}, instalado primeiro, o substitui",
-          "detail": "No atalho, na paleta e nos menus. Se o plugin falhar, o comando do Orca será executado.",
-          "switch": "Use {{value0}} em vez de {{value1}} do Orca"
-        }
-      },
       "agent-workspace-trust-decision": {
         "trust-repository": "Confiar no repositório",
         "let-agents-ask": "Deixar os agentes perguntarem",
@@ -19888,18 +19170,14 @@
         },
         "looks": {
           "activeNow": "agora",
-          "browsePlugins": "Explorar plugins",
-          "browseThemePlugins": "Explorar plugins de temas",
           "colorMode": "Modo de cor",
           "darkLook": "Visual escuro",
           "darkLooks": "Visuais escuros",
           "lightLook": "Visual claro",
           "lightLooks": "Visuais claros",
-          "moreThemes": "Mais temas",
           "next": "Mais visuais",
           "orcaDark": "Orca escuro",
           "orcaLight": "Orca claro",
-          "pluginsHint": "Há mais temas disponíveis como plugins.",
           "previous": "Visuais anteriores",
           "showsWhenDark": "Aparece quando o sistema está no modo escuro",
           "showsWhenLight": "Aparece quando o sistema está no modo claro",
@@ -23290,12 +22568,7 @@
   },
   "onboarding": {
     "language": {
-      "back": "Idiomas",
-      "requestPrompt": "Qual idioma você gostaria que o Orca oferecesse?",
-      "requestError": "Não foi possível registrar sua solicitação. Tente novamente.",
       "retry": "Tentar novamente",
-      "requestAction": "Solicitar idioma",
-      "title": "Idioma de exibição",
       "settingsError": "Não foi possível carregar suas configurações.",
       "loadingSettings": "Carregando configurações…",
       "loading": "Carregando idioma…"
@@ -23470,7 +22743,6 @@
       "746ff0c872": "Minimizar Painel do Espaço de Trabalho Flutuante",
       "437260810f": "Alternar Espaços de Trabalho em Repouso",
       "3acf4e9eb1": "Pesquisar Configurações",
-      "5c1a9f83e0": "Abrir plugins",
       "da4e681113": "Mostrar Busca",
       "f233164080": "Aumentar Zoom",
       "0feb1f0496": "Selecionar Espaço de Trabalho 1–9",
@@ -25091,50 +24363,6 @@
       "projectSplit": "Este projeto também contém um repositório que não está convertendo, então nada mudou."
     }
   },
-  "plugins": {
-    "blockedByTeam": "Bloqueado pela sua equipe.",
-    "requiredFailures": {
-      "toast": "Não foi possível instalar um plugin obrigatório",
-      "open": "Abrir Plugins",
-      "label": "Exigido pela sua equipe",
-      "body": "O Orca não conseguiu instalar {{plugin}}."
-    },
-    "frameSaveAs": {
-      "title": "Salvar arquivo",
-      "allFiles": "Todos os arquivos"
-    },
-    "frameOpenExternal": {
-      "open": "Abrir",
-      "cancel": "Cancelar",
-      "message": "{{plugin}} deseja abrir {{host}}",
-      "alwaysAllow": "Sempre permitir {{host}} para este plugin"
-    },
-    "actionConfirmation": {
-      "cancel": "Cancelar",
-      "deleteAutomation": "{{plugin}} quer excluir a automação “{{automation}}”",
-      "deleteAutomationDetail": "O plugin não criou esta automação. O agendamento dela será interrompido e ela será removida de Automações.",
-      "delete": "Excluir",
-      "changeAutomation": "{{plugin}} quer alterar a automação “{{automation}}”",
-      "changeAutomationDetail": "O plugin não criou esta automação. Ele alteraria: {{fields}}.",
-      "change": "Alterar",
-      "changeElevatedAutomationDetail": "Esta automação executa o agente com configurações extras que você escolheu (argumentos, um modo de permissão ou um comando de pré-verificação). O plugin alteraria: {{fields}}.",
-      "newPrompt": "Novo prompt: “{{prompt}}”",
-      "unknownProject": "um projeto desconhecido",
-      "automationNewWorkspaces": "Automação {{id}}: em um novo espaço de trabalho de {{project}} a cada execução, conforme {{schedule}}.",
-      "automationInWorkspace": "Automação {{id}}: em {{project}} / {{workspace}}, conforme {{schedule}}."
-    },
-    "catalog": {
-      "managedByTeam": "Gerenciado pela sua equipe",
-      "managedByNamedTeams": "Gerenciado por {{teams}}",
-      "teamPublisher": "Sua equipe"
-    },
-    "displayText": {
-      "tb0b38488": "Temas do GitHub para o Orca",
-      "tb8aa98fc": "Temas padrão do VS Code para o Orca",
-      "t0f9f5503": "Os temas do VS Code do próprio GitHub: Light Default, Dark Default, Dark Dimmed e as variantes de alto contraste.",
-      "t0b4f7e19": "Adaptações não oficiais dos temas de cores padrão do VS Code: Dark Modern, Light Modern, Dark+ e Light+."
-    }
-  },
   "checks": {
     "rerunUnsuccessful": "Executar novamente as verificações malsucedidas"
   },
@@ -25174,8 +24402,6 @@
   "activityBar": {
     "moveUp": "Mover para cima",
     "moveDown": "Mover para baixo",
-    "hide": "Ocultar",
-    "show": "Mostrar {{name}}",
     "dragStart": "{{name}} selecionado",
     "dragOver": "{{name}} sobre {{target}}",
     "dragEnd": "{{name}} solto",

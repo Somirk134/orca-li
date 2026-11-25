@@ -1,5 +1,5 @@
-import { MIN_TEXT_CONTRAST } from './plugin-theme-contrast-rules'
-import { browserColorProbe, paintedThemeColors, type ColorProbe } from './plugin-theme-tokens'
+import { MIN_TEXT_CONTRAST } from './app-theme-contrast-rules'
+import { browserColorProbe, paintedThemeColors, type ColorProbe } from './app-theme-tokens'
 import { contrastRatio, mix, type Rgba } from '../../../../shared/color/rgba-contrast'
 
 export const CHAT_SELECTION_MIX_TOKEN = '--chat-selection-mix'
@@ -31,7 +31,7 @@ export function chatSelectionMixOver(
   return MIN_VISIBLE_MIX
 }
 
-/** chatSelectionMixOver for a theme's tokens, which already passed safePluginThemeTokens. */
+/** chatSelectionMixOver for a theme's tokens, which already passed safeAppThemeTokens. */
 export function chatSelectionMix(
   tokens: Readonly<Record<string, string>>,
   base: 'light' | 'dark',

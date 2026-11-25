@@ -1,35 +1,10 @@
 import type { WebContents, WebFrameMain } from 'electron'
 import { NATIVE_CHAT_VISUAL_FRAME_NAME_PREFIX } from '../../../shared/native-chat/visuals/native-chat-visual-shell'
-import { PLUGIN_PANEL_FRAME_NAME_PREFIX } from '../../../shared/plugins/frames/plugin-frame-bridge'
 
 type NavigationFrame = Pick<WebFrameMain, 'frameTreeNodeId' | 'isDestroyed' | 'name'>
 
-/** Host-marked srcdoc classes contain navigation only; registration grants no plugin identity or action authority. */
-const HOST_FRAME_KINDS = [
-  { kind: 'plugin-panel', namePrefix: PLUGIN_PANEL_FRAME_NAME_PREFIX },
-  { kind: 'chat-visual', namePrefix: NATIVE_CHAT_VISUAL_FRAME_NAME_PREFIX }
-] as const
-
-export type HostFrameKind = (typeof HOST_FRAME_KINDS)[number]['kind']
-
-// Why module-level: permission handlers outside this guard ask what a frame was born as.
-const hostFrameKinds = new WeakMap<HostFrameIdentity, HostFrameKind>()
-
-/** A frame object as Electron hands it out; identity is the object itself. */
-export type HostFrameIdentity = Pick<WebFrameMain, 'frameTreeNodeId'>
-
-/** What a frame was registered as at creation, before its content could rename it. */
-export function hostFrameKindOf(frame: HostFrameIdentity): HostFrameKind | null {
-  return hostFrameKinds.get(frame) ?? null
-}
-
 type RegisteredFrame = {
-  kind: HostFrameKind
   initialSrcdocPending: boolean
-}
-
-export function hostFrameKindForName(name: string): HostFrameKind | null {
-  return HOST_FRAME_KINDS.find((entry) => name.startsWith(entry.namePrefix))?.kind ?? null
 }
 
 /** Records host-marked frame identities at browsing-context creation, before their content can
@@ -38,10 +13,8 @@ export class HostFrameNavigationRegistry {
   private frames = new WeakMap<NavigationFrame, RegisteredFrame>()
 
   register(frame: NavigationFrame): void {
-    const kind = hostFrameKindForName(frame.name)
-    if (kind) {
-      this.frames.set(frame, { kind, initialSrcdocPending: true })
-      hostFrameKinds.set(frame, kind)
+    if (frame.name.startsWith(NATIVE_CHAT_VISUAL_FRAME_NAME_PREFIX)) {
+      this.frames.set(frame, { initialSrcdocPending: true })
     }
   }
 

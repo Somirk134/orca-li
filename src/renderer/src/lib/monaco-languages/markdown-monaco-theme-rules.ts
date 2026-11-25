@@ -1,9 +1,6 @@
 import type * as Monaco from 'monaco-editor'
-import { MIN_SYNTAX_CONTRAST } from '../editor/appearance/plugin-monaco-theme'
-import {
-  MARKDOWN_TOKEN_PREFIX,
-  markdownTokenRules
-} from '../editor/appearance/plugin-monaco-token-rules'
+import { MIN_SYNTAX_CONTRAST } from '../editor/appearance/derived-monaco-theme'
+import { MARKDOWN_TOKEN_PREFIX, markdownTokenRules } from '../editor/appearance/monaco-token-rules'
 import { contrastRatio, type Rgba } from '../../../../shared/color/rgba-contrast'
 
 type ThemeRule = Monaco.editor.ITokenThemeRule
@@ -49,7 +46,7 @@ export function matchesPrefix(tokens: ReadonlySet<string>, token: string): boole
   return false
 }
 
-/** A plugin theme plus the built-in markdown colors wherever its own `md.` rules leave a token unset. */
+/** A theme plus the built-in markdown colors wherever its own `md.` rules leave a token unset. */
 export function withBuiltInMarkdownRules(
   data: Monaco.editor.IStandaloneThemeData,
   builtIn: BuiltInMarkdownRules
@@ -94,7 +91,7 @@ export function withBuiltInMarkdownRules(
   return { ...data, rules: [...fallback, ...data.rules] }
 }
 
-/** The theme data to define: a plugin theme plus the built-in markdown colors for its base. */
+/** The theme data to define: a theme plus the built-in markdown colors for its base. */
 export async function monacoThemeDataWithMarkdown(
   data: Monaco.editor.IStandaloneThemeData
 ): Promise<Monaco.editor.IStandaloneThemeData> {

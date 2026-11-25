@@ -1,10 +1,10 @@
-import { completePluginAppThemeTokens } from '../../../../shared/plugins/artifacts/plugin-theme-artifact'
-import type { PluginThemeTokenColorRule } from '../../../../shared/plugins/artifacts/plugin-theme-artifact'
-import { pluginAppThemeCssFallback } from '../../../../shared/plugins/artifacts/plugin-theme-css-fallbacks'
-import { MATCH_TERMINAL_APP_THEME } from '../../../../shared/plugins/appearance/plugin-theme-settings'
+import { completeAppThemeTokens } from '../../../../shared/settings/app-theme-tokens'
+import type { AppThemeTokenColorRule } from '../../../../shared/settings/app-theme-tokens'
+import { appThemeCssFallback } from '../../../../shared/settings/app-theme-css-fallbacks'
+import { MATCH_TERMINAL_APP_THEME } from '../../../../shared/settings/appearance-settings'
 import { resolveTerminalPalette } from '../../../../shared/terminal-themes/terminal-theme-selection'
 import type { TerminalPaletteSettings as TerminalAppThemeSettings } from '../../../../shared/terminal-themes/terminal-theme-selection'
-import { hashThemeContent } from '../../lib/editor/appearance/plugin-monaco-theme'
+import { hashThemeContent } from '../../lib/editor/appearance/derived-monaco-theme'
 import { contrastRatio, mix, readableOn, rgbaToHex } from '../../../../shared/color/rgba-contrast'
 import type { Rgba } from '../../../../shared/color/rgba-contrast'
 import { getSystemPrefersDark } from '../../lib/terminal/appearance/terminal-theme'
@@ -16,11 +16,11 @@ import { terminalPaletteRgba } from '../../../../shared/terminal-themes/terminal
 import type { ITheme } from '@xterm/xterm'
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
 import type { AppThemePaint } from './document-theme'
-import type { ColorProbe } from './plugin-theme-tokens'
+import type { ColorProbe } from './app-theme-tokens'
 
 export type TerminalAppTheme = AppThemePaint & {
   id: typeof MATCH_TERMINAL_APP_THEME
-  tokenColors: PluginThemeTokenColorRule[]
+  tokenColors: AppThemeTokenColorRule[]
 }
 
 const MIN_TEXT_CONTRAST = 4.5
@@ -60,14 +60,13 @@ export function terminalAppThemeBase(
  *  theme whose mode differs (Match Terminal follows the terminal's background). */
 export function resolvePaintedDark(
   settings:
-    | (TerminalAppThemeSettings &
-        Pick<GlobalSettings, 'pluginAppThemeDark' | 'pluginAppThemeLight'>)
+    | (TerminalAppThemeSettings & Pick<GlobalSettings, 'appThemeDark' | 'appThemeLight'>)
     | null
     | undefined,
   requestedDark: boolean,
   systemPrefersDark: boolean
 ): boolean {
-  const slot = requestedDark ? settings?.pluginAppThemeDark : settings?.pluginAppThemeLight
+  const slot = requestedDark ? settings?.appThemeDark : settings?.appThemeLight
   if (!settings || slot !== MATCH_TERMINAL_APP_THEME) {
     return requestedDark
   }
@@ -104,7 +103,7 @@ const SYNTAX_SCOPES: readonly (readonly [keyof ITheme, string[]])[] = [
 let last: { content: string; theme: TerminalAppTheme } | null = null
 
 /**
- * An app theme from the terminal palette, shaped like a plugin theme so it goes through the same
+ * An app theme from the terminal palette, shaped like a theme so it goes through the same
  * derivation, contrast gate, startup cache and Monaco theme. Null when the palette has no
  * readable background or foreground.
  */
@@ -140,7 +139,7 @@ export function synthesizeTerminalAppTheme(
     MIN_TEXT_CONTRAST
   )
   // Why: the host pill paints muted text on the accent, tinted in dark over the sidebar (= background).
-  const hostBadgeRule = pluginAppThemeCssFallback('--host-badge', base)
+  const hostBadgeRule = appThemeCssFallback('--host-badge', base)
   const hostBadge = mix(
     surfaces.accent,
     background,
@@ -160,7 +159,7 @@ export function synthesizeTerminalAppTheme(
     return color ? [[`--chart-${index + 1}`, rgbaToHex(color)] as const] : []
   })
   const selection = palette.color('selectionBackground')
-  const tokens = completePluginAppThemeTokens({
+  const tokens = completeAppThemeTokens({
     '--background': rgbaToHex(background),
     '--foreground': rgbaToHex(text),
     '--popover': rgbaToHex(surfaces.popover),

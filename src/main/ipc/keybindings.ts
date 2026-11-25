@@ -12,16 +12,12 @@ function broadcastKeybindingsChanged(snapshot: KeybindingFileSnapshot): void {
   rebuildAppMenu()
 }
 
-export function registerKeybindingHandlers(
-  service: KeybindingService,
-  onChanged?: () => void
-): void {
+export function registerKeybindingHandlers(service: KeybindingService): void {
   ipcMain.handle('keybindings:get', () => service.getSnapshot())
 
   ipcMain.handle('keybindings:ensureFile', () => {
     const snapshot = service.ensureFile()
     broadcastKeybindingsChanged(snapshot)
-    onChanged?.()
     return snapshot
   })
 
@@ -30,7 +26,6 @@ export function registerKeybindingHandlers(
     (_event, args: { actionId: KeybindingActionId; bindings: string[] | null }) => {
       const snapshot = service.setActionBindings(args.actionId, args.bindings)
       broadcastKeybindingsChanged(snapshot)
-      onChanged?.()
       return snapshot
     }
   )
@@ -38,7 +33,6 @@ export function registerKeybindingHandlers(
   ipcMain.handle('keybindings:reload', () => {
     const snapshot = service.reload()
     broadcastKeybindingsChanged(snapshot)
-    onChanged?.()
     return snapshot
   })
 

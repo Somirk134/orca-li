@@ -13,7 +13,7 @@ import type { TopActivityBarLayout } from './activity-bar-overflow'
 import { SortableActivityButton } from './sortable-activity-button'
 import { SortableContext, horizontalListSortingStrategy } from '@dnd-kit/sortable'
 
-import { ActivityBarPositionMenu, useActivityBarContextPlugin } from './activity-bar-position-menu'
+import { ActivityBarPositionMenu, useActivityBarContextItem } from './activity-bar-position-menu'
 import {
   RIGHT_SIDEBAR_HEADER_NO_DRAG_CLASS_NAME,
   RIGHT_SIDEBAR_TOP_ACTIVITY_STRIP_CLASS_NAME,
@@ -47,7 +47,7 @@ export function RightSidebarTopActivityBar({
   activityBarPosition: ActivityBarPosition
   onChangeActivityBarPosition: (pos: ActivityBarPosition) => void
 }): React.JSX.Element {
-  const contextPlugin = useActivityBarContextPlugin()
+  const contextItem = useActivityBarContextItem()
   const pillGap = topActivityLayout.visibleItems.some((item) => item.labeledTab) && 'gap-0.5'
   const tabs = (
     <SortableContext
@@ -91,8 +91,8 @@ export function RightSidebarTopActivityBar({
           <TooltipProvider>
             <ContextMenuTrigger
               asChild
-              onContextMenu={contextPlugin.onContextMenu}
-              onPointerDown={contextPlugin.onPointerDown}
+              onContextMenu={contextItem.onContextMenu}
+              onPointerDown={contextItem.onPointerDown}
             >
               <div
                 ref={topActivityStripRef}
@@ -132,8 +132,8 @@ export function RightSidebarTopActivityBar({
         <TooltipProvider>
           <ContextMenuTrigger
             asChild
-            onContextMenu={contextPlugin.onContextMenu}
-            onPointerDown={contextPlugin.onPointerDown}
+            onContextMenu={contextItem.onContextMenu}
+            onPointerDown={contextItem.onPointerDown}
           >
             <div
               ref={topActivityStripRef}
@@ -149,8 +149,7 @@ export function RightSidebarTopActivityBar({
       <ActivityBarPositionMenu
         currentPosition={activityBarPosition}
         onChangePosition={onChangeActivityBarPosition}
-        pluginKey={contextPlugin.pluginKey}
-        itemId={contextPlugin.itemId}
+        itemId={contextItem.itemId}
         items={arrangementItems}
         isBotPage={isBotPage}
         stripItemIds={stripItemIds}

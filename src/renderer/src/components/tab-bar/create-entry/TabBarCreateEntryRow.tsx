@@ -13,7 +13,6 @@ import {
 } from 'lucide-react'
 import { AgentIcon } from '@/components/agent/icons/AgentIcon'
 import { BotAgentAvatar } from '@/components/bots/BotAgentAvatar'
-import { PluginContributionIcon } from '../../plugins/PluginContributionIcon'
 import { cn } from '@/lib/class-names'
 import {
   FilePathCursorTooltip,
@@ -281,12 +280,6 @@ function getActionPresentation(
         <Globe className="size-3.5 shrink-0" aria-hidden="true" />
       ) : option.option.kind === 'new-markdown' ? (
         <FilePlus className="size-3.5 shrink-0" aria-hidden="true" />
-      ) : option.option.kind === 'new-plugin-file' ? (
-        <PluginContributionIcon
-          url={option.option.pluginNewFile?.iconUrl}
-          fallback={FilePlus}
-          className="size-3.5 shrink-0"
-        />
       ) : option.option.kind === 'open-markdown' ? (
         <FileText className="size-3.5 shrink-0" aria-hidden="true" />
       ) : (

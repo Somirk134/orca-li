@@ -1,4 +1,4 @@
-import { UI_LANGUAGE_SYSTEM, isPluginUiLanguage, type UiLanguage } from './ui-language'
+import { UI_LANGUAGE_SYSTEM, type UiLanguage } from './ui-language'
 
 export const SUPPORTED_UI_LOCALES = [
   'en',
@@ -128,9 +128,6 @@ export function resolveUiLocale(
   language: UiLanguage,
   systemLocale: string | undefined = DEFAULT_UI_LOCALE
 ): string {
-  if (isPluginUiLanguage(language)) {
-    return language
-  }
   // Built-in UI language values are their own locale codes; only 'system' needs detection.
   return (
     SUPPORTED_UI_LOCALES.find((locale) => locale === language) ??

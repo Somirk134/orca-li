@@ -102,7 +102,7 @@ export class ClaudeHookService {
       skipWhenDevinImportsClaude: this.options.agent === 'claude',
       skipWhenGrokImportsClaude: this.options.agent === 'claude',
       skipWhenCursorImportsClaude: this.options.agent === 'claude',
-      decidesPreToolUse: this.options.agent === 'claude'
+      decidesPermissionRequests: this.options.agent === 'claude'
     })
   }
 

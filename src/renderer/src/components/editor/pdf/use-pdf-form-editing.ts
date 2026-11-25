@@ -12,7 +12,7 @@ import {
   retainEditorBytes,
   subscribeEditorBytes
 } from '../save/bytes/editor-bytes-documents'
-import type { CustomEditorBinaryDocument } from '../plugin-editors/plugin-custom-editor-host-types'
+import type { EditorBytesDocument } from '../save/bytes/editor-bytes-document'
 import { editorShortcutMatches } from '../commands/editor-shortcuts'
 import {
   ORCA_EDITOR_REQUEST_CMD_SAVE_EVENT,
@@ -20,7 +20,7 @@ import {
 } from '../autosave/editor-autosave'
 
 /** What a viewer shows: the tab's bytes document it was loaded from (null: the disk copy). */
-type PdfShown = { document: CustomEditorBinaryDocument | null; editable: boolean }
+type PdfShown = { document: EditorBytesDocument | null; editable: boolean }
 
 /**
  * Lets a writable tab's PDF viewer fill in form fields that save through the tab. Split panes
@@ -70,7 +70,7 @@ export function usePdfFormEditing(
   }, [editFileId, rootRef])
 
   const show = useCallback(
-    (document: CustomEditorBinaryDocument | null) => {
+    (document: EditorBytesDocument | null) => {
       const source = document ? { bytes: document.bytes } : diskSourceRef.current
       if (!source) {
         return

@@ -51,7 +51,6 @@ export const HOST_OPERATION_OWNERSHIP = {
   orcad: 'host',
   orchestration: 'host',
   pairing: 'host',
-  plugins: 'host',
   preflight: 'host',
   project: 'host',
   projectGroup: 'host',

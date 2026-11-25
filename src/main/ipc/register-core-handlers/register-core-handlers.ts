@@ -56,7 +56,6 @@ import { registerAutomationHandlers } from '../automations'
 import { registerKeybindingHandlers } from '../keybindings'
 import { registerShellHandlers } from '../shell/shell'
 import { registerPetHandlers } from '../pets/pet'
-import { registerPluginHandlers } from '../plugins/plugins'
 import { registerUIHandlers, setTrustedUIRendererWebContentsId } from '../ui'
 import { registerTerminalRenderDesyncEvidenceHandler } from '../terminal-views/terminal-render-desync-evidence'
 import { registerOrcaProfileHandlers } from '../profiles/orca-profiles'
@@ -95,8 +94,6 @@ import {
   ensureStructuredAgentSessionHostUnlessRefused
 } from '../../runtime/agent-session/installation/structured-agent-session-host-refusal'
 import { getAgentSessionAttachmentStore } from '../../native-chat/agent-session-attachments/agent-session-attachment-store-registry'
-import type { PluginService } from '../../plugins/plugin-service'
-import type { PluginMarketplaceHandlerServices } from '../plugins/plugin-marketplaces'
 import { getRuntimeEnvironmentRegistryRoot } from '../runtime-environments/catalog/runtime-environment-registry-root'
 import {
   closeNotificationDismissalsBeforeRelaunch,
@@ -118,9 +115,7 @@ export async function registerCoreHandlers(
   agentAwakeService?: AgentAwakeService,
   crashReports?: CrashReportStore,
   keybindings?: KeybindingService,
-  lifecycleOptions: CoreHandlerLifecycleOptions = {},
-  pluginService?: PluginService,
-  marketplaceServices?: PluginMarketplaceHandlerServices
+  lifecycleOptions: CoreHandlerLifecycleOptions = {}
 ): Promise<void> {
   // macOS activation can replace the window without ending the app; refresh trusted IDs but register IPC once.
   setTrustedBrowserRendererWebContentsId(mainWindowWebContentsId)
@@ -186,12 +181,7 @@ export async function registerCoreHandlers(
       registerAutomationHandlers(store, automations)
     }
     if (keybindings) {
-      registerKeybindingHandlers(keybindings, () => {
-        void pluginService?.reconcileActivationState()
-      })
-    }
-    if (pluginService) {
-      registerPluginHandlers(store, pluginService, marketplaceServices)
+      registerKeybindingHandlers(keybindings)
     }
     if (!lifecycleOptions.orcaAccount) {
       throw new Error('Orca account service must be initialized before core handlers')

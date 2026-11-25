@@ -9,11 +9,7 @@ import { prepareCodexAiVaultSessionResume } from '../../codex/history/resume/cod
 import { resolveHostCodexSessionSourceHome } from '../../codex/history/rollouts/codex-session-source-home'
 import { preserveAgentAuthBeforeRestart } from '../../providers/accounts/agent-auth-restart-preservation'
 import { preserveStateBeforeUpdateRestart } from '../../core-desktop/update-restart-preservation'
-import {
-  emitPluginWorktreeLifecycle,
-  handleCodexHomePtySpawned,
-  handlePtyExit
-} from '../pty-startup/main-process-pty-startup'
+import { handleCodexHomePtySpawned, handlePtyExit } from '../pty-startup/main-process-pty-startup'
 import { prepareCodexRuntimeHomeForLaunch } from '../agent-accounts/codex-launch-preparation'
 import { resolveHostAgentBaseEnvironment } from '../../runtime/agent-session/environment/structured-agent-shell-environment'
 import {
@@ -116,21 +112,7 @@ async function installMainWindowCoreServices(
       onQuit: quitFromUserCommand,
       orcaAccount,
       rendererCheckpoint: state.core.rendererCheckpoint ?? undefined
-    },
-    state.core.pluginService ?? undefined,
-    state.core.pluginMarketplaceService && state.core.pluginMarketplaceInstaller
-      ? {
-          marketplace: state.core.pluginMarketplaceService,
-          installer: state.core.pluginMarketplaceInstaller,
-          ...(state.core.pluginAutoUpdater ? { autoUpdater: state.core.pluginAutoUpdater } : {}),
-          ...(state.core.pluginInstallStatsService
-            ? { installStats: state.core.pluginInstallStatsService }
-            : {}),
-          ...(state.core.pluginUpdateReviewNotices
-            ? { reviewNotices: state.core.pluginUpdateReviewNotices }
-            : {})
-        }
-      : undefined
+    }
   )
   if (window.isDestroyed() || state.mainWindow !== window || state.isQuitting) {
     throw new Error('Main window closed while preparing services')
@@ -161,8 +143,7 @@ async function installMainWindowCoreServices(
       onPtyExit: handlePtyExit,
       onBeforeUpdateQuit: () => preserveStateBeforeUpdateRestart({ codexRuntimeHome, store }),
       onBeforeUpdateQuitFailure: 'abort',
-      updateInstallMode: resolveUpdateInstallMode(state.isServeMode),
-      onWorktreeLifecycle: emitPluginWorktreeLifecycle
+      updateInstallMode: resolveUpdateInstallMode(state.isServeMode)
     }
   )
   if (window.isDestroyed() || state.mainWindow !== window || state.isQuitting) {

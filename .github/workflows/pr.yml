@@ -465,7 +465,7 @@ jobs:
         run: node config/scripts/ci/unit-selection/check-test-file-runners.mjs
 
       - name: Verify the generated RPC params catalog
-        run: node config/scripts/plugin-authoring/rpc-catalog/generate-rpc-params-catalog.mjs --check
+        run: node config/scripts/rpc-contract/generate-rpc-params-catalog.mjs --check
 
       - name: Verify the generated ACP protocol schema
         run: node config/scripts/acp/generate-protocol.mjs --check

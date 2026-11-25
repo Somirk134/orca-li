@@ -689,37 +689,6 @@
           "fullCoverage_one": "All 1 detected agent has the skill.",
           "fullCoverage_other": "All {{value0}} detected agents have the skill."
         },
-        "PluginAuthor": {
-          "shownPluginCount_one": "{{count}} matching plugin shown, including this one",
-          "shownPluginCount_other": "{{count}} matching plugins shown, including this one"
-        },
-        "PluginDevelopmentSection": {
-          "title": "Development"
-        },
-        "PluginMarketplaceBrowser": {
-          "addSource": "Add catalog",
-          "empty": "The configured catalogs do not list any plugins.",
-          "emptyTitle": "Nothing listed yet",
-          "loading": "Loading catalog plugins…",
-          "manageSources": "Manage sources",
-          "noInstalled": "Plugins you install appear here.",
-          "noInstalledTitle": "No plugins installed",
-          "noResults": "No catalog plugins match this search.",
-          "noResultsTitle": "No matching plugins",
-          "noSourcesTitle": "No catalogs configured",
-          "refresh": "Refresh",
-          "refreshing": "Refreshing…",
-          "tryAgain": "Try again"
-        },
-        "PluginsSettingsSection": {
-          "empty": "Browse the All tab to install plugins from a catalog.",
-          "emptyTitle": "No plugins installed yet",
-          "install": "Install plugin",
-          "loading": "Loading plugins…",
-          "noInstalledResults": "No installed plugins match this search.",
-          "noInstalledResultsTitle": "No matching plugins",
-          "systemLabel": "Plugin system"
-        },
         "ProjectWindowsRuntimeSetting": {
           "activeTaskPlural": "{{count}} active tasks",
           "activeTaskSingular": "{{count}} active task",
@@ -3366,10 +3335,6 @@
       "linkedCount_other": "{{count}} workspaces linked to {{key}}"
     }
   },
-  "languages": {
-    "pluginsDisabledCount_one": "{{count}} community translation needs plugins turned on.",
-    "pluginsDisabledCount_other": "{{count}} community translations need plugins turned on."
-  },
   "localBuild": {
     "liveTerminals_one": "{{count}} live terminal will reconnect after restart.",
     "liveTerminals_other": "{{count}} live terminals will reconnect after restart."
@@ -3425,14 +3390,6 @@
       "sheetUndecodable": "Could not decode the spritesheet image.",
       "sheetUnsupportedType": "Spritesheet must be a PNG, APNG, JPG, GIF, or WebP.",
       "unsupportedFile": "Unsupported file. Pick a PNG, APNG, JPG, GIF, WebP, or SVG."
-    }
-  },
-  "plugins": {
-    "displayText": {
-      "t0b4f7e19": "Unofficial ports of VS Code's default color themes: Dark Modern, Light Modern, Dark+ and Light+.",
-      "t0f9f5503": "GitHub's own VS Code themes: Light Default, Dark Default, Dark Dimmed and the high-contrast variants.",
-      "tb0b38488": "GitHub Themes for Orca",
-      "tb8aa98fc": "VS Code Default Themes for Orca"
     }
   },
   "projectViews": {

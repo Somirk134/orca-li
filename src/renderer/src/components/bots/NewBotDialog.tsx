@@ -1,4 +1,3 @@
-// @protected-copy scope=file
 // Its copy is fixed: a bot from someone else's link is made here, on the security surface.
 import React, { useId, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
@@ -271,7 +270,7 @@ export function NewBotDialog({
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent
         size="form"
-        // Running someone else's instructions: a plugin theme never restyles it.
+        // Keep shared instructions on the fixed trust-dialog palette.
         surface={fromShare ? 'security' : undefined}
         showCloseButton
         className={cn(

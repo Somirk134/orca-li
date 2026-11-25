@@ -1,7 +1,6 @@
 import { toast } from 'sonner'
 import { translate } from '@/i18n/i18n'
 import { extractIpcErrorMessage } from '@/runtime/errors/ipc-error'
-import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../../../../shared/workspace/identity/floating-workspace-id'
 import {
   assertEditorFileOperationCurrent,
   captureEditorFileOperationProvenance
@@ -13,8 +12,7 @@ import {
 } from '@/lib/editor/file-operations/create-untitled-markdown'
 import type { RuntimeClientTarget } from '../../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
 import type { EditorFileOperationProvenance } from '@/lib/editor/file-operations/editor-file-operation-provenance'
-import { findGroupForTab } from '../../tabs/tab-group-state'
-import type { EditorGet, EditorSet } from '../types/editor-set-get'
+import type { EditorGet } from '../types/editor-set-get'
 import type { EditorSlice } from '../types/editor-slice'
 
 export type UntitledFileCreationContext = {
@@ -78,47 +76,11 @@ export async function createUntitledFileInActiveWorkspace(
   }
 }
 
-/** Seeds `untitled<extension>` in the floating workspace for floating targets, else the active one. */
-async function openSeededUntitledFile(
-  get: EditorGet,
-  extension: string,
-  readContent: () => Promise<string>,
-  groupId?: string
-): Promise<boolean> {
-  const failureMessage = translate('auto.store.pluginNewFile.failed', "Couldn't create the file.")
-  // An empty floating panel's + menu passes the workspace ID in place of a group ID.
-  const emptyFloatingPanel = groupId === FLOATING_TERMINAL_WORKTREE_ID
-  if (
-    emptyFloatingPanel ||
-    (groupId && findGroupForTab(get().groupsByWorktree, FLOATING_TERMINAL_WORKTREE_ID, groupId))
-  ) {
-    try {
-      const directory = await window.api.app.getFloatingMarkdownDirectory()
-      if (!directory) {
-        return false
-      }
-      const fileInfo = await createUntitledMarkdownFile(
-        directory,
-        FLOATING_TERMINAL_WORKTREE_ID,
-        undefined,
-        { kind: 'local' },
-        { newFile: { extension, content: await readContent() } }
-      )
-      get().openFile(fileInfo, {
-        preview: false,
-        targetGroupId: emptyFloatingPanel ? undefined : groupId,
-        focusEditor: true,
-        suppressActiveRuntimeFallback: true
-      })
-      return true
-    } catch (err) {
-      toast.error(extractIpcErrorMessage(err, failureMessage))
-      return false
-    }
-  }
+async function openBlankUntitledFile(get: EditorGet, extension: string): Promise<boolean> {
+  const failureMessage = translate('auto.store.newFile.failed', "Couldn't create the file.")
   return createUntitledFileInActiveWorkspace(
     get,
-    groupId,
+    undefined,
     async (context) =>
       createUntitledMarkdownFile(
         context.worktreePath,
@@ -126,7 +88,7 @@ async function openSeededUntitledFile(
         context.connectionId,
         context.target,
         {
-          newFile: { extension, content: await readContent() },
+          newFile: { extension, content: '' },
           operationProvenance: context.operationProvenance,
           expectedSshTargetId: context.expectedSshTargetId,
           expectedSshConnectionGeneration: context.expectedSshConnectionGeneration,
@@ -138,40 +100,12 @@ async function openSeededUntitledFile(
   )
 }
 
-export function createPluginNewFileActions(
-  _set: EditorSet,
+export function createBlankFileActions(
   get: EditorGet
-): Pick<EditorSlice, 'openNewPluginFileInActiveWorkspace' | 'openBlankFileInActiveWorkspace'> {
+): Pick<EditorSlice, 'openBlankFileInActiveWorkspace'> {
   return {
-    openNewPluginFileInActiveWorkspace: async (newFile, groupId) => {
-      const readTemplate = window.api?.plugins?.readNewFileTemplate
-      if (!readTemplate) {
-        return
-      }
-      await openSeededUntitledFile(
-        get,
-        newFile.extension,
-        async () => {
-          const content = await readTemplate({
-            pluginKey: newFile.pluginKey,
-            newFileId: newFile.id
-          })
-          if (content === null) {
-            throw new Error(
-              translate(
-                'auto.store.pluginNewFile.unavailable',
-                '{{value0}} is no longer available. Turn its plugin back on.',
-                { value0: newFile.title }
-              )
-            )
-          }
-          return content
-        },
-        groupId
-      )
-    },
     openBlankFileInActiveWorkspace: async (extension) => {
-      await openSeededUntitledFile(get, extension, async () => '')
+      await openBlankUntitledFile(get, extension)
     }
   }
 }

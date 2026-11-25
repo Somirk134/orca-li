@@ -5,7 +5,6 @@ import { emitCmdJRowIndexJump } from '@/lib/workspace/search/palette/cmd-j-row-i
 import { getVisibleWorktreeShortcutTargets } from '@/components/sidebar/worktree-list/listing/visible-worktrees'
 import { activateAndRevealWorkspace } from '@/lib/workspace/activation/worktree-activation'
 import { isGitRepoKind } from '../../../../shared/repository/repo-kind'
-import { runBuiltInOrReplacement } from '@/lib/plugins/commands/plugin-command-replacements'
 import { useAppStore } from '../../store/index'
 import { showWorkspaceListThen } from '../../components/app-rail/app-rail-navigation'
 import { toggleAgentDashboardFromShortcut } from './agent-dashboard-command'
@@ -42,16 +41,15 @@ export function registerWorkspaceShortcutIpcBridge(unsubs: (() => void)[]): void
         if (store.activeView === 'settings') {
           return
         }
-        runBuiltInOrReplacement('workspace.openBoard', () => {
-          const toggleBoard = (): void => {
-            window.dispatchEvent(new CustomEvent(TOGGLE_WORKSPACE_BOARD_EVENT))
-          }
-          if (showWorkspaceListThen(useAppStore, toggleBoard)) {
-            return
-          }
-          store.setSidebarOpen(true)
-          toggleBoard()
-        })
+
+        const toggleBoard = (): void => {
+          window.dispatchEvent(new CustomEvent(TOGGLE_WORKSPACE_BOARD_EVENT))
+        }
+        if (showWorkspaceListThen(useAppStore, toggleBoard)) {
+          return
+        }
+        store.setSidebarOpen(true)
+        toggleBoard()
       })
     )
   }
@@ -72,7 +70,7 @@ export function registerWorkspaceShortcutIpcBridge(unsubs: (() => void)[]): void
       if (store.activeView === 'settings' || !store.repos.some((repo) => isGitRepoKind(repo))) {
         return
       }
-      runBuiltInOrReplacement('view.tasks', () => store.openTaskPage())
+      store.openTaskPage()
     })
   )
 
@@ -118,9 +116,9 @@ export function registerWorkspaceShortcutIpcBridge(unsubs: (() => void)[]): void
         return
       }
       if (direction === 'back') {
-        runBuiltInOrReplacement('worktree.history.back', () => store.goBackWorktree())
+        store.goBackWorktree()
       } else {
-        runBuiltInOrReplacement('worktree.history.forward', () => store.goForwardWorktree())
+        store.goForwardWorktree()
       }
     })
   )

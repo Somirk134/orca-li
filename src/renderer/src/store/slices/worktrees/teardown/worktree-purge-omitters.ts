@@ -30,7 +30,7 @@ export function createWorktreePurgeOmitters(
     let changed = omitted !== s.rightSidebarTabByWorktree
     const out: AppState['rightSidebarTabByWorktree'] = {}
     for (const [id, tab] of Object.entries(omitted)) {
-      // Reuse the route validator so newer tabs (pr-checks, plugin panels) aren't silently dropped.
+      // Reuse the route validator so newer tabs (pr-checks) aren't silently dropped.
       if (normalizeRightSidebarRoute(tab).rightSidebarTab === tab) {
         out[id] = tab
       } else {

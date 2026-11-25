@@ -1,4 +1,3 @@
-// @protected-copy: drawn inside the security-surface setup dialog
 // The expired-token step: this desktop's own working sign-in first when it has one, else a short paste.
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'

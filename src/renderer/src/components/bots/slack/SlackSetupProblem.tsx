@@ -1,4 +1,3 @@
-// @protected-copy: drawn inside the security-surface setup dialog
 // The Connect Slack dialog's known failures: what happened, one way forward, and the codes under Details.
 import React, { useEffect, useRef, useState } from 'react'
 import { ExternalLink } from 'lucide-react'

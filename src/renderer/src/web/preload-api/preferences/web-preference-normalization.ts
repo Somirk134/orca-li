@@ -1,8 +1,9 @@
+import { retireAppPluginSettings } from '../../../../../shared/settings/retired-app-plugin-settings'
 import { normalizeAgentLaunchChoices } from '../../../../../shared/agent-launch/choices/agent-launch-choices'
 import {
   hasLegacyMatchTerminalSidebar,
   syncLegacyMatchTerminalSidebar
-} from '../../../../../shared/plugins/appearance/plugin-theme-settings'
+} from '../../../../../shared/settings/appearance-settings'
 import { isAgentChatPermissionMode } from '../../../../../shared/agent-launch/permissions/agent-chat-permission-mode'
 import { normalizeNativeChatAppearanceSettings } from '../../../../../shared/native-chat/settings/native-chat-appearance-settings'
 import {
@@ -43,10 +44,10 @@ export function migrateStoredWebSettings(
     ...normalizeAutoRenameBranchFromWorkDefaultOn(stored),
     ...normalizeTerminalCursorStyleDefault(stored),
     ...normalizeOsc52ClipboardDefaultOn(stored),
-    terminalCustomThemes: normalizeTerminalCustomThemes(stored.terminalCustomThemes),
-    ...splitLegacyTerminalColorOverrides(stored),
-    ...migratePortugueseUiLanguageOnLoad(stored),
-    ...(hasLegacyMatchTerminalSidebar(stored) ? syncLegacyMatchTerminalSidebar(stored, true) : {})
+    terminalCustomThemes: normalizeTerminalCustomThemes(current.terminalCustomThemes),
+    ...splitLegacyTerminalColorOverrides(current),
+    ...migratePortugueseUiLanguageOnLoad(current),
+    ...(hasLegacyMatchTerminalSidebar(current) ? syncLegacyMatchTerminalSidebar(current, true) : {})
   }
 }
 
@@ -54,7 +55,7 @@ export function migrateStoredWebSettings(
 export function stripRetiredWebChatSettings(
   settings: Partial<GlobalSettings>
 ): Partial<GlobalSettings> {
-  const current = { ...settings }
+  const current = retireAppPluginSettings(settings)
   for (const key of [
     'voice',
     'voiceDictationModeDefaultedToAuto',

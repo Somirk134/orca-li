@@ -1,4 +1,3 @@
-// @protected-copy scope=file
 import { Button } from '@/components/ui/button'
 import {
   Dialog,

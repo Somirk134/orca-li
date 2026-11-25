@@ -25,8 +25,7 @@ const GUEST_PRELOADS = [
     entry: 'src/preload/browser-system-dialogs.ts',
     fileName: 'browser-system-dialogs-preload.js'
   },
-  { entry: 'src/preload/doc-preview-link.ts', fileName: 'doc-preview-link-preload.js' },
-  { entry: 'src/preload/plugin-frame-guest.ts', fileName: 'plugin-frame-guest-preload.js' }
+  { entry: 'src/preload/doc-preview-link.ts', fileName: 'doc-preview-link-preload.js' }
 ]
 
 const WORKER_SHIM = {

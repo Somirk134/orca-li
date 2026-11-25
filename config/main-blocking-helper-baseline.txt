@@ -100,10 +100,11 @@
 3 src/main/bots/bot-tool-details.ts # +1 botToolDetailsOf: readBotToolDetails split so the host MCP list masks one id-keyed read
 3 src/main/bots/bot-tool-secret-scrub.ts
 2 src/main/bots/bot-tools-claude.ts
-21 src/main/bots/bot-tools-file.ts # +1 changeBotToolEntries: the same tools-file write changeBotToolServers now wraps, adding per-server extra keys
+20 src/main/bots/bot-tools-file.ts # Existing tools-file writes; snapshot fingerprint allowance moved to bot-tools-snapshot.ts
 13 src/main/bots/bot-tools-host.ts
 4 src/main/bots/bot-tools-removal.ts
 5 src/main/bots/bot-tools-sign-in.ts
+2 src/main/bots/bot-tools-snapshot.ts # Moved credential fingerprint; reviewer-approved one-time app-plugin MCP retirement publication before active reads
 2 src/main/bots/bot-work-runtime.ts
 1 src/main/bots/sharing/bot-share-client.ts
 1 src/main/bots/sharing/bot-share-picks-store.ts
@@ -377,7 +378,7 @@
 7 src/main/connector-cloud/connector-token-mint.ts
 1 src/main/connector-cloud/connector-turn-outbox-file.ts # Windows only: the addon load (realpathSync, once per process) and a sync DACL read per staged file, plus a second after a failed check; I/O is async
 6 src/main/copilot/hook-service.ts
-6 src/main/core-desktop/desktop-core-composition.ts # moved unchanged from main-process-ready-runtime.ts (one-shot startup composition)
+5 src/main/core-desktop/desktop-core-composition.ts # moved unchanged from main-process-ready-runtime.ts (one-shot startup composition)
 1 src/main/core-desktop/desktop-core-shutdown.ts # moved unchanged from main-process-quit.ts (one-shot quit metadata clear)
 2 src/main/core-desktop/renderer-shutdown-checkpoint-service.ts # moved unchanged from ipc/renderer-shutdown-checkpoint.ts (unload staging drift report)
 4 src/main/crash-reporting/capture/appimage-crashpad-handler-exit.ts
@@ -594,7 +595,6 @@
 1 src/main/ipc/notifications/notification-authorization-status.ts
 2 src/main/ipc/notifications/notifications.ts
 5 src/main/ipc/orca-uninstall.ts
-4 src/main/ipc/plugins/plugins.ts
 3 src/main/ipc/preflight/preflight-command-exec.ts
 1 src/main/ipc/preflight/preflight-local-env.ts
 1 src/main/ipc/preflight/preflight-wsl-agent-detection.ts
@@ -621,7 +621,7 @@
 1 src/main/ipc/pty/runtime/spawn-options.ts
 1 src/main/ipc/pty/spawn/spawn-begin.ts
 1 src/main/ipc/pty/spawn/spawn-options-assembly.ts
-15 src/main/ipc/register-core-handlers/register-core-handlers.ts # clipboard path authorization moved here from window/clipboard/clipboard-ipc-handlers.ts
+14 src/main/ipc/register-core-handlers/register-core-handlers.ts # clipboard path authorization moved here from window/clipboard/clipboard-ipc-handlers.ts
 1 src/main/ipc/register-core-handlers/runtime-host-handler-registration.ts
 5 src/main/ipc/repos.ts
 1 src/main/ipc/repos/local-repo-registration.ts
@@ -725,6 +725,7 @@
 1 src/main/managed-server/migration/cutover/orcad-unreachable-setup-release.ts
 3 src/main/mcp-servers/mcp-host-list-sign-in.ts # the host MCP list reuses the bot tools file and its synchronous credential store, read per user action as bots-tools.ts does
 8 src/main/mcp-servers/mcp-host-list.ts # the host MCP list reuses the bot tools file and its synchronous credential store, read per user action as bots-tools.ts does
+1 src/main/mcp-servers/retired-app-plugin-mcp-servers.ts # Reviewer-approved one-time app-plugin MCP retirement using existing Windows-safe guarded publication
 1 src/main/media/local-preview-grant-file.ts
 1 src/main/media/media-preview-protocol.ts
 1 src/main/memory/hydrate-local-pty-registry.ts
@@ -985,19 +986,6 @@
 13 src/main/pi/managed-extensions/legacy-omp-overlay-migration.ts
 3 src/main/pi/managed-extensions/titlebar-extension-service.ts
 2 src/main/pi/rpc/launch/rpc-launch-resolution.ts
-1 src/main/plugins/appearance/plugin-appearance-service.ts
-1 src/main/plugins/bootstrap/plugin-bundled-bootstrap.ts
-1 src/main/plugins/catalog/plugin-marketplace-installer.ts
-2 src/main/plugins/cli/plugin-cli-install-candidates.ts
-5 src/main/plugins/development/plugin-dev-watcher.ts
-4 src/main/plugins/installation/plugin-install.ts
-2 src/main/plugins/installation/plugin-staged-install.ts
-1 src/main/plugins/panels/frame-serving/plugin-frame-module-transform.ts
-4 src/main/plugins/panels/guest-isolation/plugin-frame-guest-sessions.ts
-1 src/main/plugins/panels/plugin-frame-protocol.ts
-2 src/main/plugins/panels/plugin-source-transpile-client.ts
-2 src/main/plugins/storage/plugin-secrets-store.ts
-2 src/main/plugins/storage/plugin-storage-store.ts
 2 src/main/ports/darwin-process-metadata.ts
 1 src/main/ports/linux-socket-owners.ts # Linux socket listing runs in the port-scan worker; the only sync call is the worker client's one existsSync per lazy worker spawn
 8 src/main/ports/local-workspace-platform-port-scanner.ts # Linux socket listing runs in the port-scan worker; the only sync call is the worker client's one existsSync per lazy worker spawn
@@ -1318,8 +1306,6 @@
 1 src/main/startup/native-setting-subscriptions.ts # HTTP/1 marker write moved here from main-process-ready-foundation.ts (settings change only)
 3 src/main/startup/network-compatibility/http1-compatibility-marker.ts
 9 src/main/startup/network-compatibility/http1-compatibility-profile-state.ts
-1 src/main/startup/plugin-startup/main-process-plugin-rpc.ts
-4 src/main/startup/plugin-startup/main-process-plugins.ts
 2 src/main/startup/profile-startup/desktop-profile-instance-lock.ts
 5 src/main/startup/profile-startup/profile-state-recovery-preflight.ts
 2 src/main/startup/profile-startup/single-instance-lock.ts
@@ -1488,7 +1474,6 @@
 3 src/shared/agent-launch/plugins/opencode/opencode-tui-config-registration.ts
 10 src/shared/agent-launch/plugins/opencode/opencode-tui-plugin-install.ts
 2 src/shared/file-content/node-source-copy-content-equality.ts
-4 src/shared/plugins/declarative/testing/orca-testing.ts
 7 src/shared/remote-runtime/e2ee/node/remote-runtime-e2ee-v2-host-latch.ts
 2 src/shared/remote-runtime/host-store/runtime-e2ee-keypair-file.ts
 3 src/shared/remote-runtime/host-store/runtime-environment-managed-orcad-operations.ts

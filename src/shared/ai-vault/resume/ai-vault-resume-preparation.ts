@@ -93,7 +93,7 @@ export function aiVaultSessionNeedsResumePreparation(
 }
 
 /** What a terminal resume asks the host to prepare: a Codex home only where the session needs one
- *  readied; the host checks who owns the session either way. Desktop and plugin resumes share it. */
+ *  readied; the host checks who owns the session either way. */
 export function aiVaultTerminalResumeRequest(
   args: AiVaultPrepareSessionResumeArgs
 ): AiVaultPrepareSessionResumeArgs {

@@ -9,11 +9,10 @@ import { normalizeOpenInApplications } from '../../../../shared/editor/launch/op
 import { normalizeTerminalShortcutPolicy } from '../../../../shared/keybindings/effective'
 import { normalizeAppIconId } from '../../../../shared/app-lifecycle/identity/app-icon'
 import { normalizeTerminalCustomThemes } from '../../../../shared/terminal-themes/terminal-custom-themes'
-import { normalizePluginOwnedSettings } from '../../../../shared/plugins/capabilities/plugin-owned-settings'
 import {
   hasLegacyMatchTerminalSidebar,
   syncLegacyMatchTerminalSidebar
-} from '../../../../shared/plugins/appearance/plugin-theme-settings'
+} from '../../../../shared/settings/appearance-settings'
 import { normalizeTerminalDefaultShell } from '../../../../shared/shell/launch/terminal-default-shell'
 import { projectSourceControlAiToLegacyCommitMessageAi } from '../../../../shared/source-control/ai/settings/source-control-ai-legacy-projection'
 import { normalizeNativeChatShellEnvironmentVariables } from '../../../../shared/native-chat/settings/native-chat-shell-environment'
@@ -53,7 +52,6 @@ export function normalizeLoadedGlobalSettings(
     migratedPortugueseUiLanguage,
     migratedExperimentalActivity,
     migratedAutoRenameBranchFromWork,
-    migratedPluginSystemEnabled,
     migratedNestedWorkerMaxDepth,
     migratedTerminalCursorStyle,
     migratedTerminalLineHeight,
@@ -72,10 +70,10 @@ export function normalizeLoadedGlobalSettings(
     normalizedNotifications,
     normalizedSourceControlGroupOrder
   } = profile
-  const pluginOwnedSettings = normalizePluginOwnedSettings(parsed.settings ?? {})
+  const appearanceSettings = stripRetiredGlobalSettings(parsed.settings)
   const matchTerminalSidebarInputs = {
-    pluginAppThemeLight: pluginOwnedSettings.pluginAppThemeLight,
-    pluginAppThemeDark: pluginOwnedSettings.pluginAppThemeDark,
+    appThemeLight: appearanceSettings.appThemeLight,
+    appThemeDark: appearanceSettings.appThemeDark,
     leftSidebarAppearanceMode: parsed.settings?.leftSidebarAppearanceMode
   }
 
@@ -109,7 +107,6 @@ export function normalizeLoadedGlobalSettings(
     primarySelectionMiddleClickPasteDefaultedForTerminalDefaults:
       primarySelectionDefaultedForTerminalDefaults || stampPrimarySelectionTerminalDefaults,
     ...migratedAutoRenameBranchFromWork,
-    ...migratedPluginSystemEnabled,
     ...normalizeUsageLimitAutoContinueDefaultOn(parsed.settings),
     ...migratedNestedWorkerMaxDepth,
     ...migratedTerminalCursorStyle,
@@ -150,7 +147,6 @@ export function normalizeLoadedGlobalSettings(
       parsed.settings?.floatingTerminalNewTabMenuLayout
     ),
     terminalCustomThemes: normalizeTerminalCustomThemes(parsed.settings?.terminalCustomThemes),
-    ...pluginOwnedSettings,
     ...syncLegacyMatchTerminalSidebar(
       matchTerminalSidebarInputs,
       hasLegacyMatchTerminalSidebar(matchTerminalSidebarInputs)

@@ -6,11 +6,7 @@ import {
   WORKTREE_CARD_PROPERTIES,
   normalizeWorktreeCardProperties
 } from '../../worktree/row-display/card-properties'
-import { isPluginPanelTabKey } from '../../plugins/frames/plugin-tab-key'
-import {
-  STATIC_RIGHT_SIDEBAR_TABS,
-  type StaticRightSidebarTab
-} from '../../ui-chrome/ui-chrome-types'
+import { STATIC_RIGHT_SIDEBAR_TABS } from '../../ui-chrome/ui-chrome-types'
 import { isFeatureInteractionId } from '../../feature-education/interactions/feature-interactions'
 import type { FeatureInteractionId } from '../../feature-education/interactions/feature-interaction-catalog'
 import {
@@ -43,15 +39,7 @@ export const WorktreeCardProperties = z
   .array(WorktreeCardPropertyParam)
   .transform((value) => normalizeWorktreeCardProperties(value))
 
-// Plugin panels are open-ended `plugin:<publisher>.<id>/<panel>` keys, so the
-// schema validates their shape rather than enumerating them.
-export const RightSidebarTabParam = z.custom<StaticRightSidebarTab | `plugin:${string}`>(
-  (value) =>
-    typeof value === 'string' &&
-    (STATIC_RIGHT_SIDEBAR_TABS.includes(value as StaticRightSidebarTab) ||
-      isPluginPanelTabKey(value)),
-  { message: 'Unknown right sidebar tab' }
-)
+export const RightSidebarTabParam = z.enum(STATIC_RIGHT_SIDEBAR_TABS)
 
 export const AgentActivityDisplayMode = z.enum(['compact', 'full'])
 
@@ -274,7 +262,6 @@ export const UiUpdateFields = z
     usagePercentageDisplayChangeNoticeDismissed: z.boolean().optional(),
     statusBarCompactChangeNoticeDismissed: z.boolean().optional(),
     usageEmptyStateDismissed: z.boolean().optional(),
-    pluginsAlphaNoticeDismissed: z.boolean().optional(),
     codexTerminalServerIsolationNoticeSeen: z.boolean().optional(),
     codexSharedSettingsNoticeSeen: z.boolean().optional(),
     worktreeCardsUpdateNoticeSeen: z.boolean().optional(),

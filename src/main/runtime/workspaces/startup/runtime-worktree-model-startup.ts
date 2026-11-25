@@ -12,7 +12,7 @@ export async function prepareWorktreeModelStartupInputs(
   try {
     return await prepareOpenCodeModelStartupInputs(options)
   } catch (error) {
-    // Compilation precedes creation: retain the legacy recipe here without repeating the plugin hook or RPC.
+    // Compilation precedes creation, so retain the legacy recipe without repeating the RPC.
     if (
       !options.signal?.aborted &&
       error instanceof OrchestrationError &&

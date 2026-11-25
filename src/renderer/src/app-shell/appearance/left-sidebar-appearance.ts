@@ -4,8 +4,8 @@ import {
   normalizeLeftSidebarTintColor,
   normalizeLeftSidebarTintOpacity
 } from '../../../../shared/sidebar-list/appearance/left-sidebar-appearance'
-import { pluginAppThemeCssFallback } from '../../../../shared/plugins/artifacts/plugin-theme-css-fallbacks'
-import { hostPillOutlineMixOver, type ColorProbe } from './plugin-theme-tokens'
+import { appThemeCssFallback } from '../../../../shared/settings/app-theme-css-fallbacks'
+import { hostPillOutlineMixOver, type ColorProbe } from './app-theme-tokens'
 import { mix, type Rgba } from '../../../../shared/color/rgba-contrast'
 
 type LeftSidebarAppearanceSettings = Pick<
@@ -39,7 +39,7 @@ function buildTintedSurfaceVariables(background: string): LeftSidebarStyleVariab
     '--sidebar-accent-foreground': foreground,
     '--sidebar-border': border,
     '--sidebar-ring': ring,
-    // Why `initial`: the chosen appearance owns this subtree, so a plugin theme's row colors yield
+    // Why `initial`: the chosen appearance owns this subtree, so a theme’s row colors yield
     // to each consumer's built-in fallback derived from the tokens above.
     '--worktree-sidebar-active': 'initial',
     '--worktree-sidebar-active-border': 'initial',
@@ -79,7 +79,7 @@ export function tintedSidebarHostPillOutlineMix(
   const foreground = probe(app.foreground)
   const background = probe(app.background)
   const tint = probe(normalizeLeftSidebarTintColor(settings.leftSidebarTintColor))
-  const washRule = pluginAppThemeCssFallback('--worktree-sidebar-active', app.base)
+  const washRule = appThemeCssFallback('--worktree-sidebar-active', app.base)
   if (!foreground || !background || !tint || !washRule || !('tint' in washRule)) {
     return null
   }

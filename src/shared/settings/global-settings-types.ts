@@ -458,8 +458,6 @@ export type GlobalSettings = GlobalSettingsBase & {
   agentHibernationIdleMs?: number
   /** Experimental: opt-in preview of the updated worktree-card layout and metadata behavior. */
   experimentalNewWorktreeCardStyle?: boolean
-  /** Plugin frames as isolated guests (default on); main-only kill switch, see plugin-frame-isolation.ts. */
-  experimentalPluginIsolatedFrames?: boolean
   /** Experimental (Windows): add WSL distros as hosts, each running its own Orca server. */
   experimentalWslHosts?: boolean
   /** Declined the add-project offer to run a `\\wsl.localhost` project's distro as a host. */

@@ -139,7 +139,7 @@ export function BotShareReviewDialog(
   return (
     <Dialog open onOpenChange={(next) => !next && onClose()}>
       <DialogContent
-        // Trusting a stranger's instructions and tools: a plugin theme never restyles it.
+        // Keep shared instructions and tools on the fixed trust-dialog palette.
         surface="security"
         showCloseButton={false}
         // Opened by a link, nothing is chosen yet: no control starts focused.

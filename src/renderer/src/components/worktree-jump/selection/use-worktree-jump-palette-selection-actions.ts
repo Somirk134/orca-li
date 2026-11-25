@@ -174,16 +174,7 @@ export function useWorktreeJumpPaletteSelectionActions({
           recordFeatureInteraction('cmd-j-quick-action')
         })
         .catch((error: unknown) => {
-          if (!action.id.startsWith('plugin:')) {
-            toast.error(error instanceof Error ? error.message : String(error))
-            return
-          }
-          toast.error(
-            translate(
-              'auto.components.WorktreeJumpPalette.pluginCommandFailed',
-              'Could not run the plugin command.'
-            )
-          )
+          toast.error(error instanceof Error ? error.message : String(error))
         })
     },
     [buildQuickActionContext, dismissForSelection, liveQueryRef, recordFeatureInteraction]

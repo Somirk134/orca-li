@@ -1,6 +1,7 @@
 import type { PersistedState } from '../../../../shared/orca-profiles/persisted-state-types'
 import { backfillLegacyAutomationContexts } from '../../scheduling-automations/automation-context-migration'
 import { migrateAutomationOwners } from '../../../automations/ownership/automation-owner-migration'
+import { retireAppPluginAutomations } from '../../../automations/ownership/retire-app-plugin-automations'
 import { reseedLoadedAutomationZones } from '../../scheduling-automations/automation-zone-reseed'
 import type { StoreRuntimeState } from '../store-runtime-state'
 
@@ -29,10 +30,14 @@ export function migrateLoadedAutomations<T extends PersistedState>(
   if (owners.changed) {
     runtime.loadNeedsSave = true
   }
+  const retired = retireAppPluginAutomations(owners.automations)
+  if (retired.changed) {
+    runtime.loadNeedsSave = true
+  }
   return reseedLoadedAutomationZones(
     {
       ...loaded,
-      automations: owners.automations,
+      automations: retired.automations,
       automationRuns: contexts.state.automationRuns,
       sshTargets: owners.sshTargets,
       sshTargetGenerationCounter: owners.sshTargetGenerationCounter

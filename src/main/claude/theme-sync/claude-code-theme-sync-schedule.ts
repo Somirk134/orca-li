@@ -50,11 +50,8 @@ const SYNC_SETTING_KEYS: readonly (keyof GlobalSettings)[] = [
   'terminalThemeLight',
   'terminalUseSeparateLightTheme',
   'terminalCustomThemes',
-  'terminalPluginPalettes',
   'terminalColorOverrides',
-  'terminalColorOverridesLight',
-  'pluginSystemEnabled',
-  'disabledPlugins'
+  'terminalColorOverridesLight'
 ]
 
 function warnSyncFailed(error: unknown): void {

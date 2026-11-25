@@ -12,7 +12,6 @@ import type {
 } from '../../../../shared/sidebar-list/feed-facts/paired-server-rows'
 import type { PairedServerListing, PairedServerSource } from '../../hosts/paired-server-source'
 import { describePairedServerListing, pairedServerFence } from '../../hosts/paired-server-identity'
-import type { ServerWorktreeRows } from '../../hosts/paired-server-workspace-context'
 import {
   SERVER_WORKTREE_LIMIT,
   WorktreePsReplySchema,
@@ -25,7 +24,7 @@ import { fetchPairedServerCatalog } from '../../../../shared/sidebar-list/catalo
 export const FALLBACK_REFRESH_MS = 30_000
 
 /** Cache paired-server rows without a window; refresh on contact/events/reads and every 30s while visible. Contact gaps make rows unverifiable until a post-gap fetch; only removal/re-pair drops them. */
-export class PairedServerRowsProducer implements ServerWorktreeRows {
+export class PairedServerRowsProducer {
   private readonly servers = new Map<string, ServerEntry>()
   private hosts: PairedServerSource | null = null
   private attachment: object | null = null

@@ -15,7 +15,6 @@ import {
   canGoBackWorktreeHistory,
   canGoForwardWorktreeHistory
 } from '@/store/slices/ui/workspace-navigation-history'
-import { runBuiltInOrReplacement } from '@/lib/plugins/commands/plugin-command-replacements'
 import { useShortcutLabel } from '@/lib/keyboard/useShortcutLabel'
 import type { TitlebarChromeFoldLevel } from '@/app-shell/chrome/titlebar-chrome-fold'
 import {
@@ -158,9 +157,7 @@ export function TabGroupPaneActionsMenu({
                     pendingNavigationRef.current = {
                       focusBefore: captureTabStripMenuFocus(null, menuId)
                     }
-                    runBuiltInOrReplacement('worktree.history.back', () =>
-                      useAppStore.getState().goBackWorktree()
-                    )
+                    useAppStore.getState().goBackWorktree()
                   }}
                 >
                   <ArrowLeft className="size-4" />
@@ -173,9 +170,7 @@ export function TabGroupPaneActionsMenu({
                     pendingNavigationRef.current = {
                       focusBefore: captureTabStripMenuFocus(null, menuId)
                     }
-                    runBuiltInOrReplacement('worktree.history.forward', () =>
-                      useAppStore.getState().goForwardWorktree()
-                    )
+                    useAppStore.getState().goForwardWorktree()
                   }}
                 >
                   <ArrowRight className="size-4" />

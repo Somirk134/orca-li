@@ -30,7 +30,7 @@ export function setupGuestShortcutForwarding(args: {
   getKeybindings?: () => KeybindingOverrides | undefined
   resolveWorktreeId?: (browserTabId: string) => string | null
   resolveWorkspaceId?: (browserTabId: string) => string | null
-  /** False for plugin frames (see GuestShortcutForwardContext). */
+  /** False for document previews (see GuestShortcutForwardContext). */
   browserPage?: boolean
 }): () => void {
   const {

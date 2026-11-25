@@ -20,7 +20,7 @@ export function getUntitledFileRoot(file: UntitledPathFile, worktreePath?: strin
   return file.filePath.slice(0, rootLength)
 }
 
-// Leftmost dotted run keeps a compound plugin suffix such as `.excalidraw.svg` whole.
+// Leftmost dotted run keeps a compound file suffix such as `.excalidraw.svg` whole.
 const UNTITLED_EXTENSION_PATTERN = /(?:\.[^./\\\s]+)+$/
 
 export function splitUntitledFileName(fileName: string): { stem: string; extension: string } {

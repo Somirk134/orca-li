@@ -1,5 +1,5 @@
-import { MIN_TEXT_CONTRAST } from './plugin-theme-contrast-rules'
-import type { ColorProbe } from './plugin-theme-tokens'
+import { MIN_TEXT_CONTRAST } from './app-theme-contrast-rules'
+import type { ColorProbe } from './app-theme-tokens'
 import { accentInkContrast, accentInkHex } from '../../../../shared/color/accent-ink'
 import { contrastRatio } from '../../../../shared/color/rgba-contrast'
 
@@ -10,7 +10,7 @@ export const THEME_ACCENT_FILL_TOKEN = '--theme-accent-fill'
 
 /**
  * The fill and label for a theme's accent button, for a theme whose tokens already passed
- * safePluginThemeTokens. The label follows the accent: the theme's own label when it reads on the
+ * safeAppThemeTokens. The label follows the accent: the theme's own label when it reads on the
  * accent, else whichever of near-black or near-white reads better. When no label reaches 4.5:1 on
  * the accent, only the button falls back to the built-in accent and label; the theme's accent
  * still colors its links everywhere else.

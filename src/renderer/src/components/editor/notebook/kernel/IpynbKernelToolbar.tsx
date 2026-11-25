@@ -1,4 +1,3 @@
-// @protected-copy
 import { useEffect, useState } from 'react'
 import {
   ChevronDown,

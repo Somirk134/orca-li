@@ -140,7 +140,6 @@ export function hydrateOneShotNoticesSeen(
 ): Pick<
   UISlice,
   | 'usageEmptyStateDismissed'
-  | 'pluginsAlphaNoticeDismissed'
   | 'codexTerminalServerIsolationNoticeSeen'
   | 'codexSharedSettingsNoticeSeen'
   | 'worktreeCardsUpdateNoticeSeen'
@@ -150,7 +149,6 @@ export function hydrateOneShotNoticesSeen(
   return {
     // Default false so existing users still see the usage CTA.
     usageEmptyStateDismissed: ui.usageEmptyStateDismissed === true,
-    pluginsAlphaNoticeDismissed: ui.pluginsAlphaNoticeDismissed === true,
     codexTerminalServerIsolationNoticeSeen: ui.codexTerminalServerIsolationNoticeSeen === true,
     codexSharedSettingsNoticeSeen: ui.codexSharedSettingsNoticeSeen === true,
     worktreeCardsUpdateNoticeSeen: ui.worktreeCardsUpdateNoticeSeen === true,

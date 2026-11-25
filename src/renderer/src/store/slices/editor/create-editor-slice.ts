@@ -8,7 +8,7 @@ import { createExplorerDirState } from './explorer/explorer-dir-state'
 import { createOpenFileState } from './opening/open-file-state'
 import { createOpenFileAction } from './opening/open-file-action'
 import { createMarkdownPreviewActions } from './markdown/markdown-preview-actions'
-import { createPluginNewFileActions } from './opening/untitled-file-creation'
+import { createBlankFileActions } from './opening/untitled-file-creation'
 import { createCloseFileAction } from './closing/close-file-action'
 import { createRecentlyClosedEditorTabs } from './closing/recently-closed-editor-tabs'
 import { createOpenFileMutations } from './opening/open-file-mutations'
@@ -40,7 +40,7 @@ export const createEditorSlice: StateCreator<AppState, [], [], EditorSlice> = (s
   ...createOpenFileState(set, get),
   ...createOpenFileAction(set, get),
   ...createMarkdownPreviewActions(set, get),
-  ...createPluginNewFileActions(set, get),
+  ...createBlankFileActions(get),
   ...createCloseFileAction(set, get),
   ...createRecentlyClosedEditorTabs(set, get),
   ...createOpenFileMutations(set, get),

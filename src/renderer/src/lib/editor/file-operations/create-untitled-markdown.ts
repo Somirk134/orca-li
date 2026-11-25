@@ -33,7 +33,7 @@ type CreateUntitledMarkdownOptions = {
   template?: MarkdownDocumentTemplate
   /** Recovered text goes into a new `<name> (recovered)<ext>` file, never the original path; without content the file starts empty for a caller-held draft. */
   recoveredDocument?: { originalPath: string; content?: string }
-  /** A plugin's new-file type: `untitled<extension>` seeded with its template text, unchanged. */
+  /** An untitled file type: `untitled<extension>` seeded with its template text, unchanged. */
   newFile?: { extension: string; content: string }
   now?: Date
   operationProvenance?: EditorFileOperationProvenance

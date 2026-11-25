@@ -162,7 +162,6 @@ export function TerminalSurfacePreview({ settings }: { settings: GlobalSettings 
   const copy = getChatDemoCopy(t, intlLocale)
   const systemPrefersDark = useSystemPrefersDark()
   const customThemes = JSON.stringify(settings.terminalCustomThemes)
-  const pluginPalettes = JSON.stringify(settings.terminalPluginPalettes)
   const colorOverrides = JSON.stringify([
     settings.terminalColorOverrides,
     settings.terminalColorOverridesLight
@@ -183,7 +182,6 @@ export function TerminalSurfacePreview({ settings }: { settings: GlobalSettings 
       settings.terminalDividerColorDark,
       settings.terminalDividerColorLight,
       customThemes,
-      pluginPalettes,
       colorOverrides,
       settings.terminalBackgroundOpacity,
       settings.terminalCursorOpacity,

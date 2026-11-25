@@ -1,10 +1,8 @@
 import { canShowRightSidebarForView } from '@/components/right-sidebar/visibility/right-sidebar-visibility'
-import { runBuiltInOrReplacement } from '@/lib/plugins/commands/plugin-command-replacements'
 import { showTerminalShortcutCaptureNotification } from '@/lib/notifications/terminal-shortcut-capture-notification'
 import { TOGGLE_FLOATING_TERMINAL_EVENT } from '@/components/floating-terminal/workspace/floating-workspace-open-intent'
 import { useAppStore } from '../../store/index'
 import { showWorkspaceListThen } from '../../components/app-rail/app-rail-navigation'
-import { openPluginInstallLink } from '../../store/plugins/navigation/plugin-preview-request'
 
 function getShortcutPlatform(): NodeJS.Platform {
   if (navigator.userAgent.includes('Mac')) {
@@ -46,18 +44,6 @@ export function registerSettingsAndSidebarIpcBridge(unsubs: (() => void)[]): voi
       .then((shareId) => {
         if (shareId) {
           useAppStore.getState().openSkillShare(shareId)
-        }
-      })
-      .catch(() => {})
-  }
-
-  unsubs.push(window.api.ui.onOpenPluginInstallLink?.(openPluginInstallLink) ?? (() => {}))
-  const pendingPluginLink = window.api.ui.consumePendingPluginInstallLink?.()
-  if (pendingPluginLink && typeof pendingPluginLink.then === 'function') {
-    void pendingPluginLink
-      .then((link) => {
-        if (link) {
-          openPluginInstallLink(link)
         }
       })
       .catch(() => {})
@@ -127,11 +113,9 @@ export function registerSettingsAndSidebarIpcBridge(unsubs: (() => void)[]): voi
 
   unsubs.push(
     window.api.ui.onToggleLeftSidebar(() => {
-      runBuiltInOrReplacement('sidebar.left.toggle', () => {
-        if (!showWorkspaceListThen(useAppStore)) {
-          useAppStore.getState().toggleSidebar()
-        }
-      })
+      if (!showWorkspaceListThen(useAppStore)) {
+        useAppStore.getState().toggleSidebar()
+      }
     })
   )
 
@@ -141,7 +125,7 @@ export function registerSettingsAndSidebarIpcBridge(unsubs: (() => void)[]): voi
       if (!canShowRightSidebarForView(store.activeView)) {
         return
       }
-      runBuiltInOrReplacement('sidebar.right.toggle', () => store.toggleRightSidebar())
+      store.toggleRightSidebar()
     })
   )
 

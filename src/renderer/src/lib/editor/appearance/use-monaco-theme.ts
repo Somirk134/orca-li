@@ -4,10 +4,10 @@ import { useCodeEditorThemeStore } from '@/store/appearance/code-editor-theme'
 
 const definedThemes = new Set<string>()
 
-type PluginMonacoTheme = NonNullable<ReturnType<typeof useCodeEditorThemeStore.getState>['monaco']>
+type DerivedMonacoTheme = NonNullable<ReturnType<typeof useCodeEditorThemeStore.getState>['monaco']>
 
 // Why outside the hook: the React compiler cannot lower dynamic imports inside a hook.
-async function definePluginMonacoTheme(theme: PluginMonacoTheme): Promise<void> {
+async function defineDerivedMonacoTheme(theme: DerivedMonacoTheme): Promise<void> {
   // Why lazy: surfaces that never show an editor must not load Monaco for a theme.
   const [monaco, data] = await Promise.all([
     import('monaco-editor'),
@@ -27,15 +27,15 @@ export function useMonacoTheme(isDarkOverride?: boolean): string {
   const documentDark = useDocumentDarkTheme()
   const editorBase = useCodeEditorThemeStore((state) => state.override?.base)
   const isDark = editorBase ? editorBase === 'dark' : (isDarkOverride ?? documentDark)
-  const pluginTheme = useCodeEditorThemeStore((state) => state.monaco)
+  const derivedTheme = useCodeEditorThemeStore((state) => state.monaco)
   const [defined, setDefined] = useState(() => definedThemes)
 
   useEffect(() => {
-    if (!pluginTheme || definedThemes.has(pluginTheme.name)) {
+    if (!derivedTheme || definedThemes.has(derivedTheme.name)) {
       return
     }
     let current = true
-    void definePluginMonacoTheme(pluginTheme).then(() => {
+    void defineDerivedMonacoTheme(derivedTheme).then(() => {
       if (current) {
         setDefined(new Set(definedThemes))
       }
@@ -43,8 +43,12 @@ export function useMonacoTheme(isDarkOverride?: boolean): string {
     return () => {
       current = false
     }
-  }, [pluginTheme])
+  }, [derivedTheme])
 
   // Why the built-in until defined: Monaco silently ignores a theme name it doesn't know yet.
-  return pluginTheme && defined.has(pluginTheme.name) ? pluginTheme.name : isDark ? 'vs-dark' : 'vs'
+  return derivedTheme && defined.has(derivedTheme.name)
+    ? derivedTheme.name
+    : isDark
+      ? 'vs-dark'
+      : 'vs'
 }

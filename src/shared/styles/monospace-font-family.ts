@@ -1,4 +1,3 @@
-import { isPluginFontFamilyName } from '../plugins/contributions/plugin-font-contribution'
 import { buildFontFamilyList, prepareFontFallbacks, splitFontFamilyList } from './font-family-list'
 
 export const BUNDLED_SYMBOLS_FONT_FAMILY = 'Orca Nerd Font Symbols'
@@ -32,10 +31,9 @@ export function buildFontFamily(fontFamily: string): string {
   const family = families[0] ?? ''
   const parts = family ? [`"${family}"`] : []
   const lowerFamily = family.toLowerCase()
-  // Why: a plugin family such as "Menlo (acme.fonts)" is never a fallback, so it must keep all of them.
-  const isPluginFamily = isPluginFontFamilyName(family)
+  const retiredFontAlias = / \([a-z0-9-]+\.[a-z0-9-]+\)$/i.test(family)
   for (const fallback of FALLBACKS) {
-    if (isPluginFamily || !lowerFamily.includes(fallback.lower)) {
+    if (retiredFontAlias || !lowerFamily.includes(fallback.lower)) {
       parts.push(fallback.quoted)
     }
   }

@@ -137,10 +137,7 @@ export class RuntimeAutomationController {
 
   async create(
     input: RuntimeAutomationCreateInput,
-    destination?: AutomationDestination,
-    /** Runs after the target resolves, right before the write; a throw refuses it (a plugin
-     *  creator that lost its approval meanwhile). */
-    beforeWrite?: () => void
+    destination?: AutomationDestination
   ): Promise<Automation> {
     const store = this.store
     if (!store?.createAutomation) {
@@ -152,7 +149,6 @@ export class RuntimeAutomationController {
     const target = bot
       ? botAutomationTarget(bot)
       : await resolveRuntimeAutomationTarget(this.resolvers, input)
-    beforeWrite?.()
     assertAutomationRunContextMatchesTarget(input.runContext, target.repo)
     if (input.reuseSession && target.workspaceMode !== 'existing') {
       throw new Error('Session reuse requires an existing workspace target.')

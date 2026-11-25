@@ -54,8 +54,7 @@ import {
 import {
   renderAdvancedSettingsSection,
   renderDevSettingsSection,
-  renderExperimentalSettingsSection,
-  renderPluginsSettingsSection
+  renderExperimentalSettingsSection
 } from './settings-advanced-section-renderers'
 import { renderProjectSettingsSections } from './settings-project-section-renderer'
 import { renderBotsSettingsSections } from '../bots/settings-bots-section-renderer'
@@ -152,7 +151,7 @@ export function renderSettingsPage(
             className={cn(
               'mx-auto flex w-full flex-col gap-6 px-8 pt-6',
               view.isFocusedShortcutsPane ? 'h-full pb-6' : 'pb-24',
-              view.isFocusedSetupGuidePane || view.isWidePluginsPane ? 'max-w-6xl' : 'max-w-[784px]'
+              view.isFocusedSetupGuidePane ? 'max-w-6xl' : 'max-w-[784px]'
             )}
           >
             {navigation.visibleNavSections.length === 0 ? (
@@ -201,7 +200,6 @@ export function renderSettingsPage(
                   {renderAdvancedSettingsSection(context, t)}
                   {renderDevSettingsSection(context, t)}
                   {renderExperimentalSettingsSection(context, t)}
-                  {renderPluginsSettingsSection(context)}
                   {renderProjectSettingsSections(context, t)}
                 </ActiveSettingsSectionProvider>
               </SettingsContentScrollElementProvider>

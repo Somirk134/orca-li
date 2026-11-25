@@ -1,68 +1,69 @@
-import { useRef } from 'react'
 import { Languages } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { LanguagePickerDialog } from '@/components/languages/LanguagePickerDialog'
-import { currentFocusTarget, firstConnected } from '@/components/languages/focus-return'
-import type { OnboardingLanguageOffer } from './use-onboarding-language-offer'
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { Command, CommandInput, CommandItem, CommandList } from '@/components/ui/command'
+import { UI_LANGUAGE_CHOICES, getUiLanguageChoiceLabel } from '@/i18n/supported-languages'
+import { normalizeUiLanguage } from '../../../../shared/i18n/ui-language'
+import { useTranslate } from '@/i18n/use-translate'
+import { useAppStore } from '@/store'
 
-/**
- * Header language control: always the English "Language" escape hatch; with an offer it also
- * names the offered language in its own script, e.g. "Language · italiano".
- */
 export function OnboardingLanguageSwitcherButton({
-  offer,
-  onOpen,
-  buttonRef
+  onOpen
 }: {
-  offer: OnboardingLanguageOffer | null
   onOpen: () => void
-  buttonRef?: React.Ref<HTMLButtonElement>
 }): React.JSX.Element {
+  const t = useTranslate()
   return (
-    // Why English literal: the escape hatch for anyone who can't read the current UI.
-    <Button ref={buttonRef} variant="ghost" size="sm" lang="en" onClick={onOpen}>
+    <Button variant="ghost" size="sm" onClick={onOpen}>
       <Languages />
-      {/* Why a span: Button is flex with a gap, which would split the label's text runs. */}
-      <span>
-        Language
-        {offer ? (
-          <>
-            {' · '}
-            <bdi lang={offer.locale}>{offer.name}</bdi>
-          </>
-        ) : null}
-      </span>
+      <span>{t('settings.appearance.language.title', 'Language')}</span>
     </Button>
   )
 }
 
 export function OnboardingLanguageSwitcher({
-  offer,
   open,
   onOpenChange
 }: {
-  offer: OnboardingLanguageOffer | null
   open: boolean
   onOpenChange: (open: boolean) => void
 }): React.JSX.Element {
-  const opener = useRef<HTMLElement | null>(null)
-  const languageButton = useRef<HTMLButtonElement | null>(null)
+  const t = useTranslate()
+  const updateSettings = useAppStore((s) => s.updateSettings)
   return (
     <>
-      <OnboardingLanguageSwitcherButton
-        offer={offer}
-        buttonRef={languageButton}
-        onOpen={() => {
-          opener.current = currentFocusTarget()
-          onOpenChange(true)
-        }}
-      />
-      <LanguagePickerDialog
-        open={open}
-        onOpenChange={onOpenChange}
-        onboarding
-        returnFocus={() => firstConnected(opener.current, languageButton.current)}
-      />
+      <OnboardingLanguageSwitcherButton onOpen={() => onOpenChange(true)} />
+      <Dialog open={open} onOpenChange={onOpenChange}>
+        <DialogContent aria-describedby={undefined}>
+          <DialogHeader>
+            <DialogTitle>{t('settings.appearance.language.title', 'Language')}</DialogTitle>
+          </DialogHeader>
+          <Command>
+            <CommandInput
+              placeholder={t(
+                'auto.components.settings.SettingsSearchableSelect.searchLanguages',
+                'Search languages…'
+              )}
+            />
+            <CommandList>
+              {UI_LANGUAGE_CHOICES.map((choice) => (
+                <CommandItem
+                  key={choice.value}
+                  value={`${choice.value} ${getUiLanguageChoiceLabel(choice, t)}`}
+                  onSelect={() => {
+                    void updateSettings({ uiLanguage: normalizeUiLanguage(choice.value) })
+                    onOpenChange(false)
+                  }}
+                >
+                  <span lang={choice.value === 'system' ? undefined : choice.value}>
+                    {getUiLanguageChoiceLabel(choice, t)}
+                  </span>
+                </CommandItem>
+              ))}
+            </CommandList>
+          </Command>
+        </DialogContent>
+      </Dialog>
     </>
   )
 }

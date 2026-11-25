@@ -40,8 +40,8 @@ export function getManagedScript(
     skipWhenDevinImportsClaude?: boolean
     skipWhenGrokImportsClaude?: boolean
     skipWhenCursorImportsClaude?: boolean
-    // Only Claude Code itself reads PreToolUse decisions; compatible CLIs keep print-then-post.
-    decidesPreToolUse?: boolean
+    // Only Claude Code reads permission decisions; compatible CLIs keep print-then-post.
+    decidesPermissionRequests?: boolean
   } = {}
 ): string {
   const source = options.source ?? 'claude'
@@ -73,7 +73,7 @@ export function getManagedScript(
     ].join('\r\n')
   }
 
-  const decides = options.decidesPreToolUse === true
+  const decides = options.decidesPermissionRequests === true
   return [
     '#!/bin/sh',
     // Permission hooks fail closed on empty stdout, including skip paths.

@@ -172,20 +172,6 @@ Anything you can do in Orca, your agents can do too: create worktrees, start wor
 <tr>
 <td width="50%" valign="middle">
 
-### Plugins
-
-Themes, editors, languages, and panels from the community, installed in a click.
-
-[Browse plugins →](https://orca.dev/plugins)
-
-</td>
-<td width="50%">
-  <a href="https://orca.dev/plugins"><picture><source srcset="docs/assets/readme-features/plugins.webp" type="image/webp"><img src="docs/assets/readme-features/plugins.poster.jpg" alt="Installing the Orca Midnight theme from the plugin catalog" width="100%" /></picture></a>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="middle">
-
 ### Split Anything
 
 Put agents, terminals, browsers, and diffs side by side in split panes shaped to the task.

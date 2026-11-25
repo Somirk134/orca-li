@@ -1,4 +1,3 @@
-// @protected-copy: folder trust setting copy.
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import { searchKeywords } from '../../search/settings-search-keywords'

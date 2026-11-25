@@ -39,7 +39,6 @@ export type RuntimeServiceCommandSurface = {
   retireNotificationAttention: RuntimeMobileNotificationController['acknowledgeAttention']
   acknowledgeNotificationAttention(acknowledgement: NotificationAttentionAcknowledgement): void
   reconcileStructuredPromptAttention: RuntimeMobileNotificationController['reconcileStructuredPromptAttention']
-  dispatchPluginNotification: RuntimeMobileNotificationController['dispatchPlugin']
   dispatchOwnerNotice: RuntimeMobileNotificationController['dispatchOwnerNotice']
   setAccountServices: RuntimeAccountController['setServices']
   getDataAccountsSnapshot: RuntimeAccountController['dataAccountsSnapshot']
@@ -134,7 +133,6 @@ export function installRuntimeServiceCommandSurface(
     },
     reconcileStructuredPromptAttention:
       notifications.reconcileStructuredPromptAttention.bind(notifications),
-    dispatchPluginNotification: notifications.dispatchPlugin.bind(notifications),
     dispatchOwnerNotice: notifications.dispatchOwnerNotice.bind(notifications),
     setAccountServices: accounts.setServices.bind(accounts),
     getDataAccountsSnapshot: accounts.dataAccountsSnapshot.bind(accounts),

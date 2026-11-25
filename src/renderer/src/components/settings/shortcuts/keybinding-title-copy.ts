@@ -2,8 +2,7 @@ import { agentTabActionId } from '../../../../../shared/keybindings/definitions'
 import type {
   AgentTabActionId,
   KeybindingActionId,
-  KeybindingDefinition,
-  PluginKeybindingActionId
+  KeybindingDefinition
 } from '../../../../../shared/keybindings/types'
 import {
   ALL_TUI_AGENTS,
@@ -12,10 +11,7 @@ import {
 import { translate } from '@/i18n/i18n'
 import { translateSearchKeyword, uniqueKeywords } from '../search/settings-search-keywords'
 
-type StaticKeybindingActionId = Exclude<
-  KeybindingActionId,
-  AgentTabActionId | PluginKeybindingActionId
->
+type StaticKeybindingActionId = Exclude<KeybindingActionId, AgentTabActionId>
 
 // Literal keys keep extraction and coverage gates aware of every shortcut title.
 const STATIC_TITLE_COPY = {
@@ -35,7 +31,6 @@ const STATIC_TITLE_COPY = {
   'workspace.selectByIndex': () =>
     translate('keybindings.title.0feb1f0496', 'Select workspace 1–9'),
   'view.tasks': () => translate('keybindings.title.81bcb6ec24', 'Open tasks'),
-  'view.plugins': () => translate('keybindings.title.5c1a9f83e0', 'Open plugins'),
   'sidebar.left.toggle': () => translate('keybindings.title.196b416429', 'Toggle sidebar'),
   'sidebar.projects.toggleCollapse': () =>
     translate('keybindings.title.5468defe61', 'Collapse / expand all projects'),
@@ -202,7 +197,7 @@ const FORMER_TITLE_KEYWORDS_BY_ID = new Map<string, () => string[]>([
   ]
 ])
 
-// Plugin and unknown actions keep their registry title.
+// Unknown actions keep their registry title.
 export function localizedKeybindingTitle(
   definition: Pick<KeybindingDefinition, 'id' | 'title'>
 ): string {

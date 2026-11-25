@@ -1,4 +1,3 @@
-// @protected-copy: drawn inside the security-surface setup dialog
 // Slack's page is open: wait for its approval, with the link to copy and Install again.
 import React from 'react'
 import { Loader2 } from 'lucide-react'

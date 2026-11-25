@@ -12,7 +12,6 @@ import {
 } from '@/lib/pane-manager/pane-terminal-options'
 import { buildLocalConptyTerminalOptions } from '@/lib/pane-manager/terminal-protocol/windows-pty-compatibility'
 import { buildFontFamily } from '../../../../../shared/styles/monospace-font-family'
-import { pluginFontFamilyWhenLoaded } from '@/store/plugins/appearance/plugin-fonts'
 import { resolveTerminalMinimumContrastRatio } from '../../../../../shared/terminal-themes/terminal-contrast-correction'
 
 /** Options a live settings change can write onto an open preview terminal. */
@@ -27,7 +26,7 @@ export function buildPreviewAppearanceOptions(
   )
   return {
     fontSize: settings?.terminalFontSize ?? 14,
-    fontFamily: buildFontFamily(pluginFontFamilyWhenLoaded(settings?.terminalFontFamily ?? '')),
+    fontFamily: buildFontFamily(settings?.terminalFontFamily ?? ''),
     fontWeight: fontWeights.fontWeight,
     fontWeightBold: fontWeights.fontWeightBold,
     cursorStyle,

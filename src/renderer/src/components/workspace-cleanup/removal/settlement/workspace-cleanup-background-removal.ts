@@ -1,4 +1,3 @@
-// @protected-copy scope=file
 import { toast } from 'sonner'
 import type { WorkspaceCleanupCandidate } from '../../../../../../shared/workspace-cleanup/workspace-cleanup'
 import type {

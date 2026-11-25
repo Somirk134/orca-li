@@ -19,7 +19,6 @@ import {
 import { resolveUiLocale } from './supported-languages'
 import { DEFAULT_UI_LOCALE, type SupportedUiLocale } from '../../../shared/i18n/ui-locale'
 import type { UiLanguage } from '../../../shared/i18n/ui-language'
-import type { PluginLanguagePackRegistration } from '../../../shared/plugins/artifacts/plugin-language-pack-artifact'
 import { withTimeout } from '../../../shared/concurrency/promise-timeout-fallback'
 import { supportedIntlLocale } from './intl-locale-support'
 import { createOrcaI18n } from '../../../shared/i18n/orca-i18n-instance'
@@ -78,7 +77,7 @@ const orcaI18n = createOrcaI18n({
 
 export const i18n = orcaI18n.i18n
 
-// Plugin packs can replace translations without changing the active language.
+// Catalog changes invalidate translated text.
 i18n.store.on('added', advanceTranslationResourceVersion)
 i18n.store.on('removed', advanceTranslationResourceVersion)
 i18n.on('languageChanged', advanceTranslationResourceVersion)
@@ -89,7 +88,7 @@ const plainTranslationCache = new Map<string, string>()
 let plainTranslationCacheScope = ''
 
 // translate() reads only the active language and its fallbacks, so bundles added for other
-// languages (catalog prefetch, plugin packs) must not re-render every useTranslate() consumer.
+// languages must not re-render every useTranslate() consumer.
 let activeResourceVersion = 0
 const translationScopeListeners = new Set<() => void>()
 const notifyTranslationScope = (): void => {
@@ -181,21 +180,13 @@ export async function setRendererUiLanguage(language: UiLanguage): Promise<void>
   }
 }
 
-/** Resolve an Intl-compatible BCP-47 tag: plugin pack resources use the pack’s declared tag, then the default locale. */
+/** Resolve an Intl-compatible BCP-47 tag: UI settings resolve to the active catalog locale. */
 export function getIntlLocale(): string {
-  const active = i18n.language
-  const pack = orcaI18n.getPluginLanguagePacks().find((entry) => entry.resourceLanguage === active)
-  return supportedIntlLocale(pack?.locale ?? active, Intl.DateTimeFormat)
+  return supportedIntlLocale(i18n.language, Intl.DateTimeFormat)
 }
 
 /** getIntlLocale() for values inside `key`'s copy; English when that copy falls back to English. */
 export function getIntlLocaleForCopy(key: string): string {
   const copy = i18n.getResource(i18n.language, 'translation', key)
   return typeof copy === 'string' && copy !== '' ? getIntlLocale() : DEFAULT_UI_LOCALE
-}
-
-export function setRendererPluginLanguagePacks(
-  packs: readonly PluginLanguagePackRegistration[]
-): void {
-  orcaI18n.setPluginLanguagePacks(packs)
 }

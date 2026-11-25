@@ -4,7 +4,6 @@ import type { ProjectGroup } from '../../../../shared/project/groups/project-gro
 import { deriveGlobalWindowsRuntimeDefaultFromLegacySettings } from '../../../../shared/execution-host/project-runtime-legacy-migration'
 import { normalizeTaskProviderSettings } from '../../../../shared/work-items/task-providers'
 import { normalizeAutoRenameBranchFromWorkDefaultOn } from '../../../../shared/source-control/ai/settings/auto-rename-branch-from-work-settings'
-import { normalizePluginSystemEnabledDefaultOn } from '../../../../shared/plugins/plugin-system-settings'
 import { migrateNestedWorkerMaxDepthDefault } from '../../../../shared/orchestration/workers/nested-worker-depth'
 import { normalizeSourceControlGroupOrder } from '../../../../shared/source-control/listing/source-control-group-order'
 import { normalizeProjectGroups } from '../../../../shared/project/groups/project-groups'
@@ -32,7 +31,6 @@ export type PreparedLoadedProfileSettings = {
     GlobalSettings,
     'autoRenameBranchFromWork' | 'autoRenameBranchFromWorkDefaultedOn'
   >
-  migratedPluginSystemEnabled: ReturnType<typeof normalizePluginSystemEnabledDefaultOn>
   migratedNestedWorkerMaxDepth: ReturnType<typeof migrateNestedWorkerMaxDepthDefault>
   migratedTerminalCursorStyle: Pick<
     GlobalSettings,
@@ -84,10 +82,6 @@ export function prepareLoadedProfileSettings(
   const migratedAutoRenameBranchFromWork = normalizeAutoRenameBranchFromWorkDefaultOn(
     parsed.settings
   )
-  const migratedPluginSystemEnabled = normalizePluginSystemEnabledDefaultOn(parsed.settings)
-  if (parsed.settings?.pluginSystemDefaultedOn !== true) {
-    markNeedsSave()
-  }
   // normalizeLoadedGlobalSettings applies the usage-limit continue flip; this saves its stamp.
   if (parsed.settings?.nativeChatAutoContinueAfterUsageLimitDefaultedOn !== true) {
     markNeedsSave()
@@ -243,7 +237,6 @@ export function prepareLoadedProfileSettings(
     migratedPortugueseUiLanguage,
     migratedExperimentalActivity,
     migratedAutoRenameBranchFromWork,
-    migratedPluginSystemEnabled,
     migratedNestedWorkerMaxDepth,
     migratedTerminalCursorStyle,
     migratedTerminalLineHeight,

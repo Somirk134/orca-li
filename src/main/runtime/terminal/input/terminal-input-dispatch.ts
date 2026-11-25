@@ -134,8 +134,7 @@ export abstract class OrcaRuntimeWithControllerKnowsPtyIsLive extends OrcaRuntim
     )
   }
 
-  /** sendTerminal once plugin hooks decided (terminal-plugin-hooked-input.ts). */
-  protected async sendTerminalAfterPluginHooks(
+  async sendTerminal(
     handle: string,
     action: { text?: string; enter?: boolean; interrupt?: boolean },
     options: RuntimeTerminalWriteOptions
@@ -146,7 +145,7 @@ export abstract class OrcaRuntimeWithControllerKnowsPtyIsLive extends OrcaRuntim
       : null
     if (starting) {
       const target = await starting
-      return { ...(await this.sendTerminalAfterPluginHooks(target, action, options)), handle }
+      return { ...(await this.sendTerminal(target, action, options)), handle }
     }
     // Before resolving the target: a terminal closed or replaced during the wait is then refused, not written.
     await this.waitForPtyEndpointReattach(this.handlePtyId(handle), options.signal)
@@ -228,8 +227,7 @@ export abstract class OrcaRuntimeWithControllerKnowsPtyIsLive extends OrcaRuntim
     )
   }
 
-  /** sendTerminalAgentPrompt once plugin hooks decided. */
-  protected async sendAgentPromptAfterPluginHooks(
+  async sendTerminalAgentPrompt(
     handle: string,
     prompt: string,
     options: RuntimeAgentPromptWriteOptions
@@ -253,7 +251,7 @@ export abstract class OrcaRuntimeWithControllerKnowsPtyIsLive extends OrcaRuntim
       : null
     if (starting) {
       const target = await starting
-      return { ...(await this.sendAgentPromptAfterPluginHooks(target, prompt, options)), handle }
+      return { ...(await this.sendTerminalAgentPrompt(target, prompt, options)), handle }
     }
     await this.waitForPtyEndpointReattach(
       this.handlePtyId(handle),

@@ -1,7 +1,4 @@
 import { z } from 'zod'
-import { validRange } from 'semver'
-import { pluginMarketplaceGitSourceSchema } from '../plugins/catalog/plugin-marketplace'
-import { isQualifiedPluginKey } from '../plugins/manifest/plugin-manifest'
 import { isValidAppVersion } from '../app-lifecycle/identity/app-version'
 import type { OrcaCloudCapabilities } from './orca-cloud-capabilities'
 import type { OrcaProfileAuthStatus } from './orca-profiles'
@@ -12,11 +9,7 @@ export const ORCA_CLOUD_DESKTOP_REPORTING = 'desktop.deviceReporting'
 export const ORCA_CLOUD_TEAM_POLICY_FLAGS = {
   bots: 'desktop.bots',
   computerUse: 'desktop.computerUse',
-  artifactSharing: 'artifacts.share',
-  plugins: 'desktop.plugins',
-  officialPlugins: 'plugins.official',
-  communityPlugins: 'plugins.community',
-  allowMemberSources: 'plugins.memberSources'
+  artifactSharing: 'artifacts.share'
 } as const
 
 export type OrcaCloudTeamFeatureFlag =
@@ -56,26 +49,9 @@ export function getOrcaCloudTeamCapabilities(
     : undefined
 }
 
-const requiredPluginRuleSchema = z.object({
-  pluginKey: z.string().refine(isQualifiedPluginKey),
-  catalog: z.union([z.enum(['official', 'community']), pluginMarketplaceGitSourceSchema]),
-  version: z
-    .string()
-    .max(128)
-    .refine((range) => range.trim().length > 0 && validRange(range) !== null)
-})
-export type RequiredPluginRule = z.infer<typeof requiredPluginRuleSchema>
-
 export const orcaCloudTeamPolicySchema = z.object({
   orgIds: z.array(z.string().min(1)).min(1),
   reportingOrgIds: z.array(z.string().min(1)).optional(),
-  internalCatalogs: z.array(pluginMarketplaceGitSourceSchema).optional(),
-  internalCatalogAttribution: z
-    .array(z.object({ catalog: pluginMarketplaceGitSourceSchema, teamNames: z.array(z.string()) }))
-    .optional(),
-  requiredPlugins: z.array(z.string().refine(isQualifiedPluginKey)).optional(),
-  requiredPluginRules: z.array(requiredPluginRuleSchema).optional(),
-  blockedPlugins: z.array(z.string().refine(isQualifiedPluginKey)).optional(),
   updateChannel: z.enum(['stable', 'rc']).optional(),
   updateDelayDays: z.number().int().min(0).max(90).optional(),
   minimumVersion: z.string().max(64).refine(isValidAppVersion).optional(),

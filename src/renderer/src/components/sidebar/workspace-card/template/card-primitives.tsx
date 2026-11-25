@@ -1,7 +1,7 @@
-import React from 'react'
-import { PluginDeclarativeBadge } from '@/components/plugins/declarative/PluginDeclarativeDisplay'
-import { PluginDeclarativeIconGlyph } from '@/components/plugins/declarative/plugin-declarative-icons'
-import type { PluginDeclarativeTone } from '../../../../../../shared/plugins/declarative/plugin-declarative-catalog'
+import React, { createElement } from 'react'
+import { CircleDashed } from 'lucide-react'
+import { Badge } from '@/components/ui/badge'
+import { resolveCardIcon } from './card-icon-glyphs'
 import { cn } from '@/lib/class-names'
 import { cardElement, type CardHostElement } from './card-template-compiler'
 
@@ -105,13 +105,7 @@ const TONE: Readonly<Record<string, string>> = {
   warning: 'text-status-warning-text',
   danger: 'text-destructive'
 }
-const BADGE_TONES: readonly PluginDeclarativeTone[] = [
-  'neutral',
-  'accent',
-  'success',
-  'warning',
-  'danger'
-]
+const BADGE_TONES: readonly string[] = ['neutral', 'accent', 'success', 'warning', 'danger']
 
 function toText(value: unknown): string {
   return typeof value === 'string' || typeof value === 'number' ? String(value) : ''
@@ -139,16 +133,35 @@ function text(props: Props): React.ReactNode {
 
 function badge(props: Props): React.ReactNode {
   const tone = BADGE_TONES.find((candidate) => candidate === props.tone)
-  return <PluginDeclarativeBadge tone={tone}>{toText(props.text)}</PluginDeclarativeBadge>
+  const variant =
+    tone === 'accent'
+      ? 'default'
+      : tone === 'danger'
+        ? 'destructive'
+        : tone === 'success' || tone === 'warning'
+          ? 'outline'
+          : 'secondary'
+  return (
+    <Badge variant={variant}>
+      {tone === 'success' || tone === 'warning' ? (
+        <span
+          aria-hidden
+          className={cn(
+            'size-1.5 rounded-full',
+            tone === 'success' ? 'bg-status-success' : 'bg-status-warning'
+          )}
+        />
+      ) : null}
+      {toText(props.text)}
+    </Badge>
+  )
 }
 
 function icon(props: Props): React.ReactNode {
-  return (
-    <PluginDeclarativeIconGlyph
-      name={typeof props.name === 'string' ? props.name : ''}
-      className={cn('size-3 shrink-0', pick(TONE, props.tone) ?? 'text-muted-foreground')}
-    />
-  )
+  const glyph = resolveCardIcon(typeof props.name === 'string' ? props.name : '', CircleDashed)
+  return createElement(glyph, {
+    className: cn('size-3 shrink-0', pick(TONE, props.tone) ?? 'text-muted-foreground')
+  })
 }
 
 /** Primitives draw from props alone, so they work under any context. */

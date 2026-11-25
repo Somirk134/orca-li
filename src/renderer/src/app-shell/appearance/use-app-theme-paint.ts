@@ -1,20 +1,18 @@
 import { useEffect, useMemo, useRef, type RefObject } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
-import { MATCH_TERMINAL_APP_THEME } from '../../../../shared/plugins/appearance/plugin-theme-settings'
-import type { PluginThemeRegistration } from '../../../../shared/plugins/artifacts/plugin-theme-artifact'
+import { MATCH_TERMINAL_APP_THEME } from '../../../../shared/settings/appearance-settings'
 import { useAppStore } from '../../store'
-import { usePluginThemeStore, usePluginThemes } from '../../store/plugins/appearance/plugin-themes'
 import { useDocumentDarkTheme, useSettingsDarkTheme } from '@/hooks/theme/use-document-dark-theme'
 import { useSystemPrefersDark } from '@/hooks/theme/use-system-prefers-dark'
 import {
-  applyCachedPluginAppTheme,
+  applyCachedAppTheme,
   applyDocumentTheme,
-  applyPluginAppTheme,
-  readCachedPluginAppTheme,
+  applyAppTheme,
+  readCachedAppTheme,
   resolveDocumentTheme
 } from './document-theme'
-import { browserColorProbe } from './plugin-theme-tokens'
+import { browserColorProbe } from './app-theme-tokens'
 import {
   resolvePaintedTheme,
   synthesizeTerminalAppTheme,
@@ -34,9 +32,6 @@ function useTerminalAppTheme(selected: boolean): TerminalAppTheme | null {
             terminalThemeLight: s.settings.terminalThemeLight,
             terminalUseSeparateLightTheme: s.settings.terminalUseSeparateLightTheme,
             terminalCustomThemes: s.settings.terminalCustomThemes,
-            terminalPluginPalettes: s.settings.terminalPluginPalettes,
-            pluginSystemEnabled: s.settings.pluginSystemEnabled,
-            disabledPlugins: s.settings.disabledPlugins,
             terminalColorOverrides: s.settings.terminalColorOverrides,
             terminalColorOverridesLight: s.settings.terminalColorOverridesLight
           }
@@ -54,34 +49,25 @@ export type AppThemePaintState = {
   theme: GlobalSettings['theme'] | undefined
   dark: boolean
   requestedDark: boolean
-  appTheme: TerminalAppTheme | PluginThemeRegistration | null
-  pluginTheme: PluginThemeRegistration | null
-  pluginThemes: PluginThemeRegistration[]
-  pluginThemesLoaded: boolean
+  appTheme: TerminalAppTheme | null
   ready: boolean
   /** The tokens the app theme painted, after its contrast check. */
   appPainted: RefObject<Readonly<Record<string, string>>>
 }
 
-/** Paints the document in the selected app theme (a plugin's or Match Terminal's) and its mode.
+/** Paints the selected app appearance and color mode.
  *  Every Orca window runs this, so pop-outs follow the main window's theme. */
 export function useAppThemePaint(): AppThemePaintState {
   const theme = useAppStore((s) => s.settings?.theme)
   const requestedDark = useSettingsDarkTheme()
   const dark = useDocumentDarkTheme()
   const selected = useAppStore((s) =>
-    requestedDark ? s.settings?.pluginAppThemeDark : s.settings?.pluginAppThemeLight
+    requestedDark ? s.settings?.appThemeDark : s.settings?.appThemeLight
   )
-  const pluginThemes = usePluginThemes()
   const matchTerminal = selected === MATCH_TERMINAL_APP_THEME
   const terminalTheme = useTerminalAppTheme(matchTerminal)
-  // Why find by id: a disabled or removed plugin drops out of the list, which restores built-in colors.
-  const pluginTheme =
-    pluginThemes.find((entry) => entry.id === selected && (entry.base === 'dark') === dark) ?? null
-  const appTheme = matchTerminal ? terminalTheme : pluginTheme
-  // Why Match Terminal needn't wait: it derives from settings alone, not the plugin list.
-  const pluginThemesLoaded = usePluginThemeStore((s) => s.loaded)
-  const ready = matchTerminal || pluginThemesLoaded
+  const appTheme = matchTerminal ? terminalTheme : null
+  const ready = theme !== undefined
   const appPainted = useRef<Readonly<Record<string, string>>>({})
 
   useEffect(() => {
@@ -92,10 +78,9 @@ export function useAppThemePaint(): AppThemePaintState {
   }, [theme, dark])
 
   useEffect(() => {
-    // Why wait for the list: until it loads, the startup cache is still the right paint.
     // Why theme too: contrast is checked against the built-ins of the current mode.
     if (ready && theme) {
-      appPainted.current = applyPluginAppTheme(appTheme)
+      appPainted.current = applyAppTheme(appTheme)
     }
   }, [appTheme, ready, theme, dark])
 
@@ -104,9 +89,6 @@ export function useAppThemePaint(): AppThemePaintState {
     dark,
     requestedDark,
     appTheme,
-    pluginTheme,
-    pluginThemes,
-    pluginThemesLoaded,
     ready,
     appPainted
   }
@@ -114,18 +96,19 @@ export function useAppThemePaint(): AppThemePaintState {
 
 /** First paint of a pop-out window: its mode, and its last app theme while settings still pick it.
  *  The cache lives in the window's own in-memory partition, so a first open shows built-ins until
- *  the theme list loads. */
+ *  settings load. */
 export function applyStartupAppTheme(settings: GlobalSettings | null): void {
   const painted = resolvePaintedTheme(settings)
   applyDocumentTheme(painted, { disableTransitions: false })
-  const cached = readCachedPluginAppTheme()
+  const cached = readCachedAppTheme()
   const requestedDark = resolveDocumentTheme(settings?.theme ?? 'system')
-  const selected = requestedDark ? settings?.pluginAppThemeDark : settings?.pluginAppThemeLight
+  const selected = requestedDark ? settings?.appThemeDark : settings?.appThemeLight
   if (
     cached &&
+    selected === MATCH_TERMINAL_APP_THEME &&
     cached.id === selected &&
     (cached.base === 'dark') === resolveDocumentTheme(painted)
   ) {
-    applyCachedPluginAppTheme(cached)
+    applyCachedAppTheme(cached)
   }
 }

@@ -11,7 +11,6 @@ import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable'
 import { getTopActivityBarLayout } from './activity-bar/activity-bar-overflow'
 import { measureTabTitle } from './right-sidebar-tab-title-width'
 import { keepPaneFocusPressProps } from '@/lib/overlay-interaction/focus-keeping-press'
-import { TopActivityOverflowMenu } from './activity-bar/activity-bar-buttons'
 import { SortableActivityButton } from './activity-bar/sortable-activity-button'
 import {
   activityOrderForPage,
@@ -39,7 +38,7 @@ import {
 import { getRendererAppPlatform } from '@/app-shell/platform/renderer-app-platform'
 import {
   ActivityBarPositionMenu,
-  useActivityBarContextPlugin
+  useActivityBarContextItem
 } from './activity-bar/activity-bar-position-menu'
 import { RightSidebarTopActivityBar } from './activity-bar/right-sidebar-top-activity-bar'
 import { cancelActivityBarFocusHandoff } from './activity-bar/activity-bar-focus-handoff'
@@ -52,12 +51,11 @@ import { useRightSidebarActivityItems } from './activity-bar/use-right-sidebar-a
 import { useRightSidebarTabRouting } from './activity-bar/use-right-sidebar-tab-routing'
 import { useWindowWidth } from './layout/use-window-width'
 import { useBotPanelMemory } from '../bots/use-bot-panel-memory'
-import { usePluginViewCaptureStore } from '@/store/plugins/capture/plugin-view-capture'
 import { selectWorktreeCreationSurfaceShown } from '@/lib/workspace/creation/worktree-creation-surface'
 
 function RightSidebarInner(): React.JSX.Element {
   const t = useTranslate()
-  const contextPlugin = useActivityBarContextPlugin()
+  const contextItem = useActivityBarContextItem()
   useUiLanguageRevision()
   useBotPanelMemory()
   const hasDesktopWindowChrome = shouldRenderDesktopWindowChrome({
@@ -72,10 +70,7 @@ function RightSidebarInner(): React.JSX.Element {
   const settingsFocusRequested = useAppStore((s) => s.aiVaultSearchFocusRequested)
   const lastRouteRequestId = useRef(routeRequestId)
   const [focusVaultSearch, setFocusVaultSearch] = useState(false)
-  const userRightSidebarWidth = useAppStore((s) => s.rightSidebarWidth)
-  // `orca plugin shot --width` sizes the panel for one capture without touching the saved width.
-  const captureWidth = usePluginViewCaptureStore((s) => s.panelWidth)
-  const rightSidebarWidth = captureWidth ?? userRightSidebarWidth
+  const rightSidebarWidth = useAppStore((s) => s.rightSidebarWidth)
   const setRightSidebarWidth = useAppStore((s) => s.setRightSidebarWidth)
   const toggleRightSidebar = useAppStore((s) => s.toggleRightSidebar)
   // Creation keeps the prior worktree active until handoff, so its panels would show that worktree.
@@ -89,25 +84,18 @@ function RightSidebarInner(): React.JSX.Element {
   const {
     visibleItems: availableItems,
     activeFolderWorkspaceKey,
-    pluginSystemEnabled,
-    pluginFetchStatus,
-    installedPluginTabKeys,
     isBotPage
   } = useRightSidebarActivityItems({ rightSidebarOpen })
   const { effectiveTab, selectActivityTab } = useRightSidebarTabRouting({
     visibleItems: availableItems,
     activeFolderWorkspaceKey,
-    pluginSystemEnabled,
-    pluginFetchStatus,
-    installedPluginTabKeys,
     isBotPage
   })
 
-  const { order, botOrder, hidden } = useAppStore(
+  const { order, botOrder } = useAppStore(
     useShallow((s) => ({
       order: s.activityBarOrder,
-      botOrder: s.activityBarBotOrder,
-      hidden: s.activityBarHidden
+      botOrder: s.activityBarBotOrder
     }))
   )
   const setOrder = useAppStore((s) => s.setActivityBarOrder)
@@ -117,13 +105,7 @@ function RightSidebarInner(): React.JSX.Element {
       arrangeActivityItems(availableItems, activityOrderForPage({ order, botOrder }, isBotPage)),
     [availableItems, order, botOrder, isBotPage]
   )
-  const visibleItems = useMemo(
-    () => orderedItems.filter((item) => !hidden.includes(item.id) || !item.pluginKey),
-    [orderedItems, hidden]
-  )
-  const hiddenActiveItem = orderedItems.find(
-    (item) => item.id === effectiveTab && hidden.includes(item.id) && item.pluginKey
-  )
+  const visibleItems = orderedItems
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 5 } }))
   useEffect(() => cancelActivityBarFocusHandoff, [])
 
@@ -233,10 +215,9 @@ function RightSidebarInner(): React.JSX.Element {
         hasDesktopWindowChrome
           ? RIGHT_SIDEBAR_WINDOWS_TOP_ACTIVITY_STRIP_PADDING
           : RIGHT_SIDEBAR_TOP_ACTIVITY_STRIP_PADDING,
-        measureTabTitle,
-        Boolean(hiddenActiveItem)
+        measureTabTitle
       ),
-    [visibleItems, topActivityStripWidth, effectiveTab, hasDesktopWindowChrome, hiddenActiveItem]
+    [visibleItems, topActivityStripWidth, effectiveTab, hasDesktopWindowChrome]
   )
 
   const sideActivityBarIcons = visibleItems.map((item) => (
@@ -327,7 +308,6 @@ function RightSidebarInner(): React.JSX.Element {
               activityBarPosition={activityBarPosition}
               onChangeActivityBarPosition={setActivityBarPosition}
               arrangementItems={orderedItems}
-              hiddenActiveItem={hiddenActiveItem}
               isBotPage={isBotPage}
             />
           ) : (
@@ -358,8 +338,8 @@ function RightSidebarInner(): React.JSX.Element {
           <ContextMenu>
             <ContextMenuTrigger
               asChild
-              onContextMenu={contextPlugin.onContextMenu}
-              onPointerDown={contextPlugin.onPointerDown}
+              onContextMenu={contextItem.onContextMenu}
+              onPointerDown={contextItem.onPointerDown}
             >
               <div className="flex flex-col items-center w-10 min-w-[40px] bg-sidebar border-l border-border side-activity-bar-windows-inset">
                 <TooltipProvider>
@@ -369,26 +349,13 @@ function RightSidebarInner(): React.JSX.Element {
                   >
                     {sideActivityBarIcons}
                   </SortableContext>
-                  {hiddenActiveItem && (
-                    <TopActivityOverflowMenu
-                      items={[hiddenActiveItem]}
-                      activeTab={effectiveTab}
-                      onSelect={selectActivityTab}
-                      checksStatus={checksStatus}
-                      arrangementItems={orderedItems}
-                      activityBarPosition={activityBarPosition}
-                      onChangeActivityBarPosition={setActivityBarPosition}
-                      isBotPage={isBotPage}
-                    />
-                  )}
                 </TooltipProvider>
               </div>
             </ContextMenuTrigger>
             <ActivityBarPositionMenu
               currentPosition={activityBarPosition}
               onChangePosition={setActivityBarPosition}
-              pluginKey={contextPlugin.pluginKey}
-              itemId={contextPlugin.itemId}
+              itemId={contextItem.itemId}
               items={orderedItems}
               isBotPage={isBotPage}
             />

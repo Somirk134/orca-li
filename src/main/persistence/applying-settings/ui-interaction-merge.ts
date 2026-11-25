@@ -57,16 +57,22 @@ export function stripRetiredInteractionStateFromUI(
     featureInteractionTelemetryBuckets?: unknown
     mobileEmulatorTabIntroDismissed?: unknown
     mobileEmulatorAgentSetupDismissed?: unknown
+    pluginsAlphaNoticeDismissed?: unknown
   } = value
   const {
+    pluginsAlphaNoticeDismissed: _retiredPluginNotice,
     featureInteractionTelemetryBuckets: _reserved,
     mobileEmulatorTabIntroDismissed: _retiredEmulatorIntro,
     mobileEmulatorAgentSetupDismissed: _retiredEmulatorSetup,
     ...ui
   } = legacyUI
+  void _retiredPluginNotice
   void _reserved
   void _retiredEmulatorIntro
   void _retiredEmulatorSetup
+  if (typeof ui.rightSidebarTab === 'string' && ui.rightSidebarTab.startsWith('plugin:')) {
+    ui.rightSidebarTab = 'explorer'
+  }
   return ui.featureInteractions === undefined
     ? ui
     : { ...ui, featureInteractions: normalizeFeatureInteractions(ui.featureInteractions) }

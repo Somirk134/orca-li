@@ -12,10 +12,7 @@ import type { NativeChatIdleStopSettings } from '../native-chat/settings/native-
 import type { SharedCodexServersSettings } from '../native-chat/settings/native-chat-shared-codex-servers'
 import type { NativeChatUsageLimitAutoContinueSettings } from '../native-chat/settings/native-chat-usage-limit-auto-continue'
 import type { EditorTypographySettings } from '../editor/appearance/editor-typography-settings-types'
-import type { PluginAppearanceSettings } from '../plugins/appearance/plugin-appearance-settings-types'
-import type { PluginFileTypeSuggestionSettings } from '../plugins/contributions/plugin-file-type'
-import type { PluginUpdatePolicySettings } from '../plugins/catalog/plugin-update-policy'
-import type { PluginSystemSettings } from '../plugins/plugin-system-settings'
+import type { AppearanceSettings } from './appearance-settings'
 import type { TerminalScrollSettings } from '../terminal/appearance/terminal-scroll-settings'
 import type { WorktreeDeletionPreferences } from '../worktree/removal/worktree-deletion-preferences'
 import type { AgentPermissionGlobalSettings } from '../agent-launch/permissions/tui-agent-permission-choice'
@@ -57,11 +54,8 @@ export type GlobalSettingsBase = AntigravityChatAuthSettings &
   AgentPermissionGlobalSettings &
   BrowserLinkOpeningSettings &
   BrowserExtensionGlobalSettings &
-  PluginAppearanceSettings &
+  AppearanceSettings &
   EditorTypographySettings &
-  PluginFileTypeSuggestionSettings &
-  PluginUpdatePolicySettings &
-  PluginSystemSettings &
   TerminalScrollSettings &
   TerminalColorOverrideGlobalSettings &
   WindowMaterialSettings &

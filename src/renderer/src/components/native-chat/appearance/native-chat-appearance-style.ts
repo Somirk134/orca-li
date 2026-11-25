@@ -8,7 +8,7 @@ import {
 } from '../../../../../shared/native-chat/settings/native-chat-appearance-settings'
 import { DEFAULT_APP_FONT_FAMILY } from '../../../../../shared/app-lifecycle/appearance/app-font-family'
 import { resolveConfiguredTerminalColors } from '../../../../../shared/terminal-themes/terminal-theme-selection'
-import { MATCH_TERMINAL_APP_THEME } from '../../../../../shared/plugins/appearance/plugin-theme-settings'
+import { MATCH_TERMINAL_APP_THEME } from '../../../../../shared/settings/appearance-settings'
 import { buildFontFamily } from '../../../../../shared/styles/monospace-font-family'
 import { buildAppFontFamily } from '@/app-shell/appearance/app-font-family'
 import { resolveEditorFontStack } from '../../../../../shared/editor/editor-typography'
@@ -76,13 +76,10 @@ export function selectNativeChatAppearanceSettings(
     terminalThemeLight: settings?.terminalThemeLight,
     terminalUseSeparateLightTheme: settings?.terminalUseSeparateLightTheme,
     terminalCustomThemes: settings?.terminalCustomThemes,
-    terminalPluginPalettes: settings?.terminalPluginPalettes,
-    pluginSystemEnabled: settings?.pluginSystemEnabled,
-    disabledPlugins: settings?.disabledPlugins,
     terminalColorOverrides: settings?.terminalColorOverrides,
     terminalColorOverridesLight: settings?.terminalColorOverridesLight,
-    pluginAppThemeDark: settings?.pluginAppThemeDark,
-    pluginAppThemeLight: settings?.pluginAppThemeLight,
+    appThemeDark: settings?.appThemeDark,
+    appThemeLight: settings?.appThemeLight,
     appFontFamily: settings?.appFontFamily,
     editorFontFamily: settings?.nativeChatAppearance?.matchTerminalInterface
       ? undefined
@@ -137,7 +134,7 @@ function applyTerminalChatColors(
       '--secondary': 'var(--muted)',
       '--secondary-foreground': 'var(--chat-foreground-strong)',
       '--ring': 'color-mix(in srgb, var(--chat-source-foreground) 44%, var(--chat-canvas))',
-      // Why: the terminal palette owns a matching chat, so a plugin theme's chat colors yield too.
+      // The terminal palette supplies all matching chat colors.
       '--chat-user-message': 'initial',
       '--chat-bold-foreground': 'initial',
       '--chat-muted-foreground': 'initial',
@@ -221,8 +218,7 @@ export function nativeChatAppearanceStyle(
   }
   let light = settings?.theme === 'light' || (settings?.theme === 'system' && !systemPrefersDark)
   const appMatchesTerminal =
-    (light ? settings?.pluginAppThemeLight : settings?.pluginAppThemeDark) ===
-    MATCH_TERMINAL_APP_THEME
+    (light ? settings?.appThemeLight : settings?.appThemeDark) === MATCH_TERMINAL_APP_THEME
   if (matching || appMatchesTerminal) {
     const colors = resolveConfiguredTerminalColors(
       {
@@ -231,9 +227,6 @@ export function nativeChatAppearanceStyle(
         terminalThemeLight: settings?.terminalThemeLight ?? '',
         terminalUseSeparateLightTheme: settings?.terminalUseSeparateLightTheme ?? false,
         terminalCustomThemes: settings?.terminalCustomThemes,
-        terminalPluginPalettes: settings?.terminalPluginPalettes,
-        pluginSystemEnabled: settings?.pluginSystemEnabled,
-        disabledPlugins: settings?.disabledPlugins,
         terminalColorOverrides: settings?.terminalColorOverrides,
         terminalColorOverridesLight: settings?.terminalColorOverridesLight
       },

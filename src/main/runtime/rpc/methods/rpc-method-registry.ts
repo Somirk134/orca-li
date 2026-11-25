@@ -58,11 +58,6 @@ import { CLIENT_EVENT_METHODS } from './client-events/client-events'
 import { WORKSPACE_PORT_METHODS } from './workspace-ports/workspace-ports'
 import { NETWORK_PORT_FORWARD_METHODS } from './workspace-ports/network-port-forward'
 import { LINK_PREVIEW_METHODS } from './link-preview/link-preview'
-import { PLUGIN_METHODS } from './plugins/plugins'
-import { PLUGIN_VIEW_METHODS } from './plugins/plugin-view'
-import { PLUGIN_DEV_EMIT_METHODS } from './plugins/plugin-dev-emit'
-import { PLUGIN_DEV_REQUEST_METHODS } from './plugins/plugin-dev-request'
-import { PLUGIN_INSTALL_METHODS } from './plugins/plugin-install-methods'
 import { SKILL_METHODS } from './skills/skills'
 import { CLIPBOARD_METHODS } from './clipboard/clipboard'
 import { HOST_CAPABILITY_METHODS } from './host-management/host-capabilities'
@@ -232,11 +227,6 @@ const SERVICE_RPC_METHODS = [
   ...MANAGED_SERVER_METHODS,
   ...WORKSPACE_PORT_METHODS,
   ...LINK_PREVIEW_METHODS,
-  ...PLUGIN_METHODS,
-  ...PLUGIN_VIEW_METHODS,
-  ...PLUGIN_DEV_EMIT_METHODS,
-  ...PLUGIN_DEV_REQUEST_METHODS,
-  ...PLUGIN_INSTALL_METHODS,
   ...SKILL_METHODS,
   ...CLIPBOARD_METHODS,
   ...HOST_CAPABILITY_METHODS,

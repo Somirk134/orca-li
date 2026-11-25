@@ -1,4 +1,3 @@
-// @protected-copy
 import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState, type JSX } from 'react'
 import { Check, CircleAlert } from 'lucide-react'
 import { DialogDisclosure } from '@/components/ui/dialog-parts'

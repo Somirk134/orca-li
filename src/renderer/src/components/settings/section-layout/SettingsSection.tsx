@@ -26,7 +26,7 @@ type SettingsSectionProps = {
   /** Header-scoped actions, such as Import from Ghostty. */
   headerAction?: React.ReactNode
   fullWidthDescriptionOnNarrow?: boolean
-  /** Drops the title block while the body shows its own page header (a plugin's page). */
+  /** Drops the title block while the body shows its own page header . */
   hideHeader?: boolean
   /** Click handler on the section title — the hook for hidden staff
    *  affordances (Option-click reveals), mirroring the Updates header. */

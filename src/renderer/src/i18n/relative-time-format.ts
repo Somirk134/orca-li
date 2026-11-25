@@ -1,6 +1,6 @@
 import { getIntlLocale } from './i18n'
 
-// Relative-time words follow the UI language; resolve plugin tags through getIntlLocale and cache per locale for live switches.
+// Relative-time words follow the UI language; resolve language tags through getIntlLocale and cache per locale for live switches.
 let cached: { locale: string; formatter: Intl.RelativeTimeFormat } | null = null
 
 export function getUiRelativeTimeFormatter(

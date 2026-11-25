@@ -1,8 +1,8 @@
-import { pluginAppThemeCssFallback } from '../../../../shared/plugins/artifacts/plugin-theme-css-fallbacks'
+import { appThemeCssFallback } from '../../../../shared/settings/app-theme-css-fallbacks'
 import { UNFOCUSED_SPLIT_GROUP_OPACITY } from '../../components/tab-group/panel/split-group-dim'
 import { STATUS_COLORS } from '../../lib/source-control/paths/git-path-decoration'
-import { MIN_RING_CONTRAST, MIN_TEXT_CONTRAST } from './plugin-theme-contrast-rules'
-import { paintedThemeColors, type ColorProbe } from './plugin-theme-tokens'
+import { MIN_RING_CONTRAST, MIN_TEXT_CONTRAST } from './app-theme-contrast-rules'
+import { paintedThemeColors, type ColorProbe } from './app-theme-tokens'
 import { contrastRatio, mix, over, type Rgba } from '../../../../shared/color/rgba-contrast'
 
 export const TAB_CONTRAST_MIX_TOKEN = '--tab-contrast-mix'
@@ -22,7 +22,7 @@ const OTHER_TAB = { light: '--tab-active', dark: '--tab-inactive' } as const
 
 /** The mix the theme contrast check derives that tab at; a theme's own colors passed there. */
 function checkedMix(base: 'light' | 'dark'): number {
-  const rule = pluginAppThemeCssFallback(MIXED_TAB[base], base)
+  const rule = appThemeCssFallback(MIXED_TAB[base], base)
   return rule && 'mixForeground' in rule ? rule.mixForeground : TAB_CONTRAST_MIX[base]
 }
 

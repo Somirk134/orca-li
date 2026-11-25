@@ -8,10 +8,9 @@ export const STRUCTURED_AGENT_SESSION_AUTO_REVIEW_METHODS = [
     name: 'agentSession.approveAutoReviewDenial',
     permission: 'workspace',
     params: AutoReviewApprovalParams,
-    // Only a person may approve, so only this computer's own Orca window: the CLI, plugins and any
-    // paired client (whose agent marker is self-declared) could be an agent authorizing itself.
+    // Only this computer's own Orca window may approve. CLI and paired clients can be agents.
     handler: async ({ sessionId, itemId }, ctx): Promise<AgentSessionAutoReviewApprovalResult> => {
-      if (ctx.caller?.kind !== 'desktop' || ctx.plugin) {
+      if (ctx.caller?.kind !== 'desktop') {
         return { status: 'refused' }
       }
       const host = await requireInstalledStructuredHost(ctx, sessionId)

@@ -115,17 +115,7 @@ export const AUTOMATION_METHODS = [
         params.bot && (runsInDefault || (waitInCallerChat && params.once))
           ? await targetInCallerChat(context.runtime, caller, params.bot, Boolean(params.once))
           : params.bot
-      const { plugin } = context
-      const input = { ...params, bot }
-      const automation = plugin
-        ? await context.runtime.createAutomation(
-            // Provenance comes from the in-process caller only; params cannot claim it.
-            { ...input, createdBy: { kind: 'plugin', pluginKey: plugin.key, name: plugin.name } },
-            undefined,
-            // A plugin disabled while the target resolved must not leave an automation it owns.
-            plugin.assertActive
-          )
-        : await context.runtime.createAutomation(input)
+      const automation = await context.runtime.createAutomation({ ...params, bot })
       recordAutomationSavedCard(caller, 'created', automation)
       return { automation: automationForClient(automation, context) }
     }

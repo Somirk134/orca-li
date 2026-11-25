@@ -1,18 +1,4 @@
-import {
-  Code,
-  FilePlus,
-  FileText,
-  Globe,
-  Image,
-  Kanban,
-  Network,
-  PenTool,
-  Presentation,
-  Sheet,
-  TerminalSquare,
-  Workflow,
-  type LucideIcon
-} from 'lucide-react'
+import { FilePlus, FileText, Globe, TerminalSquare } from 'lucide-react'
 import { defineFixture } from '../../../component-fixtures/component-fixture'
 import { cn } from '@/lib/class-names'
 import {
@@ -60,31 +46,6 @@ const BUILT_IN: TabBarCreateRowItem[] = [
   }
 ]
 
-const pluginFile = (
-  key: string,
-  label: string,
-  plugin: string,
-  Icon: LucideIcon
-): TabBarCreateRowItem => ({
-  id: `plugin-file:${key}`,
-  label,
-  detail: plugin,
-  icon: <Icon className={ICON} />,
-  run: noop
-})
-
-// Plugin file types are what push the row past the menu's width in practice.
-const PLUGIN_FILES: TabBarCreateRowItem[] = [
-  pluginFile('excalidraw', 'New Excalidraw', 'Excalidraw', PenTool),
-  pluginFile('drawio', 'New Diagram', 'Draw.io', Network),
-  pluginFile('sheet', 'New Spreadsheet', 'Sheets', Sheet),
-  pluginFile('slides', 'New Slides', 'Slides', Presentation),
-  pluginFile('kanban', 'New Board', 'Kanban', Kanban),
-  pluginFile('flow', 'New Flowchart', 'Mermaid', Workflow),
-  pluginFile('canvas', 'New Image Canvas', 'Canvas', Image),
-  pluginFile('snippet', 'New Snippet', 'Snippets', Code)
-]
-
 function Menu({
   items,
   className
@@ -111,35 +72,7 @@ function Menu({
   )
 }
 
-const scrollRow = (fraction: number) => async (frame: HTMLElement) => {
-  await new Promise((resolve) => requestAnimationFrame(resolve))
-  const strip = (frame.ownerDocument ?? document).querySelector<HTMLElement>(
-    '[data-variant="icon-row"] .scrollbar-none'
-  )
-  if (strip) {
-    strip.scrollLeft = (strip.scrollWidth - strip.clientWidth) * fraction
-  }
-  await new Promise((resolve) => setTimeout(resolve, 200))
-}
-
 export const fits = defineFixture({ width: 340, render: () => <Menu items={BUILT_IN} /> })
-
-export const overflowStart = defineFixture({
-  width: 340,
-  render: () => <Menu items={[...BUILT_IN, ...PLUGIN_FILES]} />
-})
-
-export const overflowMiddle = defineFixture({
-  width: 340,
-  render: () => <Menu items={[...BUILT_IN, ...PLUGIN_FILES]} />,
-  interact: scrollRow(0.5)
-})
-
-export const overflowEnd = defineFixture({
-  width: 340,
-  render: () => <Menu items={[...BUILT_IN, ...PLUGIN_FILES]} />,
-  interact: scrollRow(1)
-})
 
 export const customizer = defineFixture({
   width: 640,

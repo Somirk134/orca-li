@@ -946,6 +946,9 @@
       "uiZoom": {
         "zoomOut": "Uzaklaştır",
         "zoomIn": "Yakınlaştır"
+      },
+      "theme": {
+        "builtIn": "Yerleşik"
       }
     },
     "browser": {
@@ -2177,8 +2180,7 @@
       "fe21e8f6f5": "Geri git ({{value0}})",
       "064bd07810": "Geri git",
       "ce37cf5279": "Kenar çubuğunu aç/kapat ({{value0}})",
-      "e4b9e7dff7": "Kenar çubuğunu aç/kapat",
-      "pluginCommandFailed": "Eklenti komutu çalıştırılamadı."
+      "e4b9e7dff7": "Kenar çubuğunu aç/kapat"
     },
     "web": {
       "WebConnect": {
@@ -2419,16 +2421,8 @@
           "saveFailed": "Hızlı komut kaydedilemedi."
         }
       },
-      "pluginNewFile": {
-        "unavailable": "{{value0}} artık kullanılamıyor. Eklentisini yeniden açın.",
+      "newFile": {
         "failed": "Dosya oluşturulamadı."
-      },
-      "pluginAutoUpdates": {
-        "one": "{{value0}}, {{value1}} sürümüne güncellendi",
-        "many": "{{value0}} eklenti güncellendi"
-      },
-      "pluginInstallLink": {
-        "invalid": "Bu eklenti bağlantısı geçerli değil."
       }
     },
     "lib": {
@@ -2826,9 +2820,6 @@
           }
         }
       },
-      "pluginCommandKeybindings": {
-        "group": "Eklentiler"
-      },
       "feedback": {
         "image": {
           "attachments": {
@@ -3213,8 +3204,6 @@
         "projectHostsSummary": "{{value0}} sunucu",
         "linearTitle": "Linear",
         "linearDescription": "Linear'ın Orca'da nasıl çalıştığı, kurulum kontrol listesi, ajan becerisi ve örnek istemler.",
-        "pluginsTitle": "Eklentiler",
-        "pluginsDescription": "Deneysel Orca eklentilerini yükleyin ve yönetin.",
         "tasksDescription": "Sağlayıcıları bağlayın, Linear becerisini yükleyin ve Görevler bölümünde nelerin görüneceğini seçin.",
         "artifactsTitle": "Artifact'ler",
         "artifactsDescription": "HTML ve Markdown dosyalarını ekibinizle paylaşın ve genel bağlantılarını yönetin.",
@@ -4432,7 +4421,6 @@
         "projectsGroupsHeader": "Projeler ve Gruplar",
         "projectBadge": "Proje",
         "repoGroupBadge": "Repo grubu",
-        "pluginCommandFailed": "Eklenti komutu çalıştırılamadı.",
         "recentChatsTerminalsHeader": "Son Sohbetler ve Terminaller",
         "27f10cca63": "Sohbetlerde, terminallerde, çalışma alanlarında, görevlerde, ayarlarda ve işlemlerde ara...",
         "2770f02910": "Sohbetlerde, terminallerde, çalışma alanlarında, görevlerde, ayarlarda ve işlemlerde ara",
@@ -10082,7 +10070,6 @@
           "ceefb9d7f1": "Tema bulunamadı.",
           "imported_themes": "İçe Aktarılan",
           "search_terminal_themes": "Terminal temalarında ara",
-          "plugin_themes": "Eklentiler",
           "delete_imported_theme": "{{value0}} öğesini sil"
         },
         "SettingsSidebar": {
@@ -12742,200 +12729,6 @@
           "openUrlLabel": "URL'yi Aç",
           "leaveToTerminalLabel": "Terminale bırak"
         },
-        "PluginConsentDialog": {
-          "reconsent": "Bu eklentiyi son incelemenizden bu yana izinler, işçi güven düzeyi veya talimat içeriği değişti. Çalışabilmesi için tekrar inceleyin.",
-          "instructionalWarning": "Bu eklentinin işçi işlemi yok. Talimat içeriği yine de siz veya bir ajan onu kullandığında eylemlere neden olabilir. Etkinleştirmeden önce aşağıdaki talimatları ve komutları inceleyin.",
-          "declarativeWarning": "Bu eklenti yalnızca doğrulanmış içerik sağlar. Arka plan işçisi çalıştırmaz veya Orca'nın API'sine erişim almaz.",
-          "enable": "Eklentiyi etkinleştir",
-          "capability": {
-            "workspaceRead": "Odaklanılan worktree'nizin adını, branch'ini ve terminal listesini okur",
-            "notificationsShow": "Eklenti adıyla etiketlenmiş masaüstü bildirimleri gösterir",
-            "storage": "Eklentinin kendi depolama klasöründe veri saklar",
-            "secrets": "Eklentinin kendi şifreli kasasında gizli bilgileri saklar ve okur",
-            "settingsOwn": "Eklentinin kendi ayarlarını okur ve değiştirir",
-            "agentsRead": "Ajan durumu değiştiğinde bildirim al",
-            "terminalRun": "SSH dahil terminalinizde komut çalıştır",
-            "terminalRead": "SSH terminalleri dahil terminal çıktılarını oku",
-            "workspaceWrite": "Çalışma alanlarını ve dosyaları aç, yerleşik komutları çalıştır",
-            "agentLaunch": "SSH dahil çalışma alanlarında ajan başlat"
-          },
-          "decisionFailed": "İzin kararı kaydedilemedi. Tekrar deneyin.",
-          "fullAccessWarning": "Tam erişim: normal bir program gibi çalışır; dosyalarınızı okuyabilir, kayıtlı oturum bilgilerinizi ve SSH anahtarlarınızı kullanabilir, ağı kullanabilir, başka programlar çalıştırabilir ve terminalleriniz ile ajanlarınız dahil Orca'yı kontrol edebilir.",
-          "uiWarning": "Görünümünü çizmek için yayıncının kodunu Orca içinde çalıştırır. Orca nelerin erişebileceğini gösterir ve etkinleştirmeden önce sorar."
-        },
-        "PluginConsentProvenance": {
-          "official": "Resmi",
-          "bundled": "Orca ile birlikte gelir",
-          "local": "Yerel klasör",
-          "community": "Topluluk",
-          "source": "Kaynak",
-          "sourceLabel": "Kaynak",
-          "commit": "Sabitlenmiş commit",
-          "localCommit": "Yerel klasör; commit yok",
-          "indexCommit": "Dizin commit'i"
-        },
-        "PluginDevelopmentSection": {
-          "saveFailed": "Geliştirme eklentisi yolları kaydedilemedi.",
-          "pathRequired": "Bir eklenti klasörü yolu girin.",
-          "title": "Geliştirme",
-          "remove": "Kaldır",
-          "pathLabel": "Geliştirme eklentisi klasör yolu",
-          "placeholder": "/Users/you/plugins/my-plugin veya C:\\Users\\you\\plugins\\my-plugin",
-          "add": "Yol ekle",
-          "dialogTitle": "Geliştirme klasörleri",
-          "teamDisabled": "Geliştirme klasörleri ekibiniz tarafından kapatıldı.",
-          "reviewHelp": "Bir kez incelenir. Sonraki kod değişiklikleri sormadan çalışır."
-        },
-        "PluginInstallDialog": {
-          "localRequired": "Eklenti klasörü yolunu girin.",
-          "gitUrlRequired": "Bir repository URL'si girin.",
-          "gitUrlInvalid": "https://github.com/owner/repo, owner/repo veya bir SSH URL'si gibi bir depo bağlantısı kullanın.",
-          "title": "Eklenti yükle",
-          "description": "Yükleme, eklentiyi Orca'ya kopyalar ve incelenmesi için izinlerini gösterir. Siz etkinleştirene kadar hiçbir eklenti kodu çalışmaz.",
-          "source": "Yükleme kaynağı",
-          "localTab": "Yerel klasör",
-          "gitTab": "Git URL'si",
-          "localLabel": "Eklenti klasör yolu",
-          "localPlaceholder": "/Users/you/plugins/my-plugin veya C:\\Users\\you\\plugins\\my-plugin",
-          "localHelp": "Bu bilgisayarda orca-plugin.json içeren bir klasörün tam yolu. Yol girildiği gibi kullanılır.",
-          "gitLabel": "#ref içeren repository URL'si",
-          "gitPlaceholder": "https://github.com/acme/orca-notes",
-          "gitHelp": "Bir depo, sürüm veya etiket bağlantısı yapıştırın. #tag veya #commit olmadan Orca en son sürüm etiketini kullanır.",
-          "cancel": "İptal",
-          "installing": "Yükleniyor…",
-          "install": "Yükle",
-          "installFailed": "Eklenti yüklemesi başarısız oldu. Kaynağı kontrol edin ve tekrar deneyin.",
-          "checking": "Denetleniyor…",
-          "continue": "Devam",
-          "gitUrlCredentials": "Kullanıcı adını veya belirteci URL'den kaldırın. Orca, Git oturum açma bilgilerinizi kullanır.",
-          "gitRefInvalid": "# işaretinden sonraki sürüm geçerli bir etiket, dal veya commit adı değil.",
-          "gitRefNotFound": "Bu depoda {{value0}} adında bir etiket veya dal yok.",
-          "gitUnreachable": "Bu depo okunamadı. URL'yi ve Git hesabınızın erişimi olup olmadığını denetleyin.",
-          "resolvedLatestTag": "En son sürüm olan {{value0}}, {{value1}} commit'inde yüklenir.",
-          "resolvedTag": "{{value0}}, {{value1}} commit'inde yüklenir.",
-          "resolvedBranch": "{{value0}} dalı şu anki hâliyle, {{value1}} commit'inde yüklenir.",
-          "resolvedCommit": "{{value0}} commit'i yüklenir.",
-          "resolvedDefaultBranch": "Sürüm etiketi bulunamadı; bu yüzden en son commit olan {{value0}} yüklenir."
-        },
-        "PluginKeybindingConsentPreview": {
-          "worktree": "Yalnızca bir çalışma alanı etkinken çalışır."
-        },
-        "PluginMarketplaceBrowser": {
-          "loadFailed": "Marketplace eklentileri yüklenemedi.",
-          "refreshFailed": "Marketplace'ler yenilenemedi. Önbelleğe alınmış listeler kullanılabilir durumda kalmaya devam ediyor.",
-          "manageSources": "Kaynakları yönet",
-          "refreshing": "Yenileniyor…",
-          "refresh": "Yenile",
-          "noInstalledTitle": "Yüklü eklenti yok",
-          "noInstalled": "Yüklediğiniz eklentiler burada görünür.",
-          "loading": "Marketplace eklentileri yükleniyor…",
-          "tryAgain": "Tekrar dene",
-          "noSourcesTitle": "Marketplace yapılandırılmadı",
-          "addSource": "Marketplace ekle",
-          "noResultsTitle": "Eşleşen eklenti yok",
-          "noResults": "Hiçbir marketplace eklentisi bu aramayla eşleşmiyor.",
-          "clearSearch": "Aramayı temizle",
-          "emptyTitle": "Henüz listelenen bir şey yok",
-          "empty": "Yapılandırılmış marketplace'ler herhangi bir eklenti listelemiyor."
-        },
-        "PluginMarketplaceListingRow": {
-          "blocked": "Orca'nın güvenlik listesi tarafından engellendi: {{value0}}",
-          "install": "Yükle"
-        },
-        "PluginMarketplaceSourceDialog": {
-          "addFailed": "Bu marketplace eklenemedi. Git URL'sini, ref'i ve Git kimlik bilgilerinizi kontrol edin.",
-          "refreshFailed": "Bu marketplace yenilenemedi. Son geçerli önbelleğe alınmış dizin hâlâ kullanılabilir.",
-          "removeFailed": "Bu marketplace kaldırılamadı.",
-          "title": "Marketplace kaynakları",
-          "description": "Marketplace'ler sabitlenmiş Git repository'leridir. Orca, özel repository'ler için mevcut sistem Git kimlik bilgilerinizi kullanır.",
-          "urlLabel": "Git URL'si",
-          "urlDescription": "orca-marketplace.json içeren bir HTTPS veya SSH repository URL'si kullanın.",
-          "urlPlaceholder": "https://git.example.com/team/plugins.git",
-          "refLabel": "Git ref",
-          "refDescription": "Bir branch, tag veya commit seçin. Her getirilen dizin tam bir commit'te kaydedilir.",
-          "adding": "Ekleniyor…",
-          "add": "Kaynak ekle",
-          "configured": "Yapılandırılmış kaynaklar",
-          "empty": "Yapılandırılmış marketplace kaynağı yok.",
-          "official": "Resmi",
-          "owner": "Sahip: {{value0}}",
-          "pinnedCommit": "{{value0}} noktasında sabitlendi",
-          "stale": "Yenileme başarısız oldu. Son geçerli önbelleğe alınmış dizine göz atılıyor.",
-          "refreshLabel": "{{value0}} yenile",
-          "removeLabel": "{{value0}} kaldır",
-          "done": "Tamam"
-        },
-        "PluginRemoveDialog": {
-          "cancel": "İptal",
-          "remove": "Eklentiyi kaldır",
-          "pausesAutomations": "Oluşturduğu otomasyonlar duraklatılır ve eklenti yeniden yüklense de duraklatılmış olarak kalır.",
-          "title": "{{value0}} kaldırılsın mı?",
-          "description": "Verileri de kaldırılır."
-        },
-        "PluginRollbackDialog": {
-          "cancel": "İptal",
-          "confirm": "Eklentiyi geri al",
-          "title": "{{value0}} geri alınsın mı?",
-          "description": "Önceki sürümü geri yükler.",
-          "descriptionVersion": "{{value0}} sürümünü geri yükler."
-        },
-        "PluginsSettingsSection": {
-          "systemLabel": "Eklenti sistemi",
-          "loading": "Eklentiler yükleniyor…",
-          "noInstalledResultsTitle": "Eşleşen eklenti yok",
-          "noInstalledResults": "Bu aramayla eşleşen yüklü eklenti yok.",
-          "emptyTitle": "Henüz yüklü eklenti yok",
-          "empty": "Bir pazaryerinden eklenti yüklemek için Tümü sekmesine göz atın.",
-          "loadFailed": "Eklentiler yüklenemedi.",
-          "settingsUpdateFailed": "Eklenti ayarları kaydedilemedi.",
-          "install": "Eklenti yükle",
-          "title": "Eklentiler",
-          "description": "Orca eklentilerini yükleyin ve yönetin. Eklentiler, SSH çalışma alanları için bile bu bilgisayarda çalışır.",
-          "logsFailed": "Eklenti günlükleri yüklenemedi.",
-          "rollbackFailed": "Bu eklenti geri alınamadı. Önceki değiştirilemez bir sürüm mevcut olmayabilir.",
-          "alpha": "Alfa",
-          "fileTypeSuggestionsLabel": "Bilinmeyen dosyalar için eklenti öner",
-          "restartFailed": "{{value0}} yeniden başlatılamadı."
-        },
-        "PluginSettingsRow": {
-          "loadingLogs": "Günlükler yükleniyor…",
-          "noLogs": "Kayıtlı günlük satırı yok.",
-          "logCount": "En fazla 200 satırdan son {{value0}}",
-          "bundled": "Paket içinde",
-          "killListMessage": "Orca'nın güvenlik listesi bu eklentiyi devre dışı bıraktı: {{value0}}",
-          "moreActions": "{{value0}} için diğer işlemler",
-          "viewLogs": "Günlükleri görüntüle",
-          "disableLabel": "{{value0}} eklentisini devre dışı bırak",
-          "enableLabel": "{{value0}} eklentisini etkinleştir",
-          "invalidPluginError": "Eklenti manifest'i veya yüklü dosyalar geçersiz. Eklentiyi düzeltip yenileyin.",
-          "syntaxFailed": "Vurgulama durdu: bu dil bilgisi başarısız oldu."
-        },
-        "pluginError": {
-          "installManifestMissing": "Okunabilir bir orca-plugin.json bulunamadı. Eklentinin kök klasörünü seçin.",
-          "installManifestInvalid": "orca-plugin.json geçersiz. Eklenti yazarından manifest'i düzeltmesini isteyin.",
-          "incompatible": "Bu eklenti farklı bir Orca sürümü gerektiriyor.",
-          "installUnsafePath": "Eklenti güvenli olmayan bir dosya yolu veya sembolik bağlantı içeriyor ve yüklenmedi.",
-          "installLimit": "Eklenti, Orca'nın yükleme boyutu veya dosya sayısı sınırlarını aşıyor.",
-          "installGit": "Orca, sabitlenmiş Git revizyonunu getiremedi. URL'yi, #ref'i, erişimi ve sistem Git kurulumunu kontrol edin.",
-          "invalidManifestMissing": "Eklenti kökünde orca-plugin.json eksik. Ekleyip eklentileri yenileyin.",
-          "invalidManifest": "orca-plugin.json geçersiz. Düzeltip eklentileri yenileyin.",
-          "installedManifestUnloadable": "Bu sürüm bu Orca'da yüklenemiyor. Güncelleyin veya yeniden yükleyin.",
-          "invalidArtifact": "Bildirilen bir worker veya panel dosyası eksik ya da güvenli değil. Eklenti dosyalarını düzeltip yenileyin.",
-          "consentChanged": "Eklenti, siz incelerken değişti. Bu iletişim kutusunu kapatıp güncellenmiş izinleri inceleyin.",
-          "installGitMoved": "Orca denetledikten sonra depo değişti. Yeniden deneyin.",
-          "installReservedIdentity": "Bu eklenti, yalnızca Orca kataloğundan kurulabilen resmî eklentilere ayrılmış bir ad kullanıyor. Kendi kopyanız veya çatalınız için orca-plugin.json dosyasındaki \"id\" değerini \"orca-\" ile başlamayacak şekilde değiştirin ve \"publisher\" alanına kendi adınızı yazın."
-        },
-        "plugins": {
-          "search": {
-            "title": "Eklentiler",
-            "description": "Deneysel Orca eklentilerini yükleyin ve yönetin.",
-            "install": "eklenti yükle",
-            "permissions": "eklenti izinleri",
-            "logs": "eklenti günlükleri",
-            "development": "geliştirme eklentileri",
-            "aliases": "plugins mods extensions eklentiler modlar uzantılar"
-          }
-        },
         "LinearAgentSkillGuide": {
           "setupConnectTitle": "1. Linear'ı bağlayın",
           "setupConnectBody": "Orca'nın sorunları listeleyebilmesi ve bağlı çalışma alanlarını açabilmesi için kişisel API anahtarı.",
@@ -13126,7 +12919,7 @@
           "deviceReportNamedViewers": "{{teams}} içindeki sahipler ve yöneticiler bu cihazdan gelen raporları görüntüleyebilir.",
           "deviceReportViewers": "Ekip sahipleri ve yöneticileri bu cihazdan gelen raporları görüntüleyebilir.",
           "reportingDetails": "Cihaz raporlama ayrıntıları",
-          "reportingDisclosure": "Cihazlar görünümü; Orca sürümünüzü, yayın kanalını, cihaz adını, platformu, güncelleme durumunu, Orca'nın yükleyemediği gerekli eklentileri ve cihazın en son ne zaman rapor verdiğini gösterir.",
+          "reportingDisclosure": "Cihazlar görünümü; Orca sürümünüzü, yayın kanalını, cihaz adını, platformu, güncelleme durumunu ve cihazın en son ne zaman rapor verdiğini gösterir.",
           "benefitsTitle": "Hesabınıza dahil",
           "artifactsTitle": "Artifact paylaşımı",
           "artifactsDescription": "HTML ve Markdown dosyalarını yayınlayın, ardından paylaşılan her bağlantıyı Orca'dan yönetin.",
@@ -13871,391 +13664,16 @@
             }
           }
         },
-        "PluginUpdateAllDialog": {
-          "previewError": "Bu güncelleme okunamadı",
-          "failed": "{{value0}} güncellenemedi. Diğerleri güncellendi.",
-          "cancel": "İptal",
-          "updateOne": "1 eklentiyi güncelle",
-          "updateMany": "{{value0}} eklentiyi güncelle",
-          "failedAll": "{{value0}} güncellenemedi. Hiçbir şey güncellenmedi.",
-          "close": "Kapat",
-          "retry": "Tekrar dene",
-          "updated": "Güncellendi",
-          "needsOrca": "Orca {{value0}} veya üzeri gerekir",
-          "current": "Zaten yüklü",
-          "newShortcuts": "Klavye kısayolları",
-          "newCommands": "Komutlar",
-          "newPanels": "Paneller ekler",
-          "newEvents": "Daha fazla Orca olayına tepki verir",
-          "newContributions": "Sizin adınıza işlem yapan özellikler",
-          "allAccess": "Tüm erişimi gör",
-          "update": "Güncelle",
-          "newFileTypes": "Hangi dosyaları açtığını değiştirir",
-          "newHooks": "Orca'nın ve ajanlarınızın yaptıklarını değiştirebilir veya durdurabilir",
-          "newSettings": "Bir ayarlar sayfası",
-          "newStatusBarItems": "Durum çubuğu öğeleri",
-          "opensFileTypes": "Yeni dosya türlerini açar: {{value0}}",
-          "becomesDefaultEditor": "{{value0}} için varsayılan düzenleyici olur",
-          "needApproval": "Onayınızı bekliyor",
-          "readyToUpdate": "Güncellemeye hazır",
-          "movedRepository": "Farklı bir depodan geliyor",
-          "replacesAction": "Orca’nın {{value1}} işlemi yerine {{value0}} çalışır"
-        },
-        "PluginUpdateReview": {
-          "title": "{{value0}} güncellemesini incele",
-          "approve": "Onayla ve güncelle",
-          "uncompared": "Orca bu sürümü onayladığınız sürümle karşılaştıramadı. Güncellemeden önce nelere erişebildiğini kontrol edin.",
-          "newInVersion": "Bu sürümde yeni:",
-          "titleMany": "{{value0}} güncellemeyi incele",
-          "history": "Değişiklikleri GitHub’da gör"
-        },
-        "PluginNotOfficialWarning": {
-          "unknownPublisher": "yayıncı",
-          "install": "Yüklemeden önce {{value0}} tarafına güvendiğinizden emin olun. Bu eklenti, yayıncının kodunu Orca içinde çalıştırır.",
-          "update": "Güncellemeden önce {{value0}} tarafına güvendiğinizden emin olun. Bu eklenti, yayıncının kodunu Orca içinde çalıştırır.",
-          "installed": "{{value0}} tarafına güvendiğinizden emin olun. Bu eklenti, yayıncının kodunu Orca içinde çalıştırır.",
-          "label": "Resmi bir eklenti değil:",
-          "translations": "Çeviriler Orca içindeki her metni değiştirebilir. {{value0}} tarafına güvendiğinizden emin olun.",
-          "community": "Topluluk eklentisi"
-        },
-        "PluginCardAction": {
-          "installed": "Yüklendi",
-          "installing": "Yükleniyor…",
-          "reviewLabel": "{{value0}} öğesini incele ve yükle",
-          "review": "İncele ve yükle",
-          "retry": "Yeniden dene"
-        },
-        "PluginContributionActionLanguage": {
-          "switch": "Dili değiştir",
-          "switchTo": "Dili {{value0}} olarak değiştir",
-          "switchBack": "Geri dön",
-          "switchBackFrom": "{{value0}} dilinden geri dön",
-          "failed": "Dil değiştirilemedi"
-        },
-        "PluginContributionActionPanel": {
-          "open": "Paneli aç",
-          "openName": "Paneli aç: {{value0}}",
-          "needsWorkspace": "Açık bir çalışma alanı gerekir"
-        },
-        "PluginContributionActionSyntax": {
-          "openExtension": "Herhangi bir {{value0}} dosyası aç",
-          "openFilename": "{{value0}} dosyasını aç"
-        },
-        "PluginDetailInfo": {
-          "previous": "Önceki",
-          "updated": "Güncellendi",
-          "license": "Lisans",
-          "whatsNew": "Yenilikler",
-          "installs": "Yüklemeler",
-          "hashCopied": "İçerik özeti kopyalandı",
-          "hashCopyFailed": "Özet kopyalanamadı.",
-          "readme": "README dosyasını {{value0}} üzerinde okuyun"
-        },
-        "PluginDetailPage": {
-          "back": "Eklentiler",
-          "info": "Bilgi",
-          "version": "Sürüm",
-          "latest": "En son",
-          "requires": "Gereksinim",
-          "requiresValue": "Orca {{value0}} veya üstü",
-          "categories": "Kategoriler",
-          "pluginId": "Eklenti kimliği",
-          "repository": "Depo",
-          "bundled": "Orca ile birlikte gelir",
-          "localFolder": "Yerel klasör",
-          "gitUrl": "Git URL’si",
-          "stoppedTitle": "Bir hatadan sonra durduruldu",
-          "stoppedBody": "Sürekli çöktü. Yeniden denemek için yeniden başlatın.",
-          "invalidTitle": "Orca bu eklentiyi yükleyemiyor",
-          "needsOrcaTitle": "Orca {{value0}} veya üzeri gerekir",
-          "needsOrcaBody": "Sizdeki sürüm: Orca {{value0}}.",
-          "newerTitle": "Daha yeni bir sürüm var",
-          "newerBody": "Siz buradayken katalog değişti.",
-          "showNewer": "Yenisini göster",
-          "stoppedDataBody": "Dosyaları yüklenemedi. Yeniden denemek için yeniden başlatın.",
-          "alsoListedBy": "{{value0}} tarafından da listeleniyor. Güncellemeler yalnızca yüklendiği katalogdan gelir; değiştirmek için kaldırıp yeniden yükleyin.",
-          "backToPlugin": "Geri"
-        },
-        "PluginDetailSections": {
-          "typeLanguagePack": "Arayüz dili",
-          "typeAppTheme": "Uygulama teması",
-          "typeTerminalTheme": "Terminal teması",
-          "typeIconTheme": "Dosya simgesi teması",
-          "typeSyntax": "Söz dizimi vurgulama",
-          "typeInstructions": "Ajan talimatları",
-          "typePanel": "Kenar çubuğu paneli",
-          "typeWorker": "Arka plan kodu",
-          "adds": "Orca'ya ekledikleri",
-          "replaces": "{{value0}} için kısayolunuzun yerini alır",
-          "changeShortcuts": "Kısayollar bölümünden değiştir",
-          "command": "Komut",
-          "access": "Erişebildikleri",
-          "accessLoading": "Eklenti okunuyor…",
-          "accessFailed": "Erişim bilgisi okunamadı",
-          "retry": "Tekrar dene",
-          "customEditor": "Düzenleyici",
-          "panel": "Kenar çubuğu paneli",
-          "logs": "Günlükler",
-          "copyLogs": "Kopyala",
-          "noAccessReach": "Kendi dosyaları dışında hiçbir şey"
-        },
-        "PluginFilterPopover": {
-          "kind": "Kategori",
-          "catalog": "Katalog",
-          "clear": "Filtreleri temizle",
-          "themes": "Temalar",
-          "codeLanguages": "Diller",
-          "translations": "Çeviriler",
-          "icons": "Simgeler",
-          "commands": "Komutlar ve paneller",
-          "catalogLabel": "Kataloğa göre filtrele",
-          "editors": "Düzenleyiciler",
-          "games": "Oyunlar",
-          "agents": "Ajanlar",
-          "integrations": "Entegrasyonlar"
-        },
-        "PluginInUseAction": {
-          "inUseDark": "Kullanımda · Koyu",
-          "inUseLight": "Kullanımda · Açık",
-          "inUse": "Kullanımda",
-          "useName": "{{value0}} kullan",
-          "use": "Kullan"
-        },
-        "PluginInstallConsent": {
-          "noOtherAccess": "Başka erişim yok",
-          "replacesShortcut": "{{value0}} ({{value1}}), {{value2}} için kısayolunuzun yerini alır.",
-          "updatesKeepApproval": "Güncellemeler yalnızca yeni erişim için yeniden sorar",
-          "fullAccessUpdates": "Güncellemeler kodu sormadan değiştirebilir",
-          "editsFileTypes": "Orca’da {{value0}} dosyalarını açar ve düzenler. Açtığı dosyaları okuyabilir.",
-          "install": "Yükle ve etkinleştir",
-          "keepOff": "Kapalı tut",
-          "replacesAction": "Orca’nın {{value1}} işlemi yerine {{value0}} çalışır. Eklenti sayfasından eski ayara dönebilirsiniz."
-        },
-        "PluginListEmptyStates": {
-          "noFilterMatches": "Bu filtrelerle eşleşen eklenti yok",
-          "clearBoth": "Aramayı ve filtreleri temizle",
-          "pageGone": "Bu eklenti artık yüklü değil veya listelenmiyor."
-        },
-        "PluginManager": {
-          "retry": "Tekrar dene",
-          "installed": "Yüklü",
-          "installedFailedTitle": "Yüklü eklentileriniz okunamadı.",
-          "updatesTitle": "Güncellemeler",
-          "refreshLabel": "Katalogları yenile",
-          "noResultsTitle": "“{{value0}}” ile eşleşen eklenti yok",
-          "noneInstalledTitle": "Yüklü eklenti yok",
-          "browseAll": "Tüm eklentilere göz at",
-          "resultCount": "{{value0}} eklenti eşleşiyor",
-          "resultCountOne": "1 eklenti eşleşiyor",
-          "updateAll": "Tümünü güncelle…",
-          "notFromCatalog": "katalog dışı",
-          "allInstalledTitle": "Katalogdaki tüm eklentiler yüklü",
-          "showInstalled": "Yüklü eklentileri göster",
-          "verified": "doğrulandı",
-          "unverified": "doğrulanmadı",
-          "catalogLoading": "Katalog",
-          "catalogFailedTitle": "Eklenti kataloğu yüklenemedi.",
-          "catalogFailedBody": "Yüklü eklentileriniz çalışmaya devam eder.",
-          "sourceFailedTitle": "Bu katalog yüklenemedi.",
-          "sourceFailedBody": "Yüklü eklentileriniz çalışmaya devam eder.",
-          "sources": "Kaynaklar…",
-          "sourceStaleTitle": "Bu katalog yenilenemedi.",
-          "sourceStaleBody": "{{value0}} tarihli kopya gösteriliyor.",
-          "shownOf": "{{value0}} / {{value1}}"
-        },
-        "PluginManagerRows": {
-          "requiredByTeam": "Ekibiniz tarafından zorunlu tutuluyor",
-          "reinstall": "Yeniden yükle",
-          "crashedCount": "Art arda {{value0}} kez çöktü",
-          "crashed": "Başlatılırken çöktü",
-          "remove": "Kaldır…",
-          "review": "İncele",
-          "restart": "Yeniden başlat",
-          "viewError": "Hatayı görüntüle",
-          "copyId": "Eklenti kimliğini kopyala",
-          "checkUpdate": "Güncellemeyi denetle",
-          "bundledWithOrca": "Orca ile birlikte gelir",
-          "installName": "{{value0}} eklentisini yükle",
-          "crashedOnce": "Bir kez çöktü",
-          "updateLabel": "{{value0}} eklentisini {{value1}} sürümüne güncelle",
-          "update": "{{value0}} sürümüne güncelle",
-          "needsOrca": "Orca {{value0}} gerekli",
-          "rollbackTo": "{{value0}} sürümüne geri al…",
-          "copyContentHash": "İçerik karmasını kopyala",
-          "reviewUpdate": "Güncellemeyi incele",
-          "dataLoadFailed": "Dosyaları yüklenemedi",
-          "copied": "Eklenti kimliği kopyalandı",
-          "copyFailed": "Eklenti kimliği kopyalanamadı.",
-          "details": "Ayrıntılar",
-          "unverified": "Doğrulanmadı",
-          "updateAvailable": "{{value0}} güncellemesi var",
-          "updateNeedsReview": "{{value0}} güncellemesinin incelenmesi gerekiyor",
-          "updatedTo": "{{value0}} sürümüne güncellendi"
-        },
-        "pluginInstallAction": {
-          "installed": "{{value0}} yüklendi",
-          "tryIt": "Dene",
-          "mismatch": "İndirilen dosya katalogla eşleşmedi. Hiçbir şey yüklenmedi.",
-          "catalogChanged": "Katalog değişti. Yenileyip tekrar deneyin.",
-          "blocked": "Orca'nın güvenlik listesi bu eklentiyi engelliyor.",
-          "downloadFailed": "İndirilemedi. Bağlantınızı kontrol edin."
-        },
-        "pluginThemeApply": {
-          "nowUsing": "Şu an kullanılan: {{value0}}",
-          "switchBack": "Geri dön"
-        },
-        "pluginConsentCopy": {
-          "addsCommands": "Komut ekler",
-          "addsPanel": "Panel ekler",
-          "contentOnly": "Yalnızca içerik",
-          "fullAccess": "Tam erişim",
-          "opensAndEditsFiles": "Dosyaları açar ve düzenler",
-          "runsPluginCode": "Eklenti kodunu çalıştırır"
-        },
-        "pluginTryAction": {
-          "incompleteLanguage": "Bu dil paketi geçiş yapılamayacak kadar eksik."
-        },
-        "PluginUpdateReviewToast": {
-          "movedTitle": "{{value0}} {{value1}} farklı bir depodan geliyor",
-          "accessTitle": "{{value0}} {{value1}} daha fazla erişim istiyor",
-          "manyTitle": "{{value0}} eklenti güncellemesi incelemenizi bekliyor",
-          "dismiss": "Kapat",
-          "movedInstalled": "Siz inceleyene kadar kapalı kalır.",
-          "approveAll": "Tümünü onayla ve güncelle",
-          "approveOne": "Onayla ve güncelle",
-          "details": "Ayrıntılar",
-          "failed": "{{value0}} güncellenemedi",
-          "morePlugins": "ve {{value0}} eklenti daha",
-          "uncompared": "Orca bunu onayladığınız sürümle karşılaştıramadı.",
-          "held": "{{value0}} incelemenizden sonra değişti, bu yüzden Ayarlar → Eklentiler bölümünde incelemenizi bekliyor."
-        },
-        "PluginThemeUseNow": {
-          "assignedLight": "{{value0}} açık temanız olarak ayarlandı",
-          "assignedDark": "{{value0}} koyu temanız olarak ayarlandı",
-          "saveFailed": "Tema kaydedilemedi. Yeniden deneyin.",
-          "label": "Şimdi kullan:",
-          "useForLight": "Açık tema için kullan:",
-          "useForDark": "Koyu tema için kullan:"
-        },
-        "PluginInstallTrustDialog": {
-          "titleFolder": "Bu klasöre güvendiğinizden emin olun",
-          "title": "{{value0}} kaynağına güvendiğinizden emin olun",
-          "theme": "Bu tema Orca’dan değil, {{value0}} kaynağından geliyor. Yalnızca güvendiğiniz yazarların eklentilerini yükleyin.",
-          "content": "Bu eklenti Orca’dan değil, {{value0}} kaynağından geliyor. Yalnızca güvendiğiniz yazarların eklentilerini yükleyin.",
-          "translations": "Bu çeviri Orca’dan değil, {{value0}} kaynağından geliyor. Çeviriler Orca’daki her metni değiştirebilir; bu yüzden yalnızca güvendiğiniz yazarlardan yükleyin.",
-          "code": "Bu eklenti Orca’dan değil, {{value0}} kaynağından geliyor. Yayıncının kodunu Orca içinde çalıştırır; bu yüzden yalnızca {{value0}} kaynağına güveniyorsanız yükleyin.",
-          "git": "Orca bu depoyu denetlemedi. Buradan gelen bir eklenti yayıncısının kodunu Orca içinde çalıştırabilir; bu yüzden yalnızca {{value0}} kaynağına güveniyorsanız yükleyin.",
-          "localFolder": "Bu doğrulanmamış bir yerel klasör. Buradan gelen bir eklenti Orca içinde kod çalıştırabilir; bu yüzden yalnızca kaynağına güveniyorsanız yükleyin.",
-          "devFolder": "Bu doğrulanmamış bir yerel klasör. Orca eklentisini olduğu gibi yükler ve sonraki kod düzenlemeleri sormadan çalışır; bu yüzden yalnızca güvendiğiniz klasörleri ekleyin.",
-          "publisher": "Yayıncı",
-          "repository": "Depo",
-          "folder": "Klasör",
-          "catalog": "Katalog",
-          "cancel": "İptal",
-          "addFolder": "Klasör ekle",
-          "install": "Yükle"
-        },
         "AppearanceInterfaceSection": {
-          "pluginIconTheme": {
-            "title": "Simge teması",
-            "description": "Etkin bir eklentiden gelen dosya ve klasör simgeleri.",
-            "builtIn": "Yerleşik",
-            "search": "Simge temalarında ara…"
-          },
           "lightTheme": "Açık tema",
           "darkTheme": "Koyu tema",
-          "languageUnavailable": "{{value0}} (kullanılamıyor)",
           "themeSlot": {
             "description": "Bu modda kullanılacak uygulama renkleri."
           }
         },
-        "PluginAddMenu": {
-          "add": "Eklenti ekle",
-          "folder": "Bir klasörden…",
-          "git": "Bir Git URL’sinden…",
-          "sources": "Katalog kaynakları…"
-        },
-        "PluginSettingsOverview": {
-          "offTitle": "Eklentiler kapalı",
-          "offAutomations": "Eklentilerin oluşturduğu otomasyonlar duraklatılır ve eklentiler yeniden açıldığında duraklatılmış olarak kalır."
-        },
-        "pluginContributions": {
-          "dark": "Koyu",
-          "light": "Açık",
-          "languageIncomplete": "%{{value0}} çevrildi; Orca’nın dili olarak kullanmak için fazla eksik",
-          "languageCoverage": "Arayüz dili · %{{value0}} çevrildi",
-          "newFileMenu": "+ menüsüne ekler",
-          "editorReplacesViewer": "{{value0}} dosyalarını Orca görüntüleyicisi yerine açar",
-          "editorMayReplaceViewer": "{{value0}} dosyalarını Orca görüntüleyicisi yerine açabilir",
-          "statusBar": "Durum çubuğu",
-          "font": "Terminal, düzenleyici veya arayüz yazı tipi"
-        },
-        "PluginPageAction": {
-          "failedTitle": "{{value0}} yüklenemedi",
-          "contentOnly": "Yalnızca içerik"
-        },
-        "PluginSettingsMenu": {
-          "label": "Eklenti ayarları",
-          "development": "Geliştirme klasörleri…",
-          "autoUpdateLabel": "Eklentileri otomatik güncelle",
-          "autoUpdateHint": "Yalnızca yeni erişim için yeniden sorar"
-        },
-        "PluginPageHero": {
-          "screenshots": "Ekran görüntüleri",
-          "openScreenshot": "Ekran görüntüsünü aç: {{value0}}",
-          "position": "{{value0}} / {{value1}}",
-          "previous": "Önceki ekran görüntüsü",
-          "next": "Sonraki ekran görüntüsü"
-        },
-        "PluginContributionActionCommand": {
-          "run": "Çalıştır",
-          "runName": "{{value0}} çalıştır",
-          "ran": "{{value0}} çalıştırıldı",
-          "failed": "{{value0}} başarısız oldu",
-          "seeLogs": "Aşağıdaki günlüklere bakın",
-          "needsWorkspace": "Açık bir çalışma alanı gerekir"
-        },
-        "PluginContributionActionEvents": {
-          "worktreeCreated": "Bir çalışma alanı oluşturulduğunda",
-          "worktreeRemoved": "Bir çalışma alanı kaldırıldığında",
-          "agentStatusChanged": "Bir ajanın durumu değiştiğinde",
-          "detail": "Arka plan kodu çalışır",
-          "workspaceChanged": "Çalışma alanını değiştirdiğinizde veya bu alandaki terminaller değiştiğinde",
-          "editorTypographyChanged": "Düzenleyicide yazı tipi veya yakınlaştırma düzeyi değiştiğinde"
-        },
-        "PluginChips": {
-          "updateNeedsReview": "Güncellemenin incelenmesi gerekiyor",
-          "updatedTo": "{{value0}} sürümüne güncellendi",
-          "devUnverified": "Geliştirme · doğrulanmadı"
-        },
-        "PluginsAlphaNotice": {
-          "label": "Alfa:",
-          "body": "Eklenti arayüzü değişebilir. Bazı pürüzler olabilir.",
-          "dismiss": "Alfa bildirimini kapat"
-        },
-        "PluginStatus": {
-          "needsReview": "İnceleme gerekiyor",
-          "restarting": "Yeniden başlatılıyor",
-          "stopped": "Durduruldu",
-          "cantLoad": "Yüklenemiyor",
-          "off": "Kapalı",
-          "running": "Çalışıyor",
-          "on": "Açık",
-          "blocked": "Engellendi"
-        },
-        "PluginContributionActionNewFile": {
-          "create": "Oluştur"
-        },
         "AppearanceThemeControl": {
-          "dynamic": "dinamik",
           "searchThemes": "Temalarda ara…",
-          "noThemes": "Aramanızla eşleşen tema yok.",
-          "7ad388ec82": "Terminalle Eşleştir",
-          "useTerminalTheme": "Tema renklerini kullan",
-          "browseThemes": "Temalara göz at",
-          "moreThemes": "Daha fazla tema",
-          "moreThemesLoading": "Temalar yükleniyor…",
-          "installingTheme": "{{value0}} kuruluyor…"
+          "7ad388ec82": "Terminalle Eşleştir"
         },
         "SettingsSearchableSelect": {
           "noMatches": "Eşleşme yok.",
@@ -14275,20 +13693,6 @@
           "cancel": "İptal",
           "confirm": "Kaldır",
           "unknownHost": "Bilinmeyen sunucu"
-        },
-        "PluginAuthor": {
-          "catalogClaim": "Yayımcı {{catalog}} tarafından listeleniyor. Yazarlık doğrulanmadı.",
-          "unnamedCatalogClaim": "Yayımcı katalog tarafından listeleniyor. Yazarlık doğrulanmadı.",
-          "gitClaim": "Yayımcı, Orca tarafından depo URL’sinden belirlendi. Yazarlık doğrulanmadı.",
-          "unknownClaim": "Yayımcı kaynağı bilinmiyor. Yazarlık doğrulanmadı.",
-          "manifestClaim": "Yayımcı eklenti tarafından bildirildi. Yazarlık doğrulanmadı.",
-          "publisher": "Yayıncı",
-          "catalogByline": "{{catalog}} tarafından {{publisher}} olarak listeleniyor",
-          "publisherByline": "Yayıncı: {{publisher}}",
-          "declaredByline": "Beyan edilen yayıncı: {{publisher}}",
-          "shownPluginCount_one": "Bu dahil eşleşen {{count}} eklenti gösteriliyor",
-          "shownPluginCount_other": "Bu dahil eşleşen {{count}} eklenti gösteriliyor",
-          "samePublisher": "{{value0}} olarak listelenen diğerleri"
         },
         "editorTypography": {
           "typographyKw": "tipografi",
@@ -14322,10 +13726,6 @@
           "ligaturesOn": "Açık",
           "fontSmoothingGrayscale": "Gri tonlama",
           "fontSmoothingNative": "Yerel"
-        },
-        "PluginSettingsSection": {
-          "reset": "Sıfırla",
-          "title": "Ayarlar"
         },
         "TerminalConfigImportModal": {
           "kitty_title": "Kitty’den içe aktar",
@@ -15861,18 +15261,8 @@
               }
             }
           },
-          "PluginPanel": {
-            "unavailable": "Bu eklenti paneli artık kullanılamıyor.",
-            "loading": "Eklenti paneli yükleniyor...",
-            "unresponsive": "Bu eklenti paneli yanıt vermeyi durdurdu ve askıya alındı.",
-            "loadFailed": "Eklenti paneli yüklenemedi.",
-            "needsDesktop": "Bu panel yalnızca Orca masaüstü uygulamasında çalışır.",
-            "needsIsolatedFrames": "Bu panel için yalıtılmış eklenti çerçeveleri gerekir. Bu özellik kapalı olduğu için panel kullanılamıyor."
-          },
           "activityBar": {
-            "error": "Hata",
-            "disablePlugin": "Eklentiyi devre dışı bırak",
-            "disableFailed": "Eklenti devre dışı bırakılamadı."
+            "error": "Hata"
           },
           "AiVaultSessionLimitMenu": {
             "historyDepth": "Geçmiş derinliği: {{value0}}",
@@ -17527,8 +16917,7 @@
                 "action": "UTF-8 olarak kaydet"
               }
             },
-            "bytesUpdateRequired": "İkili dosyaları buraya kaydetmek için Orca sunucusunun daha yeni bir sürümü gerekiyor. Sunucuyu güncelleyip yeniden deneyin.",
-            "deniedByPlugin": "{{plugin}} eklentisi dosyanın kaydedilmesine izin vermedi: {{reason}}"
+            "bytesUpdateRequired": "İkili dosyaları buraya kaydetmek için Orca sunucusunun daha yeni bir sürümü gerekiyor. Sunucuyu güncelleyip yeniden deneyin."
           }
         },
         "RichMarkdownTableControls": {
@@ -17645,34 +17034,6 @@
         },
         "richMarkdownBlobImagePaste": {
           "saveFailed": "Yapıştırılan görsel belgenin yanına kaydedilemedi. Orca yeniden başlatıldıktan sonra yüklenmeyebilir."
-        },
-        "PluginFileTypeSuggestion": {
-          "message": "Bir eklenti .{{value0}} dosyalarını açabilir: {{value1}}",
-          "view": "Eklentiyi görüntüle",
-          "notNow": "Şimdi değil",
-          "never": ".{{value0}} için önerme",
-          "editorMessage": "Bir eklenti .{{value0}} dosyaları için düzenleyici ekler: {{value1}}"
-        },
-        "PluginCustomEditorFrame": {
-          "loading": "Düzenleyici yükleniyor…",
-          "unresponsive": "{{value0}} yanıt vermiyor. Düzenlemeye devam etmek için Kaynak’a geçin.",
-          "loadFailed": "{{value0}} yüklenemedi. Bu dosyayı düzenlemek için Kaynak’a geçin.",
-          "editTooLarge": "Bu dosya {{value0}} değişiklikleri kaydedemeyecek kadar büyük. Bunun yerine Kaynak’ı kullanın.",
-          "saveBlocked": "{{value0}} kaynağındaki son değişiklikler kaydedilemedi.",
-          "editsHeld": "{{value0}} değişiklikleri çok hızlı gönderiyor; Orca en sonuncusunu birazdan uygular.",
-          "largeFile": "Büyük dosya — biraz zaman alabilir."
-        },
-        "PluginBytesCustomEditorSurface": {
-          "retry": "Tekrar dene",
-          "tooLarge": "{{value0}}, {{value1}} içinde açılamayacak kadar büyük ({{value2}}; sınır {{value3}}).",
-          "unsupported": "{{value0}} bu dosyayı depolandığı yerden okuyamıyor. Dosyayı barındıran Orca sunucusunu güncelleyin veya Kaynak’a geçin.",
-          "readFailed": "{{value0}}, {{value1}} için okunamadı. {{value2}}"
-        },
-        "PluginEditorNeedsDesktopNotice": {
-          "browser": "{{value0}} yalnızca yalıtılmış bir çerçevede çalışır. Tarayıcı istemcileri böyle bir çerçeve sağlayamaz.",
-          "isolationOff": "{{value0}} yalnızca yalıtılmış bir çerçevede çalışır ancak yalıtılmış eklenti çerçeveleri kapalı.",
-          "heading": "Bu düzenleyici için Orca masaüstü uygulaması gerekiyor",
-          "openSource": "Kaynağı Aç"
         },
         "MarkdownDefaultViewContextMenu": {
           "label": "Varsayılan Markdown görünümü"
@@ -17990,11 +17351,6 @@
                 "project": "Proje"
               }
             }
-          },
-          "pluginQuickActions": {
-            "description": "{{value0}} eklenti komutu",
-            "keyword": "eklenti komutu",
-            "newFileDescription": "Etkin çalışma alanında adsız bir {{value0}} dosyası oluşturur."
           }
         }
       },
@@ -19052,24 +18408,11 @@
             "unavailable": "Kullanılamıyor"
           }
         },
-        "pluginPanelBridgeHost": {
-          "actionsUnavailable": "Eklenti işlemleri bu istemcide kullanılamıyor.",
-          "messageTooLarge": "Mesaj boyut sınırını aşıyor.",
-          "tooManyRequests": "Çok fazla istek."
-        },
         "FolderWorkspaceSourceControl": {
           "openWorktree": "Bu çalışma ağacını aç",
           "reconnect": "Bu çalışma ağacının değişikliklerini görmek için yeniden bağlanın.",
           "changeCount_one": "{{count}} değişiklik",
           "changeCount_other": "{{count}} değişiklik"
-        },
-        "PluginDeclarativePanel": {
-          "dismissLoadError": "Kapat",
-          "invalidTree": "Panel, Orca’nın görüntüleyemediği bir düzen gönderdi.",
-          "loadFailed": "{{value0}} yüklenemedi.",
-          "loadFailedKeptLastGood": "{{value0}} yüklenemedi. Başarıyla yüklenen son sürüm gösteriliyor.",
-          "pluginMessage": "{{value0}} tarafından gönderilen mesaj: {{value1}}",
-          "reloaded": "Yeniden yüklendi"
         },
         "FolderWorkspaceEmptyState": {
           "createWorktree": "Worktree oluştur",
@@ -19276,26 +18619,6 @@
           "errorNotAuthorized": "Tarayıcı erişimi reddedildi.",
           "errorAlreadyActive": "Öğe seçimi zaten etkin.",
           "errorInjectionFailed": "Bu sayfada öğe seçimi başlatılamadı."
-        }
-      },
-      "pluginCatalog": {
-        "PluginCatalogLayout": {
-          "title": "Eklentiler",
-          "filter": "Eklenti filtresi",
-          "all": "Tümü",
-          "installed": "Yüklü",
-          "searchLabel": "Eklentileri ara",
-          "searchPlaceholder": "Eklentileri, kategorileri veya yayıncıları ara",
-          "updates": "Güncellemeler",
-          "clearSearch": "Aramayı temizle",
-          "notInstalled": "Yüklü değil"
-        },
-        "PluginListRow": {
-          "official": "Resmi"
-        },
-        "PluginListGroup": {
-          "showAll": "{{value0}} tane daha göster",
-          "showAllTotal": "{{value0}} eklentinin tümünü göster"
         }
       },
       "terminalPane": {
@@ -19679,60 +19002,6 @@
           "clientUnsupported": "“{{action}}” çalıştırılamıyor — bu istemci ve çalışma zamanı bunu desteklemiyor."
         }
       },
-      "plugins": {
-        "list": {
-          "PluginsSectionDescription": {
-            "openWith": "Birlikte aç (bir Orca metin alanına yazarken hariç)"
-          }
-        },
-        "pluginInstallCount": {
-          "installs": "{{value0}} yükleme"
-        },
-        "PluginCatalogLinkDialog": {
-          "failed": "Bu katalog eklenemedi.",
-          "title": "{{value0}} kataloğu eklensin mi?",
-          "cancel": "İptal",
-          "add": "Katalog ekle",
-          "body": "Bir bağlantı bu katalogdan {{value0}} öğesini göstermek istedi. Yalnızca güvendiğiniz kişilerin kataloglarını ekleyin."
-        },
-        "pluginNameDisambiguation": {
-          "nameWithPublisher": "{{value0}} ({{value1}})"
-        },
-        "declarative": {
-          "PluginDeclarativeView": {
-            "unsupported": "{{value0}}, Orca’nın bu sürümünde kullanılamıyor"
-          },
-          "KeyValue": {
-            "yes": "Evet",
-            "no": "Yok"
-          },
-          "Skeleton": {
-            "loading": "Yükleniyor"
-          },
-          "Table": {
-            "yes": "Evet",
-            "empty": "Satır yok",
-            "loading": "Daha fazla yükleniyor…"
-          },
-          "Tree": {
-            "loading": "Yükleniyor…"
-          }
-        },
-        "PluginCommandReplacementRow": {
-          "title": "Orca’nın {{value1}} işlemi yerine {{value0}} çalışır",
-          "conflict": "Kullanılmıyor: Daha önce kurulan {{value0}} bunun yerini alıyor",
-          "detail": "Kısayoldan, komut paletinden veya menülerden çalıştırabilirsiniz. Eklenti başarısız olursa Orca’nın kendi işlemi çalışır.",
-          "switch": "Orca’nın {{value1}} işlemi yerine {{value0}} kullan"
-        },
-        "PluginCatalogHighlights": {
-          "justNow": "az önce",
-          "added": "{{value0}} eklendi",
-          "featured": "Öne çıkanlar",
-          "featuredDetail": "her kategoriden en çok kurulan bir eklenti",
-          "newlyAdded": "Yeni eklenenler",
-          "newlyAddedDetail": "tüm kataloglarınızda"
-        }
-      },
       "agent-workspace-trust-decision": {
         "trust-repository": "Repository'ye güven",
         "let-agents-ask": "Ajanlar sorsun",
@@ -19982,18 +19251,14 @@
         },
         "looks": {
           "activeNow": "şimdi",
-          "browsePlugins": "Eklentilere göz at",
-          "browseThemePlugins": "Tema eklentilerine göz at",
           "colorMode": "Renk modu",
           "darkLook": "Koyu görünüm",
           "darkLooks": "Koyu görünümler",
           "lightLook": "Açık görünüm",
           "lightLooks": "Açık görünümler",
-          "moreThemes": "Daha fazla tema",
           "next": "Daha fazla görünüm",
           "orcaDark": "Orca Koyu",
           "orcaLight": "Orca Açık",
-          "pluginsHint": "Daha fazla tema eklenti olarak sunulur.",
           "previous": "Önceki görünümler",
           "showsWhenDark": "Sisteminiz koyu olduğunda gösterilir",
           "showsWhenLight": "Sisteminiz açık olduğunda gösterilir",
@@ -24887,12 +24152,7 @@
   },
   "onboarding": {
     "language": {
-      "back": "Diller",
-      "requestPrompt": "Orca'nın hangi dili desteklemesini istersiniz?",
-      "requestError": "İsteğiniz kaydedilemedi. Tekrar deneyin.",
       "retry": "Yeniden dene",
-      "requestAction": "Dil iste",
-      "title": "Görüntüleme dili",
       "settingsError": "Ayarlarınız yüklenemedi.",
       "loadingSettings": "Ayarlar yükleniyor…",
       "loading": "Dil yükleniyor…"
@@ -25129,7 +24389,6 @@
       "746ff0c872": "Yüzen çalışma alanı panelini küçült",
       "437260810f": "Uyuyan çalışma alanlarını göster/gizle",
       "3acf4e9eb1": "Ayarlar bölümünde ara",
-      "5c1a9f83e0": "Eklentileri Aç",
       "da4e681113": "Arama bölümünü göster",
       "f233164080": "Yakınlaştır",
       "0feb1f0496": "1–9 numaralı çalışma alanını seç",
@@ -29237,50 +28496,6 @@
       }
     }
   },
-  "plugins": {
-    "blockedByTeam": "Ekibiniz tarafından engellendi.",
-    "requiredFailures": {
-      "toast": "Gerekli bir eklenti yüklenemedi",
-      "open": "Eklentileri aç",
-      "label": "Ekibiniz tarafından zorunlu tutuluyor",
-      "body": "Orca {{plugin}} eklentisini yükleyemedi."
-    },
-    "frameSaveAs": {
-      "title": "Dosyayı Kaydet",
-      "allFiles": "Tüm Dosyalar"
-    },
-    "frameOpenExternal": {
-      "open": "Aç",
-      "cancel": "İptal",
-      "message": "{{plugin}}, {{host}} adresini açmak istiyor",
-      "alwaysAllow": "Bu eklentinin {{host}} adresini açmasına her zaman izin ver"
-    },
-    "actionConfirmation": {
-      "cancel": "İptal",
-      "deleteAutomation": "{{plugin}}, “{{automation}}” otomasyonunu silmek istiyor",
-      "deleteAutomationDetail": "Bu otomasyonu eklenti oluşturmadı. Zamanlanmış çalıştırmaları durur ve Otomasyonlar bölümünden kaldırılır.",
-      "delete": "Sil",
-      "changeAutomation": "{{plugin}}, “{{automation}}” otomasyonunu değiştirmek istiyor",
-      "changeAutomationDetail": "Bu otomasyonu eklenti oluşturmadı. Onaylarsanız eklenti şunları değiştirir: {{fields}}.",
-      "change": "Değiştir",
-      "changeElevatedAutomationDetail": "Bu otomasyon, ajanını seçtiğiniz ek ayarlarla (argümanlar, izin modu veya ön kontrol komutu) çalıştırır. Onaylarsanız eklenti şunları değiştirir: {{fields}}.",
-      "newPrompt": "Yeni istem: “{{prompt}}”",
-      "unknownProject": "bilinmeyen bir proje",
-      "automationNewWorkspaces": "Otomasyon {{id}}: {{schedule}} zamanlamasıyla her çalıştırmada {{project}} için yeni bir çalışma alanı.",
-      "automationInWorkspace": "Otomasyon {{id}}: {{schedule}} zamanlamasıyla {{project}} / {{workspace}} içinde."
-    },
-    "catalog": {
-      "managedByTeam": "Ekibiniz tarafından yönetiliyor",
-      "managedByNamedTeams": "{{teams}} tarafından yönetiliyor",
-      "teamPublisher": "Ekibiniz"
-    },
-    "displayText": {
-      "tb0b38488": "Orca için GitHub Temaları",
-      "tb8aa98fc": "Orca için VS Code Varsayılan Temaları",
-      "t0f9f5503": "GitHub'ın kendi VS Code temaları: Light Default, Dark Default, Dark Dimmed ve yüksek kontrastlı varyantlar.",
-      "t0b4f7e19": "VS Code'un varsayılan renk temalarının resmî olmayan portları: Dark Modern, Light Modern, Dark+ ve Light+."
-    }
-  },
   "checks": {
     "gitlabAllowedFailure": "Başarısız olmasına izin veriliyor",
     "rerunUnsuccessful": "Başarısız olanları yeniden çalıştır"
@@ -29458,63 +28673,6 @@
       "moreOptions": "Diğer seçenekler"
     }
   },
-  "languages": {
-    "search": "Dillerde ara",
-    "searchPlaceholder": "Dillerde ara",
-    "pluginsDisabled": "Topluluk çevirileri için eklentiler açık olmalıdır.",
-    "community": "Topluluk çevirileri",
-    "loadingPacks": "Topluluk çevirileri aranıyor…",
-    "catalogFailed": "Topluluk çevirileri yüklenemedi.",
-    "noPacks": "Henüz topluluk çevirisi yok.",
-    "refresh": "Yeni çevirileri kontrol et",
-    "noMatches": "“{{query}}” ile eşleşen dil yok.",
-    "managePacks": "Eklentiler bölümünde göz at",
-    "builtIn": "Yerleşik",
-    "coverage": "%{{percent}} çevrildi",
-    "installing": "Yükleniyor…",
-    "changing": "Değiştiriliyor…",
-    "current": "Geçerli",
-    "incomplete": "Eksik",
-    "description": "Yerleşik diller ve topluluk çevirileri. Çevrilmemiş metinler İngilizce gösterilir.",
-    "continue": "Devam et",
-    "done": "Tamam",
-    "requestRecorded": "Dil isteği kaydedildi.",
-    "nowUsing": "Artık {{language}} kullanılıyor",
-    "switchBack": "Geri dön",
-    "changeFailed": "Dil değiştirilemedi. Yeniden deneyin.",
-    "installedUnavailable": "Çeviri yüklendi ancak henüz kullanılamıyor.",
-    "installedSwitchFailed": "Çeviri yüklendi ancak dil değiştirilemedi. Ayarlar → Dil bölümünden yeniden deneyin.",
-    "suggestionClose": "Kapat",
-    "moreLanguages": "Diğer diller…",
-    "retry": "Yeniden dene",
-    "request": "Dil isteğinde bulun",
-    "byPublisher": "Yayımlayan: {{publisher}}",
-    "deviceTag": "cihazınız",
-    "get": "Edin",
-    "didNotLoad": "Yüklenemedi",
-    "requestQuery": "“{{query}}” dilini iste",
-    "requestPlaceholder": "Ör. Polski, Tiếng Việt",
-    "requestDescription": "Hangi dili eklememizi istediğinizi belirtin. Dileyen herkes topluluk çevirisi de yayımlayabilir.",
-    "turnOnPlugins": "Eklentiler bölümünde etkinleştir",
-    "languageDidNotLoad": "{{language}} yüklenemedi.",
-    "yourLanguage": "Diliniz",
-    "offerSentence": "Orca için {{language}} dilinde bir topluluk çevirisi bulunuyor.",
-    "offerInstall": "<lang>{{language}}</lang> çevirisini yükle…",
-    "offerUse": "<lang>{{language}}</lang> kullan",
-    "offerInstalling": "<lang>{{language}}</lang> çevirisi yükleniyor…",
-    "offerSwitching": "<lang>{{language}}</lang> diline geçiliyor…",
-    "pluginsDisabledCount_one": "{{count}} topluluk çevirisi için eklentiler açık olmalıdır.",
-    "pluginsDisabledCount_other": "{{count}} topluluk çevirisi için eklentiler açık olmalıdır.",
-    "preparing": "Hazırlanıyor…",
-    "offerConfirming": "Onay bekleniyor…",
-    "offerRetry": "Yeniden deneyin",
-    "suggestionTitle": "Orca: <lang>{{language}}</lang>",
-    "systemResolved": "{{system}} ({{language}})",
-    "suggestionInstall": "Yükle",
-    "suggestionUse": "Kullan",
-    "browseOnline": "Gözat",
-    "browseOnlineLabel": "orca.dev üzerinde topluluk çevirilerine göz atın (tarayıcınızda açılır)"
-  },
   "backgroundWorkerPaused": {
     "title": "Bazı arka plan işleri art arda çöktüğü için duraklatıldı",
     "description": "Siz yeniden deneyene kadar Claude sohbet kurtarma kapalı kalacak. Kopyalama, geri sarma ve Space taramaları yeniden başlattığınızda devam eder.",
@@ -29565,8 +28723,6 @@
   "activityBar": {
     "moveUp": "Yukarı taşı",
     "moveDown": "Aşağı taşı",
-    "hide": "Gizle",
-    "show": "{{name}} öğesini göster",
     "dragStart": "{{name}} alındı",
     "dragOver": "{{name}}, {{target}} üzerinde",
     "dragEnd": "{{name}} bırakıldı",

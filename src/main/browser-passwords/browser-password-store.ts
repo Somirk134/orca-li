@@ -36,7 +36,7 @@ export type BrowserPasswordAddResult = {
 }
 
 /**
- * One browser profile's saved logins. Fails closed like plugin-secrets-store: with no real
+ * One browser profile's saved logins. Fails closed with no real
  * protection, or a vault it cannot read or unseal, every operation reports unavailable and the
  * file is never rewritten. The index is cached after the first read; passwords stay sealed.
  */

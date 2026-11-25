@@ -1,4 +1,3 @@
-// @protected-copy: this copy fills the native "Orca CLI unavailable" message box.
 type RuntimeRpcStartErrorClass =
   | 'permission_denied'
   | 'address_in_use'

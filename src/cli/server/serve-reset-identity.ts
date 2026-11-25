@@ -1,7 +1,7 @@
 import type { CommandHandler } from '../dispatch/dispatch'
 import { RuntimeClientError } from '../runtime/connection/types'
 import { resolveLaunchUserDataPath } from '../runtime/profile/launch-user-data-path'
-import { pluginDevWatchConfirmFor } from '../plugins/dev-watch/plugin-dev-watch-approval'
+import { terminalConfirmationFor } from '../output/terminal-confirmation'
 
 const RESET_WARNING =
   "This gives this machine's Orca server a new pairing key and installation id and removes every " +
@@ -36,7 +36,7 @@ export const SERVE_RESET_IDENTITY_HANDLERS: Record<string, CommandHandler> = {
   'serve reset-identity': async ({ flags, json }) => {
     const userDataPath = resolveLaunchUserDataPath()
     if (flags.get('yes') !== true) {
-      const confirm = pluginDevWatchConfirmFor(json)
+      const confirm = terminalConfirmationFor(json)
       if (!confirm) {
         throw new RuntimeClientError(
           'confirmation_required',

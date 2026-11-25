@@ -1,12 +1,8 @@
-import type { CodeEditorThemeChoice } from '../../../../../shared/plugins/appearance/plugin-appearance-settings-types'
-import type { PluginThemeRegistration } from '../../../../../shared/plugins/artifacts/plugin-theme-artifact'
-import { pluginAppThemeCssFallback } from '../../../../../shared/plugins/artifacts/plugin-theme-css-fallbacks'
-import { derivePluginMonacoTheme, type PluginMonacoTheme } from './plugin-monaco-theme'
+import type { AppThemeTokenColorRule } from '../../../../../shared/settings/app-theme-tokens'
+import type { CodeEditorThemeChoice } from '../../../../../shared/settings/appearance-settings'
+import { deriveMonacoTheme, type DerivedMonacoTheme } from './derived-monaco-theme'
 import type { AppThemePaint } from '../../../app-shell/appearance/document-theme'
-import {
-  safePluginThemeTokens,
-  type ColorProbe
-} from '../../../app-shell/appearance/plugin-theme-tokens'
+import type { ColorProbe } from '../../../app-shell/appearance/app-theme-tokens'
 
 type ThemeBase = 'light' | 'dark'
 
@@ -23,7 +19,7 @@ export type CodeEditorThemeOverride = { base: ThemeBase; colors: CodeEditorColor
 
 export type CodeEditorTheme = {
   /** Null keeps Monaco's built-in vs / vs-dark. */
-  monaco: PluginMonacoTheme | null
+  monaco: DerivedMonacoTheme | null
   /** Null while the editor follows the app theme. */
   override: CodeEditorThemeOverride | null
 }
@@ -44,63 +40,26 @@ const BUILT_IN_COLORS: Record<ThemeBase, CodeEditorColors> = {
   }
 }
 
-/** A saved choice's theme; null follows the app, also for a disabled or removed plugin. */
+/** A saved choice's theme; null follows the app, also for a retired theme. */
 export function findCodeEditorTheme(
-  choice: CodeEditorThemeChoice | null | undefined,
-  themes: readonly PluginThemeRegistration[]
-): ThemeBase | PluginThemeRegistration | null {
+  choice: CodeEditorThemeChoice | null | undefined
+): ThemeBase | null {
   if (choice === 'light' || choice === 'dark') {
     return choice
   }
-  return themes.find((theme) => theme.id === choice) ?? null
-}
-
-/** A token as main.css would paint it from these tokens: the theme's value, else its CSS fallback. */
-function readThemeToken(
-  tokens: Readonly<Record<string, string>>,
-  base: ThemeBase,
-  token: string
-): string {
-  if (tokens[token]) {
-    return tokens[token]
-  }
-  const rule = pluginAppThemeCssFallback(token, base)
-  const read = (source: string): string => readThemeToken(tokens, base, source)
-  if (!rule) {
-    return ''
-  }
-  if ('tint' in rule) {
-    const hue = read(rule.tint)
-    const into = rule.into ? read(rule.into) : 'transparent'
-    return hue && into ? `color-mix(in srgb, ${hue} ${rule.percent}%, ${into})` : ''
-  }
-  if ('mixForeground' in rule) {
-    const foreground = read('--foreground')
-    const into = read(rule.into ?? '--background')
-    return foreground && into
-      ? `color-mix(in srgb, ${foreground} ${rule.mixForeground}%, ${into})`
-      : ''
-  }
-  return rule.map(read).find(Boolean) ?? ''
-}
-
-function monacoColors(theme: PluginMonacoTheme, base: ThemeBase): CodeEditorColors {
-  const colors = theme.data.colors
-  const fallback = BUILT_IN_COLORS[base]
-  return {
-    background: colors['editor.background'] ?? fallback.background,
-    foreground: colors['editor.foreground'] ?? fallback.foreground,
-    mutedForeground: colors['editorLineNumber.foreground'] ?? fallback.mutedForeground,
-    border: colors['editorWidget.border'] ?? fallback.border
-  }
+  return null
 }
 
 /** The theme every Monaco surface uses for the app's current mode. */
 export function resolveCodeEditorTheme(input: {
   dark: boolean
-  /** The app theme painted for this mode (a plugin's or Match Terminal's), if any. */
-  appTheme: (AppThemePaint & Pick<PluginThemeRegistration, 'tokenColors'>) | null
-  selected: ThemeBase | PluginThemeRegistration | null
+  /** The app theme painted for this mode (Match Terminal's), if any. */
+  appTheme:
+    | (AppThemePaint & {
+        tokenColors?: AppThemeTokenColorRule[]
+      })
+    | null
+  selected: ThemeBase | null
   /** The tokens the app theme painted, after its contrast check. */
   appPainted: Readonly<Record<string, string>>
   /** A painted document CSS variable, for following the app theme. */
@@ -109,16 +68,12 @@ export function resolveCodeEditorTheme(input: {
 }): CodeEditorTheme {
   const { appTheme, selected } = input
   const appBase: ThemeBase = input.dark ? 'dark' : 'light'
-  const sameAsApp =
-    selected === null ||
-    (typeof selected === 'string'
-      ? selected === appBase && !appTheme
-      : selected.id === appTheme?.id)
+  const sameAsApp = selected === null || (selected === appBase && !appTheme)
   if (sameAsApp) {
     return {
       // Why read the document: a followed editor matches what was painted, built-ins included.
       monaco: appTheme
-        ? derivePluginMonacoTheme({
+        ? deriveMonacoTheme({
             base: appTheme.base,
             read: input.readDocument,
             painted: input.appPainted,
@@ -129,26 +84,7 @@ export function resolveCodeEditorTheme(input: {
       override: null
     }
   }
-  if (typeof selected === 'string') {
-    return { monaco: null, override: { base: selected, colors: BUILT_IN_COLORS[selected] } }
-  }
-  // Why the theme's own tokens: the document shows the app theme. The same contrast gate as an
-  // app theme drops unreadable ones; no built-ins, as the derivation has its own fallbacks.
-  const tokens = safePluginThemeTokens(selected.tokens, selected.base, {}, input.probe)
-  const monaco = derivePluginMonacoTheme({
-    base: selected.base,
-    read: (token) => readThemeToken(tokens, selected.base, token),
-    painted: tokens,
-    probe: input.probe,
-    tokenColors: selected.tokenColors
-  })
-  return {
-    monaco,
-    override: {
-      base: selected.base,
-      colors: monaco ? monacoColors(monaco, selected.base) : BUILT_IN_COLORS[selected.base]
-    }
-  }
+  return { monaco: null, override: { base: selected, colors: BUILT_IN_COLORS[selected] } }
 }
 
 const COLOR_PROPERTIES = [

@@ -1,10 +1,9 @@
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
-import { basename, join } from 'node:path'
+import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { accentInkHex, accentInkContrast } from '../../../../shared/color/accent-ink'
 import { contrastRatio, hexToRgb } from '../../../../shared/color/rgba-contrast'
-import { safePluginThemeTokens, type ColorProbe } from './plugin-theme-tokens'
+import { safeAppThemeTokens, type ColorProbe } from './app-theme-tokens'
 import { themeAccentButtonTokens } from './theme-accent-button-tokens'
 
 const MIN = 4.5
@@ -55,7 +54,7 @@ function paintButton(
   themeBase: 'light' | 'dark',
   builtIns: Record<string, string>
 ): { safe: Record<string, string>; fill: string; label: string } {
-  const safe = safePluginThemeTokens(tokens, themeBase, builtIns, hexProbe)
+  const safe = safeAppThemeTokens(tokens, themeBase, builtIns, hexProbe)
   const button = themeAccentButtonTokens(safe, builtIns, hexProbe)
   return {
     safe,
@@ -129,39 +128,10 @@ describe('themeAccentButtonTokens: the accent button', () => {
   it('paints nothing over the built-ins when the theme sets no accent', () => {
     expect(
       themeAccentButtonTokens(
-        safePluginThemeTokens(base, 'dark', builtIns, hexProbe),
+        safeAppThemeTokens(base, 'dark', builtIns, hexProbe),
         builtIns,
         hexProbe
       )
     ).toEqual({})
-  })
-})
-
-// Every theme Orca ships: the accent button's fill and label must read at 4.5:1.
-const launchDir = fileURLToPath(
-  new URL('../../../../../resources/plugins/launch/', import.meta.url)
-)
-const bundledThemes = readdirSync(launchDir, { withFileTypes: true })
-  .filter((entry) => entry.isDirectory() && existsSync(join(launchDir, entry.name, 'themes')))
-  .flatMap((entry) =>
-    readdirSync(join(launchDir, entry.name, 'themes'))
-      .filter((file) => file.endsWith('.json'))
-      .map((file) => join(launchDir, entry.name, 'themes', file))
-  )
-
-describe('bundled themes: accent label contrast', () => {
-  it('finds the bundled themes', () => {
-    expect(bundledThemes.length).toBeGreaterThan(0)
-  })
-
-  it.each(bundledThemes.map((path) => [basename(path), path]))('%s', (_name, path) => {
-    const theme: { base: 'light' | 'dark'; tokens: Record<string, string> } = JSON.parse(
-      readFileSync(path, 'utf8')
-    )
-    const { fill, label } = paintButton(theme.tokens, theme.base, {
-      '--text-link': theme.base === 'light' ? lightAccent : darkAccent,
-      '--theme-accent-foreground': theme.base === 'light' ? lightLabel : darkLabel
-    })
-    expect(ratio(fill, label)).toBeGreaterThanOrEqual(MIN)
   })
 })

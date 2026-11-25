@@ -8,15 +8,10 @@ import i18next, {
 } from 'i18next'
 import { isPseudoLocalizationLocale, pseudoLocalizeString } from './pseudo-localization'
 import { DEFAULT_UI_LOCALE } from './ui-locale'
-import type { PluginLanguagePackRegistration } from '../plugins/artifacts/plugin-language-pack-artifact'
-import { replacePluginLanguagePackResources } from '../plugins/plugin-language-pack-i18n-resources'
 
 export type OrcaI18n = {
   i18n: I18nInstance
   translate: (key: string, fallback: string, options?: TOptions) => string
-  /** Returns whether any pack's resources changed. */
-  setPluginLanguagePacks: (packs: readonly PluginLanguagePackRegistration[]) => boolean
-  getPluginLanguagePacks: () => readonly PluginLanguagePackRegistration[]
   /** Maps a resolved UI locale to its i18next resource language; an unknown pack falls back to English. */
   resolveResourceLanguage: (locale: string) => string
 }
@@ -32,7 +27,6 @@ export function createOrcaI18n(options: {
   initOptions?: InitOptions
 }): OrcaI18n {
   const i18n = i18next.createInstance()
-  let pluginLanguagePacks: readonly PluginLanguagePackRegistration[] = []
 
   const backend: BackendModule = {
     type: 'backend',
@@ -85,17 +79,6 @@ export function createOrcaI18n(options: {
       const value = i18n.t(key, { defaultValue, ...rest })
       return isPseudoLocalizationLocale(i18n.language) ? pseudoLocalizeString(value) : value
     },
-    setPluginLanguagePacks: (packs) => {
-      if (packs === pluginLanguagePacks) {
-        return false
-      }
-      const changed = replacePluginLanguagePackResources(i18n, pluginLanguagePacks, packs)
-      pluginLanguagePacks = packs
-      return changed.size > 0
-    },
-    getPluginLanguagePacks: () => pluginLanguagePacks,
-    resolveResourceLanguage: (locale) =>
-      pluginLanguagePacks.find((pack) => pack.id === locale)?.resourceLanguage ??
-      (locale.startsWith('plugin:') ? DEFAULT_UI_LOCALE : locale)
+    resolveResourceLanguage: (locale) => (locale.startsWith('plugin:') ? DEFAULT_UI_LOCALE : locale)
   }
 }

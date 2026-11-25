@@ -1,4 +1,3 @@
-// @protected-copy: preserve copy used by security settings.
 import { useState } from 'react'
 import type React from 'react'
 import { Input } from '../../ui/input'

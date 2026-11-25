@@ -34,7 +34,7 @@ const REF_MAINTENANCE_QUIT_DEADLINE_MS = 2_000
 
 /** Native steps that sit between core steps today; each runs synchronously at its point. */
 export type DesktopCoreShutdownNative = {
-  /** Before schedulers, plugins and sessions stop: native observers, diagnostics and tray. */
+  /** Before schedulers and sessions stop: native observers, diagnostics and tray. */
   stopNativeObservers(): void
   /** Before the final save: browser guests, cookies and routes. */
   retireBrowsers(): NamedQuitTeardown[]
@@ -60,11 +60,10 @@ export function fenceDesktopCore(core: DesktopCore, releaseAgentAwake: () => voi
   cancelHistoryGc()
 }
 
-function stopPluginsAndSessions(
+function stopSessions(
   core: DesktopCore,
   trigger: 'update' | 'quit'
 ): {
-  pluginHostShutdown: Promise<void>
   codexBackfillRecoveryShutdown: Promise<unknown>
   structuredAgentSessionShutdown: Promise<unknown>
 } {
@@ -73,27 +72,15 @@ function stopPluginsAndSessions(
   core.automations?.stop()
   core.stopTeamPolicyRefresh?.()
   core.stopTeamPolicyRefresh = null
-  core.stopTeamPluginPolicy?.()
-  core.stopTeamPluginPolicy = null
   if (core.runtime) {
     getWorkspaceCleanupRunner(core.runtime)?.stop()
   }
-  // Plugin hosts are forked children; dispose escalates to SIGKILL, and the teardown join keeps Electron from exiting first and orphaning them.
-  core.pluginKillListService?.dispose()
-  core.pluginKillListService = null
-  core.pluginMarketplaceService = null
-  core.pluginMarketplaceInstaller = null
-  core.pluginAutoUpdater?.dispose()
-  core.pluginAutoUpdater = null
-  core.pluginUpdateReviewNotices = null
-  const pluginHostShutdown = core.pluginService?.dispose() ?? Promise.resolve()
   const codexBackfillRecoveryShutdown = stopCodexStateDbBackfillRecoveries()
   stopCodexAccountHistoryWork()
   // Stamp resume reasons before stopping sessions; an update restart was not a user quit.
   setStructuredAgentSessionTeardownTrigger(trigger)
   const structuredAgentSessionShutdown = stopStructuredAgentSessionRuntime()
-  core.pluginService = null
-  return { pluginHostShutdown, codexBackfillRecoveryShutdown, structuredAgentSessionShutdown }
+  return { codexBackfillRecoveryShutdown, structuredAgentSessionShutdown }
 }
 
 function cleanUpGrokHooksOnWindows(): Promise<void> {
@@ -147,8 +134,10 @@ export function beginDesktopCoreShutdown(
     }
   )
   native.stopNativeObservers()
-  const { pluginHostShutdown, codexBackfillRecoveryShutdown, structuredAgentSessionShutdown } =
-    stopPluginsAndSessions(core, trigger)
+  const { codexBackfillRecoveryShutdown, structuredAgentSessionShutdown } = stopSessions(
+    core,
+    trigger
+  )
   // Wait briefly for ref maintenance instead of killing mid-prune and stranding its lock; an orphan can finish safely.
   const refMaintenanceShutdown = settleWithinMs(
     Promise.all([core.repoMaintenanceShutdown, core.uninstallRepoMaintenanceIdleGate?.()]).then(
@@ -244,7 +233,6 @@ export function beginDesktopCoreShutdown(
     { name: 'watchers', promise: watcherShutdown },
     ...browserClientHostJoins,
     { name: 'ssh', promise: sshShutdown },
-    { name: 'plugin-hosts', promise: pluginHostShutdown },
     { name: 'skill-uploads', promise: skillUploadShutdown },
     { name: 'grok-hooks', promise: grokHookCleanup },
     { name: 'ref-maintenance', promise: refMaintenanceShutdown },

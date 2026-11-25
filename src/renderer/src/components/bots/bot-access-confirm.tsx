@@ -30,7 +30,7 @@ export type BotAccessConfirm = BotAccessGrant & {
   details: { bot: Bot; connector: BotAccessConnector }
 }
 
-// Fixed palette values, not theme tokens: the security surface keeps plugin themes from restyling them.
+// The security surface uses a fixed palette for permission requests.
 const TONE = {
   high: {
     tile: 'bg-red-600/16 text-red-600 dark:bg-red-400/16 dark:text-red-400',

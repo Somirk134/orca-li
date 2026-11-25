@@ -17,13 +17,6 @@ import type { AgentLaunchScope } from '../../session-tabs/chat/structured-sessio
 import { withTimeout } from '../../../../shared/concurrency/promise-timeout-fallback'
 import { TERMINAL_INTERACTIVE_WAIT_PROBE_TIMEOUT_MS } from './terminal-interactive-probe-budget'
 import { parsePaneKey } from '../../../../shared/workspace-layout/stable-pane-id'
-import {
-  activeSessionWorkspaceId,
-  activeWorkspaceSelectorScopes,
-  resolveRemoteWorkspaceContext,
-  type ActiveWorkspaceContext,
-  type PairedWorkspaceContextSource
-} from './active-worktree-context-fallback'
 import type { ExactWorkerProviderSession } from '../../../../shared/orchestration/workers/orchestration-worker-output'
 import { selectExactWorkerProviderSession } from '../../orchestration/workers/transcripts/worker-provider-session'
 import type { TuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent'
@@ -141,43 +134,6 @@ export abstract class OrcaRuntimeWithGetTerminalInteractiveWait extends OrcaRunt
     const parsed = parsePaneKey(paneKey)
     const leaf = parsed ? this.leaves.get(this.getLeafKey(parsed.tabId, parsed.leafId)) : null
     return leaf?.worktreeId ?? this.getPtyRecordForPaneKey(paneKey)?.worktreeId ?? null
-  }
-
-  /** Paired servers' workspace rows the desktop holds; set while relay hosts are attached. */
-  private pairedWorkspaceContexts: PairedWorkspaceContextSource | null = null
-
-  setPairedWorkspaceContextSource(source: PairedWorkspaceContextSource | null): void {
-    this.pairedWorkspaceContexts = source
-  }
-
-  /** The workspace the stored session focuses; null on the start screen, never another tab's. */
-  async resolveActiveWorktreeContext(): Promise<ActiveWorkspaceContext | null> {
-    const session = this.store?.getWorkspaceSession?.()
-    const hostId = session?.activeWorkspaceExecutionHostId ?? undefined
-    const worktreeId = activeSessionWorkspaceId(session)
-    if (!worktreeId) {
-      return null
-    }
-    for (const scope of activeWorkspaceSelectorScopes(hostId)) {
-      try {
-        const resolved = await this.resolveWorkspaceSelector(`id:${worktreeId}`, scope)
-        return {
-          worktreeId: resolved.id,
-          ...(resolved.identity ? { identityKey: resolved.identity.key } : {}),
-          path: resolved.git.path,
-          branch: resolved.git.branch,
-          displayName: resolved.displayName
-        }
-      } catch {
-        // A remote worktree is not in the local catalog; project what the stored row knows.
-      }
-    }
-    return resolveRemoteWorkspaceContext(
-      this.store,
-      this.pairedWorkspaceContexts,
-      worktreeId,
-      hostId
-    )
   }
 
   getExactWorkerProviderSession(

@@ -3,7 +3,7 @@ import type { Translate } from '@/i18n/use-translate'
 import type { ActivityBarItem } from './activity-bar-buttons'
 
 /** The name a drag announcement uses for a tab: its accessible name, which tells colliding
- *  plugin panels apart, rather than its id. */
+ *  tab names apart, rather than its id. */
 export function activityBarDragName(
   items: readonly ActivityBarItem[],
   id: string | number

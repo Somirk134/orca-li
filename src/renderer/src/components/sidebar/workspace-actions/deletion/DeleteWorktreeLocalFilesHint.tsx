@@ -1,4 +1,3 @@
-// @protected-copy
 import type { JSX } from 'react'
 import { AlertTriangle, ChevronRight, File, Folder } from 'lucide-react'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'

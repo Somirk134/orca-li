@@ -23,7 +23,6 @@ import { getRepoExecutionHostId } from '../../../../shared/execution-host/execut
 import { workspaceLifecycleKey } from '../../../runtime/workspaces/lifecycle/workspace-lifecycle-commands'
 import type { WorktreeIpcContext } from '../worktree-ipc-context'
 import { assertWslMoveRepoWritable } from '../../../persistence/moving-wsl-projects/quiescence/wsl-move-scope-guard'
-import { applyWorkspaceCreatePluginHook } from '../../../plugins/hooks/workspace-create-plugin-hook'
 import { withProjectWorktreeCreate } from '../../../workspaces/creation/worktree-create-in-flight'
 import { createWorktreeCreateTimingRecorder } from '../../../workspaces/creation/worktree-create-timing'
 import { createdWorktreeLifecycleIdentity } from '../../../runtime/workspaces/lifecycle/worktree-lifecycle-event'
@@ -43,8 +42,6 @@ export function registerWorktreeCreateHandlers(context: WorktreeIpcContext): voi
         }
         assertWslMoveRepoWritable(store, repo)
         return withProjectWorktreeCreate(repo, async () => {
-          const createArgs = await applyWorkspaceCreatePluginHook(args, repo)
-
           let result: CreateWorktreeResult
           const timing = createWorktreeCreateTimingRecorder()
           const creation = runtime.workspaceLifecycle?.openCreate({
@@ -55,7 +52,7 @@ export function registerWorktreeCreateHandlers(context: WorktreeIpcContext): voi
           try {
             if (isFolderRepo(repo)) {
               // Folder creation registers metadata; its setup prep checks ownership itself.
-              result = await createFolderWorkspace(createArgs, repo, store)
+              result = await createFolderWorkspace(args, repo, store)
             } else {
               // Resolve executionHostId-only SSH ownership before any local Git operation.
               const createRoute = requireWorktreeCreateRoute(repo)
@@ -64,7 +61,7 @@ export function registerWorktreeCreateHandlers(context: WorktreeIpcContext): voi
                 throw new SshHostNotServedError(createRoute.connectionId)
               }
               result = await createLocalWorktree(
-                createArgs,
+                args,
                 repo,
                 store,
                 mainWindow,

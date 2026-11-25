@@ -1,4 +1,3 @@
-// @protected-copy
 import type { ReactNode } from 'react'
 import {
   ArrowDownToLine,

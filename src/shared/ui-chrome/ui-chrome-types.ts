@@ -106,10 +106,7 @@ export const STATIC_RIGHT_SIDEBAR_TABS = [
   'bot-chats'
 ] as const
 export type StaticRightSidebarTab = (typeof STATIC_RIGHT_SIDEBAR_TABS)[number]
-export type RightSidebarTab =
-  | StaticRightSidebarTab
-  // Plugin IDs encode their dynamic panel namespace without opening the static tab union.
-  | `plugin:${string}`
+export type RightSidebarTab = StaticRightSidebarTab
 export type ActiveRightSidebarTab = Exclude<RightSidebarTab, 'search'>
 export type RightSidebarExplorerView = 'files' | 'search'
 export type ActivityBarPosition = 'top' | 'side'

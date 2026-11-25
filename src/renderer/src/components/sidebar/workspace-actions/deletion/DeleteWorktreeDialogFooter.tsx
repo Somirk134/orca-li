@@ -1,4 +1,3 @@
-// @protected-copy: delete-workspace confirmation buttons.
 import { useId, useState, type JSX, type ReactNode } from 'react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'

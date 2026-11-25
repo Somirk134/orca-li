@@ -101,7 +101,7 @@ export function useWorktreeJumpPaletteSelectionLifecycle({
           ? document.activeElement
           : null
       skipRestoreFocusRef.current = false
-      // Why: an opener may seed the search, e.g. a plugin's Try it shows its commands.
+      // Why: an opener may seed the search, e.g. a shortcut seeds its query.
       const seededQuery = appState.modalData.query
       const initialQuery = typeof seededQuery === 'string' ? seededQuery : ''
       latestQueryRef.current = initialQuery

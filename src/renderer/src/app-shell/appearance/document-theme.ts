@@ -1,15 +1,15 @@
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
 import {
-  PLUGIN_APP_THEME_TOKENS,
-  type PluginThemeRegistration
-} from '../../../../shared/plugins/artifacts/plugin-theme-artifact'
+  APP_THEME_TOKENS,
+  type AppThemeRegistration
+} from '../../../../shared/settings/app-theme-tokens'
 import {
   browserColorProbe,
   HOST_PILL_OUTLINE_MIX_TOKEN,
   hostPillOutlineMix,
-  safePluginThemeTokens,
+  safeAppThemeTokens,
   type ColorProbe
-} from './plugin-theme-tokens'
+} from './app-theme-tokens'
 import { CHAT_SELECTION_MIX_TOKEN, chatSelectionMix } from './chat-selection-mix'
 import { noticeSurfaceTokens } from './notice-surface-tokens'
 import { tabContrastTokens } from './tab-contrast-mix'
@@ -111,38 +111,37 @@ export function applyDocumentTheme(
   pendingTransitionDisableFrames.push(firstFrame)
 }
 
-type PluginThemeRoot = {
+type AppThemeRoot = {
   style: Pick<CSSStyleDeclaration, 'setProperty' | 'removeProperty'>
 }
 
-export type CachedPluginAppTheme = {
+export type CachedAppTheme = {
   id: string
   revision: string
   base: 'light' | 'dark'
   tokens: Record<string, string>
 }
 
-/** What an app theme paint needs: a plugin theme, or one Orca synthesizes (Match Terminal). */
-export type AppThemePaint = Pick<PluginThemeRegistration, 'base' | 'tokens'> & {
+/** Tokens synthesized from the selected terminal palette. */
+export type AppThemePaint = Pick<AppThemeRegistration, 'base' | 'tokens'> & {
   id: string
   revision: string
 }
 
-type PluginThemePaintOptions = {
-  root?: PluginThemeRoot
+type AppThemePaintOptions = {
+  root?: AppThemeRoot
   probe?: ColorProbe
   /** Built-in token values for the current light/dark mode; read from the document by default. */
   builtIns?: () => Record<string, string>
 }
 
-const PUBLIC_TOKENS = new Set<string>(PLUGIN_APP_THEME_TOKENS)
-const appliedPluginTokens = new WeakMap<object, readonly string[]>()
-// Why: plugin themes load after discovery and Match Terminal after settings; repainting from
-// this cache before first paint avoids flashing the built-in theme on every launch.
-const PLUGIN_THEME_CACHE_KEY = 'orca.pluginAppTheme.lastApplied'
+const PUBLIC_TOKENS = new Set<string>(APP_THEME_TOKENS)
+const appliedAppTokens = new WeakMap<object, readonly string[]>()
+// Paint the saved terminal palette before hydration to avoid a startup flash.
+const APP_THEME_CACHE_KEY = 'orca.appTheme.lastApplied'
 
-function setPluginTokens(root: PluginThemeRoot, tokens: Record<string, string>): void {
-  for (const token of appliedPluginTokens.get(root) ?? []) {
+function setAppTokens(root: AppThemeRoot, tokens: Record<string, string>): void {
+  for (const token of appliedAppTokens.get(root) ?? []) {
     if (!tokens[token]) {
       root.style.removeProperty(token)
     }
@@ -150,14 +149,14 @@ function setPluginTokens(root: PluginThemeRoot, tokens: Record<string, string>):
   for (const [token, value] of Object.entries(tokens)) {
     root.style.setProperty(token, value)
   }
-  appliedPluginTokens.set(root, Object.keys(tokens))
+  appliedAppTokens.set(root, Object.keys(tokens))
 }
 
 function documentBuiltIns(): Record<string, string> {
   const style = getComputedStyle(document.documentElement)
   const read = (token: string): string => style.getPropertyValue(token).trim()
   return {
-    ...Object.fromEntries(PLUGIN_APP_THEME_TOKENS.map((token) => [token, read(token)])),
+    ...Object.fromEntries(APP_THEME_TOKENS.map((token) => [token, read(token)])),
     // Why: chat paints an omitted link color as --callout-note, so the bubble check needs it.
     '--text-link': read('--text-link') || read('--callout-note')
   }
@@ -175,17 +174,17 @@ function withFloatingSurfaces(tokens: Record<string, string>): Record<string, st
 }
 
 /** Paints tokens that stay readable over this mode's built-ins; returns what was painted. */
-function paintPluginTokens(
-  { tokens, base }: Pick<CachedPluginAppTheme, 'tokens' | 'base'>,
-  options: PluginThemePaintOptions
+function paintAppTokens(
+  { tokens, base }: Pick<CachedAppTheme, 'tokens' | 'base'>,
+  options: AppThemePaintOptions
 ): Record<string, string> {
   const root = options.root ?? document.documentElement
   // Why clear first: built-ins must be read without the previous theme's overrides.
-  setPluginTokens(root, {})
+  setAppTokens(root, {})
   const builtIns = (options.builtIns ?? documentBuiltIns)()
   const probe = options.probe ?? browserColorProbe
-  const safe = safePluginThemeTokens(tokens, base, builtIns, probe)
-  setPluginTokens(root, {
+  const safe = safeAppThemeTokens(tokens, base, builtIns, probe)
+  setAppTokens(root, {
     ...withFloatingSurfaces(safe),
     [HOST_PILL_OUTLINE_MIX_TOKEN]: `${hostPillOutlineMix(safe, base, builtIns, probe)}%`,
     [CHAT_SELECTION_MIX_TOKEN]: `${chatSelectionMix(safe, base, builtIns, probe)}%`,
@@ -196,12 +195,12 @@ function paintPluginTokens(
   return safe
 }
 
-function writeCache(storage: Storage | null, cached: CachedPluginAppTheme | null): void {
+function writeCache(storage: Storage | null, cached: CachedAppTheme | null): void {
   try {
     if (cached) {
-      storage?.setItem(PLUGIN_THEME_CACHE_KEY, JSON.stringify(cached))
+      storage?.setItem(APP_THEME_CACHE_KEY, JSON.stringify(cached))
     } else {
-      storage?.removeItem(PLUGIN_THEME_CACHE_KEY)
+      storage?.removeItem(APP_THEME_CACHE_KEY)
     }
   } catch {
     // Storage can be full or unavailable; the cache only shortens startup flashes.
@@ -210,27 +209,27 @@ function writeCache(storage: Storage | null, cached: CachedPluginAppTheme | null
 
 /** Overlays an app theme's safe tokens and returns them; tokens it no longer sets fall back to
  *  main.css. Call after the document's light/dark mode matches the theme's base. */
-export function applyPluginAppTheme(
+export function applyAppTheme(
   theme: AppThemePaint | null,
-  options: PluginThemePaintOptions & { storage?: Storage | null } = {}
+  options: AppThemePaintOptions & { storage?: Storage | null } = {}
 ): Record<string, string> {
   const storage = options.storage === undefined ? globalThis.localStorage : options.storage
   if (!theme) {
-    setPluginTokens(options.root ?? document.documentElement, {})
+    setAppTokens(options.root ?? document.documentElement, {})
     writeCache(storage, null)
     return {}
   }
-  const tokens = paintPluginTokens(theme, options)
+  const tokens = paintAppTokens(theme, options)
   writeCache(storage, { id: theme.id, revision: theme.revision, base: theme.base, tokens })
   return tokens
 }
 
-/** The last applied plugin theme, for painting before settings and plugins load. */
-export function readCachedPluginAppTheme(
+/** The last applied terminal appearance for startup painting. */
+export function readCachedAppTheme(
   storage: Storage | null = globalThis.localStorage ?? null
-): CachedPluginAppTheme | null {
+): CachedAppTheme | null {
   try {
-    const cached: unknown = JSON.parse(storage?.getItem(PLUGIN_THEME_CACHE_KEY) ?? 'null')
+    const cached: unknown = JSON.parse(storage?.getItem(APP_THEME_CACHE_KEY) ?? 'null')
     if (
       typeof cached !== 'object' ||
       cached === null ||
@@ -259,9 +258,9 @@ export function readCachedPluginAppTheme(
 }
 
 /** Repaints a cached theme at startup, re-checked against this mode's built-ins. */
-export function applyCachedPluginAppTheme(
-  cached: CachedPluginAppTheme,
-  options: PluginThemePaintOptions = {}
+export function applyCachedAppTheme(
+  cached: CachedAppTheme,
+  options: AppThemePaintOptions = {}
 ): void {
-  paintPluginTokens(cached, options)
+  paintAppTokens(cached, options)
 }

@@ -11,7 +11,6 @@ import {
 
 import { computerUseErrorRecoveryData } from '../../../../shared/computer/computer-use-error-recovery'
 import { errorResponse, mapRuntimeError } from './rpc-response'
-import { PluginHookDeniedError } from '../../../plugins/hooks/plugin-hook-dispatch'
 
 export function invalidArgumentResponse(
   request: RpcRequest,
@@ -44,10 +43,6 @@ export function mapDispatcherError(
   }
   if (error instanceof InvalidArgumentError) {
     return invalidArgumentResponse(request, meta, error.message)
-  }
-  if (error instanceof PluginHookDeniedError) {
-    // Final, not transient: a retry sends the same refused action.
-    return errorResponse(request.id, meta, error.code, error.message, error.data)
   }
   if (request.method.startsWith('browser.')) {
     return mapBrowserError(request.id, meta, error)

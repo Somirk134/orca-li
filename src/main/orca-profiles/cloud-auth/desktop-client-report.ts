@@ -4,8 +4,6 @@ import { getVersionChannel } from '../../../shared/updater/release-channel'
 import type { UpdateStatus } from '../../../shared/updater/update-status-types'
 import type { OrcaCloudCapabilities } from '../../../shared/orca-profiles/orca-cloud-capabilities'
 import { getDesktopReportingOrgIds } from '../../../shared/orca-profiles/orca-cloud-team-policy'
-import type { OrcaCloudSessionIdentity } from '../cloud-session/profile-cloud-session-store'
-import { getRequiredPluginFailureHeader } from '../../plugins/catalog/required-plugin-failures'
 
 let readUpdateStatus: (() => UpdateStatus) | undefined
 
@@ -47,8 +45,7 @@ function updateReportFields(status: UpdateStatus | undefined): string[] {
 }
 
 export function collectAuthorizedDesktopReport(
-  capabilities: OrcaCloudCapabilities,
-  identity: OrcaCloudSessionIdentity | undefined
+  capabilities: OrcaCloudCapabilities
 ): Record<string, string> | undefined {
   if (!getDesktopReportingOrgIds(capabilities).length || !hasAppEnvironment()) {
     return undefined
@@ -64,10 +61,8 @@ export function collectAuthorizedDesktopReport(
   if (label) {
     fields.push(`label=${encodeURIComponent(label)}`)
   }
-  const failures = getRequiredPluginFailureHeader(identity)
   return {
     'x-orca-client': fields.join('; '),
-    'x-orca-app-version': version,
-    ...(failures !== undefined ? { 'x-orca-required-plugin-failures': failures } : {})
+    'x-orca-app-version': version
   }
 }

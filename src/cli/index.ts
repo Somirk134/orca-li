@@ -19,7 +19,6 @@ import { fetchSshTargetSummaries, listSshTargets } from './hosts/host-selector-a
 import { describeRemoteServerSelection } from './hosts/remote-server-selection'
 import { reportCliError } from './output/cli-error'
 import { RuntimeClientError } from './runtime/connection/types'
-import { cliErrorExitCode } from './output/cli-exit-code'
 import { printHelp } from './discovery/help'
 import type { RuntimeClient } from './runtime/client'
 import { COMMAND_SPECS } from './specs'
@@ -223,7 +222,7 @@ export async function main(
       remoteServer: describeRemoteServerSelection(parsed.flags),
       conciseOrchestration: parsed.commandPath[0] === 'orchestration' && !parsed.flags.has('full')
     })
-    process.exitCode = cliErrorExitCode(error, parsed.commandPath)
+    process.exitCode = 1
   }
 }
 

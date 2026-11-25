@@ -280,34 +280,6 @@
     "count": 1
   },
   {
-    "filePath": "src/renderer/src/components/languages/LanguagePickerView.tsx",
-    "kind": "jsx-text",
-    "text": "Switch back to",
-    "dynamic": false,
-    "count": 1
-  },
-  {
-    "filePath": "src/renderer/src/components/languages/LanguagePackDiscoverySummary.tsx",
-    "kind": "jsx-expression",
-    "text": "Community translation by",
-    "dynamic": true,
-    "count": 1
-  },
-  {
-    "filePath": "src/renderer/src/components/languages/LanguagePackDiscoverySummary.tsx",
-    "kind": "jsx-expression",
-    "text": "Community translation.",
-    "dynamic": false,
-    "count": 1
-  },
-  {
-    "filePath": "src/renderer/src/components/languages/LanguagePackDiscoverySummary.tsx",
-    "kind": "jsx-text",
-    "text": "Switch back to",
-    "dynamic": false,
-    "count": 1
-  },
-  {
     "filePath": "src/shared/bots/bot-create-offer-view.ts",
     "kind": "object-property:label",
     "text": "watches",

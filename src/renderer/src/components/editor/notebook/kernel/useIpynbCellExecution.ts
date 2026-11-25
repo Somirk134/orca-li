@@ -1,4 +1,3 @@
-// @protected-copy
 import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import { translate } from '@/i18n/i18n'

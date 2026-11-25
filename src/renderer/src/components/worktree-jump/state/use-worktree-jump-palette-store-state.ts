@@ -3,8 +3,6 @@ import { useTranslation } from 'react-i18next'
 import { useShallow } from 'zustand/react/shallow'
 import { useRuntimeStatusByEnvironmentId } from '@/store/slices/runtime-status/views/use-runtime-status-view'
 import { useAppStore } from '@/store/index'
-import { usePluginCommands } from '@/store/plugins/catalog/plugin-contribution-catalog'
-import { usePluginNewFiles } from '@/store/plugins/file-creation/plugin-new-files'
 import { useSettingsNavigationMetadata } from '@/components/settings/navigation/useSettingsNavigationMetadata'
 import { dedupePaletteWorktrees } from '@/lib/workspace/search/palette-repo-resolution'
 import {
@@ -64,8 +62,6 @@ export function useWorktreeJumpPaletteStoreState({
   const projectHostSetups = useAppStore((state) => state.projectHostSetups)
   const detectedWorktreesByRepo = useAppStore((state) => selectDetectedWorktreesByRepo(state))
   const pendingWorktreeCreations = useAppStore((state) => state.pendingWorktreeCreations)
-  const pluginCommands = usePluginCommands()
-  const pluginNewFiles = usePluginNewFiles()
   const paletteStatusInputsActive = visible || lingering
   const { ptyIdsByTabId, terminalLayoutsByTabId, tabsByWorktree } = useAppStore(
     useShallow((state) => selectPaletteStatusInputs(state, paletteStatusInputsActive))
@@ -161,8 +157,6 @@ export function useWorktreeJumpPaletteStoreState({
     projectHostSetups,
     detectedWorktreesByRepo,
     pendingWorktreeCreations,
-    pluginCommands,
-    pluginNewFiles,
     paletteStatusInputsActive,
     ptyIdsByTabId,
     terminalLayoutsByTabId,

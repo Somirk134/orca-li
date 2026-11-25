@@ -16,7 +16,7 @@ import {
 } from '../../../../../shared/editor/markdown/markdown-default-view-mode'
 
 type MarkdownDefaultViewContextMenuProps = {
-  /** Switches the right-clicked tab through the normal toggle path (leaves Changes/plugin editors). */
+  /** Switches the right-clicked tab through the normal toggle path, leaving Changes. */
   onSelectView: (mode: MarkdownDefaultViewMode) => void
   children: React.ReactNode
 }

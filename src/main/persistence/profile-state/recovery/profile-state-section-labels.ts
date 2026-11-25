@@ -1,4 +1,3 @@
-// @protected-copy — Labels appear in native profile-recovery dialogs.
 export type ProfileStateSectionLabelTranslate = (key: string, englishFallback: string) => string
 
 const englishLabel: ProfileStateSectionLabelTranslate = (_key, englishFallback) => englishFallback

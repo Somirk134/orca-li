@@ -1,5 +1,5 @@
 import { posix, win32 } from 'node:path'
-import { PLUGIN_SAVE_AS_BLOCKED_EXTENSIONS } from '../../../shared/plugins/frames/plugin-save-as-extensions'
+import { EXECUTABLE_FILE_EXTENSIONS } from './executable-file-extensions'
 
 /** What a link click may do with a local file: hand it to the OS, show it as text in Orca, or reveal it. */
 export type LinkedFileAction = 'open' | 'view-as-text' | 'reveal'
@@ -78,7 +78,7 @@ function isLaunchableExtension(
   if (!extension) {
     return false
   }
-  if (PLUGIN_SAVE_AS_BLOCKED_EXTENSIONS.has(extension) || SCRIPT_SOURCE_EXTENSIONS.has(extension)) {
+  if (EXECUTABLE_FILE_EXTENSIONS.has(extension) || SCRIPT_SOURCE_EXTENSIONS.has(extension)) {
     return true
   }
   return (

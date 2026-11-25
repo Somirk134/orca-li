@@ -28,12 +28,6 @@ export type TerminalColorOverrides = {
   bold?: string
 }
 
-/** A selected plugin terminal theme's palette, saved so every host resolves it. */
-export type TerminalPluginPalette = {
-  id: `plugin:${string}`
-  colors: TerminalColorOverrides
-}
-
 /** Terminal theme slot (the Dark/Light picker) an override bag tweaks; light mode paints the dark slot unless it has its own theme. */
 export type TerminalThemeSlot = 'dark' | 'light'
 

@@ -8,7 +8,7 @@ export const CREATE_ROW_TERMINAL_ID = 'terminal'
 /** One icon in the + menu's create row. */
 export type TabBarCreateRowItem = NewTabMenuArrangeable & {
   label: string
-  /** Secondary text in the customizer, e.g. the plugin that contributes the item. */
+  /** Secondary text in the customizer, such as its source. */
   detail?: string
   icon: React.ReactNode
   /** The shortcut that runs this item outside the menu, editable from the customizer. */

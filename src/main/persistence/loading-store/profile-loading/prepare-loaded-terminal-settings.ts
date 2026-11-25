@@ -1,3 +1,4 @@
+import { retireAppPluginSettings } from '../../../../shared/settings/retired-app-plugin-settings'
 import { migrateActionPermissionArgs } from '../../../../shared/source-control/ai/recipes/source-control-action-permission-lift'
 import { homedir } from 'node:os'
 import type { PersistedState } from '../../../../shared/orca-profiles/persisted-state-types'
@@ -142,7 +143,9 @@ export function prepareLoadedTerminalSettings(
   if (parsed.settings?.terminalAllowOsc52ClipboardDefaultedOnForAllUsers !== true) {
     markNeedsSave()
   }
-  const migratedTerminalColorOverrides = splitLegacyTerminalColorOverrides(parsed.settings)
+  const migratedTerminalColorOverrides = splitLegacyTerminalColorOverrides(
+    retireAppPluginSettings(parsed.settings)
+  )
   if (parsed.settings?.terminalColorOverridesSplit !== true) {
     markNeedsSave()
   }

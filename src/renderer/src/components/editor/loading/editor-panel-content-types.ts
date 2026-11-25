@@ -52,7 +52,7 @@ export type FileContent = {
   loadErrorCode?: string
   /** Superseded by an external change; still rendered until the lazy reload lands. */
   isStale?: boolean
-  /** How the loader reached the file, so a binary custom editor can page its bytes from the same host. */
+  /** How the loader reached the file, so document viewers can page bytes from the same host. */
   byteSource?: RuntimeFileReadArgs
 }
 

@@ -2,9 +2,6 @@ import React from 'react'
 import { FilePlus, FileText, Globe, TerminalSquare } from 'lucide-react'
 import { useTranslate } from '@/i18n/use-translate'
 import { ShellIcon } from '../../terminal/shells/ShellIcon'
-import { useAppStore } from '@/store/index'
-import { usePluginNewFiles } from '@/store/plugins/file-creation/plugin-new-files'
-import { PluginContributionIcon } from '../../plugins/PluginContributionIcon'
 import type { WindowsShellMenuEntry } from './tab-bar-windows-shell-options'
 import type { resolveWindowsPowerShellImplementationSetting } from '../model/use-tab-bar-runtime-model'
 import type { TabBarProps } from '../tab-bar-props'
@@ -16,7 +13,6 @@ import { CREATE_ROW_TERMINAL_ID, type TabBarCreateRowItem } from './tab-bar-crea
 const ICON_CLASS = 'size-4'
 
 export function TabBarStaticCreateMenu({
-  groupId,
   terminalOnly,
   managedBrowserCreationEnabled,
   props,
@@ -26,7 +22,6 @@ export function TabBarStaticCreateMenu({
   queueNewActiveTerminalFocusAfterNewTabMenuClose
 }: {
   props: TabBarProps
-  groupId: string
   terminalOnly: boolean
   managedBrowserCreationEnabled: boolean
   windowsShellEntries: WindowsShellMenuEntry[] | undefined
@@ -45,7 +40,6 @@ export function TabBarStaticCreateMenu({
     onNewFileTab,
     onOpenFileTab
   } = props
-  const pluginNewFiles = usePluginNewFiles()
 
   const terminalItems: TabBarCreateRowItem[] =
     windowsShellEntries && onNewTerminalWithShell
@@ -102,23 +96,7 @@ export function TabBarStaticCreateMenu({
             icon: <FilePlus className={ICON_CLASS} />,
             actionId: 'tab.newMarkdown',
             run: onNewFileTab
-          },
-          // Plugin file types create files the same way, so they travel with New Markdown.
-          ...pluginNewFiles.map((newFile): TabBarCreateRowItem => ({
-            id: `plugin-file:${newFile.key}`,
-            label: newFile.title,
-            detail: newFile.pluginName,
-            icon: (
-              <PluginContributionIcon
-                url={newFile.iconUrl}
-                fallback={FilePlus}
-                className={ICON_CLASS}
-              />
-            ),
-            run: () => {
-              void useAppStore.getState().openNewPluginFileInActiveWorkspace(newFile, groupId)
-            }
-          }))
+          }
         ]
       : []
   const openMarkdownItems: TabBarCreateRowItem[] =

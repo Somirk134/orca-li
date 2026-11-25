@@ -41,7 +41,6 @@ const SETTINGS_NAV_TARGETS = [
   'stats',
   'ssh',
   'experimental',
-  'plugins',
   'agents',
   'orchestration',
   'artifacts',

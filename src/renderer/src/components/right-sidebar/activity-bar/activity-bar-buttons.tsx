@@ -24,7 +24,6 @@ import { activityItemAriaLabel, activityItemTooltip } from './activity-bar-item-
 
 export type ActivityBarItem = {
   id: ActiveRightSidebarTab
-  pluginKey?: string
   icon: React.ComponentType<{ size?: number; className?: string }>
   title: string
   accessibleTitle?: string
@@ -41,7 +40,7 @@ export type ActivityBarItem = {
   botPageOnly?: boolean
   /** When true, also shown on a bot's page, which hides every other panel. */
   onBotPage?: boolean
-  /** Host-owned health indicator; plugin content cannot style this chrome. */
+  /** Health indicator for the activity tab. */
   statusIndicator?: CheckStatus
   /** Something new inside, such as a bot's new Up next suggestions; shown while the tab isn't open. */
   count?: number
@@ -185,7 +184,6 @@ export function TopActivityOverflowMenu({
                   onKeyDown={openKeyboardContextMenu}
                   data-activity-item-id={item.id}
                   data-workspace-board-dismiss=""
-                  data-activity-plugin-key={item.pluginKey}
                   className={cn(active && 'bg-accent text-accent-foreground')}
                   aria-current={active ? 'page' : undefined}
                   aria-label={activityItemAriaLabel(item, item.statusIndicator, t)}
@@ -204,7 +202,6 @@ export function TopActivityOverflowMenu({
               <ActivityBarPositionMenu
                 currentPosition={activityBarPosition}
                 onChangePosition={onChangeActivityBarPosition}
-                pluginKey={item.pluginKey}
                 itemId={item.id}
                 items={arrangementItems}
                 isBotPage={isBotPage}
@@ -291,7 +288,6 @@ export function ActivityBarButton({
       onClick={(event) => onClick(event.detail === 0)}
       {...keepPaneFocusPressProps}
       data-workspace-board-dismiss=""
-      data-activity-plugin-key={item.pluginKey}
       aria-label={activityItemAriaLabel(item, effectiveStatus, t)}
       aria-current={active ? 'page' : undefined}
       data-activity-item-id={item.id}

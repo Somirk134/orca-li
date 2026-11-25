@@ -1,9 +1,8 @@
+import { keybindingMatchesAction } from '../../../../../shared/keybindings/matching'
 import {
   resolveWindowShortcutAction,
   type WindowShortcutInput
 } from '../../../../../shared/keybindings/window-shortcut-policy'
-import { keybindingMatchesAction } from '../../../../../shared/keybindings/matching'
-import { hasModifier } from '../../../../../shared/keybindings/parser'
 import type { KeybindingOverrides } from '../../../../../shared/keybindings/types'
 import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../../../shared/workspace/identity/floating-workspace-id'
 import type { BrowserPageZoomDirection } from '../../../../../shared/browser/site-settings/browser-page-zoom'
@@ -11,7 +10,6 @@ import type { BrowserFindTarget } from '../../../../../shared/browser/guest-life
 import type { BrowserPageTabShortcut } from '../../../../../shared/browser/guest-lifecycle/browser-page-command-target'
 import type { ResolveRenderer } from '../../browser-guest-renderer-target'
 import { matchesGuestTabShortcut } from './browser-guest-tab-shortcut'
-import { textInputOwnsComposition } from '../../../../../shared/keybindings/text-input-shortcut-policy'
 export type GuestShortcutInput = WindowShortcutInput & {
   isAutoRepeat?: boolean
   isComposing?: boolean
@@ -27,8 +25,7 @@ export type GuestShortcutForwardContext = {
   resolveWorktreeId?: (browserTabId: string) => string | null
   resolveWorkspaceId?: (browserTabId: string) => string | null
   forwardBrowserPageZoom: (event: Electron.Event, direction: BrowserPageZoomDirection) => void
-  /** False for plugin frames: no address bar, history, find or page zoom, so zoom and the
-   *  sidebar chords go to Orca, and Close closes the active tab rather than a browser source. */
+  /** False for document previews, whose navigation and zoom stay with the document. */
   browserPage?: boolean
 }
 
@@ -41,7 +38,6 @@ export function forwardGuestShortcutInput(
   const {
     browserTabId,
     resolveRenderer,
-    isLocalRenderer,
     getKeybindings,
     resolveWorktreeId,
     resolveWorkspaceId,
@@ -50,26 +46,9 @@ export function forwardGuestShortcutInput(
 
   const page = ctx.browserPage !== false
   const keybindings = getKeybindings?.()
-  // Why: Ctrl+Alt can be AltGr on Windows/Linux; leave those chords with the page.
-  const mayBeAltGraph =
-    process.platform !== 'darwin' && hasModifier(input, 'control') && hasModifier(input, 'alt')
-  // Why: non-primary guest chords stay on the page; primary app chords retain guest precedence.
-  const primaryModifier = process.platform === 'darwin' ? 'meta' : 'control'
-  const primaryDoubleTap = process.platform === 'darwin' ? 'Cmd' : 'Ctrl'
-  const matchesPlugins =
-    !mayBeAltGraph &&
-    (hasModifier(input, primaryModifier) || input.doubleTapModifier === primaryDoubleTap) &&
-    !textInputOwnsComposition(input) &&
-    keybindingMatchesAction('view.plugins', input, process.platform, keybindings, {
-      context: 'app'
-    }) &&
-    (() => {
-      const renderer = resolveRenderer(browserTabId)
-      return renderer !== null && isLocalRenderer?.(renderer) === true
-    })()
   if (action?.type === 'zoom') {
     if (!page) {
-      // Why: a plugin frame has no page zoom; Orca zooms what it would with focus outside a pane.
+      // Document previews use the host zoom instead of browser-page zoom.
       event.preventDefault()
       resolveRenderer(browserTabId)?.send('terminal:zoom', action.direction)
       return true
@@ -79,7 +58,6 @@ export function forwardGuestShortcutInput(
   }
   if (input.isAutoRepeat) {
     if (
-      matchesPlugins ||
       // Why: Orca claims a held tab chord on every repeat but acts once, so repeats never reach the page.
       matchesGuestTabShortcut(input, process.platform, keybindings)
     ) {
@@ -215,7 +193,7 @@ export function forwardGuestShortcutInput(
     } else {
       renderer.send('ui:jumpToTabIndex', action.index)
     }
-  } else if (matchesPlugins || matchesGuestTabShortcut(input, process.platform, keybindings)) {
+  } else if (matchesGuestTabShortcut(input, process.platform, keybindings)) {
     // Why: replay into the renderer's own tab-shortcut handler so a page answers tab chords exactly as the rest of Orca does.
     const { key, code, alt, meta, control, shift, doubleTapModifier } = input
     const shortcut: BrowserPageTabShortcut = {

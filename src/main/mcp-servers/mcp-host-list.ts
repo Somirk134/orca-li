@@ -29,7 +29,6 @@ import type { BotToolEntry } from '../bots/bot-tool-entry-extras'
 import { classifyAddedBotTool } from '../bots/tool-oauth/bot-tool-owned-sign-in'
 import { getProfileUserDataPath } from '../orca-profiles/profile-storage-paths'
 import { McpServersError } from './mcp-servers-error'
-import { assertNotFromPlugin, pluginViewOf } from './mcp-plugin-server-mark'
 
 /** `<userData>/mcp-servers`; the list is `.orca/bot-tools.json` inside, as in a bot's home. */
 export const mcpHostListFolder = (): string => join(getProfileUserDataPath(), 'mcp-servers')
@@ -75,8 +74,7 @@ function viewOf(entry: HostEntry, folder: string): McpServer {
     detail: tool.detail,
     transport: 'url' in entry.server ? 'http' : 'command',
     remote: tool.remote,
-    ...(signIn ? { signIn } : {}),
-    ...pluginViewOf(entry.extras)
+    ...(signIn ? { signIn } : {})
   }
 }
 
@@ -212,7 +210,6 @@ export async function updateMcpServer(
   // Resolved against this read; the version check inside the write proves it still holds, so the
   // rename (which keeps a header server's credential id) and any new sign-in fit the stored entry.
   const before = await entryById(folder, id)
-  assertNotFromPlugin(before.extras)
   const resolved = resolveBotToolInput(input, withSavedBotToolHeaders(folder, before.server))
   // A new address with no saved values is sorted as add sorts one: it may need Orca's sign-in.
   const newAddress =
@@ -230,7 +227,6 @@ export async function updateMcpServer(
       if (!previous) {
         throw gone()
       }
-      assertNotFromPlugin(previous.extras)
       if (serverVersion(folder, previous.server) !== version) {
         throw new McpServersError(
           'mcp_server_stale',
@@ -250,15 +246,13 @@ export async function updateMcpServer(
   return storedView(folder, id)
 }
 
-/** Removing a server Orca signs in to revokes that sign-in with it (bot-tools-file's write). A
- *  plugin's server goes only with the plugin, or the next sync would bring it back. */
+/** Removing a server revokes its saved sign-in in the same file transaction. */
 export async function removeMcpServer(id: string, folder = mcpHostListFolder()): Promise<void> {
   await changeHostEntries(folder, (entries) => {
     const entry = entries.find((candidate) => candidate.id === id)
     if (!entry) {
       throw gone()
     }
-    assertNotFromPlugin(entry.extras)
     return entries.filter((candidate) => candidate !== entry)
   })
 }

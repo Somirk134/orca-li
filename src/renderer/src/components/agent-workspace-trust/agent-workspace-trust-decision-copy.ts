@@ -1,4 +1,3 @@
-// @protected-copy: per-repository agent folder trust copy.
 import { translate } from '@/i18n/i18n'
 
 export const agentWorkspaceTrustDecisionCopy = {

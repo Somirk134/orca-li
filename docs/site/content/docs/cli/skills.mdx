@@ -8,7 +8,6 @@ keywords:
   - orchestration skill
   - Orca Computer Use skill
   - orca-linear skill
-  - orca-plugin-authoring skill
 ---
 
 Orca ships **skills** that agents install into their skill directories. Public install packages are **hybrid discovery stubs**: short `SKILL.md` files that tell the agent _when_ to engage Orca and how to load the full guide from the running CLI. Command flags live in the binary so they cannot drift from the app version.
@@ -17,13 +16,12 @@ Orca ships **skills** that agents install into their skill directories. Public i
 
 Use `npx skills add` with the public Orca repo and the skill name. Default agent setup usually installs `orca-cli`, `orca-computer-use`, and `orchestration`.
 
-| Skill                                             | Install                                                                                  | Use it for                                                    |
-| ------------------------------------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| [`orca-cli`](#orca-cli)                           | `npx skills add https://github.com/stablyai/orca --skill orca-cli --global`              | Worktrees, terminals, files, automations, embedded browser.   |
-| [`orchestration`](#orchestration)                 | `npx skills add https://github.com/stablyai/orca --skill orchestration --global`         | Multi-agent Runs, tasks, supervised workers, messages, gates. |
-| [`orca-computer-use`](#orca-computer-use)         | `npx skills add https://github.com/stablyai/orca --skill orca-computer-use --global`     | Desktop apps via accessibility trees and safe UI actions.     |
-| [`orca-linear`](#orca-linear)                     | `npx skills add https://github.com/stablyai/orca --skill orca-linear --global`           | Linear ticket read/write through `orca linear`.               |
-| [`orca-plugin-authoring`](#orca-plugin-authoring) | `npx skills add https://github.com/stablyai/orca --skill orca-plugin-authoring --global` | Build, debug and publish Orca plugins.                        |
+| Skill                                     | Install                                                                              | Use it for                                                    |
+| ----------------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------- |
+| [`orca-cli`](#orca-cli)                   | `npx skills add https://github.com/stablyai/orca --skill orca-cli --global`          | Worktrees, terminals, files, automations, embedded browser.   |
+| [`orchestration`](#orchestration)         | `npx skills add https://github.com/stablyai/orca --skill orchestration --global`     | Multi-agent Runs, tasks, supervised workers, messages, gates. |
+| [`orca-computer-use`](#orca-computer-use) | `npx skills add https://github.com/stablyai/orca --skill orca-computer-use --global` | Desktop apps via accessibility trees and safe UI actions.     |
+| [`orca-linear`](#orca-linear)             | `npx skills add https://github.com/stablyai/orca --skill orca-linear --global`       | Linear ticket read/write through `orca linear`.               |
 
 ## Hybrid stubs vs the live guide
 
@@ -80,7 +78,7 @@ orca skills update --all --force                         # also replace copies l
 
 When an in-app install asks for a workspace target, search the picker by workspace name or by kind (**worktree** / **folder**). The agent picker separates directories Orca always includes from additional agent directories you can select, so you can review the exact installation targets before continuing.
 
-To remove a scanned skill, open its actions menu and choose **Delete…**. For several skills, open the page's **More actions** menu, choose **Delete skills…**, and select the eligible results. Orca explains why a copy cannot be deleted—for example because it is bundled, plugin-managed, read-only, or outside a removable skill folder—before you confirm. This is separate from **Manage installs**, which manages copies installed from shared links.
+To remove a scanned skill, open its actions menu and choose **Delete…**. For several skills, open the page's **More actions** menu, choose **Delete skills…**, and select the eligible results. Orca explains why a copy cannot be deleted—for example because it is bundled, read-only, or outside a removable skill folder—before you confirm. This is separate from **Manage installs**, which manages copies installed from shared links.
 
 ## Share private skills between hosts
 
@@ -130,14 +128,6 @@ npx skills add https://github.com/stablyai/orca --skill orca-linear --global
 ```
 
 Agents should load `orca skills get orca-linear` before mutating tickets. Covers `issue --full`, `save-issue`, `list-issues`, relations, completion attach+comment flow, and untrusted-ticket rules. Existing `linear-tickets` installs still resolve. See [CLI reference → Linear](/docs/cli/reference#linear).
-
-## orca-plugin-authoring
-
-```bash
-npx skills add https://github.com/stablyai/orca --skill orca-plugin-authoring --global
-```
-
-Use when an agent should make, debug, test or publish an Orca plugin: themes, syntaxes, custom editors, TSX components panels and worker commands. Load it with `orca skills get orca-plugin-authoring`; its references (components, host API, events, manifest fields, CLI) are generated from the running Orca.
 
 ## Discovery sources
 
