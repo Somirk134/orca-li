@@ -5,7 +5,6 @@ import type { GlobalSettingsBase } from './global-settings-base'
 import type { ExecutionHostId } from '../execution-host/execution-host'
 import type { OrcaWorkspaceLayout } from '../worktree/paths/orca-workspace-layout'
 import type { GitHubProjectSettings } from '../github/projects/project-types'
-import type { VoiceSettings } from '../speech/speech-types'
 import type { AiVaultSearchSettings } from '../ai-vault/search/ai-vault-search-settings'
 import type { GitLabProjectSettings } from '../gitlab/gitlab-types'
 import type { TaskProvider } from '../work-items/task-providers'
@@ -498,10 +497,6 @@ export type GlobalSettings = GlobalSettingsBase & {
   gitlabProjects?: GitLabProjectSettings
   /** Anonymous telemetry consent, identity, frozen experiments, and daily usage limits; optional before migration. */
   telemetry?: TelemetrySettings
-  /** Voice/dictation settings; persistence merge hydrates getDefaultSettings() values for older profiles. */
-  voice?: VoiceSettings
-  /** One-shot migration flag for the Auto dictation-mode default; after migration an explicit Toggle sticks. */
-  voiceDictationModeDefaultedToAuto?: boolean
   /** Transcript full-text search consent + retention. Absent means off; nothing indexes until the user opts in. */
   aiVaultSearch?: AiVaultSearchSettings
 }

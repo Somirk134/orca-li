@@ -40,7 +40,6 @@ export type MobileQueuedMessageInlineEditor = {
   text: string
   saving: boolean
   canSave: boolean
-  insertDictation?: (insert: (draft: string) => string) => boolean
   change: (text: string) => void
   save: () => Promise<boolean>
   removeImage: (id: string) => void
@@ -205,23 +204,6 @@ export function mobileDraftImageOfBlock(
   block: QueuedMessageImageBlock
 ): MobileNativeChatDraftInputs['images'][number] {
   return { id, path: block.path ?? block.url ?? '', previewUri: block.url ?? block.path ?? '' }
-}
-
-// A handed-back edit takes the dictation in the composer it went back to.
-export function insertMobileQueuedEditDictation(
-  edit: MobileQueuedEditDraft,
-  destination: MobileNativeChatDraftDestination,
-  insert: (draft: string) => string
-): boolean {
-  if (!destination.active) {
-    return false
-  }
-  if (destination.scope !== edit.scopeKey) {
-    setMobileNativeChatDraftText(destination, insert)
-  } else {
-    edit.text = insert(edit.text)
-  }
-  return true
 }
 
 export type MobileStructuredQueuedEditArgs = {

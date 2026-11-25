@@ -44,10 +44,6 @@ import { MobileNativeChatSendErrorBanner } from '../session/native-chat/status/M
 import { useMobileBotGroupDraft } from './use-mobile-bot-group-draft'
 import { MobileNativeChatInputLockStatus } from '../session/native-chat/composer/field/MobileNativeChatInputLockStatus'
 import type { MobileNativeChatHostOutage } from '../session/native-chat/status/mobile-native-chat-host-outage'
-import {
-  MobileBotGroupDictationScope,
-  useMobileBotGroupDictation
-} from './use-mobile-bot-group-dictation'
 
 /** The group's picture before its name, a chat avatar's 24pt slot. */
 const NAV_FACES = 24
@@ -64,7 +60,7 @@ export function MobileBotGroupRoom({
 }: {
   client: RpcClient
   groupId: string
-  /** The thread a dictation's pill reopens. */
+  /** The thread to open when entering this group. */
   initialThreadId?: string
   hostId: string
   visible?: boolean
@@ -129,15 +125,6 @@ export function MobileBotGroupRoom({
       hostCapabilities?.includes(BOTS_GROUP_ATTACHMENTS_RUNTIME_CAPABILITY) === true,
       setError
     )
-  const dictation = useMobileBotGroupDictation({
-    client,
-    connected,
-    hostId,
-    groupId,
-    threadId,
-    title: anyRoomGroup?.name ?? '',
-    draft: composerDraft
-  })
   const selectedMember = group?.members.find((member) => member.botId === recipientId)
   const stop = async (botId?: string) => {
     try {
@@ -195,7 +182,7 @@ export function MobileBotGroupRoom({
           <NavBarButton
             icon={ChevronLeft}
             accessibilityLabel={t('bots.groups.back', 'Back')}
-            onPress={dictation.back}
+            onPress={() => router.back()}
           />
         }
         title={anyRoomGroup?.name ?? t('bots.groups.group', 'Group')}
@@ -266,74 +253,71 @@ export function MobileBotGroupRoom({
           hostOutage={outage}
         />
         <MobileNativeChatSendErrorBanner message={error} onDismiss={() => setError(null)} />
-        <MobileBotGroupDictationScope dictation={dictation} client={client}>
-          <MobileNativeChatComposer
-            {...dictation.mic}
-            value={draft}
-            onChangeText={setDraft}
-            draftScopeKey={composerDraft.key}
-            sendSurfaceId={`group:${roomId}`}
-            getSendCompletionGeneration={() => 0}
-            getComposerEditGeneration={composerDraft.getEditGeneration}
-            agent={readers.find((turn) => turn.sessionId === selectedMember?.sessionId)?.agent}
-            placeholder={t(
-              'bots.groups.composerPlaceholder',
-              'Message the group, @ to mention a bot'
-            )}
-            disabled={!connected}
-            onAttachImage={attachPhotos}
-            attachments={[...photos.images]}
-            onRemoveAttachment={photos.remove}
-            isAttaching={photos.uploading}
-            roomMentions={roomMentions}
-            roomReplies={
-              // The row's free width, so a long name truncates on the +'s line instead of wrapping.
-              <View style={styles.repliesSlot}>
-                <ModelPill
-                  primary={t('bots.groups.repliesValue', 'Replies: {{value0}}', {
-                    value0: audience
-                  })}
-                  secondary={null}
-                  warning={false}
-                  accessibleName={t('bots.groups.repliesValue', 'Replies: {{value0}}', {
-                    value0: audience
-                  })}
-                  disabled={!group || !connected}
-                  onPress={() => setMenu('replies')}
-                />
-              </View>
+        <MobileNativeChatComposer
+          value={draft}
+          onChangeText={setDraft}
+          draftScopeKey={composerDraft.key}
+          sendSurfaceId={`group:${roomId}`}
+          getSendCompletionGeneration={() => 0}
+          getComposerEditGeneration={composerDraft.getEditGeneration}
+          agent={readers.find((turn) => turn.sessionId === selectedMember?.sessionId)?.agent}
+          placeholder={t(
+            'bots.groups.composerPlaceholder',
+            'Message the group, @ to mention a bot'
+          )}
+          disabled={!connected}
+          onAttachImage={attachPhotos}
+          attachments={[...photos.images]}
+          onRemoveAttachment={photos.remove}
+          isAttaching={photos.uploading}
+          roomMentions={roomMentions}
+          roomReplies={
+            // The row's free width, so a long name truncates on the +'s line instead of wrapping.
+            <View style={styles.repliesSlot}>
+              <ModelPill
+                primary={t('bots.groups.repliesValue', 'Replies: {{value0}}', {
+                  value0: audience
+                })}
+                secondary={null}
+                warning={false}
+                accessibleName={t('bots.groups.repliesValue', 'Replies: {{value0}}', {
+                  value0: audience
+                })}
+                disabled={!group || !connected}
+                onPress={() => setMenu('replies')}
+              />
+            </View>
+          }
+          stop={workingCount > 0 ? { held: false, onStop: () => void stop() } : null}
+          onSend={async (text) => {
+            if (!group) {
+              return false
             }
-            stop={workingCount > 0 ? { held: false, onStop: () => void stop() } : null}
-            onSend={async (text) => {
-              if (!group) {
-                return false
-              }
-              composerDraft.clearForSend(text)
-              const sent = photos.images
-              photos.clearSent(sent.map((image) => image.id))
-              try {
-                const result = groupSend.interpret(
-                  await groupSend.request(client, {
-                    groupId,
-                    revision: group.revision,
-                    threadId,
-                    messageId: randomV4Uuid(),
-                    text,
-                    ...(sent.length > 0 ? { images: sent.map((image) => image.path) } : {})
-                  })
-                )
-                apply({ kind: 'sent', message: result.message })
-                setError(null)
-                return true
-              } catch (error) {
-                composerDraft.restoreRefused(text)
-                photos.returnRefused(sent)
-                setError(botFailureMessage(error) ?? String(error))
-                return false
-              }
-            }}
-          />
-        </MobileBotGroupDictationScope>
+            composerDraft.clearForSend(text)
+            const sent = photos.images
+            photos.clearSent(sent.map((image) => image.id))
+            try {
+              const result = groupSend.interpret(
+                await groupSend.request(client, {
+                  groupId,
+                  revision: group.revision,
+                  threadId,
+                  messageId: randomV4Uuid(),
+                  text,
+                  ...(sent.length > 0 ? { images: sent.map((image) => image.path) } : {})
+                })
+              )
+              apply({ kind: 'sent', message: result.message })
+              setError(null)
+              return true
+            } catch (error) {
+              composerDraft.restoreRefused(text)
+              photos.returnRefused(sent)
+              setError(botFailureMessage(error) ?? String(error))
+              return false
+            }
+          }}
+        />
       </MobileNativeChatComposerMenuHost>
       <ActionSheetModal
         visible={menu === 'actions'}

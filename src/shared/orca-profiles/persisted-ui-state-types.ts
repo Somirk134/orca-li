@@ -228,8 +228,6 @@ export type PersistedUIState = {
   worktreeCardsUpdateNoticeSeen?: boolean
   /** One-shot sidebar note inviting Classic users to preview the experimental worktree cards; set when shown. */
   worktreeCardsIntroNoticeSeen?: boolean
-  /** Retired launch card for the speech model update; kept because a paired client from that build still sends it. */
-  speechModelUpdateNoticeSeen?: boolean
   /** One-shot pane banner explaining Claude Code's own diff panel; set when the user closes it. */
   claudeDiffPanelNoticeSeen?: boolean
   /** Retired one-shot Claude sign-in toast; kept because a paired client from that build still sends it. */

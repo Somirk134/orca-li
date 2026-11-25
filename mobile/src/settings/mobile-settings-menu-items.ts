@@ -1,13 +1,4 @@
-import {
-  Bell,
-  Globe,
-  Info,
-  MessageSquare,
-  Mic,
-  SunMoon,
-  Terminal,
-  Wrench
-} from 'lucide-react-native'
+import { Bell, Globe, Info, MessageSquare, SunMoon, Terminal, Wrench } from 'lucide-react-native'
 import type { MobileSettingsMenuItem } from './mobile-settings-menu'
 import { translate } from '../i18n/mobile-i18n'
 
@@ -36,12 +27,6 @@ export function mobileSettingsMenuItems(push: (route: string) => void): MobileSe
       label: translate('settings.menuItems.browser', 'Browser'),
       icon: Globe,
       onPress: () => push('/browser-settings')
-    },
-    {
-      id: 'voice',
-      label: translate('settings.menuItems.voice', 'Voice'),
-      icon: Mic,
-      onPress: () => push('/voice-settings')
     },
     {
       id: 'notifications',

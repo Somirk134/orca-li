@@ -41,7 +41,6 @@ import { createDiffCommentsSlice } from './slices/diff-comments/create-diff-comm
 import { createDetectedAgentsSlice } from './slices/agent-inventory/create-detected-agents-slice'
 import { createRuntimeDetectedAgentsSlice } from './slices/agent-inventory/runtime-detected-agents'
 import { createWorktreeNavHistorySlice } from './slices/ui/workspace-navigation-history'
-import { createDictationSlice } from './slices/dictation/dictation'
 import { createWorkspaceCleanupSlice } from './slices/workspace-cleanup/create-workspace-cleanup-slice'
 import { createWorkspaceCleanupBrowseSlice } from './slices/workspace-cleanup/workspace-cleanup-browse'
 import { createRuntimeStatusSlice } from './slices/runtime-status/create-runtime-status-slice'
@@ -144,7 +143,6 @@ export const useAppStore = create<AppState>()(
               ...createDetectedAgentsSlice(...a),
               ...createRuntimeDetectedAgentsSlice(...a),
               ...createWorktreeNavHistorySlice(...a),
-              ...createDictationSlice(...a),
               ...createWorkspaceCleanupSlice(...a),
               ...createWorkspaceCleanupBrowseSlice(...a),
               ...createRuntimeStatusSlice(...a),

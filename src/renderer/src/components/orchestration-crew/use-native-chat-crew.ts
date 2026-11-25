@@ -91,7 +91,7 @@ export function useNativeChatCrewSource({
     )
   }, [])
   const insertName = useCallback((name: string) => {
-    latest.current.composerRef.current?.insertTypedText(name, { dictated: true })
+    latest.current.composerRef.current?.insertTypedText(name, { spaceAround: true })
   }, [])
   return useMemo(
     () =>

@@ -7,14 +7,11 @@ import type { MobileNativeChatSessionOptionPickersProps } from '../input/session
 import type { PendingNativeChatImage } from './attachments/mobile-native-chat-image-attachment'
 import type { MobilePastedImages } from './attachments/mobile-native-chat-composer-paste'
 import type { MobileNativeChatSendIntent } from './delivery/mobile-native-chat-send'
-import type { MobileNativeChatMicProps } from './dictation/MobileNativeChatComposerMic'
 import type { MobileNativeChatStructuredComposer } from './commands/mobile-native-chat-structured-composer'
 import type { MobileNativeChatSteerHead } from './menus/use-mobile-native-chat-composer-tray'
 
-export type MobileNativeChatComposerProps = MobileNativeChatMicProps & {
+export type MobileNativeChatComposerProps = {
   roomReplies?: React.ReactNode
-  // Applies dictation's edit to the draft this composer shows; false when it can no longer take it.
-  insertDictation?: (insert: (draft: string) => string) => boolean | void
   draftScopeKey?: string | null
   editSession?: {
     cancel: () => void
@@ -49,9 +46,9 @@ export type MobileNativeChatComposerProps = MobileNativeChatMicProps & {
   onRemoveAttachment?: (id: string) => void
   isAttaching?: boolean
   disabled?: boolean
-  /** The desktop is out: typing and Send (which queues) still work; attaching and dictation can't. */
+  /** During a host outage typing and queued sends remain available. */
   offline?: boolean
-  /** Only Send is unavailable; typing, dictation and attachments still edit the draft. */
+  /** Disables Send while typing and attachments can still edit the draft. */
   sendDisabled?: boolean
   placeholder?: string
   filePaths?: string[]

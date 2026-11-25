@@ -26,7 +26,6 @@ export function isCliFeatureTipCompleted(status: CliInstallStatus): boolean {
 }
 
 export type FeatureTipSettings = {
-  voice?: GlobalSettings['voice']
   aiVaultSearch?: GlobalSettings['aiVaultSearch']
   botsEnabled?: GlobalSettings['botsEnabled']
   telemetry?: GlobalSettings['telemetry']
@@ -64,7 +63,6 @@ export function getPendingFeatureTips(args: {
     telemetry: args.settings?.telemetry,
     completedTipIds: getCompletedFeatureTipIds({
       cliInstalled: args.cliInstalled,
-      voiceDictationEnabled: args.settings?.voice?.enabled === true,
       sessionSearchTipCompleted: isSessionSearchFeatureTipCompleted(args.settings, args.webClient),
       chatUiLaunchTipCompleted:
         args.webClient ||

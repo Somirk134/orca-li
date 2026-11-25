@@ -1425,11 +1425,6 @@
       "710343e374": "Biçimlendirici komutu",
       "placeholder": "npx --no-install prettier --stdin-filepath \"${file}\""
     },
-    "voice": {
-      "cleanup": {
-        "recipeDescription": "Dikte edilen metni eklenmeden önce düzeltir."
-      }
-    },
     "groupHooks": {
       "title": "Proje Ayarları > {{name}}",
       "example": "Örnek: Her repoda bir worktree oluştur (yalnızca bu bilgisayarda)",
@@ -3249,8 +3244,6 @@
         "17005c73d4": "Kurulum ve kilometre taşı adımları için katılım kontrol listesini açın.",
         "ded9e9032f": "Katılım kontrol listesi",
         "5f32ac08f3": "Temel Orca iş akışları için katılım kontrol listesini tamamlayın.",
-        "8ac3de82f5": "Cihaz üzerindeki modellerle yerel sesten metne dikte.",
-        "6a50cdcd7c": "Ses",
         "0059bd17f3": "Ajanların bilgisayarınızdaki herhangi bir uygulamayı kontrol etmesini etkinleştirin.",
         "b35e92364b": "Bilgisayar Kullanımı",
         "cd50cec5d7": "Orca üzerinden birden fazla kodlama ajanını koordine edin.",
@@ -9751,25 +9744,6 @@
           "e1b1724793": "Bir kodlama ajanı izin istiyor veya soru soruyor.",
           "05f5c5ab50": "Ajan yanıt bekliyor"
         },
-        "OpenAiTranscriptionKeyDialog": {
-          "d246b2bdb3": "Yerel çalışma zamanı anahtarları, mevcut olduğunda Electron şifreli depolama kullanılarak ~/.orca içinde saklanır.",
-          "c3380e4ca5": "sk-...",
-          "2f797018f0": "API anahtarı yapılandırıldı",
-          "07ed3e512e": "Ses, yalnızca bir OpenAI konuşma modeli seçildiğinde OpenAI'ye gönderilir.",
-          "bce1b6d18a": "Anahtarı Kaydet",
-          "be6c3f2eba": "Anahtarı Temizle",
-          "bf1ff9c891": "OpenAI Transkripsiyon",
-          "c3dfb3840e": "API Anahtarı"
-        },
-        "OpenAiTranscriptionSettingsRow": {
-          "85c589cd61": "API anahtarı ekle",
-          "ae2df8f511": "OpenAI API anahtarının bağlantısını kes",
-          "a622bc3b37": "Anahtarı değiştir",
-          "3b0ab3fc0b": "Bağlandı",
-          "893790e13b": "Bulut tabanlı sesten metne modellerini seçmeden önce bir OpenAI API anahtarı ekleyin.",
-          "b59b9b2b51": "Bulut tabanlı sesten metne modelleri için API anahtarı yapılandırıldı.",
-          "ff28e99b54": "OpenAI Transkripsiyon"
-        },
         "OpenInMenuSetting": {
           "03b00b1f64": "Özel uygulama",
           "c1d817e027": "Eklendi",
@@ -10273,7 +10247,6 @@
           "7807c11c4d": "Genel",
           "6855b0f77d": "Orca'yı paralel ajan çalışması için kullanışlı kılan temel iş akışlarını tamamlayın.",
           "6d119427ef": "Başlangıç kontrol listesi",
-          "5063bb47a5": "Ses",
           "7118953f14": "Ajanların bilgisayarınızdaki herhangi bir uygulamayı kontrol etmesini sağlayın.",
           "475980f53d": "Orca üzerinden birden fazla kodlama ajanını koordine edin.",
           "00c3a7950d": "Orkestrasyon",
@@ -10799,28 +10772,6 @@
         },
         "UIZoomControl": {
           "c2c64b24d0": "Sıfırla"
-        },
-        "VoicePane": {
-          "6fa734ed95": "{{value0}} silinsin mi",
-          "68de13f72c": "Model silinemedi.",
-          "cfde55c7b0": "Model indirilemedi.",
-          "62d2a84d31": "OpenAI API anahtarı temizlenemedi",
-          "37aba8bb63": "OpenAI API anahtarı temizlendi",
-          "8572bbb537": "OpenAI API anahtarı kaydedilemedi",
-          "506df81ba6": "OpenAI API anahtarı kaydedildi",
-          "91980ce124": "{{value0}} MB",
-          "61a16c8141": "Çıkarılıyor...",
-          "174da92062": "Basılı Tut",
-          "118b3c2dee": "Aç/kapat",
-          "ad5d036ecc": "Mikrofon izni istenemedi. Sesli dikte etkinleştirilmedi.",
-          "f9a9cf6928": "Sesli dikteyi etkinleştirmeden önce mikrofon izni gereklidir.",
-          "1eac933202": "macOS Gizlilik ve Güvenlik açıldı. Erişimi verdikten sonra dikteyi tekrar etkinleştirin.",
-          "cd9fe37556": "Mikrofon izni verildi",
-          "openAiKeyName": "OpenAI transkripsiyon anahtarınız",
-          "dictationModeAuto": "Otomatik",
-          "speechGpuLabel": "GPU kullan",
-          "c5ea32143e": "Konuşma Modeli",
-          "ba4a900d1d": "Dikte Modu"
         },
         "WorktreeSymlinksSection": {
           "1c1e35b219": "{{value0}} kaldırılsın mı",
@@ -12621,64 +12572,6 @@
             }
           }
         },
-        "voice": {
-          "pane": {
-            "search": {
-              "f6e0dfa61c": "bulut",
-              "2d206de105": "api anahtarı",
-              "04c25a6fb0": "openai",
-              "b9dee49cd7": "indir",
-              "10d45a9fce": "stt",
-              "3d8b853963": "konuşma",
-              "080202facb": "model",
-              "7640ed9848": "ses",
-              "56defcd6c3": "Dikte için kullanılacak yerel veya bulut konuşmadan metne modelini seçin.",
-              "931b1a9e53": "bas ve konuş",
-              "064a9bd94a": "basılı tut",
-              "6fa48bcd41": "aç/kapat",
-              "d86f5600da": "mod",
-              "089d31a45b": "dikte",
-              "748b33e531": "Aç/kapat veya basılı tutarak konuşma dikte davranışı.",
-              "e360027a65": "mikrofon",
-              "698376a38d": "Sesli dikte özellikleri için ana anahtar.",
-              "322d457a0d": "yazıya dökme",
-              "dcc7846641": "Bulut konuşmadan metne modelleri için kullanılan OpenAI API anahtarını yapılandırın.",
-              "microphoneTitle": "Mikrofon",
-              "microphoneDescription": "Sesli diktenin hangi giriş cihazını kullanacağını seçin.",
-              "micInput": "giriş",
-              "micDevice": "cihaz",
-              "micAirpods": "airpods",
-              "micDefault": "sistem varsayılanı",
-              "dictationLanguageDescription": "Konuşma modeline hangi dili konuştuğunuzu söyleyin.",
-              "dictationLanguageKeyword": "dil",
-              "modelUnloadDescription": "Yerel konuşma modelinin bellekten ne zaman kaldırılacağını seçin.",
-              "modelUnloadKeyword": "kaldır",
-              "modelMemoryKeyword": "bellek",
-              "fillerWordsDescription": "Dikte edilen metinden “hmm” gibi duraksama seslerini çıkarır.",
-              "fillerWordsKeyword": "dolgu",
-              "vocabularyTitle": "Sözcük dağarcığı",
-              "vocabularyDescription": "Diktenin senin yazımınla yazdığı adlar ve kod terimleri, senin için veya bir depo için.",
-              "vocabularyKeyword": "sözlük",
-              "7f5a2416a6": "Konuşma Modeli",
-              "9d83747eae": "Dikte dili",
-              "ffaa3efe7c": "OpenAI Yazıya Dökme",
-              "c7a7eaa0da": "Dolgu seslerini kaldır",
-              "d0c230c061": "Dikte Modu",
-              "silenceStopTitle": "Sessizlikten sonra durdur",
-              "silenceStopDescription": "Konuşmayı bıraktığınızda diktenin ne kadar dinlemeye devam edeceğini seçin.",
-              "silenceStopKeyword": "sessizlik",
-              "dictationTitle": "Dikte",
-              "shortcutTitle": "Kısayol",
-              "shortcutDescription": "Dikteyi başlatan tuş.",
-              "shortcutKeyword": "klavye",
-              "keepLoadedTitle": "Modeli yüklü tut",
-              "gpuKeyword": "ekran kartı",
-              "cleanupDescription": "Metin eklenmeden önce ajanınızla noktalama işaretlerini, sayıları ve sözlü düzeltmeleri düzenleyin.",
-              "cleanupKeyword": "düzeltme sözcüğü",
-              "cleanupScratchKeyword": "son söyleneni geri al"
-            }
-          }
-        },
         "source": {
           "control": {
             "action": {
@@ -13655,18 +13548,6 @@
           "adhocDescription": "Değişiklikleri birleştirilmeden önce denemek için bir daldan üretilen tek seferlik sürümler.",
           "devChannelPlatforms": "macOS ve Windows",
           "scheduledWarning": "Bu sürümler zorunlu test olmadan yayımlanır. Windows sürümleri imzasızdır. Elinizin altında kararlı bir sürüm bulundurun."
-        },
-        "VoiceMicrophoneSetting": {
-          "systemDefault": "Sistem varsayılanı",
-          "unavailable": "kullanılamıyor",
-          "label": "Mikrofon",
-          "accessHint": "Giriş cihazlarını listelemek için mikrofon erişimine izin verin.",
-          "allowAccess": "Erişime izin ver",
-          "noMicrophoneFound": "Mikrofon bulunamadı. Bir tane bağlayıp tekrar deneyin.",
-          "openFailedDetail": "Mikrofon açılamadı. {{value0}}",
-          "openFailed": "Mikrofon açılamadı.",
-          "openedSystemSettings": "macOS Gizlilik ve Güvenlik açıldı. Mikrofon erişimi verip tekrar deneyin.",
-          "permissionDenied": "Mikrofon erişimi engellendi. Sistem ayarlarınızdan izin verip tekrar deneyin."
         },
         "TerminalTccAttributionNotice": {
           "body": "Terminal daemon'u artık var olmayan bir Orca kurulumu tarafından başlatıldı, bu yüzden macOS komutlarını Orca'ya atfedemiyor; Erişilebilirlik ve Otomasyon izinleri sessizce yok sayılıyor (osascript -25211 hatasıyla başarısız oluyor). Daemon'u yeniden başlatmak bunu düzeltir; çalışan terminal oturumları kapanacaktır.",
@@ -17030,7 +16911,6 @@
           },
           "TerminalSlide": {
             "0bb39f8fe6": "Gönder",
-            "69334b4b10": "Sesli yazdırma",
             "29f2d13839": "Bir komut yazın…",
             "817090af40": "Ctrl+C",
             "53ff909568": "Tab",
@@ -17593,7 +17473,6 @@
             "tip": {
               "copy": {
                 "91e2719807": "Oturum aramasını etkinleştir",
-                "24aaad376f": "Dikteyi kur",
                 "f98e9d1bad": "Tüm ajan oturumlarında arayın",
                 "990cc29865": "Geçmiş konuşmaları içlerinde söylenenlere göre bulun ve ajanın kaldığı yerden devam edin.",
                 "3eacedec93": "Ajanların Orca CLI ile Orca'yı yönetmesini sağlayın",
@@ -17601,9 +17480,7 @@
                 "0080bc86eb": "CLI ve Becerileri Yükle",
                 "9b58bc5d7a": "<shortcut> ile bir worktree'ye geçin",
                 "655fc3cb5a": "Klavyeden ayrılmadan worktree arayın, sekme değiştirin, ayarları düzenleyin veya yeni bir worktree oluşturun.",
-                "eb5e9e90ec": "Anladım",
-                "5221facada": "Herhangi bir bölmede sesli yazın",
-                "5d69275490": "Odaklanmış bir bölmede sesli yazmayı başlatın, ardından durdurmak için aynı kısayolu tekrar kullanın."
+                "eb5e9e90ec": "Anladım"
               }
             }
           }
@@ -18625,46 +18502,6 @@
           "diffCommentZoneCard": {
             "noteAlreadySent": "Not zaten gönderildi"
           }
-        }
-      },
-      "dictation": {
-        "DictationController": {
-          "de136f1199": "Konuşma hatası: {{value0}}",
-          "55127a3706": "Dikte tamamlanamadı: {{value0}}",
-          "bb7f599ee7": "Ayarları Aç",
-          "2d5b9fabf9": "Mikrofon erişimi reddedildi. Sistem ayarlarından erişim verin, ardından Orca'yı yeniden başlatın.",
-          "noModel": "Konuşma modeli seçilmedi. Ayarlar > Ses bölümünden bir model indirin.",
-          "disabled": "Sesli dikte devre dışı. Ayarlar > Ses bölümünden etkinleştirin.",
-          "notReady": "Konuşma modeli hazır değil. Ayarlar > Ses bölümünden indirin.",
-          "modelNeedsUpdate": "Konuşma modelinizin çalışmaya devam etmesi için güncellenmesi gerekiyor. Ayarlar > Ses bölümünden daha hızlı sürüme güncelleyin.",
-          "unknownModel": "Seçili model artık kullanılamıyor. Ayarlar > Ses bölümünden başka bir model seçin.",
-          "5d2c3e7ae3": "Konuşma algılanmadı.",
-          "micFallback": "Seçili mikrofon kullanılamıyor. Sistem varsayılanı kullanılıyor.",
-          "micDisconnected": "Mikrofon bağlantısı kesildi. Dikte durduruldu.",
-          "cloudLimitReached": "Dikte, 10 dakikalık bulut sınırında durduruldu.",
-          "retryUnmatched": "Yeniden deneme hangi kelimelerin zaten yazıldığını anlayamadı, bu yüzden hepsini ekledi."
-        },
-        "dictation-transcript-delivery": {
-          "copiedAfterFailedInsert": "Dikte eklenemedi, bu yüzden panoya kopyalandı.",
-          "copiedWithoutTarget": "Odaklanmış bir metin alanı yoktu, bu yüzden dikte panoya kopyalandı.",
-          "lost": "Dikte eklenemedi ve kopyalanamadı."
-        },
-        "DictationIndicator": {
-          "4977162383": "Çok yüksek sesli",
-          "finishing": "Tamamlanıyor…",
-          "listening": "Dinleniyor…",
-          "cancel": "İptal",
-          "finish": "Bitir",
-          "oneMinuteLeft": "Bir dakika kaldı.",
-          "sendsWhenLanded": "Metin gelince gönderilecek",
-          "entersWhenLanded": "Metin gelince Enter'a basılacak"
-        },
-        "DictationPillFailure": {
-          "discard": "Kaydı sil",
-          "modelFailed": "Model yüklenemedi.",
-          "transcribeFailed": "Yazıya dökülemedi. Kayıt saklandı.",
-          "openSettings": "Ayarlar",
-          "retry": "Yeniden dene"
         }
       },
       "dashboard": {
@@ -21345,8 +21182,6 @@
         "noFiles": "Eşleşen dosya yok",
         "filesLoadFailed": "Dosyalar yüklenemedi",
         "attach": "Dosya ekle",
-        "startDictation": "Sesli yazmayı başlat",
-        "stopDictation": "Sesli yazmayı durdur",
         "noSkills": "Eşleşen beceri yok",
         "noCommandsOrSkills": "Eşleşen komut veya beceri yok",
         "noCommands": "Eşleşen komut yok",
@@ -23442,203 +23277,6 @@
         "ciResultLinesSearchChecks": "kontroller",
         "ciResultLinesSearchPr": "PR"
       },
-      "voice": {
-        "dictationLanguage": {
-          "unsupported": "{{model}} {{language}} dilini desteklemiyor, bu yüzden dili kendisi algılar.",
-          "auto": "Otomatik algıla",
-          "rated": "Konuştuğunuz dil. Kalite buna göre puanlanır.",
-          "alwaysUses": "Konuştuğunuz dil. {{model}} her zaman {{language}} kullanır.",
-          "detectsItself": "Konuştuğunuz dil. {{model}} dili kendisi algılar."
-        },
-        "modelUnload": {
-          "cloud": "Bulut modelleri sağlayıcının sunucularında çalışır, bu yüzden burada hiçbir şey yüklü kalmaz."
-        },
-        "fillerWords": {
-          "0134406785": "Dolgu seslerini kaldır",
-          "short": "“ıı” ve “hmm” seslerini çıkarır."
-        },
-        "input": {
-          "title": "Giriş",
-          "shortcut": "Kısayol",
-          "changeShortcut": "Değiştir",
-          "description": "Siz seçmedikçe sistem ayarını izler.",
-          "missing": "{{microphone}} bağlı değil. Geri gelene kadar sistem varsayılanı kullanılıyor."
-        },
-        "language": {
-          "title": "Dil"
-        },
-        "advanced": {
-          "title": "Gelişmiş"
-        },
-        "setup": {
-          "savedMicrophone": "Mikrofonunuz"
-        },
-        "quality": {
-          "unsupported": "Dilinizi desteklemiyor",
-          "unmeasured": "Ölçülmedi",
-          "poor": "Zayıf",
-          "fair": "Orta",
-          "good": "İyi",
-          "veryGood": "Çok iyi",
-          "excellent": "Mükemmel"
-        },
-        "models": {
-          "retired": "Artık sunulmuyor. Yer açmak için silin.",
-          "sendsToOpenAi": "Sesinizi OpenAI'ye gönderir.",
-          "delete": "Sil",
-          "inUse": "Kullanımda",
-          "use": "Kullan",
-          "setUpCloud": "Kur",
-          "download": "İndir",
-          "cloud": "Bulut",
-          "where": "Modellerin çalıştığı yer",
-          "local": "Bu bilgisayarda",
-          "sendsToCompatible": "Sesinizi kurduğunuz hizmete gönderir.",
-          "downloadingProgress": "İndiriliyor, {{done}} / {{total}} MB (%{{percent}})",
-          "needsUpdate": "Daha hızlı motor için bir kerelik indirme gerekiyor.",
-          "recommended": "Önerilen",
-          "columnModel": "Model",
-          "columnQuality": "Kalite",
-          "columnSize": "Boyut",
-          "about": {
-            "parakeetV3": "Hızlı. {{languages}} Avrupa dili.",
-            "parakeetV2": "Hızlı. Yalnızca İngilizce, bunda en doğrusu.",
-            "parakeetUnifiedEn": "Yalnızca İngilizce. Kelimeler siz konuşurken görünür.",
-            "whisperTiny": "En küçük indirme. Dikteyi denemek için iyi.",
-            "whisperTurbo": "En çok dil, yaklaşık 100. GPU olmadan yavaş.",
-            "senseVoice": "Hızlı. Çince, Japonca ve Korece için.",
-            "nemotron": "Arapça, Hintçe ve Japonca dahil {{languages}} dil."
-          }
-        },
-        "vocabulary": {
-          "title": "Sözcük dağarcığı",
-          "description": "Kendi yazımınla yazılacak adlar ve kod terimleri. Model sürekli yanlış duyuyorsa nasıl duyduğunu da ekle.",
-          "repoScope": "Yalnızca {{repo}} içinde dikte ederken kullanılır.",
-          "personalScope": "Her depoda kullanılır.",
-          "scope": "Terimler",
-          "personal": "Kişisel · {{total}}",
-          "repo": "{{repo}} · {{total}}",
-          "heardAsChip": "← {{heardAs}}",
-          "remove": "{{term}} kaldır",
-          "term": "Sözcük veya ifade",
-          "heardAs": "Duyulan biçim (isteğe bağlı)",
-          "heardAsLabel": "Duyulan biçim",
-          "add": "Ekle",
-          "repoNameHint": "Depo adını ipucu olarak kullan",
-          "repoNameHintDescription": "Depo adının tanınmasına yardımcı olur.",
-          "repoSaveFailed": "Deponun terimleri kaydedilemedi. Bu deponun ana makinesinde Orca güncellemesi gerekebilir."
-        },
-        "micTest": {
-          "test": "Test et",
-          "recording": "Kaydediliyor {{elapsed}} / {{limit}}",
-          "stop": "Durdur",
-          "hint": "Normalde dikte ettiğiniz gibi bir cümle söyleyin.",
-          "playing": "Oynatılıyor {{elapsed}}",
-          "skip": "Atla",
-          "levelGood": "Ses düzeyi iyi görünüyor",
-          "levelQuiet": "Çok sessiz. Mikrofonu kontrol edin ya da yaklaşın.",
-          "playAgain": "Tekrar oynat",
-          "testAgain": "Tekrar test et",
-          "listening": "{{model}} da dinliyor…",
-          "heardLabel": "{{model}} şunu duydu",
-          "heardNothing": "Hiç kelime yok. Daha yüksek sesle konuşmayı deneyin.",
-          "heardFailed": "{{model}} kaydı yazıya dökemedi.",
-          "cleaningUp": "Düzeltiliyor…",
-          "tryCleanup": "Düzeltmeyi dene",
-          "cleanupFailed": "Metin düzeltilemedi: {{reason}}",
-          "cleanupTimedOut": "Düzeltme çok uzun sürdü.",
-          "cleanupOff": "Yapay zekâ ile düzeltme kapalı.",
-          "afterCleanup": "Düzeltme sonrası · {{agent}}, {{model}} · {{seconds}} sn"
-        },
-        "silenceStop": {
-          "off": "Kapalı",
-          "label": "Sessizlikten sonra durdur",
-          "short": "Konuşmayı bıraktığınızda dikteyi bitirir."
-        },
-        "pageDescription": "Her bölmede yazmak yerine konuşun.",
-        "dictation": {
-          "label": "Dikte",
-          "ready": "Herhangi bir bölmede {{shortcut}} tuşuna basın.",
-          "off": "Her bölmede {{shortcut}} ile dikte etmek için açın.",
-          "noModel": "Başlamak için aşağıdan bir konuşma modeli indirin. Bu bilgisayarda çalışır, sesiniz burada kalır.",
-          "downloading": "{{model}} indirildiğinde çalışır.",
-          "needsUpdate": "Dikteye devam etmek için aşağıdan {{model}} modelini güncelleyin."
-        },
-        "mode": {
-          "label": "Mod",
-          "auto": "Başlatıp durdurmak için {{shortcut}} tuşuna dokunun veya konuşurken basılı tutun.",
-          "hold": "{{shortcut}} basılıyken konuşun.",
-          "toggle": "Başlatmak için {{shortcut}} tuşuna, durdurmak için yine basın."
-        },
-        "words": {
-          "title": "Kelimeler"
-        },
-        "gpu": {
-          "description": "Dikte bilgisayarınızı donduruyorsa kapatın."
-        },
-        "cleanup": {
-          "consent": {
-            "goesToKnown": "Bu bilgisayardaki {{agent}} aracılığıyla {{company}}. {{plan}} planınızın kullanımına dâhil edilir.",
-            "goesToAgent": "Bu bilgisayardaki {{agent}} ajanının istem göndermek üzere yapılandırıldığı yere.",
-            "sentLabel": "Gönderilen",
-            "sent": "Dikte edilen metin, sözlüğünüz ve talimatlarınız.",
-            "notSentLabel": "Gönderilmeyen",
-            "notSent": "Ses kaydı, dosyalar veya ekran içeriği.",
-            "goesToLabel": "Gönderildiği yer",
-            "waitLabel": "Bekleme",
-            "wait": "Metin birkaç saniye sonra eklenir.",
-            "title": "Yapay zekâ ile düzeltme açılsın mı?",
-            "description": "Her diktenin ardından Orca, metni eklemeden önce düzeltmesi için {{agent}} ajanına gönderir.",
-            "cancel": "İptal",
-            "confirm": "Aç"
-          },
-          "instructions": {
-            "label": "Talimatlar",
-            "custom": "Kendi talimatlarınız.",
-            "builtIn": "Yerleşik: noktalama işaretlerini, sayıları ve düzeltmeleri düzenle. İfadelerimi koru.",
-            "edit": "Düzenle",
-            "emptyHint": "Yerleşik talimatları kullanmak için boş bırakın.",
-            "reset": "Sıfırla",
-            "cancel": "İptal",
-            "save": "Kaydet"
-          },
-          "saveFailed": "Yapay zekâ ile düzeltme kaydedilemedi.",
-          "noAgent": "Yapay zekâ ile düzeltme yapabilecek bir ajan yok. Aşağıdan birini seçin.",
-          "title": "Düzeltme",
-          "label": "Yapay zekâ ile düzeltme",
-          "description": "Metin eklenmeden önce noktalama işaretlerini, sayıları ve sözlü düzeltmeleri düzenler. Metnin gönderildiği alıcı: {{agent}}. Ses asla gönderilmez.",
-          "anAgent": "bir yapay zekâ ajanı",
-          "agent": "Ajan ve model",
-          "agentDescription": "Bu bilgisayarda çalışır. Küçük ve hızlı bir model beklemeyi kısaltır.",
-          "correctionWord": "Düzeltme sözcüğü",
-          "correctionWordDescription": "Az önce söylediğinizi geri almak için bu sözcüğü söyleyin: “saat dörtte, {{word}}, saat beşte”.",
-          "correctionWordOff": "Yok"
-        },
-        "keepLoaded": {
-          "label": "Modeli yüklü tut",
-          "description": "Yüklü olduğu sürece dikte hemen başlar.",
-          "always": "Her zaman",
-          "never": "Asla"
-        },
-        "openAiCompatible": {
-          "updateFailed": "Sağlayıcı güncellenemedi",
-          "title": "OpenAI uyumlu sağlayıcı",
-          "description": "Ses kaydı bu hizmete yalnızca OpenAI uyumlu model seçiliyken gönderilir. Groq, Mistral, OpenAI ve yerel sunucular desteklenir.",
-          "baseUrl": "Temel URL",
-          "baseUrlPlaceholder": "https://api.groq.com/openai/v1",
-          "model": "Model",
-          "modelPlaceholder": "whisper-large-v3-turbo",
-          "apiKey": "API Anahtarı",
-          "keySaved": "Kayıtlı anahtar korundu",
-          "keyOptional": "Yerel sunucular için isteğe bağlı",
-          "save": "Kaydet",
-          "rowConfigured": "OpenAI uyumlu modelin temel URL’si ve model adı kaydedildi.",
-          "rowMissing": "OpenAI uyumlu modeli seçmeden önce temel URL’yi ve model adını girin.",
-          "edit": "Düzenle",
-          "removeLabel": "OpenAI uyumlu sağlayıcıyı kaldır",
-          "setUp": "Kur"
-        }
-      },
       "repositoryHooks": {
         "availableEnvVars": "Kullanılabilir ortam değişkenleri"
       },
@@ -24137,18 +23775,6 @@
         }
       }
     },
-    "dictation": {
-      "stoppedAfterSilenceSeconds": "{{seconds}} saniyelik sessizlikten sonra durduruldu",
-      "cleanupNotice": {
-        "timedOut": "Düzeltme çok uzun sürdü. Metin duyulduğu gibi eklendi.",
-        "failed": "Metin düzeltilemedi. Duyulduğu gibi eklendi.",
-        "dismiss": "Kapat"
-      },
-      "DictationIndicator": {
-        "cleaningUp": "Düzeltiliyor…",
-        "skipCleanup": "Düzeltmeyi atla"
-      }
-    },
     "crash": {
       "report": {
         "CrashReportDialogSurface": {
@@ -24396,19 +24022,6 @@
     }
   },
   "featureTips": {
-    "voice": {
-      "unassignedInstruction": "Odaklanmış bir bölmede sesli yazmayı başlatmadan önce bir sesli yazma kısayolu atayın.",
-      "shortcutInstruction": "Bir terminale, düzenleyiciye veya ajan istemine odaklanın, ardından sesli dikteyi başlatmak için <shortcut/> tuşuna basın. Durdurmak için tekrar <shortcut/> tuşuna basın.",
-      "changeInSettings": "Modeli, dikte modunu veya kısayolu istediğiniz zaman <link>Ayarlar → Ses</link> bölümünde değiştirin.",
-      "title": "Herhangi bir bölmede sesli yazın",
-      "description": "Odaklanmış bir bölmede sesli yazmayı başlatın, ardından durdurmak için aynı kısayolu tekrar kullanın.",
-      "cta": "Dikteyi kur",
-      "demoFirstPhrase": "Küçük ekranlarda ödeme düğmesi altbilgiyle çakışıyor.",
-      "demoSecondPhrase": "Bir test ekler misin?",
-      "demoUserPrompt": "Ödeme rozetleri ekle",
-      "demoTabTitle": "Ödeme altbilgisi",
-      "demoReply": "Ödeme altbilgisine rozetler eklendi."
-    },
     "sessionSearch": {
       "enableFailed": "Oturum araması açılmadı. Tekrar deneyin.",
       "progressStarting": "Oturumlarınız bulunuyor…",
@@ -24778,10 +24391,7 @@
         "kimiProviderLimited": "Kimi sağlayıcı sınırına ulaştı veya sağlayıcı meşgul. Yeniden denemeden önce bekleyin veya istek sıklığını azaltın.",
         "kimiContextOverflow": "Kimi'nin bağlamı tükendi. İstemi kısaltın veya yeni bir oturum başlatın, ardından yeniden deneyin.",
         "kimiConfigInvalid": "Kimi'nin yapılandırması geçersiz. Yeniden denemeden önce çalıştırma sunucusundaki model ve sağlayıcı yapılandırmasını kontrol edin.",
-        "kimiContinueSessionConflict": "Kimi çakışan seçenekler aldı: --continue, --session. Yeniden denemeden önce metin oluşturma tarifini veya CLI argümanlarını düzeltin.",
-        "commandTemplateEmptyDictationCleanup": "Dikte düzeltmesi için komut şablonu boş.",
-        "dictationCleanupAgentUnsupported": "Yapay zekâ ile düzeltme için Ayarlar -> Ses -> Düzeltme bölümünde desteklenen bir ajan seçin. Desteklenen ajanlar: {{agents}} veya Özel komut.",
-        "agentCannotGenerateDictationCleanup": "“{{agent}}” ajanı dikte düzeltmesini desteklemiyor. Desteklenen ajanlar: {{agents}} veya Özel komut."
+        "kimiContinueSessionConflict": "Kimi çakışan seçenekler aldı: --continue, --session. Yeniden denemeden önce metin oluşturma tarifini veya CLI argümanlarını düzeltin."
       },
       "enableSourceControlAi": "Ayarlar -> Git bölümünde Kaynak Kontrolü AI özelliğini etkinleştirin.",
       "chooseBaseBranch": "Oluşturmadan önce bir temel branch seçin.",
@@ -26255,7 +25865,6 @@
       "worktreeNavigateDown": "Sonraki worktree",
       "workspaceCreate": "Worktree oluştur",
       "workspaceRename": "Worktree'yi yeniden adlandır",
-      "voiceDictation": "Dikte",
       "sidebarExplorerToggle": "Gezgin bölümünü göster",
       "sidebarFocusWorktreeList": "Worktree listesine odaklan",
       "tabNewTerminal": "Yeni terminal sekmesi",
@@ -30675,7 +30284,7 @@
     "unsupportedDescription": "Apple bu Mac’te macOS {{macos}} sürümünü desteklemiyor.",
     "unknownDescription": "Bu Mac’in yükseltilebileceği doğrulanamadı. Apple’ın uyumluluk kılavuzu yardımcı olabilir.",
     "whyTitle": "Bu neden değişiyor?",
-    "whyIntro": "Electron ve cihazdaki konuşma motoru gibi Orca’nın temel bileşenlerini şu iyileştirmeler için güncelledik:",
+    "whyIntro": "Electron gibi Orca’nın temel bileşenlerini şu iyileştirmeler için güncelledik:",
     "whySecurity": "Electron ve Chromium’dan sürekli güvenlik düzeltmeleri.",
     "whyPerformance": "Daha hızlı başlatma ve daha verimli yerel API çağrıları.",
     "whySystemApis": "Güncel macOS bildirim API’leri ve güvenli Anahtar Zinciri depolaması desteği.",
@@ -30749,26 +30358,6 @@
     "invalidBranchName": "Bu dal adı geçersiz. Farklı bir ad seçin.",
     "createBranchFailed": "Orca dalı oluşturamadı. Bu depoyu terminalde kontrol edip yeniden deneyin.",
     "openDiff": "Diff aç"
-  },
-  "speechModelUpdate": {
-    "update": "Güncelle",
-    "cancel": "İptal",
-    "pill": {
-      "updateNotice": "Daha hızlı dikte kurulmaya hazır",
-      "retiredNotice": "Dikte daha hızlı bir konuşma modeline geçti",
-      "install": "Yükle",
-      "installTooltip": "Tek seferlik indirme · {{size}} MB",
-      "downloading": "Dikte ayarlanıyor",
-      "downloadingTooltip": "{{done}} / {{size}} MB",
-      "ready": "Dikte hazır. <kbd></kbd> tuşuna basın",
-      "readyNoShortcut": "Dikte hazır.",
-      "failed": "İndirme durdu. Bağlantınızı kontrol edin.",
-      "tryAgain": "Tekrar dene",
-      "deleteOld": "Eski modeli sil",
-      "deleteFailed": "{{model}} silinemedi.",
-      "dismiss": "Kapat",
-      "cancelDownload": "İndirmeyi iptal et"
-    }
   },
   "usage": {
     "failure": {

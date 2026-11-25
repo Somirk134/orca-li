@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, type JSX } from 'react'
 import { toast } from 'sonner'
-import { getDefaultVoiceSettings } from '../../../../shared/orca-profiles/constants'
 import {
   ORCHESTRATION_ENABLED_STORAGE_KEY,
   ORCHESTRATION_SETUP_DISMISSED_STORAGE_KEY,
@@ -33,7 +32,6 @@ import { useTranslate } from '@/i18n/use-translate'
 import { formatCliUserFacingDetail } from '@/lib/cli/cli-user-facing-detail'
 import { SessionSearchTipDialog } from './SessionSearchTipDialog'
 import { useSessionSearchTipSetup } from './use-session-search-tip-setup'
-import { VoiceDictationTipDialog } from './VoiceDictationTipDialog'
 
 export default function FeatureTipsModal(): JSX.Element | null {
   const t = useTranslate()
@@ -42,7 +40,6 @@ export default function FeatureTipsModal(): JSX.Element | null {
   const openSettingsPage = useAppStore((s) => s.openSettingsPage)
   const openSettingsTarget = useAppStore((s) => s.openSettingsTarget)
   const settings = useAppStore((s) => s.settings)
-  const updateSettings = useAppStore((s) => s.updateSettings)
   const seenTipIds = useAppStore((s) => s.featureTipsSeenIds)
   const featureInteractions = useAppStore((s) => s.featureInteractions)
   const chatUiLaunchTipVariant = useAppStore((s) => s.chatUiLaunchTipVariant) ?? 'none'
@@ -117,13 +114,6 @@ export default function FeatureTipsModal(): JSX.Element | null {
     openSettingsPage()
   }
 
-  const openVoiceSettings = (): void => {
-    markCurrentTipSeen()
-    closeModal()
-    openSettingsTarget({ pane: 'voice', repoId: null })
-    openSettingsPage()
-  }
-
   const openSessionSearchSettings = (): void => {
     markCurrentTipSeen()
     closeModal()
@@ -180,19 +170,6 @@ export default function FeatureTipsModal(): JSX.Element | null {
           getOrcaCliFeatureTipTelemetrySource(modalData.source)
         )
         closeModal()
-        break
-      }
-      case 'enable-voice': {
-        const voice = settings?.voice ?? getDefaultVoiceSettings()
-        void updateSettings({
-          voice: {
-            ...voice,
-            enabled: true
-          }
-        })
-        closeModal()
-        openSettingsTarget({ pane: 'voice', repoId: null })
-        openSettingsPage()
         break
       }
       case 'enable-session-search': {
@@ -381,20 +358,6 @@ export default function FeatureTipsModal(): JSX.Element | null {
     )
   }
 
-  if (currentTip.action !== 'enable-voice') {
-    currentTip.action satisfies never
-    return null
-  }
-
-  return (
-    <VoiceDictationTipDialog
-      open={isOpen}
-      tip={currentTip}
-      primaryBusy={primaryBusy}
-      onOpenChange={handleOpenChange}
-      onPrimaryAction={() => void handlePrimaryAction()}
-      onSkip={handleSkip}
-      onVoiceSettingsClick={openVoiceSettings}
-    />
-  )
+  currentTip.action satisfies never
+  return null
 }

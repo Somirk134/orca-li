@@ -49,7 +49,6 @@ export function MobileSessionSurface({ controller }: { controller: MobileSession
     controller.renameTarget != null ||
     controller.showCreateBrowserModal ||
     controller.showCustomKeyModal ||
-    controller.showDictationSetup ||
     controller.deleteKeyTarget != null
   )
   const details = useSessionTitleCard(besideTabs, obscured)

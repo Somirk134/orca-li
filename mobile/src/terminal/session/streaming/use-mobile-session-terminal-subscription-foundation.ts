@@ -1,10 +1,8 @@
+import type { MobileSessionChatModel } from '../../../session/use-mobile-session-chat'
 import { useRef, useCallback, useState } from 'react'
-import type { MobileSessionNativeChatDictationModel } from '../../../session/use-mobile-session-native-chat-dictation'
 import { TerminalResumeState } from './terminal-stream-resume'
 
-export function useMobileSessionTerminalSubscriptionFoundation(
-  scope: MobileSessionNativeChatDictationModel
-) {
+export function useMobileSessionTerminalSubscriptionFoundation(scope: MobileSessionChatModel) {
   const {
     setCoveredStreamRevision,
     setTerminalKeyboardMetrics,
@@ -97,6 +95,5 @@ export function useMobileSessionTerminalSubscriptionFoundation(
   }
 }
 
-export type MobileSessionTerminalSubscriptionFoundationModel =
-  MobileSessionNativeChatDictationModel &
-    ReturnType<typeof useMobileSessionTerminalSubscriptionFoundation>
+export type MobileSessionTerminalSubscriptionFoundationModel = MobileSessionChatModel &
+  ReturnType<typeof useMobileSessionTerminalSubscriptionFoundation>

@@ -1,7 +1,3 @@
-/** Blocks that bound a rich-text caret's neighbours, so a new paragraph's start has none. */
-export const DICTATION_TEXT_BLOCK_SELECTOR =
-  'p, li, h1, h2, h3, h4, h5, h6, pre, blockquote, td, th, div'
-
 // Chinese and Japanese don't space words or after their full-width punctuation; Korean does, so Hangul spaces like Latin text.
 const UNSPACED_SCRIPT_CHAR_RE =
   /^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\u3000-\u303f\u30fb\u30fc\uff00-\uff9f\uffe0-\uffef]$/u
@@ -22,8 +18,7 @@ function getLastChar(text: string): string {
   return Array.from(text.slice(-2)).at(-1) ?? ''
 }
 
-// Dictated text and its neighbour touch with no space between: one is empty or already spaced, either is Chinese or Japanese, or punctuation binds them.
-function dictationJoinsWithoutSpace(previousText: string, nextText: string): boolean {
+function joinsWithoutSpace(previousText: string, nextText: string): boolean {
   if (!previousText || !nextText || /\s$/.test(previousText) || /^\s/.test(nextText)) {
     return true
   }
@@ -37,13 +32,7 @@ function dictationJoinsWithoutSpace(previousText: string, nextText: string): boo
   )
 }
 
-/** `before` and `text` joined with the space dictation puts between them, if any. */
-export function appendDictationText(before: string, text: string): string {
-  return `${before}${dictationSeparators(before, text, '').leading}${text}`
-}
-
-/** The spaces dictated text needs between the text before and after where it lands, unless punctuation, Chinese or Japanese, or a quote it sits just inside joins them. */
-export function dictationSeparators(
+export function insertedTextSeparators(
   before: string,
   text: string,
   after: string
@@ -51,7 +40,7 @@ export function dictationSeparators(
   const opened = opensQuote(before.slice(-2))
   const closed = closesQuote(after) && STRAIGHT_QUOTE_RE.test(before)
   return {
-    leading: opened || dictationJoinsWithoutSpace(before, text) ? '' : ' ',
-    trailing: closed || dictationJoinsWithoutSpace(text, after) ? '' : ' '
+    leading: opened || joinsWithoutSpace(before, text) ? '' : ' ',
+    trailing: closed || joinsWithoutSpace(text, after) ? '' : ' '
   }
 }

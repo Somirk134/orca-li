@@ -1,5 +1,5 @@
 import {
-  cleanGeneratedText,
+  cleanGeneratedCommitMessage,
   excerptAgentFailureOutput,
   sanitizeAgentFailureDetail
 } from '../../../shared/source-control/ai/generation/commit-message-agent-output'
@@ -36,16 +36,15 @@ export function agentHostFailure(label: string): TextGenerationFailureFields {
   }
 }
 
-// Their stdout is a name or the user's own dictated words, not a diagnostic worth keeping in the error.
+// Generated names are excluded from diagnostic output.
 const OPERATIONS_WITHOUT_STDOUT_DETAIL: ReadonlySet<TextGenerationOperation> = new Set([
   'branch-name',
-  'conversation-name',
-  'dictation-cleanup'
+  'conversation-name'
 ])
 
-/** The agent's answer without CLI framing; dictated text keeps the lines and markers Git text drops. */
-export function cleanAgentAnswer(raw: string, operation: TextGenerationOperation): string {
-  return cleanGeneratedText(raw, operation === 'dictation-cleanup' ? 'prose' : 'git')
+/** The agent's answer without CLI framing. */
+export function cleanAgentAnswer(raw: string, _operation: TextGenerationOperation): string {
+  return cleanGeneratedCommitMessage(raw)
 }
 
 type AgentCliFailureOptions = {
@@ -106,7 +105,6 @@ const EMPTY_RESULT_FAILURES = {
 const UNCODED_EMPTY_RESULT_NAMES = {
   'branch-name': 'branch name',
   'conversation-name': 'chat name',
-  'dictation-cleanup': 'cleanup',
   'bot-suggestions': 'answer'
 } as const
 
@@ -118,7 +116,6 @@ export function emptyResultFailure(
   if (
     operation === 'branch-name' ||
     operation === 'conversation-name' ||
-    operation === 'dictation-cleanup' ||
     operation === 'bot-suggestions'
   ) {
     // Background rename failures are stored as English rename errors, outside the coded result path.

@@ -4,10 +4,7 @@ import { fixtureCos } from '../../../component-fixtures/fixture-bot-panel'
 import { makeTestBotItem } from '../../../../../shared/bots/bot-item.test-fixture'
 import type { BotItemEvent } from '../../../../../shared/bots/bot-items'
 import { BotItemBody } from './BotItemView'
-import {
-  getDefaultSettings,
-  getDefaultVoiceSettings
-} from '../../../../../shared/orca-profiles/constants'
+import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
 import { botRefKey } from '@/lib/bot-hosts'
 import { updateNativeChatComposerDraft } from '../../native-chat/drafts/native-chat-composer-draft-store'
 
@@ -58,10 +55,10 @@ export const reader = defineFixture({ width: 360, render: () => <Reader /> })
 
 const defaults = getDefaultSettings('/home/fixture')
 
-// Scrolled up from the end in the panel, with dictation on: the jump pill, the fade, and the mic.
+// Scrolled up from the end in the panel, showing the jump pill and fade.
 export const scrolledUp = defineFixture({
   width: 360,
-  store: { settings: { ...defaults, voice: { ...getDefaultVoiceSettings(), enabled: true } } },
+  store: { settings: { ...defaults } },
   render: () => (
     <div className="bg-sidebar">
       <Reader />

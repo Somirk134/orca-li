@@ -1,4 +1,3 @@
-import type { DictationTerm } from '../speech/dictation/dictation-dictionary'
 import type { RepoIcon } from './appearance/repo-icon'
 import type { GhAccountBinding } from '../github/accounts/account-binding'
 import type { GitHubRepositoryIdentity } from '../github/repositories/repository-identity'
@@ -109,8 +108,6 @@ export type Repo = {
   projectHostSetupMethod?: RepoProjectHostSetupMethod
   /** Local row a WSL host now owns, kept for a downgrade; set only by the mover's retention pass. */
   orcadRetained?: OrcadRetainedMarker
-  /** Dictation terms used only in this repo, kept in Orca (on the repo's host), never in the checkout. */
-  dictationTerms?: DictationTerm[]
   /** Browser profile new tabs in this repo use, on the repo's own host. Absent follows the Browser setting. */
   browserProfileId?: string
 }

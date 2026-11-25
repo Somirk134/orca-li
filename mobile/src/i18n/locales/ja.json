@@ -837,24 +837,6 @@
       "textMacro": "テキストマクロ",
       "textMacroHint": "カスタムのテキストコマンドを送信"
     },
-    "dictationSetupSheet": {
-      "description": "ここからモデルをダウンロードまたは選択し、ペアリング済みのコンピュータでディクテーションを有効にできます。",
-      "download": "ダウンロード",
-      "downloadFailed": "ダウンロードに失敗しました",
-      "downloadModel": "{{model}} をダウンロード",
-      "enabled": "ディクテーションを有効にする",
-      "inUse": "使用中",
-      "loadFailed": "読み込みに失敗しました",
-      "modelExtracting": "{{details}} · 展開中…",
-      "modelProgress": "{{details}} · {{progress}}%",
-      "modelSize": "{{size}} MB",
-      "recommended": "推奨",
-      "selectFailed": "モデルを選択できませんでした",
-      "title": "音声ディクテーションを設定",
-      "updateFailed": "更新できませんでした",
-      "use": "使用",
-      "useModel": "{{model}} を使用"
-    },
     "diffReviewBody": {
       "binaryDiff": "バイナリ差分",
       "binaryMessage": "モバイルではこのファイルをテキストで表示できません。",
@@ -1143,17 +1125,6 @@
       "wslSelectedAccount": "WSL {{distro}} 上で選択されている管理アカウント",
       "wslSelectedAccountConfirmMessage": "WSL {{distro}} 上で選択されている管理アカウントの獲得済みリセット枠を 1 回分使用し、対象の使用量ウィンドウを直ちにリセットします。"
     },
-    "voiceModelList": {
-      "deleteModel": "{{label}} を削除",
-      "downloadModel": "{{label}} をダウンロード",
-      "inUse": "使用中",
-      "modelExtracting": "{{size}} · 展開中…",
-      "modelProgress": "{{size}} · {{progress}}%",
-      "modelSize": "{{size}} MB",
-      "recommended": "推奨",
-      "use": "使用",
-      "useModel": "{{label}} を使用"
-    },
     "workspaceDetailPlaceholder": {
       "description": "サイドバーからワークスペースを選択すると、そのターミナルがここに開きます。",
       "title": "開いているワークスペースはありません"
@@ -1380,78 +1351,6 @@
       }
     }
   },
-  "dictation": {
-    "setup": {
-      "alreadyActive": "コンピュータまたは別のスマートフォンで、すでにディクテーションを使用中です。複数のデバイスから同時にディクテーションするには、コンピュータの Orca をアップデートしてください。",
-      "cloudModelNeedsKey": "OpenAI キーが必要",
-      "deleteFailed": "モデルの削除に失敗しました。",
-      "desktopUpdateRequired": "モバイルの音声設定を使用するには、ペアリング済みのデスクトップの Orca アプリを更新してください。",
-      "downloadFailed": "ダウンロードの開始に失敗しました。",
-      "loadFailed": "ディクテーションモデルの読み込みに失敗しました。",
-      "modelBusy": "別のデバイスが異なる音声モデルでディクテーション中です。終わってから、もう一度お試しください。",
-      "repairRequired": "ディクテーションを使用するには、このスマートフォンをコンピュータと再度ペアリングしてください。",
-      "serverUpdateRequired": "音声ディクテーションを使用するには、このサーバーの Orca を更新してください。",
-      "sessionLimit": "このコンピュータでディクテーション中のデバイスが多すぎます。いずれかが終わってから、もう一度お試しください。",
-      "sessionLost": "ディクテーション中にコンピュータとの接続が切れました。再試行してください。",
-      "updateFailed": "ディクテーション設定の更新に失敗しました。"
-    },
-    "controls": {
-      "start": "音声入力",
-      "starting": "音声入力を開始しています",
-      "stop": "停止して挿入",
-      "finishing": "音声入力を仕上げています",
-      "cancel": "音声入力をキャンセル",
-      "meterOnPhone": "録音中、{{duration}}、このスマートフォンで処理",
-      "meterOn": "録音中、{{duration}}、{{computer}} で処理",
-      "meterOnComputer": "録音中、{{duration}}、コンピュータで処理",
-      "meter": "録音中、{{duration}}",
-      "durationMinutesSeconds": "{{minutes}} {{seconds}}",
-      "durationSeconds_one": "{{count}} 秒",
-      "durationSeconds_other": "{{count}} 秒",
-      "durationMinutes_one": "{{count}} 分",
-      "durationMinutes_other": "{{count}} 分",
-      "discard": "録音を破棄",
-      "retry": "音声入力を再試行",
-      "retryShort": "再試行"
-    },
-    "status": {
-      "finishingOn": "{{computer}} で仕上げています",
-      "finishingOnComputer": "コンピュータで仕上げています",
-      "movedTo": "{{computer}} に切り替えました",
-      "movedToComputer": "コンピュータに切り替えました"
-    },
-    "failure": {
-      "connectionLost": "接続が切れました",
-      "connectionSlow": "接続が遅すぎます",
-      "phoneStopped": "このスマートフォンで停止しました",
-      "stopped": "音声入力が停止しました",
-      "recordingKept": "録音は保持されています"
-    },
-    "announce": {
-      "typedInto": "{{target}} に入力しました",
-      "insertedIn": "{{target}} に挿入しました",
-      "listeningOnPhone": "聞き取り中。このスマートフォンで文字起こししています。",
-      "listeningOn": "聞き取り中。{{computer}} で文字起こししています。",
-      "listeningOnComputer": "聞き取り中。コンピュータで文字起こししています。",
-      "finishing": "仕上げ中。",
-      "inserted": "挿入しました。",
-      "cancelled": "音声入力をキャンセルしました。",
-      "movedTo": "このスマートフォンでの文字起こしが止まりました。{{computer}} で続けます。",
-      "movedToComputer": "このスマートフォンでの文字起こしが止まりました。コンピュータで続けます。",
-      "stoppedKept": "音声入力が停止しました。{{reason}}。録音は保持されています。",
-      "stoppedKeptGeneric": "音声入力が停止しました。録音は保持されています。",
-      "stillListening": "聞き取りを続けています。"
-    },
-    "pill": {
-      "open": "開く",
-      "listening": "聞き取り中",
-      "starting": "開始中",
-      "finishing": "仕上げ中",
-      "stopped": "音声入力が停止しました",
-      "label": "{{target}} への音声入力、{{duration}}",
-      "hint": "ダブルタップで戻る"
-    }
-  },
   "files": {
     "fileExplorerPanel": {
       "backToSession": "セッションに戻る",
@@ -1622,21 +1521,6 @@
       "showUsageFor": "使用状況を表示するデスクトップ",
       "updatedAgo": "{{time}}前に更新",
       "updatedJustNow": "たった今更新"
-    }
-  },
-  "hooks": {
-    "dictationDesktopStart": {
-      "recordingFailed": "マイクでの録音を開始できませんでした"
-    },
-    "useMobileDictation": {
-      "inputClosed": "このセッションが入力を受け付けなくなったため、音声ディクテーションを停止しました。再試行してください。",
-      "microphoneInitFailed": "マイクの初期化に失敗しました",
-      "microphoneInterrupted": "マイクの使用が中断されたため、音声ディクテーションを停止しました。再試行してください。",
-      "microphonePermissionDenied": "マイクの使用が許可されていません",
-      "noSpeech": "音声が検出されませんでした。",
-      "phoneUnavailable": "この端末での音声入力は準備ができていません。音声設定でダウンロードするか、「自動」を選んでください。",
-      "phoneFailed": "この端末での音声入力が停止しました。もう一度お試しください。",
-      "phoneBusy": "この端末の音声入力はまだ起動中です。少し待ってからもう一度お試しください。"
     }
   },
   "host": {
@@ -2564,12 +2448,7 @@
       "sendingImage": "画像を送信中…"
     },
     "terminalLiveInputStatus": {
-      "listening": "聞き取り中",
       "liveInput": "リアルタイム入力",
-      "preparingMic": "マイクを準備中",
-      "processing": "処理中",
-      "releaseMicHint": "マイクボタンから指を離すと停止",
-      "startingMic": "マイクを起動中",
       "uploadingImage": "ホストに画像をアップロード中",
       "uploadingImageTitle": "画像をアップロード中"
     },
@@ -2655,13 +2534,6 @@
       "pathCopied": "パスをコピーしました",
       "saveFailed": "保存に失敗しました。",
       "saved": "保存済み"
-    },
-    "useNativeChatDictation": {
-      "insertFailed": "ディクテーションの結果を挿入できませんでした。",
-      "insertFailedCopied": "ディクテーションの結果を挿入できず、クリップボードにコピーしました。",
-      "inserted": "ディクテーションの結果を挿入しました。",
-      "stoppedAtCloudLimit": "クラウドの10分の上限に達したため、ディクテーションが停止しました。",
-      "stoppedAfterSilenceSeconds": "{{seconds}} 秒間無音だったため停止しました"
     },
     "useNativeChatStop": {
       "stopNotSent": "停止要求を送信できませんでした。",
@@ -2944,8 +2816,7 @@
       "chatUi": "Chat UI",
       "notifications": "通知",
       "terminal": "ターミナル",
-      "troubleshooting": "トラブルシューティング",
-      "voice": "音声"
+      "troubleshooting": "トラブルシューティング"
     },
     "menuScreen": {
       "privacyPolicy": "プライバシーポリシー",
@@ -3011,44 +2882,8 @@
     "uiLanguageSettingsSection": {
       "pseudoLanguage": "疑似言語 (en-XA)"
     },
-    "voiceSettingsScreen": {
-      "connectDesktop": "音声設定を管理するには、デスクトップに接続してください。",
-      "deleteFailed": "削除に失敗しました",
-      "dictationDescription": "デスクトップでフォーカスされている任意のペインに、音声でテキストを入力できます。",
-      "dictationHeading": "ディクテーション",
-      "dictationMode": "ディクテーションモード",
-      "dictationModeDescription": "トグル：1 回押すと開始し、もう一度押すと停止します。ホールド：押している間だけ音声入力します。",
-      "dictationModeWithAutoDescription": "自動：タップで開始と停止。コンピュータではショートカットを押し続けると離すまで録音します。ホールド：押している間だけ音声入力します。トグル：1 回押すと開始し、もう一度押すと停止します。",
-      "autoMode": "自動",
-      "downloadFailed": "ダウンロードに失敗しました",
-      "enableDictation": "音声ディクテーションを有効にする",
-      "holdMode": "ホールド",
-      "loadFailed": "音声設定の読み込みに失敗しました。",
-      "loadFailedMessage": "音声設定の読み込みに失敗しました。",
-      "noneSelected": "未選択",
-      "selectModelFailed": "モデルを選択できませんでした",
-      "speechModel": "音声モデル",
-      "speechModelHeading": "音声モデル",
-      "title": "音声",
-      "toggleMode": "トグル",
-      "updateFailed": "更新できませんでした"
-    },
     "agents": {
       "permissionOwnAll": "Agent 独自の設定"
-    },
-    "voiceTranscribeOn": {
-      "heading": "文字起こしの場所",
-      "description": "この端末で聞き取った音声は端末の外に出ません。「自動」では、この端末で文字起こしできないときにコンピュータを使います。",
-      "automatic": "自動",
-      "phone": "この端末",
-      "computer": "コンピュータ",
-      "phoneReady": "この端末で使用可能",
-      "phoneNeedsDownload": "言語のダウンロードが必要",
-      "phoneDownloading": "ダウンロード中… {{progress}}%",
-      "phoneUnsupported": "この端末では使用できません",
-      "download": "この端末にダウンロード",
-      "downloadSize": "約 {{size}} MB",
-      "phoneChecking": "確認中…"
     }
   },
   "sourceControl": {
@@ -3457,9 +3292,6 @@
       "planModelUnavailable": "モデル「{{model}}」は {{label}} で利用できません。",
       "planModelWithoutThinking": "モデル「{{model}}」は思考の強度設定に対応していません。",
       "planThinkingLevelInvalid": "思考レベル「{{level}}」は {{model}} では無効です。",
-      "commandTemplateEmptyDictationCleanup": "音声入力のクリーンアップ用のコマンドテンプレートが空です。",
-      "dictationCleanupAgentUnsupported": "設定 -> 音声 -> クリーンアップ で、AI クリーンアップに対応した Agent を選択してください。対応している Agent: {{agents}}、またはカスタムコマンド。",
-      "agentCannotGenerateDictationCleanup": "Agent「{{agent}}」は音声入力のクリーンアップに対応していません。対応している Agent: {{agents}}、またはカスタムコマンド。",
       "promptTooLargeForArgument": "{{label}} のプロンプトが大きすぎるため、単一のコマンドライン引数として渡せません。ステージする変更を減らして、もう一度お試しください。",
       "promptTooLargeForWindows": "{{label}} のプロンプトが Windows のコマンドラインには大きすぎます。ステージする変更を減らして、もう一度お試しください。",
       "pullRequestDetailsUnparseable": "生成された PR の詳細を解析できませんでした。",
@@ -4534,7 +4366,6 @@
     }
   },
   "bots": {
-    "section": {},
     "link": {
       "pairTitle": "コンピュータをペアリング",
       "pairRequired": "このリンクを開くには、このスマートフォンをコンピュータとペアリングしてから、もう一度リンクを開いてください。",

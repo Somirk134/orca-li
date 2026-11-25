@@ -2,9 +2,8 @@
 // comment shows in Activity at once while it goes (one that fails stays there with Retry). Closing the
 // panel keeps each item's draft, photos too, for the session. Offline, Comment waits. While the agent's
 // question waits, "Replying to" names it, as on the desktop; its × sends the comment as one of its own.
-// The chat's field and mic: the session's dictation lands here while the box is its target. Photos
-// attach with the chat's + and thumbnails, each named [Image #N] in the words.
-import { useCallback, useContext, useEffect, useRef, useState, type RefObject } from 'react'
+// Photos attach with the chat's + and thumbnails, each named [Image #N] in the words.
+import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
 import { Pressable, Text, View, type HostInstance, type TextInputInstance } from 'react-native'
 import { WifiOff, X } from 'lucide-react-native'
 import type { BotItem, BotItemCommentSkill } from '../../../../src/shared/bots/bot-items'
@@ -16,7 +15,6 @@ import { MAX_SKILL_REFS } from '../../../../src/shared/rpc-contract/structured-a
 import { SKILL_DISCOVER_WORKSPACE_CAPABILITY } from '../../../../src/shared/skills/capabilities/skill-install-capability'
 import { MobileNativeChatComposerSuggestions } from '../../session/native-chat/composer/menus/MobileNativeChatComposerMenu'
 import { useMobileNativeChatComposerMenu } from '../../session/native-chat/composer/menus/use-mobile-native-chat-composer-menu'
-import { shownDictationPreview } from '../../session/native-chat/composer/menus/mobile-native-chat-bot-mention-display'
 import { useMobileNativeChatWorkspaceCatalog } from '../../session/native-chat/composer/attachments/use-mobile-native-chat-workspace-catalog'
 import { useRouteCapability } from '../../worktree/execution-hosts/use-route-capability'
 import { ComposerSendButton } from '../../components/composer-input/ComposerSendButton'
@@ -25,18 +23,10 @@ import { MobileNativeChatComposerAttachments } from '../../session/native-chat/c
 import { COMPOSER_COMPACT_CONTROL_SIZE } from '../../components/composer-input/composer-input-styles'
 import { useMobileTranslation } from '../../i18n/use-mobile-translation'
 import { MobileNativeChatComposerField } from '../../session/native-chat/composer/field/MobileNativeChatComposerField'
-import { MobileNativeChatComposerMic } from '../../session/native-chat/composer/dictation/MobileNativeChatComposerMic'
-import { MobileNativeChatDictationLeading } from '../../session/native-chat/composer/dictation/MobileNativeChatDictationLeading'
-import { useMobileNativeChatComposerDictation } from '../../session/native-chat/composer/dictation/use-mobile-native-chat-composer-dictation'
-import {
-  blurMobileNativeChatTextDestination,
-  focusMobileNativeChatTextDestination
-} from '../../session/native-chat/composer/drafts/mobile-native-chat-draft-inputs'
 import type { RpcClient } from '../../transport/rpc/rpc-client-contract'
 import { colors, pressedStyle, radii, spacing, typography } from '../../theme/mobile-theme'
 import { themedStyleSheet } from '../../theme/themed-styles'
 import { useMobileColorScheme } from '../../theme/use-mobile-color-scheme'
-import { BotItemCommentMicContext } from './bot-item-comment-mic'
 import { MobileBotItemReplyQuote } from './MobileBotItemReplyQuote'
 import { useBotDraftImages } from '../use-bot-draft-images'
 import {
@@ -92,14 +82,12 @@ export function MobileBotItemCommentBox({
 }) {
   useMobileColorScheme()
   const t = useMobileTranslation()
-  const mic = useContext(BotItemCommentMicContext)
   const key = botItemCommentDraftKey(hostId, item.uid)
   const [text, setTextState] = useState(() => drafts.get(key) ?? '')
   // The question whose "Replying to" the owner closed.
   const [unmarked, setUnmarked] = useState<string | null>(null)
   const quote = question && unmarked !== question.id ? question : null
   const [error, setError] = useState<string | null>(null)
-  const cancelRef = useRef<HostInstance>(null)
   const { uid } = item
   const setText = useCallback(
     (next: string) => {
@@ -117,11 +105,6 @@ export function MobileBotItemCommentBox({
       shownDrafts.delete(key)
     }
   }, [key, setText])
-  // A late transcript lands in this item's draft even after the box closed.
-  const insertDictation = useCallback(
-    (insert: (draft: string) => string) => setText(insert(drafts.get(key) ?? '')),
-    [setText, key]
-  )
   const boxRef = useRef<HostInstance>(null)
   const catalog = useMobileNativeChatWorkspaceCatalog(
     {
@@ -156,22 +139,6 @@ export function MobileBotItemCommentBox({
     },
     focusField: () => input.current?.focus()
   })
-  const placeCaret = menu.placeCaret
-  const scope = `bot-item-comment:${uid}`
-  useEffect(() => () => blurMobileNativeChatTextDestination(scope), [scope])
-  const dictation = useMobileNativeChatComposerDictation({
-    draftScopeKey: scope,
-    value: text,
-    insertDictation,
-    placeCaret
-  })
-  // The mic makes this box the dictation's target before it starts, as focusing it does.
-  const target = (run: (() => void) | undefined) =>
-    run &&
-    (() => {
-      focusMobileNativeChatTextDestination(scope)
-      run()
-    })
   const photos = useBotDraftImages({
     client,
     draftKey: uid,
@@ -179,13 +146,9 @@ export function MobileBotItemCommentBox({
     editText: (change) => (shownDrafts.get(key) ?? setText)(change(drafts.get(key) ?? '')),
     showToast
   })
-  const micActive = mic?.micActive ?? false
   // Send waits for every photo's upload, as on the desktop.
   const canSend =
-    online &&
-    (text.trim().length > 0 || photos.images.length > 0) &&
-    !photos.uploading &&
-    !micActive
+    online && (text.trim().length > 0 || photos.images.length > 0) && !photos.uploading
   const send = () => {
     if (canSend) {
       let skills: BotItemCommentSkill[]
@@ -250,7 +213,7 @@ export function MobileBotItemCommentBox({
       ) : null}
       <View style={styles.row}>
         {attachTo ? (
-          <View style={styles.micSlot}>
+          <View style={styles.attachSlot}>
             <MobileNativeChatComposerAttachButton
               onAttachImage={() => void photos.attach()}
               onAttachFiles={undefined}
@@ -265,13 +228,10 @@ export function MobileBotItemCommentBox({
             ref={input}
             value={menu.display.text}
             skillToken={menu.skillToken}
-            dictationPreview={shownDictationPreview(dictation.preview)}
             onChangeText={menu.onFieldChange}
-            onFocus={() => focusMobileNativeChatTextDestination(scope)}
             // Controlled only transiently right after an autocomplete insert.
             selection={menu.pendingSelection ?? undefined}
             onSelectionChange={(event) => {
-              dictation.readSelection(menu.dictationAnchor(event))
               menu.onSelectionChange(event.nativeEvent.selection)
             }}
             onKeyboardSubmit={() => {
@@ -295,18 +255,6 @@ export function MobileBotItemCommentBox({
             selectionColor={colors.textPrimary}
           />
         </View>
-        {mic?.onMicPress ? (
-          // Centred on the compact send button's row, so the two sit level.
-          <View style={styles.micSlot}>
-            <MobileNativeChatComposerMic
-              {...mic}
-              onMicPress={target(mic.onMicPress)}
-              onMicPressIn={target(mic.onMicPressIn)}
-              cancelRef={cancelRef}
-              disabled={!online}
-            />
-          </View>
-        ) : null}
         <ComposerSendButton
           size="compact"
           onPress={send}
@@ -315,19 +263,6 @@ export function MobileBotItemCommentBox({
           label={t('bots.items.comment.submit', 'Comment')}
         />
       </View>
-      {mic ? (
-        <View style={styles.dictation}>
-          <MobileNativeChatDictationLeading
-            micActive={micActive}
-            micStarting={mic.micStarting}
-            micProcessing={mic.micProcessing}
-            cancelRef={cancelRef}
-            trailing={null}
-          >
-            {null}
-          </MobileNativeChatDictationLeading>
-        </View>
-      ) : null}
       {error || notice ? (
         <View style={styles.notice}>
           {notice && !error ? <WifiOff size={12} color={colors.textSecondary} /> : null}
@@ -355,8 +290,7 @@ const styles = themedStyleSheet(() => ({
   quote: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm },
   quoteText: { flex: 1, minWidth: 0 },
   field: { flex: 1 },
-  micSlot: { height: COMPOSER_COMPACT_CONTROL_SIZE, justifyContent: 'center' },
-  dictation: { flexDirection: 'row', alignItems: 'center' },
+  attachSlot: { height: COMPOSER_COMPACT_CONTROL_SIZE, justifyContent: 'center' },
   notice: {
     flexDirection: 'row',
     alignItems: 'flex-start',

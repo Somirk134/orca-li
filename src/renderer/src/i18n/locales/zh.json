@@ -1037,11 +1037,6 @@
       "noResults": "没有与“{{value0}}”匹配的设置",
       "moreResults": "还有 {{value0}} 项 · 继续输入以缩小范围"
     },
-    "voice": {
-      "cleanup": {
-        "recipeDescription": "在听写文本插入前进行整理"
-      }
-    },
     "bots": {
       "tidyUp": {
         "everyNightLine": "每晚凌晨 3 点之后，或这台电脑唤醒后",
@@ -2564,8 +2559,6 @@
         "17005c73d4": "打开入门清单，查看设置与里程碑",
         "ded9e9032f": "入门清单",
         "5f32ac08f3": "完成 Orca 核心工作流的入门清单",
-        "8ac3de82f5": "设备端模型本地语音转文字",
-        "6a50cdcd7c": "语音",
         "0059bd17f3": "让代理控制本机应用",
         "b35e92364b": "计算机控制",
         "cd50cec5d7": "通过 Orca 协调多个编码代理",
@@ -8872,25 +8865,6 @@
           "e1b1724793": "编码智能体请求权限或提出问题",
           "05f5c5ab50": "智能体需要输入"
         },
-        "OpenAiTranscriptionKeyDialog": {
-          "d246b2bdb3": "本地运行时密钥使用 Electron 加密存储(如果可用)存储在 ~/.orca 中",
-          "c3380e4ca5": "sk-...",
-          "2f797018f0": "API 密钥已配置",
-          "07ed3e512e": "仅当选择 OpenAI 语音模型时，音频才会发送到 OpenAI",
-          "bce1b6d18a": "保存密钥",
-          "be6c3f2eba": "清除键",
-          "bf1ff9c891": "OpenAI 转录",
-          "c3dfb3840e": "API密钥"
-        },
-        "OpenAiTranscriptionSettingsRow": {
-          "85c589cd61": "添加API密钥",
-          "ae2df8f511": "断开 OpenAI API 密钥",
-          "a622bc3b37": "更换密钥",
-          "3b0ab3fc0b": "已连接",
-          "893790e13b": "在选择云语音转文本模型之前添加 OpenAI API 密钥",
-          "b59b9b2b51": "为云语音转文本模型配置的 API 密钥",
-          "ff28e99b54": "OpenAI 转录"
-        },
         "OpenInMenuSetting": {
           "03b00b1f64": "定制应用程序",
           "c1d817e027": "额外",
@@ -9386,7 +9360,6 @@
           "7807c11c4d": "通用",
           "6855b0f77d": "完成 Orca 并行代理工作流所需的核心步骤",
           "6d119427ef": "入门清单",
-          "5063bb47a5": "语音",
           "7118953f14": "让代理控制本机应用",
           "475980f53d": "通过 Orca 协调多个编码代理",
           "00c3a7950d": "编排",
@@ -9908,28 +9881,6 @@
         },
         "UIZoomControl": {
           "c2c64b24d0": "重置"
-        },
-        "VoicePane": {
-          "68de13f72c": "删除模型失败",
-          "cfde55c7b0": "下载模型失败",
-          "ba4a900d1d": "听写模式",
-          "62d2a84d31": "无法清除 OpenAI API 密钥",
-          "37aba8bb63": "OpenAI API 密钥已清除",
-          "8572bbb537": "无法保存 OpenAI API 密钥",
-          "506df81ba6": "OpenAI API 密钥已保存",
-          "91980ce124": "{{value0}} MB",
-          "61a16c8141": "正在提取...",
-          "174da92062": "保持",
-          "118b3c2dee": "切换",
-          "ad5d036ecc": "无法请求麦克风权限，未启用语音听写",
-          "f9a9cf6928": "启用语音听写之前需要麦克风许可",
-          "1eac933202": "打开 macOS 隐私和安全，授予访问权限后再次启用听写",
-          "cd9fe37556": "已授予麦克风权限",
-          "6fa734ed95": "删除 {{value0}}",
-          "openAiKeyName": "您的 OpenAI 转录密钥",
-          "dictationModeAuto": "自动",
-          "speechGpuLabel": "使用 GPU",
-          "c5ea32143e": "语音模型"
         },
         "WorktreeSymlinksSection": {
           "1c1e35b219": "删除 {{value0}}",
@@ -11734,64 +11685,6 @@
             }
           }
         },
-        "voice": {
-          "pane": {
-            "search": {
-              "f6e0dfa61c": "云",
-              "2d206de105": "API密钥",
-              "04c25a6fb0": "开放伊",
-              "b9dee49cd7": "下载",
-              "10d45a9fce": "时间",
-              "3d8b853963": "演讲",
-              "080202facb": "模型",
-              "7640ed9848": "语音",
-              "56defcd6c3": "选择用于听写的本地或云语音转文本模型",
-              "931b1a9e53": "即按即说",
-              "064a9bd94a": "保持",
-              "6fa48bcd41": "切换",
-              "d86f5600da": "模式",
-              "089d31a45b": "听写",
-              "748b33e531": "切换或按住说话听写行为",
-              "e360027a65": "麦克风",
-              "698376a38d": "语音听写功能的主开关",
-              "322d457a0d": "转录",
-              "dcc7846641": "配置用于云语音转文本模型的 OpenAI API 密钥",
-              "microphoneTitle": "麦克风",
-              "microphoneDescription": "选择语音听写使用的输入设备",
-              "micInput": "输入",
-              "micDevice": "设备",
-              "micAirpods": "耳机",
-              "micDefault": "系统默认",
-              "dictationLanguageDescription": "告诉语音模型你说的是哪种语言。",
-              "dictationLanguageKeyword": "语言",
-              "modelUnloadDescription": "选择何时从内存中卸载本地语音模型。",
-              "modelUnloadKeyword": "卸载",
-              "modelMemoryKeyword": "内存",
-              "fillerWordsDescription": "从听写文本中去掉“嗯”“呃”之类的语气词。",
-              "fillerWordsKeyword": "语气词",
-              "vocabularyTitle": "词汇",
-              "vocabularyDescription": "听写按你的写法拼写的名称和代码术语，可用于个人或某个仓库。",
-              "vocabularyKeyword": "词典",
-              "7f5a2416a6": "语音模型",
-              "9d83747eae": "听写语言",
-              "ffaa3efe7c": "OpenAI 转录",
-              "c7a7eaa0da": "移除语气词",
-              "d0c230c061": "听写模式",
-              "silenceStopTitle": "静音后停止",
-              "silenceStopDescription": "选择你停止说话后听写还会继续听多久。",
-              "silenceStopKeyword": "静音",
-              "dictationTitle": "听写",
-              "shortcutTitle": "快捷键",
-              "shortcutDescription": "开始听写的按键。",
-              "shortcutKeyword": "键盘",
-              "keepLoadedTitle": "保持模型加载",
-              "gpuKeyword": "显卡",
-              "cleanupDescription": "在文本插入前，用你的智能体修正标点、数字和口头更正",
-              "cleanupKeyword": "纠正词",
-              "cleanupScratchKeyword": "撤回刚才的话"
-            }
-          }
-        },
         "source": {
           "control": {
             "action": {
@@ -12854,18 +12747,6 @@
           "cardTitle": "Cloud VM",
           "cardDescription": "根据环境配方为每个工作区创建",
           "setUpRecipes": "设置配方"
-        },
-        "VoiceMicrophoneSetting": {
-          "systemDefault": "系统默认",
-          "unavailable": "不可用",
-          "label": "麦克风",
-          "accessHint": "允许麦克风访问以列出输入设备",
-          "allowAccess": "允许访问",
-          "noMicrophoneFound": "未找到麦克风，请连接麦克风后重试",
-          "openFailedDetail": "无法打开麦克风，{{value0}}",
-          "openFailed": "无法打开麦克风",
-          "openedSystemSettings": "已打开 macOS“隐私与安全性”设置，请授予麦克风访问权限后重试",
-          "permissionDenied": "麦克风访问被阻止，请在系统设置中授予权限后重试"
         },
         "GlobalWorktreeVisibilitySourcesSetting": {
           "saveFailed": "无法保存可见性默认值",
@@ -16146,7 +16027,6 @@
           },
           "TerminalSlide": {
             "0bb39f8fe6": "发送",
-            "69334b4b10": "语音输入",
             "29f2d13839": "输入命令…",
             "817090af40": "Ctrl+C",
             "53ff909568": "选项卡",
@@ -16716,10 +16596,7 @@
                 "0080bc86eb": "安装 CLI 与技能",
                 "9b58bc5d7a": "使用 <shortcut> 跳转到工作树",
                 "655fc3cb5a": "搜索工作树、切换标签、调整设置或新建工作树，全程不必离开键盘",
-                "eb5e9e90ec": "知道了",
-                "5221facada": "在任意窗格中听写",
-                "5d69275490": "在当前聚焦的窗格开始语音听写，再次使用快捷键即可停止",
-                "24aaad376f": "设置听写"
+                "eb5e9e90ec": "知道了"
               }
             }
           }
@@ -17728,46 +17605,6 @@
           "diffCommentZoneCard": {
             "noteAlreadySent": "备注已发送"
           }
-        }
-      },
-      "dictation": {
-        "DictationController": {
-          "de136f1199": "语音错误：{{value0}}",
-          "55127a3706": "听写失败：{{value0}}",
-          "bb7f599ee7": "打开设置",
-          "2d5b9fabf9": "麦克风访问被拒绝，在系统设置中授予访问权限，然后重新启动 Orca",
-          "noModel": "尚未选择语音模型，请前往\"设置 > 语音\"下载模型",
-          "disabled": "语音听写已禁用，请前往\"设置 > 语音\"启用",
-          "notReady": "语音模型尚未就绪，请前往\"设置 > 语音\"下载模型",
-          "modelNeedsUpdate": "你的语音模型需要更新才能继续使用。请在“设置 > 语音”中更新到更快的版本。",
-          "unknownModel": "所选模型已不可用，请前往\"设置 > 语音\"选择其他模型",
-          "5d2c3e7ae3": "未检测到语音",
-          "micFallback": "所选麦克风不可用，改用系统默认",
-          "micDisconnected": "麦克风已断开，听写已停止，",
-          "cloudLimitReached": "已达 10 分钟云端上限。听写已停止。",
-          "retryUnmatched": "重试时无法判断哪些字词已输入，因此已全部插入。"
-        },
-        "dictation-transcript-delivery": {
-          "copiedAfterFailedInsert": "无法插入听写内容，已复制到剪贴板。",
-          "copiedWithoutTarget": "没有聚焦的文本框，已将听写内容复制到剪贴板。",
-          "lost": "无法插入或复制听写内容。"
-        },
-        "DictationIndicator": {
-          "4977162383": "音量过大",
-          "finishing": "正在完成…",
-          "listening": "正在聆听…",
-          "cancel": "取消",
-          "finish": "完成",
-          "oneMinuteLeft": "还剩 1 分钟。",
-          "sendsWhenLanded": "文字送达后自动发送",
-          "entersWhenLanded": "文字送达后自动按 Enter"
-        },
-        "DictationPillFailure": {
-          "discard": "舍弃录音",
-          "modelFailed": "无法加载语音模型。",
-          "transcribeFailed": "无法转录。已保留录音。",
-          "openSettings": "打开设置",
-          "retry": "重试"
         }
       },
       "dashboard": {
@@ -20227,8 +20064,6 @@
         "fileCount_other": "{{count}} 个文件",
         "filesLoadFailed": "无法加载文件",
         "attach": "附加文件",
-        "startDictation": "开始听写",
-        "stopDictation": "停止听写",
         "noSkills": "没有匹配的技能",
         "localAttachmentUnsupported": "远程会话不支持本地附件",
         "attachFailed": "无法附加 {{files}}",
@@ -22390,203 +22225,6 @@
         "promptSuggestionsSearchNext": "下一条提示词",
         "promptSuggestionsSearchGhost": "幽灵文本"
       },
-      "voice": {
-        "dictationLanguage": {
-          "unsupported": "{{model}} 不支持{{language}}，因此会自动检测语言。",
-          "auto": "自动检测",
-          "rated": "你说的语言。质量按此语言评分。",
-          "alwaysUses": "你说的语言。{{model}} 始终使用{{language}}。",
-          "detectsItself": "你说的语言。{{model}} 会自动识别。"
-        },
-        "modelUnload": {
-          "cloud": "云端模型在服务商的服务器上运行，因此这里不会加载任何内容。"
-        },
-        "fillerWords": {
-          "0134406785": "移除语气词",
-          "short": "去掉“嗯”和“呃”。"
-        },
-        "input": {
-          "title": "输入",
-          "shortcut": "快捷键",
-          "changeShortcut": "更改",
-          "description": "除非你另选，否则跟随系统设置。",
-          "missing": "{{microphone}} 未连接。在它重新连接前使用系统默认设备。"
-        },
-        "language": {
-          "title": "语言"
-        },
-        "advanced": {
-          "title": "高级"
-        },
-        "setup": {
-          "savedMicrophone": "你的麦克风"
-        },
-        "quality": {
-          "unsupported": "不支持你的语言",
-          "unmeasured": "未测量",
-          "poor": "差",
-          "fair": "一般",
-          "good": "良好",
-          "veryGood": "很好",
-          "excellent": "优秀"
-        },
-        "models": {
-          "retired": "已不再提供。删除即可释放空间。",
-          "sendsToOpenAi": "会把你的音频发送给 OpenAI。",
-          "delete": "删除",
-          "inUse": "使用中",
-          "use": "使用",
-          "setUpCloud": "设置",
-          "download": "下载",
-          "cloud": "云端",
-          "where": "模型运行位置",
-          "local": "这台电脑",
-          "sendsToCompatible": "会把你的音频发送到你设置的服务。",
-          "downloadingProgress": "正在下载，{{done}} / {{total}} MB（{{percent}}%）",
-          "needsUpdate": "需要为更快的引擎下载一次。",
-          "recommended": "推荐",
-          "columnModel": "模型",
-          "columnQuality": "质量",
-          "columnSize": "大小",
-          "about": {
-            "parakeetV3": "速度快。支持 {{languages}} 种欧洲语言。",
-            "parakeetV2": "速度快。仅支持英语，英语最准确。",
-            "parakeetUnifiedEn": "仅限英语。说话时即时显示文字。",
-            "whisperTiny": "下载最小。适合试用听写。",
-            "whisperTurbo": "语言最多，约 100 种。没有 GPU 时较慢。",
-            "senseVoice": "速度快。适用于中文、日语和韩语。",
-            "nemotron": "{{languages}} 种语言，包括阿拉伯语、印地语和日语。"
-          }
-        },
-        "vocabulary": {
-          "title": "词汇",
-          "description": "按你的写法拼写的名称和代码术语。如果模型总是听错，可以加上它听成的说法。",
-          "repoScope": "仅在 {{repo}} 中听写时使用。",
-          "personalScope": "在所有仓库中使用。",
-          "scope": "术语范围",
-          "personal": "个人 · {{total}}",
-          "repo": "{{repo}} · {{total}}",
-          "heardAsChip": "← {{heardAs}}",
-          "remove": "移除 {{term}}",
-          "term": "词语或短语",
-          "heardAs": "听成（可选）",
-          "heardAsLabel": "听成",
-          "add": "添加",
-          "repoNameHint": "将仓库名用作提示",
-          "repoNameHintDescription": "帮助识别仓库名称。",
-          "repoSaveFailed": "无法保存仓库的术语。运行此仓库的主机可能需要更新 Orca。"
-        },
-        "micTest": {
-          "test": "测试",
-          "recording": "正在录音 {{elapsed}} / {{limit}}",
-          "stop": "停止",
-          "hint": "像平时听写那样说一句话。",
-          "playing": "正在回放 {{elapsed}}",
-          "skip": "跳过",
-          "levelGood": "音量正常",
-          "levelQuiet": "声音很小。请检查麦克风或靠近一些。",
-          "playAgain": "再听一遍",
-          "testAgain": "重新测试",
-          "listening": "{{model}} 也在听…",
-          "heardLabel": "{{model}} 听到的内容",
-          "heardNothing": "没有听到任何词。请大声一点。",
-          "heardFailed": "{{model}} 无法转写这段录音。",
-          "cleaningUp": "正在整理…",
-          "tryCleanup": "试用整理",
-          "cleanupFailed": "整理失败：{{reason}}",
-          "cleanupTimedOut": "整理超时",
-          "cleanupOff": "AI 整理已关闭",
-          "afterCleanup": "整理后 · {{agent}}，{{model}} · {{seconds}} 秒"
-        },
-        "silenceStop": {
-          "off": "关闭",
-          "label": "静音后停止",
-          "short": "你停止说话时结束听写。"
-        },
-        "pageDescription": "在任意面板中用说话代替打字。",
-        "dictation": {
-          "label": "听写",
-          "ready": "在任意面板中按 {{shortcut}}。",
-          "off": "开启后，可在任意面板中按 {{shortcut}} 听写。",
-          "noModel": "在下方下载一个语音模型即可开始。它在这台电脑上运行，音频不会离开这里。",
-          "downloading": "{{model}} 下载完成后即可使用。",
-          "needsUpdate": "在下方更新 {{model}} 以继续听写。"
-        },
-        "mode": {
-          "label": "模式",
-          "auto": "轻按 {{shortcut}} 开始和停止，或说话时按住。",
-          "hold": "按住 {{shortcut}} 时说话。",
-          "toggle": "按 {{shortcut}} 开始，再按一次停止。"
-        },
-        "words": {
-          "title": "词语"
-        },
-        "gpu": {
-          "description": "如果听写导致电脑卡死，请关闭。"
-        },
-        "keepLoaded": {
-          "label": "保持模型加载",
-          "description": "模型加载期间，听写会立即开始。",
-          "always": "始终",
-          "never": "从不"
-        },
-        "openAiCompatible": {
-          "updateFailed": "无法更新服务商",
-          "title": "兼容 OpenAI 的服务商",
-          "description": "仅在选中兼容 OpenAI 的模型时，音频才会发送到此服务，适用于 Groq、Mistral、OpenAI 和本地服务器",
-          "baseUrl": "基础 URL",
-          "baseUrlPlaceholder": "https://api.groq.com/openai/v1",
-          "model": "模型",
-          "modelPlaceholder": "whisper-large-v3-turbo",
-          "apiKey": "API 密钥",
-          "keySaved": "保留已保存的密钥",
-          "keyOptional": "本地服务器可不填",
-          "save": "保存",
-          "rowConfigured": "已为兼容 OpenAI 的模型保存基础 URL 和模型",
-          "rowMissing": "选择兼容 OpenAI 的模型前，请先添加基础 URL 和模型",
-          "edit": "编辑",
-          "removeLabel": "移除兼容 OpenAI 的服务商",
-          "setUp": "设置"
-        },
-        "cleanup": {
-          "consent": {
-            "goesToKnown": "{{company}}，经由这台计算机上的 {{agent}}，计入你的 {{plan}} 套餐用量",
-            "goesToAgent": "取决于这台计算机上的 {{agent}} 将提示词发往何处",
-            "sentLabel": "会发送",
-            "sent": "听写文本、你的词汇和你的指令",
-            "notSentLabel": "不会发送",
-            "notSent": "音频、文件或屏幕上的内容",
-            "goesToLabel": "发送至",
-            "waitLabel": "等待",
-            "wait": "文本会延迟几秒插入",
-            "title": "开启 AI 整理？",
-            "description": "每次听写后，Orca 会先把文本发送给 {{agent}} 整理，然后再插入",
-            "cancel": "取消",
-            "confirm": "开启"
-          },
-          "instructions": {
-            "label": "指令",
-            "custom": "你的自定义指令",
-            "builtIn": "内置：修正标点和数字，处理口头更正，保留我的措辞",
-            "edit": "编辑",
-            "emptyHint": "留空则使用内置指令",
-            "reset": "重置",
-            "cancel": "取消",
-            "save": "保存"
-          },
-          "saveFailed": "无法保存 AI 整理设置",
-          "noAgent": "没有可运行 AI 整理的智能体，请在下方选择一个",
-          "title": "整理",
-          "label": "AI 整理",
-          "description": "在文本插入前修正标点和数字，并处理口头更正，仅将文本发送给 {{agent}}，从不发送音频",
-          "anAgent": "AI 智能体",
-          "agent": "智能体和模型",
-          "agentDescription": "在这台计算机上运行，选用小而快的模型可缩短等待时间",
-          "correctionWord": "更正词",
-          "correctionWordDescription": "说出这个词即可撤回刚说的内容：“四点，{{word}}，五点”",
-          "correctionWordOff": "无"
-        }
-      },
       "repositoryHooks": {
         "availableEnvVars": "可用的环境变量"
       },
@@ -23123,18 +22761,6 @@
       "selectedSubmitFailed": "备注可能已粘贴到所选终端，但 Orca 无法提交",
       "activeSubmitFailed": "备注可能已粘贴到当前终端，但 Orca 无法提交",
       "notWritableSelection": "{{target}}智能体未接受所选内容"
-    },
-    "dictation": {
-      "stoppedAfterSilenceSeconds": "静音 {{seconds}} 秒后已停止",
-      "cleanupNotice": {
-        "timedOut": "整理超时，已按原文插入",
-        "failed": "整理失败，已按原文插入",
-        "dismiss": "关闭"
-      },
-      "DictationIndicator": {
-        "cleaningUp": "正在整理…",
-        "skipCleanup": "跳过润色"
-      }
     },
     "orchestrationCrew": {
       "mentionAll": "全部提及",
@@ -23955,19 +23581,6 @@
     }
   },
   "featureTips": {
-    "voice": {
-      "unassignedInstruction": "在聚焦窗格中开始语音听写前，请先指定听写快捷键",
-      "shortcutInstruction": "将焦点移至终端、编辑器或智能体提示词输入框，然后按 <shortcut/> 开始语音听写。再次按 <shortcut/> 即可停止",
-      "changeInSettings": "随时在<link>设置 → 语音</link>中更改模型、听写模式或快捷键",
-      "title": "在任意窗格中听写",
-      "description": "在任意已聚焦的窗格中开始语音听写，再次使用快捷键即可停止",
-      "cta": "设置听写",
-      "demoFirstPhrase": "在小屏幕上，结账按钮会盖住页脚。",
-      "demoSecondPhrase": "能加个测试吗？",
-      "demoUserPrompt": "加上支付徽标",
-      "demoTabTitle": "结账页脚",
-      "demoReply": "已在结账页脚加上支付徽标。"
-    },
     "sessionSearch": {
       "ageHours": "2小时",
       "ageMinutes": "12分钟",
@@ -24332,10 +23945,7 @@
         "kimiProviderLimited": "Kimi 已达到提供者限制，或提供者正忙。请等待后再重试，或降低请求频率",
         "kimiContextOverflow": "Kimi 的上下文已用尽。请缩短提示词或启动新会话，然后重试",
         "kimiConfigInvalid": "Kimi 的配置无效。请在重试前检查执行主机上的模型和提供者配置",
-        "kimiContinueSessionConflict": "Kimi 收到了冲突的选项：--continue, --session。请在重试前修正生成预设或 CLI 参数",
-        "commandTemplateEmptyDictationCleanup": "听写整理的命令模板为空",
-        "dictationCleanupAgentUnsupported": "请在“设置 -> 语音 -> 整理”中为 AI 整理选择受支持的智能体；支持的智能体：{{agents}}，或选择“自定义命令”",
-        "agentCannotGenerateDictationCleanup": "智能体“{{agent}}”不支持听写整理，支持的智能体：{{agents}}，或选择“自定义命令”"
+        "kimiContinueSessionConflict": "Kimi 收到了冲突的选项：--continue, --session。请在重试前修正生成预设或 CLI 参数"
       },
       "enableSourceControlAi": "请在设置 -> Git 中启用源代码控制 AI",
       "chooseBaseBranch": "请先选择基础分支，再生成",
@@ -25794,7 +25404,6 @@
       "worktreeNavigateDown": "下一个工作树",
       "workspaceCreate": "创建工作树",
       "workspaceRename": "重命名工作树",
-      "voiceDictation": "听写",
       "sidebarExplorerToggle": "显示资源管理器",
       "sidebarFocusWorktreeList": "聚焦工作树列表",
       "tabNewTerminal": "新建终端标签页",
@@ -26959,7 +26568,7 @@
     "unsupportedDescription": "Apple 不支持在此 Mac 上运行 macOS {{macos}}。",
     "unknownDescription": "无法确认此 Mac 是否可以升级。请参考 Apple 的兼容性指南。",
     "whyTitle": "为何要做此更改？",
-    "whyIntro": "我们更新了 Orca 的部分基础组件，例如 Electron 和本地语音引擎，以提供：",
+    "whyIntro": "我们更新了 Orca 的部分基础组件，包括 Electron，以提供：",
     "whySecurity": "来自 Electron 和 Chromium 的持续安全修复。",
     "whyPerformance": "更快的启动速度和更高效的原生 API 调用。",
     "whySystemApis": "支持当前 macOS 通知 API 和安全的钥匙串存储。",
@@ -30100,26 +29709,6 @@
         "expired": "登录已过期。请重试。",
         "couldNotSignIn": "无法登录。请重试。"
       }
-    }
-  },
-  "speechModelUpdate": {
-    "update": "更新",
-    "cancel": "取消",
-    "pill": {
-      "updateNotice": "更快的语音输入已可安装",
-      "retiredNotice": "语音输入已改用更快的语音模型",
-      "install": "安装",
-      "installTooltip": "一次性下载 · {{size}} MB",
-      "downloading": "正在设置语音输入",
-      "downloadingTooltip": "{{done}} / {{size}} MB",
-      "ready": "语音输入已就绪。按 <kbd></kbd>",
-      "readyNoShortcut": "语音输入已就绪。",
-      "failed": "下载已中断。请检查网络连接。",
-      "tryAgain": "重试",
-      "deleteOld": "删除旧模型",
-      "deleteFailed": "无法删除 {{model}}。",
-      "dismiss": "关闭",
-      "cancelDownload": "取消下载"
     }
   },
   "renderer": {

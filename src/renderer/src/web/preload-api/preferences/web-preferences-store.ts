@@ -19,7 +19,6 @@ import {
   runtimeChatPermissionSetting
 } from './web-preference-normalization'
 import { callRuntimeResult } from '../../runtime/client/web-runtime-calls'
-import { followHostVoiceSettings } from '../agents/web-speech-api'
 import {
   requireActiveEnvironmentOrNull,
   webRuntimeState
@@ -138,7 +137,7 @@ export async function getRuntimeBackedStoredSettings(): Promise<GlobalSettings> 
   try {
     // A reply after the host changed still merges; publish keeps consent to the pairing that answered.
     const result = await callRuntimeResult<SettingsResult>('settings.get', undefined, 15_000)
-    const runtimeSettings = followHostVoiceSettings(local, result.settings)
+    const runtimeSettings: Partial<GlobalSettings> = {}
     const currentEnvironment = requireActiveEnvironmentOrNull()
     if (currentEnvironment?.id === requestedEnvironment.id) {
       const visibilityDefaults = normalizeWorktreeVisibilityDefaults(
@@ -268,8 +267,6 @@ export async function syncRuntimeBackedSettings(
           webRuntimeState.worktreeVisibilityDefaultsRuntimeValue = updatedVisibilityDefaults
         }
         delete runtimeSettings.worktreeVisibilityDefaults
-        // Host voice is read only through followHostVoiceSettings, which also checks this page can capture.
-        delete runtimeSettings.voice
         // The host's own switches, not this browser's notification settings.
         Reflect.deleteProperty(runtimeSettings, 'hostNotifications')
         if (requireActiveEnvironmentOrNull()?.id !== requestedEnvironment.id) {

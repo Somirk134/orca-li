@@ -837,24 +837,6 @@
       "textMacro": "텍스트 매크로",
       "textMacroHint": "사용자 지정 텍스트 명령 전송"
     },
-    "dictationSetupSheet": {
-      "description": "여기서 모델을 다운로드하거나 선택하고 페어링된 컴퓨터의 받아쓰기를 활성화할 수 있습니다.",
-      "download": "다운로드",
-      "downloadFailed": "다운로드 실패",
-      "downloadModel": "{{model}} 다운로드",
-      "enabled": "받아쓰기 활성화",
-      "inUse": "사용 중",
-      "loadFailed": "로드 실패",
-      "modelExtracting": "{{details}} · 압축 해제 중…",
-      "modelProgress": "{{details}} · {{progress}}%",
-      "modelSize": "{{size}} MB",
-      "recommended": "권장",
-      "selectFailed": "모델 선택 실패",
-      "title": "음성 받아쓰기 설정",
-      "updateFailed": "업데이트 실패",
-      "use": "사용",
-      "useModel": "{{model}} 사용"
-    },
     "diffReviewBody": {
       "binaryDiff": "바이너리 차이점",
       "binaryMessage": "이 파일은 모바일에서 텍스트로 표시할 수 없습니다.",
@@ -1143,17 +1125,6 @@
       "wslSelectedAccount": "WSL {{distro}}에서 선택한 관리 계정",
       "wslSelectedAccountConfirmMessage": "WSL {{distro}}에서 선택한 관리 계정에 적립된 재설정 크레딧 1회를 사용해 재설정 가능한 기간별 사용량 한도를 즉시 초기화합니다."
     },
-    "voiceModelList": {
-      "deleteModel": "{{label}} 삭제",
-      "downloadModel": "{{label}} 다운로드",
-      "inUse": "사용 중",
-      "modelExtracting": "{{size}} · 압축 해제 중…",
-      "modelProgress": "{{size}} · {{progress}}%",
-      "modelSize": "{{size}} MB",
-      "recommended": "권장",
-      "use": "사용",
-      "useModel": "{{label}} 사용"
-    },
     "workspaceDetailPlaceholder": {
       "description": "사이드바에서 워크스페이스를 선택하면 해당 터미널이 여기에 열립니다.",
       "title": "열린 워크스페이스 없음"
@@ -1380,78 +1351,6 @@
       }
     }
   },
-  "dictation": {
-    "setup": {
-      "alreadyActive": "컴퓨터나 다른 휴대폰에서 이미 받아쓰기를 사용 중입니다. 여러 기기에서 동시에 받아쓰려면 컴퓨터의 Orca를 업데이트하세요.",
-      "cloudModelNeedsKey": "OpenAI 키 필요",
-      "deleteFailed": "모델을 삭제하지 못했습니다.",
-      "desktopUpdateRequired": "모바일 음성 설정을 사용하려면 페어링된 데스크톱의 Orca 앱을 업데이트하세요.",
-      "downloadFailed": "다운로드를 시작하지 못했습니다.",
-      "loadFailed": "받아쓰기 모델을 로드하지 못했습니다.",
-      "modelBusy": "다른 기기가 다른 음성 모델로 받아쓰기 중입니다. 끝나면 다시 시도하세요.",
-      "repairRequired": "받아쓰기를 사용하려면 이 휴대폰을 컴퓨터와 다시 페어링하세요.",
-      "serverUpdateRequired": "음성 받아쓰기를 사용하려면 이 서버의 Orca를 업데이트하세요.",
-      "sessionLimit": "이 컴퓨터에서 받아쓰기 중인 기기가 너무 많습니다. 하나가 끝나면 다시 시도하세요.",
-      "sessionLost": "받아쓰기 중 컴퓨터와의 연결이 끊어졌습니다. 다시 시도하세요.",
-      "updateFailed": "받아쓰기 설정을 업데이트하지 못했습니다."
-    },
-    "controls": {
-      "start": "받아쓰기",
-      "starting": "받아쓰기 시작 중",
-      "stop": "중지하고 삽입",
-      "finishing": "받아쓰기 마무리 중",
-      "cancel": "받아쓰기 취소",
-      "meterOnPhone": "녹음 중, {{duration}}, 이 휴대폰에서",
-      "meterOn": "녹음 중, {{duration}}, {{computer}}에서",
-      "meterOnComputer": "녹음 중, {{duration}}, 컴퓨터에서",
-      "meter": "녹음 중, {{duration}}",
-      "durationMinutesSeconds": "{{minutes}} {{seconds}}",
-      "durationSeconds_one": "{{count}}초",
-      "durationSeconds_other": "{{count}}초",
-      "durationMinutes_one": "{{count}}분",
-      "durationMinutes_other": "{{count}}분",
-      "discard": "녹음 삭제",
-      "retry": "받아쓰기 다시 시도",
-      "retryShort": "다시 시도"
-    },
-    "status": {
-      "finishingOn": "{{computer}}에서 마무리 중",
-      "finishingOnComputer": "컴퓨터에서 마무리 중",
-      "movedTo": "{{computer}}(으)로 전환됨",
-      "movedToComputer": "컴퓨터로 전환됨"
-    },
-    "failure": {
-      "connectionLost": "연결 끊김",
-      "connectionSlow": "연결이 너무 느림",
-      "phoneStopped": "이 휴대폰에서 중지됨",
-      "stopped": "받아쓰기 중지됨",
-      "recordingKept": "녹음 보관됨"
-    },
-    "announce": {
-      "typedInto": "{{target}}에 입력됨",
-      "insertedIn": "{{target}}에 삽입됨",
-      "listeningOnPhone": "듣는 중. 이 휴대폰에서 받아쓰는 중입니다.",
-      "listeningOn": "듣는 중. {{computer}}에서 받아쓰는 중입니다.",
-      "listeningOnComputer": "듣는 중. 컴퓨터에서 받아쓰는 중입니다.",
-      "finishing": "마무리 중.",
-      "inserted": "삽입됨.",
-      "cancelled": "받아쓰기가 취소되었습니다.",
-      "movedTo": "이 휴대폰의 받아쓰기가 멈췄습니다. {{computer}}에서 계속합니다.",
-      "movedToComputer": "이 휴대폰의 받아쓰기가 멈췄습니다. 컴퓨터에서 계속합니다.",
-      "stoppedKept": "받아쓰기가 중지되었습니다. {{reason}}. 녹음은 보관됩니다.",
-      "stoppedKeptGeneric": "받아쓰기가 중지되었습니다. 녹음은 보관됩니다.",
-      "stillListening": "계속 듣는 중입니다."
-    },
-    "pill": {
-      "open": "열기",
-      "listening": "듣는 중",
-      "starting": "시작 중",
-      "finishing": "마무리 중",
-      "stopped": "받아쓰기 중지됨",
-      "label": "{{target}}에 받아쓰기, {{duration}}",
-      "hint": "두 번 탭하여 돌아가기"
-    }
-  },
   "files": {
     "fileExplorerPanel": {
       "backToSession": "세션으로 돌아가기",
@@ -1622,21 +1521,6 @@
       "showUsageFor": "사용량을 볼 데스크톱",
       "updatedAgo": "{{time}} 전 업데이트됨",
       "updatedJustNow": "방금 업데이트됨"
-    }
-  },
-  "hooks": {
-    "dictationDesktopStart": {
-      "recordingFailed": "마이크 녹음을 시작하지 못했습니다."
-    },
-    "useMobileDictation": {
-      "inputClosed": "이 세션에서 더 이상 입력을 받지 않아 음성 받아쓰기가 중단되었습니다. 다시 시도하세요.",
-      "microphoneInitFailed": "마이크를 초기화하지 못했습니다.",
-      "microphoneInterrupted": "마이크 사용이 중단되어 음성 받아쓰기가 멈췄습니다. 다시 시도하세요.",
-      "microphonePermissionDenied": "마이크 권한이 거부되었습니다.",
-      "noSpeech": "음성이 감지되지 않았습니다.",
-      "phoneUnavailable": "이 휴대폰의 받아쓰기가 준비되지 않았습니다. 음성 설정에서 다운로드하거나 자동을 선택하세요.",
-      "phoneFailed": "이 휴대폰의 받아쓰기가 중단되었습니다. 다시 시도하세요.",
-      "phoneBusy": "이 휴대폰의 받아쓰기가 아직 시작 중입니다. 잠시 후 다시 시도하세요."
     }
   },
   "host": {
@@ -2670,12 +2554,7 @@
       "sendingImage": "이미지 전송 중"
     },
     "terminalLiveInputStatus": {
-      "listening": "듣는 중",
       "liveInput": "실시간 입력",
-      "preparingMic": "마이크 준비 중",
-      "processing": "처리 중",
-      "releaseMicHint": "중지하려면 마이크에서 손을 떼세요",
-      "startingMic": "마이크 시작 중",
       "uploadingImage": "호스트에 이미지 업로드 중",
       "uploadingImageTitle": "이미지 업로드 중"
     },
@@ -2761,13 +2640,6 @@
       "pathCopied": "경로 복사됨",
       "saveFailed": "저장 실패",
       "saved": "저장됨"
-    },
-    "useNativeChatDictation": {
-      "insertFailed": "받아쓰기 내용을 삽입하지 못했습니다.",
-      "insertFailedCopied": "받아쓰기 내용을 삽입하지 못해 클립보드에 복사했습니다.",
-      "inserted": "받아쓰기 내용 삽입됨",
-      "stoppedAtCloudLimit": "클라우드 10분 제한에 도달해 받아쓰기가 중지되었습니다.",
-      "stoppedAfterSilenceSeconds": "{{seconds}}초 동안 조용해서 중지했습니다"
     },
     "useNativeChatStop": {
       "stopNotSent": "중지 요청 전송 안 됨",
@@ -3049,8 +2921,7 @@
       "chatUi": "채팅 UI",
       "notifications": "알림",
       "terminal": "터미널",
-      "troubleshooting": "문제 해결",
-      "voice": "음성"
+      "troubleshooting": "문제 해결"
     },
     "menuScreen": {
       "privacyPolicy": "개인정보 처리방침",
@@ -3116,44 +2987,8 @@
     "uiLanguageSettingsSection": {
       "pseudoLanguage": "가상 언어 (en-XA)"
     },
-    "voiceSettingsScreen": {
-      "connectDesktop": "음성 설정을 관리하려면 데스크톱에 연결하세요.",
-      "deleteFailed": "삭제 실패",
-      "dictationDescription": "데스크톱에서 포커스가 있는 창에 음성으로 텍스트를 입력합니다.",
-      "dictationHeading": "받아쓰기",
-      "dictationMode": "받아쓰기 모드",
-      "dictationModeDescription": "토글: 한 번 누르면 받아쓰기를 시작하고, 다시 누르면 중지합니다. 길게 누르기: 누르고 있는 동안 받아쓰기합니다.",
-      "dictationModeWithAutoDescription": "자동: 탭하여 시작하고 중지합니다. 컴퓨터에서는 단축키를 길게 누르면 손을 뗄 때까지 녹음합니다. 길게 누르기: 누르고 있는 동안 받아쓰기합니다. 토글: 한 번 누르면 시작하고, 다시 누르면 중지합니다.",
-      "autoMode": "자동",
-      "downloadFailed": "다운로드 실패",
-      "enableDictation": "음성 받아쓰기 활성화",
-      "holdMode": "길게 누르기",
-      "loadFailed": "음성 설정을 불러오지 못했습니다.",
-      "loadFailedMessage": "음성 설정을 불러오지 못했습니다.",
-      "noneSelected": "선택 안 됨",
-      "selectModelFailed": "모델을 선택하지 못했습니다.",
-      "speechModel": "음성 모델",
-      "speechModelHeading": "음성 모델",
-      "title": "음성",
-      "toggleMode": "토글",
-      "updateFailed": "업데이트하지 못했습니다."
-    },
     "agents": {
       "permissionOwnAll": "에이전트 자체 설정"
-    },
-    "voiceTranscribeOn": {
-      "heading": "받아쓰기 위치",
-      "description": "이 휴대폰이 들은 음성은 휴대폰 밖으로 나가지 않습니다. 자동은 이 휴대폰이 받아쓸 수 없을 때 컴퓨터를 사용합니다.",
-      "automatic": "자동",
-      "phone": "이 휴대폰",
-      "computer": "컴퓨터",
-      "phoneReady": "이 휴대폰에서 사용 가능",
-      "phoneNeedsDownload": "언어 다운로드 필요",
-      "phoneDownloading": "다운로드 중… {{progress}}%",
-      "phoneUnsupported": "이 휴대폰에서는 사용할 수 없음",
-      "download": "이 휴대폰에 다운로드",
-      "downloadSize": "약 {{size}}MB",
-      "phoneChecking": "확인 중…"
     }
   },
   "sourceControl": {
@@ -3562,9 +3397,6 @@
       "planModelUnavailable": "\"{{model}}\" 모델은 {{label}}에서 사용할 수 없습니다.",
       "planModelWithoutThinking": "\"{{model}}\" 모델은 사고 강도 설정을 지원하지 않습니다.",
       "planThinkingLevelInvalid": "{{model}}에서는 사고 강도 \"{{level}}\" 설정을 사용할 수 없습니다.",
-      "commandTemplateEmptyDictationCleanup": "받아쓰기 정리용 명령 템플릿이 비어 있습니다.",
-      "dictationCleanupAgentUnsupported": "설정 -> 음성 -> 정리에서 AI 정리를 지원하는 에이전트를 선택하세요. 지원하는 에이전트: {{agents}}, 또는 사용자 지정 명령.",
-      "agentCannotGenerateDictationCleanup": "에이전트 \"{{agent}}\"은(는) 받아쓰기 정리를 지원하지 않습니다. 지원하는 에이전트: {{agents}}, 또는 사용자 지정 명령.",
       "promptTooLargeForArgument": "{{label}} 프롬프트가 너무 커서 단일 명령줄 인수로 전달할 수 없습니다. 스테이징할 변경 사항을 줄이고 다시 시도하세요.",
       "promptTooLargeForWindows": "{{label}} 프롬프트가 Windows 명령줄에서 사용하기에 너무 큽니다. 스테이징할 변경 사항을 줄이고 다시 시도하세요.",
       "pullRequestDetailsUnparseable": "생성된 PR 세부 정보를 구문 분석할 수 없습니다.",
@@ -4562,7 +4394,6 @@
     }
   },
   "bots": {
-    "section": {},
     "link": {
       "pairTitle": "컴퓨터 페어링",
       "pairRequired": "이 링크를 열려면 이 휴대폰을 컴퓨터와 페어링한 다음 링크를 다시 여세요.",

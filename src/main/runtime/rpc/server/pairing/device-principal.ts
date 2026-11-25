@@ -2,7 +2,7 @@ import type { DeviceEntry } from './device-entry'
 import type { RpcCallerScope } from '../../callers/rpc-caller-scope'
 import { createHash } from 'node:crypto'
 
-/** Socket revoke/close uses deviceId; per-client drivers, dictation and file grants use clientId. */
+/** Socket revoke/close uses deviceId; per-client drivers and file grants use clientId. */
 export type DevicePrincipal = {
   deviceId: string
   scope: DeviceEntry['scope']

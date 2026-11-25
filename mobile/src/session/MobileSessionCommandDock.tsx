@@ -1,5 +1,5 @@
-import { useRef, type ReactNode } from 'react'
-import { View, type HostInstance } from 'react-native'
+import type { ReactNode } from 'react'
+import { View } from 'react-native'
 import { Keyboard as KeyboardIcon } from 'lucide-react-native'
 import { composerInputStyles as inputStyles } from '../components/composer-input/composer-input-styles'
 import { TextField } from '../components/composer-input/TextField'
@@ -23,24 +23,9 @@ export function MobileSessionCommandDock({ controller }: { controller: MobileSes
   useMobileColorScheme()
   const rail = useSessionTerminalKeyRail(controller)
   const keyboardLift = useMobileSessionKeyboardLift(controller.dockBottomInset)
-  // The field's ✕, which the held mic may be released over.
-  const dictationCancelRef = useRef<HostInstance>(null)
-  // The mic and attach buttons keep the field focused, like the key row: a closing keyboard ends a held mic.
+  // Attach buttons keep the field focused, like the key row.
   const keepsKeyboard = useKeyboardPersistingTaps('always')
-  const {
-    insets,
-    dictationMode,
-    dictationEnabled,
-    canSend,
-    dictation,
-    liveDictationText,
-    cancelDictation,
-    handleDictationToggle,
-    handleDictationPressIn,
-    handleDictationPressOut,
-    isAttaching,
-    attachImage
-  } = controller
+  const { insets, canSend, isAttaching, attachImage } = controller
   if (!sessionCommandDockShown(controller)) {
     return null
   }
@@ -63,31 +48,15 @@ export function MobileSessionCommandDock({ controller }: { controller: MobileSes
       <View ref={keepsKeyboard} style={dockStyles.inputBar}>
         <LiveInputField
           controller={controller}
-          trailing={
-            <MobileTerminalLiveInputStatus
-              dictation={dictation}
-              cancelRef={dictationCancelRef}
-              dictationMode={dictationMode}
-              heard={liveDictationText}
-              isAttaching={isAttaching}
-            />
-          }
+          trailing={<MobileTerminalLiveInputStatus isAttaching={isAttaching} />}
         />
         <MobileTerminalInputActions
           canSend={canSend}
           isAttaching={isAttaching}
-          dictation={dictation}
-          dictationMode={dictationMode}
-          dictationEnabled={dictationEnabled}
           buttonStyle={inputStyles.controlButton}
-          dictationCancelRef={dictationCancelRef}
           disabledButtonStyle={inputStyles.disabled}
           onAttachImage={() => void attachImage('library')}
           onAttachFile={() => void attachImage('files')}
-          onDictationToggle={handleDictationToggle}
-          onDictationPressIn={handleDictationPressIn}
-          onDictationPressOut={handleDictationPressOut}
-          onDictationCancel={cancelDictation}
         />
       </View>
     </View>

@@ -877,11 +877,6 @@
       "noResults": "「{{value0}}」に一致する設定はありません",
       "moreResults": "ほか {{value0}} 件 · 入力を続けて絞り込めます"
     },
-    "voice": {
-      "cleanup": {
-        "recipeDescription": "音声入力したテキストを挿入前に整えます。"
-      }
-    },
     "groupHooks": {
       "invalidSetup": "ファイルは存在しますが、Orca は有効なセットアップスクリプトを見つけられませんでした。",
       "supportedKeys": "サポートされているキーのみを定義してください: `scripts` と `setup`。"
@@ -2144,8 +2139,6 @@
         "17005c73d4": "セットアップとマイルストーンの手順については、オンボーディングチェックリストを開いてください。",
         "ded9e9032f": "オンボーディングチェックリスト",
         "5f32ac08f3": "コア Orca ワークフローのオンボーディングチェックリストを完了します。",
-        "8ac3de82f5": "オンデバイスモデルを使用したローカルの音声からテキストへのディクテーション。",
-        "6a50cdcd7c": "音声",
         "0059bd17f3": "Agent がコンピュータ上の任意のアプリを制御できるようにします。",
         "b35e92364b": "コンピュータ操作",
         "cd50cec5d7": "Orca を通じて複数のコーディング Agent を調整します。",
@@ -8440,25 +8433,6 @@
           "38e3bbeb25": "カスタムファイルの選択",
           "05f5c5ab50": "Agent が入力を求めている"
         },
-        "OpenAiTranscriptionKeyDialog": {
-          "d246b2bdb3": "ローカルランタイムキーは、利用可能な場合は Electron 暗号化ストレージを使用して ~/.orca に保存されます。",
-          "c3380e4ca5": "sk-...",
-          "2f797018f0": "APIキーが設定されました",
-          "07ed3e512e": "音声は、OpenAI 音声モデルが選択されている場合にのみ OpenAI に送信されます。",
-          "bce1b6d18a": "キーの保存",
-          "be6c3f2eba": "クリアキー",
-          "bf1ff9c891": "OpenAI 文字起こし",
-          "c3dfb3840e": "APIキー"
-        },
-        "OpenAiTranscriptionSettingsRow": {
-          "85c589cd61": "APIキーを追加",
-          "ae2df8f511": "OpenAI APIキーの切断",
-          "a622bc3b37": "キーを交換する",
-          "3b0ab3fc0b": "接続済み",
-          "893790e13b": "クラウド音声テキスト変換モデルを選択する前に、OpenAI API キーを追加します。",
-          "b59b9b2b51": "クラウド音声テキスト変換モデル用に構成された API キー。",
-          "ff28e99b54": "OpenAI 文字起こし"
-        },
         "OpenInMenuSetting": {
           "03b00b1f64": "カスタムアプリ",
           "c1d817e027": "追加した",
@@ -8954,7 +8928,6 @@
           "7807c11c4d": "一般",
           "6855b0f77d": "Orca を並列 Agent 作業に活用するためのコアワークフローを完了します。",
           "6d119427ef": "オンボーディングチェックリスト",
-          "5063bb47a5": "音声",
           "7118953f14": "Agent がコンピュータ上の任意のアプリを制御できるようにします。",
           "475980f53d": "Orca を通じて複数のコーディング Agent を調整します。",
           "00c3a7950d": "オーケストレーション",
@@ -9476,28 +9449,6 @@
         },
         "UIZoomControl": {
           "c2c64b24d0": "リセット"
-        },
-        "VoicePane": {
-          "68de13f72c": "モデルの削除に失敗しました。",
-          "cfde55c7b0": "モデルのダウンロードに失敗しました。",
-          "62d2a84d31": "OpenAI APIキーのクリアに失敗しました",
-          "37aba8bb63": "OpenAI APIキーがクリアされました",
-          "8572bbb537": "OpenAI APIキーの保存に失敗しました",
-          "506df81ba6": "OpenAI API キーが保存されました",
-          "91980ce124": "{{value0}} MB",
-          "61a16c8141": "抽出中…",
-          "174da92062": "ホールド",
-          "118b3c2dee": "トグル",
-          "ad5d036ecc": "マイクの許可を要求できませんでした。音声ディクテーションが有効になっていませんでした。",
-          "f9a9cf6928": "音声ディクテーションを有効にする前に、マイクの許可が必要です。",
-          "1eac933202": "macOS のプライバシーとセキュリティを開きました。アクセスを許可した後、ディクテーションを再度有効にします。",
-          "cd9fe37556": "マイクの許可が与えられました",
-          "6fa734ed95": "{{value0}} を削除",
-          "openAiKeyName": "OpenAI 転写キー",
-          "dictationModeAuto": "自動",
-          "speechGpuLabel": "GPU を使用",
-          "c5ea32143e": "音声モデル",
-          "ba4a900d1d": "ディクテーションモード"
         },
         "WorktreeSymlinksSection": {
           "1c1e35b219": "{{value0}} を削除",
@@ -11290,64 +11241,6 @@
             }
           }
         },
-        "voice": {
-          "pane": {
-            "search": {
-              "f6e0dfa61c": "雲",
-              "2d206de105": "APIキー",
-              "04c25a6fb0": "openai",
-              "b9dee49cd7": "ダウンロード",
-              "10d45a9fce": "stt",
-              "3d8b853963": "スピーチ",
-              "080202facb": "モデル",
-              "7640ed9848": "声",
-              "56defcd6c3": "ディクテーションに使用するローカルまたはクラウドの音声テキスト変換モデルを選択します。",
-              "931b1a9e53": "押して話をする",
-              "064a9bd94a": "長押し",
-              "6fa48bcd41": "トグル",
-              "d86f5600da": "モード",
-              "089d31a45b": "口述筆記",
-              "748b33e531": "ディクテーション動作を切り替えたり、押し続けたりします。",
-              "e360027a65": "マイクロフォン",
-              "698376a38d": "音声ディクテーション機能のマスター切り替え。",
-              "322d457a0d": "転写",
-              "dcc7846641": "クラウド音声テキスト変換モデルに使用される OpenAI API キーを構成します。",
-              "microphoneTitle": "マイクロフォン",
-              "microphoneDescription": "音声ディクテーションが使用する入力デバイスを選択します。",
-              "micInput": "入力",
-              "micDevice": "デバイス",
-              "micAirpods": "エアポッド",
-              "micDefault": "システムのデフォルト",
-              "dictationLanguageDescription": "話す言語を音声モデルに伝えます。",
-              "dictationLanguageKeyword": "言語",
-              "modelUnloadDescription": "ローカル音声モデルをメモリから解放するタイミングを選びます。",
-              "modelUnloadKeyword": "解放",
-              "modelMemoryKeyword": "メモリ",
-              "fillerWordsDescription": "「えーと」「うーん」などのつなぎ言葉を音声入力のテキストから取り除きます。",
-              "fillerWordsKeyword": "フィラー",
-              "vocabularyTitle": "語彙",
-              "vocabularyDescription": "音声入力が自分の書き方で表記する名前やコード用語。個人用またはリポジトリ用。",
-              "vocabularyKeyword": "辞書",
-              "7f5a2416a6": "音声モデル",
-              "9d83747eae": "音声入力の言語",
-              "ffaa3efe7c": "OpenAI 文字起こし",
-              "c7a7eaa0da": "フィラーを削除",
-              "d0c230c061": "ディクテーションモード",
-              "silenceStopTitle": "無音で停止",
-              "silenceStopDescription": "話すのをやめた後、音声入力が聞き取りを続ける時間を選びます。",
-              "silenceStopKeyword": "無音",
-              "dictationTitle": "音声入力",
-              "shortcutTitle": "ショートカット",
-              "shortcutDescription": "音声入力を開始するキー。",
-              "shortcutKeyword": "キーボード",
-              "keepLoadedTitle": "モデルを読み込んだままにする",
-              "gpuKeyword": "グラフィックカード",
-              "cleanupDescription": "テキストが入力される前に、Agent で句読点、数字、口頭での訂正を修正します。",
-              "cleanupKeyword": "訂正語",
-              "cleanupScratchKeyword": "取り消し"
-            }
-          }
-        },
         "source": {
           "control": {
             "action": {
@@ -12430,18 +12323,6 @@
           "adhocDescription": "マージ前の変更を試すため、ブランチから個別に作成したバージョンです。",
           "devChannelPlatforms": "macOS と Windows",
           "scheduledWarning": "このバージョンの公開前に必須のテストはありません。Windows 版は署名されていません。安定版を手元に用意しておいてください。"
-        },
-        "VoiceMicrophoneSetting": {
-          "systemDefault": "システムのデフォルト",
-          "unavailable": "利用不可",
-          "label": "マイクロフォン",
-          "accessHint": "入力デバイスの一覧を表示するには、マイクへのアクセスを許可してください。",
-          "allowAccess": "アクセスを許可する",
-          "noMicrophoneFound": "マイクが見つかりませんでした。 1 つ接続してから、再試行してください。",
-          "openFailedDetail": "マイクを開けませんでした。 {{value0}}",
-          "openFailed": "マイクを開けませんでした。",
-          "openedSystemSettings": "macOS のプライバシーとセキュリティを開きました。マイクへのアクセスを許可してから、再試行してください。",
-          "permissionDenied": "マイクへのアクセスがブロックされています。システム設定で許可してから、もう一度試してください。"
         },
         "TerminalTccAttributionNotice": {
           "body": "ターミナルデーモンは、もう存在しない Orca インストールによって起動されたため、macOS はそのコマンドを Orca に起因させることができません。アクセシビリティと自動化の許可は暗黙的に無視されます (osascript はエラー -25211 で失敗します)。デーモンを再起動するとこの問題は解決します。実行中のターミナルセッションが終了します。",
@@ -15654,7 +15535,6 @@
           },
           "TerminalSlide": {
             "0bb39f8fe6": "送信",
-            "69334b4b10": "音声ディクテーション",
             "29f2d13839": "コマンドを入力してください…",
             "817090af40": "Ctrl+C",
             "53ff909568": "タブ",
@@ -16223,10 +16103,7 @@
                 "0080bc86eb": "CLI とスキルをインストール",
                 "9b58bc5d7a": "<shortcut> でワークツリーに移動",
                 "655fc3cb5a": "ワークツリーの検索、タブの切り替え、設定の調整、新しいワークツリーの作成を、すべてキーボードだけで行えます。",
-                "eb5e9e90ec": "了解",
-                "5221facada": "どのペインでも音声入力",
-                "5d69275490": "フォーカス中のペインで音声ディクテーションを開始し、停止するには同じショートカットをもう一度押します。",
-                "24aaad376f": "音声入力を設定"
+                "eb5e9e90ec": "了解"
               }
             }
           }
@@ -17233,46 +17110,6 @@
           "diffCommentZoneCard": {
             "noteAlreadySent": "メモは送信済みです"
           }
-        }
-      },
-      "dictation": {
-        "DictationController": {
-          "de136f1199": "音声エラー: {{value0}}",
-          "55127a3706": "ディクテーションが失敗しました: {{value0}}",
-          "bb7f599ee7": "設定を開く",
-          "2d5b9fabf9": "マイクへのアクセスが拒否されました。システム設定でアクセスを許可し、Orca を再起動。",
-          "noModel": "音声モデルが選択されていません。設定 > 音声 からダウンロードしてください。",
-          "disabled": "音声ディクテーションは無効です。設定 > 音声 で有効にしてください。",
-          "notReady": "音声モデルの準備ができていません。設定 > 音声 からダウンロードしてください。",
-          "modelNeedsUpdate": "音声モデルを引き続き使うには更新が必要です。設定 > 音声 で高速版に更新してください。",
-          "unknownModel": "選択したモデルは使用できなくなりました。設定 > 音声 で別のモデルを選択してください。",
-          "5d2c3e7ae3": "音声が検出されませんでした。",
-          "micFallback": "選択したマイクが使用できません。システムのデフォルトを使用します。",
-          "micDisconnected": "マイクが接続されていません。ディクテーションが停止しました。",
-          "cloudLimitReached": "クラウドの10分の上限に達したため、ディクテーションが停止しました。",
-          "retryUnmatched": "再試行で入力済みの語句を特定できなかったため、すべて挿入しました。"
-        },
-        "dictation-transcript-delivery": {
-          "copiedAfterFailedInsert": "音声入力を挿入できなかったため、クリップボードにコピーしました。",
-          "copiedWithoutTarget": "テキストフィールドにフォーカスがなかったため、音声入力をクリップボードにコピーしました。",
-          "lost": "音声入力を挿入もコピーもできませんでした。"
-        },
-        "DictationIndicator": {
-          "4977162383": "音量が大きすぎます",
-          "finishing": "仕上げ中…",
-          "listening": "聞き取り中…",
-          "cancel": "キャンセル",
-          "finish": "完了",
-          "oneMinuteLeft": "残り1分です。",
-          "sendsWhenLanded": "テキストの入力後に送信します",
-          "entersWhenLanded": "テキストの入力後に Enter を押します"
-        },
-        "DictationPillFailure": {
-          "discard": "録音を破棄",
-          "modelFailed": "音声モデルを読み込めません。",
-          "transcribeFailed": "文字起こしに失敗。録音は保持しました。",
-          "openSettings": "設定を開く",
-          "retry": "再試行"
         }
       },
       "dashboard": {
@@ -19795,8 +19632,6 @@
         "noFiles": "一致するファイルがありません",
         "filesLoadFailed": "ファイルを読み込めませんでした",
         "attach": "ファイルを添付する",
-        "startDictation": "ディクテーションを開始する",
-        "stopDictation": "ディクテーションを停止する",
         "noSkills": "一致するスキルがありません",
         "localAttachmentUnsupported": "ローカル添付ファイルはリモートセッションでは使用できません。",
         "attachFailed": "{{files}} を添付できませんでした。",
@@ -21554,203 +21389,6 @@
         "promptSuggestionsSearchNext": "次のプロンプト",
         "promptSuggestionsSearchGhost": "ゴーストテキスト"
       },
-      "voice": {
-        "dictationLanguage": {
-          "unsupported": "{{model}} は{{language}}に対応していないため、言語を自動で判定します。",
-          "auto": "自動検出",
-          "rated": "話す言語。品質はこの言語で評価されます。",
-          "alwaysUses": "話す言語。{{model}} は常に{{language}}を使います。",
-          "detectsItself": "話す言語。{{model}} は自動で判別します。"
-        },
-        "modelUnload": {
-          "cloud": "クラウドモデルはプロバイダーのサーバーで動くため、ここには何も読み込まれません。"
-        },
-        "fillerWords": {
-          "0134406785": "フィラーを削除",
-          "short": "「えーと」「うーん」を取り除きます。"
-        },
-        "openAiCompatible": {
-          "updateFailed": "プロバイダーを更新できませんでした",
-          "title": "OpenAI 互換プロバイダー",
-          "description": "音声は、OpenAI 互換モデルが選択されている間だけこのサービスに送信されます。Groq、Mistral、OpenAI、ローカルサーバーで動作します。",
-          "baseUrl": "ベース URL",
-          "baseUrlPlaceholder": "https://api.groq.com/openai/v1",
-          "model": "モデル",
-          "modelPlaceholder": "whisper-large-v3-turbo",
-          "apiKey": "APIキー",
-          "keySaved": "保存済みのキーを保持",
-          "keyOptional": "ローカルサーバーでは任意",
-          "save": "保存",
-          "rowConfigured": "OpenAI 互換モデルのベース URL とモデルを保存済みです。",
-          "rowMissing": "OpenAI 互換モデルを選択する前に、ベース URL とモデルを追加してください。",
-          "edit": "編集",
-          "removeLabel": "OpenAI 互換プロバイダーを削除",
-          "setUp": "セットアップ"
-        },
-        "input": {
-          "title": "入力",
-          "shortcut": "ショートカット",
-          "changeShortcut": "変更",
-          "description": "選ばない限り、システムの設定に従います。",
-          "missing": "{{microphone}} が接続されていません。戻るまでシステムの既定を使います。"
-        },
-        "language": {
-          "title": "言語"
-        },
-        "advanced": {
-          "title": "詳細設定"
-        },
-        "setup": {
-          "savedMicrophone": "選択したマイク"
-        },
-        "quality": {
-          "unsupported": "お使いの言語に非対応",
-          "unmeasured": "未測定",
-          "poor": "低い",
-          "fair": "まずまず",
-          "good": "良い",
-          "veryGood": "とても良い",
-          "excellent": "非常に優秀"
-        },
-        "models": {
-          "retired": "提供終了。削除すると空き容量が増えます。",
-          "sendsToOpenAi": "音声を OpenAI に送信します。",
-          "delete": "削除",
-          "inUse": "使用中",
-          "use": "使用",
-          "setUpCloud": "設定",
-          "download": "ダウンロード",
-          "cloud": "クラウド",
-          "where": "モデルの実行場所",
-          "local": "このコンピューター",
-          "sendsToCompatible": "音声を設定したサービスに送信します。",
-          "downloadingProgress": "ダウンロード中、{{done}} / {{total}} MB（{{percent}}%）",
-          "needsUpdate": "高速エンジン用に一度だけダウンロードが必要です。",
-          "recommended": "おすすめ",
-          "columnModel": "モデル",
-          "columnQuality": "品質",
-          "columnSize": "サイズ",
-          "about": {
-            "parakeetV3": "高速。ヨーロッパの {{languages}} 言語。",
-            "parakeetV2": "高速。英語専用で、英語では最も正確です。",
-            "parakeetUnifiedEn": "英語のみ。話すそばから文字が表示されます。",
-            "whisperTiny": "最小のダウンロード。音声入力のお試しに。",
-            "whisperTurbo": "最多の約 100 言語。GPU がないと低速です。",
-            "senseVoice": "高速。中国語、日本語、韓国語向け。",
-            "nemotron": "アラビア語、ヒンディー語、日本語を含む {{languages}} 言語。"
-          }
-        },
-        "vocabulary": {
-          "title": "語彙",
-          "description": "名前やコード用語を自分の書き方で入力します。モデルが繰り返し聞き間違える場合は、聞き取られる言い方も追加してください。",
-          "repoScope": "{{repo}} で音声入力するときだけ使います。",
-          "personalScope": "すべてのリポジトリで使います。",
-          "scope": "用語の対象",
-          "personal": "個人 · {{total}}",
-          "repo": "{{repo}} · {{total}}",
-          "heardAsChip": "← {{heardAs}}",
-          "remove": "{{term}} を削除",
-          "term": "単語またはフレーズ",
-          "heardAs": "聞き取られ方（任意）",
-          "heardAsLabel": "聞き取られ方",
-          "add": "追加",
-          "repoNameHint": "リポジトリ名をヒントとして使う",
-          "repoNameHintDescription": "リポジトリ名を認識しやすくします。",
-          "repoSaveFailed": "リポジトリの用語を保存できませんでした。このリポジトリのホストで Orca の更新が必要かもしれません。"
-        },
-        "micTest": {
-          "test": "テスト",
-          "recording": "録音中 {{elapsed}} / {{limit}}",
-          "stop": "停止",
-          "hint": "いつも音声入力するように一文話してください。",
-          "playing": "再生中 {{elapsed}}",
-          "skip": "スキップ",
-          "levelGood": "音量は良好です",
-          "levelQuiet": "音量がとても小さいです。マイクを確認するか、近づいてください。",
-          "playAgain": "もう一度再生",
-          "testAgain": "もう一度テスト",
-          "listening": "{{model}} も聞き取っています…",
-          "heardLabel": "{{model}} の認識結果",
-          "heardNothing": "言葉は認識されませんでした。もう少し大きな声で話してください。",
-          "heardFailed": "{{model}} は録音を文字起こしできませんでした。",
-          "cleaningUp": "クリーンアップ中…",
-          "tryCleanup": "クリーンアップを試す",
-          "cleanupFailed": "クリーンアップに失敗しました: {{reason}}",
-          "cleanupTimedOut": "クリーンアップに時間がかかりすぎました。",
-          "cleanupOff": "AI クリーンアップはオフです。",
-          "afterCleanup": "クリーンアップ後 · {{agent}}、{{model}} · {{seconds}} 秒"
-        },
-        "silenceStop": {
-          "off": "オフ",
-          "label": "無音で停止",
-          "short": "話し終えると音声入力を終了します。"
-        },
-        "pageDescription": "どのペインでも、入力の代わりに話せます。",
-        "dictation": {
-          "label": "音声入力",
-          "ready": "どのペインでも {{shortcut}} を押します。",
-          "off": "オンにすると、どのペインでも {{shortcut}} で音声入力できます。",
-          "noModel": "下の音声モデルをダウンロードして始めましょう。このコンピューター上で動くので、音声は外に出ません。",
-          "downloading": "{{model}} のダウンロードが終わると使えます。",
-          "needsUpdate": "音声入力を続けるには、下で {{model}} を更新してください。"
-        },
-        "mode": {
-          "label": "モード",
-          "auto": "{{shortcut}} をタップして開始・停止、または話す間押し続けます。",
-          "hold": "{{shortcut}} を押している間だけ話します。",
-          "toggle": "{{shortcut}} を押して開始、もう一度押して停止します。"
-        },
-        "words": {
-          "title": "単語"
-        },
-        "gpu": {
-          "description": "音声入力でコンピューターがフリーズする場合はオフにしてください。"
-        },
-        "cleanup": {
-          "consent": {
-            "goesToKnown": "{{company}}（このコンピュータの {{agent}} 経由）。{{plan}} プランの使用量に含まれます。",
-            "goesToAgent": "このコンピュータの {{agent}} がプロンプトを送信するよう設定されている送信先。",
-            "sentLabel": "送信されるもの",
-            "sent": "音声入力したテキスト、登録した語彙、指示。",
-            "notSentLabel": "送信されないもの",
-            "notSent": "音声、ファイル、画面に表示されている内容。",
-            "goesToLabel": "送信先",
-            "waitLabel": "待ち時間",
-            "wait": "テキストは数秒遅れて入力されます。",
-            "title": "AI クリーンアップをオンにしますか?",
-            "description": "音声入力のたびに、Orca はテキストを {{agent}} に送信し、入力される前に整えます。",
-            "cancel": "キャンセル",
-            "confirm": "オンにする"
-          },
-          "instructions": {
-            "label": "指示",
-            "custom": "独自の指示を使用します。",
-            "builtIn": "組み込み: 句読点、数字、言い直しを修正します。言い回しはそのまま残します。",
-            "edit": "編集",
-            "emptyHint": "組み込みの指示を使う場合は空欄のままにしてください。",
-            "reset": "リセット",
-            "cancel": "キャンセル",
-            "save": "保存"
-          },
-          "saveFailed": "AI クリーンアップを保存できませんでした。",
-          "noAgent": "AI クリーンアップを実行できる Agent がありません。以下から選択してください。",
-          "title": "クリーンアップ",
-          "label": "AI クリーンアップ",
-          "description": "テキストが入力される前に、句読点、数字、口頭での言い直しを修正します。{{agent}} に送信するのはテキストのみで、音声は送信しません。",
-          "anAgent": "AI Agent",
-          "agent": "Agent とモデル",
-          "agentDescription": "このコンピュータ上で実行されます。小さく高速なモデルを使うと待ち時間が短くなります。",
-          "correctionWord": "訂正ワード",
-          "correctionWordDescription": "直前に言ったことを取り消すときに言います: 「4 時に、{{word}}、5 時に」。",
-          "correctionWordOff": "なし"
-        },
-        "keepLoaded": {
-          "label": "モデルを読み込んだままにする",
-          "description": "読み込まれている間は、音声入力がすぐに始まります。",
-          "always": "常に",
-          "never": "しない"
-        }
-      },
       "repositoryHooks": {
         "availableEnvVars": "利用可能な環境変数"
       },
@@ -22043,18 +21681,6 @@
           "bodyWithoutShortcut": "このボタンをクリックするか、任意のプロジェクトヘッダーを {{modifier}} キーを押しながらクリックします。",
           "action": "了解"
         }
-      }
-    },
-    "dictation": {
-      "stoppedAfterSilenceSeconds": "{{seconds}} 秒間無音だったため停止しました",
-      "cleanupNotice": {
-        "timedOut": "クリーンアップに時間がかかりすぎました。聞き取ったまま挿入しました。",
-        "failed": "クリーンアップに失敗しました。聞き取ったまま挿入しました。",
-        "dismiss": "閉じる"
-      },
-      "DictationIndicator": {
-        "cleaningUp": "クリーンアップ中…",
-        "skipCleanup": "整形をスキップ"
       }
     },
     "toastFallbacks": {
@@ -22829,19 +22455,6 @@
     }
   },
   "featureTips": {
-    "voice": {
-      "unassignedInstruction": "フォーカスされたペインで音声ディクテーションを開始する前に、ディクテーションショートカットを割り当てます。",
-      "shortcutInstruction": "ターミナル、エディター、または Agent のプロンプトにフォーカスし、<shortcut/> を押すと音声入力を開始します。もう一度 <shortcut/> を押すと停止します。",
-      "changeInSettings": "モデル、ディクテーションモード、ショートカットは、<link>設定 → 音声</link>でいつでも変更できます。",
-      "title": "どのペインでも音声入力",
-      "description": "フォーカス中のペインで音声ディクテーションを開始し、停止するには同じショートカットをもう一度押します。",
-      "cta": "音声入力を設定",
-      "demoFirstPhrase": "小さい画面でチェックアウトボタンがフッターに重なっています。",
-      "demoSecondPhrase": "テストも追加できる？",
-      "demoUserPrompt": "決済バッジを追加して",
-      "demoTabTitle": "チェックアウトのフッター",
-      "demoReply": "フッターに決済バッジを追加しました。"
-    },
     "sessionSearch": {
       "ageHours": "2時間前",
       "ageMinutes": "12分前",
@@ -23202,10 +22815,7 @@
         "kimiProviderLimited": "Kimi がプロバイダーの制限に達したか、プロバイダーが混雑しています。しばらく待ってから再試行するか、リクエストの頻度を減らしてください。",
         "kimiContextOverflow": "Kimi のコンテキストを使い切りました。プロンプトを短くするか、新しいセッションを開始してから、再試行してください。",
         "kimiConfigInvalid": "Kimi の設定が無効です。再試行する前に実行ホストのモデルとプロバイダーの設定を確認してください。",
-        "kimiContinueSessionConflict": "Kimi に競合するオプションが渡されました：--continue, --session。再試行する前にテキスト生成レシピまたは CLI 引数を修正してください。",
-        "commandTemplateEmptyDictationCleanup": "音声入力のクリーンアップ用のコマンドテンプレートが空です。",
-        "dictationCleanupAgentUnsupported": "設定 -> 音声 -> クリーンアップ で、AI クリーンアップに対応した Agent を選択してください。対応している Agent: {{agents}}、またはカスタムコマンド。",
-        "agentCannotGenerateDictationCleanup": "Agent「{{agent}}」は音声入力のクリーンアップに対応していません。対応している Agent: {{agents}}、またはカスタムコマンド。"
+        "kimiContinueSessionConflict": "Kimi に競合するオプションが渡されました：--continue, --session。再試行する前にテキスト生成レシピまたは CLI 引数を修正してください。"
       },
       "enableSourceControlAi": "設定 -> Git でソース管理 AI を有効にしてください。",
       "chooseBaseBranch": "生成する前にベースブランチを選択してください。",
@@ -24555,7 +24165,6 @@
       "worktreeNavigateDown": "次のワークツリー",
       "workspaceCreate": "ワークツリーを作成",
       "workspaceRename": "ワークツリー名を変更",
-      "voiceDictation": "ディクテーション",
       "sidebarExplorerToggle": "エクスプローラを表示",
       "sidebarFocusWorktreeList": "ワークツリーリストにフォーカス",
       "tabNewTerminal": "新規ターミナルタブ",
@@ -25756,7 +25365,7 @@
     "unsupportedDescription": "Apple はこの Mac で macOS {{macos}} をサポートしていません。",
     "unknownDescription": "この Mac をアップグレードできるか確認できませんでした。Apple の互換性ガイドをご確認ください。",
     "whyTitle": "なぜ変更されるのですか？",
-    "whyIntro": "Electron やデバイス上の音声エンジンなど、Orca の基盤の一部を更新し、次の改善を提供します：",
+    "whyIntro": "Electron など、Orca の基盤の一部を更新し、次の改善を提供します：",
     "whySecurity": "Electron と Chromium による継続的なセキュリティ修正。",
     "whyPerformance": "起動の高速化とネイティブ API 呼び出しの効率化。",
     "whySystemApis": "最新の macOS 通知 API と安全なキーチェーンストレージのサポート。",
@@ -26400,26 +26009,6 @@
         "expired": "サインインの有効期限が切れました。もう一度お試しください。",
         "couldNotSignIn": "サインインできませんでした。もう一度お試しください。"
       }
-    }
-  },
-  "speechModelUpdate": {
-    "update": "更新",
-    "cancel": "キャンセル",
-    "pill": {
-      "updateNotice": "より高速な音声入力をインストールできます",
-      "retiredNotice": "音声入力はより高速な音声モデルに移行しました",
-      "install": "インストール",
-      "installTooltip": "1 回のみのダウンロード · {{size}} MB",
-      "downloading": "音声入力を準備中",
-      "downloadingTooltip": "{{done}} / {{size}} MB",
-      "ready": "音声入力の準備ができました。<kbd></kbd> を押してください",
-      "readyNoShortcut": "音声入力の準備ができました。",
-      "failed": "ダウンロードが停止しました。接続を確認してください。",
-      "tryAgain": "再試行",
-      "deleteOld": "古いモデルを削除",
-      "deleteFailed": "{{model}} を削除できませんでした。",
-      "dismiss": "閉じる",
-      "cancelDownload": "ダウンロードをキャンセル"
     }
   },
   "renderer": {

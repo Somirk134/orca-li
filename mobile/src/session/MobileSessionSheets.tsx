@@ -11,7 +11,6 @@ import { TextInputModal } from '../components/sheets/TextInputModal'
 import { MobileTerminalRenameModal } from '../terminal/session/tab-actions/MobileTerminalRenameModal'
 import { ConfirmModal } from '../components/sheets/ConfirmModal'
 import { CustomKeyModal } from '../terminal/shortcuts/settings/CustomKeyModal'
-import { MobileDictationSetupSheet } from '../dictation/setup/MobileDictationSetupSheet'
 import { useWorkspaceOnPairedHost } from '../navigation/workspace-execution-host'
 import { MobileSessionBrowserTabSheet } from './MobileSessionBrowserTabSheet'
 import type { MobileSessionController } from './use-mobile-session-controller'
@@ -29,7 +28,6 @@ import { MobileSessionTextSizeSheet } from './MobileSessionTextSizeSheet'
 import { useMobileWindowsShellChoices } from '../terminal/session/creation/mobile-windows-shell-choices'
 
 export function MobileSessionSheets({ controller }: { controller: MobileSessionController }) {
-  const t = useMobileTranslation()
   const {
     worktreeId,
     isFolderWorkspaceRoute,
@@ -60,8 +58,6 @@ export function MobileSessionSheets({ controller }: { controller: MobileSessionC
     setShowCustomKeyModal,
     deleteKeyTarget,
     setDeleteKeyTarget,
-    showDictationSetup,
-    closeDictationSetup,
     browserScreencastSupported,
     quickCommandsSupported,
     showToast,
@@ -85,6 +81,8 @@ export function MobileSessionSheets({ controller }: { controller: MobileSessionC
     createTabAgentSurfaceChoice,
     sendDiffNotesAgentActions
   } = controller
+
+  const t = useMobileTranslation()
   const clipboard = useClipboardWriter()
   const onPairedHost = useWorkspaceOnPairedHost()
   // The host owns which shells it would start here, as desktop's menu does for its own projects.
@@ -340,12 +338,7 @@ export function MobileSessionSheets({ controller }: { controller: MobileSessionC
         onManageShortcuts={handleManageShortcuts}
         smartRail={{ enabled: smartRailEnabled, onChange: handleSmartRailChange }}
       />
-      <MobileDictationSetupSheet
-        visible={showDictationSetup}
-        client={client}
-        onClose={closeDictationSetup}
-        onReady={closeDictationSetup}
-      />
+
       <ActionSheetModal
         visible={deleteKeyTarget != null}
         title={deleteKeyTarget?.label ?? t('session.sheets.shortcut', 'Shortcut')}

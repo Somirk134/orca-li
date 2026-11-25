@@ -5,10 +5,6 @@ import type { AgentJournalSkillRef } from '../../../../../../src/shared/agent-se
 import type { PendingNativeChatImage } from '../attachments/mobile-native-chat-image-attachment'
 import type { PendingNativeChatFile } from '../attachments/mobile-native-chat-file-attachment'
 import { saveMobileNativeChatDraft } from './mobile-native-chat-draft-persistence'
-import type {
-  MobileDictationAnchor,
-  MobileDictationPreview
-} from '../../../../dictation/mobile-dictation-text-insertion'
 
 export type MobileNativeChatDraftInputs = {
   images: readonly PendingNativeChatImage[]
@@ -193,42 +189,6 @@ export function pruneMobileNativeChatTabInputs(
     }
   }
   return retired
-}
-
-// Read when dictation starts: where its text will land and how to put it there.
-export type MobileNativeChatTextDestination = {
-  scope: string | null
-  anchor: MobileDictationAnchor | null
-  insert: (text: string) => boolean | void
-}
-// The words heard so far, drawn in grey where the destination will put them.
-export type MobileNativeChatDictationPreview = MobileDictationPreview & { scope: string | null }
-const textDestinations = new Map<string, () => MobileNativeChatTextDestination>()
-let focusedScope: string | null = null
-export function registerMobileNativeChatTextDestination(
-  scope: string,
-  capture: () => MobileNativeChatTextDestination
-): () => void {
-  textDestinations.set(scope, capture)
-  return () => {
-    if (textDestinations.get(scope) === capture) {
-      textDestinations.delete(scope)
-    }
-  }
-}
-export function focusMobileNativeChatTextDestination(scope: string): void {
-  focusedScope = scope
-}
-// A closed field gives up the dictation target, so the next one falls back to the chat on screen.
-export function blurMobileNativeChatTextDestination(scope: string): void {
-  if (focusedScope === scope) {
-    focusedScope = null
-  }
-}
-export function captureMobileNativeChatTextDestination():
-  | MobileNativeChatTextDestination
-  | undefined {
-  return focusedScope ? textDestinations.get(focusedScope)?.() : undefined
 }
 
 export function pruneMobileNativeChatDraftSkills(

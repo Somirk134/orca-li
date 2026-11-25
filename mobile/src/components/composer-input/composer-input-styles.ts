@@ -1,7 +1,7 @@
 import { colors, feedback, radii, spacing, typography } from '../../theme/mobile-theme'
 import { themedStyleSheet } from '../../theme/themed-styles'
 
-/** Round controls on an action row: attach, mic, Send/Stop. */
+/** Round controls on an action row: attach, Send/Stop. */
 export const COMPOSER_CONTROL_SIZE = 38
 /** Grows a round control to a 44 pt touch box without crossing the action row's 8 pt gap. */
 export const COMPOSER_CONTROL_HIT_SLOP = (44 - COMPOSER_CONTROL_SIZE) / 2

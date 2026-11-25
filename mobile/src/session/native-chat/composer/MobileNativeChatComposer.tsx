@@ -1,11 +1,7 @@
 import { MobileSlackMirrorItem } from '../slack-mirror/MobileSlackMirrorItem'
 import { getNativeChatAgentProfile } from '../../../../../src/shared/native-chat/input/commands/native-chat-agent-profiles'
 import { recordMobileNativeChatSkillPick } from './drafts/mobile-native-chat-draft-store'
-import { useMobileNativeChatComposerDictation } from './dictation/use-mobile-native-chat-composer-dictation'
-import {
-  focusMobileNativeChatTextDestination,
-  pruneMobileNativeChatDraftSkills
-} from './drafts/mobile-native-chat-draft-inputs'
+import { pruneMobileNativeChatDraftSkills } from './drafts/mobile-native-chat-draft-inputs'
 import { MobileNativeChatComposerAllocation } from './field/MobileNativeChatComposerAllocation'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Keyboard, View, type HostInstance, type TextInputInstance } from 'react-native'
@@ -24,15 +20,12 @@ import type { PendingNativeChatImage } from './attachments/mobile-native-chat-im
 import { mobileNativeChatComposerPasteHandler } from './attachments/mobile-native-chat-composer-paste'
 import { useMobileNativeChatComposerMenu } from './menus/use-mobile-native-chat-composer-menu'
 import { useMobileNativeChatMentionBots } from './menus/use-mobile-native-chat-mention-bots'
-import { shownDictationPreview } from './menus/mobile-native-chat-bot-mention-display'
 import { mobileNativeChatComposerStyles as styles } from './field/mobile-native-chat-composer-styles'
 import { composerInputStyles as inputStyles } from '../../../components/composer-input/composer-input-styles'
 import { MobileNativeChatComposerSendSlot } from './delivery/MobileNativeChatComposerSendSlot'
 import { MobileNativeChatEditActions } from './field/MobileNativeChatEditActions'
 import { useMobileNativeChatContextRing } from './commands/MobileNativeChatContextUsageRing'
 import type { MobileNativeChatSendIntent } from './delivery/mobile-native-chat-send'
-import { MobileNativeChatComposerMic } from './dictation/MobileNativeChatComposerMic'
-import { MobileNativeChatDictationLeading } from './dictation/MobileNativeChatDictationLeading'
 import { useMobileNativeChatComposerGoalMode } from './commands/use-mobile-native-chat-composer-goal-mode'
 import { useMobileNativeChatOrcaCommands } from './commands/use-mobile-native-chat-orca-commands'
 import { MobileNativeChatComposerPlanChip } from './commands/MobileNativeChatComposerPlanChip'
@@ -53,7 +46,6 @@ export function MobileNativeChatComposer({
   roomReplies,
   inputRef,
   draftScopeKey,
-  insertDictation,
   editSession,
   onPickSkill,
   value,
@@ -71,13 +63,6 @@ export function MobileNativeChatComposer({
   attachments = NO_ATTACHMENTS,
   onRemoveAttachment,
   isAttaching = false,
-  onMicPress,
-  micActive = false,
-  micStarting,
-  micProcessing,
-  dictationMode,
-  onMicPressIn,
-  onMicPressOut,
   disabled = false,
   offline = false,
   sendDisabled = false,
@@ -97,8 +82,6 @@ export function MobileNativeChatComposer({
   const fallbackInputRef = useRef<TextInputInstance>(null)
   const fieldRef = inputRef ?? fallbackInputRef
   const groupRef = useRef<HostInstance>(null)
-  // This composer's ✕, which its own held mic may be released over.
-  const cancelRef = useRef<HostInstance>(null)
   const [focused, setFocused] = useState(false)
   const [picker, setPicker] = useMobileNativeChatPickerPresentation(
     sessionOptions?.controller.optionPickerRequest
@@ -163,12 +146,6 @@ export function MobileNativeChatComposer({
     focusField: () => fieldRef.current?.focus()
   })
   const contextRing = useMobileNativeChatContextRing(contextUsage, menu.rows.length > 0)
-  const dictation = useMobileNativeChatComposerDictation({
-    draftScopeKey,
-    value,
-    insertDictation,
-    placeCaret: menu.placeCaret
-  })
   const sendingRef = useRef(false)
   const mountedRef = useRef(true)
   const sendSurfaceIdRef = useRef(sendSurfaceId)
@@ -285,17 +262,12 @@ export function MobileNativeChatComposer({
             }}
             onFocus={() => {
               setFocused(true)
-              if (draftScopeKey) {
-                focusMobileNativeChatTextDestination(draftScopeKey)
-              }
             }}
             onBlur={() => setFocused(false)}
             onWebPaste={onWebPaste}
             // Controlled only transiently right after an autocomplete insert.
             selection={menu.pendingSelection ?? undefined}
-            dictationPreview={shownDictationPreview(dictation.preview)}
             onSelectionChange={(e) => {
-              dictation.readSelection(menu.dictationAnchor(e))
               menu.onSelectionChange(e.nativeEvent.selection)
             }}
             placeholder={
@@ -321,9 +293,7 @@ export function MobileNativeChatComposer({
             textAlignVertical="top"
           />
           <View style={inputStyles.actionRow} testID="native-chat-composer-actions">
-            <MobileNativeChatDictationLeading
-              {...{ micActive, micStarting, micProcessing, cancelRef, trailing: contextRing.ring }}
-            >
+            <View style={styles.leadingControls}>
               <MobileNativeChatComposerAttachButton
                 onAttachImage={onAttachImage}
                 onAttachFiles={structured?.onAttachFiles}
@@ -350,14 +320,8 @@ export function MobileNativeChatComposer({
               ) : null}
               <MobileNativeChatComposerPlanChip options={sessionOptions} inputRef={fieldRef} />
               {goal.chip}
-            </MobileNativeChatDictationLeading>
-            {onMicPress ? (
-              <MobileNativeChatComposerMic
-                {...{ onMicPress, micActive, micStarting, micProcessing, dictationMode }}
-                {...{ onMicPressIn, onMicPressOut, cancelRef }}
-                disabled={disabled || offline}
-              />
-            ) : null}
+            </View>
+            {contextRing.ring}
             {editSession ? (
               <MobileNativeChatEditActions
                 canSave={canSend}
@@ -383,7 +347,7 @@ export function MobileNativeChatComposer({
                 steerHead={headChord}
                 pickerOpen={menu.rows.length > 0}
                 sendDisabled={sendDisabled}
-                attaching={isAttaching || filesUploading || micActive}
+                attaching={isAttaching || filesUploading}
                 onSend={(intent, keepFocus) => void handleSend(intent, keepFocus)}
               />
             )}

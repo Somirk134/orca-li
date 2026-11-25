@@ -13,7 +13,7 @@ export type QueuedEditAttachTarget = {
   transport: NativeChatStructuredComposerTransport
 }
 
-/** A row host only; the normal composer owns input, menus, attachments and dictation. */
+/** A row host only; the normal composer owns input, menus and attachments. */
 export function NativeChatQueuedMessageComposer({
   editor,
   sender,

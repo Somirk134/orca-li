@@ -177,7 +177,7 @@ export function saveSourceControlAiActionModelChoice(
   }
   const actionId = input.actionId
   if (isGlobalAiTextAction(actionId)) {
-    throw new Error('Chat name and dictation cleanup model choices are global only')
+    throw new Error('Chat name model choices are global only')
   }
   return {
     target: input.target,

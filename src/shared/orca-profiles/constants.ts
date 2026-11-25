@@ -13,9 +13,6 @@ import type { PersistedUIState } from './persisted-ui-state-types'
 import type { WorkspaceSessionState } from '../workspace-session/workspace-session-state-types'
 import { EMPTY_CODEX_RESET_CREDIT_ATTEMPT_LEDGER } from '../agent-accounts/codex/codex-reset-credit-attempt-ledger'
 import { DEFAULT_STATUS_BAR_ITEMS } from '../status-bar/status-bar-defaults'
-import type { VoiceSettings } from '../speech/speech-types'
-import { DICTATION_LANGUAGE_AUTO } from '../speech/models/dictation-language'
-import { DEFAULT_UNLOAD_MODEL_AFTER_MINUTES } from '../speech/models/voice-model-unload'
 import { cloneDefaultWorkspaceStatuses } from '../workspace/status/workspace-statuses'
 import { DEFAULT_WORKTREE_CARD_PROPERTIES } from '../worktree/row-display/card-properties'
 import { DEFAULT_BOT_SIDEBAR_VIEW } from '../bots/bot-sidebar-view'
@@ -61,27 +58,8 @@ export function getDefaultSettings(homedir: string): GlobalSettings {
       typeof process !== 'undefined' && process.platform === 'win32' ? 'done' : undefined,
     terminalInactivePaneOpacity: DEFAULT_TERMINAL_INACTIVE_PANE_OPACITY,
     terminalRightClickToPaste: getDefaultTerminalRightClickToPaste(),
-    notifications: getDefaultNotificationSettings(),
-
-    voice: getDefaultVoiceSettings()
+    notifications: getDefaultNotificationSettings()
   })
-}
-
-export function getDefaultVoiceSettings(): VoiceSettings {
-  return {
-    enabled: false,
-    sttModel: '',
-    modelsDir: '',
-    dictationLanguage: DICTATION_LANGUAGE_AUTO,
-    dictationMode: 'toggle' as const,
-    dictationHoldToRecord: true,
-    removeFillerWords: true,
-    terminalConfirmBeforeInsert: false,
-    openAiApiKeyConfigured: false,
-    microphoneDeviceId: null,
-    microphoneDeviceLabel: null,
-    unloadModelAfterMinutes: DEFAULT_UNLOAD_MODEL_AFTER_MINUTES
-  }
 }
 
 export function getDefaultPersistedState(homedir: string): PersistedState {

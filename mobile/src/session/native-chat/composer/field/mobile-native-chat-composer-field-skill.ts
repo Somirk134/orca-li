@@ -12,8 +12,6 @@ export type MobileNativeChatComposerFieldProps = Omit<
   onKeyboardSubmit?: () => void
   /** The page's DOM paste event; native fields have none. */
   onWebPaste?: (event: ClipboardEvent) => void
-  // Dictation heard so far, shown between the draft's halves without becoming part of its value.
-  dictationPreview?: { before: string; text: string; after: string } | null
   ref?: RefObject<TextInputInstance | null>
 }
 
@@ -22,8 +20,5 @@ export const mobileNativeChatComposerSkillStyles = themedStyleSheet(() => ({
   token: {
     color: colors.skillToken,
     backgroundColor: colors.skillTokenSurface
-  },
-  dictationPreview: {
-    color: colors.textMuted
   }
 }))

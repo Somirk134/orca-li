@@ -12,7 +12,6 @@ import { clientEventStreamMountAdapters } from './connectivity/client-event-stre
 import { clipboardImageMountAdapters } from './device-capabilities/clipboard-image-mount-adapters'
 import { codexResetCreditMountAdapters } from './workspaces-settings/codex-reset-credit-mount-adapters'
 import { desktopNotificationStreamMountAdapters } from './device-capabilities/desktop-notification-stream-mount-adapters'
-import { dictationMountAdapters } from './device-capabilities/dictation-mount-adapters'
 import { diffReviewActionMountAdapters } from './source-control/diff-review-action-mount-adapters'
 import { diffReviewMountAdapters } from './source-control/diff-review-mount-adapters'
 import {
@@ -113,7 +112,6 @@ export const MOUNTED_OPERATION_MODULES: readonly MountedOperationModule[] = [
     source: 'device-capabilities/desktop-notification-stream-mount-adapters.ts',
     mounts: desktopNotificationStreamMountAdapters
   },
-  { source: 'device-capabilities/dictation-mount-adapters.ts', mounts: dictationMountAdapters },
   {
     source: 'source-control/diff-review-action-mount-adapters.ts',
     mounts: diffReviewActionMountAdapters

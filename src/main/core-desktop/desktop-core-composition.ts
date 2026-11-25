@@ -91,8 +91,8 @@ export type DesktopCoreNative = {
   createAgentBrowserBridge(onTabsChanged: (worktreeId?: string) => void): AgentBrowserBridge
   configureBrowserAutomation(executeRpc: BrowserClientPageAutomationRpc): void
   afterFirstWindowShown(task: () => void, fallbackMs: number): void
-  /** Speech warmup, theme sync and theme source, at their place after core's deferred maintenance. */
-  startThemeAndSpeech(fallbackMs: number): void
+  /** Theme sync and theme source, at their place after core's deferred maintenance. */
+  startThemeSync(fallbackMs: number): void
   /** Child-process crash sampling, registered before the duplicate-pane repair await. */
   startCrashObservers(): void
 }
@@ -285,7 +285,7 @@ export async function composeDesktopCore(
     releaseProviderMaintenance = resolve
   })
   scheduleDeferredMaintenance(runtime, store, deps, () => releaseProviderMaintenance())
-  native.startThemeAndSpeech(WORKTREE_TRASH_SWEEP_FALLBACK_MS)
+  native.startThemeSync(WORKTREE_TRASH_SWEEP_FALLBACK_MS)
   void providerMaintenanceReady.then(() =>
     startCodexStateDbBackfillRecoveryInBackground(getOrcaManagedCodexHomePath())
   )

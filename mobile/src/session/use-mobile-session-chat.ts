@@ -1,12 +1,5 @@
 import { useEffect } from 'react'
 import type { MobileSessionItemLink } from './mobile-session-item-target'
-import { useMobileScreenDictation } from './use-mobile-screen-dictation'
-import { HOST_SESSION_ROUTE } from '../navigation/host-stack-navigation'
-import {
-  useWorkspaceExecutionHost,
-  workspaceRouteHref
-} from '../navigation/workspace-execution-host'
-import { sessionTabPaneKey } from '../../../src/shared/remote-runtime/session-graph/session-tab-pane-key'
 import { useMobileNativeChatController } from './native-chat/use-mobile-native-chat-controller'
 import { useMobileNativeChatReadability } from './native-chat/transcript/viewport/use-mobile-native-chat-readability'
 import { useMobileNativeChatInputLease } from './native-chat/composer/field/use-mobile-native-chat-input-lease'
@@ -16,9 +9,8 @@ import { mobileNativeChatOverlayInputLockReason } from './native-chat/status/mob
 import { useMobileSendCompletionGeneration } from './use-mobile-send-completion-generation'
 import type { MobileSessionFeedbackCapabilitiesModel } from './use-mobile-session-feedback-capabilities'
 
-export function useMobileSessionNativeChatDictation(
+export function useMobileSessionChat(
   scope: MobileSessionFeedbackCapabilitiesModel,
-  sendLiveTerminalInput: (handle: string, bytes: string) => Promise<boolean>,
   itemLink?: MobileSessionItemLink
 ) {
   const {
@@ -86,24 +78,6 @@ export function useMobileSessionNativeChatDictation(
     surfaceKey: JSON.stringify([routeKey, activeHandle, showNativeChat])
   })
 
-  const executionHost = useWorkspaceExecutionHost()
-  const paneKey = sessionTabPaneKey(activeSessionTab)
-  const sessionDictation = useMobileScreenDictation(
-    scope,
-    nativeChatController,
-    sendLiveTerminalInput,
-    {
-      key: JSON.stringify([hostId, executionHost ?? null, worktreeId]),
-      name: HOST_SESSION_ROUTE,
-      title: activeSessionTab?.title ?? '',
-      paneKey,
-      href: workspaceRouteHref(
-        `/h/${encodeURIComponent(hostId)}/session/${encodeURIComponent(worktreeId)}${paneKey ? `?paneKey=${encodeURIComponent(paneKey)}` : ''}`,
-        executionHost
-      )
-    }
-  )
-
   useEffect(() => {
     diffCommentsRef.current = diffComments
   }, [diffComments])
@@ -121,10 +95,9 @@ export function useMobileSessionNativeChatDictation(
     getSendCompletionGeneration,
     toggleTabChatView,
     showNativeChat,
-    showNativeChatRef,
-    ...sessionDictation
+    showNativeChatRef
   }
 }
 
-export type MobileSessionNativeChatDictationModel = MobileSessionFeedbackCapabilitiesModel &
-  ReturnType<typeof useMobileSessionNativeChatDictation>
+export type MobileSessionChatModel = MobileSessionFeedbackCapabilitiesModel &
+  ReturnType<typeof useMobileSessionChat>

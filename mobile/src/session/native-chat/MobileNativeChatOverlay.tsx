@@ -41,13 +41,6 @@ type Props = {
   onOpenFile: (pathText: string, cwd?: string) => void
   images: MobileNativeChatImageAttachments
   structuredComposer?: MobileNativeChatStructuredComposer | null
-  onMicPress: (() => void) | undefined
-  micActive: boolean
-  micStarting: boolean
-  micProcessing: boolean
-  dictationMode: string | undefined
-  onMicPressIn: () => void
-  onMicPressOut: () => void
   inputLockReason: MobileNativeChatInputLockReason | null
   sendErrorMessage: string | null
   onClearSendError: () => void
@@ -97,13 +90,6 @@ function MobileNativeChatOverlayContent({
   onOpenFile,
   images,
   structuredComposer = null,
-  onMicPress,
-  micActive,
-  micStarting,
-  micProcessing,
-  dictationMode,
-  onMicPressIn,
-  onMicPressOut,
   inputLockReason,
   sendErrorMessage,
   onClearSendError,
@@ -210,14 +196,7 @@ function MobileNativeChatOverlayContent({
       skillDiscovery: controller.nativeChatSkills,
       onNeedSkills: controller.loadNativeChatSkills,
       ...mentionFiles,
-      onError: (message: string) => controller.reportQueuedEditError?.(message),
-      onMicPress,
-      micActive,
-      micStarting,
-      micProcessing,
-      dictationMode,
-      onMicPressIn,
-      onMicPressOut
+      onError: (message: string) => controller.reportQueuedEditError?.(message)
     }),
     [
       agent,
@@ -226,14 +205,7 @@ function MobileNativeChatOverlayContent({
       controller.nativeChatSkills,
       controller.loadNativeChatSkills,
       mentionFiles,
-      controller.reportQueuedEditError,
-      onMicPress,
-      micActive,
-      micStarting,
-      micProcessing,
-      dictationMode,
-      onMicPressIn,
-      onMicPressOut
+      controller.reportQueuedEditError
     ]
   )
   // Why a ref: rows read this through context, and the route's callback changes every render.
@@ -368,13 +340,6 @@ function MobileNativeChatOverlayContent({
                       attachments={images.attachments}
                       onRemoveAttachment={images.removeAttachment}
                       isAttaching={images.isAttaching}
-                      onMicPress={onMicPress}
-                      micActive={micActive}
-                      micStarting={micStarting}
-                      micProcessing={micProcessing}
-                      dictationMode={dictationMode}
-                      onMicPressIn={onMicPressIn}
-                      onMicPressOut={onMicPressOut}
                       inputLockReason={inputLockReason}
                       hostOutage={hostOutage}
                       sendErrorMessage={

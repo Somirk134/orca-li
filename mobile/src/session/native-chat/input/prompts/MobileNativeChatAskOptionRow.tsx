@@ -137,7 +137,6 @@ const styles = themedStyleSheet(() => ({
     fontSize: typography.bodySize,
     fontWeight: '600'
   },
-  // The phone's Recommended tag (the voice model list's).
   recommended: {
     color: colors.statusGreen,
     fontSize: 11,

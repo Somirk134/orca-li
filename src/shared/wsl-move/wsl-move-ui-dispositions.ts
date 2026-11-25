@@ -161,7 +161,6 @@ export const UI_STATE_GLOBAL_FIELDS = [
   'codexSharedSettingsNoticeSeen',
   'worktreeCardsUpdateNoticeSeen',
   'worktreeCardsIntroNoticeSeen',
-  'speechModelUpdateNoticeSeen',
   'claudeDiffPanelNoticeSeen',
   'claudeAccountSignInNoticeSeen',
   'wslMovedSectionCollapsed',

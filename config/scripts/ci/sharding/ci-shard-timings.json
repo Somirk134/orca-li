@@ -146,7 +146,6 @@
       "src/main/runtime/workspaces/lifecycle/workspace-lifecycle-queue.test.ts": 116,
       "src/main/runtime/terminal/launch/wsl-host-agent-terminal-launch.test.ts": 850,
       "src/main/updater/serve-update-handoff.test.ts": 62,
-      "src/main/speech/openai-transcription-client.test.ts": 50,
       "src/main/sqlite/sync-database-portability.test.ts": 147,
       "src/main/ssh/config/ssh-config-loader.test.ts": 110,
       "src/main/ssh/host-keys/ssh-known-hosts-source.test.ts": 124,

@@ -212,7 +212,7 @@ export function isKeybindingPotentialTerminalConflict(definition: KeybindingDefi
   return !isKeybindingAllowedInTerminal(definition)
 }
 
-// Dictation passes through when voice is off; tests pin the other main and guest routing priorities.
+// Tests pin main and guest routing priorities.
 const MAIN_PROCESS_INTERCEPTED_ACTIONS: Partial<
   Record<KeybindingActionId, 'beforeBrowserChords' | 'afterBrowserChords'>
 > = {

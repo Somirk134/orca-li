@@ -158,14 +158,6 @@ export function createRepoUpdateActions(
           ) {
             return false
           }
-          // A host from before dictionaries drops the field and still answers with its row.
-          if (
-            sanitizedUpdates.dictationTerms !== undefined &&
-            JSON.stringify(updatedRepo?.dictationTerms ?? []) !==
-              JSON.stringify(sanitizedUpdates.dictationTerms)
-          ) {
-            return false
-          }
           // A host from before hidden projects drops the field, which would otherwise read as hidden.
           if (
             sanitizedUpdates.hiddenAt !== undefined &&

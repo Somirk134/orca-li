@@ -11,7 +11,7 @@ const SWAP_FROM_SCALE = 0.6
 type SwapLayer = { key: string; node: ReactNode }
 
 /**
- * Eases a composer control in when what it does changes (Send, Stop, the mic's states).
+ * Eases a composer control in when what it does changes (Send, Stop).
  * `icon` swaps sit inside a live Pressable: both layers ignore touches and the old icon fades
  * out on top, so the press never moves off the control mid-hold.
  */

@@ -112,8 +112,7 @@ export type NativeChatComposerHandle = {
   isComposing?: () => boolean
   /** `caretAtEnd` puts the caret after text already in the box; `glow` flashes the box once. */
   focus: (options?: { caretAtEnd?: boolean; glow?: boolean }) => boolean
-  /** Dictated text is spaced from the text around the caret. */
-  insertTypedText: (text: string, options?: { dictated?: boolean }) => boolean
+  insertTypedText: (text: string, options?: { spaceAround?: boolean }) => boolean
   insertPastedText?: (text: string) => boolean
   /** Whether the input is there and enabled, so text given to it lands. */
   acceptsText: () => boolean

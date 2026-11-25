@@ -63,7 +63,6 @@ import { registerEmulatorFrameStreamHandlers } from '../emulator/emulator-frame-
 import { registerEmulatorVideoStreamHandlers } from '../emulator/emulator-video-stream'
 import { registerEmulatorScrcpyTouchHandler } from '../emulator/emulator-scrcpy-touch'
 import { registerEmulatorScrcpyKeyboardHandler } from '../emulator/emulator-scrcpy-keyboard'
-import { registerSpeechHandlers } from '../speech'
 import { registerTerminalRenderDesyncEvidenceHandler } from '../terminal-views/terminal-render-desync-evidence'
 import { registerOrcaProfileHandlers } from '../profiles/orca-profiles'
 import { registerCodexAccountHandlers } from '../accounts/codex-accounts'
@@ -281,7 +280,6 @@ export async function registerCoreHandlers(
       }
     })
     registerUpdaterHandlers()
-    registerSpeechHandlers(store, commitMessageAgentEnv)
     void hostsReady.catch((error: unknown) =>
       console.warn('[startup] Host initialization failed:', error)
     )

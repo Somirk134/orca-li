@@ -18,8 +18,7 @@ import {
   forwardGuestShortcutInput,
   type GuestShortcutForwardContext,
   type GuestShortcutInput,
-  type IsMobileEmulatorEnabled,
-  type ShouldForwardDictationShortcut
+  type IsMobileEmulatorEnabled
 } from './browser-guest-shortcut-dispatch'
 
 // Focused guest key events do not reach renderer shortcut handlers.
@@ -29,7 +28,6 @@ export function setupGuestShortcutForwarding(args: {
   guest: Electron.WebContents
   resolveRenderer: ResolveRenderer
   isLocalRenderer?: (renderer: Electron.WebContents) => boolean
-  shouldForwardDictationShortcut?: ShouldForwardDictationShortcut
   isMobileEmulatorEnabled?: IsMobileEmulatorEnabled
   getKeybindings?: () => KeybindingOverrides | undefined
   resolveWorktreeId?: (browserTabId: string) => string | null
@@ -42,13 +40,13 @@ export function setupGuestShortcutForwarding(args: {
     guest,
     resolveRenderer,
     isLocalRenderer,
-    shouldForwardDictationShortcut,
     isMobileEmulatorEnabled,
     getKeybindings,
     resolveWorktreeId,
     resolveWorkspaceId,
     browserPage
   } = args
+
   let ctrlTabSwitching = false
   const doubleTapDetector = new ModifierDoubleTapDetector()
   const resetDoubleTapDetector = (): void => doubleTapDetector.reset()
@@ -57,7 +55,6 @@ export function setupGuestShortcutForwarding(args: {
     browserTabId,
     resolveRenderer,
     isLocalRenderer,
-    shouldForwardDictationShortcut,
     isMobileEmulatorEnabled,
     getKeybindings,
     resolveWorktreeId,

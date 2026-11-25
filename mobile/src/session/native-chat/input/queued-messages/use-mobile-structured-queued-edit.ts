@@ -21,13 +21,11 @@ import { queuedEditPublicationKey } from '../../../../../../src/shared/native-ch
 import { startMobileQueuedEditLease } from './mobile-queued-message-edit-lease'
 import {
   useMobileNativeChatDraftInputs,
-  readMobileNativeChatDraftInputs,
-  mobileNativeChatDraftDestination
+  readMobileNativeChatDraftInputs
 } from '../../composer/drafts/mobile-native-chat-draft-inputs'
 import {
   closeMobileQueuedEditDraft,
   mobileQueuedEditSaving,
-  insertMobileQueuedEditDictation,
   serializeMobileQueuedEdit,
   mobileQueuedEditSaveHeld,
   removeMobileQueuedEditImage,
@@ -247,8 +245,6 @@ export function useMobileStructuredQueuedEdit(args: MobileStructuredQueuedEditAr
     reconcile()
   }, [publication, sessionKey])
 
-  const editing = active.current
-  const inputDestination = editing ? mobileNativeChatDraftDestination(editing.scopeKey) : null
   const editor: MobileQueuedMessageInlineEditor | undefined =
     shown?.scope === sessionKey
       ? {
@@ -265,16 +261,6 @@ export function useMobileStructuredQueuedEdit(args: MobileStructuredQueuedEditAr
               shown.body,
               serializeMobileQueuedEdit(shown, args.imagesCapable, args.skillsCapable)
             ).ok,
-          insertDictation: (insert) => {
-            const inserted =
-              editing &&
-              inputDestination &&
-              insertMobileQueuedEditDictation(editing, inputDestination, insert)
-            if (inserted && active.current === editing) {
-              render(editing)
-            }
-            return Boolean(inserted)
-          },
           change: (text) => {
             const edit = active.current
             if (edit && !mobileQueuedEditSaving(edit)) {

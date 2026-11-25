@@ -840,24 +840,6 @@
       "textMacro": "文字巨集",
       "textMacroHint": "傳送自訂文字命令"
     },
-    "dictationSetupSheet": {
-      "description": "可直接在此下載或選擇模型，並在已配對的電腦上啟用聽寫。",
-      "download": "下載",
-      "downloadFailed": "下載失敗",
-      "downloadModel": "下載 {{model}}",
-      "enabled": "啟用聽寫",
-      "inUse": "使用中",
-      "loadFailed": "載入失敗",
-      "modelExtracting": "{{details}} · 正在解壓縮…",
-      "modelProgress": "{{details}} · {{progress}}%",
-      "modelSize": "{{size}} MB",
-      "recommended": "推薦",
-      "selectFailed": "無法選擇模型",
-      "title": "設定語音聽寫",
-      "updateFailed": "無法更新",
-      "use": "使用",
-      "useModel": "使用 {{model}}"
-    },
     "diffReviewBody": {
       "binaryDiff": "二進位差異",
       "binaryMessage": "此檔案無法在手機上以文字顯示。",
@@ -1146,17 +1128,6 @@
       "wslSelectedAccount": "WSL {{distro}} 上所選的受管理帳戶",
       "wslSelectedAccountConfirmMessage": "這會為 WSL {{distro}} 上所選的受管理帳戶使用一次已獲得的重設額度，並立即重設符合條件的用量週期。"
     },
-    "voiceModelList": {
-      "deleteModel": "刪除 {{label}}",
-      "downloadModel": "下載 {{label}}",
-      "inUse": "使用中",
-      "modelExtracting": "{{size}} · 解壓縮中…",
-      "modelProgress": "{{size}} · {{progress}}%",
-      "modelSize": "{{size}} MB",
-      "recommended": "推薦",
-      "use": "使用",
-      "useModel": "使用 {{label}}"
-    },
     "workspaceDetailPlaceholder": {
       "description": "從側邊欄選擇工作區，即可在這裡開啟其終端機。",
       "title": "尚未開啟工作區"
@@ -1383,78 +1354,6 @@
       }
     }
   },
-  "dictation": {
-    "setup": {
-      "alreadyActive": "電腦或另一支手機正在使用聽寫功能。請更新電腦上的 Orca，以便在多台裝置上同時聽寫。",
-      "cloudModelNeedsKey": "需要 OpenAI 金鑰",
-      "deleteFailed": "無法刪除模型",
-      "desktopUpdateRequired": "請更新已配對電腦上的 Orca 桌面版，以使用行動版語音設定。",
-      "downloadFailed": "無法開始下載",
-      "loadFailed": "無法載入聽寫模型",
-      "modelBusy": "另一台裝置正在使用不同的語音模型聽寫。請等它結束後再試。",
-      "repairRequired": "請將這支手機與電腦重新配對，以使用聽寫功能。",
-      "serverUpdateRequired": "請更新此伺服器上的 Orca，以使用語音聽寫。",
-      "sessionLimit": "這台電腦上正在聽寫的裝置過多。請等其中一台結束後再試。",
-      "sessionLost": "聽寫功能與電腦的連線已中斷。請再試一次。",
-      "updateFailed": "無法更新聽寫設定"
-    },
-    "controls": {
-      "start": "聽寫",
-      "starting": "正在開始聽寫",
-      "stop": "停止並插入",
-      "finishing": "正在完成聽寫",
-      "cancel": "取消聽寫",
-      "meterOnPhone": "正在錄音，{{duration}}，在此手機上",
-      "meterOn": "正在錄音，{{duration}}，在 {{computer}} 上",
-      "meterOnComputer": "正在錄音，{{duration}}，在電腦上",
-      "meter": "正在錄音，{{duration}}",
-      "durationMinutesSeconds": "{{minutes}} {{seconds}}",
-      "durationSeconds_one": "{{count}} 秒",
-      "durationSeconds_other": "{{count}} 秒",
-      "durationMinutes_one": "{{count}} 分鐘",
-      "durationMinutes_other": "{{count}} 分鐘",
-      "discard": "捨棄錄音",
-      "retry": "重試聽寫",
-      "retryShort": "重試"
-    },
-    "status": {
-      "finishingOn": "正在 {{computer}} 上完成",
-      "finishingOnComputer": "正在電腦上完成",
-      "movedTo": "已轉到 {{computer}}",
-      "movedToComputer": "已轉到電腦"
-    },
-    "failure": {
-      "connectionLost": "連線中斷",
-      "connectionSlow": "連線太慢",
-      "phoneStopped": "已在此手機上停止",
-      "stopped": "聽寫已停止",
-      "recordingKept": "錄音已保留"
-    },
-    "announce": {
-      "typedInto": "已輸入到 {{target}}",
-      "insertedIn": "已插入到 {{target}}",
-      "listeningOnPhone": "正在聽。正在此手機上轉寫。",
-      "listeningOn": "正在聽。正在 {{computer}} 上轉寫。",
-      "listeningOnComputer": "正在聽。正在電腦上轉寫。",
-      "finishing": "正在完成。",
-      "inserted": "已插入。",
-      "cancelled": "已取消聽寫。",
-      "movedTo": "此手機已停止轉寫。在 {{computer}} 上繼續。",
-      "movedToComputer": "此手機已停止轉寫。在電腦上繼續。",
-      "stoppedKept": "聽寫已停止。{{reason}}。錄音已保留。",
-      "stoppedKeptGeneric": "聽寫已停止。錄音已保留。",
-      "stillListening": "仍在聽。"
-    },
-    "pill": {
-      "open": "開啟",
-      "listening": "正在聽",
-      "starting": "正在開始",
-      "finishing": "正在完成",
-      "stopped": "聽寫已停止",
-      "label": "聽寫到 {{target}}，{{duration}}",
-      "hint": "點兩下返回"
-    }
-  },
   "files": {
     "fileExplorerPanel": {
       "backToSession": "返回工作階段",
@@ -1625,21 +1524,6 @@
       "showUsageFor": "選擇要顯示用量的電腦",
       "updatedAgo": "{{time}}前更新",
       "updatedJustNow": "剛剛更新"
-    }
-  },
-  "hooks": {
-    "dictationDesktopStart": {
-      "recordingFailed": "無法啟動麥克風錄音"
-    },
-    "useMobileDictation": {
-      "inputClosed": "此工作階段已不再接受輸入，語音聽寫已停止。請再試一次。",
-      "microphoneInitFailed": "無法初始化麥克風",
-      "microphoneInterrupted": "麥克風遭中斷，語音聽寫已停止。請再試一次。",
-      "microphonePermissionDenied": "麥克風權限遭拒",
-      "noSpeech": "未偵測到語音。",
-      "phoneUnavailable": "此手機上的聽寫尚未就緒。請在語音設定中下載，或選擇「自動」。",
-      "phoneFailed": "此手機上的聽寫已停止運作。請再試一次。",
-      "phoneBusy": "此手機上的聽寫仍在啟動。請稍後再試。"
     }
   },
   "host": {
@@ -2562,12 +2446,7 @@
       "sendingImage": "正在傳送圖片"
     },
     "terminalLiveInputStatus": {
-      "listening": "正在聆聽",
       "liveInput": "即時輸入",
-      "preparingMic": "正在準備麥克風",
-      "processing": "處理中",
-      "releaseMicHint": "放開按鈕即可停止錄音",
-      "startingMic": "正在啟動麥克風",
       "uploadingImage": "正在將圖片上傳至主機",
       "uploadingImageTitle": "正在上傳圖片"
     },
@@ -2653,13 +2532,6 @@
       "pathCopied": "已複製路徑",
       "saveFailed": "儲存失敗",
       "saved": "已儲存"
-    },
-    "useNativeChatDictation": {
-      "insertFailed": "無法插入聽寫內容",
-      "insertFailedCopied": "無法插入聽寫內容，已複製到剪貼簿",
-      "inserted": "已插入聽寫內容",
-      "stoppedAtCloudLimit": "已達 10 分鐘雲端上限。聽寫已停止。",
-      "stoppedAfterSilenceSeconds": "靜音 {{seconds}} 秒後已停止"
     },
     "useNativeChatStop": {
       "stopNotSent": "未送出停止命令",
@@ -2941,8 +2813,7 @@
       "chatUi": "聊天介面",
       "notifications": "通知",
       "terminal": "終端機",
-      "troubleshooting": "疑難排解",
-      "voice": "語音"
+      "troubleshooting": "疑難排解"
     },
     "menuScreen": {
       "privacyPolicy": "隱私權政策",
@@ -3008,44 +2879,8 @@
     "uiLanguageSettingsSection": {
       "pseudoLanguage": "偽語系（en-XA）"
     },
-    "voiceSettingsScreen": {
-      "connectDesktop": "連線至電腦以管理語音設定。",
-      "deleteFailed": "刪除失敗",
-      "dictationDescription": "將聽寫文字輸入電腦上目前取得焦點的任意窗格。",
-      "dictationHeading": "聽寫",
-      "dictationMode": "聽寫模式",
-      "dictationModeDescription": "切換：按一次開始，再按一次停止。按住：按住期間進行聽寫。",
-      "dictationModeWithAutoDescription": "自動：輕按開始和停止；在電腦上按住快捷鍵會一直錄音，直到放開。按住：按住期間進行聽寫。切換：按一次開始，再按一次停止。",
-      "autoMode": "自動",
-      "downloadFailed": "下載失敗",
-      "enableDictation": "啟用語音聽寫",
-      "holdMode": "按住",
-      "loadFailed": "無法載入語音設定",
-      "loadFailedMessage": "無法載入語音設定。",
-      "noneSelected": "尚未選擇",
-      "selectModelFailed": "無法選擇模型",
-      "speechModel": "語音模型",
-      "speechModelHeading": "語音模型",
-      "title": "語音",
-      "toggleMode": "切換",
-      "updateFailed": "無法更新"
-    },
     "agents": {
       "permissionOwnAll": "各代理程式自身的設定"
-    },
-    "voiceTranscribeOn": {
-      "heading": "轉寫位置",
-      "description": "此手機聽到的語音只會留在手機上。選擇「自動」時，若此手機無法轉寫，會改用你的電腦。",
-      "automatic": "自動",
-      "phone": "此手機",
-      "computer": "電腦",
-      "phoneReady": "已可在此手機上使用",
-      "phoneNeedsDownload": "需要下載語言",
-      "phoneDownloading": "正在下載… {{progress}}%",
-      "phoneUnsupported": "此手機不支援",
-      "download": "下載到此手機",
-      "downloadSize": "約 {{size}} MB",
-      "phoneChecking": "正在檢查…"
     }
   },
   "sourceControl": {
@@ -3454,9 +3289,6 @@
       "planModelUnavailable": "模型「{{model}}」無法用於 {{label}}。",
       "planModelWithoutThinking": "模型「{{model}}」不支援設定思考強度。",
       "planThinkingLevelInvalid": "思考強度「{{level}}」不適用於 {{model}}。",
-      "commandTemplateEmptyDictationCleanup": "聽寫整理的命令範本為空。",
-      "dictationCleanupAgentUnsupported": "請在「設定 -> 語音 -> 整理」中為 AI 整理選擇支援的代理程式。支援的代理程式：{{agents}}，也可選擇「自訂命令」。",
-      "agentCannotGenerateDictationCleanup": "代理程式「{{agent}}」不支援聽寫整理。支援的代理程式：{{agents}}，也可選擇「自訂命令」。",
       "promptTooLargeForArgument": "{{label}} 的提示詞過大，無法作為單一命令列引數傳遞。請減少暫存的變更後再試一次。",
       "promptTooLargeForWindows": "{{label}} 的提示詞過大，無法用於 Windows 命令列。請減少暫存的變更後再試一次。",
       "pullRequestDetailsUnparseable": "無法解析產生的 PR 詳細資料。",
@@ -4454,7 +4286,6 @@
     }
   },
   "bots": {
-    "section": {},
     "link": {
       "pairTitle": "配對電腦",
       "pairRequired": "若要開啟此連結，請將這部手機與電腦配對，然後重新開啟該連結。",

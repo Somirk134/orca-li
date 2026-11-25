@@ -17,7 +17,6 @@ import { mainProcessState as state } from './main-process-state'
 import { isNativeUpdateInstallUnderWay } from '../updater/updater-service'
 import { initializeMainProcessObservers, startUsageBackend } from './main-process-observers'
 import { runAfterFirstWindowShown } from './main-window/first-window-deferral'
-import { startSpeechModelWarmup } from '../speech/speech-model-warmup'
 import { startClaudeCodeThemeSync } from '../claude/theme-sync/claude-code-theme-sync-schedule'
 import {
   composeDesktopCore,
@@ -65,11 +64,7 @@ function startProcessCrashObservers(): void {
   })
 }
 
-function startThemeAndSpeech(store: Store, fallbackMs: number): void {
-  // Load the dictation model after first paint; coming back to Orca re-warms one the idle timer unloaded.
-  runAfterFirstWindowShown(() => {
-    app.on('browser-window-focus', startSpeechModelWarmup(store))
-  }, fallbackMs)
+function startThemeSync(store: Store, fallbackMs: number): void {
   runAfterFirstWindowShown(() => {
     startClaudeCodeThemeSync({
       getSettings: () => store.getSettings(),
@@ -127,7 +122,7 @@ function desktopCoreNative(store: Store): DesktopCoreNative {
         executeRpc
       }),
     afterFirstWindowShown: runAfterFirstWindowShown,
-    startThemeAndSpeech: (fallbackMs) => startThemeAndSpeech(store, fallbackMs),
+    startThemeSync: (fallbackMs) => startThemeSync(store, fallbackMs),
     startCrashObservers: startProcessCrashObservers
   }
 }

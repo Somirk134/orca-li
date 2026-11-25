@@ -44,7 +44,6 @@ function scrollTopOf(event: unknown): number {
 export function MobileNativeChatComposerField({
   value,
   skillToken,
-  dictationPreview,
   placeholder,
   ref,
   onKeyboardSubmit,
@@ -55,7 +54,6 @@ export function MobileNativeChatComposerField({
   useMobileColorScheme()
   const allocation = useMobileNativeChatComposerAllocation()
   const [scrollTop, setScrollTop] = useState(0)
-  const [fieldHeight, setFieldHeight] = useState(0)
   const ownRef = useRef<TextInputInstance>(null)
   const input = ref ?? ownRef
   useTextInputSelectionReveal(input)
@@ -70,9 +68,7 @@ export function MobileNativeChatComposerField({
     field.addEventListener('paste', listener)
     return () => field.removeEventListener('paste', listener)
   }, [input])
-  const shown = dictationPreview
-    ? `${dictationPreview.before}${dictationPreview.text}${dictationPreview.after}`
-    : value || placeholder || ''
+  const shown = value || placeholder || ''
   const contentHeight = useTextInputContentHeight(input, shown)
   // Reserve the placeholder's lines so the first keystroke cannot shrink the box and drop the transcript.
   const placeholderHeight = useTextInputContentHeight(input, placeholder ?? '')
@@ -85,19 +81,14 @@ export function MobileNativeChatComposerField({
     height: Math.max(contentHeight ?? 0, placeholderHeight ?? 0) || undefined,
     maxHeight: Math.min(shareMaxHeight, allocation?.fieldMaxHeight ?? shareMaxHeight)
   }
-  const copied = Boolean(skillToken || dictationPreview)
-  // Keep one tree so adding/removing a skill or dictation cannot remount the field and drop focus.
+  const copied = Boolean(skillToken)
+  // Keep one tree so adding/removing a skill cannot remount the field and drop focus.
   return (
-    <View
-      style={styles.frame}
-      onLayout={(event) => setFieldHeight(event.nativeEvent.layout.height)}
-    >
+    <View style={styles.frame}>
       {copied ? (
         <MobileNativeChatComposerFieldCopy
           value={value}
           skillToken={skillToken}
-          dictationPreview={dictationPreview}
-          fieldHeight={fieldHeight}
           scrollTop={scrollTop}
         />
       ) : null}
@@ -106,7 +97,7 @@ export function MobileNativeChatComposerField({
         value={value}
         style={[composerInputStyles.messageText, sizing, copied ? clearText().field : null]}
         onScroll={skillToken ? (event) => setScrollTop(scrollTopOf(event)) : undefined}
-        placeholder={dictationPreview ? undefined : placeholder}
+        placeholder={placeholder}
         {...props}
         onKeyPress={(event) => {
           onKeyPress?.(event)

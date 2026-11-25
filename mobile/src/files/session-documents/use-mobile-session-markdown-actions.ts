@@ -5,7 +5,6 @@ import { translate } from '../../i18n/mobile-i18n'
 import { useMobileTranslation } from '../../i18n/use-mobile-translation'
 import { useBackClaim } from '../../navigation/use-back-claim'
 import { useWorkspaceExecutionHost } from '../../navigation/workspace-execution-host'
-import { useSessionLeaveGuard } from '../../session/session-leave-guard'
 import { markdownTabSave } from './mobile-markdown-tab-operations'
 import { dropDocumentEditDraft, markdownTabDraftKey } from '../../drafts/document-edit-draft-rows'
 import { triggerSuccess, triggerError } from '../../platform/haptics/haptics'
@@ -31,11 +30,9 @@ export type MobileSessionMarkdownActionsScope = Pick<
   | 'markdownSaveInFlightRef'
   | 'showToast'
   | 'readMarkdownTab'
-  | 'dictationLeaveHold'
 >
 
 export function useMobileSessionMarkdownActions(scope: MobileSessionMarkdownActionsScope) {
-  const t = useMobileTranslation()
   const {
     hostId,
     worktreeId,
@@ -51,9 +48,10 @@ export function useMobileSessionMarkdownActions(scope: MobileSessionMarkdownActi
     markdownSaveSeqRef,
     markdownSaveInFlightRef,
     showToast,
-    readMarkdownTab,
-    dictationLeaveHold: { hold: holdLeaveForDictation, holdsLeave: dictationHoldsLeave }
+    readMarkdownTab
   } = scope
+
+  const t = useMobileTranslation()
   const clipboard = useClipboardWriter()
   const executionHost = useWorkspaceExecutionHost()
   const draftScope = useMemo(
@@ -147,9 +145,6 @@ export function useMobileSessionMarkdownActions(scope: MobileSessionMarkdownActi
   )
 
   const requestLeaveSession = useCallback(() => {
-    if (holdLeaveForDictation()) {
-      return
-    }
     const dirtyDrafts = getDirtyMarkdownDrafts()
     if (dirtyDrafts.length === 0) {
       leaveSession()
@@ -157,19 +152,18 @@ export function useMobileSessionMarkdownActions(scope: MobileSessionMarkdownActi
     }
     Keyboard.dismiss()
     setLeaveDrafts(dirtyDrafts)
-  }, [getDirtyMarkdownDrafts, holdLeaveForDictation, leaveSession])
+  }, [getDirtyMarkdownDrafts, leaveSession])
 
-  // Native always claims Back to avoid root exit; the web shell already pops, so only dirty drafts and dictation need a claim.
+  // Native always claims Back to avoid root exit; the web shell already pops, so only dirty drafts need a claim.
   const hasDirtyDraft = getDirtyMarkdownDrafts().length > 0
   useBackClaim(
-    Platform.OS === 'web' && !hasDirtyDraft && !dictationHoldsLeave
+    Platform.OS === 'web' && !hasDirtyDraft
       ? null
       : () => {
           requestLeaveSession()
           return true
         }
   )
-  useSessionLeaveGuard(dictationHoldsLeave ? holdLeaveForDictation : null)
 
   const discardMarkdownLocalContent = useCallback(
     (tab: Extract<MobileSessionTab, { type: 'markdown' }>) => {

@@ -16,7 +16,6 @@ import {
 } from './MobileNativeChatSendButton'
 import type { MobileNativeChatSteerHead } from '../menus/use-mobile-native-chat-composer-tray'
 import { useMobileNativeChatSteerChordPreview } from '../field/use-mobile-native-chat-steer-chord-preview'
-import { useMobileNativeChatDictationFailed } from '../dictation/MobileNativeChatDictationLeading'
 
 /** Send's slot outside a queued edit: Send, Stop where Send can't deliver, or what a held Cmd/Ctrl would do. */
 export function MobileNativeChatComposerSendSlot({
@@ -50,12 +49,11 @@ export function MobileNativeChatComposerSendSlot({
   canSend: boolean
   sending: boolean
   sendDisabled: boolean
-  /** An attachment or dictation still on its way. */
+  /** An attachment still on its way. */
   attaching: boolean
   stop: { onStop?: () => void; held: boolean } | null
   onSend: (intent?: MobileNativeChatSendIntent, keepFocus?: boolean) => void
 }): React.JSX.Element | null {
-  const dictationFailed = useMobileNativeChatDictationFailed()
   const steerChord = useMobileNativeChatSteerChordPreview({
     fieldRef,
     hasDraft: value.trim() !== '' || attachmentCount > 0,
@@ -89,10 +87,6 @@ export function MobileNativeChatComposerSendSlot({
     draft: value,
     attachmentCount
   })
-  // A dictation kept for Retry takes Send's room; a running agent keeps its Stop.
-  if (dictationFailed && !(showsStop && stop)) {
-    return null
-  }
   if (steerChord.preview && (steerChord.preview === 'steer-queued' || canSend)) {
     // As desktop, the preview takes Send's slot at once, with no ease.
     return (

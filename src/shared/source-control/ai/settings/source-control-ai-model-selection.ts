@@ -155,12 +155,6 @@ export function getTextGenerationModels<T extends CommitMessageAiModelCapability
   ]
 }
 
-// Dictated text waits on cleanup before it lands, so cleanup starts on each agent's quickest model.
-const DICTATION_CLEANUP_MODEL_BY_AGENT: Partial<Record<TuiAgent, string>> = {
-  claude: 'haiku',
-  codex: 'gpt-5.4-mini'
-}
-
 export function selectPersistedModelId(args: {
   source: SourceControlAiSettings
   legacy: CommitMessageAiSettings | null | undefined
@@ -183,7 +177,6 @@ export function selectPersistedModelId(args: {
       hostKey,
       agentId
     ) ??
-    (operation === 'dictationCleanup' ? DICTATION_CLEANUP_MODEL_BY_AGENT[agentId] : undefined) ??
     readSourceControlAiModelChoiceForHost(
       {
         selectedModelByAgent: source.selectedModelByAgent,

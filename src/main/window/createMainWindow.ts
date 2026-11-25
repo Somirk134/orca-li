@@ -4,7 +4,6 @@ import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { installRendererHangStackPolicy } from '../hang-watchdog/renderer-hang-stack-policy'
 import { getAppIconPath } from './desktop-integration/app-icon'
-import { browserManager } from '../browser/guest-lifecycle/manager/browser-manager'
 import { getBrowserClientHostId } from '../browser/client-hosts/lifecycle/browser-client-host-id'
 import { formatBrowserClientHostIdArgument } from '../../shared/browser/client-hosting/browser-client-host-id-argument'
 import {
@@ -111,11 +110,6 @@ export function createMainWindow(
   })()
 
   const settings = nativeSettings?.getSettings()
-  browserManager.setDictationShortcutForwardingPredicate(() => {
-    const voice = nativeSettings?.getSettings().voice
-    // Chromium drops a page's key releases after a press cancelled here, so Hold can't see its release; the page keeps the key then.
-    return voice?.enabled === true && voice.dictationMode !== 'hold'
-  })
   const windowMaterial = resolveWindowMaterial(
     settings,
     { platform: process.platform, osRelease: release() },
@@ -253,7 +247,6 @@ export function createMainWindow(
     closeLifecycle.dispose()
     activity.dispose()
     focus.dispose()
-    browserManager.setDictationShortcutForwardingPredicate(null)
     powerMonitor.removeListener('resume', onSystemResume)
     clearTrustedUIRendererWebContentsId(rendererWebContentsId)
     state.dispose()

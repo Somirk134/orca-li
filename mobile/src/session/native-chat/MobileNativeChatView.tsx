@@ -44,7 +44,6 @@ import {
   MobileWorkerApprovalReceiptsContext,
   useMobileWorkerApprovalReceiptPlacement
 } from './transcript/messages/MobileNativeChatWorkerApprovalReceipts'
-import type { MobileNativeChatMicProps } from './composer/dictation/MobileNativeChatComposerMic'
 import { useMobileNativeChatPromptInputOwner } from './input/prompts/use-mobile-native-chat-prompt-input-owner'
 import {
   NO_COMPOSER_TRAY,
@@ -62,7 +61,7 @@ import { useMobileNativeChatOfflineQueue } from './composer/delivery/use-mobile-
 
 export type { MobileNativeChatInputLockReason } from './mobile-native-chat-view-props'
 
-type Props = ComposerTrayProps & MobileNativeChatMicProps & MobileNativeChatViewProps
+type Props = ComposerTrayProps & MobileNativeChatViewProps
 
 export function MobileNativeChatView({
   itemNavigation,
@@ -105,13 +104,6 @@ export function MobileNativeChatView({
   attachments,
   onRemoveAttachment,
   isAttaching,
-  onMicPress,
-  micActive,
-  micStarting,
-  micProcessing,
-  dictationMode,
-  onMicPressIn,
-  onMicPressOut,
   inputLockReason,
   hostOutage = null,
   sendErrorMessage,
@@ -299,9 +291,7 @@ export function MobileNativeChatView({
       promptShown: promptShown || !!collapsedPrompt?.holdsInput || workerApproval.card !== null,
       ask,
       askRequiresTerminal,
-      permission,
-      micActive,
-      micProcessing
+      permission
     },
     inputRef
   )
@@ -346,8 +336,7 @@ export function MobileNativeChatView({
           steerHead={tray.steerHead}
           {...{ agent, sessionOptions, contextUsage }}
           {...{ onAttachImage, onPasteImages, attachments, onRemoveAttachment }}
-          {...{ isAttaching, onMicPress, micActive, micStarting, micProcessing }}
-          {...{ dictationMode, onMicPressIn, onMicPressOut }}
+          isAttaching={isAttaching}
           {...offlineQueue.composerLock}
           sendDisabled={expandedPromptOwnsSend}
           placeholder={composerPlaceholder}

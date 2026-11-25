@@ -1,13 +1,5 @@
 import * as z from 'zod'
 import {
-  audioReadParamsSchema,
-  audioReadResultSchema,
-  audioStartParamsSchema,
-  audioStartResultSchema,
-  audioStopParamsSchema,
-  audioStopResultSchema
-} from './bridge-audio-verbs'
-import {
   mediaPickParamsSchema,
   mediaPickResultSchema,
   mediaReadParamsSchema,
@@ -18,7 +10,6 @@ import {
   mediaNameResultSchema
 } from './bridge-media-verbs'
 import { imageParamsSchema, imageResultSchema } from './bridge-image-verbs'
-import { BRIDGE_SPEECH_VERB, speechParamsSchema, speechResultSchema } from './bridge-speech-verbs'
 import { BRIDGE_STORE_VERB, storeParamsSchema, storeResultSchema } from './bridge-store-verb'
 import { PAGE_STORAGE_MAX_KEY_CHARS } from '../../page-storage/page-storage-keys'
 import { mobileFileMediaMime, PDF_MIME_TYPE } from '../../../files/media/mobile-file-media'
@@ -36,13 +27,9 @@ export const BRIDGE_NATIVE_VERB_NAMES = [
   'native.media.read',
   'native.media.release',
   'native.media.name',
-  'native.audio.start',
-  'native.audio.read',
-  'native.audio.stop',
   'native.storage.read',
   'native.pdf.view',
   'native.image.act',
-  BRIDGE_SPEECH_VERB,
   BRIDGE_STORE_VERB,
   'native.a11y.announce',
   'native.link.open',
@@ -138,18 +125,6 @@ export const BRIDGE_NATIVE_VERBS: Readonly<Record<BridgeNativeVerb, BridgeNative
     params: mediaNameParamsSchema,
     result: mediaNameResultSchema
   },
-  'native.audio.start': {
-    params: audioStartParamsSchema,
-    result: audioStartResultSchema
-  },
-  'native.audio.read': {
-    params: audioReadParamsSchema,
-    result: audioReadResultSchema
-  },
-  'native.audio.stop': {
-    params: audioStopParamsSchema,
-    result: audioStopResultSchema
-  },
   'native.storage.read': {
     params: storageReadParamsSchema,
     result: storageReadResultSchema
@@ -162,10 +137,6 @@ export const BRIDGE_NATIVE_VERBS: Readonly<Record<BridgeNativeVerb, BridgeNative
   'native.image.act': {
     params: imageParamsSchema,
     result: imageResultSchema
-  },
-  [BRIDGE_SPEECH_VERB]: {
-    params: speechParamsSchema,
-    result: speechResultSchema
   },
   [BRIDGE_STORE_VERB]: {
     params: storeParamsSchema,

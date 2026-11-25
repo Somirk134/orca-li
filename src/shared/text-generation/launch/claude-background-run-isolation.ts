@@ -47,10 +47,8 @@ export function claudeBackgroundArgs(strictMcp = true, userArgs: readonly string
 export function claudeTextGenerationToolArgs(attempt: {
   strictMcp?: boolean
   legacyToolPolicy?: boolean
-  /** No tools at all, for a prompt that is the user's own words. */
-  toolFree?: boolean
 }): string[] {
-  const tools = attempt.toolFree ? [] : CLAUDE_TEXT_GENERATION_TOOLS
+  const tools = CLAUDE_TEXT_GENERATION_TOOLS
   // Explicit modes outrank a settings defaultMode of plan; the variadic tool lists stay before it.
   if (attempt.legacyToolPolicy) {
     // Older CLIs drop bare-name denied built-ins from the catalog, leaving the same tools. Their

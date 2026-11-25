@@ -92,6 +92,8 @@ export function readLegacyTerminalScrollbackSettings(
 }
 
 type RetiredGlobalSettings = {
+  voice?: unknown
+  voiceDictationModeDefaultedToAuto?: unknown
   agentNativeChatPermissionModes?: unknown
   setupScriptLaunchMode?: unknown
   terminalScrollbackBytes?: unknown
@@ -134,8 +136,12 @@ export function stripRetiredGlobalSettings(
     pluginFullAccessEnabled: _retiredPluginFullAccessSwitch,
     experimentalBrowserExtensions: _retiredBrowserExtensionsExperiment,
     geminiCliOAuthEnabled: _retiredGeminiCliOAuth,
+    voice: _retiredVoice,
+    voiceDictationModeDefaultedToAuto: _retiredVoiceDefault,
     ...rest
   } = (settings ?? {}) as Partial<GlobalSettings> & RetiredGlobalSettings
+  void _retiredVoice
+  void _retiredVoiceDefault
   void _retiredChatPermissionCopies
   void _legacySetupScriptLaunchMode
   void _legacyScrollbackBytes

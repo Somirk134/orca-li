@@ -2,14 +2,10 @@ import { appendReturnedDraftText } from '../../../src/shared/native-chat/input/d
 import { openBotChatTab } from './bot-chat-tab-open'
 import { setMobileNativeChatDraftText } from './native-chat/composer/drafts/mobile-native-chat-draft-store'
 import { mobileNativeChatScopeKey } from './native-chat/conversation/mobile-native-chat-scope-key'
-import { useContext, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react'
+import { useContext, useEffect, useEffectEvent, useRef, useState } from 'react'
 import { useSessionRouteRequest } from './use-session-route-request'
 import { loadMobileNativeChatDrafts } from './native-chat/composer/drafts/mobile-native-chat-draft-persistence'
 import { MobileBotPanel } from '../bots/MobileBotPanel'
-import { MobileDictationLiveContext } from '../dictation/mobile-dictation-live-context'
-import { useMobileDictationLive } from '../dictation/use-mobile-dictation-live'
-import { MobileNativeChatDictationPreviewContext } from './native-chat/composer/dictation/mobile-native-chat-dictation-preview-context'
-import { BotItemCommentMicContext } from '../bots/items/bot-item-comment-mic'
 import { openBotItemFile } from '../bots/items/bot-item-file-open'
 import { useMobileTranslation } from '../i18n/use-mobile-translation'
 import { useWorkspaceRouteHandoff } from '../navigation/workspace-route-handoff'
@@ -61,8 +57,7 @@ export function MobileSessionBotSheet({ controller }: { controller: MobileSessio
     itemsOnPhone,
     botPanel,
     setBotPanel,
-    connState,
-    dictation
+    connState
   } = controller
   const server = useContext(WorkspaceServerContext)
   const router = useWorkspaceRouteHandoff()
@@ -71,32 +66,6 @@ export function MobileSessionBotSheet({ controller }: { controller: MobileSessio
   const executionHost = useWorkspaceExecutionHost()
   const openMobileSession = useOpenMobileSession()
   const openMobileAutomations = useOpenMobileAutomations()
-  // An item's comment box dictates with this screen's one dictation, as its chat composers do.
-  const dictationLive = useMobileDictationLive(dictation, controller.cancelDictation, hostId ?? '')
-  const { dictationEnabled, dictationMode, handleDictationToggle } = controller
-  const { handleDictationPressIn, handleDictationPressOut } = controller
-  const { isStarting, isRecording, isProcessing } = dictation
-  const mic = useMemo(
-    () => ({
-      onMicPress: dictationEnabled ? handleDictationToggle : undefined,
-      micActive: isStarting || isRecording,
-      micStarting: isStarting,
-      micProcessing: isProcessing,
-      dictationMode,
-      onMicPressIn: handleDictationPressIn,
-      onMicPressOut: handleDictationPressOut
-    }),
-    [
-      dictationEnabled,
-      dictationMode,
-      handleDictationPressIn,
-      handleDictationPressOut,
-      handleDictationToggle,
-      isProcessing,
-      isRecording,
-      isStarting
-    ]
-  )
   const accessRequests = useBotAccessRequests({
     client,
     routeBot,
@@ -246,61 +215,52 @@ export function MobileSessionBotSheet({ controller }: { controller: MobileSessio
   const hostName =
     (server ? server.name : controller.hostName) || t('bots.items.thisComputer', 'The computer')
   return (
-    <MobileDictationLiveContext.Provider value={dictationLive}>
-      <MobileNativeChatDictationPreviewContext.Provider value={controller.chatDictationPreview}>
-        <BotItemCommentMicContext.Provider value={mic}>
-          <PhoneConnectTripContext.Provider value={connectTrips}>
-            <MobileBotPanel
-              open={botPanel}
-              onClose={closePanel}
-              routeBot={routeBot}
-              client={client}
-              online={connState === 'connected'}
-              hostName={hostName}
-              hostId={hostId}
-              worktreeId={worktreeId}
-              hostKey={hostBotsKey(hostId, executionHost)}
-              listNeedsYou={routeBot.needsYou}
-              treeActions={treeActions}
-              accessRequests={accessRequests}
-              onOpenItemChat={(item) => {
-                closePanel()
-                openBotChatTab(
-                  { chatId: item.chat.id, home: item.chat.kind === 'home' },
-                  chatTabScope
-                )
-              }}
-              onOpenFile={(path, toast) =>
-                openBotItemFile({
-                  path,
-                  router,
-                  hostId,
-                  worktreeId,
-                  t,
-                  toast,
-                  onRequestClose: closePanel
-                })
-              }
-              onStartSuggestion={startSuggestion}
-              onNewAutomation={newAutomation}
-              home={home}
-              onAskInChat={startSuggestion}
-              onViewRuns={viewRuns}
-              signIn={
-                <MobileConnectSignInSheet
-                  tab={signInTab}
-                  source={signInTrip?.source ?? 'linear'}
-                  client={client}
-                  worktreeId={worktreeId}
-                  screencastSupported={controller.browserScreencastSupported}
-                  hostSupport={controller.browserHostSupport}
-                  onCancel={connectTrips.cancelSignIn}
-                />
-              }
-            />
-          </PhoneConnectTripContext.Provider>
-        </BotItemCommentMicContext.Provider>
-      </MobileNativeChatDictationPreviewContext.Provider>
-    </MobileDictationLiveContext.Provider>
+    <PhoneConnectTripContext.Provider value={connectTrips}>
+      <MobileBotPanel
+        open={botPanel}
+        onClose={closePanel}
+        routeBot={routeBot}
+        client={client}
+        online={connState === 'connected'}
+        hostName={hostName}
+        hostId={hostId}
+        worktreeId={worktreeId}
+        hostKey={hostBotsKey(hostId, executionHost)}
+        listNeedsYou={routeBot.needsYou}
+        treeActions={treeActions}
+        accessRequests={accessRequests}
+        onOpenItemChat={(item) => {
+          closePanel()
+          openBotChatTab({ chatId: item.chat.id, home: item.chat.kind === 'home' }, chatTabScope)
+        }}
+        onOpenFile={(path, toast) =>
+          openBotItemFile({
+            path,
+            router,
+            hostId,
+            worktreeId,
+            t,
+            toast,
+            onRequestClose: closePanel
+          })
+        }
+        onStartSuggestion={startSuggestion}
+        onNewAutomation={newAutomation}
+        home={home}
+        onAskInChat={startSuggestion}
+        onViewRuns={viewRuns}
+        signIn={
+          <MobileConnectSignInSheet
+            tab={signInTab}
+            source={signInTrip?.source ?? 'linear'}
+            client={client}
+            worktreeId={worktreeId}
+            screencastSupported={controller.browserScreencastSupported}
+            hostSupport={controller.browserHostSupport}
+            onCancel={connectTrips.cancelSignIn}
+          />
+        }
+      />
+    </PhoneConnectTripContext.Provider>
   )
 }

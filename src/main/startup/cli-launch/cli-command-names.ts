@@ -80,7 +80,6 @@ export const CLI_COMMAND_NAMES = [
   'skills',
   'slack',
   'snapshot',
-  'speech',
   'status',
   'storage',
   'tab',

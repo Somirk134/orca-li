@@ -1417,24 +1417,6 @@
       "textMacro": "Metin Makrosu",
       "textMacroHint": "Özel metin komutu gönderin"
     },
-    "dictationSetupSheet": {
-      "description": "Bir model indirin veya seçin ve eşleştirilmiş bilgisayarda sesli yazmayı etkinleştirin — tümünü buradan yapabilirsiniz.",
-      "download": "İndir",
-      "downloadFailed": "İndirme tamamlanamadı",
-      "downloadModel": "{{model}} modelini indir",
-      "enabled": "Sesli yazma etkin",
-      "inUse": "Kullanımda",
-      "loadFailed": "Yüklenemedi",
-      "modelExtracting": "{{details}} · arşivden çıkarılıyor…",
-      "modelProgress": "{{details}} · %{{progress}}",
-      "modelSize": "{{size}} MB",
-      "recommended": "Önerilen",
-      "selectFailed": "Model seçilemedi",
-      "title": "Sesli yazmayı ayarlayın",
-      "updateFailed": "Güncellenemedi",
-      "use": "Kullan",
-      "useModel": "{{model}} modelini kullan"
-    },
     "diffReviewBody": {
       "binaryDiff": "İkili Diff",
       "binaryMessage": "Bu dosya mobilde metin olarak görüntülenemez.",
@@ -1771,17 +1753,6 @@
       "wslAccountConfirmMessage": "Bu işlem, WSL {{distro}} üzerindeki {{identity}} hesabı için kazanılmış bir sıfırlama hakkı kullanır ve uygun hız sınırı pencerelerini hemen sıfırlar.",
       "wslSelectedAccount": "WSL {{distro}} üzerindeki seçili yönetilen hesap",
       "wslSelectedAccountConfirmMessage": "Bu işlem, WSL {{distro}} üzerindeki seçili yönetilen hesap için kazanılmış bir sıfırlama hakkı kullanır ve uygun hız sınırı pencerelerini hemen sıfırlar."
-    },
-    "voiceModelList": {
-      "deleteModel": "{{label}} modelini sil",
-      "downloadModel": "{{label}} modelini indir",
-      "inUse": "Kullanımda",
-      "modelExtracting": "{{size}} · çıkarılıyor…",
-      "modelProgress": "{{size}} · %{{progress}}",
-      "modelSize": "{{size}} MB",
-      "recommended": "Önerilen",
-      "use": "Kullan",
-      "useModel": "{{label}} modelini kullan"
     },
     "workspaceDetailPlaceholder": {
       "description": "Terminalini burada açmak için kenar çubuğundan bir çalışma alanı seçin.",
@@ -2136,78 +2107,6 @@
       }
     }
   },
-  "dictation": {
-    "setup": {
-      "alreadyActive": "Dikte şu anda bilgisayarda veya başka bir telefonda kullanılıyor. Aynı anda birden fazla cihazdan dikte etmek için bilgisayardaki Orca'yı güncelleyin.",
-      "cloudModelNeedsKey": "OpenAI anahtarı gerekli",
-      "deleteFailed": "Model silinemedi",
-      "desktopUpdateRequired": "Mobil ses ayarlarını kullanmak için eşleştirilmiş bilgisayardaki Orca uygulamasını güncelleyin.",
-      "downloadFailed": "İndirme başlatılamadı",
-      "loadFailed": "Dikte modelleri yüklenemedi",
-      "modelBusy": "Başka bir cihaz farklı bir konuşma modeliyle dikte ediyor. O bitince tekrar deneyin.",
-      "repairRequired": "Dikteyi kullanmak için bu telefonu bilgisayarla yeniden eşleştirin.",
-      "serverUpdateRequired": "Sesli dikteyi kullanmak için bu sunucudaki Orca'yı güncelleyin.",
-      "sessionLimit": "Bu bilgisayarda çok fazla cihaz dikte ediyor. Biri bitince tekrar deneyin.",
-      "sessionLost": "Diktenin bilgisayarla bağlantısı kesildi. Yeniden deneyin.",
-      "updateFailed": "Dikte ayarları güncellenemedi"
-    },
-    "controls": {
-      "start": "Dikte et",
-      "starting": "Dikte başlatılıyor",
-      "stop": "Durdur ve ekle",
-      "finishing": "Dikte tamamlanıyor",
-      "cancel": "Dikteyi iptal et",
-      "meterOnPhone": "Kaydediliyor, {{duration}}, bu telefonda",
-      "meterOn": "Kaydediliyor, {{duration}}, {{computer}} üzerinde",
-      "meterOnComputer": "Kaydediliyor, {{duration}}, bilgisayarda",
-      "meter": "Kaydediliyor, {{duration}}",
-      "durationMinutesSeconds": "{{minutes}} {{seconds}}",
-      "durationSeconds_one": "{{count}} saniye",
-      "durationSeconds_other": "{{count}} saniye",
-      "durationMinutes_one": "{{count}} dakika",
-      "durationMinutes_other": "{{count}} dakika",
-      "discard": "Kaydı sil",
-      "retry": "Dikteyi yeniden dene",
-      "retryShort": "Yeniden dene"
-    },
-    "status": {
-      "finishingOn": "{{computer}} üzerinde tamamlanıyor",
-      "finishingOnComputer": "Bilgisayarda tamamlanıyor",
-      "movedTo": "{{computer}} cihazına geçildi",
-      "movedToComputer": "Bilgisayara geçildi"
-    },
-    "failure": {
-      "connectionLost": "Bağlantı kesildi",
-      "connectionSlow": "Bağlantı çok yavaş",
-      "phoneStopped": "Bu telefonda durdu",
-      "stopped": "Dikte durdu",
-      "recordingKept": "Kayıt saklandı"
-    },
-    "announce": {
-      "typedInto": "{{target}} içine yazıldı",
-      "insertedIn": "{{target}} içine eklendi",
-      "listeningOnPhone": "Dinleniyor. Bu telefonda yazıya dökülüyor.",
-      "listeningOn": "Dinleniyor. {{computer}} üzerinde yazıya dökülüyor.",
-      "listeningOnComputer": "Dinleniyor. Bilgisayarda yazıya dökülüyor.",
-      "finishing": "Tamamlanıyor.",
-      "inserted": "Eklendi.",
-      "cancelled": "Dikte iptal edildi.",
-      "movedTo": "Bu telefon yazıya dökmeyi bıraktı. {{computer}} üzerinde devam ediliyor.",
-      "movedToComputer": "Bu telefon yazıya dökmeyi bıraktı. Bilgisayarda devam ediliyor.",
-      "stoppedKept": "Dikte durdu. {{reason}}. Kaydınız saklandı.",
-      "stoppedKeptGeneric": "Dikte durdu. Kaydınız saklandı.",
-      "stillListening": "Dinlemeye devam ediliyor."
-    },
-    "pill": {
-      "open": "Aç",
-      "listening": "Dinleniyor",
-      "starting": "Başlatılıyor",
-      "finishing": "Tamamlanıyor",
-      "stopped": "Dikte durdu",
-      "label": "{{target}} için dikte, {{duration}}",
-      "hint": "Geri dönmek için iki kez dokunun"
-    }
-  },
   "files": {
     "fileExplorerPanel": {
       "backToSession": "Oturuma dön",
@@ -2427,21 +2326,6 @@
         "items_one": "öğe",
         "items_other": "{{count}} öğe"
       }
-    }
-  },
-  "hooks": {
-    "dictationDesktopStart": {
-      "recordingFailed": "Mikrofon kaydı başlatılamadı"
-    },
-    "useMobileDictation": {
-      "inputClosed": "Bu oturum artık girdi kabul etmediği için sesli dikte durdu. Tekrar deneyin.",
-      "microphoneInitFailed": "Mikrofon başlatılamadı",
-      "microphoneInterrupted": "Mikrofon kesintisi nedeniyle sesli dikte durdu. Tekrar deneyin.",
-      "microphonePermissionDenied": "Mikrofon izni reddedildi",
-      "noSpeech": "Konuşma algılanmadı.",
-      "phoneUnavailable": "Bu telefonda dikte hazır değil. Ses ayarlarından indirin veya Otomatik’i seçin.",
-      "phoneFailed": "Bu telefonda dikte çalışmayı durdurdu. Tekrar deneyin.",
-      "phoneBusy": "Bu telefonda dikte hâlâ başlatılıyor. Birazdan tekrar deneyin."
     }
   },
   "host": {
@@ -3625,12 +3509,7 @@
       "sendingImage": "Görsel gönderiliyor"
     },
     "terminalLiveInputStatus": {
-      "listening": "Dinliyor",
       "liveInput": "Canlı giriş",
-      "preparingMic": "Mikrofon hazırlanıyor",
-      "processing": "İşleniyor",
-      "releaseMicHint": "Durdurmak için mikrofonu bırakın",
-      "startingMic": "Mikrofon başlatılıyor",
       "uploadingImage": "Görsel sunucuya yükleniyor",
       "uploadingImageTitle": "Görsel yükleniyor"
     },
@@ -3718,13 +3597,6 @@
       "pathCopied": "Yol kopyalandı",
       "saveFailed": "Kaydedilemedi",
       "saved": "Kaydedildi"
-    },
-    "useNativeChatDictation": {
-      "insertFailed": "Dikte metni eklenemedi",
-      "insertFailedCopied": "Dikte metni eklenemediği için panoya kopyalandı",
-      "inserted": "Dikte metni eklendi",
-      "stoppedAtCloudLimit": "Dikte, 10 dakikalık bulut sınırında durduruldu.",
-      "stoppedAfterSilenceSeconds": "{{seconds}} saniyelik sessizlikten sonra durduruldu"
     },
     "useNativeChatStop": {
       "stopNotSent": "Durdurma isteği gönderilemedi",
@@ -4084,8 +3956,7 @@
       "chatUi": "Sohbet Arayüzü",
       "notifications": "Bildirimler",
       "terminal": "Terminal",
-      "troubleshooting": "Sorun Giderme",
-      "voice": "Ses"
+      "troubleshooting": "Sorun Giderme"
     },
     "menuScreen": {
       "privacyPolicy": "Gizlilik Politikası",
@@ -4151,45 +4022,8 @@
     "uiLanguageSettingsSection": {
       "pseudoLanguage": "Sözde dil (en-XA)"
     },
-    "voiceSettingsScreen": {
-      "connectDesktop": "Ses ayarlarını yönetmek için bir masaüstüne bağlanın.",
-      "deleteFailed": "Silinemedi",
-      "dictationDescription": "Masaüstünüzde odaktaki herhangi bir bölmeye metin dikte edin.",
-      "dictationHeading": "DİKTE",
-      "dictationMode": "Dikte Modu",
-      "dictationModeDescription": "Aç/kapat: başlatmak için bir kez, durdurmak için tekrar basın. Basılı tut: basılı tuttuğunuz sürece dikte edin.",
-      "dictationModeWithAutoDescription": "Otomatik: başlatmak ve durdurmak için dokunun; bilgisayarınızda kısayolu basılı tutmak bırakana kadar kaydeder. Basılı tut: basılı tuttuğunuz sürece dikte edin. Aç/kapat: başlatmak için bir kez, durdurmak için tekrar basın.",
-      "autoMode": "Otomatik",
-      "downloadFailed": "İndirme tamamlanamadı",
-      "enableDictation": "Sesli Dikteyi Etkinleştir",
-      "holdMode": "Basılı Tut",
-      "loadFailed": "Ses ayarları yüklenemedi",
-      "loadFailedMessage": "Ses ayarları yüklenemedi.",
-      "noneSelected": "Seçim yok",
-      "selectModelFailed": "Model seçilemedi",
-      "speechModel": "Konuşma Modeli",
-      "speechModelHeading": "KONUŞMA MODELİ",
-      "title": "Ses",
-      "toggleMode": "Aç/kapat",
-      "updateFailed": "Güncellenemedi",
-      "loading": "Ses ayarları yükleniyor…"
-    },
     "agents": {
       "permissionOwnAll": "Ajanların kendi ayarları"
-    },
-    "voiceTranscribeOn": {
-      "heading": "YAZIYA DÖKME YERİ",
-      "description": "Bu telefonun duyduğu konuşma telefonda kalır. Otomatik, bu telefon yazıya dökemediğinde bilgisayarınızı kullanır.",
-      "automatic": "Otomatik",
-      "phone": "Bu telefon",
-      "computer": "Bilgisayar",
-      "phoneReady": "Bu telefonda hazır",
-      "phoneNeedsDownload": "Dil indirmesi gerekiyor",
-      "phoneDownloading": "İndiriliyor… %{{progress}}",
-      "phoneUnsupported": "Bu telefonda kullanılamıyor",
-      "download": "Bu telefona indir",
-      "downloadSize": "Yaklaşık {{size}} MB",
-      "phoneChecking": "Kontrol ediliyor…"
     },
     "nativeChatText": {
       "heading": "METİN",
@@ -4679,9 +4513,6 @@
       "planModelUnavailable": "“{{model}}” modeli {{label}} için kullanılamıyor.",
       "planModelWithoutThinking": "“{{model}}” modeli düşünme çabası düzeyini desteklemiyor.",
       "planThinkingLevelInvalid": "“{{level}}” düşünme düzeyi {{model}} için geçerli değil.",
-      "commandTemplateEmptyDictationCleanup": "Dikte düzeltmesi için komut şablonu boş.",
-      "dictationCleanupAgentUnsupported": "Yapay zekâ ile düzeltme için Ayarlar -> Ses -> Düzeltme bölümünde desteklenen bir ajan seçin. Desteklenen ajanlar: {{agents}} veya Özel komut.",
-      "agentCannotGenerateDictationCleanup": "“{{agent}}” ajanı dikte düzeltmesini desteklemiyor. Desteklenen ajanlar: {{agents}} veya Özel komut.",
       "promptTooLargeForArgument": "{{label}} istemi tek bir komut satırı argümanı olarak iletilemeyecek kadar büyük. Daha az değişikliği stage'e ekleyip yeniden deneyin.",
       "promptTooLargeForWindows": "{{label}} istemi Windows komut satırı için çok büyük. Daha az değişikliği stage'e ekleyip yeniden deneyin.",
       "pullRequestDetailsUnparseable": "Oluşturulan pull request ayrıntıları ayrıştırılamadı.",

@@ -203,10 +203,7 @@
         "kimiProviderLimited": "Kimi atingiu um limite do provedor ou o provedor está ocupado. Aguarde antes de tentar novamente ou reduza a frequência das solicitações.",
         "kimiContextOverflow": "Kimi esgotou o contexto. Encurte o prompt ou inicie uma nova sessão e tente novamente.",
         "kimiConfigInvalid": "A configuração do Kimi é inválida. Verifique a configuração do modelo e do provedor no host de execução antes de tentar novamente.",
-        "kimiContinueSessionConflict": "Kimi recebeu opções conflitantes: --continue, --session. Corrija a receita de geração de texto ou os argumentos da CLI antes de tentar novamente.",
-        "commandTemplateEmptyDictationCleanup": "O modelo de comando para a revisão do ditado está vazio.",
-        "dictationCleanupAgentUnsupported": "Escolha um agente compatível com a revisão por IA em Configurações -> Voz -> Revisão. Agentes compatíveis: {{agents}}, ou Comando personalizado.",
-        "agentCannotGenerateDictationCleanup": "O agente \"{{agent}}\" não é compatível com a revisão do ditado. Agentes compatíveis: {{agents}}, ou Comando personalizado."
+        "kimiContinueSessionConflict": "Kimi recebeu opções conflitantes: --continue, --session. Corrija a receita de geração de texto ou os argumentos da CLI antes de tentar novamente."
       },
       "enableSourceControlAi": "Ative a IA de Controle de Versão em Configurações -> Git.",
       "chooseBaseBranch": "Escolha uma branch base antes de gerar.",
@@ -732,19 +729,6 @@
     }
   },
   "featureTips": {
-    "voice": {
-      "unassignedInstruction": "Atribua um atalho de ditado antes de iniciar o ditado por voz em um painel em foco.",
-      "shortcutInstruction": "Coloque o foco em um terminal, editor ou prompt de agente e pressione <shortcut/> para iniciar o ditado por voz. Pressione <shortcut/> novamente para parar.",
-      "changeInSettings": "Altere o modelo, o modo de ditado ou o atalho a qualquer momento em <link>Configurações → Voz</link>.",
-      "title": "Dite em qualquer painel",
-      "description": "Inicie o ditado por voz em qualquer painel em foco e use o atalho novamente para parar.",
-      "cta": "Configurar ditado",
-      "demoFirstPhrase": "O botão de pagamento cobre o rodapé em telas pequenas.",
-      "demoSecondPhrase": "Pode pôr um teste?",
-      "demoUserPrompt": "Adicione selos de pagamento",
-      "demoTabTitle": "Rodapé do checkout",
-      "demoReply": "Adicionei selos de pagamento ao rodapé."
-    },
     "sessionSearch": {
       "enableFailed": "Não foi possível ativar a busca de sessões. Tente novamente.",
       "progressStarting": "Localizando suas sessões…",
@@ -2150,11 +2134,6 @@
       "placeholder": "npx --no-install prettier --stdin-filepath \"${file}\"",
       "710343e374": "Comando do formatador"
     },
-    "voice": {
-      "cleanup": {
-        "recipeDescription": "Revise o texto ditado antes de inseri-lo."
-      }
-    },
     "general": {
       "openInMenu": {
         "keyword": {
@@ -2752,8 +2731,6 @@
         "17005c73d4": "Abra o checklist de introdução para etapas de configuração e marcos.",
         "ded9e9032f": "Checklist de introdução",
         "5f32ac08f3": "Conclua o checklist de introdução para os fluxos de trabalho principais do Orca.",
-        "8ac3de82f5": "Ditado de voz para texto local com modelos no dispositivo.",
-        "6a50cdcd7c": "Voz",
         "0059bd17f3": "Permita que agentes controlem qualquer aplicativo no seu computador.",
         "b35e92364b": "Uso do Computador",
         "cd50cec5d7": "Coordene vários agentes de código através do Orca.",
@@ -5702,7 +5679,6 @@
           "7807c11c4d": "Geral",
           "6855b0f77d": "Conclua os fluxos de trabalho essenciais que tornam o Orca útil para trabalho paralelo com agentes.",
           "6d119427ef": "Checklist de introdução",
-          "5063bb47a5": "Voz",
           "7118953f14": "Permita que agentes controlem qualquer aplicativo no seu computador.",
           "475980f53d": "Coordene vários agentes de código através do Orca.",
           "00c3a7950d": "Orquestração",
@@ -7008,28 +6984,6 @@
           "69a1441a21": "Nada para copiar",
           "f8cf6fc086": "Adicionar Comando"
         },
-        "VoicePane": {
-          "6fa734ed95": "Excluir {{value0}}",
-          "68de13f72c": "Falha ao excluir o modelo.",
-          "cfde55c7b0": "Falha ao baixar o modelo.",
-          "62d2a84d31": "Falha ao limpar a chave de API da OpenAI",
-          "37aba8bb63": "Chave de API da OpenAI removida",
-          "8572bbb537": "Falha ao salvar a chave de API da OpenAI",
-          "506df81ba6": "Chave de API da OpenAI salva",
-          "91980ce124": "{{value0}} MB",
-          "61a16c8141": "Extraindo...",
-          "174da92062": "Manter Pressionado",
-          "118b3c2dee": "Alternar",
-          "ad5d036ecc": "Não foi possível solicitar a permissão do microfone. O ditado por voz não foi ativado.",
-          "f9a9cf6928": "A permissão do microfone é necessária antes de ativar o ditado por voz.",
-          "1eac933202": "Privacidade e Segurança do macOS aberta. Ative o ditado novamente após conceder o acesso.",
-          "cd9fe37556": "Permissão do microfone concedida",
-          "openAiKeyName": "Sua chave de transcrição da OpenAI",
-          "dictationModeAuto": "Automático",
-          "speechGpuLabel": "Usar GPU",
-          "c5ea32143e": "Modelo de Voz",
-          "ba4a900d1d": "Modo de Ditado"
-        },
         "NotificationsPane": {
           "2772d2f257": "Ignora notificações quando a worktree que as acionou já está visível.",
           "2a42dd8d6f": "Volume do som de notificação",
@@ -7100,64 +7054,6 @@
           "2ef2b2674b": "Excluir {{value0}}",
           "124ff6ea6c": "Presets de Sparse Checkout",
           "683e781027": "Novo Preset"
-        },
-        "voice": {
-          "pane": {
-            "search": {
-              "f6e0dfa61c": "nuvem",
-              "2d206de105": "chave de api",
-              "04c25a6fb0": "openai",
-              "b9dee49cd7": "download",
-              "10d45a9fce": "stt",
-              "3d8b853963": "voz",
-              "080202facb": "modelo",
-              "7640ed9848": "voz",
-              "56defcd6c3": "Selecione um modelo local ou na nuvem de voz para texto para usar no ditado.",
-              "931b1a9e53": "pressionar para falar",
-              "064a9bd94a": "manter pressionado",
-              "6fa48bcd41": "alternar",
-              "d86f5600da": "modo",
-              "089d31a45b": "ditado",
-              "748b33e531": "Comportamento de ditado por alternância ou manter pressionado para falar.",
-              "e360027a65": "microfone",
-              "698376a38d": "Interruptor principal dos recursos de ditado por voz.",
-              "322d457a0d": "transcrição",
-              "dcc7846641": "Configure a chave de API da OpenAI usada para modelos de voz para texto na nuvem.",
-              "microphoneTitle": "Microfone",
-              "microphoneDescription": "Escolha qual dispositivo de entrada o ditado por voz usa.",
-              "micInput": "entrada",
-              "micDevice": "dispositivo",
-              "micAirpods": "airpods",
-              "micDefault": "padrão do sistema",
-              "dictationLanguageDescription": "Informe ao modelo de voz qual idioma você fala.",
-              "dictationLanguageKeyword": "idioma",
-              "modelUnloadDescription": "Escolha quando o modelo de voz local é descarregado da memória.",
-              "modelUnloadKeyword": "descarregar",
-              "modelMemoryKeyword": "memória",
-              "fillerWordsDescription": "Remove “hã”, “hum” e sons parecidos do texto ditado.",
-              "fillerWordsKeyword": "hesitações",
-              "vocabularyTitle": "Vocabulário",
-              "vocabularyDescription": "Nomes e termos de código que o ditado escreve do seu jeito, para você ou para um repositório.",
-              "vocabularyKeyword": "dicionário",
-              "7f5a2416a6": "Modelo de Voz",
-              "9d83747eae": "Idioma do ditado",
-              "ffaa3efe7c": "Transcrição da OpenAI",
-              "c7a7eaa0da": "Remover hesitações",
-              "d0c230c061": "Modo de Ditado",
-              "silenceStopTitle": "Parar após silêncio",
-              "silenceStopDescription": "Escolha por quanto tempo o ditado continua ouvindo quando você para de falar.",
-              "silenceStopKeyword": "silêncio",
-              "dictationTitle": "Ditado",
-              "shortcutTitle": "Atalho",
-              "shortcutDescription": "A tecla que inicia o ditado.",
-              "shortcutKeyword": "teclado",
-              "keepLoadedTitle": "Manter modelo carregado",
-              "gpuKeyword": "placa de vídeo",
-              "cleanupDescription": "Corrija pontuação, números e correções faladas com seu agente antes de inserir o texto.",
-              "cleanupKeyword": "palavra de correção",
-              "cleanupScratchKeyword": "esqueça isso"
-            }
-          }
         },
         "TasksPane": {
           "6b23a34f6d": "Jira",
@@ -8611,18 +8507,6 @@
             }
           }
         },
-        "VoiceMicrophoneSetting": {
-          "systemDefault": "Padrão do sistema",
-          "unavailable": "indisponível",
-          "label": "Microfone",
-          "accessHint": "Permita o acesso ao microfone para listar dispositivos de entrada.",
-          "allowAccess": "Permitir acesso",
-          "noMicrophoneFound": "Nenhum microfone foi encontrado. Conecte um e tente novamente.",
-          "openFailedDetail": "Não foi possível abrir o microfone. {{value0}}",
-          "openFailed": "Não foi possível abrir o microfone.",
-          "openedSystemSettings": "Privacidade e Segurança do macOS aberta. Conceda acesso ao microfone e tente novamente.",
-          "permissionDenied": "O acesso ao microfone está bloqueado. Conceda-o nas configurações do sistema e tente novamente."
-        },
         "AdvancedPane": {
           "40b29e0bf3": "Reiniciar",
           "87a2cb2ac8": "O Orca aplica esse modo de rede na inicialização.",
@@ -8846,16 +8730,6 @@
           "1f608e7d60": "Falha ao copiar o prompt.",
           "2b077b5544": "Prompt copiado."
         },
-        "OpenAiTranscriptionKeyDialog": {
-          "d246b2bdb3": "As chaves do runtime local são armazenadas em ~/.orca usando armazenamento criptografado do Electron quando disponível.",
-          "c3380e4ca5": "sk-...",
-          "2f797018f0": "Chave de API configurada",
-          "07ed3e512e": "O áudio é enviado à OpenAI somente quando um modelo de voz da OpenAI é selecionado.",
-          "bce1b6d18a": "Salvar Chave",
-          "be6c3f2eba": "Limpar Chave",
-          "bf1ff9c891": "Transcrição da OpenAI",
-          "c3dfb3840e": "Chave de API"
-        },
         "PrivacyDiagnosticsSection": {
           "af2fc82cde": "Enviar diagnósticos do app ao suporte",
           "c18cbe45df": "Diagnósticos enviados excluídos",
@@ -8942,15 +8816,6 @@
           "confirm_running_work_close": "Confirmar antes de fechar chats ou terminais ativos",
           "5cb5475664": "Confirmar antes de fechar abas fixadas",
           "editor_preview_tabs": "Reutilizar uma aba de prévia ao navegar pelos arquivos"
-        },
-        "OpenAiTranscriptionSettingsRow": {
-          "85c589cd61": "Adicionar chave de API",
-          "ae2df8f511": "Desconectar chave de API da OpenAI",
-          "a622bc3b37": "Substituir chave",
-          "3b0ab3fc0b": "Conectado",
-          "893790e13b": "Adicione uma chave de API da OpenAI antes de selecionar modelos de voz para texto na nuvem.",
-          "b59b9b2b51": "Chave de API configurada para modelos de voz para texto na nuvem.",
-          "ff28e99b54": "Transcrição da OpenAI"
         },
         "PrivacyPane": {
           "36e0e2e63b": "variável de ambiente. Remova-a e reinicie para reativar.",
@@ -16241,8 +16106,7 @@
           "feature": {
             "tip": {
               "copy": {
-                "91e2719807": "Ativar busca de sessões",
-                "24aaad376f": "Configurar ditado"
+                "91e2719807": "Ativar busca de sessões"
               }
             }
           }
@@ -17477,7 +17341,6 @@
           },
           "TerminalSlide": {
             "0bb39f8fe6": "Enviar",
-            "69334b4b10": "Ditado por voz",
             "29f2d13839": "Digite um comando…",
             "817090af40": "Ctrl+C",
             "53ff909568": "Tab",
@@ -19917,46 +19780,6 @@
         "157bb5ecbb": "Abrir GitHub",
         "8c967b4d15": "Mais tarde"
       },
-      "dictation": {
-        "DictationController": {
-          "de136f1199": "Erro de fala: {{value0}}",
-          "55127a3706": "Falha no ditado: {{value0}}",
-          "bb7f599ee7": "Abrir Configurações",
-          "2d5b9fabf9": "Acesso ao microfone negado. Conceda acesso nas configurações do sistema e reinicie o Orca.",
-          "noModel": "Nenhum modelo de fala selecionado. Baixe um em Configurações > Voz.",
-          "disabled": "O ditado por voz está desativado. Ative-o em Configurações > Voz.",
-          "notReady": "O modelo de fala não está pronto. Baixe-o em Configurações > Voz.",
-          "modelNeedsUpdate": "Seu modelo de voz precisa de uma atualização para continuar funcionando. Atualize para a versão mais rápida em Configurações > Voz.",
-          "unknownModel": "O modelo selecionado não está mais disponível. Escolha outro em Configurações > Voz.",
-          "5d2c3e7ae3": "Nenhuma fala detectada.",
-          "micFallback": "O microfone selecionado não está disponível. Usando o padrão do sistema.",
-          "micDisconnected": "Microfone desconectado. O ditado foi interrompido.",
-          "cloudLimitReached": "O ditado foi interrompido no limite de 10 minutos da nuvem.",
-          "retryUnmatched": "Ao tentar de novo, não foi possível saber quais palavras já estavam digitadas, então todas foram inseridas."
-        },
-        "dictation-transcript-delivery": {
-          "copiedAfterFailedInsert": "Não foi possível inserir o ditado, então ele foi copiado para a área de transferência.",
-          "copiedWithoutTarget": "Nenhum campo de texto estava em foco, então o ditado foi copiado para a área de transferência.",
-          "lost": "Não foi possível inserir nem copiar o ditado."
-        },
-        "DictationIndicator": {
-          "4977162383": "Muito alto",
-          "finishing": "Finalizando…",
-          "listening": "Ouvindo…",
-          "cancel": "Cancelar",
-          "finish": "Concluir",
-          "oneMinuteLeft": "Falta um minuto.",
-          "sendsWhenLanded": "Envia quando o texto chegar",
-          "entersWhenLanded": "Pressiona Enter quando o texto chegar"
-        },
-        "DictationPillFailure": {
-          "discard": "Descartar gravação",
-          "modelFailed": "Modelo não carregou.",
-          "transcribeFailed": "Não transcrito. Gravação mantida.",
-          "openSettings": "Configurações",
-          "retry": "Repetir"
-        }
-      },
       "link": {
         "routing": {
           "preference": {
@@ -20974,8 +20797,6 @@
         "locked": "A entrada está retida por outro dispositivo.",
         "placeholder": "Enviar uma mensagem…",
         "attach": "Anexar arquivo",
-        "startDictation": "Iniciar ditado",
-        "stopDictation": "Parar ditado",
         "noSkills": "Nenhuma skill correspondente",
         "noCommandsOrSkills": "Nenhum comando ou skill correspondente",
         "noCommands": "Nenhum comando correspondente",
@@ -22956,185 +22777,6 @@
         "promptSuggestionsSearchNext": "próximo prompt",
         "promptSuggestionsSearchGhost": "texto fantasma"
       },
-      "voice": {
-        "dictationLanguage": {
-          "unsupported": "{{model}} não suporta {{language}}, por isso detecta o idioma sozinho.",
-          "auto": "Detectar automaticamente",
-          "rated": "O idioma que você fala. A qualidade é avaliada para ele.",
-          "alwaysUses": "O idioma que você fala. {{model}} sempre usa {{language}}.",
-          "detectsItself": "O idioma que você fala. {{model}} o detecta sozinho."
-        },
-        "modelUnload": {
-          "cloud": "Modelos na nuvem rodam nos servidores do provedor, então nada fica carregado aqui."
-        },
-        "fillerWords": {
-          "0134406785": "Remover hesitações",
-          "short": "Remove “hã” e “hum”."
-        },
-        "input": {
-          "title": "Entrada",
-          "shortcut": "Atalho",
-          "changeShortcut": "Alterar",
-          "description": "Segue a configuração do sistema, a menos que você escolha um.",
-          "missing": "{{microphone}} não está conectado. Usando o padrão do sistema até ele voltar."
-        },
-        "language": {
-          "title": "Idioma"
-        },
-        "advanced": {
-          "title": "Avançado"
-        },
-        "setup": {
-          "savedMicrophone": "Seu microfone"
-        },
-        "quality": {
-          "unsupported": "Não suporta seu idioma",
-          "unmeasured": "Não medido",
-          "poor": "Ruim",
-          "fair": "Razoável",
-          "good": "Boa",
-          "veryGood": "Muito boa",
-          "excellent": "Excelente"
-        },
-        "models": {
-          "retired": "Não é mais oferecido. Exclua para liberar espaço.",
-          "sendsToOpenAi": "Envia seu áudio para a OpenAI.",
-          "delete": "Excluir",
-          "inUse": "Em uso",
-          "use": "Usar",
-          "setUpCloud": "Configurar",
-          "download": "Baixar",
-          "cloud": "Nuvem",
-          "where": "Onde os modelos rodam",
-          "local": "Neste computador",
-          "sendsToCompatible": "Envia seu áudio para o serviço que você configurou.",
-          "downloadingProgress": "Baixando, {{done}} de {{total}} MB ({{percent}}%)",
-          "needsUpdate": "Precisa de um download único para o mecanismo mais rápido.",
-          "recommended": "Recomendado",
-          "columnModel": "Modelo",
-          "columnQuality": "Qualidade",
-          "columnSize": "Tamanho",
-          "about": {
-            "parakeetV3": "Rápido. {{languages}} idiomas europeus.",
-            "parakeetV2": "Rápido. Só inglês, e o mais preciso nele.",
-            "parakeetUnifiedEn": "Somente inglês. As palavras aparecem enquanto você fala.",
-            "whisperTiny": "O menor download. Bom para experimentar o ditado.",
-            "whisperTurbo": "Mais idiomas, cerca de 100. Lento sem GPU.",
-            "senseVoice": "Rápido. Para chinês, japonês e coreano.",
-            "nemotron": "{{languages}} idiomas, incluindo árabe, hindi e japonês."
-          }
-        },
-        "vocabulary": {
-          "title": "Vocabulário",
-          "description": "Nomes e termos de código escritos do seu jeito. Adicione como o modelo os ouve errado, se ele continuar errando.",
-          "repoScope": "Usado só ao ditar em {{repo}}.",
-          "personalScope": "Usado em todos os repositórios.",
-          "scope": "Termos para",
-          "personal": "Pessoal · {{total}}",
-          "repo": "{{repo}} · {{total}}",
-          "heardAsChip": "← {{heardAs}}",
-          "remove": "Remover {{term}}",
-          "term": "Palavra ou frase",
-          "heardAs": "Ouvido como (opcional)",
-          "heardAsLabel": "Ouvido como",
-          "add": "Adicionar",
-          "repoNameHint": "Usar o nome do repositório como dica",
-          "repoNameHintDescription": "Ajuda a reconhecer o nome do repositório.",
-          "repoSaveFailed": "Não foi possível salvar os termos do repositório. O host deste repositório pode precisar de uma atualização do Orca."
-        },
-        "micTest": {
-          "test": "Testar",
-          "recording": "Gravando {{elapsed}} de {{limit}}",
-          "stop": "Parar",
-          "hint": "Diga uma frase como você costuma ditar.",
-          "playing": "Reproduzindo {{elapsed}}",
-          "skip": "Pular",
-          "levelGood": "O nível está bom",
-          "levelQuiet": "Muito baixo. Verifique o microfone ou chegue mais perto.",
-          "playAgain": "Tocar de novo",
-          "testAgain": "Testar de novo",
-          "listening": "{{model}} também está ouvindo…",
-          "heardLabel": "{{model}} ouviu",
-          "heardNothing": "Nenhuma palavra. Tente falar mais alto.",
-          "heardFailed": "{{model}} não conseguiu transcrever a gravação.",
-          "cleaningUp": "Revisando…",
-          "tryCleanup": "Testar revisão",
-          "cleanupFailed": "Falha na revisão: {{reason}}",
-          "cleanupTimedOut": "A revisão demorou demais.",
-          "cleanupOff": "A revisão por IA está desativada.",
-          "afterCleanup": "Após a revisão · {{agent}}, {{model}} · {{seconds}} s"
-        },
-        "silenceStop": {
-          "off": "Desativado",
-          "label": "Parar após silêncio",
-          "short": "Encerra o ditado quando você para de falar."
-        },
-        "pageDescription": "Fale em vez de digitar em qualquer painel.",
-        "dictation": {
-          "label": "Ditado",
-          "ready": "Pressione {{shortcut}} em qualquer painel.",
-          "off": "Ative para ditar com {{shortcut}} em qualquer painel.",
-          "noModel": "Baixe um modelo de voz abaixo para começar. Ele roda neste computador, então seu áudio fica aqui.",
-          "downloading": "Funciona quando o download de {{model}} terminar.",
-          "needsUpdate": "Atualize {{model}} abaixo para continuar ditando."
-        },
-        "mode": {
-          "label": "Modo",
-          "auto": "Toque em {{shortcut}} para iniciar e parar, ou segure enquanto fala.",
-          "hold": "Fale enquanto segura {{shortcut}}.",
-          "toggle": "Pressione {{shortcut}} para iniciar e de novo para parar."
-        },
-        "words": {
-          "title": "Palavras"
-        },
-        "gpu": {
-          "description": "Desative se o ditado travar o computador."
-        },
-        "cleanup": {
-          "consent": {
-            "goesToKnown": "{{company}}, por meio de {{agent}} neste computador. Contabilizado no seu plano {{plan}}.",
-            "goesToAgent": "Para o destino configurado no {{agent}} deste computador para o envio de prompts.",
-            "sentLabel": "Enviado",
-            "sent": "O texto ditado, seu vocabulário e suas instruções.",
-            "notSentLabel": "Não enviado",
-            "notSent": "Áudio, arquivos ou o que está na tela.",
-            "goesToLabel": "Destino",
-            "waitLabel": "Espera",
-            "wait": "O texto é inserido alguns segundos depois.",
-            "title": "Ativar a revisão por IA?",
-            "description": "Após cada ditado, o Orca envia o texto para {{agent}} revisá-lo antes de inseri-lo.",
-            "cancel": "Cancelar",
-            "confirm": "Ativar"
-          },
-          "instructions": {
-            "label": "Instruções",
-            "custom": "Suas próprias instruções.",
-            "builtIn": "Padrão: corrigir pontuação, números e correções. Manter minhas palavras.",
-            "edit": "Editar",
-            "emptyHint": "Deixe vazio para usar as instruções padrão.",
-            "reset": "Redefinir",
-            "cancel": "Cancelar",
-            "save": "Salvar"
-          },
-          "saveFailed": "Não foi possível salvar a revisão por IA.",
-          "noAgent": "Nenhum agente pode executar a revisão por IA. Escolha um abaixo.",
-          "title": "Revisão",
-          "label": "Revisão por IA",
-          "description": "Corrige pontuação, números e correções faladas antes de inserir o texto. Envia o texto para {{agent}}, nunca o áudio.",
-          "anAgent": "um agente de IA",
-          "agent": "Agente e modelo",
-          "agentDescription": "Executado neste computador. Um modelo pequeno e rápido reduz a espera.",
-          "correctionWord": "Palavra de correção",
-          "correctionWordDescription": "Diga essa palavra para desfazer o que acabou de dizer: “às quatro, {{word}}, às cinco”.",
-          "correctionWordOff": "Nenhuma"
-        },
-        "keepLoaded": {
-          "label": "Manter modelo carregado",
-          "description": "O ditado começa na hora enquanto ele estiver carregado.",
-          "always": "Sempre",
-          "never": "Nunca"
-        }
-      },
       "repositoryHooks": {
         "availableEnvVars": "Variáveis de ambiente disponíveis"
       },
@@ -23385,18 +23027,6 @@
       "openFailed": "{{name}}: {{detail}}",
       "workers_many": "{{count}} agentes executores",
       "needsYou_many": "{{count}} precisam de você"
-    },
-    "dictation": {
-      "stoppedAfterSilenceSeconds": "Parado após {{seconds}} segundos de silêncio",
-      "cleanupNotice": {
-        "timedOut": "A revisão demorou demais. O texto foi inserido como foi ouvido.",
-        "failed": "Falha na revisão. O texto foi inserido como foi ouvido.",
-        "dismiss": "Dispensar"
-      },
-      "DictationIndicator": {
-        "cleaningUp": "Revisando…",
-        "skipCleanup": "Pular revisão"
-      }
     },
     "toastFallbacks": {
       "worktreeCreateFailed": "Não foi possível criar a árvore de trabalho.",
@@ -24500,7 +24130,6 @@
       "worktreeNavigateDown": "Próximo worktree",
       "workspaceCreate": "Criar worktree",
       "workspaceRename": "Renomear worktree",
-      "voiceDictation": "Ditado",
       "sidebarExplorerToggle": "Mostrar Explorador",
       "sidebarFocusWorktreeList": "Focar a lista de worktrees",
       "tabNewTerminal": "Nova aba de terminal",
@@ -25600,7 +25229,7 @@
     "unsupportedDescription": "A Apple não oferece suporte ao macOS {{macos}} neste Mac.",
     "unknownDescription": "Não foi possível confirmar uma atualização para este Mac. O guia de compatibilidade da Apple pode ajudar.",
     "whyTitle": "Por que isso está mudando?",
-    "whyIntro": "Atualizamos partes da base do Orca, como o Electron e o mecanismo de voz no dispositivo, para trazer:",
+    "whyIntro": "Atualizamos partes da base do Orca, como o Electron, para trazer:",
     "whySecurity": "Correções contínuas de segurança do Electron e do Chromium.",
     "whyPerformance": "Inicialização mais rápida e chamadas mais eficientes às APIs nativas.",
     "whySystemApis": "Suporte às APIs atuais de notificações do macOS e ao armazenamento seguro nas Chaves.",
@@ -26255,26 +25884,6 @@
         "expired": "O login expirou. Tente novamente.",
         "couldNotSignIn": "Não foi possível fazer login. Tente novamente."
       }
-    }
-  },
-  "speechModelUpdate": {
-    "update": "Atualizar",
-    "cancel": "Cancelar",
-    "pill": {
-      "updateNotice": "O ditado mais rápido está pronto para instalar",
-      "retiredNotice": "O ditado agora usa um modelo de fala mais rápido",
-      "install": "Instalar",
-      "installTooltip": "Download único · {{size}} MB",
-      "downloading": "Configurando o ditado",
-      "downloadingTooltip": "{{done}} de {{size}} MB",
-      "ready": "O ditado está pronto. Pressione <kbd></kbd>",
-      "readyNoShortcut": "O ditado está pronto.",
-      "failed": "O download parou. Verifique sua conexão.",
-      "tryAgain": "Tentar novamente",
-      "deleteOld": "Excluir modelo antigo",
-      "deleteFailed": "Falha ao excluir {{model}}.",
-      "dismiss": "Dispensar",
-      "cancelDownload": "Cancelar download"
     }
   },
   "wslDriveProject": {

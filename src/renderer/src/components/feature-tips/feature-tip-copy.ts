@@ -68,20 +68,6 @@ const FEATURE_TIP_COPY: Record<
         'Search worktrees, switch tabs, tweak settings, or spin up a new worktree, all without leaving the keyboard.'
       ),
     ctaLabel: () => translate('auto.components.feature.tips.feature.tip.copy.eb5e9e90ec', 'Got it')
-  },
-  'voice-dictation': {
-    title: () =>
-      translate(
-        'auto.components.feature.tips.feature.tip.copy.5221facada',
-        'Dictate into any pane'
-      ),
-    description: () =>
-      translate(
-        'auto.components.feature.tips.feature.tip.copy.5d69275490',
-        'Start voice dictation in any focused pane, then use the shortcut again to stop.'
-      ),
-    ctaLabel: () =>
-      translate('auto.components.feature.tips.feature.tip.copy.24aaad376f', 'Set up dictation')
   }
 }
 

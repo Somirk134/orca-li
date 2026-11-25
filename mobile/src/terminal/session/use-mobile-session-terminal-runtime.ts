@@ -81,8 +81,6 @@ export function useMobileSessionTerminalRuntime(scope: MobileSessionScreenStateM
     typeof Keyboard.addListener
   > | null>(null)
   const sessionTabActionSheetRequestSeqRef = useRef(0)
-  // The terminal a dictation started in, so its words land there after a switch.
-  const dictationRouteContextRef = useRef<{ readonly handle: string } | null>(null)
   const terminalUnsubsRef = useRef<Map<string, () => void>>(new Map())
   const subscribingHandlesRef = useRef<Set<string>>(new Set())
   const leaseOnlyHandlesRef = useRef<Set<string>>(new Set())
@@ -189,7 +187,6 @@ export function useMobileSessionTerminalRuntime(scope: MobileSessionScreenStateM
     onLiveInputSendFailureRef,
     sessionTabActionSheetKeyboardHideSubRef,
     sessionTabActionSheetRequestSeqRef,
-    dictationRouteContextRef,
     terminalUnsubsRef,
     subscribingHandlesRef,
     leaseOnlyHandlesRef,

@@ -32,7 +32,6 @@ import type { DiffCommentsSlice } from './slices/diff-comments/create-diff-comme
 import type { DetectedAgentsSlice } from './slices/agent-inventory/create-detected-agents-slice'
 import type { RuntimeDetectedAgentsSlice } from './slices/agent-inventory/runtime-detected-agents'
 import type { WorktreeNavHistorySlice } from './slices/ui/workspace-navigation-history'
-import type { DictationSlice } from './slices/dictation/dictation'
 import type { WorkspaceCleanupSlice } from './slices/workspace-cleanup/create-workspace-cleanup-slice'
 import type { WorkspaceCleanupBrowseSlice } from './slices/workspace-cleanup/workspace-cleanup-browse'
 import type { RuntimeStatusSlice } from './slices/runtime-status/runtime-status-types'
@@ -86,7 +85,6 @@ export type AppState = RepoSlice &
   DetectedAgentsSlice &
   RuntimeDetectedAgentsSlice &
   WorktreeNavHistorySlice &
-  DictationSlice &
   WorkspaceCleanupSlice &
   WorkspaceCleanupBrowseSlice &
   RuntimeStatusSlice &

@@ -145,7 +145,7 @@ export function useBotItemQuestionSteps(
   // A line another client answered meanwhile keeps that answer; its pick is dropped.
   const picks = shape.decisions.map((_, at) => (lines.includes(at) ? (held[at] ?? null) : null))
   const eligible = (index: number): boolean => lines.includes(index) && !picks[index]
-  // The line the box's draft answers, taken when its first words arrived (typed, pasted, dictated or
+  // The line the box's draft answers, taken when its first words arrived (typed, pasted or
   // restored alike: the box's draft store says). A one-question ask's line goes once its answer is
   // on its way.
   const open = waiting

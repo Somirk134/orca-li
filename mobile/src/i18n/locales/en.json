@@ -66,7 +66,6 @@
       "terminal": "Terminal",
       "chatUi": "Chat UI",
       "browser": "Browser",
-      "voice": "Voice",
       "notifications": "Notifications",
       "troubleshooting": "Troubleshooting",
       "about": "About"
@@ -157,45 +156,8 @@
     "uiLanguageSettingsSection": {
       "pseudoLanguage": "Pseudo (en-XA)"
     },
-    "voiceSettingsScreen": {
-      "toggleMode": "Toggle",
-      "holdMode": "Hold",
-      "loadFailed": "Failed to load voice settings",
-      "updateFailed": "Could not update",
-      "selectModelFailed": "Could not select model",
-      "downloadFailed": "Download failed",
-      "deleteFailed": "Delete failed",
-      "noneSelected": "None selected",
-      "title": "Voice",
-      "connectDesktop": "Connect to a desktop to manage voice settings.",
-      "loadFailedMessage": "Failed to load voice settings.",
-      "dictationHeading": "DICTATION",
-      "enableDictation": "Enable Voice Dictation",
-      "dictationDescription": "Dictate text into any focused pane on your desktop.",
-      "dictationMode": "Dictation Mode",
-      "dictationModeDescription": "Toggle: press once to start, again to stop. Hold: dictate while held.",
-      "dictationModeWithAutoDescription": "Auto: tap to start and stop; on your computer, holding the shortcut records until you let go. Hold: dictate while held. Toggle: press once to start, again to stop.",
-      "autoMode": "Auto",
-      "speechModelHeading": "SPEECH MODEL",
-      "speechModel": "Speech Model",
-      "loading": "Loading voice settings…"
-    },
     "agents": {
       "permissionOwnAll": "Agents' own settings"
-    },
-    "voiceTranscribeOn": {
-      "heading": "TRANSCRIBE ON",
-      "description": "Speech heard on this phone stays on it. Automatic uses your computer when this phone can’t transcribe.",
-      "automatic": "Automatic",
-      "phone": "This phone",
-      "computer": "Computer",
-      "phoneReady": "Ready on this phone",
-      "phoneNeedsDownload": "Needs a language download",
-      "phoneDownloading": "Downloading… {{progress}}%",
-      "phoneUnsupported": "Not available on this phone",
-      "download": "Download for this phone",
-      "downloadSize": "About {{size}} MB",
-      "phoneChecking": "Checking…"
     },
     "bots": {
       "slackStatus": {
@@ -659,78 +621,6 @@
       "offeredGeneration": " (generation {{generation}})"
     }
   },
-  "dictation": {
-    "setup": {
-      "serverUpdateRequired": "Update Orca on this server to use voice dictation.",
-      "alreadyActive": "Dictation is already in use on the computer or another phone. Update Orca on the computer to dictate from several devices at once.",
-      "sessionLimit": "Too many devices are dictating on this computer. Try again when one finishes.",
-      "modelBusy": "Another device is dictating with a different speech model. Try again when it finishes.",
-      "repairRequired": "Re-pair this phone with the computer to use dictation.",
-      "sessionLost": "Dictation lost its connection to the computer. Try again.",
-      "desktopUpdateRequired": "Update the paired desktop Orca app to use mobile voice settings.",
-      "loadFailed": "Failed to load dictation models",
-      "downloadFailed": "Failed to start download",
-      "deleteFailed": "Failed to delete model",
-      "updateFailed": "Failed to update dictation settings",
-      "cloudModelNeedsKey": "Needs an OpenAI key"
-    },
-    "controls": {
-      "start": "Dictate",
-      "starting": "Starting dictation",
-      "stop": "Stop and insert",
-      "finishing": "Finishing dictation",
-      "cancel": "Cancel dictation",
-      "durationSeconds_one": "{{count}} second",
-      "durationSeconds_other": "{{count}} seconds",
-      "durationMinutes_one": "{{count}} minute",
-      "durationMinutes_other": "{{count}} minutes",
-      "durationMinutesSeconds": "{{minutes}} {{seconds}}",
-      "meterOnPhone": "Recording, {{duration}}, on this phone",
-      "meterOn": "Recording, {{duration}}, on {{computer}}",
-      "meterOnComputer": "Recording, {{duration}}, on the computer",
-      "meter": "Recording, {{duration}}",
-      "discard": "Discard recording",
-      "retry": "Retry dictation",
-      "retryShort": "Retry"
-    },
-    "status": {
-      "finishingOn": "Finishing on {{computer}}",
-      "finishingOnComputer": "Finishing on the computer",
-      "movedTo": "Moved to {{computer}}",
-      "movedToComputer": "Moved to the computer"
-    },
-    "failure": {
-      "recordingKept": "Recording kept",
-      "connectionLost": "Connection lost",
-      "connectionSlow": "Connection too slow",
-      "phoneStopped": "Stopped on this phone",
-      "stopped": "Dictation stopped"
-    },
-    "announce": {
-      "typedInto": "Typed into {{target}}",
-      "insertedIn": "Inserted in {{target}}",
-      "listeningOnPhone": "Listening. Transcribing on this phone.",
-      "listeningOn": "Listening. Transcribing on {{computer}}.",
-      "listeningOnComputer": "Listening. Transcribing on the computer.",
-      "finishing": "Finishing.",
-      "inserted": "Inserted.",
-      "cancelled": "Dictation cancelled.",
-      "movedTo": "This phone stopped transcribing. Continuing on {{computer}}.",
-      "movedToComputer": "This phone stopped transcribing. Continuing on the computer.",
-      "stoppedKept": "Dictation stopped. {{reason}}. Your recording is kept.",
-      "stoppedKeptGeneric": "Dictation stopped. Your recording is kept.",
-      "stillListening": "Still listening."
-    },
-    "pill": {
-      "open": "Open",
-      "listening": "Listening",
-      "starting": "Starting",
-      "finishing": "Finishing",
-      "stopped": "Dictation stopped",
-      "label": "Dictation to {{target}}, {{duration}}",
-      "hint": "Double-tap to go back"
-    }
-  },
   "home": {
     "appUpdateCard": {
       "title": "Orca {{version}} is available",
@@ -841,21 +731,6 @@
         "items_one": "item",
         "items_other": "{{count}} items"
       }
-    }
-  },
-  "hooks": {
-    "dictationDesktopStart": {
-      "recordingFailed": "Failed to start microphone recording"
-    },
-    "useMobileDictation": {
-      "microphonePermissionDenied": "Microphone permission denied",
-      "microphoneInitFailed": "Failed to initialize microphone",
-      "noSpeech": "No speech detected.",
-      "microphoneInterrupted": "Voice dictation stopped because the microphone was interrupted. Try again.",
-      "inputClosed": "Voice dictation stopped because this session is no longer accepting input. Try again.",
-      "phoneUnavailable": "Dictation on this phone isn’t ready. Download it in Voice settings, or choose Automatic.",
-      "phoneFailed": "Dictation on this phone stopped working. Try again.",
-      "phoneBusy": "Dictation on this phone is still starting. Try again in a moment."
     }
   },
   "hostScreen": {
@@ -1257,24 +1132,6 @@
       "connectHint": "Add your Jira site in Orca desktop under Settings → Integrations, then check again.",
       "checkAgain": "Check again"
     },
-    "dictationSetupSheet": {
-      "loadFailed": "Failed to load",
-      "downloadFailed": "Download failed",
-      "selectFailed": "Could not select model",
-      "updateFailed": "Could not update",
-      "modelSize": "{{size}} MB",
-      "modelProgress": "{{details}} · {{progress}}%",
-      "modelExtracting": "{{details}} · extracting…",
-      "title": "Set up voice dictation",
-      "description": "Download or pick a model and enable dictation on the paired computer — all from here.",
-      "enabled": "Dictation enabled",
-      "recommended": "Recommended",
-      "inUse": "In use",
-      "useModel": "Use {{model}}",
-      "use": "Use",
-      "downloadModel": "Download {{model}}",
-      "download": "Download"
-    },
     "diffReviewBody": {
       "loadingReview": "Loading review...",
       "reviewUnavailable": "Review Unavailable",
@@ -1558,17 +1415,6 @@
       "showDirectionPad": "Show D-pad",
       "showDirectionPadDescription": "Pin the arrow pad in the side rail. Without it, the rail lists the arrow keys.",
       "showShortcut": "Show {{label}} shortcut"
-    },
-    "voiceModelList": {
-      "modelSize": "{{size}} MB",
-      "modelProgress": "{{size}} · {{progress}}%",
-      "modelExtracting": "{{size}} · extracting…",
-      "recommended": "Recommended",
-      "inUse": "In use",
-      "useModel": "Use {{label}}",
-      "use": "Use",
-      "deleteModel": "Delete {{label}}",
-      "downloadModel": "Download {{label}}"
     },
     "workspaceDetailPlaceholder": {
       "title": "No workspace open",
@@ -2372,13 +2218,8 @@
       "hardReload": "Hard reload"
     },
     "terminalLiveInputStatus": {
-      "listening": "Listening",
-      "processing": "Processing",
-      "startingMic": "Starting mic",
       "liveInput": "Live input",
       "uploadingImageTitle": "Uploading image",
-      "releaseMicHint": "Release mic to stop",
-      "preparingMic": "Preparing microphone",
       "uploadingImage": "Uploading image to host"
     },
     "markdownReader": {
@@ -2768,13 +2609,6 @@
     },
     "prSidebarState": {
       "loadFailed": "Unable to load pull request"
-    },
-    "useNativeChatDictation": {
-      "insertFailedCopied": "Couldn't insert dictation, so it was copied to the clipboard",
-      "insertFailed": "Couldn't insert dictation",
-      "inserted": "Dictation inserted",
-      "stoppedAtCloudLimit": "Dictation stopped at the 10-minute cloud limit.",
-      "stoppedAfterSilenceSeconds": "Stopped after {{seconds}} seconds of silence"
     },
     "quickCommandLaunch": {
       "editBeforeRunning": "Edit this quick command before running it",
@@ -4777,10 +4611,7 @@
       "planAgentUnsupported": "Agent \"{{agent}}\" does not support AI commit messages.",
       "planModelUnavailable": "Model \"{{model}}\" is not available for {{label}}.",
       "planModelWithoutThinking": "Model \"{{model}}\" does not support a thinking effort level.",
-      "planThinkingLevelInvalid": "Thinking level \"{{level}}\" is not valid for {{model}}.",
-      "commandTemplateEmptyDictationCleanup": "Command template is empty for dictation cleanup.",
-      "dictationCleanupAgentUnsupported": "Choose a supported agent for AI cleanup in Settings -> Voice -> Cleanup. Supported agents: {{agents}}, or Custom command.",
-      "agentCannotGenerateDictationCleanup": "Agent \"{{agent}}\" does not support dictation cleanup. Supported agents: {{agents}}, or Custom command."
+      "planThinkingLevelInvalid": "Thinking level \"{{level}}\" is not valid for {{model}}."
     },
     "conflictActions": {
       "resolveFile": "{{action}}: {{path}}",

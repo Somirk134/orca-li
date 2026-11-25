@@ -2,7 +2,7 @@
 // with its options (detail, Recommended, pick several where the agent asked so), Other… for your own
 // words, one question at a time when there are several. The answers post as one comment naming the ask,
 // so the agent wakes once; lines left unanswered close as skipped. Not now folds it to the chat's strip.
-import { useContext, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Keyboard } from 'react-native'
 import {
   botItemQuestionLine,
@@ -16,7 +16,6 @@ import type { AskPrompt } from '../../../../src/shared/native-chat/input/questio
 import { useMobileTranslation } from '../../i18n/use-mobile-translation'
 import { MobileNativeChatAsk } from '../../session/native-chat/input/prompts/MobileNativeChatAsk'
 import type { MobileNativeChatCollapsedPrompt } from '../../session/native-chat/input/prompts/MobileNativeChatPromptStrip'
-import { BotItemCommentMicContext } from './bot-item-comment-mic'
 
 type OpenAsk = { askId: string; shape: BotItemQuestionShape; open: number[] }
 
@@ -107,18 +106,16 @@ export function useMobileBotItemAskSlot({
   askOpen: boolean
   /** The card shows in the comment box's place. */
   askShown: boolean
-  /** Not now, offline or dictating: the strip shows in the card's place, which stays mounted. */
+  /** Not now or offline: the strip shows in the card's place, which stays mounted. */
   strip: MobileNativeChatCollapsedPrompt | null
   /** Folds the card to its strip, as Not now does. */
   fold: () => void
 } {
   const t = useMobileTranslation()
   const [folded, setFolded] = useState<string | null>(null)
-  // As chat's card, it waits while dictation runs or lands in the box.
-  const mic = useContext(BotItemCommentMicContext)
   const key = ask?.askId ?? null
   const askOpen = ask !== null && !replying
-  const askShown = askOpen && folded !== key && online && !mic?.micActive && !mic?.micProcessing
+  const askShown = askOpen && folded !== key && online
   const opened = useRef(false)
   useEffect(() => {
     if (!opened.current && loaded) {

@@ -8,7 +8,6 @@ import type { TelemetrySettings } from '../telemetry/telemetry-settings-types'
 export type FeatureTipId =
   | 'chat-ui-here'
   | 'bots-teammate'
-  | 'voice-dictation'
   | 'orca-cli'
   | 'cmd-j-palette'
   | 'agent-session-search'
@@ -66,7 +65,6 @@ export type FeatureTipPriority = 'new' | 'unseen'
 export type FeatureTipAction =
   | 'use-chat-ui'
   | 'create-bot'
-  | 'enable-voice'
   | 'setup-cli'
   | 'learn-cmd-j-palette'
   | 'enable-session-search'
@@ -83,7 +81,6 @@ export type FeatureTip = {
 
 export type CompletedFeatureTipState = {
   cliInstalled: boolean
-  voiceDictationEnabled: boolean
   /** Search is on, or this client cannot turn it on. */
   sessionSearchTipCompleted: boolean
   /** Main's once-decided record leaves this profile out, or this client has no such profile. */
@@ -143,15 +140,6 @@ export const FEATURE_TIPS = [
     action: 'learn-cmd-j-palette',
     ctaLabel: 'Got it',
     completedByFeatureInteractions: []
-  },
-  {
-    id: 'voice-dictation',
-    priority: 'unseen',
-    title: 'Dictate into any pane',
-    description: 'Start voice dictation in any focused pane, then use the shortcut again to stop.',
-    action: 'enable-voice',
-    ctaLabel: 'Set up dictation',
-    completedByFeatureInteractions: ['voice-dictation']
   }
 ] as const satisfies readonly FeatureTip[]
 
@@ -187,9 +175,6 @@ export function getCompletedFeatureTipIds(state: CompletedFeatureTipState): Set<
   const completedIds = new Set<FeatureTipId>()
   if (state.cliInstalled) {
     completedIds.add('orca-cli')
-  }
-  if (state.voiceDictationEnabled) {
-    completedIds.add('voice-dictation')
   }
   if (state.sessionSearchTipCompleted) {
     completedIds.add('agent-session-search')

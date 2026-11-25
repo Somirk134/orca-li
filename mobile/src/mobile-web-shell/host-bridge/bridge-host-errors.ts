@@ -50,8 +50,6 @@ export const BRIDGE_NATIVE_REFUSAL_CODES = [
   // Retain permission denial for future sources; current expo-image-picker 55.0.24 library/Files pickers require no permission.
   'native_media_permission_denied',
   'native_verb_not_a_stream',
-  // A missing capture means dictation ended, whether never started, stopped or disposed with its page.
-  'native_audio_not_capturing',
   // Android only: no installed app handles application/pdf, so retrying cannot help.
   'native_pdf_no_viewer',
   // The workspace's host predates mobile file downloads (files.stat/readChunk).

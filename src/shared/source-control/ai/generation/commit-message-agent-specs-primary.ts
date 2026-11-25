@@ -41,13 +41,13 @@ export function buildPrimaryCommitMessageAgentSpecs({
       binary: 'claude',
       // Claude -p accepts large prompts on stdin when no positional prompt is supplied.
       promptDelivery: 'stdin',
-      buildArgs: ({ model, thinkingLevel, strictMcp, legacyToolPolicy, toolFree, userArgs }) => [
+      buildArgs: ({ model, thinkingLevel, strictMcp, legacyToolPolicy, userArgs }) => [
         '-p',
         '--output-format',
         'text',
         '--model',
         model,
-        ...claudeTextGenerationToolArgs({ strictMcp, legacyToolPolicy, toolFree }),
+        ...claudeTextGenerationToolArgs({ strictMcp, legacyToolPolicy }),
         ...(thinkingLevel ? ['--effort', thinkingLevel] : []),
         ...claudeBackgroundArgs(strictMcp, userArgs)
       ],

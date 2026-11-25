@@ -1,4 +1,4 @@
-// The item view's comment box: chat's prompt editor and attachment pieces in one row (attach, text, mic,
+// The item view's comment box: chat's prompt editor and attachment pieces in one row (attach, text,
 // send), the text on its own row above them from its second line; while the agent's question waits,
 // "Replying to" names it and the text opens on its own row, four lines tall. Enter sends, Shift+Enter
 // adds a line; images paste, drop or attach as thumbnails with an "Image #N" pill at the caret, other
@@ -18,8 +18,6 @@ import { useLatestHandler } from '@/lib/use-latest-handler'
 import { useImeEnterGestureOwnership } from '@/lib/text-input/ime/ime-composition-keyboard-event'
 import { NativeChatComposerPrimaryButton } from '../../native-chat/composer/controls/NativeChatComposerPrimaryButton'
 import { NativeChatAttachButton } from '../../native-chat/composer/controls/NativeChatAttachButton'
-import { NativeChatDictationButton } from '../../native-chat/composer/controls/NativeChatDictationButton'
-import { useNativeChatDictation } from '../../native-chat/composer/editor/use-native-chat-dictation'
 import { NativeChatComposerNotices } from '../../native-chat/composer/controls/NativeChatComposerNotices'
 import { useNativeChatComposerNotice } from '../../native-chat/composer/controls/use-native-chat-composer-notice'
 import { NativeChatPromptEditor } from '../../native-chat/composer/editor/NativeChatPromptEditor'
@@ -114,7 +112,7 @@ function BotItemCommentField({
   question?: BotItemWaitingQuestion | null
   /** Brings the comment that asks the question into view, by its event id. */
   onShowQuestion?: (eventId: string) => void
-  /** The item pane's previous / next arrows, between the attach and mic buttons. */
+  /** The item pane's previous / next arrows, between the attach and send buttons. */
   nav?: React.ReactNode
   /** The Activity entry this comment would answer, read with the box once Reply led there. */
   describedBy?: string
@@ -130,7 +128,6 @@ function BotItemCommentField({
   const input = useRef<NativeChatComposerInput | null>(null)
   const composer = useRef<NativeChatComposerHandle | null>(null)
   useKeepFloatingTerminalTriggerClear(box)
-  const dictation = useNativeChatDictation(input, false)
   const { session, blocked } = useBotItemCommentAttachments(bot, item, attachTo)
   const [activeSuggestion, setActiveSuggestion] = useState(0)
   const { picker, mentions, commentSkills } = useBotItemCommentPickers({
@@ -350,7 +347,7 @@ function BotItemCommentField({
   }
   return (
     // Click-to-focus for the padding; the editor itself stays the keyboard target.
-    // The chat composer's surface: attach, the text, then mic and send at its foot.
+    // The chat composer's surface: attach, the text, then send at its foot.
     <NativeChatComposerRoomProvider mentions={mentions}>
       <div
         ref={box}
@@ -414,22 +411,14 @@ function BotItemCommentField({
           </div>
           {nav}
           <span className="ml-auto flex shrink-0">
-            <NativeChatDictationButton
-              disabled={dictation.dictationDisabled}
-              isDictating={dictation.isDictating}
-              isHoldMode={dictation.isDictationHoldMode}
-              onToggle={dictation.toggleDictation}
-              onHoldStart={dictation.startHoldDictation}
-              onHoldEnd={dictation.stopHoldDictation}
-            />
+            <NativeChatComposerPrimaryButton
+              aria-label={t('bots.items.comment.submit', 'Comment')}
+              disabled={empty || pending || mentions.sendHeld}
+              onClick={send}
+            >
+              <ArrowUp className="size-4" />
+            </NativeChatComposerPrimaryButton>
           </span>
-          <NativeChatComposerPrimaryButton
-            aria-label={t('bots.items.comment.submit', 'Comment')}
-            disabled={empty || pending || mentions.sendHeld}
-            onClick={send}
-          >
-            <ArrowUp className="size-4" />
-          </NativeChatComposerPrimaryButton>
         </div>
       </div>
     </NativeChatComposerRoomProvider>

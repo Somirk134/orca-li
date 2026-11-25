@@ -39,14 +39,6 @@ const getFeatureTipCopyById = createLocalizedCatalog(
         'Search worktrees, switch tabs, tweak settings, or spin up a new worktree, all without leaving the keyboard.'
       ),
       ctaLabel: translate('featureTips.gotIt', 'Got it')
-    },
-    'voice-dictation': {
-      title: translate('featureTips.voice.title', 'Dictate into any pane'),
-      description: translate(
-        'featureTips.voice.description',
-        'Start voice dictation in any focused pane, then use the shortcut again to stop.'
-      ),
-      ctaLabel: translate('featureTips.voice.cta', 'Set up dictation')
     }
   })
 )

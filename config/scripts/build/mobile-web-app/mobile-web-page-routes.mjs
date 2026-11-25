@@ -83,8 +83,7 @@ export const MOBILE_WEB_PAGE_ROUTES = [
     grants: ['navigate', 'storage', 'externalLink', 'haptics', 'native.clipboard.write'],
     optionalGrants: [DEVICE_STORE_GRANT]
   },
-  // A group room: Back and its item hops navigate, Copy writes the clipboard, + picks photos and the mic dictates (all three media and audio verbs, as a chat's).
-  // The mic's optional grants match the session's: without native.speech.act the computer transcribes, without native.a11y.announce the page's live region speaks.
+  // Group rooms need navigation, clipboard writes and photo attachments.
   {
     pathname: '/h/[hostId]/group/[groupId]',
     grants: [
@@ -95,21 +94,17 @@ export const MOBILE_WEB_PAGE_ROUTES = [
       'native.clipboard.write',
       'native.media.pick',
       'native.media.read',
-      'native.media.release',
-      'native.audio.start',
-      'native.audio.read',
-      'native.audio.stop'
+      'native.media.release'
     ],
     optionalGrants: [
       'externalNavigation',
       'native.image.act',
-      'native.speech.act',
       'native.a11y.announce',
       DEVICE_STORE_GRANT
     ]
   },
-  // Session alone needs media/audio/screencast grants: native clipboard read/write, navigation/storage/external links/haptics come from actual closure callers.
-  // Media pick/read/release are all-or-none; partial set can start handle upload it cannot finish. Audio start/read/stop likewise must permit closing mic; device owns wake lock.
+  // Sessions need media and screencast grants alongside clipboard, navigation and haptics.
+  // Media pick/read/release are all-or-none so an attachment upload can always finish.
   // screencastBinary lets the pane request wantsBinary from shells that encode frames.
   // Keep externalNavigation optional: older shells still render complete artifact with links inert, rather than sending entire session native. Grant/closure censuses pin callers.
   {
@@ -124,18 +119,13 @@ export const MOBILE_WEB_PAGE_ROUTES = [
       'native.clipboard.read',
       'native.media.pick',
       'native.media.read',
-      'native.media.release',
-      'native.audio.start',
-      'native.audio.read',
-      'native.audio.stop'
+      'native.media.release'
     ],
-    // Optional media.name falls back to the file type; terminalKeyRail falls back to the page's row; the image viewer drops its actions without native.image.act; dictation uses the computer without native.speech.act; without native.a11y.announce only the page's live region speaks; without native.link.open a link counts as opened once the shell takes it.
     optionalGrants: [
       'externalNavigation',
       'native.media.name',
       'native.pdf.view',
       'native.image.act',
-      'native.speech.act',
       'native.a11y.announce',
       'native.link.open',
       'terminalKeyRail',

@@ -1,4 +1,4 @@
-/** Keep Send for an active upload/dictation edit and while its own send is out; otherwise offer the action available now. */
+/** Keep Send for an active upload or edit and while its own send is out. */
 export function mobileNativeChatComposerShowsStop(input: {
   canStop: boolean
   sendBlocked: boolean
