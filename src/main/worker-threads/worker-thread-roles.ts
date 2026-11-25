@@ -1,7 +1,6 @@
 /** Thread names: crash reports and native samples show these instead of "WorkerThread". */
 export type WorkerThreadRole =
   | 'orca-agent-identity'
-  | 'orca-bots-db'
   | 'orca-child-process-spawner'
   | 'orca-claude-profile-setup'
   | 'orca-claude-rewind-transcript'
@@ -18,7 +17,6 @@ export type WorkerThreadRole =
   | 'orca-main-thread-hang-watchdog'
   | 'orca-opencode-sqlite-reader'
   | 'orca-orchestration-checkpoint'
-  | 'orca-orchestration-reader'
   | 'orca-port-scan'
   | 'orca-profile-state-backup'
   | 'orca-profile-state-writer'

@@ -3,8 +3,8 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { _resetSecretStoreForTests, setSecretStore } from '../../shared/secure-storage/secret-store'
-import { readBotToolCredential, useBotToolCredentialsRoot } from '../bots/bot-tool-credentials'
-import { botToolsPath, changeBotToolServers } from '../bots/bot-tools-file'
+import { readMcpServerCredential, useMcpServerCredentialsRoot } from './mcp-server-credentials'
+import { mcpServersPath, changeMcpServerServers } from './mcp-server-file'
 import {
   addMcpServer,
   listMcpServers,
@@ -23,10 +23,10 @@ const tempDir = (prefix: string): string => {
   dirs.push(dir)
   return dir
 }
-const stored = (folder: string) => JSON.parse(readFileSync(botToolsPath(folder), 'utf8'))
+const stored = (folder: string) => JSON.parse(readFileSync(mcpServersPath(folder), 'utf8'))
 
 beforeEach(() => {
-  useBotToolCredentialsRoot(tempDir('mcp-host-credentials-'))
+  useMcpServerCredentialsRoot(tempDir('mcp-host-credentials-'))
   setSecretStore({
     isEncryptionAvailable: () => true,
     encryptString: (text) => Buffer.from(`sealed(${text})`, 'utf8'),
@@ -35,7 +35,7 @@ beforeEach(() => {
   })
 })
 afterEach(() => {
-  useBotToolCredentialsRoot(null)
+  useMcpServerCredentialsRoot(null)
   _resetSecretStoreForTests()
   for (const dir of dirs.splice(0)) {
     rmSync(dir, { recursive: true, force: true })
@@ -62,7 +62,7 @@ describe("a host's MCP server list", () => {
     const workspaces = { later: false, on: ['repo-1', 'folder:notes'], off: ['repo-2'] }
     await setMcpServerWorkspaces(added.id, workspaces, folder)
     // A bot-tools write that knows nothing of these keys keeps them.
-    await changeBotToolServers(folder, (servers) => [...servers])
+    await changeMcpServerServers(folder, (servers) => [...servers])
     const updated = await updateMcpServer(
       added.id,
       version,
@@ -94,7 +94,7 @@ describe("a host's MCP server list", () => {
     })
     const [entry] = stored(folder).servers
     expect(JSON.stringify(stored(folder))).not.toContain(SECRET)
-    expect(readBotToolCredential(folder, entry.credential)?.headers).toEqual({
+    expect(readMcpServerCredential(folder, entry.credential)?.headers).toEqual({
       authorization: SECRET
     })
   })
@@ -103,7 +103,7 @@ describe("a host's MCP server list", () => {
     const folder = tempDir('mcp-host-list-')
     mkdirSync(join(folder, '.orca'), { recursive: true })
     writeFileSync(
-      botToolsPath(folder),
+      mcpServersPath(folder),
       JSON.stringify({
         servers: [
           { name: 'pg', command: 'npx', args: ['server-postgres'], workspaces: { later: 'yes' } },

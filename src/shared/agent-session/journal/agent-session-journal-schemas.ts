@@ -5,7 +5,7 @@
 // Older rewind replaces unknown turn/tool/resolution states with placeholders and blocks with raw-JSON text, retaining unknown bodies.
 // History pages lack row v: extensions must also remain safe for older clients.
 
-import { BOT_JOURNAL_ITEM_BODIES } from './agent-session-journal-bot-item-schemas'
+import { JOURNAL_HISTORY_ITEM_BODIES } from './agent-session-journal-history-item-schemas'
 import { BoundedPayload, ProviderFrame } from './agent-session-journal-bounded-payload-schema'
 import * as z from 'zod'
 import { AgentSessionContextUsageSchema } from '../conversation-context/agent-session-context-usage-schema'
@@ -265,7 +265,7 @@ const KnownItemBody = z.discriminatedUnion('kind', [
     contextUsage: AgentSessionContextUsageSchema.optional(),
     providerTurnId: z.string().min(1).optional()
   }),
-  ...BOT_JOURNAL_ITEM_BODIES
+  ...JOURNAL_HISTORY_ITEM_BODIES
 ])
 
 /** Every body kind this build knows; a body of another kind is kept as-is and drawn by nobody. */

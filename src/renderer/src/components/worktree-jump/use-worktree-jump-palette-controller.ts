@@ -6,7 +6,6 @@ import { useWorktreeJumpPaletteOpenTabs } from './tabs/use-worktree-jump-palette
 import { useWorktreeJumpPaletteRecentTabs } from './tabs/use-worktree-jump-palette-recent-tabs'
 import { useWorktreeJumpPaletteProjectTargets } from './workspaces/use-worktree-jump-palette-project-targets'
 import { useWorktreeJumpPaletteQuickActions } from './workspaces/use-worktree-jump-palette-quick-actions'
-import { useWorktreeJumpPaletteExtraResults } from './results/use-worktree-jump-palette-extra-results'
 import { useWorktreeJumpPaletteSections } from './results/use-worktree-jump-palette-sections'
 import { useWorktreeJumpPaletteListEntries } from './results/use-worktree-jump-palette-list-entries'
 import { useWorktreeJumpPaletteSelectionLifecycle } from './selection/use-worktree-jump-palette-selection-lifecycle'
@@ -14,8 +13,6 @@ import { useWorktreeJumpPaletteSelectionActions } from './selection/use-worktree
 import { useWorktreeJumpPaletteCreateAction } from './workspaces/use-worktree-jump-palette-create-action'
 import { useWorktreeJumpPaletteTaskSearch } from './tasks/use-worktree-jump-palette-task-search'
 import { useWorktreeJumpPaletteTaskUrl } from './tasks/use-worktree-jump-palette-task-url'
-import { useWorktreeJumpPaletteBotScope } from './use-worktree-jump-palette-bot-scope'
-import { useWorktreeJumpPaletteBotScopeEntries } from './worktree-jump-palette-bot-scope-entries'
 import { useWorkspaceEmojiShortcodeInput } from '@/components/workspace-emoji/useWorkspaceEmojiShortcodeInput'
 import { usePaletteSearchEvaluationContext } from '@/lib/workspace/search/palette/use-palette-search-evaluation-context'
 import type { WorktreePaletteRequestGuard } from '@/lib/workspace/search/worktrees/worktree-palette-create-action'
@@ -32,20 +29,9 @@ export function useWorktreeJumpPaletteController({
 }) {
   const storeState = useWorktreeJumpPaletteStoreState({ visible, lingering })
   const localState = useWorktreeJumpPaletteLocalState({ createLookupGuard, visible })
-  // Showing only bots, every other section keeps the inputs it had, so none of its work reruns.
-  const scoped = localState.scope === 'bots'
-  const othersLocal = scoped
-    ? {
-        ...localState,
-        query: localState.scopeHeldQuery,
-        deferredQuery: localState.scopeHeldQuery,
-        paletteSearchQuery: localState.scopeHeldQuery.trim(),
-        createWorktreeName: ''
-      }
-    : localState
   const paletteEvaluationSnapshot = useMemo(
     () => ({
-      query: othersLocal.paletteSearchQuery,
+      query: localState.paletteSearchQuery,
       agentStatus: storeState.agentStatusByPaneKey,
       worktrees: storeState.workspaces,
       browserPages: storeState.browserPagesByWorkspace,
@@ -56,7 +42,7 @@ export function useWorktreeJumpPaletteController({
       visible
     }),
     [
-      othersLocal.paletteSearchQuery,
+      localState.paletteSearchQuery,
       storeState.agentStatusByPaneKey,
       storeState.workspaces,
       storeState.browserPagesByWorkspace,
@@ -71,55 +57,46 @@ export function useWorktreeJumpPaletteController({
   const evaluation = { paletteSearchContext }
   const taskUrl = useWorktreeJumpPaletteTaskUrl({
     visible,
-    createWorktreeName: othersLocal.createWorktreeName,
+    createWorktreeName: localState.createWorktreeName,
     taskSourceUrl: localState.taskSourceUrl,
     createLookupGuard
   })
   const filter = useWorktreeJumpPaletteFilter({ ...storeState, ...localState })
-  // Showing only bots, task search is off: pending and debounced requests abort and no status shows.
   const taskSearch = useWorktreeJumpPaletteTaskSearch({
     ...storeState,
-    ...othersLocal,
+    ...localState,
     ...filter,
-    visible: visible && !scoped
+    visible
   })
   const worktrees = useWorktreeJumpPaletteWorktrees({
     ...storeState,
-    ...othersLocal,
+    ...localState,
     ...filter,
     ...evaluation
   })
-  const extraResults = useWorktreeJumpPaletteExtraResults({
-    ...localState,
-    ...filter,
-    ...evaluation,
-    visible,
-    scoped
-  })
   const openTabs = useWorktreeJumpPaletteOpenTabs({
     ...storeState,
-    ...othersLocal,
+    ...localState,
     ...filter,
     ...worktrees,
-    ...extraResults,
     ...evaluation
   })
   const recentTabs = useWorktreeJumpPaletteRecentTabs({
     ...storeState,
-    ...othersLocal,
+    ...localState,
     ...filter,
     ...worktrees,
     ...openTabs
   })
   const projectTargets = useWorktreeJumpPaletteProjectTargets({
     ...storeState,
-    ...othersLocal,
+    ...localState,
     ...filter,
     ...worktrees
   })
   const quickActions = useWorktreeJumpPaletteQuickActions({
     ...storeState,
-    ...othersLocal,
+    ...localState,
     ...worktrees,
     ...openTabs,
     ...projectTargets
@@ -132,20 +109,10 @@ export function useWorktreeJumpPaletteController({
     ...recentTabs,
     ...projectTargets,
     ...quickActions,
-    ...extraResults,
-    ...taskUrl,
-    scoped
-  })
-  const botScopeEntries = useWorktreeJumpPaletteBotScopeEntries({
-    ...extraResults,
-    scoped,
-    query: localState.query,
-    visibleExtraSections: sections.paletteSections.visibleExtraSections,
-    handleExpandSection: sections.handleExpandSection
+    ...taskUrl
   })
   const listEntries = useWorktreeJumpPaletteListEntries({
     ...localState,
-    ...botScopeEntries,
     ...worktrees,
     ...openTabs,
     ...sections,
@@ -166,18 +133,12 @@ export function useWorktreeJumpPaletteController({
     ...taskSearch,
     ...taskUrl
   })
-  const botScope = useWorktreeJumpPaletteBotScope({
-    ...localState,
-    visible,
-    handleQueryChange: selectionLifecycle.handleQueryChange
-  })
   const selectionActions = useWorktreeJumpPaletteSelectionActions({
     ...storeState,
     ...localState,
     ...quickActions,
     ...taskSearch,
-    ...selectionLifecycle,
-    botScope
+    ...selectionLifecycle
   })
   const emojiInput = useWorkspaceEmojiShortcodeInput({
     inputRef: localState.inputRef,
@@ -207,13 +168,10 @@ export function useWorktreeJumpPaletteController({
     ...recentTabs,
     ...projectTargets,
     ...quickActions,
-    ...extraResults,
     ...sections,
     ...listEntries,
     ...selectionLifecycle,
     ...selectionActions,
-    botScope,
-    botScopeNote: botScopeEntries.botScopeNote,
     paletteNowMs: worktrees.hasQuery ? paletteSearchContext.nowMs : storeState.paletteNowMs,
     emojiInput,
     ...createAction

@@ -2,15 +2,8 @@
 // with up to three leading spaces/trailing horizontal whitespace or CR. Attributes use lowercase keys and unescaped quoted values
 // (no quote/backslash/control characters). file is required; title optional; reject duplicate keys, ignore unknown keys for newer agents.
 
-import { WEBHOOK_HOOK_ID_PATTERN } from '../../connector-webhook-contract'
-
 export const NATIVE_CHAT_VISUAL_DIRECTIVE_MARKER = '::orca-visual{'
-// ::orca-webhook{hook="wh_…"}: the webhook card. Only the hook id is in the line; the card reads the rest from the host.
-export const NATIVE_CHAT_WEBHOOK_DIRECTIVE_MARKER = '::orca-webhook{'
-const DIRECTIVE_MARKERS = [
-  NATIVE_CHAT_VISUAL_DIRECTIVE_MARKER,
-  NATIVE_CHAT_WEBHOOK_DIRECTIVE_MARKER
-]
+const DIRECTIVE_MARKERS = [NATIVE_CHAT_VISUAL_DIRECTIVE_MARKER]
 
 /** Longest line the grammar considers. Bounds parsing and the streaming-tail check. */
 export const NATIVE_CHAT_VISUAL_DIRECTIVE_MAX_LINE_LENGTH = 512
@@ -27,8 +20,6 @@ export type NativeChatVisualDirective = {
   file: string
   title: string | null
 }
-
-export type NativeChatWebhookDirective = { hookId: string }
 
 const FILE_NAME_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]*\.html$/
 // Why: Windows maps these base names to devices whatever the extension.
@@ -132,19 +123,8 @@ export function parseNativeChatVisualDirectiveLine(
   return { file, title: title.length > 0 ? title : null }
 }
 
-/** The webhook card a whole line names, or null when the line is anything else. */
-export function parseNativeChatWebhookDirectiveLine(
-  rawLine: string
-): NativeChatWebhookDirective | null {
-  const hookId = directiveAttributes(rawLine, NATIVE_CHAT_WEBHOOK_DIRECTIVE_MARKER)?.get('hook')
-  return hookId !== undefined && WEBHOOK_HOOK_ID_PATTERN.test(hookId) ? { hookId } : null
-}
-
 function isDirectiveLine(line: string): boolean {
-  return (
-    parseNativeChatVisualDirectiveLine(line) !== null ||
-    parseNativeChatWebhookDirectiveLine(line) !== null
-  )
+  return parseNativeChatVisualDirectiveLine(line) !== null
 }
 
 /** Hold possible directive tails only while streaming to avoid raw-syntax flashes; even complete-looking tails can grow. Finished replies show them. */
@@ -210,7 +190,7 @@ export function withLegacyNativeChatIdeasAsList(text: string): string {
     .join('\n')
 }
 
-/** Remove visual and webhook directives for plain-text previews/copy/notifications. Preserve fenced code and surrounding indentation/spacing. */
+/** Remove visual directives for plain-text previews/copy/notifications. Preserve fenced code and surrounding indentation/spacing. */
 export function withoutNativeChatVisualDirectiveLines(text: string): string {
   if (!DIRECTIVE_MARKERS.some((marker) => text.includes(marker))) {
     return text

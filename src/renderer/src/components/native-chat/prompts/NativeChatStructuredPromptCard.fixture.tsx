@@ -1,6 +1,5 @@
 import { useRef } from 'react'
 import { defineFixture } from '../../../component-fixtures/component-fixture'
-import { targetBotLinkItem, useBotLinkPrompt } from '@/lib/agent-session/open/bot-link-item-target'
 import type { StructuredPromptItem } from '../../../../../shared/agent-session/view/structured-agent-session-message-projection'
 import { NativeChatStructuredPromptCard } from './NativeChatStructuredPromptCard'
 import { nativeChatAppearanceStyle } from '../appearance/native-chat-appearance-style'
@@ -24,8 +23,8 @@ const prompts: StructuredPromptItem[] = [
   }
 }))
 
-function LinkedQuestion() {
-  const prompt = useBotLinkPrompt('seeded-session', prompts)
+function Question({ second = false }: { second?: boolean }) {
+  const prompt = prompts[second ? 1 : 0] ?? null
   const input = useRef<HTMLTextAreaElement>(null)
   return (
     <div
@@ -45,11 +44,9 @@ function LinkedQuestion() {
 
 export const before = defineFixture({
   width: 560,
-  setup: () => targetBotLinkItem('seeded-session'),
-  render: () => <LinkedQuestion />
+  render: () => <Question />
 })
-export const linked = defineFixture({
+export const secondQuestion = defineFixture({
   width: 560,
-  setup: () => targetBotLinkItem('seeded-session', 'question-2'),
-  render: () => <LinkedQuestion />
+  render: () => <Question second />
 })

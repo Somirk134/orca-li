@@ -1,11 +1,8 @@
-import type { ChatMailPlace } from '../../../../../shared/connectors/external-conversation-link'
-import type { AgentMessageSource } from '../../../../../shared/agent-session/journal/agent-session-message-source'
 import type { OrchestrationDb } from '../../db/orchestration-db'
 import type { OrchestrationCliCommand } from '../../workers/launch/orchestration-cli-command'
 import type { OrchestrationMessageWaiter } from '../terminal-pointer/mailbox-pointer-eligibility'
 import type { StructuredPointerTarget } from './structured-mailbox-pointer-delivery'
 import type { SenderSnapshotResolver } from '../senders/agent-message-sender'
-import type { BotItemReportFact } from '../../../../../shared/bots/bot-item-report-hint'
 /** What the structured mailbox lane needs from a chat host: ordinary sends, and reads of what became of them. */
 import type { AgentJournalMessageItem } from '../../../../../shared/agent-session/journal/agent-session-journal-types'
 import type { StructuredSendAnswer as StructuredMailSendState } from '../../../../native-chat/agent-session-wire/delivery/structured-agent-session-queued-send-answer'
@@ -61,7 +58,7 @@ export type StructuredMailOwner = {
     messages: MessageRow[]
   ) => { messages: MessageRow[]; ended: string[] }
   beforeSend: (input: Parameters<StructuredMailboxPointerHost['send']>[0]) => void
-  /** The session takes no mail now (a paused bot's chat): it stays unread, and waiting cards stay queued. */
+  /** Held mail stays unread and waiting cards stay queued. */
   mailHeld: (sessionId: string) => boolean
 }
 
@@ -70,12 +67,6 @@ export type StructuredMailFollowUp = (
   message: MessageRow,
   sessionId: string
 ) => ReportFollowUpAction | undefined
-
-/** The open item a finished worker's report was started for; null when none. */
-export type StructuredMailReportItem = (
-  db: OrchestrationDb,
-  message: MessageRow
-) => Promise<BotItemReportFact | null>
 
 export type StructuredPointerDeliveryDependencies<TWaiter extends OrchestrationMessageWaiter> = {
   getDb: () => OrchestrationDb | null
@@ -91,10 +82,6 @@ export type StructuredPointerDeliveryDependencies<TWaiter extends OrchestrationM
   getCliCommand: () => OrchestrationCliCommand
   /** What a chat's mail offers in place of `[Reply:]`; a finished report's follow-up unless the runtime says. */
   replyFollowUp?: StructuredMailFollowUp
-  /** The item a finished worker's report names, read at each delivery. */
-  reportItem?: StructuredMailReportItem
-  /** The chat's bound conversation and whether its answer to this mail lands there; null if unbound. */
-  conversationPlace?: (sessionId: string, from: AgentMessageSource) => ChatMailPlace | null
   /** What Orca calls a sender now, snapshotted onto the message; null when it has no name. */
   senderSnapshotReader?: () => SenderSnapshotResolver
   senderSnapshot: SenderSnapshotResolver

@@ -2,12 +2,10 @@ import type { OrchestrationAgentReference } from '../../../../../../shared/orche
 import { NativeChatFileReferencePill } from './NativeChatFileReferencePill'
 import { NativeChatSkillPill, skillLabel } from './NativeChatSkillPill'
 import { NativeChatImageReferencePill } from './NativeChatImageReferencePill'
-import { NativeChatBotMentionPill } from './NativeChatBotMentionPill'
 import { NativeChatPromptPillKeys } from './native-chat-prompt-pill-keys'
 import { formatNativeChatFileReference } from '../../../../../../shared/native-chat/input/composer/agent-image-paste'
 import { imageReferenceToken } from '../../../../../../shared/native-chat/attachments/native-chat-image-reference'
 import {
-  BOT_MENTION_NODE,
   FILE_REFERENCE_NODE,
   IMAGE_REFERENCE_NODE,
   promptLeafString,
@@ -70,41 +68,15 @@ export const NativeChatImageReference = Node.create({
   ]
 })
 
-/** A bot picked under `@`: the pill shows it; the text stays its `[Bot: <name>](bot:<id>)` token. */
-export const NativeChatBotMention = Node.create({
-  name: BOT_MENTION_NODE,
-  group: 'inline',
-  inline: true,
-  atom: true,
-  selectable: true,
-  addNodeView: () => ReactNodeViewRenderer(NativeChatBotMentionPill),
-  // `chatId`: one of the bot's chats, picked in its list; empty for the bot alone (its Home Chat).
-  // `server`: the paired server a bot on another computer runs on; empty for the chat's own host.
-  addAttributes: () => ({
-    id: { default: '' },
-    name: { default: '' },
-    chatId: { default: '' },
-    server: { default: '' }
-  }),
-  renderText: ({ node }) => promptLeafString(BOT_MENTION_NODE, node.attrs),
-  renderHTML: ({ node }) => [
-    'span',
-    { 'data-native-chat-bot-mention': node.attrs.id },
-    promptLeafString(BOT_MENTION_NODE, node.attrs)
-  ]
-})
-
 /** The composer's pill nodes, with the keys that delete and step over them in one press. */
 export const nativeChatPromptPills = [
   NativeChatSkill,
   NativeChatFileReference,
   NativeChatImageReference,
-  NativeChatBotMention,
   NativeChatPromptPillKeys
 ]
 
-/** Replaces text offsets `from`..`to` with a picked mention's token and a space; a bot's token
- *  becomes its pill. Its own undo step, as a picked skill is: undo gives back the typed `@query`. */
+/** Inserts a mention and space in its own undo step. */
 export function insertPromptMention(
   editor: Editor,
   from: number,

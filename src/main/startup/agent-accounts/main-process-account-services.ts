@@ -14,7 +14,7 @@ import type { Store } from '../../persistence/loading-store/store'
 import { createDesktopOrcaAccountService } from '../desktop-orca-account-service'
 import { installOrcaServerSignIn, OrcaServerSignIn } from '../../orca-profiles/orca-server-sign-in'
 import { GoogleConnect, installGoogleConnect } from '../../google/google-connect'
-import { setBotToolSignInBrowser } from '../../bots/tool-oauth/bot-tool-sign-in-flows'
+import { setMcpServerSignInBrowser } from '../../mcp-servers/oauth/mcp-server-sign-in-flows'
 
 export type DesktopAccountServiceDeps = {
   store: Store
@@ -59,7 +59,7 @@ export async function initializeMainProcessAccountServices(
   // A paired client may sign this host in too (D3); the desktop keeps its own window sign-in.
   installOrcaServerSignIn(new OrcaServerSignIn({ account: core.orcaAccount }))
   installGoogleConnect(new GoogleConnect({ openBrowser: openExternal }))
-  setBotToolSignInBrowser(openExternal)
+  setMcpServerSignInBrowser(openExternal)
   // Defer shared-home migration; compatibility launches re-arm non-destructive scans for new rollouts (#4444, #8612, #12480).
   core.codexSessionMigration.scheduleInitialRun()
   installProviderAccountCatalogWarmup(store)

@@ -7,7 +7,7 @@ import { prepareSessionRecipient } from '../messaging/session-recipient'
 
 const NOTHING_DELIVERED = { effectsApplied: false } as const
 
-/** Stores peer mail for an agent that is no bot (or a reply to one) as this Orca's own mail, once.
+/** Stores an agent's peer mail as this Orca's own mail, once.
  *  `landedAgain` reads whether a copy landed while the recipient was being prepared; `received`
  *  makes the answer for a stored copy from its mailbox and whether a waiter takes it. */
 export async function storePeerMailForAgent<R>(
@@ -17,7 +17,7 @@ export async function storePeerMailForAgent<R>(
     'conversationId' | 'messageId' | 'senderLabel' | 'subject' | 'type' | 'priority' | 'threadId'
   > & {
     to: string
-    body: string | undefined
+    body?: string
     peerFingerprint: string
     /** The server this Orca dials that opened the conversation, for mail it pulled. */
     environmentId?: string

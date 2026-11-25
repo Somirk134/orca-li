@@ -11,8 +11,6 @@ import {
 } from './worker-terminal-resource-presentation'
 import type { WorkerReleaseReceipt } from './worker-release-completion'
 import { releaseUnknownRecovery } from './worker-release-unknown-recovery'
-import { sleepChatWorkerForRelease } from './chat-worker-release-sleep'
-import { releaseStructuredWorkerSession } from '../../structured-workers/orchestration-structured-worker-session'
 import type { StructuredAgentSessionCloseWork } from '../../../../../../native-chat/agent-session-wire/termination/structured-agent-session-close-work'
 
 /** Use host settlement to prove structured close; unproven closes remain release_unknown. Retry with a fresh request id because replay returns the old receipt. */
@@ -28,17 +26,7 @@ export async function stopStructuredWorkerForRelease(args: {
   const { structured, dispatchId, resource, runtime, db } = args
   // Only an automatic release can be refused; an explicit one keeps cutting through a hung start.
   const admitClose = resource.auto_release_at ? automaticReleaseAdmission(args) : undefined
-  const slept = await sleepChatWorkerForRelease({ ...args, admitClose })
-  if (slept === 'slept') {
-    // Sleep's receipt proves the stop; the chat stays, so only the binding and parked mail go.
-    releaseStructuredWorkerSession(structured.sessionId, runtime)
-    return settleStructuredRelease(args)
-  }
-  // Once Sleep has judged the admission, it is spent: a close now would skip the turn check.
-  const stop =
-    slept === 'not_applicable'
-      ? await stopStructuredWorker(structured, runtime, admitClose)
-      : { stopped: false, closeAttempted: slept === 'unproven' }
+  const stop = await stopStructuredWorker(structured, runtime, admitClose)
   if (!stop.stopped) {
     const current = db.getWorkerTerminalResource(resource.id)
     if (current?.owner_dispatch_id !== dispatchId || current.release_state !== 'releasing') {

@@ -2,9 +2,6 @@ import { canShowRightSidebarForView } from '@/components/right-sidebar/visibilit
 import { isFloatingWorkspacePanelFocused } from '@/components/floating-terminal/workspace/floating-workspace-terminal-actions'
 import { hasVisibleOverlay } from '@/lib/overlay-interaction/visible-overlay'
 import { requestScrollToCurrentWorkspaceRevealAndRename } from '@/lib/workspace/navigation/scroll-to-current-workspace-status'
-import { toast } from 'sonner'
-import { readSidebarRevealTarget } from '@/components/sidebar/sidebar-reveal-target-state'
-import { workspaceRenameUnsupportedReason } from './workspace-rename-target'
 import { requestVirtualizedScrollAnchorRecord } from '@/lib/list-interaction/virtualized-scrolling/requestVirtualizedScrollAnchorRecord'
 import { setShowSleepingWorkspacesKeepingActiveRow } from '@/components/sidebar/worktree-list/controls/sleeping-workspaces-visibility'
 import { showTerminalShortcutCaptureNotification } from '@/lib/notifications/terminal-shortcut-capture-notification'
@@ -218,13 +215,6 @@ export function createAppCommandHandlers(
           return false
         }
         return claim('workspace.rename', () => {
-          // A bot's or group's page is its home, not a worktree: say so rather than rename
-          // something else or queue a Projects reveal that can never land.
-          const unsupported = workspaceRenameUnsupportedReason(readSidebarRevealTarget())
-          if (unsupported) {
-            toast.info(unsupported)
-            return
-          }
           useAppStore.getState().setSidebarOpen(true)
           requestScrollToCurrentWorkspaceRevealAndRename()
         })

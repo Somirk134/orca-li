@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react'
+import React from 'react'
 import WorktreeCard from '@/components/sidebar/workspace-card/surface/WorktreeCard'
 import { stopNestedWorktreeCardBubble } from '@/components/sidebar/worktree-list/rows/header-event-guards'
 import {
@@ -12,9 +12,6 @@ import { isActiveSidebarWorkspace } from '../../../../shared/sidebar-list/select
 import { getWorktreeLineageGroupKey } from '../../../../shared/sidebar-list/sections/group-keys'
 import { getActiveSidebarWorkspaceId } from '../../../../shared/workspace/identity/workspace-scope'
 import { getWorktreeHostIdentity } from '../../../../shared/worktree/host-qualified-identity'
-import { botWorkerLineRowKey } from '../../../../shared/sidebar-list/sidebar-reveal-target'
-import { botLineLanes, lanesNeedingYouFirst } from '../../../../shared/bots/bot-line-lanes'
-import { useWorktreeActivityStatuses } from './workspace-card/activity/use-worktree-activity-statuses'
 
 /** Worktree cards attached to a folder workspace, each with its own child worktrees folded beneath it;
  *  a bot's line lists all of its descendants at one level, those waiting on the owner first. */
@@ -54,43 +51,15 @@ export function AttachedWorktreeCards({
   const collapsedGroups = useAppStore((s) => s.collapsedGroups)
   const toggleCollapsedGroup = useAppStore((s) => s.toggleCollapsedGroup)
   const repoById = new Map(repos.map((repo) => [repo.id, repo]))
-  const lanesByRoot = useMemo(
-    () =>
-      compactLine
-        ? new Map(
-            roots.map((root) => [
-              root.id,
-              botLineLanes(
-                root,
-                (line) => lineageChildrenByParentIdentity.get(getWorktreeHostIdentity(line)) ?? [],
-                getWorktreeHostIdentity
-              )
-            ])
-          )
-        : null,
-    [compactLine, roots, lineageChildrenByParentIdentity]
-  )
-  const laneIdsKey = lanesByRoot
-    ? [...lanesByRoot.values()].flatMap((lanes) => lanes.map((lane) => lane.id)).join('\n')
-    : ''
-  const laneIds = useMemo(() => (laneIdsKey ? laneIdsKey.split('\n') : []), [laneIdsKey])
-  const laneStatuses = useWorktreeActivityStatuses(laneIds)
-
   const renderCard = (
     worktree: Worktree,
-    ancestorIdentities: ReadonlySet<string> = new Set(),
-    lane = false
+    ancestorIdentities: ReadonlySet<string> = new Set()
   ): React.JSX.Element => {
     const identity = getWorktreeHostIdentity(worktree)
     const nextAncestorIdentities = new Set([...ancestorIdentities, identity])
-    const rootLanes = lanesByRoot?.get(worktree.id)
-    const children = lane
-      ? []
-      : rootLanes
-        ? lanesNeedingYouFirst(rootLanes, (line) => laneStatuses.get(line.id) === 'permission')
-        : (lineageChildrenByParentIdentity.get(identity) ?? []).filter(
-            (child) => !nextAncestorIdentities.has(getWorktreeHostIdentity(child))
-          )
+    const children = (lineageChildrenByParentIdentity.get(identity) ?? []).filter(
+      (child) => !nextAncestorIdentities.has(getWorktreeHostIdentity(child))
+    )
     const groupKey = getWorktreeLineageGroupKey(worktree)
     const collapsed = collapsedGroups.has(groupKey)
     const isActive = isActiveSidebarWorkspace(worktree, {
@@ -108,8 +77,6 @@ export function AttachedWorktreeCards({
         hideRepoBadge={false}
         showProjectName={showProjectName}
         compactLine={compactLine}
-        // A bot's line is its own rename target, apart from the same worktree's card elsewhere.
-        renameRowKey={compactLine ? botWorkerLineRowKey(identity) : undefined}
         lineOwnerHostId={lineOwnerHostId}
         lineNote={lineNotes?.get(worktree.id)}
         nativeDragEnabled={false}
@@ -118,7 +85,6 @@ export function AttachedWorktreeCards({
         contentIndent={0}
         affiliateListMode={affiliateListMode}
         lineageChildCount={children.length}
-        lineageChildWorktreeIds={rootLanes && !lane ? rootLanes.map((line) => line.id) : undefined}
         lineageCollapsed={collapsed}
         lineageChildren={
           !collapsed && children.length > 0
@@ -129,7 +95,7 @@ export function AttachedWorktreeCards({
                   onDoubleClick={stopNestedWorktreeCardBubble}
                   onDragStart={stopNestedWorktreeCardBubble}
                 >
-                  {renderCard(child, nextAncestorIdentities, rootLanes !== undefined)}
+                  {renderCard(child, nextAncestorIdentities)}
                 </div>
               ))
             : undefined
@@ -150,15 +116,7 @@ export function AttachedWorktreeCards({
         }
       />
     )
-    // A bot's lines carry their identity, so "Reveal current" can find the open one; `contents`
-    // leaves the list's layout as it was.
-    return compactLine ? (
-      <div key={worktree.id} className="contents" data-bot-sidebar-line={identity}>
-        {card}
-      </div>
-    ) : (
-      card
-    )
+    return card
   }
 
   return <>{roots.map((worktree) => renderCard(worktree))}</>

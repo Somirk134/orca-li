@@ -16,7 +16,6 @@ import {
   reorderTabInGroup
 } from '../../../runtime/workspace-layout/commands/tab-group-layout-owner-commands'
 import { moveTabToGroup } from '../../tab-bar/pane-actions/tab-move-to-pane-column'
-import { displayedTabOrder } from '../../bots/bot-home-tab-order'
 import {
   reorderWithinDisplayedOrder,
   storedIndexForDisplayedDrop
@@ -120,14 +119,7 @@ export function commitTabDragDrop({
       return
     }
 
-    // The bar draws a bot's Home first wherever it is stored, so the drop index follows what is drawn.
-    const displayedOrder = displayedTabOrder(
-      targetGroup.tabOrder,
-      (state.unifiedTabsByWorktree[worktreeId] ?? []).filter(
-        (tab) => tab.groupId === targetGroup.id
-      ),
-      worktreeId
-    )
+    const displayedOrder = targetGroup.tabOrder
 
     if (activeData.groupId === overData.groupId) {
       const nextOrder = reorderWithinDisplayedOrder(

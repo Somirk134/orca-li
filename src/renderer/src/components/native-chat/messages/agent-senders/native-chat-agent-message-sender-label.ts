@@ -27,8 +27,6 @@ import type { AppState } from '@/store/types'
 import type { RuntimeClientTarget } from '../../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
 import type { AgentMessageSender } from '../../../../../../shared/agent-session/journal/agent-session-message-source'
 import type { Tab } from '../../../../../../shared/workspace-layout/tab-groups/tab-types'
-import { useBotForWorkspace } from '@/components/bots/bot-workspace'
-import type { Bot } from '../../../../../../shared/bot-types'
 
 export function unnamedSenderLabel(t: Translate = translate): string {
   return t('components.native-chat.agentMessage.unnamedSender', 'an agent')
@@ -178,18 +176,6 @@ function useAgentMessageSenderChat(
   return useLeasedSenderSelector(NO_ROWS, select)
 }
 
-/** The bot whose home the sender's chat is in; null for any other sender. */
-export function useAgentMessageSenderBot(
-  sender: AgentMessageSender | undefined,
-  chatWorktreeId: string | null,
-  target?: RuntimeClientTarget,
-  dispatchId?: string
-): Bot | null {
-  return useBotForWorkspace(
-    useAgentMessageSenderChat(sender, chatWorktreeId, target, dispatchId).worktreeId
-  )
-}
-
 /** Live chat names follow the sender's chat on the receiving chat's host; CLI names stay as recorded. */
 export function useAgentMessageSenderLabel(
   sender: AgentMessageSender,
@@ -199,12 +185,9 @@ export function useAgentMessageSenderLabel(
 ): string {
   const t = useTranslate()
   const chat = useAgentMessageSenderChat(sender, chatWorktreeId, target, dispatchId)
-  const bot = useBotForWorkspace(chat.worktreeId)
   const conversationName = useStructuredConversationName(chat.host, chat.sessionId)
   return agentMessageSenderLabel({
     localChat: Boolean(chat.sessionId),
-    // A paired server's bot is not in this computer's catalog; its host's saved name says so.
-    botName: bot?.name ?? (sender.bot ? sender.name : null),
     customLabel: chat.tab?.customLabel,
     conversationName,
     snapshotName: sender.name,

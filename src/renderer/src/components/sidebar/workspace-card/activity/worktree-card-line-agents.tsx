@@ -2,17 +2,17 @@ import React from 'react'
 import { AgentTypeIcon } from '@/components/agent/icons/agent-type-icon'
 import { formatAgentTypeLabel } from '../../../../../../shared/agent-status/presentation/agent-type-label'
 import {
-  BOT_WORKSPACE_LINE_LOGO,
-  botWorkspaceLineAgent,
-  type BotWorkspaceLineAgent
-} from '../../../../../../shared/bots/bot-sidebar-workspaces'
+  WORKSPACE_LINE_LOGO,
+  workspaceLineAgent,
+  type WorkspaceLineAgent
+} from '../../../../../../shared/sidebar-list/workspace-line-agents'
 import { overlapCutoutMask } from '@/lib/overlap-cutout-mask'
 import { useWorktreeAgentRows } from './useWorktreeAgentRows'
 
 /** What a one-line card says about its agents; the hover card lists every one. */
-export function useWorktreeLineAgent(worktreeId: string): BotWorkspaceLineAgent | null {
+export function useWorktreeLineAgent(worktreeId: string): WorkspaceLineAgent | null {
   const rows = useWorktreeAgentRows(worktreeId)
-  return botWorkspaceLineAgent(
+  return workspaceLineAgent(
     rows.map((row) => ({
       agentType: row.agentType,
       subagent: row.rowSource === 'subagent',
@@ -31,7 +31,7 @@ export function WorktreeCardLineAgents({
   if (!agent) {
     return null
   }
-  const { size, step, gap } = BOT_WORKSPACE_LINE_LOGO
+  const { size, step, gap } = WORKSPACE_LINE_LOGO
   const logos = agent.agentTypes.map((type, index) => ({ type, x: index * step, y: 0, size }))
   return (
     <span

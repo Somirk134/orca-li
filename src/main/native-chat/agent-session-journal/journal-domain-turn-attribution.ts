@@ -3,9 +3,9 @@ import type {
   AgentJournalRenderItem,
   AgentJournalSubmission
 } from '../../../shared/agent-session/journal/agent-session-journal-types'
-import type { AgentJournalConnectorDelivery } from '../../../shared/agent-session/journal/agent-journal-bot-message-fields'
+
 import { agentJournalSubmissionKey } from '../../../shared/agent-session/journal/agent-session-journal-item-key'
-import { connectorReplyTurnStamps } from '../../../shared/agent-session/journal/journal-connector-reply-turn'
+
 import { journalTurnAnsweredMessages } from '../../../shared/agent-session/journal/journal-turn-answered-messages'
 import { isRootAgentJournalItem } from '../../../shared/agent-session/journal/agent-session-journal-producer'
 import { readAgentJournalTurn } from '../../../shared/agent-session/lifecycle/records/agent-session-turn-record'
@@ -13,14 +13,10 @@ import { journalDomainContextHead } from './journal-sql-continuation-context'
 import { journalCanonicalItemId, journalVisibleItem } from './journal-sql-item-reads'
 import type { JournalSqlScope } from './journal-sql-scope'
 
-/** Whom a turn acts for rests on its opener and the deliveries it answered (connectorReplyTurnStamps).
- *  messages: those it answered (journalTurnAnsweredMessages). stamps and messages null: no turn
- *  row, so nothing is proven. */
 export type JournalTurnAttribution = {
   cursor: AgentJournalCursor
   turnItemId: string | null
   opener: AgentJournalRenderItem | null
-  stamps: AgentJournalConnectorDelivery[] | null
   messages: AgentJournalRenderItem[] | null
 }
 
@@ -38,7 +34,7 @@ export function readJournalDomainTurnAttribution(
     item && item.sequence <= through ? item : null
   const row = ended(turnRow(scope, turnId, through))
   if (!row) {
-    return { cursor, turnItemId: null, opener: null, stamps: null, messages: null }
+    return { cursor, turnItemId: null, opener: null, messages: null }
   }
   const turn = readAgentJournalTurn(row.body)
   const opener = !turn
@@ -71,7 +67,6 @@ export function readJournalDomainTurnAttribution(
     cursor,
     turnItemId: row.itemId,
     opener,
-    stamps: connectorReplyTurnStamps({ items, submissions }, opener, row.itemId),
     messages: journalTurnAnsweredMessages({ items, submissions }, opener, row.itemId)
   }
 }

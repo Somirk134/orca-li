@@ -10,9 +10,7 @@ import { firstStructuredAgentSessionPrompt } from '../../../shared/agent-session
 import { agentJournalSubmissionKey } from '../../../shared/agent-session/journal/agent-session-journal-item-key'
 import { journalDomainSubmission, journalDomainInputForItem } from './journal-domain-status-inputs'
 import { journalDomainQueueRow } from './journal-domain-queue-rows'
-import { automationResultNoteOf } from '../../../shared/bots/bot-automation-result-note'
-import type { BotMemorySources } from '../../../shared/bots/bot-memory-source'
-import { readJournalDomainBotMemorySources } from './journal-domain-bot-memory-sources'
+
 import { journalDomainContextHead } from './journal-sql-continuation-context'
 import type { JournalSqlScope } from './journal-sql-scope'
 import {
@@ -42,9 +40,8 @@ export type JournalConsumerRead =
   | { kind: 'naming-prompt'; hostStartedAt?: number }
   | { kind: 'automation-run'; messageId: string; inputIds: readonly string[] }
   /** Where a bot chat's person messages after `after` came from; all of them when null. */
-  | { kind: 'bot-memory-sources'; after: number | null }
+
   /** Automation-result notes since the last clear, with the sends that read them. */
-  | { kind: 'automation-result-notes' }
   | { kind: 'operation-window'; anchors: JournalOperationWindowAnchors }
   | { kind: 'turn-attribution'; turnId: string; through: number }
   | { kind: 'prompt-item'; end: 'first' | 'last' }
@@ -61,8 +58,6 @@ export type JournalConsumerRead =
 export type JournalConsumerReadResult =
   | { kind: 'naming-prompt'; prompt: string }
   | { kind: 'automation-run'; snapshot: AgentJournalSnapshot }
-  | { kind: 'bot-memory-sources'; sources: BotMemorySources }
-  | { kind: 'automation-result-notes'; snapshot: AgentJournalSnapshot }
   | { kind: 'operation-window'; window: JournalOperationWindow }
   | { kind: 'turn-attribution'; attribution: JournalTurnAttribution }
   | { kind: 'prompt-item'; item: AgentJournalRenderItem | null }
@@ -105,15 +100,7 @@ export function readJournalDomainConsumer(
   if (operation.kind === 'naming-prompt') {
     return { kind: operation.kind, prompt: namingPrompt(scope, floor, operation.hostStartedAt) }
   }
-  if (operation.kind === 'bot-memory-sources') {
-    return {
-      kind: operation.kind,
-      sources: readJournalDomainBotMemorySources(scope, operation.after)
-    }
-  }
-  if (operation.kind === 'automation-result-notes') {
-    return { kind: operation.kind, snapshot: readAutomationResultNotes(scope, floor) }
-  }
+
   switch (operation.kind) {
     case 'operation-window':
       return {
@@ -278,23 +265,3 @@ function namingPrompt(scope: JournalSqlScope, floor: number, hostStartedAt?: num
 }
 
 /** Status rows since the clear that are automation-result notes, and each reading send. */
-function readAutomationResultNotes(scope: JournalSqlScope, floor: number): AgentJournalSnapshot {
-  const items = scope.db
-    .prepare(`SELECT payload_json FROM journal_items WHERE session_id=? AND epoch=? AND hidden=0
-    AND kind='status' AND sequence>? ORDER BY sequence,sequence_index,ordinal`)
-    .all(...scope.prefix, floor)
-    .map((row) => scope.decode<AgentJournalRenderItem>(scope.examined(row).payload_json))
-    .filter((item) => item.body.kind === 'status' && automationResultNoteOf(item.body) !== null)
-  const readers = new Set(
-    items.flatMap((item) => {
-      const note = item.body.kind === 'status' ? automationResultNoteOf(item.body) : null
-      return note?.readWith ? [note.readWith] : []
-    })
-  )
-  return {
-    sessionId: scope.sessionId,
-    cursor: journalDomainContextHead(scope.db, scope),
-    items,
-    submissions: [...readers].flatMap((id) => journalDomainSubmission(scope, id) ?? [])
-  }
-}

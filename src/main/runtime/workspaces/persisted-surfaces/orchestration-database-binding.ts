@@ -19,8 +19,6 @@ export abstract class OrcaRuntimeWithOrchestrationDatabaseBinding extends OrcaRu
   }
 
   protected bindWorkerTerminalAutoRelease(db: OrchestrationDb): void {
-    // A worker can settle with no agent phase change (a failed start, a release); bots re-read.
-    db.workerStatusListener = (dispatchId, change) => this.botDispatchChanged(dispatchId, change)
     db.workerTerminalAutoReleaseListener = () => {
       if (this._orchestrationDb === db) {
         getWorkerTerminalAutoReleaseScheduler(this).rearm()
@@ -32,7 +30,6 @@ export abstract class OrcaRuntimeWithOrchestrationDatabaseBinding extends OrcaRu
     }
     // A paired server's changed verdict writes no row, so its readers are told here.
     db.federatedWorkersListener = (dispatchIds) => {
-      this.botFederatedWorkersChanged(dispatchIds)
       const sessions = new Set(
         dispatchIds.flatMap((id) => db.getDispatchContextById(id)?.creator_orca_session_id ?? [])
       )

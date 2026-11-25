@@ -1,6 +1,5 @@
 // Build agent launch resolvers with production composition over test doubles so tests exercise the shared path.
 
-import type { ReadOnlySessionMode } from '../../../bots/bot-look-around-policy'
 import type { AgentSessionRecordStore } from '../records/agent-session-record-store'
 import { agentSessionRefusalError } from '../../../../shared/agent-session/failures/agent-session-wire-refusals'
 import type { AgentSessionJournalIdentity } from '../../../../shared/agent-session/journal/agent-session-journal-identity'
@@ -50,7 +49,6 @@ export type LaunchTestSources = {
   prepareVisuals?: PrepareNativeChatVisuals
   resolveInstructions?: StructuredAgentLaunchSources['resolveInstructions']
   refreshAfterMissingProgram?: (askedAt: number) => Promise<void>
-  readOnlySession?: (sessionId: string) => ReadOnlySessionMode | null
   resolveToolServers?: StructuredAgentLaunchSources['resolveToolServers']
   prepareLaunch?: StructuredAgentLaunchSources['prepareLaunch']
   resolveLinkedSkills?: StructuredAgentLaunchSources['resolveLinkedSkills']
@@ -102,7 +100,6 @@ function launchSources(deps: LaunchTestSources): StructuredAgentLaunchSources {
     ...(deps.refreshAfterMissingProgram
       ? { refreshAfterMissingProgram: deps.refreshAfterMissingProgram }
       : {}),
-    ...(deps.readOnlySession ? { readOnlySession: deps.readOnlySession } : {}),
     ...(deps.resolveToolServers ? { resolveToolServers: deps.resolveToolServers } : {}),
     ...(deps.prepareLaunch ? { prepareLaunch: deps.prepareLaunch } : {}),
     ...(deps.resolveLinkedSkills ? { resolveLinkedSkills: deps.resolveLinkedSkills } : {}),

@@ -22,7 +22,7 @@ import { WorktreeCardReviewDetailSection } from '../review/WorktreeCardReviewDet
 import { WorktreeCardAutomationDetailSection } from './WorktreeCardAutomationDetailSection'
 import { WorktreeCardTaskDetailSection } from '../review/WorktreeCardTaskDetailSection'
 import { getWorktreeCardTaskActions } from '../review/worktree-card-task-actions'
-import { WorktreeCardOriginDetailSections } from './WorktreeCardBotDetailSection'
+import { WorktreeCardOriginDetailSections } from './WorktreeCardOriginDetailSections'
 import { WorktreeCardHoverIdentityHeader } from './WorktreeCardHoverIdentityHeader'
 import {
   CommentMarkdownAsync,
@@ -44,7 +44,6 @@ export function WorktreeCardDetailsHover({
   comment,
   automationProvenance,
   cliProvenance,
-  bot,
   children,
   branchName,
   workspaceTitle,
@@ -140,8 +139,7 @@ export function WorktreeCardDetailsHover({
       review,
       comment,
       automationProvenance,
-      cliProvenance,
-      bot
+      cliProvenance
     }) &&
     !detailsAfter
   ) {
@@ -249,7 +247,7 @@ export function WorktreeCardDetailsHover({
             />
           )}
 
-          <WorktreeCardOriginDetailSections bot={bot} cliProvenance={cliProvenance} />
+          <WorktreeCardOriginDetailSections cliProvenance={cliProvenance} />
 
           {hasComment(comment) && (
             <WorktreeCardDetailSection>

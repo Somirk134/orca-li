@@ -69,8 +69,7 @@ const joins = (
     slot: slots[index]!,
     previous: slots[index - 1],
     timedRowsAfter: undefined,
-    markerKey,
-    leavesWhole: false
+    markerKey
   })
 
 describe('one-line rows across slots', () => {

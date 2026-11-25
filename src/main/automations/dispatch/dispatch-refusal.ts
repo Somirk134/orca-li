@@ -9,7 +9,6 @@ import {
 import type { AutomationRunWriter } from '../run-history/run-writer'
 import { wslMoveRepoBackoff } from '../../persistence/moving-wsl-projects/orchestration/wsl-move-background-backoff'
 import { isOrcadFencedAutomation } from '../ownership/orcad-fenced-automation'
-import type { AutomationRunEvent } from '../../../shared/automation-event-triggers'
 import { blockedWslDistroForPath } from '../../wsl/filesystem/wsl-unc-access-gate'
 import { getLocalProjectWorktreeGitOptions } from '../../workspaces/execution-host/project-runtime-git-options'
 import {
@@ -30,14 +29,6 @@ function targetFailure({
   return failure
 }
 
-/** Bot runs launch in main; other runs need a window or the headless dispatcher. */
-export function canDispatchTo(
-  launchers: { repo: boolean; bot: boolean },
-  target: AutomationRunTargetResult
-): boolean {
-  return target.ok && 'bot' in target ? launchers.bot : launchers.repo
-}
-
 /** Decide refusals before creating rows so repeated skips can coalesce. */
 export function describeScheduledRefusal(input: {
   target: AutomationRunTargetResult
@@ -46,7 +37,7 @@ export function describeScheduledRefusal(input: {
   if (!input.target.ok) {
     return targetFailure(input.target)
   }
-  const backoff = 'repo' in input.target ? wslMoveRepoBackoff(input.target.repo) : null
+  const backoff = wslMoveRepoBackoff(input.target.repo)
   if (backoff) {
     return automationRunFailure(backoff === 'moving' ? 'wslMoveInProgress' : 'wslMoveOwnedByHost')
   }
@@ -63,9 +54,7 @@ export async function describeStoppedWslDistroRefusal(
 ): Promise<AutomationRunFailure | null> {
   let wslDistro: string | undefined
   try {
-    // A bot target has no project runtime; its folder path alone names a UNC distro.
-    wslDistro =
-      'repo' in target ? getLocalProjectWorktreeGitOptions(store, target.repo).wslDistro : undefined
+    wslDistro = getLocalProjectWorktreeGitOptions(store, target.repo).wslDistro
   } catch {
     // A runtime needing repair fails its own dispatch; the path alone still names a UNC distro.
   }
@@ -156,26 +145,14 @@ export function missedBeyondGrace(input: {
   return lateMs > graceMs + LATE_START_TOLERANCE_MS
 }
 
-/** A missed event folds into the previous missed row, so events missed while Orca was off read as one. */
+/** Persist a missed scheduled occurrence. */
 export async function recordMissedRun(input: {
   runs: AutomationRunWriter
   automation: Automation
   scheduledFor: number
-  event?: AutomationRunEvent
 }): Promise<AutomationRun> {
-  const { runs, automation, scheduledFor, event } = input
-  const repeated = event
-    ? await runs.repeatSkip(automation.id, MISSED_RUN, scheduledFor, event)
-    : null
-  if (repeated) {
-    return repeated
-  }
-  const missed = await runs.createRun(
-    automation,
-    scheduledFor,
-    event ? 'event' : 'scheduled',
-    event
-  )
+  const { runs, automation, scheduledFor } = input
+  const missed = await runs.createRun(automation, scheduledFor, 'scheduled')
   if (missed.status !== 'pending') {
     return missed
   }

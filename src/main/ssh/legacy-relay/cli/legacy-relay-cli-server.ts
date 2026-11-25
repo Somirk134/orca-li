@@ -28,7 +28,7 @@ import {
   stringFlag
 } from './legacy-relay-cli-args'
 import type { LegacyRelayCliServer } from '../bridge/legacy-relay-client'
-import { CONNECTOR_REPLY_UNAVAILABLE } from '../../../../shared/rpc-contract/connectors/connector-params'
+
 import {
   cappedInboxLimit,
   cappedWait,
@@ -279,9 +279,7 @@ async function serveCli(
     return { stdout: `${LEGACY_RELAY_CLI_HELP}\n`, stderr: '', exitCode: 0 }
   }
   if (!COMMANDS.has(command)) {
-    throw new Error(
-      command === 'bot reply' ? CONNECTOR_REPLY_UNAVAILABLE : LEGACY_RELAY_CLI_UNSUPPORTED
-    )
+    throw new Error(LEGACY_RELAY_CLI_UNSUPPORTED)
   }
   const retryRequestId = retryRequestFlag(flags)
   const invocation = admit(deps, env, signal, retryRequestId)

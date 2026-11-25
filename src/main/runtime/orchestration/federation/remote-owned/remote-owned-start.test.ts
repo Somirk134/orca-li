@@ -9,15 +9,13 @@ type Params = Parameters<typeof forwardedChatLineage>[2]
 type Caller = Parameters<typeof forwardedChatLineage>[3]
 
 const server = { environmentId: 'env-1', name: 'server', peerFingerprint: 'peer-1' }
-// No --from: the creator resolves to none, so only the flag itself could make this a lineage.
 // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the lineage read and the option filter read only these fields.
-const params = { spec: 'work', on: 'server', chatLineage: true } as Params
+const params = { spec: 'work', on: 'server', from: 'self', chatLineage: true } as Params
 
-/** Reads the agent-home list and answers the server's status probe; nothing else of the runtime. */
+/** Answers the paired server capability probe. */
 function runtimeWith(serverCapabilities: string[]): Runtime {
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the lineage read and the capability probe use only these members.
   return {
-    bots: { list: () => [{ folderWorkspaceId: 'home-1' }] },
     callOrchestrationWorkerServer: async () => ({
       runtimeId: 'server-runtime',
       capabilities: serverCapabilities
@@ -25,9 +23,9 @@ function runtimeWith(serverCapabilities: string[]): Runtime {
   } as unknown as Runtime
 }
 
-function session(workspaceId: string): Caller {
-  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: membership reads only the session's workspace.
-  return { sessionId: 'session-1', workspaceId } as unknown as Caller
+function session(sessionId: string): Caller {
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: creator lookup reads only these session identity fields.
+  return { sessionId, orcaSessionId: sessionId, terminalHandle: null } as unknown as Caller
 }
 
 describe('a chat-lineage start on a paired server', () => {
@@ -38,14 +36,32 @@ describe('a chat-lineage start on a paired server', () => {
   afterEach(() => db.close())
 
   it('carries the lineage only to a server that takes it, and only for a lineage caller', async () => {
-    const home = session('folder:home-1')
+    const sessionId = '6f1c2a9e-5b7d-4c3e-9a8f-1d2e3f4a5b6c'
+    const task = db.createTask({ spec: 'parent', runId: 'run_legacy_local' })
+    const parent = db.createStartingWorkerDispatch({
+      creator: { kind: 'system' },
+      maxDepth: Number.MAX_SAFE_INTEGER,
+      taskId: task.id,
+      startOptions: {},
+      chatLineage: true
+    })
+    db.prepareStartingWorkerAuthority({
+      dispatchId: parent.dispatch.id,
+      handle: `orca_session_id:${sessionId}`,
+      paneKey: null,
+      processIncarnation: null,
+      worktreeId: 'wt',
+      effects: [],
+      setupState: 'not_applicable'
+    })
+    const home = session(sessionId)
     const takes = runtimeWith([ORCHESTRATION_CHAT_LINEAGE_RUNTIME_CAPABILITY])
     expect(await forwardedChatLineage(takes, db, params, home, server)).toEqual({
       chatLineage: true
     })
     expect(await forwardedChatLineage(runtimeWith([]), db, params, home, server)).toEqual({})
     // A caller outside any lineage cannot claim one by sending the flag itself.
-    const elsewhere = session('folder:elsewhere')
+    const elsewhere = session('7f1c2a9e-5b7d-4c3e-9a8f-1d2e3f4a5b6c')
     expect(await forwardedChatLineage(takes, db, params, elsewhere, server)).toEqual({})
     expect(serverStartOptions(params)).not.toHaveProperty('chatLineage')
     expect(serverStartOptions(params)).toMatchObject({ spec: 'work' })
@@ -57,7 +73,9 @@ describe('a chat-lineage start on a paired server', () => {
     const peer = { kind: 'peer' } as Caller
     const claim = { chatLineage: true } as const
     expect(startsInChatLineage(runtime, db, claim, peer)).toBe(true)
-    expect(startsInChatLineage(runtime, db, claim, session('folder:elsewhere'))).toBe(false)
+    expect(
+      startsInChatLineage(runtime, db, claim, session('7f1c2a9e-5b7d-4c3e-9a8f-1d2e3f4a5b6c'))
+    ).toBe(false)
     expect(startsInChatLineage(runtime, db, {}, peer)).toBe(false)
   })
 })

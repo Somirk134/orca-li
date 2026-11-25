@@ -2,7 +2,7 @@
 // lookup and the signed-in address are always asked for. Adding a service later asks again for the
 // union, so nothing already allowed is lost.
 
-/** The services a bot's tools call; readiness reads each one. */
+/** The services Google tools call; readiness reads each one. */
 export const GOOGLE_SERVICES = ['gmail', 'calendar', 'drive', 'docs', 'sheets', 'contacts'] as const
 export type GoogleService = (typeof GOOGLE_SERVICES)[number]
 

@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest'
 
 import { findCommandSpec, isCommandGroup } from '../arguments/args'
 import { COMMAND_SPECS } from '../specs'
-import { formatGroupHelp } from './help'
 
 describe('formatGroupHelp', () => {
   it('reaches every command, hidden ones included, from its group typed by name', () => {
@@ -15,7 +14,5 @@ describe('formatGroupHelp', () => {
         expect(isCommandGroup(COMMAND_SPECS, group), group.join(' ')).toBe(true)
       }
     }
-    expect(formatGroupHelp(COMMAND_SPECS, ['bot', 'look-around'])).toContain('  set ')
-    expect(formatGroupHelp(COMMAND_SPECS, ['bot'])).not.toContain('  look-around set ')
   })
 })

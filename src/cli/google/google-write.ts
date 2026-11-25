@@ -27,7 +27,7 @@ import {
 } from './google-write-format'
 import { RuntimeClientError } from '../runtime/connection/types'
 import { callGoogle, googleCallParams } from './google-call'
-import { attachedFile } from '../slack/slack-action-files'
+import { attachedFile } from './google-local-files'
 
 type Flags = HandlerContext['flags']
 

@@ -1,5 +1,4 @@
-// Dev builds only: every change of the open workspace, with who changed it, to find what sends a
-// newly created bot's page back to the previous one.
+// Dev builds track which caller changes the active workspace.
 import type { StoreApi } from 'zustand'
 
 type ActiveWorkspaceState = { activeWorktreeId: string | null }

@@ -22,7 +22,6 @@ import type {
   AutomationUpdatePreconditions
 } from '../../../../shared/automations/ownership/automation-owner-precondition'
 import type { WorkspaceRunContext } from '../../../../shared/work-items/task-source-context'
-import type { AutomationRunEvent } from '../../../../shared/automation-event-triggers'
 import { getWorktreePathBasenameFromId } from '../../../../shared/worktree/id'
 import {
   normalizeAutomationRunWorkspaceDisplayName,
@@ -35,7 +34,6 @@ import {
   type AutomationDefinitionOperations
 } from '../../scheduling-automations/automation-definition-operations'
 import { deleteAutomation as deleteAutomationOperation } from '../../scheduling-automations/automation-definition-removal'
-import { foldAutomationEvent as foldAutomationEventOperation } from '../../scheduling-automations/automation-run-occurrence-folding'
 import {
   updateAutomations as updateAutomationsOperation,
   type AutomationBatchUpdate,
@@ -203,10 +201,6 @@ export class AutomationPersistence {
     ...args: ArgsAfterOperations<typeof recordRepeatedAutomationSkipOperation>
   ) {
     return recordRepeatedAutomationSkipOperation(getAutomationRunOperations(this), ...args)
-  }
-
-  foldAutomationEvent(automationId: string, event: AutomationRunEvent): AutomationRun | null {
-    return foldAutomationEventOperation(getAutomationRunOperations(this), automationId, event)
   }
 
   updateAutomationRun(result: AutomationDispatchResult): AutomationRun {

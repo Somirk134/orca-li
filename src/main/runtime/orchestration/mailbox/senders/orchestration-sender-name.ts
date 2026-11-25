@@ -13,8 +13,6 @@ import type { AgentType } from '../../../../../shared/agent-status/contracts/age
 import { formatAgentTypeLabel } from '../../../../../shared/agent-status/presentation/agent-type-label'
 import { structuredChatDisplayName } from '../../../../../shared/agent-session/view/structured-chat-row-name'
 import type { Tab } from '../../../../../shared/workspace-layout/tab-groups/tab-types'
-import type { Bot } from '../../../../../shared/bot-types'
-import { homeBotName } from '../../../../bots/bot-session-tabs'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import type {
   TerminalLayoutSnapshot,
@@ -168,14 +166,12 @@ export type SenderNamingSources = {
   terminal: (handle: string) => TerminalSenderNaming | null
   generatedTitlesEnabled: boolean
   dispatchLaunch?: (dispatch: DispatchContextRow) => AgentType | null
-  /** Its settings and bots: a bot's home names every chat there by the bot. */
   store: SenderNamingStore | null | undefined
 }
 
-/** The host store a sender is named from: its settings and its bots. */
+/** The host settings used when naming a sender. */
 export type SenderNamingStore = {
-  getSettings?: () => Partial<Pick<GlobalSettings, 'tabAutoGenerateTitle' | 'botsEnabled'>>
-  getBots?: () => readonly Pick<Bot, 'name' | 'folderWorkspaceId'>[]
+  getSettings?: () => Partial<Pick<GlobalSettings, 'tabAutoGenerateTitle'>>
 }
 
 /** The person's "generate tab titles" setting, which decides whether a generated title names a tab. */
@@ -318,7 +314,7 @@ export function orchestrationSenderAgent(
 export function structuredChatNaming(
   sessionId: string,
   sources: Pick<SenderNamingSources, 'records' | 'chatTab' | 'store'>
-): { ownName: string | null; fallback: string; agent: AgentType; bot: boolean } | null {
+): { ownName: string | null; fallback: string; agent: AgentType } | null {
   const running = resolveLineageRunningSession(sources.records, sessionId)
   const record = running.kind === 'here' ? running.record : null
   if (!record) {
@@ -327,7 +323,6 @@ export function structuredChatNaming(
   const tab = sources.chatTab(record.location.workspaceId, record.sessionId)
   const fallback = tab?.label.trim() || defaultAgentChatLabel(record.provider)
   const shownName = sources.records ? agentSessionRecordShownName(sources.records, record) : null
-  const botName = homeBotName(sources.store, record.location.workspaceId)
-  const ownName = botName || structuredChatDisplayName(tab?.customLabel, shownName, '') || null
-  return { ownName, fallback, agent: record.provider, bot: Boolean(botName) }
+  const ownName = structuredChatDisplayName(tab?.customLabel, shownName, '') || null
+  return { ownName, fallback, agent: record.provider }
 }

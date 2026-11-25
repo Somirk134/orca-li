@@ -46,9 +46,9 @@ export const AGENT_SESSION_FAILURE_KINDS = [
   /** The agent refuses Full access while it runs as root. */
   'fullAccessAsRoot',
   /** A bot's tools would run without its limits: Orca's plugin for the agent is off. */
-  'botToolsNeedStatusHooks',
+  'mcpServersNeedStatusHooks',
   /** A bot's tools would run without its limits: the agent's shared process kept an older plugin. */
-  'botToolsGatewayOutdated',
+  'mcpServersGatewayOutdated',
   /** Orca's own launch preparation on the host failed before any agent process was spawned. */
   'launchPreparationFailed',
   'conversationOpenInTerminal',

@@ -94,6 +94,10 @@ export function readLegacyTerminalScrollbackSettings(
 }
 
 type RetiredGlobalSettings = {
+  botsEnabled?: unknown
+  skipNewHomeChatConfirm?: unknown
+  avatarGenerationAgent?: unknown
+  generatedAvatarDescriptions?: unknown
   experimentalEphemeralVms?: unknown
   mobileEmulatorEnabled?: unknown
   mobileEmulatorDefaultDeviceUdid?: unknown
@@ -134,6 +138,10 @@ export function stripRetiredGlobalSettings(
 ): Partial<GlobalSettings> {
   const retired: Partial<GlobalSettings> & RetiredGlobalSettings = retireAppPluginSettings(settings)
   const {
+    botsEnabled: _retiredBotsEnabled,
+    skipNewHomeChatConfirm: _retiredBotHomeConfirm,
+    avatarGenerationAgent: _retiredAvatarAgent,
+    generatedAvatarDescriptions: _retiredAvatarDescriptions,
     experimentalEphemeralVms: _retiredVmExperiment,
     mobileEmulatorEnabled: _retiredEmulatorEnabled,
     mobileEmulatorDefaultDeviceUdid: _retiredEmulatorDefaultDevice,
@@ -165,33 +173,6 @@ export function stripRetiredGlobalSettings(
     featureEducation: rawEducation,
     ...rest
   } = retired
-  void _retiredVmExperiment
-  void _retiredEmulatorEnabled
-  void _retiredEmulatorDefaultDevice
-  void _retiredEmulatorOpeningMode
-  void _retiredEmulatorRecentDevices
-  void _retiredAndroidSdkPath
-  void _retiredVoice
-  void _retiredVoiceDefault
-  void _retiredShowMobileButton
-  void _retiredMobileExperiment
-  void _retiredMobilePairingMode
-  void _retiredMobilePairingAddress
-  void _retiredMobilePairingAddresses
-  void _retiredChatPermissionCopies
-  void _legacySetupScriptLaunchMode
-  void _legacyScrollbackBytes
-  void _legacyGitHubAttribution
-  void _legacyShowAgentsSidebar
-  void _retiredManagedServersExperiment
-  void _legacyOpenCodeGoApiKey
-  void _legacyStructuredNativeChat
-  void _legacyChatDefaultView
-  void _retiredChatUiExperiment
-  void _retiredHeartbeatsEnabled
-  void _retiredHeartbeatInterval
-  void _retiredBrowserExtensionsExperiment
-  void _retiredGeminiCliOAuth
   const legacyEducation = featureEducationSettingsSchema.safeParse(retiredTelemetry)
   const savedEducation = featureEducationSettingsSchema.safeParse(rawEducation)
   if (legacyEducation.success || savedEducation.success) {

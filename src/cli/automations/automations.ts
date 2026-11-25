@@ -33,41 +33,21 @@ import {
 } from './automation-runs-paging'
 import { RuntimeClientError } from '../runtime/connection/types'
 import { resolveCurrentWorktreeSelector } from '../workspace-selection/workspace-selector'
-import { getExplicitTarget } from './automation-target-flags'
+import { getExplicitTarget, getSourceContextFlag } from './automation-target-flags'
 import {
   getEnabledFlag,
+  getScheduleFlag,
   getOptionalProviderFlag,
   getPrecheckFlag,
   getProviderFlag,
   getReuseSessionFlag,
-  getSourceContextFlag,
   getWorkspaceModeFlag
 } from './automation-handler-flags'
 import { getExtraAgentArgsFlag } from './automation-extra-agent-args-flag'
 import { assertAutomationFieldsSupported } from './automation-host-support'
 import { assertAutomationSetupMode, getAutomationSetupFlag } from './automation-setup-flag'
 import { getTimezoneFlags } from './automation-timezone-flag'
-import {
-  createBotAutomation,
-  editedBotTarget,
-  editNeedsBot,
-  getBotAgentSetupEdit,
-  getBotTargetEditFlags,
-  getBotTargetFlags
-} from './automation-bot-create'
-import { findBot } from '../bots/bot'
-import { writeStdoutLine } from '../output/stdout-line'
-import { printSavedAutomation } from '../webhooks/webhooks'
-import {
-  AUTOMATION_EVENT_TRIGGER_HANDLERS,
-  getCreateScheduleFlag,
-  getEditScheduleFlag,
-  getEventTriggersFlag,
-  withWontFire
-} from './automation-event-triggers-cli'
 import { callerChat } from './automation-caller-chat'
-import { getOnceFlags } from './automation-once-flag'
-import { watchPrCreateFlags } from './automation-watch-pr'
 
 type AutomationCreateParams = Omit<AutomationCreateInput, 'projectId' | 'timezone'> & {
   destination?: AutomationDestination
@@ -110,10 +90,9 @@ async function resolveAutomationMutationState(
 }
 
 export const AUTOMATION_HANDLERS: Record<string, CommandHandler> = {
-  ...AUTOMATION_EVENT_TRIGGER_HANDLERS,
   'automations list': async ({ client, json }) => {
     const listed = await client.call<AutomationListPayload>('automation.list')
-    printAutomationResult(await withWontFire(client, listed), json, formatAutomationList)
+    printAutomationResult(listed, json, formatAutomationList)
   },
   'automations show': async ({ flags, client, json }) => {
     const result = await client.call<AutomationShowPayload>('automation.show', {
@@ -123,18 +102,7 @@ export const AUTOMATION_HANDLERS: Record<string, CommandHandler> = {
   },
   'automations create': async ({ flags, client, cwd, json }) => {
     const setupDecision = getAutomationSetupFlag(flags)
-    const on = getEventTriggersFlag(flags)
-    const once = getOnceFlags(flags)
-    const schedule = getCreateScheduleFlag(flags, on, once)
-    const bot = await getBotTargetFlags(flags, client, on, schedule, once)
-    if (!bot && flags.has('item')) {
-      throw new RuntimeClientError('invalid_argument', "--item goes with --bot: a bot's own item")
-    }
-    if (bot) {
-      const saved = await createBotAutomation(client, flags, bot, schedule, on, once)
-      printSavedAutomation(saved, json, on)
-      return
-    }
+    const schedule = getScheduleFlag(flags, true)
     const target = await resolveDefaultTarget(flags, cwd, client)
     const sourceContext = getSourceContextFlag(flags)
     const workspaceMode =
@@ -172,24 +140,10 @@ export const AUTOMATION_HANDLERS: Record<string, CommandHandler> = {
     })
     printAutomationResult(result, json, formatAutomationShow)
   },
-  // The same create, with the rules and deadline a pull request watch stands for.
-  'automations watch-pr': async (context) => {
-    const selector = getOptionalStringFlag(context.flags, 'bot')
-    if (!selector) {
-      throw new RuntimeClientError('invalid_argument', 'watch-pr needs --bot <name>')
-    }
-    const { githubCiFinished } = await findBot(context.client, selector)
-    const flags = watchPrCreateFlags(context.flags, Date.now(), githubCiFinished === true)
-    await AUTOMATION_HANDLERS['automations create']({ ...context, flags })
-  },
   'automations edit': async ({ flags, client, cwd, json }) => {
     const setupDecision = getAutomationSetupFlag(flags)
     const target = await getExplicitTarget(flags, cwd, client)
-    const schedule = getEditScheduleFlag(flags)
-    const on = getEventTriggersFlag(flags)
-    const once = getOnceFlags(flags)
-    const botEdits = getBotTargetEditFlags(flags)
-    const agentEdit = getBotAgentSetupEdit(flags)
+    const schedule = getScheduleFlag(flags, false)
     const sourceContext = getSourceContextFlag(flags)
     const id = getRequiredStringFlag(flags, 'id')
     // Built before the owner read so a contradictory flag still fails without a runtime call.
@@ -210,8 +164,6 @@ export const AUTOMATION_HANDLERS: Record<string, CommandHandler> = {
       ...getTimezoneFlags(flags),
       enabled: getEnabledFlag(flags),
       missedRunGraceMinutes: getOptionalPositiveIntegerFlag(flags, 'missed-run-grace-minutes'),
-      ...(on ? { on } : {}),
-      ...(once ? { once } : {}),
       ...schedule
     } satisfies AutomationUpdateParams
     await assertAutomationFieldsSupported(client, updates)
@@ -223,12 +175,6 @@ export const AUTOMATION_HANDLERS: Record<string, CommandHandler> = {
       setupDecision,
       updates.workspaceMode ?? (target.workspace ? 'existing' : current.workspaceMode)
     )
-    // The host takes the whole target, so the saved bot and the unchanged field go with the edit.
-    const liveBot =
-      current.bot && editNeedsBot(current, agentEdit)
-        ? await findBot(client, current.bot.botId)
-        : undefined
-    const bot = editedBotTarget(current, botEdits, agentEdit, liveBot)
     // Owner fencing covers the source host; moves must fence the destination too.
     const destination = await resolveAutomationDestination(client, target)
     const result = await client.call<{ automation: Automation }>('automation.update', {
@@ -237,17 +183,10 @@ export const AUTOMATION_HANDLERS: Record<string, CommandHandler> = {
       ...(destination ? { destination } : {}),
       // A setup choice that relies on the current mode must not land after a switch to existing.
       ...(setupDecision && !updates.workspaceMode ? { expectedWorkspaceMode: 'new_per_run' } : {}),
-      updates: bot ? { ...updates, bot } : updates,
+      updates,
       ...callerChat()
     })
-    printSavedAutomation(result, json, on, current)
-    const pinned = result.result.automation.bot?.agentSetup
-    // Only a setup taken from the bot's current agent is a pin; another agent was asked for.
-    if (liveBot && pinned?.agent === liveBot.agent && !json) {
-      writeStdoutLine(
-        `Pinned to ${liveBot.name}'s current agent (${pinned.agent}): this automation keeps it when ${liveBot.name} switches agents; --agent bot follows ${liveBot.name} again.`
-      )
-    }
+    printAutomationResult(result, json, formatAutomationShow)
   },
   'automations remove': async ({ flags, client, json }) => {
     const id = getRequiredStringFlag(flags, 'id')

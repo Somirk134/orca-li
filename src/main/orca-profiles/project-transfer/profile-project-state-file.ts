@@ -1,3 +1,4 @@
+import { retireBackgroundBotState } from '../../persistence/loading-store/profile-loading/retire-background-bot-state'
 import { stripRetiredGlobalSettings } from '../../persistence/applying-settings/terminal-settings-migrations'
 import { parseWorkspaceSessionSalvaging } from '../../../shared/workspace-session/workspace-session-salvage'
 import { parseWorkspaceSessionsByHostId } from '../../persistence/loading-store/workspace-sessions/workspace-session-partitions'
@@ -116,7 +117,8 @@ function parseProfileState(rawJson: string | undefined): PersistedState {
   return normalizeProfileProjectState(parseProfileStateRoot(rawJson))
 }
 
-export function normalizeProfileProjectState(parsed: Partial<PersistedState>): PersistedState {
+export function normalizeProfileProjectState(incoming: Partial<PersistedState>): PersistedState {
+  const parsed = retireBackgroundBotState(incoming).state
   const defaults = getDefaultPersistedState(homedir())
   const sessionResult = parseWorkspaceSessionSalvaging(parsed.workspaceSession)
   const workspaceSession = sessionResult.ok

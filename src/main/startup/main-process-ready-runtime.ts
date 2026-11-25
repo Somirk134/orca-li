@@ -39,7 +39,6 @@ function startProcessCrashObservers(): void {
     openChats: getStructuredAgentSessionHost()?.reads.openConversationCount() ?? 0,
     workspaces: Object.keys(state.store?.getAllWorktreeMeta() ?? {}).length,
     projects: state.store?.getRepos().length ?? 0,
-    bots: state.store?.getBots().length ?? 0,
     terminals: registeredPtyCount()
   }))
   // Sample live processes: gone-time metrics omit dead children and already-released memory.

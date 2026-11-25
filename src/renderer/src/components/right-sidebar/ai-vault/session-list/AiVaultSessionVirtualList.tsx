@@ -29,10 +29,7 @@ import {
 import type { AiVaultResumeInChatEligibility } from '../session-actions/ai-vault-session-resume-in-chat'
 import { AiVaultVirtualRow, type AiVaultListRow } from './AiVaultVirtualRow'
 import type { AiVaultSearchHit } from '../../../../../../shared/ai-vault/search/ai-vault-search-types'
-import {
-  resolveAiVaultSessionRowChatActions,
-  type AiVaultSessionRowChatActions
-} from '../session-actions/ai-vault-session-chat-action'
+import { resolveAiVaultSessionRowChatActions } from '../session-actions/ai-vault-session-chat-action'
 import {
   resumeAiVaultSessionHere,
   type AiVaultResumeHere
@@ -236,9 +233,6 @@ export function AiVaultSessionVirtualList({
       resumeInChat: getSessionResumeInChat(session),
       searchHit: searchHits?.get(session.id)
     })
-    if (resumeHere.alongside) {
-      return pickAlongside(session, actions, resumeHere)
-    }
     const picked = resumeAiVaultSessionHere({
       session,
       here: resumeHere,
@@ -255,25 +249,6 @@ export function AiVaultSessionVirtualList({
     void picked.then(release, release)
     return true
   }
-  // The row's own Resume and Resume in New Chat, so their eligibility and ownership checks hold.
-  const pickAlongside = (
-    session: AiVaultSession,
-    actions: AiVaultSessionRowChatActions,
-    here: AiVaultResumeHere
-  ): boolean => {
-    if (actions.canJumpToOriginalPane) {
-      onJumpToOriginalPane(session)
-    } else if (session.structuredSession && actions.resumeWorktreeId) {
-      onResume(session, actions.resumeWorktreeId)
-    } else if (actions.resumeInNewChatWorkspaceId) {
-      onResumeInNewChat(session, actions.resumeInNewChatWorkspaceId)
-    } else {
-      return false
-    }
-    here.dismiss()
-    return true
-  }
-
   // Enter resumes the row in the chat; a row that can't shows its details instead.
   const activateSession = (session: AiVaultSession, index: number): void => {
     // A stale row answers an older query, so Enter waits for the current one.

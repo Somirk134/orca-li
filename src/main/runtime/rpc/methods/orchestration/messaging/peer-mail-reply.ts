@@ -14,7 +14,7 @@ import {
 } from '../../../../orchestration/federation/peer-mail/peer-mail-delivery'
 import { notifyPeerMailQueued } from '../../../../orchestration/federation/peer-mail/peer-mail-waiters'
 import { recordReceiptBeforeNudge } from './mutation-replay-nudge'
-import { botAnswerOf } from './bot-request-outcome'
+import { clientRequestAnswer } from './client-request-answer'
 import { runLifecycleWriteTransaction } from '../../../../orchestration/db/lifecycle-write-transaction-runner'
 import {
   clientEnvironmentId,
@@ -72,8 +72,8 @@ export async function replyOverPeerMail(args: {
         body: params.body,
         threadId,
         sender,
-        // Refuses a second answer to a bot request, before the original is marked read.
-        ...botAnswerOf(db, original)
+        // Refuses a second answer to a paired request, before the original is marked read.
+        ...clientRequestAnswer(db, original)
       })
       db.markAsRead([original.id], { kind: 'reply' })
     })

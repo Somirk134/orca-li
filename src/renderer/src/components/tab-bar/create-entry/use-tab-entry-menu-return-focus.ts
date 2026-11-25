@@ -32,7 +32,7 @@ export function useTabEntryMenuReturnFocus(
   }, [inputRef, menuOpen])
 }
 
-/** Focus search once the menu opens, including in a bot's home where bot rows sit first. */
+/** Focus search once the menu opens. */
 export function useTabEntryMenuOpenFocus(
   inputRef: RefObject<HTMLInputElement | null>,
   focus: boolean

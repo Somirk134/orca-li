@@ -19,7 +19,7 @@ import {
   visibleProjectHostSetups,
   visibleRepos
 } from '../../../persistence/migrating-orcad-catalog/source/catalog/orcad-source-visibility'
-import { isBotsProjectGroup } from '../../../bots/bot-home'
+
 import type { RuntimeStore } from '../../construction/runtime-store-contract'
 
 type CatalogSource = Pick<
@@ -43,9 +43,7 @@ export function runtimeVisibleRepos(store: CatalogSource | null): Repo[] {
 }
 
 export function runtimeVisibleProjectGroups(store: CatalogSource | null): ProjectGroup[] {
-  return store
-    ? visibleProjectGroups(catalogStore(store)).filter((group) => !isBotsProjectGroup(group))
-    : []
+  return store ? visibleProjectGroups(catalogStore(store)) : []
 }
 
 export function runtimeVisibleProjectHostSetups(store: CatalogSource | null): ProjectHostSetup[] {

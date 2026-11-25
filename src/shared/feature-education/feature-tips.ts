@@ -5,12 +5,7 @@ import {
 import type { FeatureInteractionId } from './interactions/feature-interaction-catalog'
 import type { FeatureEducationSettings } from './feature-education-settings'
 
-export type FeatureTipId =
-  | 'chat-ui-here'
-  | 'bots-teammate'
-  | 'orca-cli'
-  | 'cmd-j-palette'
-  | 'agent-session-search'
+export type FeatureTipId = 'chat-ui-here' | 'orca-cli' | 'cmd-j-palette' | 'agent-session-search'
 
 const CHAT_UI_HERE_EXTRA_SEEN_IDS = ['chat-ui-here-rollout-v1', 'chat-ui-here-v2'] as const
 
@@ -68,7 +63,6 @@ export type FeatureTipPriority = 'new' | 'unseen'
 
 export type FeatureTipAction =
   | 'use-chat-ui'
-  | 'create-bot'
   | 'setup-cli'
   | 'learn-cmd-j-palette'
   | 'enable-session-search'
@@ -89,8 +83,6 @@ export type CompletedFeatureTipState = {
   sessionSearchTipCompleted: boolean
   /** Main's once-decided record leaves this profile out, or this client has no such profile. */
   chatUiLaunchTipCompleted: boolean
-  /** Bots are off, this client cannot make one, or this computer already has one. */
-  botsTipCompleted: boolean
   featureInteractions?: FeatureInteractionState
 }
 
@@ -103,16 +95,6 @@ export const FEATURE_TIPS = [
     description: 'Agents can now open as a chat, with rich messages, visuals and images.',
     action: 'use-chat-ui',
     ctaLabel: 'Use Chat UI',
-    completedByFeatureInteractions: []
-  },
-  {
-    id: 'bots-teammate',
-    priority: 'new',
-    title: 'Your AI teammate',
-    description:
-      'Ask it in a thread. It runs the work, gets it reviewed and brings back a pull request.',
-    action: 'create-bot',
-    ctaLabel: 'Create a bot',
     completedByFeatureInteractions: []
   },
   {
@@ -185,9 +167,6 @@ export function getCompletedFeatureTipIds(state: CompletedFeatureTipState): Set<
   }
   if (state.chatUiLaunchTipCompleted) {
     completedIds.add('chat-ui-here')
-  }
-  if (state.botsTipCompleted) {
-    completedIds.add('bots-teammate')
   }
   for (const tip of FEATURE_TIPS) {
     if (

@@ -14,7 +14,7 @@ import {
   normalizeOptionalField,
   normalizePromptField
 } from '../../../shared/agent-status/contracts/agent-status-field-normalization'
-import { isQuietBotResult } from '../../../shared/bot-quiet-result'
+
 import {
   readAgentSessionFailureFact,
   type AgentSessionFailureFact
@@ -28,8 +28,6 @@ export type JournalRequestStatus = {
   latestPrompt: string
   latestRequest: StructuredAgentSessionLatestRequest | null
   lastAssistantMessage?: string
-  /** The newest answer is a bot's quiet marker. */
-  quietAnswer?: true
 }
 
 function* newestCandidates(
@@ -60,9 +58,7 @@ function* newestCandidates(
 /** Named populations preserve whole-history existence/prompt and strict current-context verdicts. */
 export function readJournalSqlRequestStatus(
   state: JournalSqlStatusContext,
-  currentFence?: number | null,
-  /** A bot's session, whose quiet-marker answers the preview skips. */
-  botSession = false
+  currentFence?: number | null
 ): JournalRequestStatus {
   const order = state
   const selects = state.select
@@ -121,27 +117,13 @@ export function readJournalSqlRequestStatus(
     assistant = latestStructuredAgentSessionAssistantMessage([item], bodyOf)
     break
   }
-  const quietAnswer = isQuietBotResult(assistant)
-  if (quietAnswer && botSession) {
-    // After a bot's quiet answer, its preview is its newest answer that said something.
-    assistant = ''
-    for (const { item } of selects({ kind: 'assistant-prose', floor })) {
-      const prose = isStructuredAgentSessionCommandRow(item, commands)
-        ? ''
-        : latestStructuredAgentSessionAssistantMessage([item], bodyOf)
-      if (prose.trim() && !isQuietBotResult(prose)) {
-        assistant = prose
-        break
-      }
-    }
-  }
+
   const lastAssistantMessage = normalizeOptionalField(assistant, AGENT_STATUS_MAX_FIELD_LENGTH)
   return {
     hasRequest: true,
     latestPrompt: normalizePromptField(prompt ? latestStructuredAgentSessionPrompt([prompt]) : ''),
     latestRequest,
-    ...(lastAssistantMessage ? { lastAssistantMessage } : {}),
-    ...(quietAnswer ? { quietAnswer: true as const } : {})
+    ...(lastAssistantMessage ? { lastAssistantMessage } : {})
   }
 }
 

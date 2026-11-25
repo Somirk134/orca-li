@@ -1,4 +1,3 @@
-import type { ChatMailPlace } from '../../../../../shared/connectors/external-conversation-link'
 import { readAnswerSenderSnapshot } from '../../../../../shared/agent-session/journal/answer-sender-snapshot'
 /** Snapshot distinct sender provenance and join mail to its surviving Run, Dispatch and message records. */
 
@@ -16,7 +15,6 @@ import {
   type Lineage
 } from '../senders/agent-message-relation'
 import { agentMessageSender, type SenderSnapshotResolver } from '../senders/agent-message-sender'
-import { answersConversationAsk } from '../senders/conversation-ask-answer'
 import { readMessageSenderDispatch } from '../../db/messages/message-sender-dispatch'
 import type { WorkerIdentity } from '../../workers/identity/worker-identity'
 import type { OrchestrationCliCommand } from '../../workers/launch/orchestration-cli-command'
@@ -26,8 +24,6 @@ import {
   formatMessagePointer
 } from '../formatting/message-formatting'
 import { structuredAgentSessionBlocksTooLarge } from '../../../../../shared/rpc-contract/structured-agent-session/structured-agent-session-message-params'
-import { botItemMailImageBlocks } from './bot-item-mail-images'
-import type { BotItemReportFact } from '../../../../../shared/bots/bot-item-report-hint'
 
 export type MailSourceMessage = Pick<
   MessageRow,
@@ -118,15 +114,12 @@ export function structuredMailSource(input: {
     const agreed = values.every((value) => value?.relation === relation)
     const workerReports =
       !accepted && agreed && values.every((value) => value && reportsToConversation(value))
-    const askAnswers = group.every(({ message }) =>
-      answersConversationAsk(input.db, message, input.sessionId)
-    )
     senders.push({
       ...sender,
       ...((accepted?.relation ?? relation) && agreed
         ? { relation: accepted?.relation ?? relation }
         : {}),
-      ...(workerReports || askAnswers ? { toConversation: true as const } : {})
+      ...(workerReports ? { toConversation: true as const } : {})
     })
   }
   return {
@@ -156,12 +149,8 @@ export function structuredMailMessage(input: {
   cliCommand: OrchestrationCliCommand
   senderSnapshot: SenderSnapshotResolver
   followUp: ReportFollowUpAction | undefined
-  /** The open item a finished worker was started for: guidance after the report, kept out of its content. */
-  reportItem?: BotItemReportFact | null
   /** The chat reading it. */
   sessionId?: string
-  /** The reading chat's bound conversation and whether its answer to this mail lands there. */
-  conversationPlace?: (from: AgentMessageSource) => ChatMailPlace | null
 }): { body: AgentJournalMessageItem; whole: boolean } {
   const from = structuredMailSource({ ...input, batch: [input.message] })
   const formatting = {
@@ -171,23 +160,12 @@ export function structuredMailMessage(input: {
   }
   const formatted = formatMessageBannerWithContent(input.message, formatting)
   const whole = [{ type: 'text' as const, text: formatted.text }]
-  // Whole or not is decided without the item line or note, as custody decides it; ones that won't fit are left off.
   if (!structuredAgentSessionBlocksTooLarge(whole)) {
-    const guided = input.reportItem
-      ? formatMessageBannerWithContent(input.message, {
-          ...formatting,
-          reportItem: input.reportItem
-        }).text
-      : formatted.text
-    const noted = withConversationNote(guided, from, input)
     return {
       body: {
         kind: 'message',
         role: 'user',
-        blocks: [
-          ...(structuredAgentSessionBlocksTooLarge(noted) ? whole : noted),
-          ...botItemMailImageBlocks(input.message)
-        ],
+        blocks: whole,
         from: {
           ...from,
           orchestration: {
@@ -214,28 +192,6 @@ export function structuredMailMessage(input: {
     body: { kind: 'message', role: 'user', blocks: [{ type: 'text', text: pointer }], from },
     whole: false
   }
-}
-
-/** In a chat bound to a conversation, mail says where the bot's answer lands: there for its own
- *  workers' reports and other bots' answers to its asks, else Orca. */
-function withConversationNote(
-  text: string,
-  from: ReturnType<typeof structuredMailSource>,
-  {
-    cliCommand,
-    conversationPlace
-  }: {
-    cliCommand: OrchestrationCliCommand
-    conversationPlace?: (from: AgentMessageSource) => ChatMailPlace | null
-  }
-): { type: 'text'; text: string }[] {
-  const bound = conversationPlace?.(from)
-  const note = !bound
-    ? null
-    : bound.answersThere
-      ? `[Orca: your final message and \`${cliCommand} bot reply\` (with any files) go to ${bound.place}.]`
-      : `[Orca: this mail did not come from ${bound.place}, so your final message stays in Orca.]`
-  return [{ type: 'text', text: note ? `${text}\n\n${note}` : text }]
 }
 
 /** The worker this mail was recorded from when it was written. */

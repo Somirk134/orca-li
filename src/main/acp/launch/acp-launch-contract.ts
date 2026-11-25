@@ -94,7 +94,7 @@ export type AcpLaunchSpec = {
   ownMcpServers?: AcpOwnMcpServersLoader
   /** Why a bot's own tools never reach this agent (its ACP server ignores a session's MCP servers):
    *  its chats start without them and are told so, and its Tools rows show them off. */
-  botToolsOff?: string
+  mcpServersOff?: string
   /** How a session's standing instructions reach the agent's system prompt; absent, a session
    *  with any cannot start. */
   instructions?: AcpInstructionsDelivery

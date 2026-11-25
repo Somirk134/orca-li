@@ -6,7 +6,6 @@ import {
   type RefObject
 } from 'react'
 import { useAppStore } from '@/store'
-import type { NativeChatSessionHistoryScope } from './native-chat-session-history-scope'
 import { formatShortcutLabel } from '@/lib/keyboard/useShortcutLabel'
 import { getShortcutPlatform } from '@/lib/keyboard/shortcut-platform'
 import type { NativeChatComposerHandle } from './composer/native-chat-composer-types'
@@ -65,8 +64,6 @@ export type NativeChatSurfaceArgs = {
   onPointerDownCapture?: (event: ReactPointerEvent<HTMLDivElement>) => void
   /** Bubbling keys the screen handles after its children, e.g. Esc leaving a subagent view. */
   onKeyDown?: (event: ReactKeyboardEvent<HTMLDivElement>) => void
-  /** What the composer's `/resume` opens; a conversation's own history by default. */
-  sessionHistory?: NativeChatSessionHistoryScope
 }
 
 /** Everything a chat screen's root owns, identical for every chat: find, links, context menu,
@@ -86,8 +83,7 @@ export function useNativeChatSurface({
   menu: { actions: screenActions, ...screenMenu } = {},
   onSplit,
   onPointerDownCapture: screenPointerDownCapture,
-  onKeyDown,
-  sessionHistory = 'conversation'
+  onKeyDown
 }: NativeChatSurfaceArgs) {
   const rootRef = useRef<HTMLDivElement>(null)
   const noAnswerInputRef = useRef<HTMLInputElement>(null)
@@ -161,8 +157,7 @@ export function useNativeChatSurface({
     requestLinkActions,
     linkActionRequest,
     closeLinkActions,
-    menu: contextMenu.menu,
-    sessionHistory
+    menu: contextMenu.menu
   }
 }
 

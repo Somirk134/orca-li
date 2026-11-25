@@ -1,4 +1,4 @@
-// A chat's worker drawn by the Crew panel's status rules (an open ask is its coordinator's), for the tray, Activity and bot feed.
+// A chat's worker status for the Crew panel, tray and activity list.
 import { translate } from '@/i18n/i18n'
 import { getWorktreeStatusLabel } from '@/lib/workspace/activity/worktree-status'
 import type { WorktreeStatus } from '../../../shared/worktree/row-display/worktree-status-rollup'
@@ -52,18 +52,18 @@ export function sessionWorkerLook(
 /** Words for a worker that is not mid-turn, in place of its ticking time. */
 export function sessionWorkerRestingLabel(look: SessionWorkerLook, coordinator: string): string {
   if (look.asksCoordinator) {
-    return translate('bots.activity.askedCoordinator', 'Asked {{name}} a question', {
+    return translate('orchestration.activity.askedCoordinator', 'Asked {{name}} a question', {
       name: coordinator
     })
   }
   if (look.waitsOnBackground && look.group === 'idle') {
-    return translate('bots.activity.waitsOnBackground', 'Waiting on its background task')
+    return translate('orchestration.activity.waitsOnBackground', 'Waiting on its background task')
   }
   switch (look.group) {
     case 'needsYou':
-      return translate('bots.activity.needsYou', 'Needs you')
+      return translate('orchestration.activity.needsYou', 'Needs you')
     case 'idle':
-      return translate('bots.activity.idle', 'Idle')
+      return translate('orchestration.activity.idle', 'Idle')
     case 'failed':
     case 'working':
       return getWorktreeStatusLabel(look.status)

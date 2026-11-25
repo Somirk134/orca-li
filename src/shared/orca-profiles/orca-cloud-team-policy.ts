@@ -7,7 +7,6 @@ export const ORCA_CLOUD_TEAM_SETTINGS = 'team_settings'
 export const ORCA_CLOUD_DESKTOP_REPORTING = 'desktop.deviceReporting'
 
 export const ORCA_CLOUD_TEAM_POLICY_FLAGS = {
-  bots: 'desktop.bots',
   computerUse: 'desktop.computerUse',
   artifactSharing: 'artifacts.share'
 } as const

@@ -12,12 +12,7 @@ import {
 } from './metadata/runtime-managed-worktree-metadata'
 import type { CrossStoreParentRef } from '../../../shared/worktree/lineage-types'
 import { RuntimeWorktreeReviewBase } from './metadata/runtime-worktree-review-base'
-import type { WorkspaceKey } from '../../../shared/workspace/identity/workspace-scope'
-import {
-  folderWorkspaceKey,
-  parseWorkspaceKey
-} from '../../../shared/workspace/identity/workspace-scope'
-import { getRepoIdFromWorktreeId } from '../../../shared/worktree/id'
+import { folderWorkspaceKey } from '../../../shared/workspace/identity/workspace-scope'
 import { WORKSPACE_RECORD_DOMAINS } from '../../persistence/profile-save-domains'
 import { countUnreadWorkspaces } from './metadata/unread-workspace-count'
 
@@ -101,7 +96,6 @@ export abstract class RuntimeWorkspaceMetadata extends RuntimeWorktreeReviewBase
         parentWorktree?: string
         matchFolderWorkspaces?: boolean
         crossStoreParent?: CrossStoreParentRef
-        crossStoreParentIsBotHome?: true
         noParent?: boolean
       }
     }
@@ -137,37 +131,6 @@ export abstract class RuntimeWorkspaceMetadata extends RuntimeWorktreeReviewBase
         showWorktree: (selector) => this.showManagedWorktree(selector)
       }
     })
-  }
-
-  /** Drops every link under a deleted bot's home on this host: same-store ones, and ones to a home on
-   *  the computer `homeInstallationId` names. */
-  releaseBotHome(botHomeKey: WorkspaceKey, homeInstallationId?: string): { released: number } {
-    const store = this.requireStore()
-    const released = [
-      ...(store.removeWorkspaceLineage?.((lineage) => lineage.parentWorkspaceKey === botHomeKey) ??
-        []),
-      ...(homeInstallationId
-        ? (store.removeCrossStoreWorkspaceLineage?.(
-            ({ parent }) =>
-              parent.workspaceKey === botHomeKey && parent.installationId === homeInstallationId
-          ) ?? [])
-        : [])
-    ]
-    if (released.length === 0) {
-      return { released: 0 }
-    }
-    this.invalidateResolvedWorktreeCache()
-    this.notifyFolderWorkspaceChanged()
-    const repoIds = new Set(
-      released.flatMap((key) => {
-        const parsed = parseWorkspaceKey(key)
-        return parsed?.type === 'worktree' ? [getRepoIdFromWorktreeId(parsed.worktreeId)] : []
-      })
-    )
-    for (const repoId of repoIds) {
-      this.notifyWorktreesChanged(repoId)
-    }
-    return { released: released.length }
   }
 
   persistManagedWorktreeSortOrder(

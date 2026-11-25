@@ -10,7 +10,6 @@ import type {
   AutomationRunTrigger
 } from '../../../shared/automations/history/automation-run'
 import type { PersistedState } from '../../../shared/orca-profiles/persisted-state-types'
-import { runHasEvent, type AutomationRunEvent } from '../../../shared/automation-event-triggers'
 import {
   nextAutomationRunNumber,
   pruneAutomationRuns
@@ -87,8 +86,7 @@ export function createAutomationRun(
   operations: AutomationRunOperations,
   automation: Automation,
   scheduledFor: number,
-  trigger: AutomationRunTrigger = 'scheduled',
-  event?: AutomationRunEvent,
+  trigger: Exclude<AutomationRunTrigger, 'event'> = 'scheduled',
   // Chosen ahead when something must name the run before it exists.
   id: string = randomUUID()
 ): AutomationRun {
@@ -96,9 +94,8 @@ export function createAutomationRun(
   const existing = (operations.state.automationRuns ?? []).find(
     (run) =>
       run.automationId === automation.id &&
-      (trigger === 'event'
-        ? run.trigger === 'event' && event !== undefined && runHasEvent(run, event.key)
-        : run.trigger !== 'event' && run.scheduledFor === scheduledFor)
+      run.trigger !== 'event' &&
+      run.scheduledFor === scheduledFor
   )
   if (existing) {
     return existing
@@ -120,7 +117,7 @@ export function createAutomationRun(
     trigger,
     workspaceId: automation.workspaceId,
     workspaceDisplayName: operations.getWorkspaceDisplayName(automation.workspaceId),
-    sessionKind: automation.bot ? 'chat' : 'terminal',
+    sessionKind: automation.surface === 'chat' ? 'chat' : 'terminal',
     chatSessionId: null,
     terminalSessionId: null,
     terminalPaneKey: null,
@@ -131,20 +128,7 @@ export function createAutomationRun(
     error: null,
     startedAt: null,
     dispatchedAt: null,
-    createdAt: now,
-    ...(event ? { event } : {}),
-    // Every event run names its source, even with no actor: a bot request it sends is marked as started by it.
-    ...(event
-      ? {
-          triggeredBy: {
-            source: event.source,
-            event: event.event,
-            ...(event.actor ? { actor: event.actor } : {}),
-            ...(event.actorId ? { actorId: event.actorId } : {}),
-            ...(event.place ? { place: event.place } : {})
-          }
-        }
-      : {})
+    createdAt: now
   }
   operations.state.automationRuns = pruneAutomationRuns([
     ...(operations.state.automationRuns ?? []),
@@ -163,8 +147,7 @@ export function recordRepeatedAutomationSkip(
   operations: AutomationRunOperations,
   automationId: string,
   error: string,
-  scheduledFor: number,
-  event?: AutomationRunEvent
+  scheduledFor: number
 ): AutomationRun | null {
   const latest = (operations.state.automationRuns ?? [])
     .filter((run) => run.automationId === automationId)
@@ -175,12 +158,12 @@ export function recordRepeatedAutomationSkip(
   if (
     !latest ||
     (latest.status !== 'skipped_unavailable' && latest.status !== 'skipped_missed') ||
-    latest.trigger !== (event ? 'event' : 'scheduled') ||
+    latest.trigger !== 'scheduled' ||
     latest.error !== error
   ) {
     return null
   }
-  return foldOccurrence(operations, latest, scheduledFor, event)
+  return foldOccurrence(operations, latest, scheduledFor)
 }
 
 /** Rewrites of the same error (e.g. usage writes) keep its code; a different error drops a stale one. */

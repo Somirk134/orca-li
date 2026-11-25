@@ -12,8 +12,8 @@ export const ORCA_AGENT_SESSION_SPAWN_TOKEN_ENV = 'ORCA_AGENT_SESSION_SPAWN_TOKE
 export const ORCA_AGENT_SESSION_TOOL_TOKEN_ENV = 'ORCA_AGENT_SESSION_TOOL_TOKEN'
 
 /** Where Orca publishes each session of a shared tool process: the variable that names the tool's
- *  session, the process's home (and its default) and the folder under it. A bot's file says so, so
- *  Orca's CLI refuses a bot's tool whose token never arrived instead of running it as the owner. */
+ *  session, the process's home (and its default) and the folder under it. A file requiring authority carries a marker, so
+ *  Orca's CLI refuses a tool whose token never arrived. */
 export const SHARED_TOOL_PROCESS_SESSION_FILES = [
   {
     // A delegated subagent and the rest of a compressed turn get a new session id; the chat id stays.
@@ -25,24 +25,25 @@ export const SHARED_TOOL_PROCESS_SESSION_FILES = [
 ] as const
 /** The session ids Orca writes and reads as file names. */
 export const SHARED_TOOL_PROCESS_SESSION_ID_PATTERN = '[A-Za-z0-9_-][A-Za-z0-9_.-]{0,199}'
-/** Set in a bot session's published file; never an environment name, so it is never injected. */
-export const SHARED_TOOL_PROCESS_BOT_FIELD = 'orcaBot'
+/** Set in a session's published file requiring relay authority; never an environment name, so it is never injected. */
+export const SHARED_TOOL_PROCESS_AUTHORITY_FIELD = 'orcaBot'
 
-/** A bot run's key to Orca's bot tool relay; the host names the calling bot by it, never by the session id. */
-export const BOT_TOOLS_TOKEN_ENV = 'ORCA_BOT_TOOLS_TOKEN'
+/** A session's key to Orca's MCP relay. */
+export const MCP_SERVER_TOKEN_ENV = 'ORCA_MCP_SERVERS_TOKEN'
+export const LEGACY_MCP_SERVER_TOKEN_ENV = 'ORCA_BOT_TOOLS_TOKEN'
 
-/** What names the calling chat or bot: a process other chats share must never carry one chat's. */
+/** What names the calling chat: a process other chats share must never carry one chat's. */
 export const CALLER_IDENTITY_ENV: readonly string[] = [
   ORCA_AGENT_SESSION_ID_ENV,
   'ORCA_TERMINAL_HANDLE',
-  BOT_TOOLS_TOKEN_ENV
+  MCP_SERVER_TOKEN_ENV,
+  LEGACY_MCP_SERVER_TOKEN_ENV
 ]
 
-export function readInjectedBotToken(
+export function readInjectedMcpServerToken(
   env: Readonly<Record<string, string | undefined>> = process.env
 ): string | undefined {
-  const value = env[BOT_TOOLS_TOKEN_ENV]?.trim()
-  return value ? value : undefined
+  return env[MCP_SERVER_TOKEN_ENV]?.trim() || env[LEGACY_MCP_SERVER_TOKEN_ENV]?.trim() || undefined
 }
 
 export function readInjectedAgentSessionId(

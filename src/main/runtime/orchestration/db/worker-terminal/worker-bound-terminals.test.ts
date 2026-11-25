@@ -19,10 +19,6 @@ import {
   closeWorkerBoundTerminals
 } from '../../../rpc/methods/orchestration/worker/release/worker-bound-terminal-close'
 import {
-  coordinatorKeepOpenByDefault,
-  workerKeepOpenByDefault
-} from '../../../rpc/methods/orchestration/worker/start/worker-keep-open-default'
-import {
   mintStructuredWorkerHandle,
   mintStructuredWorkerPaneKey
 } from '../../terminal-authority/structured-sessions/structured-worker-identity'
@@ -33,9 +29,8 @@ describe('terminals bound to a worker', () => {
   let directory: string
   let db: OrchestrationDb
   let runId: string
-  const botChat = createOrcaSessionId(randomUUID)
-  const personChat = createOrcaSessionId(randomUUID)
-  const isBotChat = (sessionId: string) => sessionId === botChat
+  const creatorChat = createOrcaSessionId(randomUUID)
+  const otherChat = createOrcaSessionId(randomUUID)
 
   beforeEach(() => {
     directory = mkdtempSync(join(tmpdir(), 'orca-worker-bound-terminals-'))
@@ -140,23 +135,18 @@ describe('terminals bound to a worker', () => {
     }
   }
 
-  it('a worker a bot started is not kept open, and its setup terminal closes with it', async () => {
-    const worker = startWorker(botChat)
-    expect(workerKeepOpenByDefault(db, 'new-child', worker.dispatchId, isBotChat)).toBe(false)
-    const helper = startWorker(personChat, 'running', worker.dispatchId)
-    expect(workerKeepOpenByDefault(db, 'new-child', helper.dispatchId, isBotChat)).toBe(false)
+  it('closes the setup and configured terminals with their worker', async () => {
+    const worker = startWorker(creatorChat)
 
     const { runtime, closed } = host(worker)
     await closeWorkerBoundTerminals(runtime, db, worker.dispatchId)
     expect(closed).toEqual([worker.setup.terminalHandle, worker.tab.terminalHandle])
   })
 
-  it("a chat worker a bot's home chat started, and the chat workers under it, close with their terminals", async () => {
-    const worker = startWorker(botChat, 'running', undefined, true)
-    const helper = startWorker(personChat, 'running', worker.dispatchId, true)
+  it('closes the bound terminals of a chat worker', async () => {
+    const worker = startWorker(creatorChat, 'running', undefined, true)
+    const helper = startWorker(otherChat, 'running', worker.dispatchId, true)
     expect(db.getDispatchContextById(helper.dispatchId)?.chat_lineage).toBe(1)
-    expect(workerKeepOpenByDefault(db, 'new-child', worker.dispatchId, isBotChat)).toBe(false)
-    expect(workerKeepOpenByDefault(db, 'new-child', helper.dispatchId, isBotChat)).toBe(false)
 
     // Its release (structured stop) closes what is bound to its terminal resource's origin.
     const { runtime, closed } = host(worker)
@@ -164,15 +154,8 @@ describe('terminals bound to a worker', () => {
     expect(closed).toEqual([worker.setup.terminalHandle, worker.tab.terminalHandle])
   })
 
-  it("a person's worker in a new workspace stays open", () => {
-    const worker = startWorker(personChat)
-    expect(workerKeepOpenByDefault(db, 'new-child', worker.dispatchId, isBotChat)).toBe(true)
-    expect(workerKeepOpenByDefault(db, 'new-top-level', worker.dispatchId, isBotChat)).toBe(true)
-    expect(workerKeepOpenByDefault(db, 'current', worker.dispatchId, isBotChat)).toBe(false)
-  })
-
   it('a failed setup terminal stays open, with no countdown, until a retry succeeds', async () => {
-    const worker = startWorker(botChat, 'failed')
+    const worker = startWorker(creatorChat, 'failed')
     expect(paneAutoCloseState(db, worker.setup.paneKey)).toBeNull()
     const { runtime, closed } = host(worker)
     await closeWorkerBoundTerminals(runtime, db, worker.dispatchId)
@@ -183,8 +166,8 @@ describe('terminals bound to a worker', () => {
   })
 
   it('a retry that becomes ready closes the failed setups of every attempt before it', async () => {
-    const first = startWorker(botChat, 'failed')
-    const second = startWorker(botChat, 'failed')
+    const first = startWorker(creatorChat, 'failed')
+    const second = startWorker(creatorChat, 'failed')
     db.db
       .prepare('UPDATE dispatch_contexts SET retry_of_dispatch_id = ? WHERE id = ?')
       .run(first.dispatchId, second.dispatchId)
@@ -194,7 +177,7 @@ describe('terminals bound to a worker', () => {
   })
 
   it('closes bound terminals found by their pane after Orca reminted their handles', async () => {
-    const worker = startWorker(botChat)
+    const worker = startWorker(creatorChat)
     const { runtime, closed, remint } = host(worker)
     remint(worker.setup.terminalHandle, 'term_setup_after_restart')
     remint(worker.tab.terminalHandle, 'term_tab_after_restart')
@@ -202,38 +185,8 @@ describe('terminals bound to a worker', () => {
     expect(closed).toEqual(['term_setup_after_restart', 'term_tab_after_restart'])
   })
 
-  it("decides a paired server's worker from this host's coordinator", () => {
-    const party = (orcaSessionId: string | null, creatorDispatchId: string | null = null) => ({
-      orcaSessionId,
-      creatorDispatchId
-    })
-    expect(coordinatorKeepOpenByDefault(db, 'new-child', party(botChat), isBotChat)).toBe(false)
-    expect(coordinatorKeepOpenByDefault(db, 'new-child', party(personChat), isBotChat)).toBe(true)
-    // A chat worker a bot started, starting a helper of its own there: its chat is no bot's, but
-    // its recorded Dispatch leads back to one.
-    const workerChat = createOrcaSessionId(randomUUID)
-    const botsWorker = startWorker(botChat)
-    expect(
-      coordinatorKeepOpenByDefault(
-        db,
-        'new-child',
-        party(workerChat, botsWorker.dispatchId),
-        isBotChat
-      )
-    ).toBe(false)
-    const personsWorker = startWorker(personChat)
-    expect(
-      coordinatorKeepOpenByDefault(
-        db,
-        'new-child',
-        party(workerChat, personsWorker.dispatchId),
-        isBotChat
-      )
-    ).toBe(true)
-  })
-
   it('Keep open on a bound terminal keeps only that one', async () => {
-    const worker = startWorker(botChat)
+    const worker = startWorker(creatorChat)
     // A bound terminal shows the worker's own countdown and names the worker's pane.
     expect(paneAutoCloseState(db, worker.agentPaneKey)).toEqual({ kept: false, closesAt: null })
     expect(paneAutoCloseState(db, worker.setup.paneKey)).toEqual({
@@ -257,7 +210,7 @@ describe('terminals bound to a worker', () => {
   })
 
   it('a cleanup that fails partway never rejects, and the next call closes what is left', async () => {
-    const worker = startWorker(botChat)
+    const worker = startWorker(creatorChat)
     const { runtime, closed } = host(worker)
     const failing = {
       ...runtime,
@@ -275,7 +228,7 @@ describe('terminals bound to a worker', () => {
   })
 
   it('never closes a handle that now names another pane', async () => {
-    const worker = startWorker(botChat)
+    const worker = startWorker(creatorChat)
     const { runtime, closed } = host(worker)
     await closeWorkerBoundTerminals(
       {
@@ -292,7 +245,7 @@ describe('terminals bound to a worker', () => {
   })
 
   it('a terminal its agent opened closes with the worker, unless opened with --keep-open', async () => {
-    const worker = startWorker(botChat)
+    const worker = startWorker(creatorChat)
     const { runtime, closed } = host(worker)
     const agent = {
       caller: { kind: 'local-cli' as const },
@@ -317,7 +270,7 @@ describe('terminals bound to a worker', () => {
   })
 
   it('a terminal a chat worker opens closes with it', async () => {
-    const worker = startWorker(botChat, 'running', undefined, true)
+    const worker = startWorker(creatorChat, 'running', undefined, true)
     const { runtime, closed } = host(worker)
     // A chat names itself by its session, which leads to its worker's record.
     bindTerminalToCallingWorker(
@@ -334,7 +287,7 @@ describe('terminals bound to a worker', () => {
   })
 
   it('a worker whose shell outlived an Orca restart still owns what it opens', async () => {
-    const worker = startWorker(botChat)
+    const worker = startWorker(creatorChat)
     const { runtime, closed, remint } = host(worker)
     // The shell keeps its pre-restart handle; Orca knows the pane by a new one.
     remint(worker.agentHandle, 'term_agent_after_restart')

@@ -24,8 +24,6 @@ import { useClientHostedBrowserRows } from '@/runtime/browser/client-hosting/cli
 import { resolveClientHostedBrowserRowStripGroupId } from '../tab-bar/browser-tabs/client-hosted-browser-row-strip-placement'
 import { useEditorGroupFileDropOwner } from '../editor/file-drop/use-editor-group-file-drop-owner'
 import { UNFOCUSED_SPLIT_GROUP_OPACITY } from './panel/split-group-dim'
-import { useBotForWorkspace } from '../bots/bot-workspace'
-import { BotPausedBanner } from '../bots/BotPausedBanner'
 import { useWindowBackdropActive } from '@/app-shell/appearance/window-backdrop'
 import { EditorRevealFlash } from './editor-reveal/EditorRevealFlash'
 import { SplitPaneLanding } from './landing/SplitPaneLanding'
@@ -82,8 +80,6 @@ export default function TabGroupPanel({
   const sidebarOpen = useAppStore((state) => state.sidebarOpen)
   const reserveRightTitlebarSpace = reserveClosedExplorerToggleSpace && !rightSidebarOpen
   const model = useTabGroupWorkspaceModel({ groupId, worktreeId })
-  // A bot's page chrome sits in the top-right strip, the one that spacing flag marks, so splits show it once.
-  const bot = useBotForWorkspace(reserveClosedExplorerToggleSpace ? worktreeId : null)
   const { foldLevel, setOwnerStripElement } = useTitlebarChromeOwnerFold(
     tabStrip === 'attached' && isVisible && reserveCollapsedSidebarHeaderSpace && !sidebarOpen
   )
@@ -162,11 +158,7 @@ export default function TabGroupPanel({
       onActivate={commands.activateTerminal}
       onClose={(terminalId) => {
         const item = resolveGroupTabFromVisibleId(model.groupTabs, terminalId)
-        if (
-          item?.contentType === 'terminal' ||
-          item?.contentType === 'agent-session' ||
-          item?.contentType === 'room'
-        ) {
+        if (item?.contentType === 'terminal' || item?.contentType === 'agent-session') {
           commands.closeItem(item.id)
           return
         }
@@ -306,10 +298,9 @@ export default function TabGroupPanel({
               className="@container/tab-strip group/tab-strip-row flex min-w-0 flex-1 items-stretch"
             >
               <div className="min-w-10 flex-1 h-full">{tabBar}</div>
-              {/* Why: overflowing tabs eat all strip whitespace; keep a window-drag handle while the right sidebar header is closed. It goes first in narrow strips: 203 = 40 gap + 163 for the tab floor and every control, so controls never clip behind it.
-                  A pinned bot Home beside other tabs adds a second 40px floor, so that moves up to 243. */}
+              {/* Why: overflowing tabs eat all strip whitespace; keep a window-drag handle while the right sidebar header is closed. It goes first in narrow strips: 203 = 40 gap + 163 for the tab floor and every control, so controls never clip behind it. */}
               {reserveRightTitlebarSpace ? (
-                <div className="workspace-tab-drag-handle w-10 min-w-0 @max-[203px]/tab-strip:hidden group-has-[[data-pinned-home-with-strip]]/tab-strip-row:@max-[243px]/tab-strip:hidden" />
+                <div className="workspace-tab-drag-handle w-10 min-w-0 @max-[203px]/tab-strip:hidden" />
               ) : null}
               <TabGroupStripActions
                 isFocused={isFocused}
@@ -336,7 +327,6 @@ export default function TabGroupPanel({
         </div>
       )}
 
-      {bot?.paused ? <BotPausedBanner bot={bot} /> : null}
       <div
         ref={setBodyRef}
         data-tab-group-body-id={groupId}

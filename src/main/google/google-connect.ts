@@ -3,11 +3,7 @@
 import { googleClientView, type GoogleClientView } from '../../shared/google/google-client-config'
 import { googleClientFile, parseGoogleClientFile } from './google-client-file'
 import {
-  GOOGLE_BOT_ACCOUNTS_RUNTIME_CAPABILITY,
   GOOGLE_CONNECT_RUNTIME_CAPABILITY,
-  GOOGLE_TRIGGERS_RUNTIME_CAPABILITY,
-  GOOGLE_SETUP_NEW_APP_RUNTIME_CAPABILITY,
-  GOOGLE_CONNECTED_ANSWER_RUNTIME_CAPABILITY,
   type GoogleAccountView,
   type GoogleClientKeyState,
   type GoogleSignInPrompt,
@@ -177,7 +173,7 @@ export class GoogleConnect {
     )
   }
 
-  /** The account calls and triggers without `--account` use. */
+  /** The account calls without `--account` use. */
   defaultAccount(): Promise<string | null> {
     return resolveGoogleDefaultAccount()
   }
@@ -189,7 +185,6 @@ export class GoogleConnect {
   /** Re-reads every connected account's services; a grant Google ended shows as Reconnect. */
   async checkAccounts(only?: (email: string) => boolean): Promise<GoogleAccountView[]> {
     const deps = { http: this.deps.http, now: this.deps.now }
-    // `only`: the accounts worth checking (a bot's own); the rest keep their last check.
     const listed = (await listGoogleAccounts()).filter(({ email }) => !only || only(email))
     await Promise.all(
       listed.map(async ({ email }) => {
@@ -322,13 +317,5 @@ export function getGoogleConnect(): GoogleConnect | null {
 }
 
 export function googleRuntimeCapabilities(): string[] {
-  return installed
-    ? [
-        GOOGLE_CONNECT_RUNTIME_CAPABILITY,
-        GOOGLE_TRIGGERS_RUNTIME_CAPABILITY,
-        GOOGLE_CONNECTED_ANSWER_RUNTIME_CAPABILITY,
-        GOOGLE_SETUP_NEW_APP_RUNTIME_CAPABILITY,
-        GOOGLE_BOT_ACCOUNTS_RUNTIME_CAPABILITY
-      ]
-    : []
+  return installed ? [GOOGLE_CONNECT_RUNTIME_CAPABILITY] : []
 }

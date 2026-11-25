@@ -13,12 +13,8 @@ import {
   formatReportFollowUpLine,
   type ReportFollowUpAction
 } from '../../../../../shared/orchestration/mailbox/orchestration-report-follow-up'
-import {
-  formatBotItemReportHint,
-  type BotItemReportFact
-} from '../../../../../shared/bots/bot-item-report-hint'
 
-// The fields of this host's own bot-request record that name a paired sender, in every shape it
+// The fields of this host's own paired-request record that name a paired sender, in every shape it
 // has saved them.
 const RecordedPairedSender = z.object({
   fromBotName: z.string().nullish(),
@@ -27,7 +23,7 @@ const RecordedPairedSender = z.object({
   fromComputer: z.string().nullish()
 })
 
-/** A bot request from a paired computer is named as its record names it, so the header says what
+/** A request from a paired computer is named as its record names it, so the header says what
  *  the request does: a server it was pulled from by this computer's name for it, never the name the
  *  sender gave. */
 function recordedPairedSender(
@@ -80,7 +76,7 @@ export type MessageFormattingAuthority =
 
 export type MessageFormattingOptions = {
   authority?: MessageFormattingAuthority
-  /** Recorded links distinguish peer mail from local messages with similar sender labels; a bot
+  /** Recorded links distinguish peer mail from local messages with similar sender labels; a paired
    *  request's own record names a paired sender. */
   peerMail?: {
     getPeerMailMessage(id: string): { sender_label: string } | undefined
@@ -91,8 +87,6 @@ export type MessageFormattingOptions = {
   cliCommand?: OrchestrationCliCommand
   /** A finished task's report offers its follow-up instead of a reply its worker would never read. */
   followUp?: ReportFollowUpAction
-  /** The open item a finished worker was started for, read when the report is shown. */
-  reportItem?: BotItemReportFact
 }
 
 function resolveAuthority(
@@ -183,9 +177,6 @@ export function formatMessageBannerWithContent(
     lines.push(
       `[Reply: ${options.cliCommand ?? 'orca'} orchestration reply --id ${msg.id}${explicitFrom} --body "..."]`
     )
-  }
-  if (authority === 'current' && options.reportItem) {
-    lines.push(`[${formatBotItemReportHint(options.reportItem, options.cliCommand ?? 'orca')}]`)
   }
   lines.push(SEPARATOR)
 

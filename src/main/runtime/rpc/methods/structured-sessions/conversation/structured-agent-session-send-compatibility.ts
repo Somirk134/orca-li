@@ -20,9 +20,6 @@ export async function sendStructuredAgentSessionForClient(
   params: Parameters<StructuredAgentSessionHost['send']>[1],
   context: RpcContext
 ) {
-  if (params.envelope.sessionId.startsWith('bot-group-')) {
-    throw new Error('Send through the group conversation to preserve its audience and provenance.')
-  }
   const host = requireStructuredSessionHost(context, params.envelope.sessionId)
   // Person provenance lets undelivered text recover as an ordinary queued card.
   const typedBy = typedByOf(context)

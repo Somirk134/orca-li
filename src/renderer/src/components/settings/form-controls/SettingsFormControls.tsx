@@ -42,7 +42,7 @@ export function SettingsRow({
       id={id}
       data-settings-row=""
       className={cn(
-        // A narrow host (a bot's right panel) puts the control under the label.
+        // A narrow panel puts the control under the label.
         'flex flex-wrap gap-x-4 gap-y-2',
         description ? 'py-3' : 'py-2',
         alignTop ? 'items-start' : 'items-center justify-between',

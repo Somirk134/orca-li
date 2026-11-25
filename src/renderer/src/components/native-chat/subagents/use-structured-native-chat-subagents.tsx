@@ -14,7 +14,6 @@ import {
 } from './native-chat-open-subagent'
 import { NativeChatStructuredSubagentStatusBar } from './NativeChatSubagentStatusBar'
 import { nativeChatWorkerApprovalParty } from '../worker-approvals/NativeChatWorkerApprovals'
-import { NativeChatPairedServerAskStack } from '../paired-server-asks/NativeChatPairedServerAskStack'
 
 /** A structured chat's agents strip and open subagent's bar, which share the strip's one Stop. */
 export function useStructuredNativeChatSubagents({
@@ -72,8 +71,6 @@ export function useStructuredNativeChatSubagents({
         isVisible={isVisible}
       />
     ) : null,
-    /** Agents in this paired server's chat asking agents on this computer: answered here. */
-    pairedAsks: <NativeChatPairedServerAskStack target={target} party={party} />,
     statusBar:
       openId === null ? null : (
         <NativeChatStructuredSubagentStatusBar

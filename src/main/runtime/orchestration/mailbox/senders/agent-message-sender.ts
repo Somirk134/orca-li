@@ -28,7 +28,6 @@ import { exposeUtcTimestamp } from '../../db/utc-timestamp'
 export type SenderSnapshot = {
   name: string | null
   agent: AgentType | null
-  bot?: boolean
   host?: string
 }
 
@@ -52,7 +51,6 @@ export function observeSenderSnapshot(
       liveSenderAgent(observation) ??
       worker?.agent ??
       orchestrationSenderAgent(sources, observation),
-    ...(observation.chat?.bot ? { bot: true } : {}),
     ...(worker?.hostLabel ? { host: worker.hostLabel } : {})
   }
 }
@@ -91,7 +89,6 @@ export function agentMessageSender(
     party: address.startsWith('run:') ? { ...party, terminalHandle: null } : party,
     name: agentMessageSenderName(snapshot.name ?? peerLabel),
     ...(snapshot.agent ? { agent: snapshot.agent } : {}),
-    ...(snapshot.bot ? { bot: true } : {}),
     ...(snapshot.host ? { host: snapshot.host } : {})
   }
 }

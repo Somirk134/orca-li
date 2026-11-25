@@ -23,7 +23,6 @@ import {
 import { COOKIE_ENVELOPE_PREFIX, getMiniMaxCookiePath } from '../../minimax/minimax-cookie-store'
 import { miniMaxApiKeyEnvelopeFile } from '../../minimax/minimax-api-key-store'
 import { openCodeGoApiKeyEnvelopeFile } from '../../opencode/accounts/opencode-go-api-key-store'
-import { composioKeyEnvelopeFile } from '../../composio/composio-key-store'
 
 type PlaintextCredentialTarget = {
   path: string
@@ -58,8 +57,7 @@ function listPlaintextCredentialTargets(): PlaintextCredentialTarget[] {
     { path: getMiniMaxCookiePath(), envelopePrefix: COOKIE_ENVELOPE_PREFIX, raw: true },
     { path: getZcodePlanApiKeyPath(), envelopePrefix: API_KEY_ENVELOPE_PREFIX },
     miniMaxApiKeyEnvelopeFile(),
-    openCodeGoApiKeyEnvelopeFile(),
-    composioKeyEnvelopeFile()
+    openCodeGoApiKeyEnvelopeFile()
   ]
 }
 

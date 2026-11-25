@@ -28,12 +28,7 @@ import {
 import type { StructuredAgentLaunchPartResolver } from '../../../runtime/agent-session/launch/structured-agent-launch-composition'
 import { isWindowsProcessStartTimeAvailable } from '../../../windows/windows-process-table'
 import { sessionIdFromFileName } from '../../../ai-vault/parsing/session-scanner-accumulator'
-import {
-  withPiVisualsEnv,
-  piToolLimit,
-  withoutPiCallerEnv,
-  type PiRpcLaunchOptions
-} from './rpc-launch'
+import { withPiVisualsEnv, withoutPiCallerEnv, type PiRpcLaunchOptions } from './rpc-launch'
 import {
   ensurePiBackgroundWorkBridge,
   type PiBackgroundWorkLaunch
@@ -42,12 +37,12 @@ import { piTitlebarExtensionService } from '../../managed-extensions/titlebar-ex
 import type { StructuredAgentSessionLogger } from '../../../native-chat/agent-session-wire/host/structured-agent-session-logger'
 import { linkedSkillsSection } from '../../../native-chat/native-chat-skill-roots'
 import { writeAcpInstructionsFile } from '../../../acp/launch/acp-instructions'
-import { withBotLaunchToolsEnv } from '../../../bots/bot-launch-tools'
+import { withMcpLaunchToolsEnv } from '../../../mcp-servers/mcp-launch-tools'
 import {
-  PI_BOT_TOOLS_EXTENSION_FILE,
-  PI_BOT_TOOLS_EXTENSION_SOURCE,
-  piBotToolsConfig
-} from '../../../bots/bot-tools-pi'
+  PI_MCP_SERVERS_EXTENSION_FILE,
+  PI_MCP_SERVERS_EXTENSION_SOURCE,
+  piMcpServersConfig
+} from '../../../mcp-servers/mcp-server-pi'
 import { writePiExtensionFile } from './pi-extension-file'
 
 export type PiRpcResolvedLaunch = PiRpcLaunchOptions & {
@@ -211,9 +206,8 @@ export function piRpcLaunchPart(
     const instructionsFile = instructions
       ? await writeAcpInstructionsFile(deps.dataDirectory, identity.sessionId, instructions)
       : undefined
-    const tools = piToolLimit(basis.readOnly, launchVersion)
-    const botTools = await basis.toolServers()
-    const botServers = piBotToolsConfig(botTools)
+    const mcpServers = await basis.toolServers()
+    const botServers = piMcpServersConfig(mcpServers)
     // Chat loads extensions from its agent dir, so subagent rows need the current status extension there.
     if (deps.managedExtensionsEnabled?.()) {
       piTitlebarExtensionService.installManagedExtensions(accountHome.path, 'pi')
@@ -243,14 +237,13 @@ export function piRpcLaunchPart(
         ...(backgroundWork ? { backgroundWork } : {}),
         ...(instructionsFile ? { instructionsFile } : {}),
         ...(skillDirs.length > 0 ? { skillDirs } : {}),
-        ...(tools ? { tools } : {}),
         ...(botServers
           ? {
-              botTools: {
+              mcpServers: {
                 extension: await writePiExtensionFile(
                   deps.dataDirectory,
-                  PI_BOT_TOOLS_EXTENSION_FILE,
-                  PI_BOT_TOOLS_EXTENSION_SOURCE
+                  PI_MCP_SERVERS_EXTENSION_FILE,
+                  PI_MCP_SERVERS_EXTENSION_SOURCE
                 ),
                 servers: botServers
               }
@@ -261,7 +254,7 @@ export function piRpcLaunchPart(
           ? { shrinksImages: true as const }
           : {})
       },
-      ...withPiVisualsEnv(withBotLaunchToolsEnv(withoutPiCallerEnv(env), botTools), visuals)
+      ...withPiVisualsEnv(withMcpLaunchToolsEnv(withoutPiCallerEnv(env), mcpServers), visuals)
     }
   }
 }

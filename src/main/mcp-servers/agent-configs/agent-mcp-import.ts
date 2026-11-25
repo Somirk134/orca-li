@@ -4,7 +4,10 @@
 import { homedir } from 'node:os'
 import { basename } from 'node:path'
 import { runKeyedSerializedOperation } from '../../../shared/concurrency/keyed-serialized-operations'
-import { botToolDetail, type BotToolServer } from '../../../shared/bot-tools'
+import {
+  mcpServerDetail,
+  type McpServerDefinition
+} from '../../../shared/mcp-servers/mcp-server-definition'
 import type {
   DiscoveredMcpServer,
   McpServerWorkspaces
@@ -38,7 +41,7 @@ export type ImportedMcpServerScope = {
 }
 
 export type AddImportedMcpServer<T> = (
-  server: BotToolServer,
+  server: McpServerDefinition,
   scope: ImportedMcpServerScope
 ) => Promise<T>
 
@@ -58,7 +61,7 @@ export type AgentMcpImportHost = {
   /** Orca's data folder, which holds the managed Claude account profiles. */
   userDataPath: string
   workspaceFor: WorkspaceForPath
-  /** Claude projects Orca made itself (bots' sign-in folders), never the user's. */
+  /** Claude projects Orca made itself (workspaces' sign-in folders), never the user's. */
   isOrcaProject: (projectPath: string) => boolean
 }
 
@@ -74,7 +77,7 @@ export function localAgentMcpImportHost(
   }
 }
 
-// Bots' sign-in folders under Orca's data hold Orca's own mirrors of bot tools.
+// workspaces' sign-in folders under Orca's data hold Orca's own mirrors of MCP servers.
 function isOrcaDataProject(projectPath: string): boolean {
   return [getProfileUserDataPath(), getOrcaUserDataPath()].some((root) =>
     isPathInsideOrEqual(root, projectPath)
@@ -112,7 +115,7 @@ function importRow(found: DiscoveredAgentMcpServer, workspaceFor: WorkspaceForPa
     row: {
       key: found.key,
       name: found.server.name,
-      detail: botToolDetail(found.server),
+      detail: mcpServerDetail(found.server),
       transport: 'url' in found.server ? 'http' : 'command',
       agents,
       files: [...new Set(found.sources.map((source) => source.path))],

@@ -85,8 +85,6 @@ function read(
       }
     case 'naming-prompt':
     case 'automation-run':
-    case 'bot-memory-sources':
-    case 'automation-result-notes':
     case 'operation-window':
     case 'turn-attribution':
     case 'prompt-item':

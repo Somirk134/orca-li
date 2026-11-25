@@ -10,11 +10,10 @@ import { mergeHeldOrder } from './held-order'
 import { reuseArrayIfEqual } from '../../workspace-card/activity/worktree-agent-row-selectors'
 
 /** The lists that hold their order; each holds only while engaged with itself. */
-export type OrderHoldList = 'projects' | 'bots'
+type OrderHoldList = 'projects'
 
 const LIST_SELECTORS: [OrderHoldList, string][] = [
-  ['projects', '[data-worktree-sidebar-container]'],
-  ['bots', '[data-bot-sidebar-list]']
+  ['projects', '[data-worktree-sidebar-container]']
 ]
 
 let pointerList: OrderHoldList | null = null
@@ -89,17 +88,11 @@ function subscribe(listener: () => void): () => void {
 const noSubscription = (): (() => void) => () => {}
 const notEngaged = (): boolean => false
 const ENGAGED_BY_LIST: Record<OrderHoldList, () => boolean> = {
-  projects: () => isEngaged('projects'),
-  bots: () => isEngaged('bots')
-}
-
-// The legacy projects list settles on its own; the bots list has only this hold, in every build.
-function holdsInThisBuild(list: OrderHoldList): boolean {
-  return list === 'bots' || ORCA_SIDEBAR_INPUTS_IS_MAIN
+  projects: () => isEngaged('projects')
 }
 
 function useListEngaged(list: OrderHoldList): boolean {
-  const enabled = holdsInThisBuild(list)
+  const enabled = ORCA_SIDEBAR_INPUTS_IS_MAIN
   return useSyncExternalStore(
     enabled ? subscribe : noSubscription,
     enabled ? ENGAGED_BY_LIST[list] : notEngaged,
@@ -123,7 +116,7 @@ export function useOrderHeldWhileEngaged(
       ? { ids: mergeHeldOrder(shown.ids, ids), sortBy }
       : { ids: reuseArrayIfEqual(shown.ids, ids), sortBy }
   const changed = next.ids !== shown.ids || next.sortBy !== shown.sortBy
-  const enabled = holdsInThisBuild(list)
+  const enabled = ORCA_SIDEBAR_INPUTS_IS_MAIN
   if (enabled && changed) {
     setShown(next)
   }

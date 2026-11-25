@@ -36,8 +36,7 @@
         "**/src/shared/**",
         "**/src/preload/**",
         "**/src/cli/**",
-        "**/src/wsl-guest/**",
-        "**/cloud/**"
+        "**/src/wsl-guest/**"
       ],
       "rules": {
         "react-doctor/effect-needs-cleanup": "off",

@@ -8,7 +8,6 @@ import {
   groupAiVaultSessions,
   type AiVaultSessionFilterState
 } from '../../../../../../shared/ai-vault/session-display/ai-vault-session-filters'
-// Keep renderer imports stable while mobile reuses the shared core; Metro cannot import renderer code.
 
 /** What the list renders: a null label is a group of rows with no header of its own. */
 export type AiVaultSessionListGroup = {
@@ -16,15 +15,6 @@ export type AiVaultSessionListGroup = {
   label: string | null
   sessions: AiVaultSession[]
 }
-
-/** Rows that list as one, as a group room's members: placed before filters run, folded after. */
-export type AiVaultRoomRows = {
-  place: (rows: readonly AiVaultSession[]) => readonly AiVaultSession[]
-  fold: (rows: readonly AiVaultSession[]) => readonly AiVaultSession[]
-}
-
-const keepRows = (rows: readonly AiVaultSession[]): readonly AiVaultSession[] => rows
-const KEEP_ROWS: AiVaultRoomRows = { place: keepRows, fold: keepRows }
 
 /** Browse groups title-filtered sessions; search lists hits as given, or title matches until hits arrive. */
 export type AiVaultPanelListMode = 'browse' | 'search-hits' | 'search-titles'
@@ -42,16 +32,14 @@ export function useAiVaultPanelSessions(
     activeProjectKey,
     sessionProjectById,
     projectLabelByKey,
-    hideEmptySessions,
-    roomRows = KEEP_ROWS
-  }: AiVaultSessionFilterState & { roomRows?: AiVaultRoomRows }
+    hideEmptySessions
+  }: AiVaultSessionFilterState
 ) {
-  const filteredSessions = useMemo(() => {
-    const placed = roomRows.place(sessions)
-    return roomRows.fold(
+  const filteredSessions = useMemo(
+    () =>
       mode === 'search-hits'
-        ? placed
-        : filterAiVaultSessions(placed, {
+        ? sessions
+        : filterAiVaultSessions(sessions, {
             query,
             agents,
             scope,
@@ -61,22 +49,21 @@ export function useAiVaultPanelSessions(
             sessionProjectById,
             projectLabelByKey,
             hideEmptySessions
-          })
-    )
-  }, [
-    mode,
-    sessions,
-    query,
-    agents,
-    scope,
-    sort,
-    activeWorktreePaths,
-    activeProjectKey,
-    sessionProjectById,
-    projectLabelByKey,
-    hideEmptySessions,
-    roomRows
-  ])
+          }),
+    [
+      mode,
+      sessions,
+      query,
+      agents,
+      scope,
+      sort,
+      activeWorktreePaths,
+      activeProjectKey,
+      sessionProjectById,
+      projectLabelByKey,
+      hideEmptySessions
+    ]
+  )
   const groups = useMemo<AiVaultSessionListGroup[]>(
     () =>
       mode !== 'browse'

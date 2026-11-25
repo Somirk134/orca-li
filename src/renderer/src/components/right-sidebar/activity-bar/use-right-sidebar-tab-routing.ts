@@ -4,10 +4,9 @@ import type { ActiveRightSidebarTab } from '../../../../../shared/ui-chrome/ui-c
 import { normalizeRightSidebarRoute } from '@/store/slices/right-sidebar/right-sidebar-route'
 import { resolveRightSidebarEffectiveTab } from './right-sidebar-effective-tab'
 import type { ActivityBarItem } from './activity-bar-buttons'
-import { openBotConnectorPage } from '@/components/bots/bot-connector-page'
 
 // The last route request the panel saw, kept across unmounts: Settings unmounts it, and a request
-// made there (open a bot's Connectors) is still new when the panel mounts again.
+// made there is still new when the panel mounts again.
 let seenRouteRequestId: number | null = null
 
 export type RightSidebarTabRouting = {
@@ -17,11 +16,9 @@ export type RightSidebarTabRouting = {
 
 export function useRightSidebarTabRouting({
   visibleItems,
-  activeFolderWorkspaceKey,
-  isBotPage
+  activeFolderWorkspaceKey
 }: {
   visibleItems: ActivityBarItem[]
-  isBotPage: boolean
   activeFolderWorkspaceKey: string | null
 }): RightSidebarTabRouting {
   const rightSidebarTab = useAppStore((s) => s.rightSidebarTab)
@@ -46,8 +43,7 @@ export function useRightSidebarTabRouting({
     normalizedActiveTab,
     visibleItems,
     activeFolderWorkspaceKey,
-    rememberedFolderTab: requestedFolderTab ?? rememberedFolderTab,
-    leadWithFirstTab: isBotPage
+    rememberedFolderTab: requestedFolderTab ?? rememberedFolderTab
   })
 
   // Watch the displayed panel, including fallbacks for hidden stored tabs.
@@ -74,10 +70,6 @@ export function useRightSidebarTabRouting({
     if (tab === 'explorer') {
       showRightSidebarFiles()
       return
-    }
-    // Connectors again, while it shows a connector's page: back to the list.
-    if (tab === 'bot-connectors' && effectiveTab === 'bot-connectors') {
-      openBotConnectorPage(null)
     }
     // A mouse switch leaves focus where it is (#46611); keyboard activation moves into Agents search.
     setRightSidebarTab(tab, { focusVaultSearch: fromKeyboard })

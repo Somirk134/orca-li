@@ -1,8 +1,6 @@
 // Fixtures' stand-in for the local host's status feed, listing sessions stopped on their usage limit.
-import { botHostTarget } from '@/lib/bot-hosts'
 import { getStructuredAgentSessionStatusFeed } from '@/runtime/native-chat/status/structured-agent-session-status-feed'
 import type { AgentSessionStatusSummary } from '../../../shared/agent-session/agent-session-wire'
-import { LOCAL_EXECUTION_HOST_ID } from '../../../shared/execution-host/execution-host'
 
 export type FixtureUsageLimitStop = {
   sessionId: string
@@ -14,7 +12,7 @@ export type FixtureUsageLimitStop = {
 }
 
 export function stubUsageLimitFeed(stops: readonly FixtureUsageLimitStop[]): void {
-  const feed = getStructuredAgentSessionStatusFeed(botHostTarget(LOCAL_EXECUTION_HOST_ID))
+  const feed = getStructuredAgentSessionStatusFeed({ kind: 'local' })
   const snapshot = new Map(
     stops.map((stop): [string, AgentSessionStatusSummary] => [
       stop.sessionId,

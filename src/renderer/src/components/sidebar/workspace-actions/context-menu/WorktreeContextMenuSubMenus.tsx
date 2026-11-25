@@ -85,7 +85,6 @@ export function WorktreeLineageSubMenu({ model }: { model: WorktreeContextMenuMo
         ) : null}
         {hasParentLink ? (
           <WorktreeRemoveParentMenuItem
-            worktree={model.worktree}
             onSelect={model.handleRemoveParentLink}
             disabled={isDeleting}
           />

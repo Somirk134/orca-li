@@ -5,7 +5,6 @@ import { NativeChatTextAttachments } from '../../media/text/NativeChatTextAttach
 import { Goal } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
-import { AUTOMATION_RESULT_NOTE_COPY } from '../../../../../../shared/bots/bot-automation-result-note'
 import type { RuntimeFileOperationArgs } from '@/runtime/files/runtime-file-client-types'
 import type { NativeChatMessage } from '../../../../../../shared/native-chat/native-chat-types'
 import { useTranslate } from '@/i18n/use-translate'
@@ -17,16 +16,9 @@ import { NativeChatUserMessageFold } from './NativeChatUserMessageFold'
 import { NativeChatCodeBlock } from '../../markdown/code/NativeChatCodeBlock'
 import { NativeChatCopyButton } from '../actions/NativeChatCopyButton'
 import { NativeChatMessageTimestamp } from './NativeChatMessageTimestamp'
-import { useFoldedIntoBotRequest } from '../../bot-request-folded-mail'
+import { useFoldedIntoClientAsk } from '../../client-ask-folded-mail'
 import { NativeChatAgentMessageCard } from './NativeChatAgentMessageCard'
-import { NativeChatConnectorAskerTag } from '../../NativeChatConnectorAskerTag'
 import { NativeChatTypedByTag } from '../../NativeChatTypedByTag'
-import {
-  NativeChatSlackMirrorPostLine,
-  NativeChatSlackMirrorTag,
-  useNativeChatSlackMirrorPost
-} from '../../slack-mirror/NativeChatSlackMirrorPost'
-import { NativeChatConnectorNoAccessNote } from '../../NativeChatConnectorNoAccessNote'
 import { NativeChatDetailsDisclosure } from '../diagnostics/NativeChatProviderDetails'
 import { NativeChatImageAttachments } from '../../media/images/NativeChatImageAttachments'
 import type { deriveNativeChatRowContent } from '../../../../../../shared/native-chat/transcript/row-content/native-chat-row-content'
@@ -98,11 +90,8 @@ export function NativeChatUserMessageRow({
   // Agent-authored input belongs to the turn but uses a left-aligned sender row instead of the person’s bubble.
   const from = message.from
   const sending = deliveryNotice?.sending === true
-  const slackPost = useNativeChatSlackMirrorPost(message.id)
-  // A bot request's answer shows on its card, not as a mailbox pointer.
-  const folded = useFoldedIntoBotRequest(from)
-  // A Slack message draws its markup; copy keeps `markdown`, its readable form.
-  const drawn = message.drawnMarkdown
+  // Client replies are shown on their request card.
+  const folded = useFoldedIntoClientAsk(from)
   if (folded) {
     return <div ref={rowRef} hidden />
   }
@@ -112,20 +101,10 @@ export function NativeChatUserMessageRow({
       // Read by the context menu: only rows showing the hover copy or rewind offer them there.
       data-native-chat-message-id={markdown ? message.id : undefined}
       data-native-chat-rewind-item={rewind && !sending ? message.id : undefined}
-      data-native-chat-slack-posted={slackPost?.state === 'posted' ? message.id : undefined}
       className={cn('group relative flex flex-col gap-0.5', from ? 'items-start' : 'items-end')}
     >
-      {!from && message.asker ? <NativeChatConnectorAskerTag asker={message.asker} /> : null}
-      {!from && !message.asker && (message.typedByOther || slackPost?.state === 'posted') ? (
-        <div className="flex min-w-0 max-w-full justify-end gap-1.5">
-          {message.typedByOther ? <NativeChatTypedByTag typist={message.typedByOther} /> : null}
-          {slackPost?.state === 'posted' ? (
-            <NativeChatSlackMirrorTag nameless={message.typedByOther !== undefined} />
-          ) : null}
-        </div>
-      ) : null}
-      {message.asker?.noAccess ? (
-        <NativeChatConnectorNoAccessNote messageId={message.id} asker={message.asker} />
+      {!from && message.typedByOther ? (
+        <NativeChatTypedByTag typist={message.typedByOther} />
       ) : null}
       {from ? (
         <NativeChatAgentMessageCard
@@ -152,7 +131,7 @@ export function NativeChatUserMessageRow({
                 className="-mx-3.5 px-3.5"
               >
                 <NativeChatTextAttachments
-                  content={drawn ?? markdown}
+                  content={markdown}
                   structured={structuredAttachments}
                   runtimeContext={runtimeContext}
                   renderText={(text) => (
@@ -160,7 +139,6 @@ export function NativeChatUserMessageRow({
                       rowKey={message.id}
                       content={text}
                       variant="document"
-                      slackMentions={drawn !== undefined}
                       className="text-sm"
                       renderCodeBlock={NativeChatCodeBlock}
                     />
@@ -183,20 +161,6 @@ export function NativeChatUserMessageRow({
           <span>{t('components.native-chat.goal.sentAsGoal', 'Sent as goal')}</span>
         </div>
       ) : null}
-      {message.automationResultsCarried ? (
-        <p className="text-2xs text-chat-foreground-faint">
-          {message.automationResultsCarried === 1
-            ? t(
-                'components.native-chat.automationResult.sentWithOne',
-                AUTOMATION_RESULT_NOTE_COPY.sentWithOne
-              )
-            : t(
-                'components.native-chat.automationResult.sentWithMany',
-                AUTOMATION_RESULT_NOTE_COPY.sentWithMany,
-                { count: message.automationResultsCarried }
-              )}
-        </p>
-      ) : null}
       {!from ? (
         <UserMessageMeta
           markdown={markdown}
@@ -205,7 +169,6 @@ export function NativeChatUserMessageRow({
           {...(rewind ? { rewind: { itemId: message.id, surface: rewind } } : {})}
         />
       ) : null}
-      {from ? null : <NativeChatSlackMirrorPostLine itemId={message.id} post={slackPost} />}
       {deliveryNotice?.text !== undefined && deliveryNotice.signIn ? (
         <NativeChatTranscriptSignInNotice
           agentName={deliveryNotice.signIn.agentName}

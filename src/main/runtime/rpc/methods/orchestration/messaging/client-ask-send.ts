@@ -26,7 +26,6 @@ import {
 } from '../../../../../../shared/rpc-contract/orchestration/orchestration-peer-mail-params'
 import { recordReceiptBeforeNudge } from './mutation-replay-nudge'
 import type { SendParams } from './send-params'
-import type { SendRecipientWarning } from './recipient-routing'
 import { peerMailLocalCaller } from './peer-mail-local-caller'
 import { clientAskCard } from './client-ask-card'
 
@@ -54,7 +53,7 @@ export function sendClientAsk(args: {
   if (!to || /^(run|dispatch|task):/.test(to) || to.startsWith('@')) {
     throw new OrchestrationError(
       'invalid_argument',
-      `--on-client sends to one agent on that computer: --to bot:<name>${to ? `, not ${to}` : ''}. Nothing was sent.`,
+      `--on-client sends to one agent on that computer: --to orca_session_id:…${to ? `, not ${to}` : ''}. Nothing was sent.`,
       NOTHING_SENT
     )
   }
@@ -66,10 +65,10 @@ export function sendClientAsk(args: {
       NOTHING_SENT
     )
   }
-  if (params.payload !== undefined || params.chat !== undefined || params.item !== undefined) {
+  if (params.payload !== undefined) {
     throw new OrchestrationError(
       'invalid_argument',
-      '--on-client carries a subject and body; --chat, --item and payload fields name work on this Orca only. Nothing was sent.',
+      '--on-client carries a subject and body; payload fields name work on this Orca only. Nothing was sent.',
       NOTHING_SENT
     )
   }
@@ -139,19 +138,9 @@ export function sendClientAsk(args: {
     throw error
   }
   card.write({ messageId: id })
-  // That computer can't take uploads from here, so files never travel this way.
-  const warnings: SendRecipientWarning[] = params.files?.length
-    ? [
-        {
-          code: 'files_not_sent',
-          recipient: to,
-          message: `${client.name} can't receive files from this Orca, so the message went without them.`
-        }
-      ]
-    : []
   return recordReceiptBeforeNudge(
     args.recordMutationReceipt,
-    { message: { id, to }, client: client.name, ...(warnings.length > 0 ? { warnings } : {}) },
+    { message: { id, to }, client: client.name },
     () => notifyPeerMailQueued(db.db),
     { kind: 'messages', targets: [] }
   )

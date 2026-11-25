@@ -6,7 +6,7 @@ import { readdir, readFile, realpath, rm, stat, writeFile } from 'node:fs/promis
 import { connect } from 'node:net'
 import { basename, dirname, join, resolve } from 'node:path'
 import { compareAppVersions } from '../../shared/app-lifecycle/identity/app-version'
-import { SHARED_TOOL_PROCESS_BOT_FIELD } from '../../shared/agent-session/lifecycle/launch/agent-session-caller-env'
+import { SHARED_TOOL_PROCESS_AUTHORITY_FIELD } from '../../shared/agent-session/lifecycle/launch/agent-session-caller-env'
 import { inSessionFileTurn } from './hermes-session-file-queue'
 import {
   getPluginInitSource,
@@ -115,14 +115,14 @@ function isAlive(pid: number): boolean {
   }
 }
 
-/** Also drops the marks of processes that ended and old closed-bot marks, so they don't pile up. */
+/** Also drops the marks of processes that ended and old closed-session authority marks, so they don't pile up. */
 async function runsCurrentPlugin(home: string, gatewayPid: number): Promise<boolean> {
   const dir = join(home, HERMES_SESSION_ENV_DIR)
   const names = await readdir(dir).catch((): string[] => [])
   let current = false
   for (const name of names) {
     if (!name.startsWith(HERMES_PLUGIN_LOADED_PREFIX)) {
-      await dropOldClosedBotMark(join(dir, name))
+      await dropOldClosedAuthorityMark(join(dir, name))
       continue
     }
     const pid = Number(name.slice(HERMES_PLUGIN_LOADED_PREFIX.length))
@@ -136,16 +136,16 @@ async function runsCurrentPlugin(home: string, gatewayPid: number): Promise<bool
   return current
 }
 
-const CLOSED_BOT_MARK_DAYS = 7
+const CLOSED_AUTHORITY_MARK_DAYS = 7
 
-/** A closed bot chat's token-free mark refuses a shell that outlived it; after a week none is left. */
-async function dropOldClosedBotMark(file: string): Promise<void> {
+/** A closed chat's token-free mark refuses shells that outlive it and expires after a week. */
+async function dropOldClosedAuthorityMark(file: string): Promise<void> {
   if (!file.endsWith('.json')) {
     return
   }
   const old = async () => {
     const info = await stat(file).catch(() => null)
-    return info !== null && Date.now() - info.mtimeMs >= CLOSED_BOT_MARK_DAYS * 86_400_000
+    return info !== null && Date.now() - info.mtimeMs >= CLOSED_AUTHORITY_MARK_DAYS * 86_400_000
   }
   if (!(await old())) {
     return
@@ -153,7 +153,7 @@ async function dropOldClosedBotMark(file: string): Promise<void> {
   // Checked again in the file's turn: a reopened chat may be publishing over it.
   await inSessionFileTurn(file, async () => {
     const text = await readFile(file, 'utf-8').catch(() => null)
-    if (text === JSON.stringify({ [SHARED_TOOL_PROCESS_BOT_FIELD]: '1' }) && (await old())) {
+    if (text === JSON.stringify({ [SHARED_TOOL_PROCESS_AUTHORITY_FIELD]: '1' }) && (await old())) {
       await rm(file, { force: true }).catch(() => undefined)
     }
   })

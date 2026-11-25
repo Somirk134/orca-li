@@ -13,9 +13,6 @@ import {
   toRuntimeExecutionHostId,
   type ExecutionHostId
 } from '../../../../../shared/execution-host/execution-host'
-import { readBotGroups } from '../../bot-group-catalog-snapshot'
-import { openBotGroupRoom } from '../../bot-group-catalog'
-import { botGroupRoomOfRow } from '../../bot-group-room-history'
 import type { AiVaultSession } from '../../../../../shared/ai-vault/contracts/ai-vault-types'
 import type {
   StructuredSessionOpenSource,
@@ -79,12 +76,6 @@ export async function activateAiVaultStructuredSession(
 ): Promise<boolean> {
   if (!session.structuredSession) {
     return false
-  }
-  // A group member's session reopens the room it talks in, not the member's own chat.
-  const room = botGroupRoomOfRow(readBotGroups(), session)
-  if (room) {
-    await openBotGroupRoom(room.group, room.roomId, room.label)
-    return true
   }
   await openDesktopStructuredSession(
     { kind: 'history', structuredSession: session.structuredSession, agent: session.agent },

@@ -9,12 +9,12 @@ export function hasRuntimeAutomationUpdateValue<K extends keyof RuntimeAutomatio
   return Object.hasOwn(updates, key) && updates[key] !== undefined
 }
 
-/** The fields an update sets, as they are; the target and the bot's rules are worked out apart. */
+/** The fields an update sets, as they are; the target is resolved separately. */
 export function copyRuntimeAutomationPatchValues(
   updates: RuntimeAutomationUpdateInput,
   patch: AutomationUpdateInput
 ): void {
-  const keys = [...RUNTIME_AUTOMATION_PATCH_KEYS, 'bot', 'on', 'once', 'timezoneExplicit'] as const
+  const keys = [...RUNTIME_AUTOMATION_PATCH_KEYS, 'timezoneExplicit'] as const
   for (const key of keys) {
     if (hasRuntimeAutomationUpdateValue(updates, key)) {
       Object.assign(patch, { [key]: updates[key] })

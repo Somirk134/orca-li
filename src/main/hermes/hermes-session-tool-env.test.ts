@@ -64,7 +64,7 @@ describe('publishHermesSessionToolEnv', () => {
     // The gateway kept an older plugin, and nothing answers a reload.
     await markGateway('older-plugin')
     await expect(publish('bot', () => true, {})).rejects.toMatchObject({
-      reason: 'botToolsGatewayOutdated'
+      reason: 'mcpServersGatewayOutdated'
     })
     // `hermes plugins disable` unloads it while its files and current mark stay.
     await markGateway(HERMES_PLUGIN_GENERATION)
@@ -73,7 +73,7 @@ describe('publishHermesSessionToolEnv', () => {
       'plugins:\n  enabled: [orca-status]\n  disabled: [orca-status]\n'
     )
     await expect(publish('bot', () => true, {})).rejects.toMatchObject({
-      reason: 'botToolsNeedStatusHooks'
+      reason: 'mcpServersNeedStatusHooks'
     })
     // A chat that is not a bot's starts either way, with no identity for its tools.
     await expect(publish('chat', () => true)).resolves.toBeTypeOf('function')

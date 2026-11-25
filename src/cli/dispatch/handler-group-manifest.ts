@@ -1,6 +1,6 @@
 import type { CommandHandler } from './dispatch'
 import { AUTH_HANDLER_GROUP } from '../accounts/auth-handler-group'
-import { BOT_HANDLER_GROUPS } from '../bots/bot-handler-groups'
+import { GOOGLE_HANDLER_GROUPS } from '../google/google-handler-groups'
 import { BROWSER_HANDLER_GROUPS } from '../browser/browser-handler-groups'
 import { JIRA_HANDLER_GROUP } from '../jira/jira-handler-group'
 import { LINEAR_HANDLER_GROUP } from '../linear/linear-handler-group'
@@ -60,12 +60,10 @@ export const HANDLER_GROUPS: readonly HandlerGroup[] = [
       'automations list',
       'automations show',
       'automations create',
-      'automations watch-pr',
       'automations edit',
       'automations remove',
       'automations run',
-      'automations runs',
-      'automations trigger-options'
+      'automations runs'
     ],
     load: async () => (await import('../automations/automations.js')).AUTOMATION_HANDLERS
   },
@@ -208,7 +206,7 @@ export const HANDLER_GROUPS: readonly HandlerGroup[] = [
     keys: ['chat rename'],
     load: async () => (await import('../agents/chat.js')).CHAT_HANDLERS
   },
-  ...BOT_HANDLER_GROUPS,
+  ...GOOGLE_HANDLER_GROUPS,
   {
     name: 'profile-state',
     keys: ['profile state exports', 'profile state rollback'],

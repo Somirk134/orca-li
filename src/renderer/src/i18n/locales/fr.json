@@ -819,9 +819,6 @@
         "unknownPlatform": "Plateforme inconnue « {{platform}} » ignorée.",
         "conflictingOverrides": "Des raccourcis personnalisés en conflit ont été ignorés : {{actions}}.",
         "readFailed": "Impossible de lire le fichier de raccourcis clavier : {{reason}}"
-      },
-      "groups": {
-        "bots": "Bots"
       }
     },
     "network": {
@@ -880,25 +877,6 @@
     "groupHooks": {
       "invalidSetup": "Le fichier est présent, mais Orca n'a pas trouvé de script de setup valide.",
       "supportedKeys": "Définissez uniquement les clés prises en charge : `scripts` et `setup`."
-    },
-    "bots": {
-      "tidyUp": {
-        "everyNightLine": "Chaque nuit après 3 h, ou dès que cet ordinateur est réveillé",
-        "everyWeekLine": "Une fois par semaine après 3 h, ou dès que cet ordinateur est réveillé",
-        "everyDescriptionAwake": "Si cet ordinateur est en veille à ce moment-là, le rangement a lieu dès qu’il est réveillé. Uniquement après les nuits avec de nouvelles discussions. Chaque rangement utilise ton forfait {{agent}}, comme une courte discussion."
-      },
-      "lookAround": {
-        "title": "Tour d’horizon"
-      },
-      "skills": {
-        "claudeOnly": "Claude uniquement",
-        "notClaude": "Pas pour Claude",
-        "own": "Skills propres à {{bot}}",
-        "ownNone": "Aucune skill propre pour l’instant.",
-        "ownShort": "Skills propres",
-        "showMore": "Afficher {{count}} de plus",
-        "notLoaded": "Aucun agent ne la charge"
-      }
     },
     "automaticUpdates": {
       "title": "Mises à jour automatiques",
@@ -17872,8 +17850,6 @@
         "agentCommandFailed": "La Commande de {{agent}} dans Paramètres → Agents n’a pas lancé {{agent}} : {{detail}}. Modifiez-la ou réinitialisez-la.",
         "runtimeNotInstalled": "{{agent}} n'est pas installé sur l'ordinateur qui exécute ce chat. Installez-le depuis le chat dans une version récente d'Orca.",
         "fullAccessAsRoot": "{{agent}} n'utilisera pas l'Accès complet tant qu'il s'exécute en tant que root. Choisissez une autre autorisation pour {{agent}} dans Paramètres → Agents pour l'ordinateur qui exécute ce chat, puis démarrez un nouveau chat.",
-        "botToolsNeedStatusHooks": "Les bots {{agent}} ont besoin des Hooks de statut des agents : c'est grâce à eux que les outils d'un bot agissent en tant que ce bot. Activez-les pour {{agent}} dans Paramètres → Agents, puis démarrez une nouvelle discussion.",
-        "botToolsGatewayOutdated": "La passerelle de {{agent}} exécute encore une ancienne version du plugin Orca, donc les outils de ce bot ne peuvent pas agir en tant que ce bot. Exécutez `hermes gateway stop`, puis démarrez une nouvelle discussion.",
         "launchPreparationFailed": "Orca n'a pas pu préparer le démarrage de {{agent}} sur l'ordinateur qui exécute ce chat.",
         "conversationOpenElsewhere": "Codex maintient encore cette conversation ouverte. Réessayez dans un instant ou fermez les autres terminaux Codex.",
         "conversationOpenInTerminal": "{{agent}} exécute déjà cette conversation dans un autre terminal. Quittez {{agent}} là-bas ou fermez ce terminal pour continuer ici.",
@@ -17958,7 +17934,9 @@
         "runCommandWhenDone": "Lancez /{{command}} quand il aura terminé.",
         "commandAfterAnswer": "Répondez à la question ou à la demande d'approbation de l'agent, puis lancez /{{command}}.",
         "modelUnavailableUpdate": "{{agent}} n’a pas pu utiliser {{detail}}. Mettez {{agent}} à jour vers {{minimumVersion}} ou une version ultérieure pour le conserver après un redémarrage, ou choisissez un autre modèle et renvoyez.",
-        "modelNotSelected": "Aucun modèle n’est sélectionné pour {{agent}}. Vérifiez votre sélection de modèle et votre connexion à {{agent}}, puis renvoyez."
+        "modelNotSelected": "Aucun modèle n’est sélectionné pour {{agent}}. Vérifiez votre sélection de modèle et votre connexion à {{agent}}, puis renvoyez.",
+        "mcpServersNeedStatusHooks": "{{agent}} a besoin des hooks de statut de l’agent pour autoriser l’accès aux serveurs MCP. Activez-les pour {{agent}} dans Paramètres → Agents, puis démarrez un nouveau chat.",
+        "mcpServersGatewayOutdated": "La passerelle de {{agent}} utilise encore une ancienne version du plugin fournisseur Orca et ne peut pas autoriser l’accès aux serveurs MCP. Exécutez `hermes gateway stop`, puis démarrez un nouveau chat."
       },
       "writeNotice": {
         "notDoneReadHistory": "L'historique de ce chat n'a pas pu être chargé.",
@@ -18166,8 +18144,7 @@
         "sessionAttachmentsStarting": "Le chat de {{agent}} est encore en cours d’ouverture. Attendez qu’il soit ouvert, puis joignez à nouveau les fichiers.",
         "moreControls": "Plus de commandes de conversation",
         "exitPlanMode": "Quitter le mode plan",
-        "permissionAppliesNextMessage": "{{saved}} s’applique à votre prochain message ; réglage utilisé actuellement : {{active}}",
-        "bots": "Bots"
+        "permissionAppliesNextMessage": "{{saved}} s’applique à votre prochain message ; réglage utilisé actuellement : {{active}}"
       },
       "tool": {
         "result": "Résultat",
@@ -18795,14 +18772,6 @@
         "stopUnconfirmed": "Codex n’a pas pu confirmer l’arrêt. Vérifiez le chat avant de continuer.",
         "noGoal": "Codex n’a aucun objectif à modifier dans ce chat. Définissez-en un avec /goal suivi de l’objectif."
       },
-      "automationResult": {
-        "openRun": "Ouvrir l’exécution",
-        "notRead": "{{name}} ne l’a pas encore lu. Il sera envoyé avec votre prochain message.",
-        "read": "{{name}} l’a lu avec votre message suivant.",
-        "sentWithOne": "Envoyé avec 1 résultat d’automatisation",
-        "sentWithMany": "Envoyé avec {{count}} résultats d’automatisation",
-        "cleared": "Arrivé avant que le chat ne soit effacé. Il ne sera pas transmis à {{name}}."
-      },
       "slashCommandDescriptions": {
         "clearConversation": "Effacer la conversation",
         "clearHistory": "Effacer l'historique de la conversation",
@@ -18985,27 +18954,6 @@
         "sourceTooltip": "Branche de {{name}}",
         "unknownSourceTooltip": "Branche d’une autre conversation"
       },
-      "importPlan": {
-        "comes": "À importer",
-        "changed": "À importer avec des modifications",
-        "already": "Déjà présent",
-        "stays": "Reste dans {{app}}",
-        "fromAgain": "Depuis {{app}}, à nouveau",
-        "from": "Depuis {{app}}",
-        "selected": "{{chosen}} sur {{total}} sélectionnés · les clés et identifiants de connexion ne sont jamais copiés",
-        "importOne": "Importer (1)",
-        "importMany": "Importer ({{count}})",
-        "askedOne": "Import de 1 élément demandé",
-        "askedMany": "Import de {{count}} éléments demandé"
-      },
-      "importDone": {
-        "heading": "Import terminé",
-        "title": "{{name}} a été importé depuis {{app}}",
-        "open": "Ouvrir",
-        "stayed": "Toujours dans {{app}} : {{things}}. Rien n’a été modifié dans {{app}}.",
-        "unchanged": "Rien n’a été modifié dans {{app}}.",
-        "paused": "Les automatisations sont en pause pour que rien ne s’exécute deux fois. Activez-les une fois l’ancien bot désactivé dans {{app}}."
-      },
       "cardKindHidden": {
         "description": "Vous pouvez modifier cela à tout moment dans",
         "settingsLink": "Paramètres > Interface de chat > Activité des tours",
@@ -19034,13 +18982,6 @@
         "questionNotSentDetail": "Votre question est toujours dans ce chat. Renvoyez /btw pour réessayer.",
         "questionUnconfirmed": "{{agent}} n’a pas pu confirmer que le chat annexe a reçu votre question",
         "questionUnconfirmedDetail": "Vérifiez le chat annexe avant de reposer la question. Votre question est toujours dans ce chat."
-      },
-      "memoryUpdated": {
-        "added": "Ajouté",
-        "removed": "Supprimé",
-        "noteChanged": "Note modifiée",
-        "indexChanged": "MEMORY.md modifié",
-        "openMemory": "Ouvrir la mémoire"
       },
       "automationRun": {
         "waitOver": "Attente terminée",
@@ -19241,11 +19182,8 @@
       "automationSaved": {
         "resultsInRuns": "résultats dans chaque exécution",
         "paused": "en pause",
-        "webhookHint": "Faites pointer votre service vers cette URL",
-        "gettingUrl": "Récupération de l’URL…",
         "editDraft": "Modifiez « {{name}} » pour que ",
         "resultsInEachRun": "Dans chaque exécution",
-        "resultsChat": "Chat",
         "noRuns": "Aucune exécution pour l’instant",
         "recentRuns": "Exécutions récentes",
         "when": "Quand",
@@ -19255,8 +19193,7 @@
         "loading": "Chargement",
         "deleted": "Cette automatisation a été supprimée",
         "loadFailed": "Impossible de lire cette automatisation",
-        "openFullPage": "Ouvrir la page",
-        "onAgent": "avec {{name}}"
+        "openFullPage": "Ouvrir la page"
       },
       "mcp": {
         "status": {
@@ -20281,7 +20218,6 @@
       "description": "Retrouvez n’importe quelle conversation passée par son contenu, puis reprenez là où l’agent s’est arrêté.",
       "cta": "Activer la recherche de sessions"
     },
-    "eyebrowNew": "Nouveau",
     "eyebrowTip": "Conseil",
     "orcaCli": {
       "title": "Laissez les agents piloter Orca avec Orca CLI",
@@ -20312,92 +20248,6 @@
       "switchedNoteTitle": "Les nouveaux agents s’ouvriront dans l’interface de chat",
       "switchedNoteBody": "Vous préférez le terminal ? Revenez en arrière à tout moment : recherchez <term>interface de chat</term> dans les paramètres.",
       "openSettings": "Ouvrir les paramètres"
-    },
-    "botsTeammate": {
-      "title": "Votre coéquipier IA",
-      "itemsTitle": "Son travail, dans une seule liste",
-      "groupTitle": "Les bots travaillent ensemble",
-      "pageAnnounce": "Page {{number}} sur {{count}} : {{title}}",
-      "groupName": "Équipe de lancement",
-      "releaseBot": "Bot de livraison",
-      "reviewBot": "Bot de revue",
-      "groupAsk": "Livrez la nouvelle page de réglages.",
-      "groupBuilding": "Je la développe.",
-      "groupReview": "Le bouton Enregistrer chevauche le pied de page sur les petits écrans.",
-      "docsBot": "Bot de documentation",
-      "groupDocs": "J’ai mis à jour la documentation des réglages.",
-      "groupAnswer": "Chevauchement corrigé. Tout est prêt :",
-      "groupPr": "#1302 Nouvelle page de réglages",
-      "groupComposer": "Écrivez à {{group}}, @ pour mentionner un bot",
-      "items": "Éléments",
-      "inProgress": "En cours",
-      "needsYou": "A besoin de vous",
-      "itemMeta": "Élément {{number}} · {{bot}} · maintenant",
-      "activity": "Activité",
-      "activityAdded": "<b>{{bot}}</b> a ajouté cet élément",
-      "activityWorker": "Worker démarré : <b>{{name}}</b>",
-      "activityMoved": "<b>{{who}}</b> a déplacé ceci vers <b>{{status}}</b>",
-      "answering": "En réponse à :",
-      "addComment": "Ajouter un commentaire…",
-      "now": "maintenant",
-      "itemCsv": "Corriger l’export CSV",
-      "itemDocs": "Mettre à jour la documentation",
-      "idle": "Inactif",
-      "inProgressCount": "{{count}} en cours",
-      "needsYouCount": "{{count}} a besoin de vous",
-      "itemsAsk": "Corrigez l’export CSV et le bug de connexion dans Safari, puis mettez à jour la documentation.",
-      "itemsReply": "Je m’en occupe. Je suis chaque demande dans un élément.",
-      "askAnything": "Demandez n’importe quoi",
-      "closed": "Fermé",
-      "description": "Demandez-lui dans un fil. Il réalise le travail, le fait relire et vous rapporte une pull request.",
-      "alwaysOnLead": "Toujours actif.",
-      "alwaysOn": "Se met au travail pendant votre absence.",
-      "teamLead": "Fait partie de l’équipe.",
-      "askIn": "Tout le monde peut lui faire une demande dans",
-      "askInPlaces": "Slack, GitHub ou Linear",
-      "learnsLead": "Apprend au fur et à mesure.",
-      "learns": "Retient ce que vous lui apprenez.",
-      "agents": "Travaille avec les agents que vous utilisez",
-      "itemsDescription": "Demandez plusieurs choses à la fois. Il suit chaque demande dans un élément jusqu’à ce qu’elle soit terminée.",
-      "itemsListLead": "Une seule liste de son travail.",
-      "itemsList": "Chaque tâche que vous lui confiez.",
-      "itemsMovesLead": "Fait avancer le travail de lui-même.",
-      "itemsMoves": "En cours, puis fermé.",
-      "itemsAsksLead": "Vous pose ses questions dans l’élément.",
-      "itemsAsks": "Répondez-y et il poursuit son travail.",
-      "groupDescription": "Réunissez quelques bots dans un chat de groupe et donnez-leur un seul objectif. Ils se répartissent le travail et reviennent avec une seule réponse.",
-      "groupChatLead": "Réunissez les bots dans un même chat.",
-      "groupChat": "Mentionnez-en un ou tous.",
-      "groupHandLead": "Ils se transmettent les tâches.",
-      "groupHand": "Chacun prend sa part en charge.",
-      "groupOneLead": "Vous recevez une seule réponse.",
-      "groupOne": "Avec la pull request.",
-      "previousPage": "Page précédente",
-      "pageNumber": "Page {{number}}",
-      "nextPage": "Page suivante",
-      "taskDesktop": "Mise en page des réglages sur ordinateur",
-      "taskMobile": "Écran des réglages sur mobile",
-      "taskScreenshots": "Tests par capture d’écran",
-      "taskTypes": "Erreurs de typage",
-      "slackThread": "Fil",
-      "slackAsk": "la page de réglages ne fonctionne pas sur mobile. Pouvez-vous vous en charger ?",
-      "slackTyping": "{{name}} écrit",
-      "slackReply": "Je m’en occupe. Je lance 4 agents en parallèle.",
-      "agentDone": "Terminé",
-      "agentRunning": "En cours",
-      "agentsFinished": "4 agents ont terminé",
-      "slackReview": "J’ai relu le diff. J’ai corrigé deux problèmes d’espacement sur les petits écrans.",
-      "slackMemory": "Noté pour la prochaine fois : vérifier la page de réglages au point de rupture des petits écrans.",
-      "savedToMemory": "Enregistré en mémoire",
-      "slackReady": "Prêt pour la revue.",
-      "slackPrTitle": "#1284 Adapter la page de réglages à toutes les tailles d’écran",
-      "slackPrBody": "Mises en page pour ordinateur et mobile, avec des tests par capture d’écran mis à jour.",
-      "slackPrFiles": "6 fichiers",
-      "checksPassed": "Vérifications réussies",
-      "question": "Déconnecter tout le monde une fois ou conserver les sessions actuelles ?",
-      "answer": "Conservez les sessions actuelles.",
-      "itemSafari": "Corriger le bug de connexion dans Safari",
-      "cta": "Créer un bot"
     }
   },
   "quickOpen": {
@@ -20466,11 +20316,7 @@
       "label": "Afficher l’élément actuel",
       "noWorkspace": "Rien n’est ouvert",
       "fullPageView": "Cette page n’a pas de ligne dans la barre latérale",
-      "archived": "Les espaces de travail archivés ne sont pas listés dans la barre latérale",
-      "botsOff": "Les bots sont désactivés, ce bot n’est donc pas listé",
-      "botHidden": "Ce bot est en pause et masqué par les options des bots",
-      "renameBotPage": "La page d’un bot ou d’un groupe n’est pas un worktree. Pour le renommer, utilisez Renommer dans le menu de sa ligne.",
-      "renameUnlisted": "Cet espace de travail n’est pas listé dans la barre latérale pour le moment, il ne peut donc pas y être renommé."
+      "archived": "Les espaces de travail archivés ne sont pas listés dans la barre latérale"
     },
     "wslMoved": {
       "movedToHost": "Déplacé vers l'hôte {{distro}}",
@@ -22304,9 +22150,7 @@
       "128cce6e6d": "Définir le titre…",
       "e9da9f872a": "Envoyer les notes de revue à l'agent",
       "1524825c2c": "Afficher/masquer le tableau des espaces de travail",
-      "d286d1ab85": "Effacer le titre du volet",
-      "botItemPrevious": "Élément précédent",
-      "botItemNext": "Élément suivant"
+      "d286d1ab85": "Effacer le titre du volet"
     },
     "group": {
       "global": "Global",
@@ -22319,8 +22163,7 @@
       "agents": "Agents",
       "45347db2a3": "Navigation entre onglets",
       "aab2837fa5": "Commandes rapides",
-      "3492a954c8": "Volets du terminal",
-      "bots": "Bots"
+      "3492a954c8": "Volets du terminal"
     },
     "searchKeyword": {
       "worktreePaletteFormerTitle": "Changer de worktree"
@@ -22501,7 +22344,6 @@
     }
   },
   "nativeChat": {
-    "linkedMessageMissing": "Impossible de trouver ce message.",
     "math": {
       "scrollDisplayEquation": "Faire défiler l'équation affichée"
     },
@@ -22954,9 +22796,6 @@
       "listSkipped": "Configuration ignorée",
       "listSkippedTitle": "La dernière exécution a ignoré la configuration, car les commandes de configuration orca.yaml de sa branche ont changé. Vérifiez-les depuis le menu des actions."
     },
-    "botTarget": {
-      "hostNeedsUpdate": "Mettez à jour le serveur Orca sur {host} pour que ses bots puissent utiliser des automatisations."
-    },
     "hostUnreachable": "Impossible de joindre {{host}}. Réessayez une fois la connexion rétablie."
   },
   "codeHost": {
@@ -23289,588 +23128,6 @@
     "createBranchFailed": "Orca n’a pas pu créer la branche. Vérifiez ce dépôt dans un terminal, puis réessayez.",
     "openDiff": "Ouvrir le diff"
   },
-  "bots": {
-    "deepLink": {
-      "missing": "Cette conversation n'est pas ouverte sur cet ordinateur."
-    },
-    "activity": {
-      "title": "Activité"
-    },
-    "connectors": {
-      "tab": "Connecteurs",
-      "needYou_many": "{{count}} à traiter",
-      "needYou_one": "{{count}} à traiter",
-      "needYou_other": "{{count}} à traiter"
-    },
-    "files": {
-      "tab": "Fichiers"
-    },
-    "upcoming": {
-      "tidyNightAfter": "Chaque nuit après {{from}}, ou dès que cet ordinateur est réveillé",
-      "tidyWeekAfter": "Une fois par semaine après {{from}}, ou dès que cet ordinateur est réveillé",
-      "lookFirst": "Après votre premier chat · puis {{every}}",
-      "tidyUp": "Ranger la mémoire",
-      "lastNeededSignIn": "Sa dernière exécution s’est arrêtée en attendant une connexion",
-      "stopped": "Arrêté",
-      "lookAroundSettings": "Paramètres du tour d’horizon",
-      "dueNow": "À exécuter maintenant",
-      "runsEvery": "S’exécute {{every}}",
-      "tidySettings": "Paramètres du rangement de la mémoire",
-      "needsSignIn": "Connexion requise",
-      "every4hWindow": "de {{from}} à {{to}}, toutes les 4 heures",
-      "every2hWindow": "de {{from}} à {{to}}, toutes les 2 heures",
-      "twiceDailyAt": "deux fois par jour, {{first}} et {{second}}",
-      "morningsAt": "chaque matin à {{time}}",
-      "weekdays": "en semaine, {{schedule}}"
-    },
-    "palette": {
-      "placeholder": "Rechercher bots, chats, terminaux, espaces de travail, tâches, paramètres et actions...",
-      "description": "Rechercher bots, chats, terminaux, espaces de travail, tâches, paramètres et actions",
-      "scopedPlaceholder": "Rechercher des bots...",
-      "scopedLabel": "Rechercher des bots",
-      "scopeHint": "Tapez @ pour n’afficher que les bots",
-      "chip": "Bots",
-      "chipLabel": "Bots, tout afficher",
-      "searchEverything": "Tout rechercher pour « {{text}} »",
-      "noMatch": "Aucun bot ne correspond à « {{text}} »",
-      "noBotsYet": "Aucun bot pour l’instant",
-      "filtersPaused": "Les filtres s’appliquent aux espaces de travail, pas aux bots",
-      "showEverything": "Tout afficher",
-      "footerBots": "Bots",
-      "matchesPurpose": "Correspond à son rôle.",
-      "scopedStatus_one": "Bots uniquement. {{count}} résultat trouvé.",
-      "scopedStatus_other": "Bots uniquement. {{count}} résultats trouvés.",
-      "scopedStatus_many": "Bots uniquement. {{count}} résultats trouvés.",
-      "sidebarSearchLabel": "Rechercher parmi les bots, les espaces de travail et les onglets du navigateur",
-      "section": "Bots"
-    },
-    "templates": {
-      "browse": "Parcourir les modèles",
-      "filterCategory": "Filtrer par catégorie",
-      "allCategories": "Tous",
-      "category": {
-        "support": "Support et triage",
-        "personal": "Assistant personnel"
-      }
-    },
-    "new": {
-      "fromTemplate": "Modèle",
-      "hostNeedsServer": "Nécessite un serveur Orca",
-      "hostNeedsServerHint": "Configurez un serveur Orca sur {{host}} dans Paramètres → Serveurs Orca distants pour exécuter des bots.",
-      "pictureColor": "Couleur d’arrière-plan",
-      "pictureColorCustom": "Couleur personnalisée",
-      "colorSky": "Azur",
-      "colorWhite": "Blanc",
-      "colorLavender": "Lavande",
-      "colorPink": "Rose",
-      "colorPeach": "Pêche",
-      "colorButter": "Beurre",
-      "colorSage": "Sauge",
-      "colorMint": "Menthe",
-      "colorSlate": "Ardoise",
-      "colorGraphite": "Graphite",
-      "colorInk": "Encre",
-      "noChatAgents": "Aucun agent de chat disponible sur cet ordinateur.",
-      "change": "Modifier",
-      "computer": "Ordinateur",
-      "computerHint": "Où le bot s’exécute.",
-      "computerAccountHint": "Où le bot s’exécute, connecté à Orca en tant que {{account}}.",
-      "useChatDefaults": "Utiliser les réglages par défaut du chat",
-      "agent": "Agent",
-      "folder": "Dossier : {{path}}",
-      "name": "Nom",
-      "validation": {
-        "addName": "Ajoutez un nom",
-        "botsUnavailable": "Bots indisponibles",
-        "computerOffline": "Hors ligne",
-        "findingAgents": "Recherche d’agents…",
-        "identityTooLong": "Trop long",
-        "noAgents": "Aucun agent",
-        "noAgentsAvailable": "Aucun agent disponible",
-        "pictureLoading": "Chargement de l’image…",
-        "updateOrca": "Mettre Orca à jour"
-      }
-    },
-    "googleSetup": {
-      "otherAccount": "Changer de compte",
-      "pickHostKey": "Choisissez le fichier de clé à importer :",
-      "pickKeyHere": "Choisir un fichier sur cet ordinateur"
-    },
-    "apps": {
-      "paste": {
-        "remoteSignIn": "Connexion à distance"
-      },
-      "composio": {
-        "withComposio": "Avec Composio"
-      },
-      "mcp": {
-        "addTitle": "Ajouter {{app}}",
-        "advanced": "Avancé",
-        "hostInvalid": "Saisissez un nom d’hôte, comme {{example}}.",
-        "datadog": {
-          "siteLabel": "Site Datadog"
-        },
-        "gitlab": {
-          "hostLabel": "Adresse GitLab (facultative)",
-          "hostHint": "Pour les instances autogérées ou Dedicated. Laissez vide pour GitLab.com."
-        },
-        "place": {
-          "usEast": "Est des États-Unis",
-          "usWest": "Ouest des États-Unis",
-          "usCentral": "Centre des États-Unis",
-          "europe": "Europe",
-          "japan": "Japon",
-          "australia": "Australie",
-          "unitedKingdom": "Royaume-Uni"
-        },
-        "elsewhereTitle": "{{app}} est déjà sur {{bot}}",
-        "elsewhereLine": "Elle est ajoutée à {{place}}. Retirez-la dans Gérer pour en ajouter une autre.",
-        "elsewhereOther": "Retirez-la dans Gérer pour en ajouter une autre."
-      },
-      "line": {
-        "vercel": "Vérifiez les déploiements et lisez leurs journaux",
-        "sentry": "Examinez les erreurs et les événements qui les causent",
-        "datadog": "Recherchez dans les journaux, les métriques et les moniteurs",
-        "posthog": "Interrogez les analyses produit et les feature flags",
-        "cloudflare": "Gérez les Workers, le DNS et le reste d’un compte",
-        "supabase": "Interrogez les bases de données et gérez les projets",
-        "neon": "Exécutez du SQL et gérez les branches Postgres",
-        "netlify": "Déployez des sites et vérifiez leurs builds",
-        "gitlab": "Lisez et mettez à jour les issues et les merge requests",
-        "context7": "Documentation et exemples à jour pour les bibliothèques de code",
-        "atlassian": "Tickets Jira et pages Confluence",
-        "notion": "Recherchez, lisez et modifiez des pages",
-        "stripe": "Consultez les paiements, les clients et les abonnements",
-        "github": "Mentions et événements sur les issues et les PR",
-        "slack": "Messages et mentions",
-        "linear": "Issues assignées et mentions",
-        "google": "Gmail, Agenda et Drive, en votre nom"
-      },
-      "composioLine": {
-        "outlook": "E-mails, calendrier et contacts",
-        "microsoft_teams": "Discussions, canaux et réunions",
-        "notion": "Pages, bases de données et commentaires",
-        "jira": "Tickets, projets et sprints",
-        "hubspot": "Contacts, entreprises, transactions et tickets",
-        "salesforce": "Comptes, prospects et opportunités",
-        "asana": "Tâches, projets et commentaires",
-        "airtable": "Bases, tables et enregistrements",
-        "zendesk": "Tickets, utilisateurs et articles du centre d’aide",
-        "figma": "Fichiers, commentaires et composants",
-        "stripe": "Paiements, clients et factures",
-        "dropbox": "Fichiers et dossiers",
-        "one_drive": "Fichiers et dossiers",
-        "confluence": "Pages, espaces et commentaires",
-        "clickup": "Tâches, listes et documents",
-        "monday": "Tableaux, éléments et mises à jour",
-        "intercom": "Conversations, contacts et articles",
-        "zoom": "Réunions, enregistrements et transcriptions",
-        "calendly": "Événements, invités et liens de réservation",
-        "trello": "Tableaux, listes et cartes",
-        "sentry": "Problèmes, événements et versions",
-        "box": "Fichiers et dossiers",
-        "miro": "Tableaux, notes adhésives et cadres",
-        "reddit": "Publications, commentaires et subreddits"
-      },
-      "webhooks": {
-        "line": "Événements de n’importe quel outil ou script"
-      }
-    },
-    "row": {
-      "runsOn": "S’exécute sur {{host}}",
-      "disconnected": "Déconnecté",
-      "idle": "Inactif",
-      "paused": "En pause",
-      "reading": "Lit votre message",
-      "replying": "Répond",
-      "replyingIn": "Répond dans {{place}}",
-      "replyingOn": "Répond sur {{place}}",
-      "waitingCount": "Événements en attente : {{count}}",
-      "waitingFor": "Attend {{label}}",
-      "waitingForUntil": "Attend {{label}} · jusqu’à {{time}}"
-    },
-    "items": {
-      "view": {
-        "placeOf": "{{index}} sur {{total}}",
-        "navigation": "Élément {{index}} sur {{total}}",
-        "loadingNext": "Chargement de l’élément suivant",
-        "shown": "Élément {{index}} sur {{total}} : {{title}}",
-        "firstItem": "Premier élément",
-        "lastItem": "Dernier élément",
-        "previous": "Élément précédent",
-        "next": "Élément suivant",
-        "linkCount": "{{count}} liens",
-        "reply": "Répondre",
-        "replyAbove": "Répondre, plus haut",
-        "replyBelow": "Répondre, plus bas"
-      },
-      "activity": {
-        "linked": "a lié {{links}}",
-        "you": "Vous"
-      },
-      "chat": {
-        "moreItems": "+{{count}} de plus"
-      },
-      "comment": {
-        "add": "Ajouter un commentaire…",
-        "label": "Commentaire",
-        "submit": "Commenter"
-      },
-      "group": {
-        "new": "Nouveautés : {{count}}"
-      },
-      "row": {
-        "more": "Plus"
-      },
-      "stale": {
-        "cancelAll": "Tout annuler"
-      },
-      "tab": "Home",
-      "loading": "Chargement des éléments…",
-      "snooze": {
-        "rowUntil": "jusqu’à {{when}}",
-        "menu": "Mettre en attente",
-        "pickTitle": "Mettre en attente jusqu’à",
-        "time": "Heure",
-        "back": "Retour",
-        "week": "Dans une semaine",
-        "pickCustom": "Heure personnalisée"
-      },
-      "ask": {
-        "notSentYet": "pas encore envoyée",
-        "replaced": "L’agent a posé une nouvelle question. Lisez-la, puis répondez.",
-        "replacedByNewer": "Remplacée par une question plus récente",
-        "skipped": "Ignorées"
-      },
-      "readMoreClosedFailed": "Impossible de lire plus d’éléments fermés"
-    },
-    "hover": {
-      "asksQuestion": "Attend votre réponse",
-      "wantsApproval": "Demande votre approbation",
-      "signIn": "Connexion requise",
-      "access": "A demandé un accès",
-      "review": "Examiner",
-      "openHome": "Ouvrir Home de {{name}}",
-      "needsYouHeading_one": "{{count}} point à traiter",
-      "needsYouHeading_many": "{{count}} points à traiter",
-      "needsYouHeading_other": "{{count}} points à traiter",
-      "moreAsks_one": "+{{count}} demande supplémentaire",
-      "moreAsks_many": "+{{count}} demandes supplémentaires",
-      "moreAsks_other": "+{{count}} demandes supplémentaires",
-      "itemsNeedYou_one": "{{count}} élément signalé pour vous",
-      "itemsNeedYou_many": "{{count}} éléments signalés pour vous",
-      "itemsNeedYou_other": "{{count}} éléments signalés pour vous"
-    },
-    "chats": {
-      "home": "Home Chat",
-      "untitled": "Nouveau chat",
-      "searchRetry": "Réessayer",
-      "loading": "Chargement des chats…",
-      "readFailed": "Impossible de lire les chats de ce bot."
-    },
-    "needs": {
-      "chat": "Votre chat avec {{name}}",
-      "worker": "Worker : {{name}}"
-    },
-    "panel": {
-      "needYou_many": "{{count}} à traiter",
-      "needYou_one": "{{count}} à traiter",
-      "needYou_other": "{{count}} à traiter",
-      "working": "{{count}} en cours",
-      "working_many": "{{count}} en cours",
-      "working_one": "{{count}} en cours",
-      "working_other": "{{count}} en cours",
-      "runsOn": "S’exécute sur {{host}}",
-      "disconnected": "Déconnecté"
-    },
-    "usageLimit": {
-      "continuesAt": "Reprend à {{time}}",
-      "continuesShort": "Reprend {{time}}",
-      "continuesTip": "Reprend automatiquement à {{time}}",
-      "hitLimit": "Limite atteinte · réinitialisation à {{time}}",
-      "hitShort": "Limite atteinte",
-      "hitTip": "{{agent}} a atteint sa limite d’utilisation · réinitialisation à {{time}}"
-    },
-    "section": {
-      "scrollLeft": "Défiler vers la gauche · {{amount}} masqués",
-      "scrollRight": "Défiler vers la droite · {{amount}} masqués",
-      "title": "Bots",
-      "startFromScratch": "Partir de zéro"
-    },
-    "errors": {
-      "unsavedDrafts": "Son dossier contient des modifications non enregistrées dans l’éditeur. Enregistrez-les ou fermez les fichiers concernés, puis réessayez de le supprimer."
-    },
-    "automations": {
-      "paused": "En pause",
-      "newDraft": "Configurer une automatisation qui ",
-      "failed": "Échec",
-      "running": "En cours",
-      "next": "Suivant",
-      "runNow": "Exécuter maintenant",
-      "openOnPage": "Ouvrir sur la page Automatisations",
-      "pauseShort": "Pause",
-      "resumeShort": "Reprendre",
-      "deleting": "Suppression…",
-      "deleteFailed": "Impossible de supprimer {{name}}",
-      "deleteDescription": "Supprimer <name/> et son historique d’exécution."
-    },
-    "access": {
-      "thisComputer": "cet ordinateur",
-      "reject": "Refuser",
-      "confirmWarning": "Cet accès permet d’agir en votre nom sur {{computer}}.",
-      "confirmComputer": "Exécuter des commandes et modifier des fichiers",
-      "confirmNoApprovals": "Agit sans demander d’abord",
-      "confirmMaySkipApprovals": "Peut agir sans demander d’abord",
-      "confirmApproveOne": "{{person}} peut approuver ses demandes",
-      "confirmApproveMany": "Ces personnes peuvent approuver ses demandes",
-      "confirmGoogle": "Utiliser votre compte Google",
-      "confirmGitHub": "Commenter et pousser sur GitHub en votre nom",
-      "confirmLinear": "Mettre à jour des issues Linear en votre nom",
-      "controlNone": "Toute personne que vous ajoutez peut utiliser {{name}} pour travailler sur {{computer}} en votre nom : exécuter des commandes, ouvrir et modifier des fichiers, et utiliser vos comptes connectés.",
-      "controlOne": "{{person}} peut utiliser {{name}} pour travailler sur {{computer}} en votre nom : exécuter des commandes, ouvrir et modifier des fichiers, et utiliser vos comptes connectés.",
-      "controlMany": "Ces personnes peuvent utiliser {{name}} pour travailler sur {{computer}} en votre nom : exécuter des commandes, ouvrir et modifier des fichiers, et utiliser vos comptes connectés.",
-      "controlBrief": "Ces personnes peuvent agir en votre nom ici.",
-      "controlBriefIfAdded": "Toute personne que vous ajoutez peut agir en votre nom ici.",
-      "controlBriefOnHost": "Ces personnes peuvent agir en votre nom sur {{computer}}.",
-      "controlBriefIfAddedOnHost": "Toute personne que vous ajoutez peut agir en votre nom sur {{computer}}.",
-      "reachSlack": "Publier dans Slack en tant que {{name}}",
-      "here": "ici",
-      "thisServer": "ce serveur",
-      "there": "là-bas",
-      "executionComputer": "l’ordinateur sur lequel cet agent s’exécute"
-    },
-    "webhooks": {
-      "delete": {
-        "withAutomation": {
-          "title": "Supprimer « {{automation}} » et son webhook ?",
-          "note": "Rien d’autre ne lance cette automatisation. Elle est donc supprimée avec son historique d’exécution. L’URL du webhook cesse de fonctionner et les appels encore en attente sont annulés.",
-          "confirm": "Supprimer les deux"
-        }
-      }
-    },
-    "upNext": {
-      "lookNow": "Faire un tour d’horizon maintenant",
-      "newCount": "Nouveautés : {{count}}",
-      "lookingShort": "Tour d’horizon en cours"
-    },
-    "groups": {
-      "newGroup": "Nouveau groupe",
-      "handoffsPaused": "En pause après {{count}} transferts. Répondez pour continuer.",
-      "pairedComputersOnly": "Les groupes ne peuvent ajouter que des bots provenant d’ordinateurs associés.",
-      "needsLocalBot": "Ce groupe a besoin d’au moins un bot sur cet ordinateur.",
-      "thisComputer": "Cet ordinateur",
-      "remoteNeedsChat": "Ouvrez une fois un chat avec {{name}}, puis ajoutez-le au groupe.",
-      "remoteReplied": "A répondu sur {{computer}}",
-      "remoteNotice": "N’a pas répondu sur {{computer}}",
-      "remoteNotSent": "Non envoyé à {{computer}}",
-      "remoteUnknown": "Statut de réception inconnu",
-      "remoteStopped": "Arrêté ici",
-      "remoteSending": "Demande en cours sur {{computer}}…",
-      "remoteAsked": "Demande envoyée sur {{computer}}",
-      "remoteMayAnswer": "Peut encore répondre sur {{computer}}.",
-      "remoteShortened": "Réponse abrégée. La réponse complète est sur {{computer}}.",
-      "deliveryUnconfirmed": "Livraison non confirmée",
-      "starting": "Démarrage…",
-      "notStarted": "Non démarré"
-    },
-    "import": {
-      "nudgeOne": "Nous avons trouvé un bot dans {{app}}.",
-      "nudgeMany": "Nous avons trouvé {{count}} bots dans {{app}}.",
-      "nudgeDismiss": "Ne plus afficher",
-      "menu": "Importer depuis une autre app…"
-    },
-    "share": {
-      "linkStatusUnavailable": "Impossible de vérifier le lien de partage",
-      "linkNoLongerAvailable": "Ce lien de partage n’est plus disponible.",
-      "previewChanged": "L’aperçu a changé. Vérifiez-le avant de publier.",
-      "signInToPublish": "Se connecter pour publier",
-      "cancelSignIn": "Annuler la connexion",
-      "notShared": "Non partagé",
-      "stopSharing": "Arrêter de partager",
-      "loadingLinks": "Chargement des liens partagés…",
-      "receive": {
-        "fromLinkMenu": "Depuis un lien…"
-      },
-      "duplicateSkill": "Même nom, dans {{folder}} · non partagée"
-    },
-    "host": {
-      "botWorkspaceUnavailable": "L’espace de travail de cet agent n’est pas disponible ici pour le moment, la page ne peut donc pas s’y ouvrir.",
-      "signIn": {
-        "updateFirst": "Mettez à jour Orca sur {{host}}, puis connectez-le depuis ici.",
-        "unconfigured": "Orca sur {{host}} a été compilé sans connexion à Orca Cloud. Installez-y la version publiée d’Orca pour le connecter.",
-        "unread": "Impossible de lire la connexion Orca de {{host}}.",
-        "readAgain": "Réessayer"
-      }
-    },
-    "cloudSignIn": {
-      "signIn": "Se connecter",
-      "webhooksHostChat": "Les webhooks nécessitent que {{host}} soit connecté à Orca Cloud. Je le créerai une fois que ce sera le cas.",
-      "eventsHostChat": "Les événements {{source}} nécessitent que {{host}} soit connecté à Orca Cloud. J’enregistrerai cette règle une fois que ce sera le cas.",
-      "webhooksNotReaching": "Orca Cloud ne parvient pas à joindre {{name}}, ce qui empêche pour l’instant la création de webhooks."
-    },
-    "settingsView": {
-      "backToItems": "Retour à Home",
-      "sharing": "Partage",
-      "itemsStale": {
-        "shortTitle": "Inactifs après"
-      },
-      "memoryFiles_one": "{{count}} fichier",
-      "memoryFiles_other": "{{count}} fichiers",
-      "memoryFiles_many": "{{count}} fichiers",
-      "lookAroundShort": {
-        "every4h": "4 h",
-        "every2h": "2 h",
-        "twiceDaily": "Deux fois par jour",
-        "mornings": "Le matin"
-      },
-      "tidyUpShort": {
-        "night": "Chaque nuit",
-        "week": "Hebdomadaire"
-      },
-      "youAndOthers_one": "Vous et {{count}} autre personne",
-      "youAndOthers_other": "Vous et {{count}} autres personnes",
-      "youAndOthers_many": "Vous et {{count}} autres personnes",
-      "shareAction": "Partager",
-      "sharingOn": "Activé"
-    },
-    "failures": {
-      "lookUnfinished": "Le dernier tour d’horizon ne s’est pas terminé.",
-      "lookTimedOut": "Le dernier tour d’horizon a été arrêté après {{minutes}} min.",
-      "lookInterrupted": "Orca s’est arrêté pendant le dernier tour d’horizon.",
-      "lookCouldNotStart": "Le dernier tour d’horizon n’a pas pu démarrer.",
-      "lookAsleep": "Le dernier tour d’horizon a été manqué car cet ordinateur était en veille.",
-      "tidyUpUnfinished": "Le dernier rangement ne s’est pas terminé.",
-      "tidyUpTimedOut": "Le dernier rangement a été arrêté après {{minutes}} min.",
-      "tidyUpCouldNotStart": "Le dernier rangement n’a pas pu démarrer.",
-      "tidyUpAsleep": "Le dernier rangement a été manqué car cet ordinateur était en veille.",
-      "tidyUpUnreadChats": "Le dernier rangement n’a pas pu lire ses discussions, il n’a donc pas eu lieu.",
-      "tidyUpNoDraft": "Le dernier rangement n’a pas répondu avec un nouveau MEMORY.md.",
-      "tidyUpNoOps": "La réponse du dernier rangement n’était pas une liste de modifications lisible par Orca.",
-      "tidyUpAllSkipped": "Orca a ignoré toutes les modifications demandées par le dernier rangement, rien n’a donc changé. ({{detail}})",
-      "tidyUpNotListLines": "Le dernier rangement n’a pas eu lieu : MEMORY.md contient plus de quelques lignes qui ne sont pas des lignes de liste, et le rangement ne lit que les lignes de liste.",
-      "tidyUpMovedOnly": "Le dernier rangement a déplacé des lignes d’état vers memory/journal/, mais Orca n’a pas pu utiliser le reste de sa réponse. ({{detail}})",
-      "tidyUpBadTopic": "Le dernier rangement a nommé un fichier de sujet qu’Orca ne peut pas écrire, rien n’a donc changé.",
-      "tidyUpTooLong": "Le MEMORY.md du dernier rangement dépassait {{max}} lignes et n’était pas plus court, rien n’a donc changé.",
-      "tidyUpTooManyRemoved": "Le dernier rangement a retiré trop de lignes à la fois, rien n’a donc changé.",
-      "tidyUpTooManyAdded": "Le dernier rangement a ajouté trop de nouvelles lignes à la fois, rien n’a donc changé.",
-      "tidyUpNotCopied": "Le dernier rangement a classé une ligne absente de MEMORY.md ; les nouveaux faits vont dans MEMORY.md, rien n’a donc changé.",
-      "tidyUpTooManyFiled": "Le dernier rangement a classé plus de {{max}} lignes à la fois, rien n’a donc changé.",
-      "tidyUpChanged": "MEMORY.md a changé pendant le dernier rangement, rien n’a donc changé.",
-      "tidyUpNotApplied": "Les modifications du dernier rangement n’ont pas pu être enregistrées, rien n’a donc changé.",
-      "toolGone": "Ce bot n’a plus cet outil.",
-      "toolDetailsInvalid": "Les informations de l’outil ne sont pas valides. Vérifiez le nom, l’URL ou l’exécutable et les valeurs.",
-      "toolDestinationChanged": "La destination des identifiants a changé. Saisissez à nouveau les valeurs enregistrées ou supprimez leurs lignes.",
-      "toolSavedValueGone": "Cette valeur enregistrée n’est plus disponible. Saisissez-la à nouveau ou supprimez sa ligne.",
-      "toolValueMissing": "Saisissez une valeur pour chaque ligne, ou supprimez la ligne.",
-      "toolCredentialsUnreadable": "Les identifiants d’outils enregistrés du bot sont illisibles. Saisissez à nouveau les valeurs de l’outil.",
-      "toolSignInManaged": "Orca se connecte à cet outil. Connectez-le ou déconnectez-le plutôt.",
-      "toolCredentialsRaced": "Les identifiants d’outils du bot ont changé dans un autre Orca. Réessayez.",
-      "toolSourceManaged": "Orca gère cet outil. Modifiez-le là où vous l’avez configuré.",
-      "toolValuesUnmoved": "Un outil contient encore ses valeurs enregistrées. Rouvrez les outils du bot pour les déplacer.",
-      "toolCodexCheckFailed": "Codex n’a pas pu vérifier ni connecter les outils. Vérifiez sa configuration et réessayez.",
-      "toolCodexNoThread": "Codex n’a démarré aucun fil pour y vérifier les outils.",
-      "toolSignInFolderFailed": "Impossible de préparer le dossier de connexion : {{detail}}",
-      "toolClaudePrepareFailed": "Impossible de préparer {{name}} dans Claude Code. Vérifiez la configuration de l’outil.",
-      "toolNameTaken": "Ce bot a déjà un outil nommé {{name}}.",
-      "toolNameTakenByAgent": "Votre {{agent}} a déjà un outil nommé {{name}}, que ce bot reçoit aussi. Choisissez un autre nom avec --name.",
-      "toolNameTakenByCodexStdio": "Votre Codex a déjà un outil local nommé {{name}}, donc {{name}} de ce bot ne peut pas s’exécuter. Renommez l’outil de ce bot.",
-      "toolNotUpdated": "L’outil n’a pas été mis à jour.",
-      "toolSignInAddressIncomplete": "Collez l’adresse complète sur laquelle la page de connexion s’est terminée.",
-      "toolSignInAddressWrong": "Ce n’est pas l’adresse sur laquelle cette connexion se termine. Recommencez avec Connecter, connectez-vous, puis collez l’adresse affichée par votre navigateur.",
-      "toolSignInEnded": "La connexion était déjà terminée ou a expiré. Recommencez avec Connecter.",
-      "toolNotFound": "Ce bot n’a aucun outil nommé {{name}}.",
-      "toolNeedsNoSignIn": "{{name}} utilise ses valeurs enregistrées et n’a pas besoin de connexion.",
-      "toolSignInAgentUnsupported": "Orca connecte {{name}} uniquement pour Claude Code et Codex. Ajoutez-le plutôt avec ses valeurs de connexion.",
-      "toolCodexNoSignInPage": "Codex n’a fourni aucune page de connexion pour {{name}}.",
-      "toolClaudeSignInFailed": "Claude n’a pas pu commencer la connexion à {{name}}.",
-      "toolClaudeNoSignInPage": "Claude n’a ouvert aucune page de connexion pour {{name}}.",
-      "groupMessageIdReused": "L’identité du message a déjà été utilisée.",
-      "groupChangedBeforeSend": "Le groupe a changé. Vérifiez les membres actuels avant d’envoyer.",
-      "groupEmptyBeforeSend": "Tous les bots ont quitté ce groupe. Ajoutez un bot avant d’envoyer.",
-      "groupRequestUnverifiable": "La demande de groupe d’origine en file d’attente ne peut pas être vérifiée.",
-      "groupTurnInactive": "Cette demande de groupe ou ce membre n’est plus actif.",
-      "groupBotUnavailable": "Ce bot est en pause ou indisponible. Aucun autre bot ne l’a remplacé.",
-      "groupBotTwice": "Choisissez chaque bot une seule fois.",
-      "groupBotGone": "Un bot sélectionné n’est plus disponible.",
-      "groupLocalOnly": "Les groupes ne prennent en charge pour l’instant que les bots de cet hôte local.",
-      "groupChanged": "Le groupe a changé. Rouvrez cette boîte de dialogue et réessayez.",
-      "groupReplierGone": "Choisissez un membre actuel dans Réponses du salon.",
-      "groupEmptyBeforeThread": "Tous les bots ont quitté ce groupe. Ajoutez un bot avant de démarrer un fil.",
-      "groupNeedsLocalBot": "Ce groupe a besoin d’au moins un bot sur cet ordinateur.",
-      "groupNameTaken": "{{name}} est déjà dans ce groupe. Les membres doivent avoir des noms différents pour que les mentions restent sans ambiguïté.",
-      "groupPostFromHost": "Pour publier dans un groupe avec des bots sur d’autres ordinateurs, utilisez {{host}}.",
-      "groupPeerTooOld": "Mettez à jour Orca sur {{host}} pour ajouter ses bots à un groupe.",
-      "attachmentUnreadable": "Impossible de lire {{name}}.",
-      "attachmentTooLarge": "{{name}} dépasse {{maxMb}} Mo.",
-      "attachmentUploading": "{{name}} est encore en cours d’envoi.",
-      "attachmentExpired": "{{names}} : cette pièce jointe a expiré. Joignez-la à nouveau.",
-      "commentImagesTooMany": "Les commentaires acceptent jusqu’à {{max}} images.",
-      "commentImagesTooLarge": "Ces images font {{totalMb}} Mo au total. Un commentaire accepte jusqu’à {{maxMb}} Mo.",
-      "commentImageNotStored": "Seules les images collées ou jointes peuvent aller dans un commentaire.",
-      "commentAttachmentsUnavailable": "Cet ordinateur ne peut pas accepter de pièces jointes pour le moment. Commentez à nouveau dans un instant.",
-      "commentFileNotAbsolute": "{{path}} : indiquez le fichier par son chemin complet.",
-      "commentFilesTooMany": "Les commentaires acceptent jusqu’à {{max}} fichiers en plus des images.",
-      "commentChatDeleted": "La discussion de cet élément a été supprimée, aucun fichier ne peut donc être joint ici.",
-      "commentAttachFailed": "Impossible de joindre les fichiers. Commentez à nouveau dans un instant.",
-      "groupImagesTooMany": "Les messages de groupe acceptent jusqu’à {{max}} images.",
-      "groupImagesTooLarge": "Ces images font {{totalMb}} Mo au total. Un message de groupe accepte jusqu’à {{maxMb}} Mo.",
-      "groupImageNotStored": "Seules les images collées ou jointes peuvent aller dans un message de groupe.",
-      "groupAttachmentsUnavailable": "Cet ordinateur ne peut pas accepter de pièces jointes pour le moment. Renvoyez dans un instant.",
-      "groupAttachFailed": "Impossible de joindre les fichiers. Renvoyez dans un instant.",
-      "groupMentionAmbiguous": "Corrigez la mention de bot ambiguë avant d’envoyer.",
-      "groupMentionUnavailable": "Corrigez la mention de bot indisponible ou ambiguë avant d’envoyer.",
-      "groupReplierNotMember": "Choisissez un membre actuel du salon dans Réponses du salon.",
-      "groupMailNeverStarted": "Ce message n’a jamais lancé de tour.",
-      "groupRemoteUnreachable": "Impossible de joindre {{host}}. {{detail}}",
-      "groupRemoteUnreachableRetry": "Impossible de joindre {{host}}. {{detail}} Publiez à nouveau pour réessayer."
-    },
-    "google": {
-      "signInRun": {
-        "cancelled": "La connexion Google a été annulée.",
-        "failed": "La connexion Google a échoué. Réessayez.",
-        "noAccount": "Google a confirmé la connexion, mais l’hôte n’a envoyé aucun compte.",
-        "alreadyRunning": "Une connexion Google est déjà en cours. Terminez-la ou annulez-la d’abord.",
-        "notWaiting": "Aucune connexion Google n’est en attente. Recommencez."
-      }
-    },
-    "notices": {
-      "couldNotFinish": "{{bot}} n’a pas pu terminer",
-      "turnEnded": "« {{automation}} » s’est arrêtée avant d’avoir terminé.",
-      "folderMissing": "« {{automation}} » n’a pas pu démarrer, car le dossier du bot est introuvable.",
-      "sessionRefused": "« {{automation}} » n’a pas pu démarrer.",
-      "askedYou": "{{bot}} vous a posé une question",
-      "accessAsked": "{{person}} a demandé à utiliser {{bot}}",
-      "webhookNeedsLook": "Le webhook de {{bot}} demande votre attention",
-      "webhookRefusals": "« {{automation}} » a refusé {{refused}} appels au cours des 10 dernières minutes. Si vous ne les attendez pas, mettez-la en pause.",
-      "webhookHourlyCap": "« {{automation}} » a atteint sa limite de {{limit}} exécutions par heure ; les autres appels attendent. Pour les arrêter, mettez-la en pause."
-    },
-    "tools": {
-      "pasteInvalid": "Le contenu collé n’est pas valide.",
-      "checkUnfinished": "La vérification native ne s’est pas terminée. Vérifiez à nouveau pour réessayer.",
-      "signIn": {
-        "notThisSignIn": "Cette adresse ne correspond pas à cette connexion. Collez l’adresse sur laquelle vous avez abouti."
-      },
-      "input": {
-        "invalid": "Saisissez un nom de serveur valide et une URL ou un exécutable.",
-        "namesRepeat": "Chaque nom d’en-tête ou d’environnement doit être unique.",
-        "rowInvalid": "Saisissez un nom et une valeur valides pour chaque ligne, ou supprimez la ligne."
-      },
-      "paste": {
-        "notConfig": "Collez une URL de serveur ou une commande de démarrage, ou saisissez la configuration dans Modifier les détails.",
-        "badUrl": "Utilisez une URL HTTP ou HTTPS sans identifiants intégrés.",
-        "badCommand": "Utilisez une seule commande de démarrage aux guillemets équilibrés, ou saisissez les détails manuellement. Les expressions shell ne sont pas prises en charge."
-      },
-      "signInFailure": {
-        "unsupported": "Cette app n’est pas encore prise en charge.",
-        "unavailable": "Impossible de joindre cette app. Vérifiez l’adresse, puis réessayez.",
-        "noTool": "Ce bot n’a plus cet outil.",
-        "desktopOnly": "Connectez-vous depuis Orca sur {{host}}.",
-        "denied": "L’accès n’a pas été autorisé.",
-        "expired": "La connexion a expiré. Réessayez.",
-        "couldNotSignIn": "Connexion impossible. Réessayez."
-      }
-    }
-  },
   "checks": {
     "gitlabAllowedFailure": "Échec autorisé"
   },
@@ -23910,5 +23167,63 @@
     "moveLeft": "Déplacer vers la gauche",
     "moveRight": "Déplacer vers la droite",
     "reset": "Réinitialiser l’ordre des onglets"
+  },
+  "orchestration": {
+    "activity": {
+      "title": "Activité",
+      "newCount": "Nouveautés : {{count}}"
+    }
+  },
+  "mcpServers": {
+    "failures": {
+      "toolGone": "Ce serveur n’est plus configuré.",
+      "toolDetailsInvalid": "Les informations de l’outil ne sont pas valides. Vérifiez le nom, l’URL ou l’exécutable et les valeurs.",
+      "toolDestinationChanged": "La destination des identifiants a changé. Saisissez à nouveau les valeurs enregistrées ou supprimez leurs lignes.",
+      "toolSavedValueGone": "Cette valeur enregistrée n’est plus disponible. Saisissez-la à nouveau ou supprimez sa ligne.",
+      "toolValueMissing": "Saisissez une valeur pour chaque ligne, ou supprimez la ligne.",
+      "toolCredentialsUnreadable": "Les identifiants enregistrés du serveur sont illisibles. Saisissez à nouveau les valeurs de l’outil.",
+      "toolSignInManaged": "Orca se connecte à cet outil. Connectez-le ou déconnectez-le plutôt.",
+      "toolCredentialsRaced": "Les identifiants du serveur ont changé dans un autre Orca. Réessayez.",
+      "toolSourceManaged": "Orca gère cet outil. Modifiez-le là où vous l’avez configuré.",
+      "toolValuesUnmoved": "Un outil contient encore ses valeurs enregistrées. Rouvrez la liste des serveurs pour les déplacer.",
+      "toolCodexCheckFailed": "Codex n’a pas pu vérifier ni connecter les outils. Vérifiez sa configuration et réessayez.",
+      "toolCodexNoThread": "Codex n’a démarré aucun fil pour y vérifier les outils.",
+      "toolSignInFolderFailed": "Impossible de préparer le dossier de connexion : {{detail}}",
+      "toolClaudePrepareFailed": "Impossible de préparer {{name}} dans Claude Code. Vérifiez la configuration de l’outil.",
+      "toolNameTaken": "Cet hôte a déjà un serveur nommé {{name}}.",
+      "toolNameTakenByAgent": "Votre {{agent}} a déjà un outil nommé {{name}}, que cet hôte reçoit aussi. Choisissez un autre nom avec --name.",
+      "toolNameTakenByCodexStdio": "Votre Codex a déjà un outil local nommé {{name}}, donc {{name}} de cet hôte ne peut pas s’exécuter. Renommez ce serveur.",
+      "toolNotUpdated": "L’outil n’a pas été mis à jour.",
+      "toolSignInAddressIncomplete": "Collez l’adresse complète sur laquelle la page de connexion s’est terminée.",
+      "toolSignInAddressWrong": "Ce n’est pas l’adresse sur laquelle cette connexion se termine. Recommencez avec Connecter, connectez-vous, puis collez l’adresse affichée par votre navigateur.",
+      "toolSignInEnded": "La connexion était déjà terminée ou a expiré. Recommencez avec Connecter.",
+      "toolNotFound": "Cet hôte n’a aucun serveur nommé {{name}}.",
+      "toolNeedsNoSignIn": "{{name}} utilise ses valeurs enregistrées et n’a pas besoin de connexion.",
+      "toolSignInAgentUnsupported": "Orca connecte {{name}} uniquement pour Claude Code et Codex. Ajoutez-le plutôt avec ses valeurs de connexion.",
+      "toolCodexNoSignInPage": "Codex n’a fourni aucune page de connexion pour {{name}}.",
+      "toolClaudeSignInFailed": "Claude n’a pas pu commencer la connexion à {{name}}.",
+      "toolClaudeNoSignInPage": "Claude n’a ouvert aucune page de connexion pour {{name}}."
+    },
+    "tools": {
+      "input": {
+        "invalid": "Saisissez un nom de serveur valide et une URL ou un exécutable.",
+        "namesRepeat": "Chaque nom d’en-tête ou d’environnement doit être unique.",
+        "rowInvalid": "Saisissez un nom et une valeur valides pour chaque ligne, ou supprimez la ligne."
+      },
+      "paste": {
+        "notConfig": "Collez une URL de serveur ou une commande de démarrage, ou saisissez la configuration dans Modifier les détails.",
+        "badUrl": "Utilisez une URL HTTP ou HTTPS sans identifiants intégrés.",
+        "badCommand": "Utilisez une seule commande de démarrage aux guillemets équilibrés, ou saisissez les détails manuellement. Les expressions shell ne sont pas prises en charge."
+      },
+      "signInFailure": {
+        "unsupported": "Cette app n’est pas encore prise en charge.",
+        "unavailable": "Impossible de joindre cette app. Vérifiez l’adresse, puis réessayez.",
+        "noTool": "Ce serveur MCP n’est plus disponible.",
+        "desktopOnly": "Connectez-vous depuis Orca sur {{host}}.",
+        "denied": "L’accès n’a pas été autorisé.",
+        "expired": "La connexion a expiré. Réessayez.",
+        "couldNotSignIn": "Connexion impossible. Réessayez."
+      }
+    }
   }
 }

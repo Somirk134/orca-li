@@ -79,8 +79,7 @@ export type WorkspaceCardFacts = {
     linearIssue: boolean
     jiraIssue: boolean
   }
-  /** `bot`: a bot made or owns this workspace. */
-  provenance: { automation: boolean; cli: boolean; bot: boolean }
+  provenance: { automation: boolean; cli: boolean }
   ports: { count: number }
   lineage: { childCount: number; collapsed: boolean; toggleable: boolean }
   place: {
@@ -92,9 +91,9 @@ export type WorkspaceCardFacts = {
     affiliateList: boolean
     /** The delete modifier is held over a card that may be deleted. */
     deleteQuickAction: boolean
-    /** A one-line row under a bot, which names its project at the row's end. */
+    /** Compact row with the project name at the end. */
     compactLine: boolean
-    /** A line on another paired server than its bot's: that server's name, in place of the host mark. */
+    /** Paired server name for a compact row. */
     lineHostLabel: string | null
   }
   options: {

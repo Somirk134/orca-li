@@ -14,7 +14,6 @@ import type { TuiAgent } from '../agent-launch/catalog/tui-agent'
 import type { OrcaWorkspaceLayout } from './paths/orca-workspace-layout'
 import type { DiffComment, MobileDiffReviewState } from '../file-review/diff-comment-types'
 import type { SmartTier } from '../sidebar-list/sorting/sort-stamps'
-import type { ExternalConversationLink } from '../connectors/external-conversation-link'
 
 export type ArchivedCheckout = {
   branch: string
@@ -109,6 +108,4 @@ export type WorktreeMeta = {
   automationProvenance?: AutomationWorkspaceProvenance
   /** System-owned provenance for workspaces created via `orca worktree create`. */
   cliProvenance?: CliWorkspaceProvenance
-  /** System-owned connector threads whose agents run here; never published on `Worktree`. */
-  externalConversations?: ExternalConversationLink[]
 }

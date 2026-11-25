@@ -1,5 +1,4 @@
 import type { MultiPrimarySectionLayout } from '@/components/cmd-j/palette-section-render-cap'
-import type { PaletteExtraSlot } from './worktree-jump-palette-extra-list-entries'
 import {
   appendPaletteListEntries,
   CONTINUED_SECTION_HEADER_ID_SUFFIX,
@@ -15,8 +14,7 @@ export function appendMultiPrimaryPaletteSections({
   pushOpenTabsHeader,
   pushWorktreesHeader,
   pushOverflowHint,
-  handleExpandSection,
-  pushExtras
+  handleExpandSection
 }: {
   entries: PaletteListEntry[]
   layout: MultiPrimarySectionLayout<PaletteItem>
@@ -25,7 +23,6 @@ export function appendMultiPrimaryPaletteSections({
   pushWorktreesHeader: (idSuffix?: string) => void
   pushOverflowHint: (id: string, overflowCount: number, onSeeMore?: () => void) => void
   handleExpandSection: (sectionKey: string) => void
-  pushExtras: (slot: PaletteExtraSlot) => void
 }): void {
   const leadingSectionKey = openTabsLeadSections ? 'open-tabs' : 'worktrees'
   const trailingSectionKey = openTabsLeadSections ? 'worktrees' : 'open-tabs'
@@ -49,17 +46,11 @@ export function appendMultiPrimaryPaletteSections({
       pushOpenTabsHeader(idSuffix)
     }
   }
-  if (!openTabsLeadSections) {
-    pushExtras('before-workspaces')
-  }
   pushLeadingHeader()
   appendPaletteListEntries(entries, layout.leadingPreview)
   pushOverflowHint(leadingHintId, layout.leadingMoreCount, () =>
     handleExpandSection(openTabsLeadSections ? 'open-tabs' : 'worktrees')
   )
-  if (openTabsLeadSections) {
-    pushExtras('before-workspaces')
-  }
   pushTrailingHeader()
   appendPaletteListEntries(entries, layout.trailingFloor)
   const hasLeadingRest = layout.leadingRest.length > 0

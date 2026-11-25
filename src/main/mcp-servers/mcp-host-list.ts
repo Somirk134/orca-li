@@ -1,10 +1,12 @@
-// A host's own MCP server list: a bot-tools file in a folder of its own, so its saved headers,
-// sign-ins and relay addresses key by that folder exactly as a bot's do. Each server's id, agents,
-// workspaces and shared-process choice ride on the entry's extra keys, which bot tools keep as they are.
+// Host MCP definitions preserve folder-bound credentials and per-agent/workspace selection.
 import { createHash, randomUUID } from 'node:crypto'
 import { join } from 'node:path'
 import { z } from 'zod'
-import { freeBotToolName, type BotToolInput, type BotToolServer } from '../../shared/bot-tools'
+import {
+  freeMcpServerName,
+  type McpServerInput,
+  type McpServerDefinition
+} from '../../shared/mcp-servers/mcp-server-definition'
 import {
   ALL_MCP_SERVER_WORKSPACES,
   MCP_SERVER_AGENT_PATTERN,
@@ -14,23 +16,23 @@ import {
   type McpServer,
   type McpServerWorkspaces
 } from '../../shared/mcp-servers/mcp-servers'
-import { botToolDetailsOf, resolveBotToolInput } from '../bots/bot-tool-details'
+import { mcpServerDetailsOf, resolveMcpServerInput } from './mcp-server-details'
 import {
-  botToolCredentialsFingerprint,
-  withSavedBotToolHeaders
-} from '../bots/bot-tool-credentials'
+  mcpServerCredentialsFingerprint,
+  withSavedMcpServerHeaders
+} from './mcp-server-credentials'
 import {
-  botOwnTool,
-  botToolEntries,
-  changeBotToolEntries,
-  readBotToolsSnapshot
-} from '../bots/bot-tools-file'
-import type { BotToolEntry } from '../bots/bot-tool-entry-extras'
-import { classifyAddedBotTool } from '../bots/tool-oauth/bot-tool-owned-sign-in'
+  mcpServerSummary,
+  mcpServerEntries,
+  changeMcpServerEntries,
+  readMcpServersSnapshot
+} from './mcp-server-file'
+import type { McpServerEntry } from './mcp-server-entry-extras'
+import { classifyAddedMcpServer } from './oauth/mcp-server-owned-sign-in'
 import { getProfileUserDataPath } from '../orca-profiles/profile-storage-paths'
 import { McpServersError } from './mcp-servers-error'
 
-/** `<userData>/mcp-servers`; the list is `.orca/bot-tools.json` inside, as in a bot's home. */
+/** `<userData>/mcp-servers`; the list is `.orca/bot-tools.json` inside, with its established storage filename. */
 export const mcpHostListFolder = (): string => join(getProfileUserDataPath(), 'mcp-servers')
 
 const AgentFilesSchema = z.record(z.string(), z.unknown())
@@ -38,7 +40,7 @@ const ID_PATTERN = /^[A-Za-z0-9_-]{8,64}$/
 // An entry whose workspaces Orca can't read is on nowhere, never everywhere.
 const NO_WORKSPACES: McpServerWorkspaces = { later: false, on: [], off: [] }
 
-export type HostEntry = BotToolEntry & { id: string }
+export type HostEntry = McpServerEntry & { id: string }
 
 const gone = (): McpServersError =>
   new McpServersError('mcp_server_gone', 'This server is no longer on this host.')
@@ -66,7 +68,7 @@ function settingsOf(extras: Record<string, unknown>): ServerSettings {
 }
 
 function viewOf(entry: HostEntry, folder: string): McpServer {
-  const { signIn, ...tool } = botOwnTool(entry.server, folder)
+  const { signIn, ...tool } = mcpServerSummary(entry.server, folder)
   return {
     ...settingsOf(entry.extras),
     id: entry.id,
@@ -79,7 +81,7 @@ function viewOf(entry: HostEntry, folder: string): McpServer {
 }
 
 /** Every entry with a unique id; one missing or repeated (an edit outside Orca) gets a new one. */
-function withIds(entries: readonly BotToolEntry[]): { entries: HostEntry[]; assigned: boolean } {
+function withIds(entries: readonly McpServerEntry[]): { entries: HostEntry[]; assigned: boolean } {
   const seen = new Set<string>()
   let assigned = false
   const out = entries.map((entry): HostEntry => {
@@ -99,22 +101,22 @@ function withIds(entries: readonly BotToolEntry[]): { entries: HostEntry[]; assi
 export function changeHostEntries(
   folder: string,
   change: (entries: HostEntry[]) => HostEntry[],
-  options?: Parameters<typeof changeBotToolEntries>[2]
+  options?: Parameters<typeof changeMcpServerEntries>[2]
 ): Promise<void> {
-  return changeBotToolEntries(folder, (entries) => change(withIds(entries).entries), options)
+  return changeMcpServerEntries(folder, (entries) => change(withIds(entries).entries), options)
 }
 
 type HostList = { entries: HostEntry[]; file: Readonly<Record<string, unknown>> }
 
 export async function readHostEntries(folder: string): Promise<HostList> {
-  const snapshot = await readBotToolsSnapshot(folder)
-  const read = withIds(botToolEntries(snapshot))
+  const snapshot = await readMcpServersSnapshot(folder)
+  const read = withIds(mcpServerEntries(snapshot))
   if (!read.assigned) {
     return { entries: read.entries, file: snapshot.file }
   }
   await changeHostEntries(folder, (entries) => entries)
-  const saved = await readBotToolsSnapshot(folder)
-  return { entries: withIds(botToolEntries(saved)).entries, file: saved.file }
+  const saved = await readMcpServersSnapshot(folder)
+  return { entries: withIds(mcpServerEntries(saved)).entries, file: saved.file }
 }
 
 /** The file's `agentFiles`: which agents' own MCP file the user let Orca keep its servers in. */
@@ -138,11 +140,11 @@ export async function storedView(folder: string, id: string): Promise<McpServer>
 }
 
 /** The server's own settings and saved values, never its switches. */
-function serverVersion(folder: string, server: BotToolServer): string {
+function serverVersion(folder: string, server: McpServerDefinition): string {
   const credential = 'url' in server ? server.credential : undefined
   return createHash('sha256')
     .update(JSON.stringify(server))
-    .update(botToolCredentialsFingerprint(folder, new Set(credential ? [credential] : [])))
+    .update(mcpServerCredentialsFingerprint(folder, new Set(credential ? [credential] : [])))
     .digest('hex')
 }
 
@@ -175,11 +177,11 @@ export async function setMcpAgentFileAllowed(
  * paste that's taken gets a free one (`linear-2`); a name the user gave is refused instead.
  */
 export async function addMcpServer(
-  given: BotToolServer,
+  given: McpServerDefinition,
   { nameGiven, signal }: { nameGiven: boolean; signal?: AbortSignal },
   folder = mcpHostListFolder()
 ): Promise<McpServer> {
-  const { server, signIn } = await classifyAddedBotTool(given, signal)
+  const { server, signIn } = await classifyAddedMcpServer(given, signal)
   const id = randomUUID()
   await changeHostEntries(
     folder,
@@ -188,7 +190,7 @@ export async function addMcpServer(
       if (nameGiven && taken.has(server.name)) {
         throw nameTaken(server.name)
       }
-      const named = { ...server, name: freeBotToolName(server.name, taken) }
+      const named = { ...server, name: freeMcpServerName(server.name, taken) }
       return [...entries, { server: named, extras: { id }, id }]
     },
     { credentials: signIn }
@@ -203,14 +205,14 @@ export async function addMcpServer(
 export async function updateMcpServer(
   id: string,
   version: string,
-  input: BotToolInput,
+  input: McpServerInput,
   { signal }: { signal?: AbortSignal } = {},
   folder = mcpHostListFolder()
 ): Promise<McpServer> {
   // Resolved against this read; the version check inside the write proves it still holds, so the
   // rename (which keeps a header server's credential id) and any new sign-in fit the stored entry.
   const before = await entryById(folder, id)
-  const resolved = resolveBotToolInput(input, withSavedBotToolHeaders(folder, before.server))
+  const resolved = resolveMcpServerInput(input, withSavedMcpServerHeaders(folder, before.server))
   // A new address with no saved values is sorted as add sorts one: it may need Orca's sign-in.
   const newAddress =
     'url' in resolved &&
@@ -218,7 +220,7 @@ export async function updateMcpServer(
     Object.keys(resolved.headers ?? {}).length === 0 &&
     !('url' in before.server && before.server.url === resolved.url)
   const { server, signIn } = newAddress
-    ? await classifyAddedBotTool(resolved, signal)
+    ? await classifyAddedMcpServer(resolved, signal)
     : { server: resolved, signIn: undefined }
   await changeHostEntries(
     folder,
@@ -321,10 +323,10 @@ export function setMcpServerSharedProcess(
 /** The editor's view: saved values masked, with the version its save must send. */
 export async function mcpServerDetails(id: string, folder = mcpHostListFolder()) {
   const { server } = await entryById(folder, id)
-  return { id, ...botToolDetailsOf(folder, server, serverVersion(folder, server)) }
+  return { id, ...mcpServerDetailsOf(folder, server, serverVersion(folder, server)) }
 }
 
-/** Each server's name to its id, for answers keyed by name (the bots' health checks). */
+/** Resolve health-check results keyed by server name to their stable ids. */
 export async function mcpServerIdsByName(
   folder = mcpHostListFolder()
 ): Promise<Map<string, string>> {

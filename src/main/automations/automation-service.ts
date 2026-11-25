@@ -28,7 +28,6 @@ import {
 import { createAutomationRunWriter, type AutomationRunWriter } from './run-history/run-writer'
 import { reportAutomationScheduleDrift } from './dispatch/schedule-drift-report'
 import {
-  canDispatchTo,
   describeScheduledTickRefusal,
   recordRefusedAutomationRun
 } from './dispatch/dispatch-refusal'
@@ -38,14 +37,7 @@ import type {
   AutomationsChangedPayload,
   PublishAutomationsChanged
 } from '../../shared/remote-runtime/session-graph/runtime-client-events'
-import type { AutomationRunEvent } from '../../shared/automation-event-triggers'
-import {
-  latestAutomationEvent,
-  runForEvent,
-  type AutomationOnceEffects,
-  type AutomationTriggerRunContext,
-  type EventRunOptions
-} from './automation-trigger-runs'
+import type { AutomationTriggerRunContext } from './automation-trigger-runs'
 import { runDueAutomations } from './automation-due-runs'
 
 const DEFAULT_TICK_MS = 60 * 1000
@@ -61,16 +53,11 @@ export class AutomationService {
   private readonly codexUsage: AutomationUsageClient | null
   private readonly allowRemoteHostScheduling: boolean
   private readonly terminalLauncher: Launch.AutomationTerminalLauncher | null
-  private readonly botDispatcher: Launch.AutomationBotLauncher | null
   private readonly onRunRefused: ((automation: Automation, error: string) => void) | null
   private readonly chatDispatcher: Launch.AutomationLauncher | null
   private readonly automationLanes = new Map<string, Promise<void>>()
   /** Shares this service's lanes and tick; `drain` closes unused completed run terminals. */
   readonly runTerminalRetention: RunTerminalRetention | null
-  /** A bot's waits: their cards in its Chat, their expiry and removal. */
-  once: AutomationOnceEffects | null = null
-  /** Other schedules on this tick, such as bots' Look around; called while the scheduler runs. */
-  onTick: (() => void) | null = null
   private readonly publish: PublishAutomationsChanged | null
   private readonly runs: AutomationRunWriter
   private readonly completionWatcher: AutomationRunCompletionWatcher | null
@@ -86,7 +73,6 @@ export class AutomationService {
       codexUsage?: AutomationUsageClient
       allowRemoteHostScheduling?: boolean
       terminalLauncher?: Launch.AutomationTerminalLauncher
-      botDispatcher?: Launch.AutomationBotLauncher
       onRunRefused?: (automation: Automation, error: string) => void
       chatDispatcher?: Launch.AutomationLauncher
       terminalObserver?: AutomationRunTerminalObserver
@@ -101,7 +87,6 @@ export class AutomationService {
     this.codexUsage = opts.codexUsage ?? null
     this.allowRemoteHostScheduling = opts.allowRemoteHostScheduling ?? false
     this.terminalLauncher = opts.terminalLauncher ?? null
-    this.botDispatcher = opts.botDispatcher ?? null
     this.onRunRefused = opts.onRunRefused ?? null
     this.chatDispatcher = opts.chatDispatcher ?? null
     this.publish = opts.onAutomationsChanged ?? null
@@ -128,7 +113,6 @@ export class AutomationService {
     }
     this.stopped = false
     this.timer = setInterval(() => {
-      this.onTick?.()
       void this.evaluateDueRuns()
       void this.runTerminalRetention?.sweep()
     }, this.tickMs)
@@ -156,8 +140,7 @@ export class AutomationService {
     }
     const automation = captureLegacyRunTarget(this.store, listed, this.allowRemoteHostScheduling)
     const target = this.resolveTarget(automation)
-    const event = latestAutomationEvent(this.store, automation)
-    const run = await this.runs.createRun(automation, Date.now(), 'manual', event)
+    const run = await this.runs.createRun(automation, Date.now(), 'manual')
     // The saved pending row is the acknowledgement; the lane owns execution behind earlier launches.
     this.launchInLane(automation, run, target, generation)
     return run
@@ -191,11 +174,6 @@ export class AutomationService {
       const message = error instanceof Error ? error.message : String(error)
       await this.markDispatchResult({ runId: run.id, status: 'dispatch_failed', error: message })
     }
-  }
-
-  /** One run per source event; null when the automation no longer takes it (removed, paused, trigger gone). */
-  runForEvent(automationId: string, event: AutomationRunEvent, gate?: EventRunOptions) {
-    return runForEvent(this.triggerRunContext(), automationId, event, gate)
   }
 
   async recordRefusedRun(automationId: string): Promise<void> {
@@ -272,18 +250,14 @@ export class AutomationService {
       wakeGateDelayMs,
       inLane: (automationId, operation) => this.runInAutomationLane(automationId, operation),
       describeRefusal: (target) => {
-        const canDispatch = canDispatchTo(
-          { repo: Boolean(this.availableLauncher()), bot: Boolean(this.botDispatcher) },
-          target
-        )
+        const canDispatch = Boolean(this.availableLauncher())
         return describeScheduledTickRefusal(this.store, { target, canDispatch })
       },
       resolveTarget: (automation) => this.resolveTarget(automation),
       dispatch: (automation, run, target) =>
         this.requestDispatch(automation, run, target, generation),
       launch: (automation, run, target, afterCreate) =>
-        this.launchInLane(automation, run, target, generation, afterCreate),
-      once: this.once
+        this.launchInLane(automation, run, target, generation, afterCreate)
     }
   }
 
@@ -316,7 +290,6 @@ export class AutomationService {
           runs: this.runs,
           isActive: () => !this.stopped && generation === this.dispatchGeneration,
           launcher: () => this.availableLauncher(),
-          botDispatcher: this.botDispatcher,
           chatDispatcher:
             this.allowRemoteHostScheduling || this.availableLauncher() ? this.chatDispatcher : null,
           resolveTarget: (current) => this.resolveTarget(current),

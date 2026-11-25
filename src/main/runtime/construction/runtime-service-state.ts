@@ -20,7 +20,7 @@ import type { RuntimeWorktreeLifecycleEvent } from '../workspaces/lifecycle/work
 import type { AgentBrowserBridge } from '../../browser/agent-browser/agent-browser-bridge'
 import type { BrowserBackend } from '../../browser/browser-backend'
 import { RuntimeResolvedWorktreeCache } from '../workspaces/catalog/runtime-resolved-worktree-cache'
-import { BotWorktreeLineageController } from '../workspaces/lineage/runtime-bot-worktree-lineage-controller'
+import { RuntimeWorktreeLineageController } from '../workspaces/lineage/runtime-worktree-lineage-controller'
 import { createRuntimeAgentProjections } from './runtime-agent-projections'
 import { RuntimeTerminalList } from '../terminal/query/runtime-terminal-list'
 import { RuntimeManagedWorktreeQueries } from '../workspaces/catalog/runtime-managed-worktree-queries'
@@ -98,7 +98,7 @@ export abstract class OrcaRuntimeWithStopRequestedPtyIds extends OrcaRuntimeWith
   /** Bound abandoned Git-admin filesystem probes to one per repo. */
   protected worktreeAdminFingerprintProbes = new Set<string>()
 
-  protected readonly worktreeLineage = BotWorktreeLineageController.forRuntime(this, {
+  protected readonly worktreeLineage = new RuntimeWorktreeLineageController({
     getStore: () => this.store,
     getDb: () => this.getOrchestrationDbIfAvailable(),
     resolveWorkspace: (selector, options) => this.resolveWorkspaceCandidate(selector, options),
@@ -242,15 +242,10 @@ export abstract class OrcaRuntimeWithStopRequestedPtyIds extends OrcaRuntimeWith
       resolveStructuredTarget: (handle) => this.resolveStructuredMailboxTarget(handle),
       redeliver: (handle) => this.deliverPendingMessagesForHandle(handle),
       getCliCommand: localOrchestrationCliCommand,
-      replyFollowUp: (db, message, sessionId) =>
-        this.structuredMailReplyFollowUp?.(db, message, sessionId),
-      reportItem: (db, message) =>
-        this.structuredMailReportItem?.(db, message) ?? Promise.resolve(null),
-      conversationPlace: (sessionId, from) => this.chatConversationPlace?.(sessionId, from) ?? null,
       senderSnapshotReader: () => this.orchestrationSenderNames.snapshotReader(),
       senderSnapshot: (party, reportedDispatchId, recorded) =>
         this.orchestrationSenderNames.snapshotOf(party, reportedDispatchId, recorded),
-      host: createStructuredMailboxPointerHost(this.structuredMailOwner?.())
+      host: createStructuredMailboxPointerHost()
     })
 
   readonly orchestrationSenderNames = new RuntimeOrchestrationSenderNames({

@@ -43,8 +43,6 @@ export type FolderWorkspaceDeleteOptions = {
   executionHostId?: ExecutionHostId
   /** Retry after the Archive script failed, removing the folder anyway. */
   allowFailedArchiveHook?: boolean
-  /** The host call that removes the workspace, when its owner (a bot) must remove it; defaults to folder delete. */
-  remove?: () => Promise<boolean>
 }
 export const ERROR_TOAST_DURATION = 60_000
 

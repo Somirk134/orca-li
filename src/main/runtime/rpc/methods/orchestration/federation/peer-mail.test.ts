@@ -4,20 +4,10 @@ import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   ORCHESTRATION_CONTRACT_VERSION,
-  ORCHESTRATION_PEER_BOT_MAIL_RUNTIME_CAPABILITY,
   ORCHESTRATION_PEER_MAIL_RUNTIME_CAPABILITY,
   ORCHESTRATION_PEER_MAIL_TYPES_RUNTIME_CAPABILITY
 } from '../../../../../../shared/orchestration/orchestration-runtime-capabilities'
 import type { RuntimeRpcResponse } from '../../../../../../shared/remote-runtime/rpc/runtime-rpc-envelope'
-import type { PeerMailSender } from '../../../../../../shared/rpc-contract/orchestration/orchestration-peer-mail-params'
-import { agentSessionConversationView } from '../../../../../../shared/agent-session/lifecycle/leases/agent-session-conversation-view'
-import {
-  agentSessionLeaseFixture,
-  agentSessionRecordFixture
-} from '../../../../../../shared/agent-session/lifecycle/records/agent-session-record.test-fixture'
-import { folderWorkspaceKey } from '../../../../../../shared/workspace/identity/workspace-scope'
-import { makeTestBot } from '../../../../../bots/bot.test-fixture'
-import type { StructuredAgentSessionHost } from '../../../../../native-chat/agent-session-wire/host/structured-agent-session-host'
 import { setStructuredAgentSessionHost } from '../../../../../native-chat/agent-session-wire/host/structured-agent-session-registry'
 import { OrcaRuntimeService } from '../../../../orca-runtime'
 import { OrchestrationDb } from '../../../../orchestration/db/orchestration-db'
@@ -27,8 +17,8 @@ import { RpcDispatcher } from '../../../dispatcher'
 import type { RpcContext } from '../../../core'
 import { ORCHESTRATION_METHODS } from '../orchestration'
 import { ORCHESTRATION_REPLY_METHOD } from '../messaging/reply-method'
+import { readClientAskOutcome } from '../messaging/client-ask-card'
 import { notifyPeerMailQueued } from '../../../../orchestration/federation/peer-mail/peer-mail-waiters'
-import { structuredMailMessage } from '../../../../orchestration/mailbox/structured-mail/structured-mail-source'
 import { OrcaRuntimeRpcServer } from '../../../server/runtime-rpc'
 import { STATUS_METHODS } from '../../host-management/status'
 import { TERMINAL_QUERY_METHODS } from '../../terminal/terminal-query-methods'
@@ -212,123 +202,6 @@ describe('agent mail between paired Orca servers', () => {
     return side.db.getUnreadMessages(handle)
   }
 
-  function receivingBotHome(held = false): string[] {
-    const sessionId = CHAT_ON_B.slice('orca_session_id:'.length)
-    const bot = makeTestBot({ name: 'Docs', agent: 'claude', chatSessionId: sessionId })
-    const saved = agentSessionRecordFixture(agentSessionLeaseFixture({ sessionId }))
-    const record = agentSessionConversationView({
-      ...saved,
-      location: { ...saved.location, workspaceId: folderWorkspaceKey(bot.folderWorkspaceId) }
-    })
-    const notes: string[] = []
-    const host = {
-      deps: {
-        store: {
-          getConversation: (id: string) => (id === sessionId ? record : null),
-          listConversations: () => [record]
-        }
-      },
-      conversation: async () => ({
-        journal: { queuedMessages: { failureHolds: async () => held } }
-      }),
-      captureAgentStartDestination: async (id: string) => id,
-      appendAgentStart: async (_destination: string, line: { body: { text: string } }) => {
-        notes.push(line.body.text)
-      }
-    }
-    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the fixture implements the native host calls Home admission and journal notes use.
-    setStructuredAgentSessionHost(host as unknown as StructuredAgentSessionHost)
-    vi.spyOn(b.runtime.bots, 'list').mockReturnValue([bot])
-    vi.spyOn(b.runtime.bots, 'enabled').mockReturnValue(true)
-    vi.spyOn(b.runtime, 'ensureStructuredAgentSessionHost').mockResolvedValue(undefined)
-    vi.spyOn(b.runtime, 'publishStructuredAgentSessionTab').mockResolvedValue()
-    vi.spyOn(b.runtime, 'notifyMessageArrived').mockImplementation(() => {})
-    return notes
-  }
-
-  async function requestFromPeer(sender: PeerMailSender | undefined, machine: string) {
-    const { conversation_id } = a.db.openHomePeerMailConversation({
-      environmentId: 'env_b',
-      peerFingerprint: 'fingerprint_b',
-      localParty: CHAT_ON_A,
-      localPaneKey: null
-    })
-    const result = await transport.call('devB', 'orchestration.peerMailDeliver', {
-      conversationId: conversation_id,
-      messageId: 'msg_aaaaaaaaaaaa',
-      to: 'bot:Docs',
-      senderLabel: `${CHAT_ON_A} on ${machine}`,
-      subject: 'Review the sidebar',
-      type: 'question',
-      sender
-    })
-    expect(result).toMatchObject({ ok: true })
-    const messages = mailFor(b, CHAT_ON_B)
-    expect(messages).toHaveLength(1)
-    const message = messages[0]!
-    const { body } = structuredMailMessage({
-      db: b.db,
-      mailboxHandle: CHAT_ON_B,
-      dispatchId: null,
-      message,
-      cliCommand: 'orca',
-      senderSnapshot: () => ({ name: null, agent: null }),
-      followUp: undefined
-    })
-    return {
-      message,
-      record: JSON.parse(b.db.getBotRequest(message.id)!.record),
-      requestSender: JSON.parse(message.payload!).botRequest.from,
-      header: body.blocks.find((block) => block.type === 'text')?.text.split('\n')[0]
-    }
-  }
-
-  it('keeps a paired bot name in a Home request and routes its answer back', async () => {
-    const notes = receivingBotHome()
-    const { message, record, requestSender, header } = await requestFromPeer(
-      {
-        name: 'Sidebar',
-        computer: 'Review Laptop',
-        bot: { id: 'remote', name: 'Ranger', avatar: null }
-      },
-      // The label's computer differs: the sender's own record of where it is decides.
-      'Laptop (old name)'
-    )
-    expect(record).toMatchObject({
-      fromBotId: null,
-      fromBotName: 'Ranger',
-      fromPairedComputer: 'Review Laptop',
-      askers: [{ kind: 'owner' }]
-    })
-    expect(requestSender).toBe('Ranger on Review Laptop')
-    expect(header).toBe('──── From: Ranger on Review Laptop (question) ────')
-    expect(notes).toEqual([])
-    await chatReply(b, CHAT_ON_B, { id: message.id, body: 'Looks good.' })
-    a.runtime.ensureOrchestrationFederationRelay()
-    await vi.waitFor(() =>
-      expect(mailFor(a, CHAT_ON_A)).toMatchObject([{ body: 'Looks good.', to_handle: CHAT_ON_A }])
-    )
-  })
-
-  it.each([
-    {
-      sender: { name: 'Sidebar', computer: "Morgan's MacBook Pro" },
-      description: 'a paired agent'
-    },
-    { sender: undefined, description: 'an older peer' }
-  ])('identifies $description whose request queues in failed Home', async ({ sender }) => {
-    const notes = receivingBotHome(true)
-    const { record, requestSender, header } = await requestFromPeer(sender, "Morgan's MacBook Pro")
-    expect(record).toMatchObject({
-      fromBotId: null,
-      fromBotName: null,
-      fromPairedComputer: "Morgan's MacBook Pro"
-    })
-    expect(requestSender).toBe("an agent on Morgan's MacBook Pro")
-    expect(header).toBe("──── From: an agent on Morgan's MacBook Pro (question) ────")
-    expect(notes).toEqual([])
-  })
-
   it('carries a terminal agent mail to the paired server and its flagless reply back', async () => {
     const sent = await cli(
       a,
@@ -500,6 +373,41 @@ describe('agent mail between paired Orca servers', () => {
     expect(mailFor(b, 'term_b')).toMatchObject([{ subject: 'Next step', type }])
   })
 
+  it('rolls back peer mail when its question record cannot be stored', () => {
+    b.db.db.exec(`
+      CREATE TRIGGER reject_peer_question
+      BEFORE INSERT ON bot_requests WHEN NEW.message_id = 'peer_atomic'
+      BEGIN
+        SELECT RAISE(ABORT, 'question rejected');
+      END;
+    `)
+    const delivery = {
+      conversationId: 'peer_atomic_conversation',
+      peerFingerprint: 'fingerprint_a',
+      remoteParty: null,
+      message: {
+        id: 'peer_atomic',
+        from: 'peer_sender',
+        to: 'term_b',
+        subject: 'Atomic question',
+        type: 'question' as const
+      }
+    }
+    expect(() => b.db.insertPeerMailMessage(delivery)).toThrow('question rejected')
+    expect(b.db.getPeerMailConversation('peer_atomic_conversation')).toBeUndefined()
+    expect(b.db.getPeerMailMessage('peer_atomic')).toBeUndefined()
+    expect(b.db.getMessageById('peer_atomic')).toBeUndefined()
+    expect(b.db.getBotRequest('peer_atomic')).toBeUndefined()
+    b.db.db.exec('DROP TRIGGER reject_peer_question')
+    expect(b.db.insertPeerMailMessage(delivery)).toMatchObject({ duplicate: false })
+    expect(b.db.insertPeerMailMessage(delivery)).toMatchObject({ duplicate: true })
+    expect(b.db.getBotRequest('peer_atomic')).toMatchObject({
+      message_id: 'peer_atomic',
+      purpose: 'question',
+      to_bot_id: 'term_b'
+    })
+  })
+
   it('replays a peer mail send without delivering it twice', async () => {
     const request = {
       id: 'send_once',
@@ -518,13 +426,38 @@ describe('agent mail between paired Orca servers', () => {
     expect(await a.dispatcher.dispatch(request)).toMatchObject({ ok: true })
     expect(await a.dispatcher.dispatch(request)).toMatchObject({ ok: true })
     expect(mailFor(b, 'term_b')).toMatchObject([{ subject: 'Only this server', type: 'question' }])
+    const question = mailFor(b, 'term_b')[0]!
+    expect(b.db.getBotRequest(question.id)?.purpose).toBe('question')
+    expect(
+      await mutation(b, 'orchestration.reply', {
+        id: question.id,
+        from: 'term_b',
+        body: 'Answered once.'
+      })
+    ).toMatchObject({ ok: true })
+    expect(
+      await mutation(b, 'orchestration.reply', {
+        id: question.id,
+        from: 'term_b',
+        body: 'Second answer.'
+      })
+    ).toMatchObject({ ok: false, error: { code: 'already_answered' } })
+    a.runtime.ensureOrchestrationFederationRelay()
+    await vi.waitFor(() =>
+      expect(readClientAskOutcome(a.db, question.id)).toMatchObject({
+        outcome: 'answered',
+        answer: 'Answered once.'
+      })
+    )
   })
 
   it('keeps question-capable peers working without five-type support', async () => {
-    bCapabilities = (capabilities) =>
-      capabilities.filter(
+    bCapabilities = (capabilities) => [
+      ...capabilities.filter(
         (capability) => capability !== ORCHESTRATION_PEER_MAIL_TYPES_RUNTIME_CAPABILITY
-      )
+      ),
+      'orchestration.peer-bot-mail.v1'
+    ]
     expect(
       await mutation(a, 'orchestration.send', {
         from: 'term_a',
@@ -545,43 +478,6 @@ describe('agent mail between paired Orca servers', () => {
       })
     ).toMatchObject({ ok: false, error: { code: 'server_mail_unsupported' } })
     expect(mailFor(b, 'term_b')).toHaveLength(1)
-  })
-
-  it('refuses new types on an old enum peer while keeping its status mail working', async () => {
-    bCapabilities = (capabilities) =>
-      capabilities.filter(
-        (capability) =>
-          capability !== ORCHESTRATION_PEER_MAIL_TYPES_RUNTIME_CAPABILITY &&
-          capability !== ORCHESTRATION_PEER_BOT_MAIL_RUNTIME_CAPABILITY
-      )
-    const sent = await cli(
-      a,
-      'send',
-      '--from',
-      'term_a',
-      '--on',
-      'devB',
-      '--to',
-      'term_b',
-      '--subject',
-      'Question',
-      '--type',
-      'question'
-    )
-    expect(sent).toMatchObject({
-      error: { code: 'server_mail_unsupported', data: { effectsApplied: false } }
-    })
-    expect(b.db.getInbox(10)).toEqual([])
-    expect(
-      await mutation(a, 'orchestration.send', {
-        from: 'term_a',
-        on: 'devB',
-        to: 'term_b',
-        subject: 'Status',
-        type: 'status'
-      })
-    ).toMatchObject({ ok: true })
-    expect(mailFor(b, 'term_b')).toMatchObject([{ subject: 'Status', type: 'status' }])
   })
 
   it('acknowledges a retried delivery after its recipient is gone, storing it once', async () => {

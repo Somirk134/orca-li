@@ -1,10 +1,10 @@
 import * as z from 'zod'
 import { GOOGLE_CLIENT_FILE_MAX_BYTES } from '../google/google-client-config'
 import { GOOGLE_SERVICE_CHOICES } from '../google/google-scopes'
-import { OptionalString, requiredString } from './rpc-param-primitives'
+import { OptionalString } from './rpc-param-primitives'
 
-/** The bot run's token, so the host can refuse owner-only changes made from a bot; and its chat. */
-const Caller = { botToken: OptionalString, callerSessionId: OptionalString }
+/** The chat making the owner-authorized request. */
+const Caller = { callerSessionId: OptionalString }
 
 const Email = z.string().trim().toLowerCase().email().max(320)
 
@@ -51,33 +51,3 @@ export const GoogleDisconnectParams = z.object({
 })
 
 export const GoogleDefaultSetParams = z.object({ ...Caller, account: Email })
-
-export const GoogleBotAccessSetParams = z.object({
-  ...Caller,
-  botId: requiredString('Missing bot id'),
-  on: z.boolean(),
-  /** With `on`: only these accounts. */
-  accounts: z.array(Email).min(1).max(100).optional(),
-  /** With `on` and no `accounts`: every account, now and later. Without it a bot that has Google keeps its list. */
-  allAccounts: z.literal(true).optional(),
-  /** With `on`: the bot's Google as the caller read it; refused when it has changed since, so a
-   *  stale save can't undo a newer edit. Absent (older clients) skips the check. */
-  basedOn: z
-    .object({
-      on: z.boolean(),
-      // As stored (bots.json keeps any short string), so a stray entry can't block every save.
-      accounts: z.array(z.string().min(1).max(320)).max(100).optional()
-    })
-    .optional(),
-  /** Keys (botAskerKeys) of the askers the caller showed for confirmation; Google stays off when Who can ask no longer matches. */
-  confirmedAskers: z.array(z.string()).max(1000).optional()
-})
-
-/** A Connect card signed `account` in for the bot; the bot is told so, as a hidden card answer. */
-export const GoogleBotConnectedParams = z.object({
-  ...Caller,
-  botId: requiredString('Missing bot id'),
-  account: Email,
-  /** The chat the card sits in, which gets the answer; the bot's Chat when absent. */
-  sessionId: OptionalString
-})

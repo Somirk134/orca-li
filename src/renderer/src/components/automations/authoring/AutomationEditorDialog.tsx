@@ -17,13 +17,9 @@ import type {
   AutomationLaunchSetupPatch
 } from '../../../../../shared/automations/launch/automation-launch-types'
 import type {
-  AutomationBotTarget,
   AutomationSchedulePreset,
   AutomationWorkspaceMode
 } from '../../../../../shared/automations/automation-definition'
-import type { Bot } from '../../../../../shared/bot-types'
-import type { ExecutionHostId } from '../../../../../shared/execution-host/execution-host'
-import type { AutomationEventTrigger } from '../../../../../shared/automation-event-triggers'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import type { OrcaHooks } from '../../../../../shared/workspace-setup/orca-yaml-hook-types'
 import type { ProjectHostSetup } from '../../../../../shared/project/project-types'
@@ -53,10 +49,6 @@ export type AutomationDraft = {
   surface?: 'chat' | 'terminal'
   /** Saved as-is; empty means none. */
   extraAgentArgs: string
-  /** Set when the automation runs as a bot; the project, workspace, session and agent are then the bot's. */
-  bot: AutomationBotTarget | null
-  /** The host listing the picked bot: ids are random per host, so the id alone can name two. */
-  botHostId?: ExecutionHostId
   launchPreferences?: AutomationLaunchPreferences
   agentArgs?: string | null
   launchSetupPatch?: AutomationLaunchSetupPatch & { legacyOnly?: true }
@@ -77,10 +69,6 @@ export type AutomationDraft = {
   savedSchedule: string | null
   missedRunGraceMinutes: string
   scheduleWarning: string | null
-  /** The bot automation being edited, as saved: its chat changes it, so a handoff names this, not unsaved input. */
-  savedBotAutomation?: { name: string; botId: string; on: readonly AutomationEventTrigger[] }
-  /** Runs only on its events: saving keeps it without a schedule. */
-  eventsOnly?: boolean
 }
 
 type AutomationEditBaseline = { draftKey: string; hostKey: string | null }
@@ -104,7 +92,6 @@ type AutomationEditorDialogProps = {
   worktrees: Worktree[]
   settings: GlobalSettings | null
   draft: AutomationDraft
-  bots: readonly Bot[]
   /** Present only while creating an Orca automation. */
   createDestination?: AutomationCreateDestinationControl
   /** Present only while editing an Orca automation; selecting another host moves the record. */
@@ -137,7 +124,6 @@ export function AutomationEditorDialog({
   worktrees,
   settings,
   draft,
-  bots,
   createDestination,
   editDestination,
   notice,
@@ -273,9 +259,6 @@ export function AutomationEditorDialog({
             allowAddProject={allowAddProject}
             onDraftChange={handleDraftChange}
             onSetupDecisionTouched={onSetupDecisionTouched}
-            bots={bots}
-            isEditing={isEditing}
-            onClose={() => onOpenChange(false)}
           />
         </div>
 
@@ -290,7 +273,7 @@ export function AutomationEditorDialog({
           isEditing={isEditing}
           isSaving={isSaving}
           canSave={canSave && (surface !== 'chat' || chatSupported === true)}
-          hasProjects={repos.length > 0 || draft.bot !== null}
+          hasProjects={repos.length > 0}
           onOpenChange={onOpenChange}
           onSave={onSave}
         />

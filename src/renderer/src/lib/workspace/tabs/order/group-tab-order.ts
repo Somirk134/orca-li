@@ -41,8 +41,8 @@ export function getGroupVisibleTabOrder(
         ? { type: 'browser', id: tab.entityId, tabId: tab.id }
         : null
     }
-    if (tab.contentType === 'agent-session' || tab.contentType === 'room') {
-      // Structured chat and room tabs are self-backed: the unified tab is the entity, so none can be stale.
+    if (tab.contentType === 'agent-session') {
+      // Structured chat tabs are self-backed: the unified tab is the entity, so none can be stale.
       return { type: 'agent-session', id: tab.entityId, tabId: tab.id }
     }
     return editorEntityIds.has(tab.entityId)
@@ -52,8 +52,7 @@ export function getGroupVisibleTabOrder(
   const visibleIdOf = (tab: Tab): string =>
     tab.contentType === 'terminal' ||
     tab.contentType === 'browser' ||
-    tab.contentType === 'agent-session' ||
-    tab.contentType === 'room'
+    tab.contentType === 'agent-session'
       ? tab.entityId
       : tab.id
 

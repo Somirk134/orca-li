@@ -1,22 +1,14 @@
 import { agentQuestionNotices } from './rpc/methods/orchestration/messaging/agent-question-notices'
 import { announceAgentCliUpdatesFinished } from '../agent-cli-update/agent-cli-update-service'
-import { forgetPairedServerAsksOf } from './orchestration/federation/paired-server-asks/paired-server-ask-removal'
-import type { AgentMessageSource } from '../../shared/agent-session/journal/agent-session-message-source'
-import { chatMailPlace } from '../external-conversations/external-conversation-links'
-import * as botGroups from '../bots/bot-group-runtime'
-import * as botGroupRemote from '../bots/bot-group-remote-answers'
-import { chatReplyFollowUp } from './rpc/methods/orchestration/messaging/reply-follow-up'
+
 import type { SessionOptionValue } from '../../shared/native-chat/input/native-chat-session-options'
 import { conversationRecordReader } from './orchestration/addressing/session-lineage/structured-session-lineage'
-import { botSessionHooks } from '../bots/bot-turn-ended'
+
 import type { RuntimeLinearCommandSurface } from './integrations/linear/runtime-linear-command-surface'
 import { installRuntimeLinearCommandSurface } from './integrations/linear/runtime-linear-command-surface'
 import { publishNativeChatPreferenceChanges } from './agent-session/launch/runtime-native-chat-preference-events'
 import { publishSettingsChanges } from './client/settings/runtime-settings-change-events'
-import {
-  publishBotSidebarViewChanges,
-  publishWorkspaceViewChanges
-} from './client/settings/runtime-workspace-view-change-events'
+import { publishWorkspaceViewChanges } from './client/settings/runtime-workspace-view-change-events'
 import { syncPRAutoRefreshCadence } from '../github/pull-requests/refresh/pr-auto-refresh-cadence-sync'
 import { sidebarFactsRuntime } from './sidebar-inputs/orca-runtime-sidebar-temporal'
 import { OrcaRuntimeWithAgentQuestions } from './construction/orca-runtime-agent-questions'
@@ -66,46 +58,15 @@ import { HEADLESS_RUNTIME_WINDOW_ID } from '../../shared/remote-runtime/session-
 import { getHostDisplayLabelOverrides } from '../../shared/execution-host/host-setting-overrides'
 import type { OrchestrationDb } from './orchestration/db/orchestration-db'
 import { continueRestoredWorkerMailSoon } from './rpc/methods/orchestration/messaging/settled-worker-follow-through'
-import { scrubBotToolSecrets } from './rpc/methods/bots-tools'
+
 import {
   PeerMailRelay,
   type PeerServerAnswerStatus
 } from './orchestration/federation/peer-mail/peer-mail-relay'
 import { structuredAgentSessionHostTabId } from '../../shared/agent-session/view/structured-agent-session-host-tab-id'
-import { runtimeBotChatTreeIndex } from '../bots/bot-chat-tree-host'
 
 // oxlint-disable-next-line typescript/no-unsafe-declaration-merging -- SAFETY: The existing Linear installer supplies the canonical prototype surface.
 class OrcaRuntimeService extends OrcaRuntimeWithAgentQuestions {
-  protected override assertStructuredQueuedMessageAllowed(sessionId: string, messageId: string) {
-    botGroups.assertBotGroupQueuedMessageAllowed(this, sessionId, messageId)
-  }
-
-  // Bot rules only for bot sessions; lazy, as the base builds its mail delivery first.
-  protected override structuredMailOwner() {
-    return botGroups.botMailOwner(this)
-  }
-
-  protected override structuredMailReplyFollowUp = chatReplyFollowUp(this)
-
-  protected override chatConversationPlace(sessionId: string, from: AgentMessageSource) {
-    return this.store ? chatMailPlace(this.store, sessionId, from) : null
-  }
-
-  protected override botGroupRoomMailArrived(groupId: string): void {
-    botGroupRemote.remoteRoomMailArrived(botGroups.runtimeBotGroups(this), groupId)
-  }
-
-  // Runs only when a bot is deleted, before its workspace goes.
-  protected override leaveBotGroups(botId: string): Promise<void> {
-    forgetPairedServerAsksOf(this, botId)
-    return botGroups.runtimeBotGroups(this).removeBot(botId)
-  }
-
-  /** Moves a bot's saved tool values out of its folder and Claude's config before its CLI runs. */
-  protected override scrubBotToolSecrets(bot: Parameters<typeof scrubBotToolSecrets>[1]) {
-    return scrubBotToolSecrets(this, bot)
-  }
-
   // Lazy: the database can open, and arm relays, while the runtime is still constructing.
   declare private peerMailRelay: PeerMailRelay | undefined
 
@@ -208,13 +169,9 @@ class OrcaRuntimeService extends OrcaRuntimeWithAgentQuestions {
     registerWorktreeChangeInvalidator((repoId) => this.invalidateWorktreeCatalog(repoId))
     registerWorktreeCatalogRoutes(this.store)
     publishWorkspaceViewChanges(this.store, (event) => this.emitClientEvent(event))
-    publishBotSidebarViewChanges(this.store, () => this.notifyBotsChanged({ kinds: ['bot'] }))
     publishNativeChatPreferenceChanges(this.store, (event) => this.emitClientEvent(event))
     publishSettingsChanges(this.store, (event) => this.emitClientEvent(event))
     announceAgentCliUpdatesFinished((event) => this.emitClientEvent(event))
-    this.botSessions = botSessionHooks(this)
-    this.botChatTreeIndex = runtimeBotChatTreeIndex(this)
-    this.automation.botChat = botGroups.withGroupRoomChats(this, this.automation.botChat)
     syncPRAutoRefreshCadence(this.store)
   }
 
@@ -296,7 +253,6 @@ class OrcaRuntimeService extends OrcaRuntimeWithAgentQuestions {
 
   protected continueRestoredWorkerMail(db: OrchestrationDb): void {
     continueRestoredWorkerMailSoon(this, db, () => this._orchestrationDb === db)
-    botGroups.startBotGroupsSoon(this, () => this._orchestrationDb === db)
     this.startQuestionReconciler(db, (taker, ids, chat) =>
       agentQuestionNotices(this, taker, ids, chat)
     )

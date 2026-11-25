@@ -12,7 +12,6 @@ import {
   type AgentSessionFailureFact
 } from '../failures/agent-session-failure'
 import { agentJournalSubmissionKey } from '../journal/agent-session-journal-item-key'
-import { connectorMessageShownBlocks } from '../../connector-asker-prompt'
 import { isRootAgentJournalItem } from '../journal/agent-session-journal-producer'
 import {
   readAgentJournalTurn,
@@ -29,9 +28,6 @@ import {
 } from './structured-agent-session-command-entry'
 import type { NativeChatBlock } from '../../native-chat/native-chat-types'
 import { assistantProse } from './structured-agent-session-assistant-prose'
-import { tookOverPrompt } from '../../native-chat/took-over-notice'
-import { BOT_CREATED_STATUS_LABEL } from '../../bot-created-kickoff'
-import { isQuietBotResult } from '../../bot-quiet-result'
 
 export type StructuredAgentSessionLatestRequest = {
   kind: 'turn' | 'refused-send'
@@ -197,10 +193,7 @@ export function latestStructuredAgentSessionPrompt(
   if (body?.kind !== 'message') {
     return ''
   }
-  // Orca's kickoff to a new bot is not the owner's words; a hand-over's goal is.
-  return body.origin === 'bot-created'
-    ? BOT_CREATED_STATUS_LABEL
-    : (tookOverPrompt(body) ?? messageProse(connectorMessageShownBlocks(body)))
+  return messageProse(body.blocks)
 }
 
 export function latestStructuredAgentSessionUserItem(
@@ -285,31 +278,6 @@ export function latestStructuredAgentSessionAssistantMessage(
     }
     const prose = rootAssistantProse(item)
     if (prose.trim()) {
-      return prose
-    }
-  }
-  return ''
-}
-
-/** What a preview shows: the latest answer, or after a bot's quiet one, its newest answer that said something. */
-export function latestStructuredAgentSessionReportedMessage(
-  items: readonly AgentJournalRenderItem[],
-  bodyOf: AgentJournalBodyLookup | undefined,
-  /** Only a bot's quiet marker is no answer; any other agent's is its words. */
-  botSession: boolean
-): string {
-  const latest = latestStructuredAgentSessionAssistantMessage(items, bodyOf)
-  if (!botSession || !isQuietBotResult(latest)) {
-    return latest
-  }
-  const commandTurns = commandTurnsOf(items, bodyOf)
-  for (let index = items.length - 1; index >= 0; index -= 1) {
-    const item = items[index]
-    if (!item || isStructuredAgentSessionCommandRow(item, commandTurns)) {
-      continue
-    }
-    const prose = rootAssistantProse(item)
-    if (prose.trim() && !isQuietBotResult(prose)) {
       return prose
     }
   }

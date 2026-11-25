@@ -16,8 +16,6 @@ import type { RuntimeProjectGroupDependencies } from './runtime-project-group-co
 export type FolderWorkspaceDeleteOptions = FolderWorkspaceMutationOptions & {
   runHooks?: boolean
   allowFailedArchiveHook?: boolean
-  /** Bot homes are torn down by the bot's own delete, which checks for unsaved drafts only before it starts. */
-  discardUnsavedDrafts?: boolean
 }
 
 function hasUnsavedDraft(
@@ -29,17 +27,6 @@ function hasUnsavedDraft(
       .getWorkspaceSession?.(hostId)
       ?.openFilesByWorktree?.[ownerKey]?.some((file) => file.dirtyDraftContent !== undefined)
   )
-}
-
-/** For the bot delete, before it starts: refuses when its listed home's session holds unsaved editor text. */
-export function refuseUnsavedFolderDrafts(
-  store: NonNullable<ReturnType<RuntimeProjectGroupDependencies['getStore']>>,
-  folderWorkspaceId: string
-): void {
-  const listed = store.getFolderWorkspaces?.().some((entry) => entry.id === folderWorkspaceId)
-  if (listed && hasUnsavedDraft(store, folderWorkspaceKey(folderWorkspaceId))) {
-    throw new Error(UNSAVED_DRAFTS_REMOVAL_REFUSAL)
-  }
 }
 
 export async function deleteFolderWorkspaceRow(
@@ -62,11 +49,7 @@ export async function deleteFolderWorkspaceRow(
   // The purge drops the session's unsaved editor text, which lives nowhere else; desktop blocks first.
   // Checked again before the purge: a draft can land while the archive hook or teardown runs.
   const refuseUnsavedDrafts = (): void => {
-    if (
-      workspace &&
-      !options.discardUnsavedDrafts &&
-      hasUnsavedDraft(store, folderWorkspaceKey(folderWorkspaceId))
-    ) {
+    if (workspace && hasUnsavedDraft(store, folderWorkspaceKey(folderWorkspaceId))) {
       throw new Error(UNSAVED_DRAFTS_REMOVAL_REFUSAL)
     }
   }

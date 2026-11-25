@@ -33,7 +33,6 @@ import {
 import { getShownWorkspaceViewSections } from '../../../../../../shared/workspace-view/workspace-view-options'
 import { useTranslate } from '@/i18n/use-translate'
 import { SidebarGroupByToggle } from './SidebarGroupByToggle'
-import { HideBotCreatedFilterRow } from '@/components/bots/HideBotCreatedFilterRow'
 import { withoutHiddenRepos } from '../../../../../../shared/project/catalog/hidden-projects'
 import { selectDrawsNewWorktreeCards } from '@/store/appearance/worktree-card-style'
 
@@ -275,8 +274,6 @@ export function WorkspaceOptionsMenuItems({
               </Fragment>
             )
           })}
-          {/* Desktop-only: bots live on this computer, so it stays out of the shared option list. */}
-          {section === 'filters' && <HideBotCreatedFilterRow />}
         </Fragment>
       ))}
     </>

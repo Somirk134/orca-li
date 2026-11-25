@@ -1,5 +1,8 @@
-import { codexBotToolsThreadConfig, readCodexStdioToolNames } from '../../../bots/bot-tools-codex'
-import { withBotLaunchToolsEnv } from '../../../bots/bot-launch-tools'
+import {
+  codexMcpServersThreadConfig,
+  readCodexStdioToolNames
+} from '../../../mcp-servers/mcp-server-codex'
+import { withMcpLaunchToolsEnv } from '../../../mcp-servers/mcp-launch-tools'
 import { pathEnvRelativeTo } from '../../../../shared/shell/command-resolution/node-cli-command-resolution'
 import { waitForPromiseWithSignal } from '../../../../shared/concurrency/abort-signal-reason'
 import {
@@ -31,7 +34,6 @@ import type { StructuredAgentLaunchPartResolver } from '../../../runtime/agent-s
 import type { CodexStructuredLaunch } from '../session-lifecycle/codex-structured-session-state'
 import { codexStructuredPermissionPolicy } from '../../../../shared/agent-launch/permissions/codex-permission-policy'
 import { codexStructuredLaunchArgs } from './codex-structured-launch-args'
-import { codexReadOnlyThreadConfig } from '../prompts/codex-structured-read-only'
 import { codexOrcaHooksOffArgs } from './codex-structured-orca-hooks-off'
 import { getSystemCodexHomePath } from '../../configuration/homes/codex-home-paths'
 import {
@@ -172,10 +174,9 @@ export function codexStructuredLaunchPart(
     )
     const tools = await basis.toolServers()
     const codexHome = accountHome.path || environment?.CODEX_HOME || getSystemCodexHomePath()
-    const threadConfig = basis.readOnly
-      ? codexReadOnlyThreadConfig(basis.readOnly)
-      : tools.servers.length > 0
-        ? codexBotToolsThreadConfig(tools, await readCodexStdioToolNames(codexHome))
+    const threadConfig =
+      tools.servers.length > 0
+        ? codexMcpServersThreadConfig(tools, await readCodexStdioToolNames(codexHome))
         : null
     // Codex saves a thread at its first turn; one that exchanged a turn lost its history, not nothing.
     // Turns written since this thread's creation fence ran on it, even before Codex echoed the send.
@@ -216,11 +217,10 @@ export function codexStructuredLaunchPart(
                 )
             }
           : {}),
-        ...(threadConfig ? { threadConfig } : {}),
-        ...(basis.readOnly && threadConfig ? { readOnly: basis.readOnly } : {})
+        ...(threadConfig ? { threadConfig } : {})
       },
       env: withNativeChatVisualsEnv(
-        withBotLaunchToolsEnv(
+        withMcpLaunchToolsEnv(
           { ...environment, ...(accountHome.path ? { CODEX_HOME: accountHome.path } : {}) },
           tools
         ),

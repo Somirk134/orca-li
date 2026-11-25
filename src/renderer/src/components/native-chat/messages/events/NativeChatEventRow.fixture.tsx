@@ -1,7 +1,6 @@
 import { defineFixture } from '../../../../component-fixtures/component-fixture'
 import { acceptedAgentStatuses } from '@/store/slices/agent-status/status-ownership/accepted-agent-statuses'
 import { makeTab } from '@/store/terminals/testing/terminal-tab.test-fixture'
-import type { BotItemNoteEntry } from '../../../../../../shared/bots/bot-item-note'
 import type { NativeChatMessage } from '../../../../../../shared/native-chat/native-chat-types'
 import { projectStructuredAgentStartItem } from '../../../../../../shared/native-chat/transcript/messages/structured-agent-start-projection'
 import { buildNativeChatTranscriptSlots } from '../../conversation/slots/native-chat-transcript-slots'
@@ -15,12 +14,6 @@ import type { OrchestrationSessionWorker } from '../../../../../../shared/orches
 import { NATIVE_CHAT_ROW_GAP_PX } from '../../viewport/virtualization/native-chat-row-height-estimate'
 
 const at = Date.parse('2026-11-20T15:14:00Z')
-const readiness = {
-  uid: 'item-1',
-  number: 1,
-  title: '1.4.268 readiness: three P1s (crash on resume, stale badge, slow open)',
-  status: 'working' as const
-}
 const worker = '# Validate a release readiness finding (investigate only: no code changes, no PRs)'
 
 let rowAt = at
@@ -56,30 +49,6 @@ function started(turn: string, dispatchId: string): [NativeChatMessage, string] 
   return [message, turn]
 }
 
-const linked = (turn: string, dispatchId: string) =>
-  row(turn, {
-    role: 'system',
-    blocks: [],
-    botItemNote: {
-      noteId: `note-${rowCount}`,
-      by: 'bot',
-      entries: [
-        {
-          ...readiness,
-          event: 'linked',
-          refs: [`dispatch:${dispatchId}`],
-          names: { [`dispatch:${dispatchId}`]: worker }
-        }
-      ]
-    }
-  })
-
-const addedAndMoved: BotItemNoteEntry[] = [
-  { ...readiness, status: 'planned', event: 'made' },
-  { ...readiness, status: 'planned', event: 'linked', refs: ['dispatch:ctx_1'] },
-  { ...readiness, event: 'status', from: 'planned', to: 'working' }
-]
-
 const transcript = [
   row('t1', {
     role: 'system',
@@ -95,21 +64,12 @@ const transcript = [
         dtstart: at,
         rrule: 'FREQ=DAILY;BYHOUR=9;BYMINUTE=0',
         workspaceId: null
-      },
-      resultsTo: 'chat'
+      }
     }
   }),
-  row('t1', {
-    role: 'system',
-    blocks: [],
-    botItemNote: { noteId: 'note-added', by: 'bot', entries: addedAndMoved }
-  }),
   started('t1', 'ctx_1'),
-  // As in a real chat: the next link lands just before its start card, which comes a moment later.
-  linked('t1', 'ctx_2'),
   started('t2', 'ctx_2'),
-  row('t3', { role: 'user', blocks: [{ type: 'text', text: 'Link the first worker again.' }] }),
-  linked('t3', 'ctx_1')
+  row('t3', { role: 'user', blocks: [{ type: 'text', text: 'Check the first worker again.' }] })
 ]
 
 const workspace = 'activity-rows-fixture'

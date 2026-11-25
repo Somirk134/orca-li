@@ -1,7 +1,6 @@
 import { defineFixture } from '../../../../component-fixtures/component-fixture'
 import type { NativeChatMessage } from '../../../../../../shared/native-chat/native-chat-types'
 import type { AgentMessageSource } from '../../../../../../shared/agent-session/journal/agent-session-message-source'
-import type { BotItemNoteEntry } from '../../../../../../shared/bots/bot-item-note'
 import type { NativeChatTranscriptRowContext } from '../../messages/rows/NativeChatTranscriptRow'
 import { buildNativeChatTranscriptSlots } from '../../conversation/slots/native-chat-transcript-slots'
 import { NativeChatTranscriptRowStack } from './NativeChatTranscriptItems'
@@ -43,53 +42,15 @@ const workerUpdate = (id: string, name: string): NativeChatMessage =>
     } satisfies AgentMessageSource
   })
 
-const itemMail: AgentMessageSource = {
-  kind: 'agent',
-  senders: [],
-  orchestration: {
-    message: 'mail-notice',
-    mailbox: 'term_agent',
-    dispatchId: null,
-    messages: [{ messageId: 'msg_item_1', runId: 'r', from: 'orca:items' }]
-  }
-}
-
-const item = (number: number, title: string, status: BotItemNoteEntry['status']) => ({
-  uid: `item-${number}`,
-  number,
-  title,
-  status
-})
-
-const note = (id: string, by: 'bot' | 'owner', entries: BotItemNoteEntry[]): NativeChatMessage =>
-  row(id, 'system', '', { botItemNote: { noteId: id, by, entries } })
-
-const commentBox = item(1, 'Item comment box: @ and / pickers in the composer', 'working')
-const send = item(2, 'Send without a chat lands in Home', 'working')
-const stop = item(3, 'Workers that stop (quota error or silent exit) never report', 'working')
-
 const messages: NativeChatMessage[] = [
   row('ask', 'user', 'Can you split the item comment work into its own PR?'),
   row('reply-1', 'assistant', 'On it. I asked two workers to take the pickers and the mail turn.'),
   workerUpdate('w1', 'Item comment box @ and / pickers'),
   workerUpdate('w2', 'Agent group room mail-turn @mention routing'),
-  note('n1', 'bot', [{ ...send, event: 'commented', text: 'Repro found.' }]),
-  note('n2', 'bot', [
-    { ...commentBox, status: 'done', event: 'status', from: 'working', to: 'done' }
-  ]),
-  note('n3', 'bot', [{ ...stop, event: 'commented', text: 'Still open.' }]),
-  note('n4', 'bot', [
-    { ...commentBox, status: 'needs_you', event: 'status', from: 'working', to: 'needs_you' }
-  ]),
   row('reply-2', 'assistant', 'Moved to a new PR and asked you about the picker item.'),
-  row('mail', 'user', '', { from: itemMail }),
-  note('o1', 'owner', [
-    { ...send, event: 'status', from: 'planned', to: 'working' },
-    { ...send, event: 'commented', text: 'Yes, drop it' }
-  ]),
   row('reply-3', 'assistant', 'Dropped it from the PR.')
 ]
-const turnKeys = ['ask', 'ask', 'w1', 'w2', 'w2', 'w2', 'w2', 'w2', 'w2', 'mail', 'mail', 'mail']
+const turnKeys = ['ask', 'ask', 'w1', 'w2', 'ask', 'ask']
 
 const slots = buildNativeChatTranscriptSlots({
   messages,
@@ -117,7 +78,7 @@ const context: NativeChatTranscriptRowContext = {
   onRevealDiff: () => {}
 }
 
-/** A chat's mix: your message, replies, worker updates, item lines, and your item move with a comment. */
+/** A chat with ordinary prompts, replies and worker updates. */
 export const activityMix = defineFixture({
   width: 720,
   render: () => (

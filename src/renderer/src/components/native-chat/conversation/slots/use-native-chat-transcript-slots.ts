@@ -3,7 +3,7 @@ import {
   nativeChatMarkdownImageSources,
   nativeChatVisualMarkdownImageSources
 } from '../../markdown/native-chat-markdown-image-sources'
-import { useContext, useMemo, useState } from 'react'
+import { useContext, useMemo } from 'react'
 import {
   nativeChatLiveLine,
   type NativeChatLiveLine
@@ -16,11 +16,6 @@ import {
 import type { NativeChatSideChatForkPoint } from '../../messages/actions/native-chat-side-chat-fork-point'
 import type { NativeChatTranscriptSlotsInput } from './native-chat-transcript-input'
 import { useNativeChatWorkers } from '../../native-chat-workers-context'
-import {
-  NO_LEAVING_TURNS,
-  useNativeChatQuietTurnLeave
-} from '../turns/use-native-chat-quiet-turn-leave'
-
 /** Choose slots/activity together so reasoning shown by the activity line never also gets a transcript row. */
 export function useNativeChatTranscriptSlots({
   line,
@@ -91,8 +86,7 @@ export function useNativeChatTranscriptSlots({
     ]
   )
   const liveReasoningId = liveLine?.reasoning?.message.id ?? null
-  const [leavingTurnKeys, setLeavingTurnKeys] = useState(NO_LEAVING_TURNS)
-  const { slots, forkPoint, quietTurnKeys } = useMemo(
+  const { slots, forkPoint } = useMemo(
     () =>
       buildNativeChatTranscript({
         imageSources,
@@ -111,11 +105,9 @@ export function useNativeChatTranscriptSlots({
         subagentHeads,
         liveReasoningId,
         forkOffer,
-        workers,
-        leavingTurnKeys
+        workers
       }),
     [
-      leavingTurnKeys,
       workers,
       expandedTurnKeys,
       imageSources,
@@ -135,12 +127,5 @@ export function useNativeChatTranscriptSlots({
       unresolvedRowIds
     ]
   )
-  useNativeChatQuietTurnLeave({
-    quietTurnKeys,
-    liveTurnKey,
-    working: isWorking || lifecycleWorking,
-    leaving: leavingTurnKeys,
-    setLeaving: setLeavingTurnKeys
-  })
   return { slots, forkPoint, liveLine }
 }

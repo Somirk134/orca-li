@@ -1,7 +1,6 @@
 import type { SetupTrustMismatch } from '../../worktree/create-types'
 import type { TaskSourceContext, WorkspaceRunContext } from '../../work-items/task-source-context'
-import type { AutomationRunEvent } from '../../automation-event-triggers'
-import type { AutomationTriggeredBy } from '../../bots/bot-acts-for'
+import type { AutomationRunEvent, AutomationTriggeredBy } from './automation-history-facts'
 
 export type AutomationRunStatus =
   | 'pending'

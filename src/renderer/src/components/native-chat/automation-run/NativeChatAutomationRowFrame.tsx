@@ -1,20 +1,17 @@
 import type { ReactNode, Ref } from 'react'
-import type { AutomationRowMark } from '../../../../../shared/automations/automation-chat-row'
+import { Clock } from 'lucide-react'
 import { NativeChatEventRow } from '../messages/events/NativeChatEventRow'
 import {
   NATIVE_CHAT_INLINE_NAME,
   NATIVE_CHAT_ROW_SHARE
 } from '../messages/events/native-chat-inline-chip'
-import { NativeChatAutomationMark } from './NativeChatAutomationMark'
 
 /** An opened row's section heading, and its muted lines. */
-export const ROW_HEADING = 'mt-2.5 mb-0.5 text-xs font-normal text-muted-foreground first:mt-0'
 export const ROW_NOTE = 'text-xs text-muted-foreground'
 
 /** Every automation row in a chat, as a status row: its trigger's mark, "<lead> · <name> · <status>"
  *  (or "<lead> <name>" for a verb such as Couldn't start), then its details when opened. */
 export function NativeChatAutomationRowFrame({
-  mark,
   lead,
   name,
   status,
@@ -28,7 +25,6 @@ export function NativeChatAutomationRowFrame({
   clampDetails,
   children
 }: {
-  mark: AutomationRowMark
   lead: string
   name: string
   status?: string | null
@@ -50,7 +46,7 @@ export function NativeChatAutomationRowFrame({
     : [lead, name, ...after].join(' · ')
   return (
     <NativeChatEventRow
-      icon={<NativeChatAutomationMark mark={mark} />}
+      icon={<Clock className="size-3.5" />}
       badge={failed ? 'failed' : null}
       label={label}
       action={action}

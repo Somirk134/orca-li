@@ -46,7 +46,6 @@ export function renderWorktreeCardIndicators(
           comment={card.metaComment}
           automationProvenance={card.metaAutomationProvenance}
           cliProvenance={card.metaCliProvenance}
-          bot={card.metaBot}
           className="ml-0 pr-0"
         />
       )}
@@ -83,7 +82,6 @@ export function WorktreeCardMetaDetailsHover({
       comment={card.metaComment}
       automationProvenance={card.metaAutomationProvenance}
       cliProvenance={card.metaCliProvenance}
-      bot={card.metaBot}
       detailsAfter={card.hasPorts ? <WorktreeCardPortsDetails ports={workspacePorts} /> : null}
       hoverControl={card.detailsHoverControl}
       onEditIssue={affiliateListMode ? undefined : card.handleEditIssue}
@@ -139,7 +137,6 @@ export function WorktreeCardIdentityHover({
       comment={card.hoverComment}
       automationProvenance={card.metaAutomationProvenance}
       cliProvenance={card.metaCliProvenance}
-      bot={card.metaBot}
       branchName={branchName}
       workspaceTitle={workspaceTitle}
       workspaceTitleRenameDisabled={card.isDeleting || affiliateListMode}

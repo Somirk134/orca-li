@@ -93,7 +93,7 @@ function mail(
 const today = new Date().setHours(14, 10, 0, 0)
 const text = (value: string): NativeChatBlock[] => [{ type: 'text', text: value }]
 const reviewer = { name: 'Eng - Reviewer', address: 'dispatch:reviewer' }
-const builder = { name: 'Eng-Bot-Builder', address: 'term_builder' }
+const builder = { name: 'Eng - Builder', address: 'term_builder' }
 const longName = {
   name: 'Orchestration builder for the whole team',
   address: 'dispatch:long'
@@ -146,12 +146,6 @@ const started = projectStructuredAgentStartItem({
     }
   }
 })!
-// A start joined with the item it was for.
-const startedForItem: NativeChatMessage = {
-  ...started,
-  id: 'preview-started-item',
-  agentStartItems: [{ uid: 'item-12', number: 12, title: 'Share dialog polish', status: 'working' }]
-}
 // A long worker title, item title and task: the task gives way first, then the title, then the item.
 const startedLong = projectStructuredAgentStartItem({
   itemId: 'preview-started-long',
@@ -168,22 +162,6 @@ const startedLong = projectStructuredAgentStartItem({
     }
   }
 })!
-const startedLongForItem: NativeChatMessage = {
-  ...startedLong,
-  id: 'preview-started-long-item',
-  agentStartItems: [
-    { uid: 'item-31', number: 31, title: 'Switch usage and continue', status: 'working' }
-  ]
-}
-// Two items can need more than the row has; past the floors the names clip.
-const startedLongForItems: NativeChatMessage = {
-  ...startedLong,
-  id: 'preview-started-long-items',
-  agentStartItems: [
-    ...(startedLongForItem.agentStartItems ?? []),
-    { uid: 'item-32', number: 32, title: 'Usage meter after a switch', status: 'planned' }
-  ]
-}
 const workers: OrchestrationSessionWorker[] = [
   {
     dispatchId: 'task-dispatch',
@@ -214,19 +192,7 @@ function rows() {
           runtimeContext={runtimeContext}
         />
         <MessageRow
-          message={startedForItem}
-          expandSignal={false}
-          onScrollMessageToTop={() => {}}
-          runtimeContext={runtimeContext}
-        />
-        <MessageRow
-          message={startedLongForItem}
-          expandSignal={false}
-          onScrollMessageToTop={() => {}}
-          runtimeContext={runtimeContext}
-        />
-        <MessageRow
-          message={startedLongForItems}
+          message={startedLong}
           expandSignal={false}
           onScrollMessageToTop={() => {}}
           runtimeContext={runtimeContext}

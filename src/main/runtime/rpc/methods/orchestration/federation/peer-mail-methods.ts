@@ -5,7 +5,6 @@ import { isGeneratedId } from '../../../../orchestration/db/generated-id'
 import type { OrchestrationDb } from '../../../../orchestration/db/orchestration-db'
 import type { FederationRelayItemRow } from '../../../../orchestration/db/orchestration-records'
 import { withDeliveryHoldWarning } from '../messaging/send-delivery-hold'
-import { deliverPeerMailToBot } from './peer-mail-bot-delivery'
 import { storePeerMailForAgent } from './peer-mail-agent-store'
 import { peerMailSenderSnapshot } from '../../../../orchestration/federation/peer-mail/peer-mail-sender-snapshot'
 import { waitForPeerMail } from '../../../../orchestration/federation/peer-mail/peer-mail-waiters'
@@ -108,7 +107,7 @@ export const ORCHESTRATION_PEER_MAIL_METHODS = [
       if (/^(run|dispatch|task):/.test(params.to) || params.to.startsWith('@')) {
         throw new OrchestrationError(
           'invalid_argument',
-          `--on sends to one agent or bot on this server; ${params.to} is a mailbox. Nothing was delivered.`,
+          `--on sends to one agent on this server; ${params.to} is a mailbox. Nothing was delivered.`,
           NOTHING_DELIVERED
         )
       }
@@ -131,8 +130,8 @@ export const ORCHESTRATION_PEER_MAIL_METHODS = [
         }
         const receipt = { message: { id: params.messageId, to: params.to } }
         const stored = db.getMessageById(params.messageId)
-        // A retry reads the hold again; bot mail reports none, as its first answer did, and read mail is held no longer.
-        return !stored || db.getBotRequest(params.messageId)
+        // A retry reads the hold again; read mail is held no longer.
+        return !stored
           ? receipt
           : withDeliveryHoldWarning(receipt, runtime, db, stored.to_handle, stored.read !== 0)
       }
@@ -142,14 +141,9 @@ export const ORCHESTRATION_PEER_MAIL_METHODS = [
         return replayed
       }
       const senderSnapshot = peerMailSenderSnapshot(params.senderLabel, params.sender)
-      const routed = await deliverPeerMailToBot(runtime, params, peerFingerprint, senderSnapshot)
-      if (routed === 'delivered') {
-        return { message: { id: params.messageId, to: params.to } }
-      }
-      const { to, body = params.body } = routed
       const landed = await storePeerMailForAgent(
         runtime,
-        { ...params, to, body, peerFingerprint, senderSnapshot },
+        { ...params, peerFingerprint, senderSnapshot },
         delivered,
         // An older sending Orca ignores the warnings; the sender learns the mail waits unread.
         (stored, takenByWaiter) =>

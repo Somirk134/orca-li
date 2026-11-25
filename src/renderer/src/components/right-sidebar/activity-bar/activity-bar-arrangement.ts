@@ -41,23 +41,6 @@ export function mergeActivityOrder(saved: string[], reordered: string[]): string
   return slots.map((id) => (available.has(id) ? reordered[index++] : id))
 }
 
-export function reorderActivityOrders(
-  orders: { order: string[]; botOrder: string[] },
-  isBotPage: boolean,
-  reordered: string[]
-): { order: string[]; botOrder: string[] } {
-  return isBotPage
-    ? { ...orders, botOrder: mergeActivityOrder(orders.botOrder, reordered) }
-    : { ...orders, order: mergeActivityOrder(orders.order, reordered) }
-}
-
-export function activityOrderForPage(
-  orders: { order: string[]; botOrder: string[] },
-  isBotPage: boolean
-): string[] {
-  return isBotPage ? orders.botOrder : orders.order
-}
-
 /**
  * Reorders the strip's tabs among their own strip slots, then lists the tabs under More after them in
  * their current order. A pinned active tab therefore can't push a strip tab under More. Returns null

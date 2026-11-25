@@ -5,15 +5,9 @@ import { readCallerStoreInstallationId } from '../../hosts/platform-probe/host-d
 import { getCanonicalUserDataPath } from '../../../persistence/loading-store/user-data-path'
 import type { CrossStoreParentRef } from '../../../../shared/worktree/lineage-types'
 import { supportsCrossStoreLineage } from '../../../../shared/remote-runtime/protocol/worktree-runtime-capabilities'
-import { isInBotHome } from '../../../bots/bot-home-membership'
 import { resolveDispatchCallerWorktreeId } from '../../rpc/methods/orchestration/orchestration-caller-workspace'
 
-/**
- * The parent a `--on <server>` worktree nests under on this machine: the coordinator's workspace
- * for `new-child`, and for any create from a bot's home, as a local create there is the bot's
- * (`botCreatedLineage`). Other `new-top-level` starts get none. A server without cross-machine
- * parents still gets the worker, as a top-level worktree with a warning.
- */
+/** A new child nests under the caller's workspace on the coordinating computer. */
 export async function resolveFederatedChildParent(args: {
   runtime: Pick<
     OrcaRuntimeService,
@@ -22,7 +16,6 @@ export async function resolveFederatedChildParent(args: {
     | 'showManagedWorktree'
     | 'resolveCallerParentForAnotherStore'
     | 'getRuntimeId'
-    | 'bots'
   >
   worktree: 'new-child' | 'new-top-level'
   from: string
@@ -36,25 +29,13 @@ export async function resolveFederatedChildParent(args: {
 > {
   const { runtime } = args
   const topLevel = args.worktree === 'new-top-level'
-  if (topLevel && runtime.bots.list().length === 0) {
+  if (topLevel) {
     return undefined
   }
   // Orchestration's caller authority picks the workspace; the shared builder verifies and names it.
   // A caller it can't place starts top-level, as new-top-level always did.
-  const callerId = await resolveDispatchCallerWorktreeId(
-    runtime,
-    args.from,
-    args.callerSession
-  ).catch((error: unknown) => {
-    if (topLevel) {
-      return undefined
-    }
-    throw error
-  })
-  if (
-    callerId === undefined ||
-    (topLevel && !isInBotHome(runtime.bots, { workspaceId: callerId }))
-  ) {
+  const callerId = await resolveDispatchCallerWorktreeId(runtime, args.from, args.callerSession)
+  if (callerId === undefined) {
     return undefined
   }
   const notNested = async (why: string) => {
@@ -72,10 +53,6 @@ export async function resolveFederatedChildParent(args: {
     await readCallerStoreInstallationId(runtime.getRuntimeId(), getCanonicalUserDataPath())
   )
   if ('reason' in resolved) {
-    // A bot asked for no parent; pointing it at new-top-level would only repeat this.
-    if (topLevel) {
-      return notNested(resolved.reason.replace(/\.$/, ''))
-    }
     throw new OrchestrationError(
       'invalid_argument',
       `--worktree new-child can't nest under this workspace: ${resolved.reason} Use --worktree new-top-level.`

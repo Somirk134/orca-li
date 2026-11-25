@@ -3,7 +3,6 @@ import type { RuntimeStore } from '../../runtime/construction/runtime-store-cont
 import { composeWorktreeHostIdentity } from '../../../shared/worktree/host-qualified-identity'
 import { isWorktreeRetiredByRemoval } from '../../../shared/worktree/removal/removal-visibility'
 import {
-  folderWorkspaceKey,
   parseWorkspaceKey,
   worktreeWorkspaceKey
 } from '../../../shared/workspace/identity/workspace-scope'
@@ -29,12 +28,11 @@ export function summaryIdentity(summary: RuntimeWorktreePsSummary): string {
 }
 
 /** Each listed worktree's folder siblings by host identity: the others its folder workspace's Source
- * Control lists, attached worktrees and their lineage children alike, on any host. A bot's home is
- * not one piece of work, so its workspaces stay independent.
+ * Control lists, attached worktrees and their lineage children alike, on any host.
  *
  * A parent in another Orca store keeps that link only in the child's store, so each side sees half:
- * a child here whose parent is elsewhere may be in a folder there, so it is held (workers and bot
- * hand-overs aside), and this host's folders learn of children in paired servers' stores from
+ * a child here whose parent is elsewhere may be in a folder there, so it is held (workers
+ * aside), and this host's folders learn of children in paired servers' stores from
  * `readPairedFolderChildren`. A headless server can't reach the other servers its clients pair, so
  * children elsewhere of its own folders stay unseen. */
 export async function folderSiblingsByWorktree(
@@ -42,9 +40,6 @@ export async function folderSiblingsByWorktree(
   summaries: readonly RuntimeWorktreePsSummary[],
   readPairedFolderChildren?: () => Promise<PairedFolderChildren>
 ): Promise<(summary: RuntimeWorktreePsSummary) => string[]> {
-  const botHomes = new Set(
-    (store.getBots?.() ?? []).map((bot) => folderWorkspaceKey(bot.folderWorkspaceId))
-  )
   const folderEdges = store.getAllWorkspaceLineage?.() ?? {}
   const parentEdges = store.getAllWorktreeLineage?.() ?? {}
   const crossStoreEdges = store.getAllCrossStoreWorkspaceLineage?.() ?? {}
@@ -67,7 +62,7 @@ export async function folderSiblingsByWorktree(
         ? row.workspaceLineage?.parentWorkspaceKey
         : folderEdges[worktreeWorkspaceKey(id)]?.parentWorkspaceKey
       if (folderKey) {
-        return botHomes.has(folderKey) ? null : folderKey
+        return folderKey
       }
       const elsewhere = row ? row.crossStoreParent : crossStoreEdges[worktreeWorkspaceKey(id)]
       if (elsewhere) {

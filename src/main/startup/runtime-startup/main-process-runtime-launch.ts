@@ -38,10 +38,7 @@ import { registerCliForHeadlessServe } from '../serve-launch/serve-cli-registrat
 import { startAppImageCopyPreExtraction } from '../../cli/appimage/appimage-copy-pre-extraction'
 import { scheduleAllPendingHistoryTreeRemovals } from '../../pty/history/terminal-history-deletion'
 import { triggerStartupNotificationRegistration } from '../../ipc/notifications/startup-notification-registration'
-import {
-  connectMainProcessConnectorCloud,
-  installMainProcessConnectorCloud
-} from '../cloud-startup/main-process-connector-startup'
+
 import { mainProcessState as state } from '../main-process-state'
 import { logStartupMilestone } from '../diagnostics/startup-diagnostics'
 import { setupHeadlessServeAutoUpdater } from '../../updater/lifecycle/main-window-updater'
@@ -129,7 +126,6 @@ async function launchServeMode(
 ): Promise<void> {
   // Headless serve has no first paint to prioritize; apply persisted proxy before relay/CLI/RPC fetchers.
   await state.initialProxyApplicationReady
-  connectMainProcessConnectorCloud()
   // Give WSL registration brief migration time without letting slow repair hold all RPC readiness.
   logStartupMilestone('wsl-cli-barrier-start')
   await state.managedWslCliStartupBarrierReady
@@ -228,7 +224,6 @@ async function launchDesktopMode(
       showRuntimeRpcStartupFailureDialog(win, runtimeRpcStartResult.error)
     )
   }
-  connectMainProcessConnectorCloud()
   // Create the window before awaiting proxy readiness; the request guard already fences fetches.
   await state.initialProxyApplicationReady
   // Apply persisted proxy before the push gateway's first request.
@@ -264,7 +259,6 @@ export async function initializeMainProcessRuntimeLaunch(
   state.serveOptions = serveOptions
   installCloudSessionShutdownFlush()
   const runtimeRpc = installRuntimeRpc(runtime, serveOptions)
-  installMainProcessConnectorCloud(serveOptions !== null)
   const shellPathReady = shellPathHydration.whenReady()
   // Publish the same shell-PATH generation to renderer Git and terminal startup barriers.
   state.shellPathReady = shellPathReady

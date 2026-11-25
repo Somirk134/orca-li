@@ -1,7 +1,7 @@
 import type { Tab } from '../../../../../shared/workspace-layout/tab-groups/tab-types'
 
 /**
- * Unpinned tabs left or right of `itemId` in `displayedOrder`, the order the tab bar draws (a bot's pinned Home first
+ * Unpinned tabs left or right of `itemId` in `displayedOrder`, the order the tab bar draws (pinned tabs first
  * wherever it is stored), so the closed set matches what the menu shows beside the tab.
  */
 export function directionalCloseIds(

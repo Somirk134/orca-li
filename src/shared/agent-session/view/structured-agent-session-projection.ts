@@ -192,9 +192,7 @@ export function projectStructuredAgentSessionStatusState(
   currentFence?: number | null,
   scope?: StructuredAgentSessionWorkScope,
   /** An indexed read of these rows by id, so per-write status finds command turns without scanning history. */
-  itemOf?: (itemId: string) => AgentJournalRenderItem | null,
-  /** A bot's session, whose quiet-marker answers the preview skips. */
-  botSession = false
+  itemOf?: (itemId: string) => AgentJournalRenderItem | null
 ): {
   summary: StructuredAgentSessionStatusProjection
   latestRequest: StructuredAgentSessionLatestRequest | null
@@ -226,7 +224,7 @@ export function projectStructuredAgentSessionStatusState(
     : undefined
   const workingSends = status === 'working' ? submissions : []
   const lastAssistantMessage = normalizeOptionalField(
-    currentStructuredAgentSessionAnswer(items, workingSends, bodyOf, botSession, currentFence),
+    currentStructuredAgentSessionAnswer(items, workingSends, bodyOf, currentFence),
     AGENT_STATUS_MAX_FIELD_LENGTH
   )
   const latestRequest = latestStructuredAgentSessionRequest(items, submissions, bodyOf)

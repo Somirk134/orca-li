@@ -71,22 +71,15 @@ export type SessionWorkersRuntime = Pick<
  *  `stopped`, as one that exited without reporting does. Its Dispatch stays open, so a coordinator's read leaves this off. */
 export type DispatchWorkersReadOptions = { lostTerminalsEnded?: boolean }
 
-/** The workers a chat started, newest first, as its execution host sees them; with `connectorOnly`,
- *  only those a turn its connector conversation woke started. */
+/** The workers a chat started, newest first, as its execution host sees them. */
 export async function readSessionWorkers(
   runtime: SessionWorkersRuntime,
   session: string,
-  options: { connectorOnly?: boolean } & DispatchWorkersReadOptions = {}
+  options: DispatchWorkersReadOptions = {}
 ): Promise<OrchestrationSessionWorker[]> {
   const db = runtime.getOrchestrationDb()
   const ids = db.listDispatchIdsCreatedBySession(session, ORCHESTRATION_SESSION_WORKERS_LIMIT)
-  return readDispatchWorkers(
-    runtime,
-    options.connectorOnly
-      ? ids.filter((id) => db.getDispatchContextById(id)?.creator_turn_source === 'connector')
-      : ids,
-    options
-  )
+  return readDispatchWorkers(runtime, ids, options)
 }
 
 /** These Dispatches' workers, newest first, read in one pass over the worker records. */

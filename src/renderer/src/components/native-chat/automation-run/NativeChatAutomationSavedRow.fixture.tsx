@@ -1,8 +1,4 @@
 import { defineFixture } from '../../../component-fixtures/component-fixture'
-import {
-  EVENT_ONLY_SCHEDULE,
-  type AutomationEventTrigger
-} from '../../../../../shared/automation-event-triggers'
 import type { NativeChatMessage } from '../../../../../shared/native-chat/native-chat-types'
 import { makeAutomation, makeRun } from '../../automations/automations-page-fixtures'
 import { NativeChatAutomationSavedRow } from './NativeChatAutomationSavedRow'
@@ -14,35 +10,23 @@ import {
 
 type Saved = NonNullable<NativeChatMessage['automationSaved']>
 
-const HELP = 'slack:T1:C1'
-const SLACK: AutomationEventTrigger = {
-  id: 'on-1',
-  source: 'slack',
-  event: 'message',
-  in: [HELP],
-  names: { [HELP]: '#help' }
-}
 const DAILY = { dtstart: 0, rrule: 'FREQ=DAILY;BYHOUR=8;BYMINUTE=30' }
 
 const triage: Saved = {
   change: 'created',
-  resultsTo: 'chat',
   automation: {
     id: 'auto-triage',
-    name: 'Slack triage',
+    name: 'Project audit',
     enabled: true,
     nextRunAt: 0,
     updatedAt: 0,
-    ...EVENT_ONLY_SCHEDULE,
-    workspaceId: null,
-    on: [SLACK],
-    bot: { botId: 'bot-1' }
+    ...DAILY,
+    workspaceId: null
   }
 }
 
 const digest: Saved = {
   change: 'created',
-  resultsTo: 'chat',
   automation: {
     id: 'auto-digest',
     name: 'Morning digest',
@@ -50,8 +34,7 @@ const digest: Saved = {
     nextRunAt: 0,
     updatedAt: 0,
     ...DAILY,
-    workspaceId: null,
-    bot: { botId: 'bot-1' }
+    workspaceId: null
   }
 }
 
@@ -62,20 +45,17 @@ function stubHost(): void {
   const records = {
     'auto-triage': makeAutomation({
       id: 'auto-triage',
-      name: 'Slack triage',
-      prompt: 'Read the message, label it, reply in thread.',
+      name: 'Project audit',
+      prompt: 'Review project changes and summarize findings.',
       agentId: 'claude',
-      ...EVENT_ONLY_SCHEDULE,
-      on: [SLACK],
-      bot: { botId: 'bot-1', runsIn: 'new', resultsTo: 'chat' }
+      ...DAILY
     }),
     'auto-digest': makeAutomation({
       id: 'auto-digest',
       name: 'Morning digest',
-      prompt: 'Summarize what changed overnight in #eng and open PRs.',
+      prompt: 'Summarize overnight project changes and open PRs.',
       agentId: 'claude',
-      ...DAILY,
-      bot: { botId: 'bot-1', runsIn: 'new', resultsTo: 'chat' }
+      ...DAILY
     })
   }
   const runs = {
@@ -83,13 +63,13 @@ function stubHost(): void {
       makeRun({
         id: 'r1',
         automationId: 'auto-triage',
-        title: '#help · “login broken”',
+        title: 'Dependency audit',
         createdAt: minutesAgo(2)
       }),
       makeRun({
         id: 'r2',
         automationId: 'auto-triage',
-        title: '#help · “invite me”',
+        title: 'Change review',
         createdAt: minutesAgo(60)
       })
     ],
@@ -166,14 +146,14 @@ export const expanded = defineFixture({
   width: 640,
   setup: stubHost,
   render: () => <Chat cards={[triage]} />,
-  interact: () => clickToggle('Slack triage')
+  interact: () => clickToggle('Project audit')
 })
 
 export const expandedNarrow = defineFixture({
   width: 380,
   setup: stubHost,
   render: () => <Chat cards={[triage]} />,
-  interact: () => clickToggle('Slack triage')
+  interact: () => clickToggle('Project audit')
 })
 
 export const secondCardOpen = defineFixture({
@@ -181,7 +161,7 @@ export const secondCardOpen = defineFixture({
   setup: stubHost,
   render: () => <Chat cards={[triage, digest]} />,
   interact: async () => {
-    await clickToggle('Slack triage')
+    await clickToggle('Project audit')
     await clickToggle('Morning digest')
   }
 })

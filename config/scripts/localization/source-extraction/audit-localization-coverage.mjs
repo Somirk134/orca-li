@@ -14,11 +14,6 @@ import {
   nearestObjectPropertyName,
   propertyNameText
 } from './localization-ast-queries.mjs'
-import {
-  catalogDataKind,
-  isErrorMessage,
-  readCatalogEnglish
-} from './localization-coded-copy-rules.mjs'
 
 const SOURCE_EXTENSIONS = new Set(['.ts', '.tsx', '.js', '.jsx', '.mts', '.cts'])
 const SKIP_PATH_PARTS = new Set(['.git', 'dist', 'node_modules', 'out', '__snapshots__', 'assets'])
@@ -65,11 +60,7 @@ const USER_VISIBLE_OBJECT_METHODS = new Set([
 const USER_VISIBLE_OBJECT_NAMES = new Set(['toast'])
 // Shared copy the desktop draws besides the renderer; its agent- and CLI-facing files are
 // allowlisted by path.
-const DEFAULT_SOURCE_ROOTS = [
-  path.join('src', 'renderer', 'src'),
-  path.join('src', 'shared', 'bots'),
-  path.join('src', 'shared', 'composio')
-]
+const DEFAULT_SOURCE_ROOTS = [path.join('src', 'renderer', 'src')]
 
 function normalizePath(root, filePath) {
   return path.relative(root, filePath).split(path.sep).join('/')
@@ -376,9 +367,6 @@ export function collectLocalizationCandidates(
     if (!hasHumanLanguageText(value) || isInsideLocalizationCall(node)) {
       return
     }
-    if (kind.startsWith('catalog-data:') && options.catalogEnglish?.has(value)) {
-      return
-    }
     const position = lineAndColumn(sourceFile, node)
     reports.push({
       area: areaForFile(relativePath),
@@ -409,13 +397,7 @@ export function collectLocalizationCandidates(
       ts.isNoSubstitutionTemplateLiteral(node) ||
       ts.isTemplateExpression(node)
     ) {
-      const kind =
-        catalogDataKind(relativePath, node) ??
-        classifyStringNode(node, options.includeNativeDialogFields) ??
-        (isErrorMessage(relativePath, node) &&
-        stringParts(node).some(({ text }) => / \S/.test(text))
-          ? 'error-message'
-          : undefined)
+      const kind = classifyStringNode(node, options.includeNativeDialogFields)
       if (kind) {
         for (const part of stringParts(node)) {
           pushReport(node, kind, part.text, part.dynamic)
@@ -588,13 +570,10 @@ export async function main(root = process.cwd(), argv = process.argv.slice(2)) {
     files.push(...(await collectSourceFiles(root, path.resolve(root, sourceRoot))))
   }
   const reports = []
-  const catalogEnglish = await readCatalogEnglish(root)
 
   for (const filePath of files) {
     const sourceText = await fs.readFile(filePath, 'utf8')
-    reports.push(
-      ...collectLocalizationCandidates(filePath, sourceText, root, { ...options, catalogEnglish })
-    )
+    reports.push(...collectLocalizationCandidates(filePath, sourceText, root, options))
   }
 
   if (options.check) {

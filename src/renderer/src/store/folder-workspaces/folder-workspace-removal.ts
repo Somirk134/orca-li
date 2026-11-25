@@ -52,17 +52,14 @@ export function createFolderWorkspaceDeleteAction(
       { workspaceId: workspaceKey, executionHostId: ownerHostId }
     ])
     try {
-      // Why no Archive prompt for a bot: its host RPC owns the removal and runs no Archive script.
-      const deleted = options?.remove
-        ? await options.remove()
-        : await deleteFolderWorkspaceOnOwner(
-            state,
-            get,
-            target,
-            folderWorkspaceId,
-            ownerHostId,
-            options
-          )
+      const deleted = await deleteFolderWorkspaceOnOwner(
+        state,
+        get,
+        target,
+        folderWorkspaceId,
+        ownerHostId,
+        options
+      )
       if (!deleted) {
         return false
       }
@@ -93,7 +90,7 @@ export function createFolderWorkspaceDeleteAction(
     } catch (err) {
       console.error('Failed to delete folder workspace:', err)
       const error = readIpcErrorDetail(err) ?? (err instanceof Error ? err.message : String(err))
-      if (!options?.remove && isArchiveHookRemovalError(error)) {
+      if (isArchiveHookRemovalError(error)) {
         const { showDeleteWorktreeFailureToast } =
           await import('@/components/sidebar/workspace-actions/deletion/delete-worktree-failure-toast')
         showDeleteWorktreeFailureToast({

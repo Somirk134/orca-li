@@ -16,13 +16,13 @@ import {
   McpServerUpdate,
   McpServersList
 } from '../../../../shared/rpc-contract/mcp-servers-params'
-import { botToolProblems } from '../../../bots/bot-tools-host'
+import { mcpServerProblems } from '../../../mcp-servers/mcp-server-host'
 import {
-  cancelBotToolHealthChecks,
-  sharedBotToolHealthCheck
-} from '../../../bots/bot-tool-health-checks'
-import { resolveBotToolInput } from '../../../bots/bot-tool-details'
-import { MCP_HOST_LIST_RELAY_OWNER } from '../../../bots/tool-relay/bot-tool-relay'
+  cancelMcpServerHealthChecks,
+  sharedMcpServerHealthCheck
+} from '../../../mcp-servers/mcp-server-health-checks'
+import { resolveMcpServerInput } from '../../../mcp-servers/mcp-server-details'
+import { MCP_HOST_LIST_RELAY_OWNER } from '../../../mcp-servers/relay/mcp-server-relay'
 import {
   addMcpServer,
   readMcpHostList,
@@ -39,7 +39,8 @@ import {
 import { McpServersError } from '../../../mcp-servers/mcp-servers-error'
 import { assertMcpServersFeatureEnabled } from '../../../mcp-servers/mcp-servers-feature'
 import { defineMethod, type RpcContext } from '../core'
-import { botToolServerOf, toolsHomeFor } from './bots-tools'
+import { toolsHomeFor } from '../../../mcp-servers/mcp-host-agent-home'
+import { parseMcpServerPaste } from '../../../../shared/mcp-servers/mcp-server-paste'
 import {
   agentMcpImportHost,
   copyAgentMcpServer,
@@ -87,8 +88,11 @@ export const MCP_SERVER_METHODS = [
         async () => {
           const given =
             'config' in params
-              ? resolveBotToolInput(params.config)
-              : botToolServerOf(params.source, params.name)
+              ? resolveMcpServerInput(params.config)
+              : {
+                  ...parseMcpServerPaste(params.source, process.platform),
+                  ...(params.name !== undefined ? { name: params.name } : {})
+                }
           const nameGiven = 'config' in params || params.name !== undefined
           return changed(await addMcpServer(given, { nameGiven, signal: context.signal }))
         },
@@ -142,18 +146,18 @@ export const MCP_SERVER_METHODS = [
         const folder = mcpHostListFolder()
         // The bots' check, run by that agent's CLI over the host's list: one per agent and scope at a
         // time. Ids come from the checked run's own read, so a request that joins it gets that run's.
-        const problems = await sharedBotToolHealthCheck(
+        const problems = await sharedMcpServerHealthCheck(
           MCP_HOST_LIST_RELAY_OWNER,
           `${agent}\0${remote ? 'remote' : 'all'}`,
           async (signal) => {
             const ids = await mcpServerIdsByName(folder)
             const home = await toolsHomeFor(context.runtime, agent, {
-              botId: MCP_HOST_LIST_RELAY_OWNER,
+              ownerId: MCP_HOST_LIST_RELAY_OWNER,
               folder,
               signInFolder: join(folder, '.orca', 'sign-in'),
-              otherBotFolders: []
+              otherFolders: []
             })
-            const byName = await botToolProblems(home, { remote, signal })
+            const byName = await mcpServerProblems(home, { remote, signal })
             return Object.fromEntries(
               Object.entries(byName).flatMap(([name, problem]) => {
                 const id = ids.get(name)
@@ -172,7 +176,7 @@ export const MCP_SERVER_METHODS = [
     params: McpServersList,
     handler: (_params, context) =>
       onHost(context, async () => {
-        cancelBotToolHealthChecks(MCP_HOST_LIST_RELAY_OWNER)
+        cancelMcpServerHealthChecks(MCP_HOST_LIST_RELAY_OWNER)
         return { cancelled: true }
       })
   }),

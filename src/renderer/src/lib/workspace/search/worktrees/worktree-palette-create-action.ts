@@ -54,8 +54,6 @@ const SELECTABLE_ENTRY_TYPES = [
   'browser-page',
   'workspace-tab',
   'project-target',
-  'extra',
-  'bot-scope-action',
   'hint'
 ] as const
 

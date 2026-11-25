@@ -1,6 +1,5 @@
 import type { AgentJournalTypedBy } from '../../../../shared/agent-session/journal/agent-journal-typed-by'
 import type { OrcaRuntimeService } from '../../orca-runtime'
-import type { ConnectorCloud } from '../../../connector-cloud/connector-cloud'
 import type { DeviceSelfRpcContext, RpcContext } from '../core'
 import { isAgentRpcCaller, type RpcCallerIdentity } from './rpc-caller-identity'
 
@@ -12,9 +11,7 @@ export function typedByOf(context: {
   caller?: RpcCallerIdentity | undefined
   clientKind?: RpcContext['clientKind']
   deviceSelf?: Pick<DeviceSelfRpcContext, 'orcaAccount'> | undefined
-  runtime: Partial<Pick<OrcaRuntimeService, 'pairedDeviceAccount'>> & {
-    getConnectorCloud?: () => Pick<ConnectorCloud, 'signedInAccount'> | null
-  }
+  runtime: Partial<Pick<OrcaRuntimeService, 'pairedDeviceAccount' | 'signedInAccount'>>
 }): AgentJournalTypedBy | undefined {
   const { caller } = context
   if (isAgentRpcCaller(caller)) {
@@ -33,7 +30,7 @@ export function typedByOf(context: {
     return { by: 'device', deviceId: caller.deviceId }
   }
   // Null when signed out, and in `orca serve`: nothing to compare with, so no message is another's.
-  const hostAccountId = context.runtime.getConnectorCloud?.()?.signedInAccount() ?? null
+  const hostAccountId = context.runtime.signedInAccount?.() ?? null
   return {
     by: 'device',
     deviceId: caller.deviceId,

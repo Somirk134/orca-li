@@ -1,5 +1,4 @@
-import type { ReadOnlySessionMode } from '../../../bots/bot-look-around-policy'
-import type { BotLaunchTools } from '../../../bots/bot-launch-tools'
+import type { McpLaunchTools } from '../../../mcp-servers/mcp-launch-tools'
 import type { StructuredAgentSessionHostDeps } from '../../../native-chat/agent-session-wire/host/structured-agent-session-host-types'
 import type { AgentSessionAccountKind } from '../../../../shared/agent-session/failures/agent-session-availability'
 import type { StructuredAgentSessionTransportOverrides } from './structured-agent-session-transport-overrides'
@@ -71,26 +70,20 @@ export type StructuredAgentSessionRuntimeDeps = StructuredAgentSessionTransportO
     launchDirectory: string,
     linkedSkills: string | null
   ) => Promise<string | null>
-  /** See `StructuredAgentLaunchSources.readOnlySession`. */
-  readOnlySession?: (sessionId: string) => ReadOnlySessionMode | null
   /** See `StructuredAgentLaunchSources.prepareLaunch`. */
   prepareSessionLaunch?: (record: AgentSessionRecord, launchDirectory: string) => Promise<void>
   /** See `StructuredAgentLaunchSources.resolveToolServers`. */
   resolveSessionToolServers?: (
     record: AgentSessionRecord,
     launchDirectory: string
-  ) => Promise<BotLaunchTools>
+  ) => Promise<McpLaunchTools>
   /** See `StructuredAgentLaunchSources.resolveLinkedSkills`. */
   resolveSessionLinkedSkills?: (record: AgentSessionRecord) => Promise<LinkedSkills>
-  /** The chat's bot folder brought up to date, as a launch would load it, with no launch
+  /** The chat's linked skills brought up to date, as a launch would load them, with no launch
    *  bookkeeping; rejects when it can't be. A resting chat's `/` probe loads the same root. */
   prepareSessionLinkedSkills?: (record: AgentSessionRecord) => Promise<LinkedSkills>
   /** See `StructuredAgentLaunchSources.reportLinkedSkills`. */
   reportSessionLinkedSkills?: (sessionId: string, linkedSkills: string | null) => void
-  /** See `StructuredAgentSessionHostDeps.quietTurnEnd`. */
-  quietTurnEnd?: StructuredAgentSessionHostDeps['quietTurnEnd']
-  /** See `StructuredAgentSessionHostDeps.isBotHome`. */
-  isBotHome?: StructuredAgentSessionHostDeps['isBotHome']
   resolveEnvironment?: () => Promise<NodeJS.ProcessEnv>
   /** Which login-shell variables Codex and Claude children inherit; absent inherits all. */
   resolveShellEnvironmentPolicy?: () => NativeChatShellEnvironmentPolicy

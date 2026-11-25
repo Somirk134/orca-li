@@ -14,13 +14,6 @@ import type { ProfileSaveDomains } from '../../profile-save-domains'
 import type { WorktreeMeta } from '../../../../shared/worktree/meta-types'
 
 export type StateWriteOptions = {
-  /** Set only when the write leaves every host's and folder's external conversation links unchanged. */
-  preservesExternalConversationLinks?: boolean
-  /** Set when only this single workspace's external conversation links could have changed. */
-  externalConversationLinksUpdate?: {
-    workspace: { worktreeId: string; sshHostId: ExecutionHostId | null }
-    externalConversations: unknown
-  }
   /** Set only when the write leaves every workspace's unread and archived flags unchanged. */
   preservesUnreadState?: boolean
 }
@@ -37,20 +30,6 @@ export function withUnreadStateHint(
     Boolean(previous?.isArchived) === Boolean(next.isArchived)
     ? { ...options, preservesUnreadState: true }
     : options
-}
-
-export function workspaceLinkWriteOptions(
-  workspace: { worktreeId: string; sshHostId: ExecutionHostId | null },
-  changedExternalConversations: boolean,
-  externalConversations: unknown,
-  orderPreserved = true
-): StateWriteOptions | undefined {
-  if (!orderPreserved) {
-    return undefined
-  }
-  return changedExternalConversations
-    ? { externalConversationLinksUpdate: { workspace, externalConversations } }
-    : { preservesExternalConversationLinks: true }
 }
 
 /** Undefined means any domain may have changed. */

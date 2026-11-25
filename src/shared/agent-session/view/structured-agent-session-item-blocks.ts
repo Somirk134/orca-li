@@ -1,7 +1,6 @@
 import type { AgentJournalRenderItem } from '../journal/agent-session-journal-types'
 import type { NativeChatBlock, NativeChatMessage } from '../../native-chat/native-chat-types'
 import { agentJournalToolCallLifecycle } from '../journal/agent-journal-tool-call-lifecycle'
-import { connectorMessageShown } from '../../connector-asker-prompt'
 import { structuredAgentSessionStatusBlock } from './structured-agent-session-status-block'
 import {
   isStructuredAgentSessionToolAction,
@@ -29,7 +28,7 @@ export function itemBlocks(item: AgentJournalRenderItem): {
 } | null {
   const body = item.body
   if (body.kind === 'message') {
-    return { role: body.role, ...connectorMessageShown(body) }
+    return { role: body.role, blocks: body.blocks }
   }
   if (isStructuredAgentSessionToolAction(body)) {
     const call = structuredAgentSessionToolCallBlock(body, item.itemId)

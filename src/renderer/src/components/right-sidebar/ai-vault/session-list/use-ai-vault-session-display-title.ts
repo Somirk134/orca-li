@@ -6,8 +6,6 @@ import {
   subscribeTerminalSessionNames
 } from '@/lib/agent-session/history/session-names/terminal-session-names'
 import { structuredChatTabBySessionId } from '@/lib/agent-session/tab-identity/structured-chat-tab-index'
-import { useBotGroups } from '@/lib/bot-group-list'
-import { botGroupRoomOfRow } from '@/lib/bot-group-room-history'
 import { useStructuredChatNaming } from '@/runtime/native-chat/naming/structured-conversation-name'
 import { getKnownExecutionHostIdForWorktree } from '@/lib/workspace/ownership/worktree-runtime-owner'
 import type { AiVaultSession } from '../../../../../../shared/ai-vault/contracts/ai-vault-types'
@@ -51,10 +49,6 @@ export function useAiVaultSessionDisplayTitle(
     () => null
   )
   const naming = useStructuredChatNaming(session.executionHostId, owner?.sessionId)
-  const room = botGroupRoomOfRow(useBotGroups(owner !== undefined), session)
-  if (room) {
-    return { title: room.label, forked: false }
-  }
   return owner
     ? {
         title: structuredChatDisplayName(customLabel, naming.name, session.title),

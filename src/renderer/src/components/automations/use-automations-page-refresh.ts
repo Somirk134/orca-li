@@ -94,8 +94,7 @@ export function useAutomationsPageRefresh({
       const managersSettled = reloadExternalManagers().catch(() => undefined)
       try {
         const nextAutomations = await listAutomationsForTarget(target)
-        // A bot's waits are listed in its sidebar, never with automations.
-        setAutomations(nextAutomations.filter((automation) => !automation.once))
+        setAutomations(nextAutomations)
         setAutomationHostTargetKey(getAutomationHostTargetKey(target))
         setFailedAuthorityKeys((current) => {
           if (!current.has(authorityKey)) {

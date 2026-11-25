@@ -10,8 +10,7 @@ type StopController = Pick<
 /** Bridge host Stopping with the local request; hold Stop only in flight so repeats can escalate, and queue sends for afterward. */
 export function nativeChatStructuredStopControls(
   controller: StopController,
-  hostStopping: boolean,
-  kickoff?: { live: boolean }
+  hostStopping: boolean
 ): {
   stopping: boolean
   composer: {
@@ -37,8 +36,7 @@ export function nativeChatStructuredStopControls(
       isWorking: controller.canStop || controller.queueSendsNext,
       isStopping: stopInFlight,
       onStop: controller.canStop ? () => void (stopInFlight || controller.stop()) : undefined,
-      // A stray Escape (closing the New bot dialog, say) must not stop a new bot's first words.
-      escapeStops: !(controller.canStop && kickoff?.live === true),
+      escapeStops: true,
       steerHead: stopping ? undefined : controller.queuedMessages.steerHead,
       afterStop: stopping ? (controller.sendsQueue ? 'queue' : 'send') : undefined
     }

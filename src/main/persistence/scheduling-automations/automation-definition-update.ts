@@ -13,7 +13,6 @@ import type {
 } from '../../../shared/automations/automation-definition'
 import { normalizeAutomationPrecheck } from '../../../shared/automations/launch/automation-precheck'
 import { assertAutomationExtraAgentArgs } from '../../../shared/automations/launch/automation-extra-agent-args-record'
-import { settleAutomationTriggers } from '../../webhooks/webhook-rule-check'
 import {
   applyAutomationExecutionTarget,
   deriveAutomationExecutionTargetForUpdate
@@ -136,9 +135,8 @@ export function mergeAutomationUpdate(
     Object.entries(launchSetupUpdate).filter(([, value]) => value !== undefined)
   ) as Omit<AutomationUpdateInput, 'launchSetupPatch'> & Pick<Automation, 'surface'>
   const repoId = updates.projectId ?? current.projectId
-  // A bot's host is fixed, so a destination fence only checks it.
   const selectorMoveRequested =
-    !current.bot && (updates.projectId !== undefined || options?.destination !== undefined)
+    updates.projectId !== undefined || options?.destination !== undefined
   const repo = findAutomationRepoForWrite(
     operations.state.repos,
     repoId,
@@ -214,7 +212,6 @@ export function mergeAutomationUpdate(
   }
   Object.assign(merged, automationCanonicalLaunchSetup(launchSetupUpdate))
   assertAutomationExtraAgentArgs(merged)
-  settleAutomationTriggers(merged)
   const previousPin = automationWorkspaceSshPin(operations.state, current.workspaceId)
   const workspaceSshPin = automationWorkspaceSshPin(operations.state, merged.workspaceId)
   const workspaceSshPinMoved = previousPin?.targetId !== workspaceSshPin?.targetId

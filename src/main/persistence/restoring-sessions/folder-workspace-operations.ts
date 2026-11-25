@@ -141,7 +141,6 @@ export class FolderWorkspacePersistenceOperations {
         | 'smartAt'
         | 'lastTerminalUseAt'
         | 'diffComments'
-        | 'externalConversations'
       >
     > &
       WorkspaceAttachmentMutation &
@@ -255,13 +254,10 @@ export class FolderWorkspacePersistenceOperations {
     if (updates.diffComments !== undefined) {
       workspace.diffComments = applyDiffCommentWrite(workspace.diffComments, updates)
     }
-    if (updates.externalConversations !== undefined) {
-      workspace.externalConversations = updates.externalConversations
-    }
     workspace.updatedAt = Date.now()
     this.operations.scheduleSave(
       ['folderWorkspaces'],
-      folderWorkspaceWriteOptions(workspace, updates, { isUnread, isArchived, folderPath })
+      folderWorkspaceWriteOptions(workspace, { isUnread, isArchived, folderPath })
     )
     return workspace
   }

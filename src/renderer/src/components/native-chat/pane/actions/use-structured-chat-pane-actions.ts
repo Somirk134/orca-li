@@ -2,18 +2,14 @@ import { useMemo } from 'react'
 import { useAppStore } from '@/store'
 import { useTabGroupTabCloseCommands } from '../../../tab-group/workspace-model/useTabGroupTabCloseCommands'
 import { runNativeChatSplitTarget } from '../routing/native-chat-layout-actions'
-import { isBotChatTab } from '../../../bots/bot-workspace'
 import type { Tab, TabGroup } from '../../../../../../shared/workspace-layout/tab-groups/tab-types'
 import { useTranslate } from '@/i18n/use-translate'
 
 const EMPTY_TABS: Tab[] = []
 const EMPTY_GROUPS: TabGroup[] = []
 
-/** A bot's Home stays open, as its tab's close is locked; a pinned tab closes only as one of several groups. */
+/** A pinned tab closes only as one of several groups. */
 export function canCloseChatPane(groupCount: number, tab: Tab | undefined): boolean {
-  if (tab && isBotChatTab(tab)) {
-    return false
-  }
   return groupCount > 1 || !tab?.isPinned
 }
 

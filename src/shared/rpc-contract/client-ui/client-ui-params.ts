@@ -76,21 +76,16 @@ export const FeatureInteractionIdParam = z.custom<FeatureInteractionId>(isFeatur
   message: 'Unknown feature interaction id'
 })
 
-export const TopLevelViewSchema = z
-  .enum([
-    'terminal',
-    'settings',
-    'tasks',
-    'activity',
-    'automations',
-    'space',
-    'skills',
-    // Bot templates was a view before it became a dialog; an older peer can still send it.
-    'botTemplates',
-    'artifacts',
-    'mobile'
-  ])
-  .transform((view) => (view === 'botTemplates' ? 'terminal' : view))
+export const TopLevelViewSchema = z.enum([
+  'terminal',
+  'settings',
+  'tasks',
+  'activity',
+  'automations',
+  'space',
+  'skills',
+  'artifacts'
+])
 
 export const UiUpdateFields = z
   .object({
@@ -106,7 +101,6 @@ export const UiUpdateFields = z
     rightSidebarWidth: z.number().finite().optional(),
     activityBarPosition: z.enum(['top', 'side']).optional(),
     activityBarOrder: z.array(z.string()).optional(),
-    activityBarBotOrder: z.array(z.string()).optional(),
     activityBarHidden: z.array(z.string()).optional(),
     markdownTocPanelWidth: z.number().finite().optional(),
     combinedDiffFileTreeWidth: z.number().finite().optional(),
@@ -125,15 +119,6 @@ export const UiUpdateFields = z
     agentsHideWorkspacesFromOtherDevices: z.boolean().optional(),
     agentsHideAutomationGeneratedWorkspaces: z.boolean().optional(),
     agentsHideCliCreatedWorkspaces: z.boolean().optional(),
-    hideBotCreatedWorkspaces: z.boolean().optional(),
-    botSidebarView: z
-      .object({
-        sortBy: z.enum(['manual', 'smart', 'recent', 'name']),
-        hidePausedBots: z.boolean(),
-        hideSleepingWorkers: z.boolean()
-      })
-      .optional(),
-    botChatFolds: z.record(z.string(), z.enum(['open', 'folded'])).optional(),
     agentsShowChildAgents: z.boolean().optional(),
     agentsCompactMode: z.boolean().optional(),
     agentsShowSearch: z.boolean().optional(),

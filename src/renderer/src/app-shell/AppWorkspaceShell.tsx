@@ -2,8 +2,6 @@ import { memo, Suspense, useCallback, useRef } from 'react'
 import { lazyWithRetry as lazy } from '@/app-shell/startup/lazy-with-retry'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store/index'
-import { useBotShareReceiveRequest } from '@/components/bots/sharing/bot-share-receive-open'
-import { useHandToBotRequest } from '@/components/bots/hand-to-bot/hand-to-bot-open'
 import { pendingCreationOpensNativeChat } from '@/lib/workspace/creation/pending-worktree-creation'
 import { showsFloatingRightSidebarToggle } from '@/components/right-sidebar/visibility/right-sidebar-visibility'
 import Sidebar from '../components/sidebar/index'
@@ -39,22 +37,6 @@ const Settings = lazy(() => import('../components/settings/Settings'))
 const SkillsPage = lazy(() => import('../components/skills/SkillsPage'))
 const ArtifactsPage = lazy(() => import('../components/artifacts/ArtifactsPage'))
 const WorkspaceSpacePage = lazy(() => import('../components/workspace-space/WorkspaceSpacePage'))
-const HandToBotFlow = lazy(() =>
-  import('../components/bots/hand-to-bot/HandToBotFlow').then((module) => ({
-    default: module.HandToBotFlow
-  }))
-)
-const BotTemplatesDialog = lazy(() => import('../components/bots/templates/BotTemplatesDialog'))
-const BotShareReceiveFlow = lazy(() =>
-  import('../components/bots/sharing/BotShareReceiveFlow').then((module) => ({
-    default: module.BotShareReceiveFlow
-  }))
-)
-const GitHubInstallMount = lazy(() =>
-  import('../components/bots/github/GitHubInstallMount').then((module) => ({
-    default: module.GitHubInstallMount
-  }))
-)
 const Terminal = lazy(() => import('../components/terminal/workbench/Terminal'))
 
 type WorktreeSidebarScrollRefs = {
@@ -108,33 +90,6 @@ function PendingCreationSurface(props: {
   return opensChat ? <PendingNativeChatCreation {...props} /> : <WorktreeCreationPanel {...props} />
 }
 
-function BotShareReceiveMount(): React.JSX.Element | null {
-  const request = useBotShareReceiveRequest()
-  return request ? (
-    <Suspense fallback={null}>
-      <BotShareReceiveFlow key={request.key} request={request} />
-    </Suspense>
-  ) : null
-}
-
-function BotTemplatesMount(): React.JSX.Element | null {
-  const open = useAppStore((s) => s.activeModal === 'bot-templates')
-  return open ? (
-    <Suspense fallback={null}>
-      <BotTemplatesDialog />
-    </Suspense>
-  ) : null
-}
-
-function HandToBotMount(): React.JSX.Element | null {
-  const request = useHandToBotRequest()
-  return request ? (
-    <Suspense fallback={null}>
-      <HandToBotFlow key={request.key} request={request} />
-    </Suspense>
-  ) : null
-}
-
 function ActivePage({ layout }: { layout: AppChromeLayout }): React.JSX.Element {
   const { activeView, hasActiveWorktree, activePendingCreationId, creationLayoutActive } = layout
   return (
@@ -146,12 +101,6 @@ function ActivePage({ layout }: { layout: AppChromeLayout }): React.JSX.Element 
       {activeView === 'automations' ? <AutomationsPage /> : null}
       {activeView === 'activity' ? <ActivityPrototypePage /> : null}
       {activeView === 'space' ? <WorkspaceSpacePage /> : null}
-      <BotShareReceiveMount />
-      <BotTemplatesMount />
-      <HandToBotMount />
-      <Suspense fallback={null}>
-        <GitHubInstallMount />
-      </Suspense>
       {activeView === 'terminal' && creationLayoutActive && activePendingCreationId ? (
         <PendingCreationSurface
           creationId={activePendingCreationId}

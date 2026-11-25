@@ -2,7 +2,6 @@ import React from 'react'
 import { cn } from '@/lib/class-names'
 import type { Automation } from '../../../../../shared/automations/automation-definition'
 import type { AutomationRun } from '../../../../../shared/automations/history/automation-run'
-import { hasAutomationSchedule } from '../../../../../shared/automation-event-triggers'
 import { summarizeAutomationRunUsage } from '../../../../../shared/automations/history/automation-usage-summary'
 import { formatAutomationDateTime, formatAutomationRelativeTime } from '../automation-page-parts'
 import { getLocalAutomationLastRunSnapshot } from '../listing/automation-list-last-run'
@@ -112,17 +111,12 @@ export function AutomationDetailHealth({
         ? `${lastRunRelative} · ${lastRunWhen}`
         : lastRunWhen
 
-  // An events-only automation has no next run, only the schedule no Orca reaches.
-  const scheduled = hasAutomationSchedule(automation)
-  const nextRunRelative =
-    automation.enabled && scheduled
-      ? formatAutomationRelativeTime(automation.nextRunAt, now, t, intlLocale)
-      : null
+  const nextRunRelative = automation.enabled
+    ? formatAutomationRelativeTime(automation.nextRunAt, now, t, intlLocale)
+    : null
   const nextRunValue = !automation.enabled
     ? t('auto.components.automations.AutomationsPage.paused', 'Paused')
-    : !scheduled
-      ? t('automations.botEvents.nextRun', 'Runs on events')
-      : (nextRunRelative ?? formatAutomationDateTime(automation.nextRunAt, t, intlLocale))
+    : (nextRunRelative ?? formatAutomationDateTime(automation.nextRunAt, t, intlLocale))
   const nextRunDetail =
     automation.enabled && nextRunRelative
       ? formatAutomationDateTime(automation.nextRunAt, t, intlLocale)

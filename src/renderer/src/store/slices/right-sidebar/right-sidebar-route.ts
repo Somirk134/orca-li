@@ -27,11 +27,7 @@ export function normalizeRightSidebarRoute(
     tab === 'pr-checks' ||
     tab === 'source-control' ||
     tab === 'checks' ||
-    tab === 'ports' ||
-    tab === 'bot-activity' ||
-    tab === 'bot-automations' ||
-    tab === 'bot-connectors' ||
-    tab === 'bot-chats'
+    tab === 'ports'
   ) {
     return {
       rightSidebarTab: tab,

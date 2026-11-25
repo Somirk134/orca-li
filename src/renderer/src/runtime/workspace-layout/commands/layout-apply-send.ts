@@ -133,16 +133,6 @@ export type WindowLayoutCommand =
     }
   | { type: 'promotePreviewTab'; tabId: string }
   | {
-      type: 'openRoomTab'
-      tabId: string
-      botGroupId: string
-      groupId: string
-      afterTabId?: string
-      index?: number
-      createdAt?: number
-      split?: NewGroupSplit
-    }
-  | {
       type: 'moveTabToWorkspace'
       toWorkspace: string
       tabs: { tabId: string; newTabId: string; newEntityId: string; view?: LayoutEditorView }[]
@@ -201,7 +191,6 @@ function drawnTabHolds(worktreeId: string, command: WindowLayoutCommand): DrawnT
     case 'replaceTabContent':
     case 'setBrowserTabProfile':
     case 'openAgentSessionTab':
-    case 'openRoomTab':
     case 'openEditorTab':
     case 'promotePreviewTab':
     case 'moveTabToWorkspace':

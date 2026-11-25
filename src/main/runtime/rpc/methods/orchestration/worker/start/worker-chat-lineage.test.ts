@@ -5,12 +5,7 @@ import {
   decideWorkerStartMode,
   downgradeWorkerStartModeForHost
 } from '../../structured-workers/orchestration-worker-start-mode'
-import { BotItemsStore } from '../../../../../../bots/bot-items-store'
-import {
-  lineageModeForResolvedAgent,
-  noteTerminalFallbackOnItem,
-  startsInChatLineage
-} from './worker-chat-lineage'
+import { lineageModeForResolvedAgent, startsInChatLineage } from './worker-chat-lineage'
 
 const TERMINAL_SETTINGS = { agentDefaultSurface: 'terminal' as const, nativeChatProviders: {} }
 
@@ -99,19 +94,9 @@ describe('the chat-lineage stamp', () => {
     expect(db.creatorStartsChatWorkers({ kind: 'system' })).toBe(false)
   })
 
-  it('starts a lineage from a session in an agent home, from a stamped session creator, and on a repeat', () => {
-    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: these calls read only the agent-home list and, without --from, nothing else of the runtime.
-    const runtime = {
-      bots: { list: () => [{ folderWorkspaceId: 'home-1' }] }
-    } as unknown as Parameters<typeof startsInChatLineage>[0]
-    const session = (workspaceId: string) =>
-      // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: membership reads only the session's workspace.
-      ({ sessionId: 'session-1', workspaceId }) as unknown as Parameters<
-        typeof startsInChatLineage
-      >[3]
-    expect(startsInChatLineage(runtime, db, {}, session('folder:home-1'))).toBe(true)
-    expect(startsInChatLineage(runtime, db, {}, session('folder:elsewhere'))).toBe(false)
-
+  it('retains lineage from a stamped session creator and on a repeat', () => {
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: retry and follow-up lineage do not read the runtime.
+    const runtime = {} as Parameters<typeof startsInChatLineage>[0]
     const sessionId = '6f1c2a9e-5b7d-4c3e-9a8f-1d2e3f4a5b6c'
     const stamped = start({ kind: 'system' }, { chatLineage: true })
     bind(stamped, `orca_session_id:${sessionId}`)
@@ -130,62 +115,6 @@ describe('the chat-lineage stamp', () => {
 })
 
 describe('a chat-lineage start that took a terminal', () => {
-  it('notes why on its item and refreshes it, but not for a failed start or an explicit --terminal', async () => {
-    const store = BotItemsStore.open(':memory:')
-    const actor = { kind: 'bot', botId: 'home', chatId: 'chat' } as const
-    const itemUid = store.add(
-      {
-        ownerBotId: 'home',
-        chatId: 'chat',
-        source: { kind: 'home', title: null },
-        title: 'Item',
-        status: 'working',
-        links: []
-      },
-      actor
-    ).uid
-    const changed: string[] = []
-    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the note calls only these store methods.
-    const remote = {
-      orcaComment: async (...args: Parameters<BotItemsStore['orcaComment']>) =>
-        store.orcaComment(...args),
-      get: async (uid: string) => store.get(uid)
-    } as unknown as ReturnType<
-      Parameters<typeof noteTerminalFallbackOnItem>[0]['botItems']['store']
-    >
-    const runtime = {
-      botItems: {
-        store: () => remote,
-        changed: (items: readonly { uid: string }[]) => changed.push(...items.map((i) => i.uid))
-      }
-    }
-    const receipt = (state: string) => ({
-      dispatchId: 'ctx_1',
-      state,
-      mode: {
-        mode: 'terminal',
-        detail: 'Workers started from a persistent agent home… started a terminal.'
-      }
-    })
-    const comments = () =>
-      store.events(itemUid, 0, 50).filter((event) => event.kind === 'commented')
-
-    await noteTerminalFallbackOnItem(
-      runtime,
-      { itemUid, chatLineage: true, terminal: 'orca_session_id:x' },
-      receipt('ready')
-    )
-    await noteTerminalFallbackOnItem(runtime, { itemUid, chatLineage: true }, receipt('failed'))
-    await noteTerminalFallbackOnItem(runtime, { itemUid, chatLineage: false }, receipt('ready'))
-    expect(comments()).toEqual([])
-    expect(changed).toEqual([])
-
-    await noteTerminalFallbackOnItem(runtime, { itemUid, chatLineage: true }, receipt('ready'))
-    expect(comments()).toHaveLength(1)
-    expect(changed).toEqual([itemUid])
-    store.dispose()
-  })
-
   it('decides again when a configured alias resolves to a chat-capable agent', () => {
     // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the decision reads only the host settings.
     const runtime = {

@@ -16,8 +16,8 @@ export const SETUP_REFUSAL_SENTENCES = {
   claudeAccountSetupFailed: (_context, _fact, _surface, say) => say('claudeAccountSetupFailed'),
   runtimeNotInstalled: namingAgent('runtimeNotInstalled'),
   fullAccessAsRoot: namingAgent('fullAccessAsRoot'),
-  botToolsNeedStatusHooks: namingAgent('botToolsNeedStatusHooks'),
-  botToolsGatewayOutdated: namingAgent('botToolsGatewayOutdated'),
+  mcpServersNeedStatusHooks: namingAgent('mcpServersNeedStatusHooks'),
+  mcpServersGatewayOutdated: namingAgent('mcpServersGatewayOutdated'),
   conversationOpenInTerminal: namingAgent('conversationOpenInTerminal'),
   conversationOpenElsewhere: (_context, _fact, _surface, say) => say('conversationOpenElsewhere')
 } satisfies Record<string, Sentence>

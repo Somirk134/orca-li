@@ -17,15 +17,8 @@ const ARCHIVE_PATHS = ['src/main', 'src/shared', 'src/preload', 'src/renderer', 
 // Why optional: a release may have either or both, and `git archive` refuses a missing pathspec.
 export const OPTIONAL_ARCHIVE_PATHS = [
   'src/relay',
-  'src/wsl-guest',
+  'src/wsl-guest'
   // Cloud contract files the desktop build compiles in; a unit test keeps this in step with its tsconfig.
-  'cloud/packages/connector-contract/src/connect-login-seal.ts',
-  'cloud/packages/connector-contract/src/connect-messages.ts',
-  'cloud/packages/connector-contract/src/connector-limits.ts',
-  'cloud/packages/connector-contract/src/linear-issue-names.ts',
-  'cloud/packages/connector-contract/src/webhook-matcher.ts',
-  'cloud/packages/connector-contract/src/webhook-names.ts',
-  'cloud/packages/connector-contract/src/webhook-routes.ts'
 ]
 
 const WORKSPACE_POLICY = 'pnpm-workspace.yaml'

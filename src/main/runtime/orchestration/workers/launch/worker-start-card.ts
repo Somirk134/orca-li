@@ -1,5 +1,3 @@
-import { isBotGroupMemberSession } from '../../../../../shared/bots/bot-group'
-import { runtimeBotGroups } from '../../../../bots/bot-group-runtime'
 import { getStructuredAgentSessionHost } from '../../../../native-chat/agent-session-wire/host/structured-agent-session-registry'
 import type {
   AgentJournalAgentHandoffItem,
@@ -13,8 +11,6 @@ import {
   sessionCallerOf,
   type OrchestrationEntryCaller
 } from '../../addressing/orchestration-caller-identity'
-import { botWorkHostOf } from '../../../../bots/bot-work-runtime'
-import { prepareBotWorkerStart } from '../../../../bots/bot-work-start'
 
 export type AgentCreationCard = AgentJournalAgentStartItem | AgentJournalAgentHandoffItem
 
@@ -61,8 +57,7 @@ export function startedAgentSender(
 }
 
 type WorkerStarted = {
-  /** False for a start whose outcome is unknown: it may yet turn out ready, so a bot still records
-   *  it, but the chat shows no card for it. */
+  /** Only a ready worker publishes a creation card. */
   ready: boolean
   dispatchId: string
   taskId: string
@@ -84,29 +79,14 @@ export function dispatchWorkerStarted(
   return { ready, dispatchId, taskId: task.id, workerAddress, task: task.spec, agent }
 }
 
-/** A started worker's card in its caller's chat, and a bot caller's work record. */
+/** A started worker's card in its caller's chat. */
 export function prepareWorkerStartCard(
   runtime: OrcaRuntimeService,
   caller: OrchestrationEntryCaller | undefined
 ): (args: WorkerStarted) => void {
-  // A paired Orca has no chat here to show the card in, and is no bot here.
+  // A paired Orca has no local caller chat.
   const callerSession = sessionCallerOf(caller)
   const publish = prepareAgentCreationCard(callerSession?.sessionId)
-  const groupWork =
-    callerSession && isBotGroupMemberSession(callerSession.sessionId)
-      ? {
-          groups: runtimeBotGroups(runtime),
-          operation: runtimeBotGroups(runtime).captureWorkerOperation(callerSession.sessionId)
-        }
-      : null
-  const botWork = prepareBotWorkerStart(
-    {
-      bots: runtime.bots,
-      botWork: runtime.botWork,
-      hostOf: (dispatchId) => botWorkHostOf(runtime.getOrchestrationDb(), dispatchId)
-    },
-    callerSession
-  )
   return (args) => {
     if (args.ready && publish) {
       publish(() => ({
@@ -122,12 +102,6 @@ export function prepareWorkerStartCard(
         ...(args.followUp ? { followUp: args.followUp } : {})
       }))
     }
-    if (groupWork) {
-      void groupWork.groups
-        .recordWorker(groupWork.operation, args.dispatchId)
-        .catch(logStartCardFailure)
-    }
-    botWork(args)
   }
 }
 
@@ -139,9 +113,7 @@ function logStartCardFailure(error: unknown): void {
   }
 }
 
-/** An unknown outcome with an agent launched may yet be a running worker: a bot records it, with no
- *  card. One that failed before any agent (a lost worktree reply) is no worker at all; one still
- *  starting is recorded when its wait settles. A reused terminal is never a new worker. */
+/** Reused terminals never publish a new worker card. */
 export function recordWorkerStartOutcome(
   record: (started: WorkerStarted) => void,
   outcome: unknown,

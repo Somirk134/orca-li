@@ -7,10 +7,7 @@ export const NATIVE_CHAT_QUOTE_SOURCE_DATASET = { nativeChatQuoteSource: '' } as
 
 const QUOTE_SOURCE_SELECTOR = '[data-native-chat-quote-source]'
 
-/**
- * Marks controls that can show a secret (the webhook card's revealed key). Their text never enters a
- * quote, copy-on-select, the context menu's copy or transcript find; their own Copy buttons stay.
- */
+/** Exclude secret-bearing controls from quoting, selection copying and transcript search. */
 export const NATIVE_CHAT_SECRET_PROPS = {
   'data-native-chat-secret': '',
   'data-native-chat-find-skip': ''

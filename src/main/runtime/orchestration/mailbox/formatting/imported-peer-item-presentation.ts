@@ -7,7 +7,7 @@ export type ImportedPeerItem =
   /** A reply in a peer-mail conversation this Orca opened. */
   | ({ kind: 'peer_mail' } & Pick<
       z.infer<typeof PeerMailRelayPayload>,
-      'senderLabel' | 'body' | 'sender' | 'botAnswer'
+      'senderLabel' | 'body' | 'sender' | 'botAnswer' | 'notice'
     >)
   /** A message filed in the mailbox of a Run this Orca coordinates on that server. */
   | { kind: 'worker_mail'; from: string; body: string }
@@ -25,7 +25,7 @@ export function presentImportedPeerItem(item: ImportedPeerItem): {
   return {
     from: item.senderLabel,
     body: item.body,
-    // A bot's answer carries what a local one does, so the asker reads it the same way.
+    // Retain paired request answer and notice markers for the asker's outcome.
     ...(item.botAnswer
       ? {
           payload: JSON.stringify({
@@ -33,7 +33,9 @@ export function presentImportedPeerItem(item: ImportedPeerItem): {
             botAnswer: item.botAnswer.view
           })
         }
-      : {}),
+      : item.notice
+        ? { payload: JSON.stringify({ notice: item.notice }) }
+        : {}),
     answerSenderSnapshot: peerMailSenderSnapshot(item.senderLabel, item.sender)
   }
 }

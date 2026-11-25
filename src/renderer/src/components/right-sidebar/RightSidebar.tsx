@@ -1,7 +1,6 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { SidebarToggleIcon } from '@/components/icons/SidebarToggleIcon'
 import { useAppStore } from '@/store/index'
-import { useShallow } from 'zustand/react/shallow'
 import { cn } from '@/lib/class-names'
 import { useSidebarResize } from '@/hooks/useSidebarResize'
 import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from '@/components/ui/tooltip'
@@ -13,10 +12,9 @@ import { measureTabTitle } from './right-sidebar-tab-title-width'
 import { keepPaneFocusPressProps } from '@/lib/overlay-interaction/focus-keeping-press'
 import { SortableActivityButton } from './activity-bar/sortable-activity-button'
 import {
-  activityOrderForPage,
   arrangeActivityItems,
   moveStripActivity,
-  reorderActivityOrders
+  mergeActivityOrder
 } from './activity-bar/activity-bar-arrangement'
 import { getActiveChecksStatus } from './checks-panel/status/active-checks-status'
 import { useShortcutLabel } from '@/lib/keyboard/useShortcutLabel'
@@ -50,14 +48,12 @@ import {
 import { useRightSidebarActivityItems } from './activity-bar/use-right-sidebar-activity-items'
 import { useRightSidebarTabRouting } from './activity-bar/use-right-sidebar-tab-routing'
 import { useWindowWidth } from './layout/use-window-width'
-import { useBotPanelMemory } from '../bots/use-bot-panel-memory'
 import { selectWorktreeCreationSurfaceShown } from '@/lib/workspace/creation/worktree-creation-surface'
 
 function RightSidebarInner(): React.JSX.Element {
   const t = useTranslate()
   const contextItem = useActivityBarContextItem()
   useUiLanguageRevision()
-  useBotPanelMemory()
   const hasDesktopWindowChrome = shouldRenderDesktopWindowChrome({
     platform: getRendererAppPlatform(),
     isWebClient: isPairedWebClientWindow()
@@ -81,29 +77,19 @@ function RightSidebarInner(): React.JSX.Element {
   const activityBarPosition = useAppStore((s) => s.activityBarPosition)
   const setActivityBarPosition = useAppStore((s) => s.setActivityBarPosition)
   const [topActivityStripWidth, setTopActivityStripWidth] = useState<number | null>(null)
-  const {
-    visibleItems: availableItems,
-    activeFolderWorkspaceKey,
-    isBotPage
-  } = useRightSidebarActivityItems({ rightSidebarOpen })
+  const { visibleItems: availableItems, activeFolderWorkspaceKey } = useRightSidebarActivityItems({
+    rightSidebarOpen
+  })
   const { effectiveTab, selectActivityTab } = useRightSidebarTabRouting({
     visibleItems: availableItems,
-    activeFolderWorkspaceKey,
-    isBotPage
+    activeFolderWorkspaceKey
   })
 
-  const { order, botOrder } = useAppStore(
-    useShallow((s) => ({
-      order: s.activityBarOrder,
-      botOrder: s.activityBarBotOrder
-    }))
-  )
+  const order = useAppStore((s) => s.activityBarOrder)
   const setOrder = useAppStore((s) => s.setActivityBarOrder)
-  const setBotOrder = useAppStore((s) => s.setActivityBarBotOrder)
   const orderedItems = useMemo(
-    () =>
-      arrangeActivityItems(availableItems, activityOrderForPage({ order, botOrder }, isBotPage)),
-    [availableItems, order, botOrder, isBotPage]
+    () => arrangeActivityItems(availableItems, order),
+    [availableItems, order]
   )
   const visibleItems = orderedItems
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 5 } }))
@@ -273,12 +259,7 @@ function RightSidebarInner(): React.JSX.Element {
           String(over.id)
         )
         if (next) {
-          const orders = reorderActivityOrders({ order, botOrder }, isBotPage, next)
-          if (isBotPage) {
-            setBotOrder(orders.botOrder)
-          } else {
-            setOrder(orders.order)
-          }
+          setOrder(mergeActivityOrder(order, next))
         }
       }}
     >
@@ -308,7 +289,6 @@ function RightSidebarInner(): React.JSX.Element {
               activityBarPosition={activityBarPosition}
               onChangeActivityBarPosition={setActivityBarPosition}
               arrangementItems={orderedItems}
-              isBotPage={isBotPage}
             />
           ) : (
             /* The 40px activity bar absorbs part of the 138px window-control overlay; inset the header by the remaining 98px. */
@@ -357,7 +337,6 @@ function RightSidebarInner(): React.JSX.Element {
               onChangePosition={setActivityBarPosition}
               itemId={contextItem.itemId}
               items={orderedItems}
-              isBotPage={isBotPage}
             />
           </ContextMenu>
         )}

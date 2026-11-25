@@ -10,7 +10,6 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { ProjectedAgentMenuItems } from '../../agent/launch-menu/AgentMenuItems'
-import { OpenAgentSettingsMenuItem } from '../../agent/launch-menu/OpenAgentSettingsMenuItem'
 import { TabBarAgentPickerEntry } from '../create-entry/TabBarAgentPickerEntry'
 import { TabStripScrollIndicator } from './TabStripScrollIndicator'
 import { TabStripTooltipProvider } from './TabStripTooltipProvider'
@@ -28,19 +27,13 @@ import type { TabStripSegment } from './tab-strip-window'
 import { TabBarStaticCreateMenu } from '../create-menu/tab-bar-static-create-menu'
 import { NewTabMenuContent } from '../menu-fit/NewTabMenuContent'
 import ClientHostedBrowserTabRows from '../browser-tabs/ClientHostedBrowserTabRows'
-import { BotNewChatMenuItems } from '../../bots/BotNewChatMenuItems'
-import type { Bot } from '../../../../../shared/bot-types'
-import type { BotGroup } from '../../../../../shared/bots/bot-group'
-import { BotGroupNewThreadMenuItems } from '../../bots/BotGroupNewThreadMenuItems'
 import type { ClientHostedBrowserRow } from '../../../../../shared/browser/client-hosting/client-hosted-browser-rows'
 import { advanceAgentSessionsTourPastNewTab } from '@/components/contextual-tours/agent-sessions-tour-new-tab'
 import { activateTabStripEntry } from './tab-strip-entry-activation'
 import type { TabStripCondense } from './use-tab-strip-condense'
 import { TabStripDensityContext } from './tab-strip-density-context'
-import { PinnedHomeTabSlot } from './PinnedHomeTabSlot'
 import {
   newTabButtonHideClassName,
-  overflowChipActiveId,
   type RenderedTabStrip,
   stripSizeClassName
 } from './rendered-tab-strip'
@@ -61,8 +54,6 @@ export function renderTabBarSurface(
     activeClientHostedBrowserRowId,
     itemActions,
     surfaceRef,
-    bot,
-    botGroup,
     condense,
     stripEntries,
     attentionIds
@@ -71,17 +62,13 @@ export function renderTabBarSurface(
     runtime: TabBarRuntimeModel
     createMenu: TabBarCreateMenuController
     itemProjection: TabBarItemProjection
-    /** What renders: a pinned bot Home in its own slot, then the strip's tabs not behind +N. */
+    /** Tabs currently visible in the strip. */
     strip: RenderedTabStrip
     tabStripNavigation: ReturnType<typeof useTabStripOverflowNavigation>
     tabStripDragScroll: ReturnType<typeof useTabStripDragScrollHandlers>
     activeClientHostedBrowserRowId: string | null
     itemActions: TabBarItemActions
     surfaceRef: (node: HTMLDivElement | null) => void
-    /** Set in a bot's home, where the menu leads with a new chat with the bot. */
-    bot: Bot | null
-    /** Set in a group's home, where the menu leads with a new thread. */
-    botGroup: BotGroup | null
     condense: TabStripCondense
     stripEntries: readonly TabStripEntry[]
     attentionIds: ReadonlySet<string>
@@ -126,7 +113,6 @@ export function renderTabBarSurface(
   const { plan, hiddenIds, density, stripPointerHandlers } = condense
   const chipOnly = plan.mode === 'condensed' && plan.chipOnly
   const { orderedItems, sortableIds, dropIndicatorByVisibleId, clientHostedBrowserRows } = strip
-  const { pinnedCount } = strip
   const {
     tabStripRef,
     tabStripOverflowState,
@@ -136,7 +122,7 @@ export function renderTabBarSurface(
   } = tabStripNavigation
   const singleTab = allItems.length + allClientHostedBrowserRows.length === 1
   const includeTopTabBorder = tabStripChrome !== 'floating-panel'
-  const renderItems = (segments: Segments, itemOffset = pinnedCount): React.ReactNode[] =>
+  const renderItems = (segments: Segments, itemOffset = 0): React.ReactNode[] =>
     renderTabBarItems({
       items: orderedItems,
       groupItems: allItems,
@@ -153,16 +139,6 @@ export function renderTabBarSurface(
   return (
     <TabStripDensityContext value={density}>
       <div ref={surfaceRef} className="flex items-stretch h-full overflow-hidden flex-1 min-w-0">
-        {pinnedCount > 0 ? (
-          <PinnedHomeTabSlot
-            sortableIds={strip.pinnedSortableIds}
-            singleTab={singleTab}
-            withStrip={strip.stripHasTabs}
-            narrowHideClassName={strip.pinnedHomeNarrowHideClassName}
-          >
-            {renderItems([{ kind: 'tabs', start: 0, end: pinnedCount }], 0)}
-          </PinnedHomeTabSlot>
-        ) : null}
         {condense.showScrollArrows ? (
           <Tooltip>
             <TooltipTrigger asChild>
@@ -270,7 +246,7 @@ export function renderTabBarSurface(
             entries={stripEntries}
             hiddenIds={hiddenIds}
             chipOnly={chipOnly}
-            activeId={overflowChipActiveId(strip, plan)}
+            activeId={plan.mode === 'condensed' ? plan.activeId : null}
             attentionIds={attentionIds}
             generatedTabTitlesEnabled={runtime.generatedTabTitlesEnabled}
             isGroupFocused={isGroupFocused}
@@ -331,10 +307,6 @@ export function renderTabBarSurface(
                     }
                     menuOpen={newTabMenuOpen}
                     menuOptions={createMenuOptions}
-                    // A group's home offers its agents only through its thread, below; a bot's
-                    // home searches its own chats in their place.
-                    hideAgents={botGroup !== null}
-                    botHome={bot && !terminalOnly ? { bot, agentMenu } : null}
                     onLaunchAgentOption={launchAgentFromNewTabEntry}
                     onOpenDefaultTerminal={() => {
                       queueNewActiveTerminalFocusAfterNewTabMenuClose()
@@ -351,16 +323,6 @@ export function renderTabBarSurface(
                   ) : null}
                 </>
               ) : null}
-              {/* While a query is typed, the bot's chats are search results above instead. */}
-              {bot && !terminalOnly && showStaticCreateMenuItems ? (
-                <BotNewChatMenuItems bot={bot} model={agentMenu} />
-              ) : null}
-              {botGroup && !terminalOnly ? (
-                <>
-                  <BotGroupNewThreadMenuItems group={botGroup} />
-                  {showStaticCreateMenuItems ? <DropdownMenuSeparator /> : null}
-                </>
-              ) : null}
               {showStaticCreateMenuItems ? (
                 <TabBarStaticCreateMenu
                   props={props}
@@ -374,20 +336,16 @@ export function renderTabBarSurface(
                   }
                 />
               ) : null}
-              {showStaticCreateMenuItems && showAgentLaunchItems && !botGroup ? (
+              {showStaticCreateMenuItems && showAgentLaunchItems ? (
                 <>
                   <DropdownMenuSeparator />
-                  {bot ? (
-                    <OpenAgentSettingsMenuItem variant="create" />
-                  ) : (
-                    <ProjectedAgentMenuItems
-                      model={agentMenu}
-                      pickerInventory={agentPickerInventory}
-                      onSelectPickerAgent={selectPickerAgent}
-                      hidePickerSearch={!terminalOnly && Boolean(onOpenEntry)}
-                      runLaunch={launchAgentRow}
-                    />
-                  )}
+                  <ProjectedAgentMenuItems
+                    model={agentMenu}
+                    pickerInventory={agentPickerInventory}
+                    onSelectPickerAgent={selectPickerAgent}
+                    hidePickerSearch={!terminalOnly && Boolean(onOpenEntry)}
+                    runLaunch={launchAgentRow}
+                  />
                 </>
               ) : null}
             </NewTabMenuContent>

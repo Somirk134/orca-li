@@ -9,8 +9,7 @@ import { omitPairingLocalUiFields } from '../../../../../shared/remote-runtime/p
 import type { PersistedUIState } from '../../../../../shared/orca-profiles/persisted-ui-state-types'
 import { isWorkspaceHostScope } from '../../../../../shared/orcad-migration/orcad-migration-client-state-value-validation'
 import { defineMethod } from '../../core'
-import { keepSessionPicksOnBot } from '../../../../bots/bot-session-option-picks'
-import { assertTeamAllowsBots, botsBlockedByTeam } from '../../../../bots/bot-team-policy'
+
 import { withoutSendCheckedEffortPicks } from '../../../../native-chat/agent-session-wire/options/send-checked-effort-picks'
 import {
   NativeChatSessionOptionsMutation,
@@ -84,8 +83,7 @@ export const CLIENT_UI_METHODS = [
     permission: 'workspace',
     params: null,
     handler: (_params, { runtime }) => ({
-      settings: runtime.getClientSettings(),
-      ...(botsBlockedByTeam() ? { botsBlockedByTeam: true } : {})
+      settings: runtime.getClientSettings()
     })
   }),
   defineMethod({
@@ -93,12 +91,8 @@ export const CLIENT_UI_METHODS = [
     permission: 'settings-write',
     params: SettingsUpdate,
     handler: async (params, { runtime }) => {
-      if (params.botsEnabled !== undefined) {
-        assertTeamAllowsBots()
-      }
       return {
-        settings: await runtime.updateClientSettings(params),
-        ...(botsBlockedByTeam() ? { botsBlockedByTeam: true } : {})
+        settings: await runtime.updateClientSettings(params)
       }
     }
   }),
@@ -149,9 +143,7 @@ export const CLIENT_UI_METHODS = [
       if (mutation.type === 'apply-picks' && mutation.picks.length === 0) {
         return { ok: true as const }
       }
-      if (!(await keepSessionPicksOnBot(runtime.bots, mutation))) {
-        runtime.updateClientNativeChatSessionOptions(mutation)
-      }
+      runtime.updateClientNativeChatSessionOptions(mutation)
       return { ok: true as const }
     }
   }),

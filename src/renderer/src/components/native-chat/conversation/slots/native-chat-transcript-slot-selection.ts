@@ -25,7 +25,7 @@ export function nativeChatSlotIndexOf(
         (slot) =>
           slot.kind === 'message' &&
           (slot.message.id === messageId ||
-            (slot.workRun ?? slot.itemNotes)?.some((member) => member.id === messageId) === true)
+            slot.workRun?.some((member) => member.id === messageId) === true)
       )
 }
 

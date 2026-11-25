@@ -3,7 +3,7 @@ import type { CommandSpec } from '../discovery/command-spec'
 import { CLI_GLOBAL_FLAGS as GLOBAL_FLAGS } from '../../shared/cli/cli-argument-boundary'
 
 const AS_OWNER =
-  "Acts as the Google account connected on this computer (your owner's, in a bot), with --account <email> when there are several. A bot needs its owner to turn Google on for it."
+  'Acts as the Google account connected on this computer, with --account <email> when there are several.'
 const ASKED_BY =
   'When someone other than your owner asked, Orca ends the text with "asked by <name> via <you>".'
 const NOTIFY = 'Guests get Google’s normal emails about it; --no-notify skips them.'

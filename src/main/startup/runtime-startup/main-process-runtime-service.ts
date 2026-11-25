@@ -2,8 +2,7 @@ import {
   desktopWorkspaceSleepPlatform,
   configureDesktopCloudServices
 } from '../../runtime/construction/desktop-workspace-services'
-import { setBeforeRuntimeEnvironmentRemoval } from '../../ipc/runtime-environments/catalog/runtime-environment-removal-hooks'
-import { settlePairedServerAsksOnRemoval } from '../../runtime/orchestration/federation/paired-server-asks/paired-server-ask-removal'
+
 import { wireGitHubIssueLinkTitleFill } from '../../github/workspace-links/github-issue-link-title-wiring'
 import {
   applySessionSearchSettingsChange,
@@ -40,9 +39,7 @@ import {
 } from '../agent-accounts/codex-launch-preparation'
 import { resolveHostAgentBaseEnvironment } from '../../runtime/agent-session/environment/structured-agent-shell-environment'
 import type { RuntimeDesktopWindowStatus } from '../../../shared/remote-runtime/session-graph/runtime-session-contracts'
-import { BotShareClient } from '../../bots/sharing/bot-share-client'
-import { skillPackageDownloadOrigins } from '../../skills/runtime-transfer/skill-client-mediated-transfer'
-import { join } from 'node:path'
+
 import {
   AgentStatusObservedPaneIdentities,
   recordObservedAgentStatusPaneIdentity
@@ -159,20 +156,13 @@ export function initializeMainProcessRuntime(
   runtime.rehydrateClientHostedBrowserPages()
   deps.attachBrowserHost(runtime)
   runtime.startupWorkerAuthority.begin()
-  setBeforeRuntimeEnvironmentRemoval((environmentId) =>
-    settlePairedServerAsksOnRemoval(runtime, environmentId)
-  )
   return runtime
 }
 
 export function configureRuntimeServices(
   core: DesktopCore,
   runtime: OrcaRuntimeService,
-  {
-    store,
-    userDataPath,
-    isPackaged
-  }: Pick<DesktopRuntimeServiceDeps, 'store' | 'userDataPath' | 'isPackaged'>
+  { store, userDataPath }: Pick<DesktopRuntimeServiceDeps, 'store' | 'userDataPath'>
 ): void {
   const claudeAccounts = core.claudeAccounts
   const codexAccounts = core.codexAccounts
@@ -181,11 +171,7 @@ export function configureRuntimeServices(
     throw new Error('Account services must be initialized before runtime wiring')
   }
   configureDesktopCloudServices(runtime, () => store.getSettings(), userDataPath)
-  runtime.setBotShareClient(BotShareClient.forProfile(userDataPath), {
-    temporaryRoot: join(userDataPath, 'bot-share-downloads'),
-    allowedOrigins: skillPackageDownloadOrigins(!isPackaged),
-    requireHttps: isPackaged
-  })
+
   runtime.setAccountServices({ claudeAccounts, codexAccounts, rateLimits })
   installWslOrcadAccountShim(store)
   runtime.setCommitMessageAgentEnvironmentResolvers({

@@ -43,8 +43,6 @@ export type TabBarItem =
       isPinned: boolean
       data: BrowserWorkspace & { tabId?: string }
     }
-  /** A bot group's room is drawn from its unified tab. */
-  | { type: 'room'; id: string; unifiedTabId: string; isPinned: boolean; data: Tab }
   | {
       type: 'agent-session'
       id: string
@@ -141,7 +139,6 @@ export function buildOrderedTabItems({
   terminalIds,
   editorFileIds,
   browserTabIds,
-  roomTabIds = [],
   agentSessionTabIds,
   terminalMap,
   editorMap,
@@ -153,7 +150,6 @@ export function buildOrderedTabItems({
   terminalIds: string[]
   editorFileIds: string[]
   browserTabIds: string[]
-  roomTabIds?: string[]
   agentSessionTabIds: string[]
   terminalMap: Map<string, TerminalTab & { unifiedTabId?: string }>
   editorMap: Map<string, OpenFile & { tabId?: string }>
@@ -166,7 +162,6 @@ export function buildOrderedTabItems({
     terminalIds,
     editorFileIds,
     browserTabIds,
-    roomTabIds,
     agentSessionTabIds
   )
   const items: TabBarItem[] = []
@@ -204,17 +199,6 @@ export function buildOrderedTabItems({
         unifiedTabId: browserTab.tabId ?? unifiedTab?.id ?? browserTab.id,
         isPinned: unifiedTab?.isPinned === true,
         data: browserTab
-      })
-      continue
-    }
-    const recordless = unifiedTabByVisibleId.get(id)
-    if (recordless?.contentType === 'room') {
-      items.push({
-        type: recordless.contentType,
-        id,
-        unifiedTabId: recordless.id,
-        isPinned: recordless.isPinned === true,
-        data: recordless
       })
       continue
     }
@@ -262,7 +246,7 @@ export function findActiveVisibleTabId(
     if (item.type === 'browser') {
       return active.activeTabType === 'browser' && item.id === active.activeBrowserTabId
     }
-    if (item.type === 'agent-session' || item.type === 'room') {
+    if (item.type === 'agent-session') {
       // Structured-chat callers pass their unified tab ID; the background terminal’s activeTabId cannot identify this item.
       return active.activeTabType === 'agent-session' && item.id === active.activeTabId
     }

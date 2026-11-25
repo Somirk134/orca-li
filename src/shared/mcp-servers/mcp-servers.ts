@@ -1,7 +1,6 @@
-// The MCP servers a host gives its agents' sessions: one list per host, kept beside bot tools in the
-// same file format, with which agents and workspaces each server is on for.
+// Host MCP configuration with per-agent and per-workspace selection.
 import * as z from 'zod'
-import type { BotToolSignInStatus } from '../bot-tool-sign-in'
+import type { McpServerSignInStatus } from './mcp-server-sign-in'
 
 // Host advertises mcpServers.* only while its MCP servers switch is on; clients hide the feature otherwise.
 export const MCP_SERVERS_RUNTIME_CAPABILITY = 'mcp-servers.v1' as const
@@ -57,7 +56,7 @@ export type McpServer = {
   /** An HTTP server whose agents' own CLIs sign in to it: no saved headers and no Orca sign-in. */
   remote: boolean
   /** Present only on a server Orca signs in to itself. */
-  signIn?: BotToolSignInStatus
+  signIn?: McpServerSignInStatus
   /** Agents it's off for; on for every other agent. */
   agentsOff: string[]
   workspaces: McpServerWorkspaces

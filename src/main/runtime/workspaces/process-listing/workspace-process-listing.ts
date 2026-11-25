@@ -265,7 +265,6 @@ export abstract class OrcaRuntimeWithGetWorktreePs extends RuntimeChatWorkerEven
         claimKeyId: this.agentSessionClaimSigner.keyId,
         logger,
         ...this.structuredAgentCatalogDependencies(),
-        ...this.botStructuredSessionHostDeps(() => this.requireStore()),
         claudeCliFlags: claudeCliFlagSupport,
         usageLimitAutoContinue: this.usageLimitAutoContinueHostDeps(),
         idleSweep: { idleMs: () => nativeChatIdleStopMs(this.requireStore().getSettings()) },
@@ -300,9 +299,9 @@ export abstract class OrcaRuntimeWithGetWorktreePs extends RuntimeChatWorkerEven
         assertNoTerminalWriter: (record) => this.assertStructuredChatAcquireAdmissible(record),
         attentionDelivery: createStructuredAttentionMobileDelivery({
           readNotificationSettings: () => this.requireStore().getSettings().notifications,
+          isMuted: (scope) => this.isWorkspaceNotificationMuted(scope.workspaceId),
           readWorkspaceLabels: (scope) =>
             readStructuredAttentionWorkspaceLabels(this.requireStore(), scope),
-          ...this.botAttentionDeliveryDeps(),
           // The same contexts the session's chat row carries.
           readOrchestration: (paneKey) => this.agentOrchestrationProjection.getForPaneKey(paneKey),
           dispatch: (event) => this.mobileNotifications.dispatch(event),
@@ -317,7 +316,7 @@ export abstract class OrcaRuntimeWithGetWorktreePs extends RuntimeChatWorkerEven
         hasOpenDispatch: (record) =>
           structuredWorkerOwesWork(this.getOrchestrationDbIfAvailable?.() ?? null, record)
       }
-    }).then(() => this.backfillBotBackgroundChats())
+    })
     // Starts watches not yet running once the host has served: a failed first start or a teardown retries here.
     this.startPullRequestWatches()
   }

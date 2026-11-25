@@ -78,14 +78,10 @@ export function AutomationDeleteDialog({
           <DialogDescription className="text-xs">
             <Trans
               i18n={i18n}
-              defaults={
-                workspaceMode
-                  ? t(
-                      'auto.components.automations.AutomationsPage.deleteAutomationDescription',
-                      'Delete <name/> and its run history. Workspaces created by previous runs are not deleted.'
-                    )
-                  : t('bots.automations.deleteDescription', 'Delete <name/> and its run history.')
-              }
+              defaults={t(
+                'auto.components.automations.AutomationsPage.deleteAutomationDescription',
+                'Delete <name/> and its run history. Workspaces created by previous runs are not deleted.'
+              )}
               components={{
                 name: (
                   <span className="break-all font-medium text-foreground">

@@ -11,9 +11,7 @@ import {
   sessionMailTaker,
   stampQuestionTakes
 } from '../../../../../orchestration/db/messages/mail-taker'
-import { botRequestRecord } from '../../messaging/bot-request-record'
 import { getRemoteOwnedQuestion } from '../../../../../orchestration/db/remote-owned/remote-dispatch-records'
-import { botRequestSenderName } from '../../../../../../bots/bot-request-view'
 
 export type WorkerQuestionLink =
   | {
@@ -132,15 +130,8 @@ export function openQuestionReminder(
   if (typeof id !== 'string') {
     return undefined
   }
-  const record = botRequestRecord(db, id)
-  const worker = record
-    ? undefined
-    : (db.getQuestionRaw(id)?.dispatch_id ?? getRemoteOwnedQuestion(db, id)?.dispatch_id)
-  const asker = record
-    ? botRequestSenderName(record)
-    : worker
-      ? `your worker on Dispatch ${worker}`
-      : 'another agent'
+  const worker = db.getQuestionRaw(id)?.dispatch_id ?? getRemoteOwnedQuestion(db, id)?.dispatch_id
+  const asker = worker ? `your worker on Dispatch ${worker}` : 'another agent'
   return `You have an open question from ${asker} (${id}). If this worker is for it, add --for ${id}.`
 }
 

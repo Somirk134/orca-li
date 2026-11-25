@@ -37,7 +37,7 @@ export function activityItemAriaLabel(
 ): string {
   const titled = activityItemTooltip(item)
   const base = item.count
-    ? `${titled}, ${item.countLabel ?? t('bots.upNext.newCount', '{{count}} new', { count: item.count })}`
+    ? `${titled}, ${item.countLabel ?? t('orchestration.activity.newCount', '{{count}} new', { count: item.count })}`
     : titled
   return `${base}${activityItemStatusSuffix(status, t)}`
 }

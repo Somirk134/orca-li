@@ -1,13 +1,5 @@
-import {
-  isFinalAutomationRunStatus,
-  type AutomationRun
-} from '../../../shared/automations/history/automation-run'
+import type { AutomationRun } from '../../../shared/automations/history/automation-run'
 import type { PersistedState } from '../../../shared/orca-profiles/persisted-state-types'
-import {
-  runHasEvent,
-  withFoldedEvent,
-  type AutomationRunEvent
-} from '../../../shared/automation-event-triggers'
 import type { AutomationRunOperations } from './automation-run-operations'
 
 export function touchAutomation(state: PersistedState, automationId: string, now: number): void {
@@ -19,33 +11,12 @@ export function touchAutomation(state: PersistedState, automationId: string, now
   )
 }
 
-/** Count a repeat event on a thread, PR or issue into its unfinished run instead of starting another. */
-export function foldAutomationEvent(
-  operations: AutomationRunOperations,
-  automationId: string,
-  event: AutomationRunEvent
-): AutomationRun | null {
-  const active = (operations.state.automationRuns ?? []).find(
-    (run) =>
-      run.automationId === automationId &&
-      run.trigger === 'event' &&
-      event.subject !== undefined &&
-      run.event?.subject === event.subject &&
-      !isFinalAutomationRunStatus(run.status)
-  )
-  return active ? foldOccurrence(operations, active, event.occurredAt, event) : null
-}
-
-// A repeat is the same occurrence, or for events the same source event.
 export function foldOccurrence(
   operations: AutomationRunOperations,
   run: AutomationRun,
-  occurredAt: number,
-  event: AutomationRunEvent | undefined
+  occurredAt: number
 ): AutomationRun {
-  if (
-    event ? runHasEvent(run, event.key) : (run.lastOccurrenceAt ?? run.scheduledFor) === occurredAt
-  ) {
+  if ((run.lastOccurrenceAt ?? run.scheduledFor) === occurredAt) {
     return run
   }
   const counted: AutomationRun = {
@@ -54,7 +25,7 @@ export function foldOccurrence(
     // A late event is counted but never moves the latest occurrence back.
     lastOccurrenceAt: Math.max(run.lastOccurrenceAt ?? run.scheduledFor, occurredAt)
   }
-  const updated = event ? withFoldedEvent(counted, event) : counted
+  const updated = counted
   // Replace the array to invalidate identity-keyed list projections.
   operations.state.automationRuns = operations.state.automationRuns.map((entry) =>
     entry.id === run.id ? updated : entry

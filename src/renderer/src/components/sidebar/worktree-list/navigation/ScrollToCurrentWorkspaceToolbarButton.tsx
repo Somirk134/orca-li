@@ -19,14 +19,10 @@ function useReasonText(reason: SidebarRevealNoneReason | null): string | null {
       return t('sidebar.revealCurrent.fullPageView', 'This page has no row in the sidebar')
     case 'archived':
       return t('sidebar.revealCurrent.archived', 'Archived workspaces aren’t listed in the sidebar')
-    case 'bots-off':
-      return t('sidebar.revealCurrent.botsOff', 'Bots are turned off, so this bot isn’t listed')
-    case 'bot-hidden':
-      return t('sidebar.revealCurrent.botHidden', 'This bot is paused and hidden by Bot options')
   }
 }
 
-/** Shows what is in front in the sidebar, in Projects or in Bots; off, with its reason, when nothing lists it. */
+/** Reveals the active workspace, or explains why it has no sidebar row. */
 export function ScrollToCurrentWorkspaceToolbarButton(): React.JSX.Element {
   const t = useTranslate()
   const reasonText = useReasonText(useSidebarRevealUnavailableReason())

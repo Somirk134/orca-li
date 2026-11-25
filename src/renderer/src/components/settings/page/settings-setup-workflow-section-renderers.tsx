@@ -1,12 +1,10 @@
 import { useAppStore } from '@/store'
-import { SharedLinksSettingsPane } from '../bots/SharedLinksSettingsPane'
 import { SessionHistorySettingsPane } from '../session-history/SessionHistorySettingsPane'
 import { ArtifactsSettingsPane } from '../artifacts/ArtifactsSettingsPane'
 import { AutomationsSettingsPane } from '../automations/AutomationsSettingsPane'
 import { GeneralPane } from '../general/GeneralPane'
 import { IntegrationsPane } from '../integrations/IntegrationsPane'
 import { OrcaAccountSettingsPane } from '../accounts/orca/OrcaAccountSettingsPane'
-import { ServerOrcaAccountPane } from '../accounts/orca/ServerOrcaAccountPane'
 import { SettingsHostScopeUnavailableNotice } from '../host-scope/SettingsHostScopePicker'
 import { SettingsSetupGuidePane } from '../setup-guide/SettingsSetupGuidePane'
 import { ShareSkillsSettingsPane } from '../skills/sharing/ShareSkillsSettingsPane'
@@ -24,38 +22,21 @@ export function renderOrcaAccountSettingsSection(
 ): React.JSX.Element | null {
   const { model, navigation, view } = context
   const { target } = model.settingsHostScope
-  const serverName =
-    target.kind === 'environment'
-      ? (model.runtimeEnvironments.find((entry) => entry.id === target.environmentId)?.name ??
-        t('components.settings.notifications.server.fallbackHost', 'this server'))
-      : null
-  return model.showDesktopOnlySettings ? (
+  return model.showDesktopOnlySettings && target.kind === 'local' ? (
     <SettingsSection
       id="orca-account"
       title={t('auto.components.settings.orcaAccount.title', 'Orca Account')}
-      description={
-        serverName === null
-          ? t(
-              'auto.components.settings.orcaAccount.description',
-              'Share work and connect to this computer from another Orca client.'
-            )
-          : t(
-              'components.settings.orcaAccount.server.sectionDescription',
-              'The Orca account {{host}} runs as, for its bots’ Slack, GitHub, Linear and webhooks.',
-              { host: serverName }
-            )
-      }
+      description={t(
+        'auto.components.settings.orcaAccount.description',
+        'Share work and connect to this computer from another Orca client.'
+      )}
       searchEntries={navigation.getSectionSearchEntries('orca-account')}
     >
       {!view.isSectionMounted('orca-account') ? null : !model.settingsHostScope.available ? (
         <SettingsHostScopeUnavailableNotice />
       ) : (
         <SettingsGroup bodyClassName="py-4">
-          {target.kind === 'environment' ? (
-            <ServerOrcaAccountPane environmentId={target.environmentId} />
-          ) : (
-            <OrcaAccountSettingsPane />
-          )}
+          <OrcaAccountSettingsPane />
         </SettingsGroup>
       )}
     </SettingsSection>
@@ -212,26 +193,6 @@ export function renderShareSkillsSettingsSection(
       searchEntries={navigation.getSectionSearchEntries('share-skills')}
     >
       {view.isSectionMounted('share-skills') ? <ShareSkillsSettingsPane /> : null}
-    </SettingsSection>
-  )
-}
-
-export function renderSharedLinksSettingsSection(
-  context: SettingsRenderContext,
-  t: Translate = translate
-): React.JSX.Element | null {
-  const { navigation, view } = context
-  if (!navigation.navSections.some((section) => section.id === 'shared-links')) {
-    return null
-  }
-  return (
-    <SettingsSection
-      id="shared-links"
-      title={t('settings.sharedLinks.title', 'Shared links')}
-      description={t('settings.sharedLinks.description', "Links you've published.")}
-      searchEntries={navigation.getSectionSearchEntries('shared-links')}
-    >
-      {view.isSectionMounted('shared-links') ? <SharedLinksSettingsPane /> : null}
     </SettingsSection>
   )
 }

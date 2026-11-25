@@ -235,7 +235,7 @@ const NATIVE_CACHE_PREFIXES = [
   'native/windows-security/'
 ]
 
-const DESKTOP_IRRELEVANT_PREFIXES = ['cloud/', '.github/workflows/cloud-']
+const DESKTOP_IRRELEVANT_PREFIXES = []
 
 const STATIC_ANALYSIS_AUDIT_SCRIPTS = [
   'lint:js-plugins',

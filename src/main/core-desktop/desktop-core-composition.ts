@@ -222,9 +222,9 @@ export async function composeDesktopCore(
   })
   const runtime = initializeMainProcessRuntime(core, {
     store,
+    isPackaged: paths.isPackaged,
     stats: core.stats!,
     userDataPath: paths.userData,
-    isPackaged: paths.isPackaged,
     servedOrcaProfileId: native.servedOrcaProfileId(),
     getDesktopWindowStatus: native.getDesktopWindowStatus,
     sendTerminalSideEffects: native.sendTerminalSideEffects,
@@ -249,11 +249,7 @@ export async function composeDesktopCore(
     isHostQuitting: () => native.isQuitting() || native.isNativeUpdateInstallUnderWay()
   })
   startWorkspaceCleanupRunner(runtime, store)
-  configureRuntimeServices(core, runtime, {
-    store,
-    userDataPath: paths.userData,
-    isPackaged: paths.isPackaged
-  })
+  configureRuntimeServices(core, runtime, { store, userDataPath: paths.userData })
   installFirstWorkRenameHookSubscription(firstWorkRenameDeps(store, runtime))
   core.starNag = new StarNagService(store, core.stats!)
   core.starNag.start()

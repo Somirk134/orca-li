@@ -24,8 +24,7 @@ const DRAFT: AutomationDraft = {
   customSchedule: '',
   savedSchedule: null,
   missedRunGraceMinutes: '',
-  scheduleWarning: null,
-  bot: null
+  scheduleWarning: null
 }
 
 function AgentField(): React.JSX.Element {

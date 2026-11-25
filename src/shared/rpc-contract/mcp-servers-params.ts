@@ -1,5 +1,5 @@
 import * as z from 'zod'
-import { BOT_TOOL_NAME_PATTERN, BotToolInputSchema } from '../bot-tools'
+import { MCP_SERVER_NAME_PATTERN, McpServerInputSchema } from '../mcp-servers/mcp-server-definition'
 import {
   MCP_FILE_AGENTS,
   MCP_SERVER_AGENT_PATTERN,
@@ -10,7 +10,7 @@ const ServerId = z.string().regex(/^[A-Za-z0-9_-]{8,64}$/, 'Name a server by its
 const Agent = z.string().regex(MCP_SERVER_AGENT_PATTERN, 'Name an agent by its id')
 const ServerName = z
   .string()
-  .regex(BOT_TOOL_NAME_PATTERN, 'A server name is letters, digits, - and _')
+  .regex(MCP_SERVER_NAME_PATTERN, 'A server name is letters, digits, - and _')
 
 export const McpServersList = z.object({})
 
@@ -20,13 +20,13 @@ export const McpServerAdd = z.union([
     source: z.string().trim().min(1, 'Paste a URL or the command that starts the server').max(4096),
     name: ServerName.optional()
   }),
-  z.strictObject({ config: BotToolInputSchema })
+  z.strictObject({ config: McpServerInputSchema })
 ])
 
 export const McpServerUpdate = z.strictObject({
   id: ServerId,
   version: z.string().regex(/^[a-f0-9]{64}$/),
-  config: BotToolInputSchema
+  config: McpServerInputSchema
 })
 
 export const McpServerTarget = z.object({ id: ServerId })

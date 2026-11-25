@@ -1,5 +1,3 @@
-import { advanceBotPaletteGeneration } from '@/components/bots/reveal-bot-sidebar-row'
-import type { WorktreeJumpPaletteBotScope } from '../use-worktree-jump-palette-bot-scope'
 import { skipPaletteExitAnimation } from './worktree-jump-palette-exit-animation'
 import { useWorktreeJumpPaletteTaskSelection } from '../tasks/use-worktree-jump-palette-task-selection'
 import type { WorktreeJumpPaletteTaskSearch } from '../tasks/use-worktree-jump-palette-task-search'
@@ -29,9 +27,7 @@ type WorktreeJumpPaletteSelectionActionsInput = WorktreeJumpPaletteStoreState &
   Pick<WorktreeJumpPaletteTaskSearch, 'taskItems'> &
   WorktreeJumpPaletteLocalState &
   Pick<WorktreeJumpPaletteQuickActions, 'buildQuickActionContext'> &
-  Pick<WorktreeJumpPaletteSelectionLifecycle, 'focusFallbackSurface' | 'requestBrowserFocus'> & {
-    botScope: Pick<WorktreeJumpPaletteBotScope, 'selectAction'>
-  }
+  Pick<WorktreeJumpPaletteSelectionLifecycle, 'focusFallbackSurface' | 'requestBrowserFocus'>
 
 export function useWorktreeJumpPaletteSelectionActions({
   visible,
@@ -52,8 +48,7 @@ export function useWorktreeJumpPaletteSelectionActions({
   previousBrowserPageIdRef,
   previousBrowserFocusTargetRef,
   previousWorktreeIdRef,
-  previousFocusElementRef,
-  botScope
+  previousFocusElementRef
 }: WorktreeJumpPaletteSelectionActionsInput) {
   // Why: the selection moves focus itself, so closing must not restore the prior target.
   const dismissForSelection = useCallback(() => {
@@ -225,8 +220,6 @@ export function useWorktreeJumpPaletteSelectionActions({
   })
   const handleSelectItem = useCallback(
     (item: PaletteItem) => {
-      // Any selection supersedes a bot reveal still waiting from an earlier one.
-      advanceBotPaletteGeneration()
       if (item.type === 'worktree') {
         handleSelectWorktree(item.worktree)
       } else if (item.type === 'project-target') {
@@ -239,18 +232,11 @@ export function useWorktreeJumpPaletteSelectionActions({
         handleSelectTask(item.result)
       } else if (item.type === 'settings') {
         handleSelectSettings(item.result)
-      } else if (item.type === 'bot-scope-action') {
-        botScope.selectAction(item.action)
-      } else if (item.type === 'extra') {
-        dismissForSelection()
-        item.result.onSelect()
       } else {
         handleSelectQuickAction(item.result)
       }
     },
     [
-      botScope,
-      dismissForSelection,
       handleSelectTask,
       handleSelectBrowserPage,
       handleSelectProjectTarget,

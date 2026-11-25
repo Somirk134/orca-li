@@ -1,33 +1,28 @@
-// The bot-request card for an ask to an agent on a computer paired to the chat's host: the same row,
-// naming that computer, its state read from the chat's host as its mail lands.
 import { useEffect, useState } from 'react'
 import { Send } from 'lucide-react'
 import { useTranslate } from '@/i18n/use-translate'
 import { callRuntimeRpc } from '@/runtime/rpc/calls/runtime-rpc-call'
 import { getRuntimeTargetHostId } from '@/runtime/rpc/targets/runtime-client-target'
-import { onBotsChanged } from '@/lib/bots-changed-window-event'
 import { onPeerMailReturned } from '@/lib/peer-mail-returned-window-event'
-import { useOwnInstallation } from '@/components/bots/use-paired-server-client-mentions'
-import { useHeldPairedServerAsk } from '@/components/bots/use-paired-server-asks'
-import { BotMentionHostText } from '@/components/bots/BotMentionHostBadge'
+import { useOwnInstallation } from './use-own-installation'
 import { useNativeChatVisualOwner } from './media/visuals/native-chat-visual-owner'
-import { foldBotRequestMail } from './bot-request-folded-mail'
+import { foldClientAskMail } from './client-ask-folded-mail'
 import { NativeChatEventRow } from './messages/events/NativeChatEventRow'
 import {
   NATIVE_CHAT_INLINE_NAME,
   NATIVE_CHAT_ROW_SHARE
 } from './messages/events/native-chat-inline-chip'
 import type {
-  BotRequestCard,
-  BotRequestCardReading
-} from '../../../../shared/bots/bot-request-card'
+  ClientAskCard,
+  ClientAskCardReading
+} from '../../../../shared/orchestration/mailbox/client-ask-card'
 
-const NOT_READ: BotRequestCardReading = { outcome: null, answer: null, mailIds: [] }
+const NOT_READ: ClientAskCardReading = { outcome: null, answer: null, mailIds: [] }
 
-/** Read from the chat's host while it is still open; each bot change there may be its answer. */
-function useClientAskReading(messageId: string | undefined): BotRequestCardReading {
+/** Read from the chat's host as returned peer mail arrives. */
+function useClientAskReading(messageId: string | undefined): ClientAskCardReading {
   const target = useNativeChatVisualOwner()?.target ?? null
-  const [reading, setReading] = useState<BotRequestCardReading>(NOT_READ)
+  const [reading, setReading] = useState<ClientAskCardReading>(NOT_READ)
   const settled = reading.outcome !== null
   useEffect(() => {
     if (!target || !messageId || settled) {
@@ -35,12 +30,11 @@ function useClientAskReading(messageId: string | undefined): BotRequestCardReadi
     }
     let live = true
     const read = () =>
-      void callRuntimeRpc<BotRequestCardReading>(target, 'bots.request.outcome', {
-        messageId,
-        onClient: true
+      void callRuntimeRpc<ClientAskCardReading>(target, 'orchestration.clientAskOutcome', {
+        messageId
       })
         .then((result) => {
-          foldBotRequestMail(result.mailIds ?? [])
+          foldClientAskMail(result.mailIds ?? [])
           if (live) {
             setReading(result)
           }
@@ -48,11 +42,10 @@ function useClientAskReading(messageId: string | undefined): BotRequestCardReadi
         .catch(() => {})
     read()
     const hostId = getRuntimeTargetHostId(target)
-    // Its answer comes back as peer mail, also on a host with no bots to announce a change.
-    const stops = [onBotsChanged(read, hostId), onPeerMailReturned(read, hostId)]
+    const stop = onPeerMailReturned(read, hostId)
     return () => {
       live = false
-      stops.forEach((stop) => stop())
+      stop()
     }
   }, [target, messageId, settled])
   return reading
@@ -64,8 +57,8 @@ export function NativeChatClientAskRequestCard({
   cardId,
   timestamp
 }: {
-  card: BotRequestCard
-  client: NonNullable<BotRequestCard['client']>
+  card: ClientAskCard
+  client: NonNullable<ClientAskCard['client']>
   cardId: string
   timestamp: number | null
 }): React.JSX.Element {
@@ -73,16 +66,15 @@ export function NativeChatClientAskRequestCard({
   const reading = useClientAskReading(card.messageId)
   const here = useOwnInstallation() === client.installationId
   const computer = here
-    ? t('bots.groups.thisComputer', 'This computer')
+    ? t('components.native-chat.clientAsk.thisComputer', 'This computer')
     : client.computer.trim() ||
       t('components.native-chat.clientAsk.pairedComputer', 'Paired computer')
   const sent = Boolean(card.messageId)
-  const held = useHeldPairedServerAsk(card.messageId, here && reading.outcome === null)
   const heading = !sent
-    ? t('components.native-chat.botRequest.notSentTo', 'Not sent to')
+    ? t('components.native-chat.clientAsk.notSentTo', 'Not sent to')
     : card.purpose === 'question'
-      ? t('components.native-chat.botRequest.asked', 'Asked')
-      : t('components.native-chat.botRequest.handedTo', 'Handed to')
+      ? t('components.native-chat.clientAsk.asked', 'Asked')
+      : t('components.native-chat.clientAsk.handedTo', 'Handed to')
   const state = !sent
     ? t('components.native-chat.clientAsk.notConnected', 'Wasn’t connected')
     : reading.outcome === 'dropped'
@@ -92,9 +84,7 @@ export function NativeChatClientAskRequestCard({
         : t('components.native-chat.clientAsk.declined', 'Declined')
       : reading.outcome === null
         ? here
-          ? held
-            ? t('components.native-chat.clientAsk.waitingForYou', 'Waiting for you')
-            : null
+          ? null
           : t(
               'components.native-chat.clientAsk.waitingOn',
               'Waiting for approval on {{computer}}',
@@ -121,7 +111,7 @@ export function NativeChatClientAskRequestCard({
       <span className={NATIVE_CHAT_INLINE_NAME} title={card.toBotName}>
         {card.toBotName}
       </span>
-      <BotMentionHostText label={computer} />
+      <span className="shrink-0 text-chat-foreground-faint">· {computer}</span>
       {card.subject ? (
         <span className={NATIVE_CHAT_ROW_SHARE} title={card.subject}>
           · {card.subject}

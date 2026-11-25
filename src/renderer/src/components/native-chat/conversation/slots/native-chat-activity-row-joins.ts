@@ -30,7 +30,7 @@ function activityEdges(slot: NativeChatTranscriptSlot | undefined): NativeChatAc
   ) {
     return NO_EDGES
   }
-  const members = slot.itemNotes ?? [slot.message]
+  const members = [slot.message]
   const edges = {
     top: nativeChatActivityEdges(members[0]!).top,
     bottom: nativeChatActivityEdges(members.at(-1)!).bottom
@@ -66,23 +66,20 @@ export function markNativeChatActivityJoins(
 /**
  * Whether a slot that opens on an activity row draws pulled up against the one above. Only when row
  * meets row: a timed row drawn under the slot before (an approval card) or the "New" marker on
- * this row keeps the whole row gap. A row that fades out whole keeps it too, as its negative margin
- * would pass through to the window's wrapper rather than shorten the row.
+ * this row keeps the whole row gap.
  */
 export function nativeChatSlotJoinsActivityAbove({
   slot,
   previous,
   timedRowsAfter,
-  markerKey,
-  leavesWhole
+  markerKey
 }: {
   slot: NativeChatTranscriptSlot
   previous: NativeChatTranscriptSlot | undefined
   timedRowsAfter: ReadonlyMap<string, readonly NativeChatTimedRow[]> | undefined
   markerKey: string | undefined
-  leavesWhole: boolean
 }): boolean {
-  if (slot.kind !== 'message' || slot.followsActivity !== true || leavesWhole) {
+  if (slot.kind !== 'message' || slot.followsActivity !== true) {
     return false
   }
   if (previous?.kind !== 'message') {
@@ -92,7 +89,5 @@ export function nativeChatSlotJoinsActivityAbove({
   if (markerKey === slot.message.id) {
     return false
   }
-  return !(previous.itemNotes ?? [previous.message]).some(
-    (member) => (timedRowsAfter?.get(member.id)?.length ?? 0) > 0
-  )
+  return ![previous.message].some((member) => (timedRowsAfter?.get(member.id)?.length ?? 0) > 0)
 }

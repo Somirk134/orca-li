@@ -1,4 +1,4 @@
-import type { AgentJournalBotMessageFields } from './agent-journal-bot-message-fields'
+import type { AgentJournalLegacyMessageFields } from './agent-journal-legacy-message-fields'
 import type { AgentJournalTypedBy } from './agent-journal-typed-by'
 import type { AgentSessionForkedFromMark } from '../conversation-naming/agent-session-fork-name'
 import type {
@@ -91,7 +91,7 @@ export type AgentJournalMessageItem = {
   state?: AgentJournalMessageState
   /** Host-observed message/turn/stream end; absent for history or crash recovery without a live end, so no duration is claimed. */
   completedAt?: number
-} & AgentJournalBotMessageFields
+} & AgentJournalLegacyMessageFields
 
 export type AgentJournalToolCallState = 'running' | 'completed' | 'failed'
 

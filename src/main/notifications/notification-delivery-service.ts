@@ -5,10 +5,7 @@ import type {
   NotificationDispatchResult,
   NotificationSettings
 } from '../../shared/notifications/notification-settings-types'
-import {
-  buildNotificationOptions,
-  notificationNeedsSlackReplyCheck
-} from '../ipc/notifications/notification-options'
+import { buildNotificationOptions } from '../ipc/notifications/notification-options'
 import { translateMain } from '../i18n/main-i18n'
 import { reserveNotificationCooldown } from '../../shared/notifications/notification-burst-cooldown'
 import { isNotificationSourceEnabled } from '../../shared/notifications/notification-source-gate'
@@ -42,8 +39,6 @@ export type NotificationDeliveryDependencies = {
   wasRead?: (request: NotificationDispatchRequest) => boolean
   /** Called for each actual desktop banner. */
   recordAnnounced?: (request: NotificationDispatchRequest) => void
-  /** Whether the chat behind a structured notification answers a Slack thread. */
-  repliesInSlack?: (sessionId: string) => boolean
 }
 
 export type NotificationDeliveryService = {
@@ -114,15 +109,7 @@ export function createNotificationDeliveryService(
       let notificationOptions: ReturnType<typeof buildNotificationOptions> | undefined
       const readNotificationOptions = (): ReturnType<typeof buildNotificationOptions> => {
         if (!notificationOptions) {
-          const sessionId = request.structuredOrigin?.sessionId
-          notificationOptions = buildNotificationOptions(
-            sessionId &&
-              notificationNeedsSlackReplyCheck(request) &&
-              deps.repliesInSlack?.(sessionId)
-              ? { ...request, agentRepliesInSlack: true }
-              : request,
-            translateMain
-          )
+          notificationOptions = buildNotificationOptions(request, translateMain)
         }
         return notificationOptions
       }

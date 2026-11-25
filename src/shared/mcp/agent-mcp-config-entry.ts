@@ -1,11 +1,11 @@
 // One MCP server entry as an agent's own config (or a pasted config) spells it, read into Orca's
 // server shape. An entry Orca can't carry faithfully reads as null, so it stays in the agent.
 import {
-  BOT_TOOL_NAME_PATTERN,
-  BotToolServerSchema,
-  botToolNameFrom,
-  type BotToolServer
-} from '../bot-tools'
+  MCP_SERVER_NAME_PATTERN,
+  McpServerDefinitionSchema,
+  mcpServerNameFrom,
+  type McpServerDefinition
+} from '../mcp-servers/mcp-server-definition'
 
 /**
  * - `mcp-json`: the `mcpServers` family (Claude Code, Cursor, Copilot, Droid, Pi, Amp, pasted JSON).
@@ -24,7 +24,7 @@ export type AgentMcpConfigDialect =
 export type AgentMcpConfigEntry = {
   /** The entry's key in the agent's config, as written there. */
   configName: string
-  server: BotToolServer
+  server: McpServerDefinition
   /** The agent keeps the entry but doesn't start it. */
   disabled: boolean
 }
@@ -63,7 +63,7 @@ function stringList(value: unknown): string[] | null {
 
 /** Orca's server names are narrower than agents' keys (`my.server`, `My Server`). */
 export function mcpServerNameFromConfigName(configName: string, fallbackDetail: string): string {
-  if (BOT_TOOL_NAME_PATTERN.test(configName)) {
+  if (MCP_SERVER_NAME_PATTERN.test(configName)) {
     return configName
   }
   const cleaned = configName
@@ -71,7 +71,7 @@ export function mcpServerNameFromConfigName(configName: string, fallbackDetail: 
     .replace(/^[^A-Za-z0-9]+/, '')
     .replace(/-+$/, '')
     .slice(0, 64)
-  return BOT_TOOL_NAME_PATTERN.test(cleaned) ? cleaned : botToolNameFrom(fallbackDetail)
+  return MCP_SERVER_NAME_PATTERN.test(cleaned) ? cleaned : mcpServerNameFrom(fallbackDetail)
 }
 
 type ServerFields =
@@ -237,7 +237,7 @@ export function agentMcpConfigEntry(
     return null
   }
   const detail = 'url' in fields ? fields.url : [fields.command, ...fields.args].join(' ')
-  const parsed = BotToolServerSchema.safeParse({
+  const parsed = McpServerDefinitionSchema.safeParse({
     name: mcpServerNameFromConfigName(configName, detail),
     ...fields
   })
@@ -254,7 +254,7 @@ function sorted(value: Record<string, string> | undefined): [string, string][] {
  * One server across agents: the same name and the whole definition (URL or command line, headers,
  * environment). Two copies that differ anywhere are two rows, so moving one never drops the other.
  */
-export function agentMcpServerMergeKey(configName: string, server: BotToolServer): string {
+export function agentMcpServerMergeKey(configName: string, server: McpServerDefinition): string {
   return JSON.stringify(
     'url' in server
       ? [configName, 'url', server.url, sorted(server.headers)]
@@ -268,7 +268,7 @@ const ORCA_LAUNCHER = /(^|[\\/])orca(-[a-z]+)?(\.(cmd|exe))?$/i
  * An entry Orca keeps in an agent's file itself: the `orca mcp connect` / `orca mcp exec` bridge,
  * possibly behind `cmd /c`, which pins Orca's data folder. Never listed as the agent's own.
  */
-export function isOrcaOwnedAgentMcpServer(server: BotToolServer): boolean {
+export function isOrcaOwnedAgentMcpServer(server: McpServerDefinition): boolean {
   if ('url' in server) {
     return false
   }

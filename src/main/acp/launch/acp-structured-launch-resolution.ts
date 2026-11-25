@@ -4,8 +4,8 @@ import {
 } from '../../antigravity/antigravity-chat-auth-environment'
 import { checkAcpLaunchVersion } from './acp-launch-version'
 import type { McpServer } from '../generated/acp-protocol.generated'
-import { botToolsOffInstruction, withBotLaunchToolsEnv } from '../../bots/bot-launch-tools'
-import { acpBotMcpServers } from '../../bots/bot-tools-acp'
+import { mcpServersOffInstruction, withMcpLaunchToolsEnv } from '../../mcp-servers/mcp-launch-tools'
+import { acpMcpServers } from '../../mcp-servers/mcp-server-acp'
 import { overlayEnvironmentVariables } from '../../../shared/shell/launch/environment-overlay'
 
 import {
@@ -228,7 +228,7 @@ export function acpStructuredLaunchPart(
     const skillLoaded = visuals && loaded.includes(visuals.skill) ? visuals : null
     const tools = await basis.toolServers()
     // Why a bot's tools are off for this agent; its chat starts without them and is told so.
-    const toolsOff = tools.servers.length > 0 ? spec.botToolsOff : undefined
+    const toolsOff = tools.servers.length > 0 ? spec.mcpServersOff : undefined
     const own = await basis.instructions(
       linkedSkillsSection(
         linked.projects,
@@ -240,7 +240,9 @@ export function acpStructuredLaunchPart(
       deps,
       {
         sessionId: identity.sessionId,
-        text: toolsOff ? [own, botToolsOffInstruction(toolsOff)].filter(Boolean).join('\n\n') : own,
+        text: toolsOff
+          ? [own, mcpServersOffInstruction(toolsOff)].filter(Boolean).join('\n\n')
+          : own,
         env: childEnvironmentView({ ...env, ...skill?.env }, inherited, envToDelete),
         cwd,
         version: launchVersion.version
@@ -252,15 +254,13 @@ export function acpStructuredLaunchPart(
     const fullAccess = basis.permissionMode === 'full-access'
     // A managed release's receipt names its version; other programs answer the check.
     const launchedVersion = version ?? launchVersion.version
-    const botServers = toolsOff ? [] : acpBotMcpServers(tools)
-    // Like its bot tools, a read-only session gets none of the agent's own servers.
-    const ownServers = basis.readOnly
-      ? []
-      : ((await spec.ownMcpServers?.({
-          cwd,
-          env: childEnvironmentView(env, inherited, envToDelete),
-          version: launchedVersion
-        })) ?? [])
+    const botServers = toolsOff ? [] : acpMcpServers(tools)
+    const ownServers =
+      (await spec.ownMcpServers?.({
+        cwd,
+        env: childEnvironmentView(env, inherited, envToDelete),
+        version: launchedVersion
+      })) ?? []
     // On a shared name the bot's server wins.
     const mcpServers = [
       ...botServers,
@@ -317,7 +317,7 @@ export function acpStructuredLaunchPart(
           : null
       },
       env: withNativeChatVisualsEnv(
-        withBotLaunchToolsEnv({ ...env, ...skill?.env, ...instructions?.env }, tools),
+        withMcpLaunchToolsEnv({ ...env, ...skill?.env, ...instructions?.env }, tools),
         visualsLoaded
       ),
       inheritedEnvToDelete: [

@@ -2,7 +2,6 @@
 
 import { otherPersonTypistOf, type OtherPersonTypist } from '../journal/agent-journal-typed-by'
 import { agentMessageDisplayText } from './messages/agent-message-display-text'
-import { readAutomationRunMessage } from '../../automations/automation-run-message'
 import { queuedMessageEditableText } from '../../native-chat/input/queued-messages/queued-message-edit'
 import {
   readWholeAgentSessionFailureFact,
@@ -139,24 +138,17 @@ export function projectQueuedMessageCards(
             : 'turn'
     const from = readAgentMessageSource(message.body.from)
     const typedByOther = from ? undefined : otherPersonTypistOf(message.body.typedBy)
-    // A queued automation run reads as its automation, never as the owner's prompt.
-    const run =
-      message.body.origin === 'automation-run'
-        ? readAutomationRunMessage(message.body.automationRun)
-        : undefined
     return {
       messageId: message.messageId,
       position: message.position,
       text: queuedMessageCardText(message.body),
-      ...(run
-        ? { displayText: run.automation.name }
-        : from
-          ? {
-              displayText:
-                agentMessageDisplayText(message.body.blocks, from) ??
-                queuedMessageCardText(message.body)
-            }
-          : {}),
+      ...(from
+        ? {
+            displayText:
+              agentMessageDisplayText(message.body.blocks, from) ??
+              queuedMessageCardText(message.body)
+          }
+        : {}),
       ...queuedMessageCardImages(message.body),
       state: message.state,
       hold,

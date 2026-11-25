@@ -8,23 +8,14 @@ import type {
 import { getRepoExecutionHostId } from '../../../shared/execution-host/execution-host'
 import type { Store } from '../../persistence/loading-store/store'
 import type { AutomationRunWriter } from '../run-history/run-writer'
-import type {
-  AutomationBotLauncher,
-  AutomationLauncher,
-  AutomationMainLauncher
-} from '../launch/automation-launch'
+import type { AutomationLauncher, AutomationMainLauncher } from '../launch/automation-launch'
 import type { AutomationLaunchContext } from './automation-launch-runner'
 import { AutomationDispatchRefusedError, runAutomationLaunch } from './automation-launch-runner'
 import type {
   AutomationRepoRunTarget,
   AutomationRunTargetResult
 } from '../ownership/run-target-resolution'
-import type { AutomationBotRunTarget } from '../bot-run-target'
-import {
-  canDispatchTo,
-  describeScheduledRefusal,
-  describeStoppedWslDistroRefusal
-} from './dispatch-refusal'
+import { describeScheduledRefusal, describeStoppedWslDistroRefusal } from './dispatch-refusal'
 import {
   automationRunFailure,
   type AutomationRunFailure
@@ -52,7 +43,6 @@ type DispatchContext = Pick<
   isActive(): boolean
   /** Read at each check: a window graph can close while the claim is acknowledged. */
   launcher(): AutomationLauncher | null
-  botDispatcher: AutomationBotLauncher | null
   chatDispatcher?: AutomationLauncher | null
   resolveTarget(automation: Automation): AutomationRunTargetResult
   /** A claimed run skipped before launch; repeats of one refusal fold before the claim. */
@@ -65,9 +55,6 @@ function definition(automation: Automation) {
 }
 
 function destination(target: RunTarget) {
-  if ('bot' in target) {
-    return { cwd: target.cwd, botId: target.bot.id, workspaceId: target.workspaceId }
-  }
   return {
     cwd: target.cwd,
     repoId: target.repo.id,
@@ -140,13 +127,7 @@ export async function requestAutomationDispatch(
   let target = resolveCurrentTarget()
   const refusal = describeScheduledRefusal({
     target,
-    canDispatch: canDispatchTo(
-      {
-        repo: Boolean(automation.surface === 'chat' ? ctx.chatDispatcher : ctx.launcher()),
-        bot: Boolean(ctx.botDispatcher)
-      },
-      target
-    )
+    canDispatch: Boolean(automation.surface === 'chat' ? ctx.chatDispatcher : ctx.launcher())
   })
   if (refusal || !target.ok) {
     return refuse(refusal ?? automationRunFailure('noDispatchHost'))
@@ -204,14 +185,7 @@ export async function requestAutomationDispatch(
         }
         const latestTarget = resolveCurrentTarget()
         if (!latestTarget.ok) {
-          if ('bot' in launchTarget) {
-            ctx.onRunRefused?.(automation, latestTarget.error)
-          }
-          // A bot paused or removed during the precheck skips the run, as it would at the claim.
-          const { ok: _ok, ...failure } = latestTarget
-          throw 'bot' in launchTarget
-            ? new AutomationDispatchRefusedError(failure)
-            : new AutomationDispatchCancelledError(latestTarget.error)
+          throw new AutomationDispatchCancelledError(latestTarget.error)
         }
         // Recheck WSL moves after a potentially long precheck so refusal remains a skip.
         const latestRefusal = describeScheduledRefusal({
@@ -230,15 +204,6 @@ export async function requestAutomationDispatch(
         return dispatcher({ ...request, target: latestTarget })
       }
     })
-  if ('bot' in target) {
-    return ctx.botDispatcher
-      ? launchInMain(
-          target,
-          ctx.botDispatcher,
-          (latest): latest is AutomationBotRunTarget => 'bot' in latest
-        )
-      : refuse(automationRunFailure('noDispatchHost'))
-  }
   const dispatcher = automation.surface === 'chat' ? ctx.chatDispatcher : ctx.launcher()
   return dispatcher
     ? launchInMain(

@@ -19,16 +19,16 @@ export type QuestionPartyFacts = {
   dispatchParty(dispatchId: string): string | null
 }
 
-export type QuestionKind = 'worker-ask' | 'remote-ask' | 'bot'
+export type QuestionKind = 'worker-ask' | 'remote-ask' | 'client-request'
 export type QuestionNotice = { messageId: string; taker: string; kind: QuestionKind }
 
 /** The question tables, worker asks first: telling one can wake a worker started for another. */
 const QUESTION_TABLE: Record<QuestionKind, string> = {
   'worker-ask': 'question_threads',
   'remote-ask': 'remote_owned_questions',
-  bot: 'bot_requests'
+  'client-request': 'bot_requests'
 }
-const QUESTION_KINDS: readonly QuestionKind[] = ['worker-ask', 'remote-ask', 'bot']
+const QUESTION_KINDS: readonly QuestionKind[] = ['worker-ask', 'remote-ask', 'client-request']
 
 /** Writes the notice and the question's outcome, inside the decision's transaction. 'unverified'
  *  leaves the question awaiting: its asker can't be resolved yet, so a later edge tries again.

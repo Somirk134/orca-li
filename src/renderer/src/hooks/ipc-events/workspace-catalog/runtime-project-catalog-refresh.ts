@@ -1,6 +1,4 @@
-import { refreshBotHost } from '@/lib/bot-host-refresh'
 import { refreshRuntimeEnvironmentSshTargetMetadata } from '@/runtime/hosts/ssh/runtime-environment-ssh-state'
-import { toRuntimeExecutionHostId } from '../../../../../shared/execution-host/execution-host'
 import { useAppStore } from '../../../store'
 import {
   createRuntimeProjectRefreshScheduler,
@@ -16,8 +14,6 @@ export function createRuntimeProjectCatalogRefreshScheduler(): RuntimeProjectRef
       void refreshRuntimeEnvironmentSshTargetMetadata(environmentId).catch(() => {})
       // Why: hosts without workspaceViewChanged still refresh their columns here.
       void useAppStore.getState().fetchHostWorkspaceStatuses(environmentId)
-      // A bot's link to its home changes with this event, as for this app's own catalog; unlisted hosts skip it.
-      void refreshBotHost(toRuntimeExecutionHostId(environmentId))
       const repos = await useAppStore.getState().fetchRuntimeEnvironmentRepos(environmentId)
       // Group/folder edits share reposChanged; refresh groups before folders to resolve their owners.
       const runtimeOwner = { runtimeEnvironmentId: environmentId }

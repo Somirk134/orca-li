@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
 import type { Repo } from '../../../../../shared/repository/repo-types'
 import { defineFixture } from '../../../component-fixtures/component-fixture'
-import { stubBots } from '../../../component-fixtures/fixture-bots'
 import { PortalContainerContext } from '../../ui/portal-container-context'
 import { AutomationEditorDialog, type AutomationDraft } from './AutomationEditorDialog'
 
@@ -33,8 +32,7 @@ const DRAFT: AutomationDraft = {
   customSchedule: '',
   savedSchedule: null,
   missedRunGraceMinutes: '',
-  scheduleWarning: null,
-  bot: null
+  scheduleWarning: null
 }
 
 // The dialog is sized from the viewport, so a transformed box stands in for the window and the
@@ -68,7 +66,6 @@ function Stage({
             worktrees={[]}
             settings={getDefaultSettings('/tmp')}
             draft={draft}
-            bots={[]}
             onProjectChange={() => {}}
             onOpenChange={() => {}}
             onDraftChange={() => {}}
@@ -85,7 +82,6 @@ function Stage({
 function editorFixture(windowWidth: number, draft: AutomationDraft = DRAFT) {
   return defineFixture({
     width: windowWidth,
-    setup: () => stubBots([]),
     render: () => <Stage windowWidth={windowWidth} draft={draft} />
   })
 }

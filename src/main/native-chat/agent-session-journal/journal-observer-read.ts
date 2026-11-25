@@ -39,8 +39,6 @@ export type JournalObserverRead = {
   start: number
   floor?: number
   firstInputSubmissionKey: string | null
-  /** A bot's session, whose quiet-marker answers the preview skips. */
-  botSession?: true
 }
 
 export type JournalObserverResult = {

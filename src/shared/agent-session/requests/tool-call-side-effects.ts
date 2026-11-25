@@ -169,15 +169,6 @@ function ghReads(args: readonly string[]): boolean {
 
 /** Orca's own commands that only read, by their leading words. */
 const ORCA_READS: readonly (readonly string[])[] = [
-  ['slack', 'find'],
-  ['slack', 'read'],
-  ['slack', 'check'],
-  ['bot', 'connectors'],
-  ['bot', 'list'],
-  ['bot', 'chats'],
-  ['bot', 'item', 'list'],
-  ['bot', 'item', 'show'],
-  ['bot', 'work', 'list'],
   ['linear', 'issue'],
   ['linear', 'search'],
   ['linear', 'list-issues'],

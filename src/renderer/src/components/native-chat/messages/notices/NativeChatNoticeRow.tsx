@@ -1,15 +1,13 @@
 import { NativeChatGoalCheckNotice } from './NativeChatGoalCheckNotice'
-import { BotTidyUpLine } from '@/components/bots/BotTidyUpLine'
-import { nativeChatBotCard } from '../../native-chat-bot-cards'
+import { nativeChatClientAskCard } from '../../native-chat-client-ask-card'
 import * as Fallback from '../../../../../../shared/native-chat/transcript/notices/claude-model-fallback'
 import { NativeChatUsageLimitRow } from '../../usage/NativeChatUsageLimitRow'
 import { agentSessionGoalControlWords } from '../../session/goals/agent-session-goal-control-words'
-import { AlertCircle, AlertTriangle, Info, Notebook } from 'lucide-react'
+import { AlertCircle, AlertTriangle, Info } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { NativeChatForkedFromRow } from './NativeChatForkedFromRow'
 import { NativeChatAutoReviewDenialRow } from './NativeChatAutoReviewDenialRow'
 import { NativeChatPullRequestEventLine } from './NativeChatPullRequestEventLine'
-import { NativeChatEventRow } from '../events/NativeChatEventRow'
 import { PULL_REQUEST_EVENT_PRESENTATION } from '../../../../../../shared/native-chat/transcript/notices/native-chat-pull-request-event'
 import { NativeChatMarkdown } from '../../markdown/NativeChatMarkdown'
 import { NativeChatCodeBlock } from '../../markdown/code/NativeChatCodeBlock'
@@ -31,11 +29,6 @@ import { useNativeChatOrcaStopView } from './native-chat-orca-stop-context'
 import { NativeChatInterruptedContinueButton } from '../../usage/NativeChatInterruptedContinue'
 import { nativeChatOrcaStopRowText } from '../../../../../../shared/native-chat/transcript/continuation/native-chat-orca-stop-words'
 import { sayNativeChatOrcaStopTranslated } from './native-chat-orca-stop-words-text'
-import { openBotSettings } from '@/components/bots/bot-settings-open'
-import {
-  BOT_CONTEXT_NOTE_COPY,
-  type BotContextChange
-} from '../../../../../../shared/bots/bot-context-note'
 import { NativeChatDividerRow } from '../../NativeChatDividerRow'
 import { agentSessionRestartNoteText } from './agent-session-restart-note-text'
 import * as Details from '../diagnostics/NativeChatProviderDetails'
@@ -80,11 +73,6 @@ const HOST_STATUS_WORDS: Record<AgentSessionHostStatusPresentation, () => string
       'components.native-chat.notices.continuedOutsideRewound',
       HOST_STATUS_COPY['continued-outside-rewound']
     )
-}
-
-const BOT_CONTEXT_WORDS: Record<BotContextChange, () => string> = {
-  soul: () => translate('components.native-chat.botContext.soul', BOT_CONTEXT_NOTE_COPY.soul),
-  memory: () => translate('components.native-chat.botContext.memory', BOT_CONTEXT_NOTE_COPY.memory)
 }
 
 function toneClass(tone: NativeChatNoticeTone): string {
@@ -139,29 +127,9 @@ export function NativeChatNoticeRow({
       </pre>
     )
   }
-  const botCard = nativeChatBotCard(block, messageId ?? '', timestamp)
-  if (botCard) {
-    return botCard
-  }
-  if (block.tidyUp) {
-    return <BotTidyUpLine note={block.tidyUp} />
-  }
-  if (block.botContext) {
-    const { botId, changed } = block.botContext
-    return (
-      <NativeChatEventRow
-        icon={<Notebook aria-hidden className="size-3.5" />}
-        timestamp={timestamp}
-      >
-        <button
-          type="button"
-          onClick={() => openBotSettings(botId, changed.length === 1 ? changed[0] : undefined)}
-          className="truncate rounded-sm text-left hover:text-chat-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          {changed.map((change) => BOT_CONTEXT_WORDS[change]()).join(' · ')}
-        </button>
-      </NativeChatEventRow>
-    )
+  const clientAskCard = nativeChatClientAskCard(block, messageId ?? '', timestamp)
+  if (clientAskCard) {
+    return clientAskCard
   }
   if (look.kind === 'host-status') {
     // The look of any other host status line; only the words are the reader's.

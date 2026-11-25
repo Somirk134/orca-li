@@ -6,8 +6,6 @@ import { dedupeTabOrder } from '../../../../shared/workspace-layout/tab-groups/t
 import type { Tab } from '../../../../shared/workspace-layout/tab-groups/tab-types'
 import { activateWebRuntimeSessionTab } from '@/runtime/web-session-tabs-sync/actions/web-runtime-session-tab-lifecycle'
 import { isWebRuntimeSessionActive } from '@/runtime/web-session-tabs-sync/identity/web-runtime-session-environment'
-import { displayedTabOrder } from '@/components/bots/bot-home-tab-order'
-import type { HomeBotLookup } from '@/components/tab-bar/model/pinned-home-tab'
 
 type TabNumberShortcutState = Pick<
   AppState,
@@ -23,9 +21,7 @@ type TabNumberShortcutState = Pick<
 
 export function resolveTabNumberShortcutTarget(
   state: TabNumberShortcutState,
-  index: number,
-  /** Defaults to the bot catalog, as the tab bar reads it. */
-  homeBotFor?: HomeBotLookup
+  index: number
 ): Tab | null {
   if (state.activeView !== 'terminal' || state.activeWorktreeId === null || index < 0) {
     return null
@@ -50,8 +46,7 @@ export function resolveTabNumberShortcutTarget(
     ...group.tabOrder.filter((tabId) => tabById.has(tabId)),
     ...groupTabs.map((tab) => tab.id)
   ])
-  // The tab bar pins a bot's Home first wherever the stored order holds it; digits match what it shows.
-  const orderedIds = displayedTabOrder(storedIds, groupTabs, worktreeId, homeBotFor)
+  const orderedIds = storedIds
 
   return tabById.get(orderedIds[index] ?? '') ?? null
 }
@@ -92,11 +87,6 @@ export function activateTabNumberShortcut(index: number): boolean {
     }
     store.setActiveBrowserTab(target.entityId)
     store.setActiveTabType('browser', worktreeId)
-    return true
-  }
-
-  if (target.contentType === 'room') {
-    store.setActiveTabType('agent-session', worktreeId)
     return true
   }
 

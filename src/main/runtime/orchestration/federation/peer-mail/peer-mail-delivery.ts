@@ -1,7 +1,5 @@
 import { createHash } from 'node:crypto'
 import {
-  ORCHESTRATION_PEER_BOT_MAIL_RUNTIME_CAPABILITY,
-  ORCHESTRATION_PEER_MAIL_FILES_RUNTIME_CAPABILITY,
   ORCHESTRATION_PEER_MAIL_RUNTIME_CAPABILITY,
   ORCHESTRATION_PEER_MAIL_TYPES_RUNTIME_CAPABILITY
 } from '../../../../../shared/orchestration/orchestration-runtime-capabilities'
@@ -10,8 +8,6 @@ import type {
   PeerMailRelayPayload,
   PeerMailSender
 } from '../../../../../shared/rpc-contract/orchestration/orchestration-peer-mail-params'
-import { parseOrcaSessionAddress } from '../../../../../shared/agent-session/identity/orca-session-address'
-import { botOfSession } from '../../../../bots/bot-session-tabs'
 import { z } from 'zod'
 import type { OrcaRuntimeService } from '../../../orca-runtime'
 import type { OrchestrationDb } from '../../db/orchestration-db'
@@ -29,7 +25,6 @@ export type PeerMailRuntime = Pick<
   | 'readMachineName'
   | 'getTerminalHandleForPaneKey'
   | 'orchestrationSenderNames'
-  | 'bots'
 >
 
 const NOTHING_SENT = { effectsApplied: false } as const
@@ -51,13 +46,10 @@ export function peerMailSenderLabel(runtime: PeerMailRuntime, sender: string): s
 /** Who is sending, from this Orca's own records, for the receiving card; it grants nothing there. */
 export function peerMailSender(runtime: PeerMailRuntime, address: string): PeerMailSender {
   const named = runtime.orchestrationSenderNames.sender(address)
-  const sessionId = named.party.orcaSessionId ?? parseOrcaSessionAddress(address)
-  const bot = sessionId ? botOfSession(runtime.bots, sessionId) : null
   return {
     name: named.name,
     ...(named.agent ? { agent: named.agent } : {}),
-    computer: runtime.readMachineName(),
-    ...(bot ? { bot: { id: bot.id, name: bot.name, avatar: bot.avatar } } : {})
+    computer: runtime.readMachineName()
   }
 }
 
@@ -78,9 +70,8 @@ export function peerMailMessageId(
 export async function requirePeerMailServer(
   runtime: PeerMailRuntime,
   selector: string,
-  toBot = false,
   type?: z.infer<typeof PeerMailMessageType>
-): Promise<OrchestrationWorkerServer & { takesFiles: boolean }> {
+): Promise<OrchestrationWorkerServer> {
   const server = await runtime.resolveOrchestrationWorkerServer(selector)
   const status = RuntimeStatusCapabilities.safeParse(
     await runtime.callOrchestrationWorkerServer(
@@ -103,34 +94,19 @@ export async function requirePeerMailServer(
     )
   }
   if (
-    toBot &&
-    !status.data.capabilities?.includes(ORCHESTRATION_PEER_BOT_MAIL_RUNTIME_CAPABILITY)
-  ) {
-    throw new OrchestrationError(
-      'server_mail_unsupported',
-      `Server ${server.name} runs an older Orca that cannot take questions or mail for its bots from another server. Update Orca on ${server.name}, then send again. Nothing was sent.`,
-      { ...NOTHING_SENT, server: server.name }
-    )
-  }
-  if (
     type &&
     type !== 'status' &&
     type !== 'handoff' &&
     !status.data.capabilities?.includes(ORCHESTRATION_PEER_MAIL_TYPES_RUNTIME_CAPABILITY) &&
-    !(
-      type === 'question' &&
-      status.data.capabilities?.includes(ORCHESTRATION_PEER_BOT_MAIL_RUNTIME_CAPABILITY)
-    )
+    !(type === 'question' && status.data.capabilities?.includes('orchestration.peer-bot-mail.v1'))
   ) {
     throw new OrchestrationError(
       'server_mail_unsupported',
-      `Server ${server.name} runs an older Orca that cannot receive --type ${type} agent mail. Nothing was sent. Update Orca on ${server.name}, or send it again as --type status, which it accepts.`,
+      `Server ${server.name} cannot receive --type ${type} agent mail. Update Orca on ${server.name}, or send it as --type status. Nothing was sent.`,
       { ...NOTHING_SENT, server: server.name }
     )
   }
-  const takesFiles =
-    status.data.capabilities?.includes(ORCHESTRATION_PEER_MAIL_FILES_RUNTIME_CAPABILITY) === true
-  return { ...server, takesFiles }
+  return server
 }
 
 /** The pairing credential the server knows this Orca by; a re-pair starts new conversations under it. */
@@ -153,9 +129,6 @@ export async function deliverPeerMail(
     type?: z.infer<typeof PeerMailMessageType>
     priority?: 'normal' | 'high' | 'urgent'
     threadId?: string
-    chat?: string
-    item?: string
-    attachments?: readonly string[]
     sender: PeerMailSender
   }
 ): Promise<z.infer<typeof PeerMailDeliveryHeld>[]> {
@@ -172,9 +145,6 @@ export async function deliverPeerMail(
       ...(message.type ? { type: message.type } : {}),
       ...(message.priority ? { priority: message.priority } : {}),
       ...(message.threadId ? { threadId: message.threadId } : {}),
-      ...(message.chat ? { chat: message.chat } : {}),
-      ...(message.item ? { item: message.item } : {}),
-      ...(message.attachments?.length ? { attachments: message.attachments } : {}),
       sender: message.sender
     },
     DELIVER_TIMEOUT_MS,

@@ -9,7 +9,6 @@ import {
 import { shouldSuppressAutomaticChatUiLaunchTip } from '../../components/feature-tips/chat-ui-launch-tip-targeting'
 import { useAppStore } from '../../store/index'
 import { isWebClientLocation } from '../platform/web-client-location'
-import { useBotsEnabled, useHasBot } from '../../lib/bot-catalog'
 import type { OnboardingState } from '../../../../shared/onboarding/onboarding-state-types'
 
 export type OnboardingGate = ReturnType<typeof useOnboardingAndFeatureTips>
@@ -30,7 +29,6 @@ export function useOnboardingAndFeatureTips() {
   const featureInteractions = useAppStore((s) => s.featureInteractions)
   const chatUiLaunchTipVariant = useAppStore((s) => s.chatUiLaunchTipVariant)
   const contextualToursAutoEligible = useAppStore((s) => s.contextualToursAutoEligible)
-  const hasBot = useHasBot(useBotsEnabled() && !isWebClientLocation())
   const actions = useAppStore(
     useShallow((s) => ({
       openModal: s.openModal,
@@ -118,7 +116,6 @@ export function useOnboardingAndFeatureTips() {
     const featureTipsDecision = getFeatureTipsAppOpenDecision({
       activeModal,
       cliInstalled: featureTipCliInstalled,
-      hasBot,
       featureTipsSeenIds,
       featureInteractions,
       chatUiLaunchTipVariant,
@@ -167,7 +164,6 @@ export function useOnboardingAndFeatureTips() {
     featureTipCliInstalled,
     featureInteractions,
     featureTipsSeenIds,
-    hasBot,
     onboarding,
     persistedUIReady,
     settings

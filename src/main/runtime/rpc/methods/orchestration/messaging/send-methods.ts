@@ -19,7 +19,6 @@ import {
 import { replayAcceptedSend } from './send-replay'
 import { sendRemoteMessage } from '../../../../orchestration/legacy-remote/send-remote'
 import { withPeerMailSend } from './peer-mail-send'
-import { routeBotMail } from './bot-chat-address'
 import { prepareSessionRecipient } from './session-recipient'
 import { withDispatchPrefixHint } from './dispatch-prefix-hint'
 import { sendPointToPointMessage } from './send-point-to-point'
@@ -27,12 +26,7 @@ import { sendGroupMessage } from './send-group'
 import { sendFederatedControlMail } from '../../../../orchestration/legacy-remote-home/send-control-mail'
 import { orchestrationCallerIdentity } from '../runs/run-scope'
 import { assertLifecycleCallerIsNotAnotherParty } from './lifecycle-caller-fence'
-import {
-  assertFollowUpForItem,
-  planWorkerFollowUp,
-  splitForItem,
-  startWorkerFollowUp
-} from './worker-follow-up'
+import { planWorkerFollowUp, startWorkerFollowUp } from './worker-follow-up'
 import { finishedWorkerSend, refuseFinishedRemoteWorker } from './finished-worker-mail'
 import { relayedDeliveryUnknownWarning, withDeliveryHoldWarning } from './send-delivery-hold'
 import {
@@ -146,18 +140,6 @@ export const ORCHESTRATION_SEND_METHODS = [
         )
       }
 
-      // `--to dispatch:<id> --item <n>`: new work for that item, which only a follow-up can take.
-      const { forItem, params: forParams } = splitForItem(to, params)
-      params = forParams
-      const botRoute = await routeBotMail(context, { params, from, to, sender, routing })
-      if ('receipt' in botRoute) {
-        return botRoute.receipt
-      }
-      to = botRoute.to
-      if (botRoute.body !== undefined) {
-        params = { ...params, body: botRoute.body }
-      }
-
       const sendWarnings: SendRecipientWarning[] = []
       let messageRunId = routing.run?.id
       if (!isGroupAddress(to) && !to.startsWith('run:') && !to.startsWith('dispatch:')) {
@@ -203,11 +185,9 @@ export const ORCHESTRATION_SEND_METHODS = [
           addressedDispatchId && to === `dispatch:${addressedDispatchId}`
             ? db.getFederatedDispatch(addressedDispatchId)
             : undefined
-        assertFollowUpForItem(forItem, !federatedTarget)
         // Federated targets perform their own liveness check before relaying.
         if (addressedDispatchId && !federatedTarget) {
           const plan = planWorkerFollowUp(db, addressedDispatchId, params.type ?? 'status')
-          assertFollowUpForItem(forItem, plan?.kind === 'start')
           // Only a settled worker awaits; mail to a working one stays synchronous until it is inserted.
           const followUp =
             plan?.kind === 'start'
@@ -221,11 +201,9 @@ export const ORCHESTRATION_SEND_METHODS = [
                   db,
                   plan,
                   from,
-                  message: params,
-                  forItem
+                  message: params
                 })
               : plan
-          assertFollowUpForItem(forItem, followUp?.kind === 'started')
           // The mail started the worker's next turn itself, so nothing holds it; `next` stays last.
           if (followUp?.kind === 'started') {
             if (typeof followUp.receipt.dispatchId === 'string') {

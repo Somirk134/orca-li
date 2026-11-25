@@ -1,5 +1,5 @@
 import { toRuntimeExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
-import { useEffect, useMemo, useRef, useSyncExternalStore } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import {
   registerAgentSubjectReadCapture,
@@ -30,10 +30,6 @@ import {
   getStructuredAgentSessionTabs,
   type StructuredTab
 } from '../status/structured-agent-session-tabs'
-import {
-  readBotBackgroundSessionTabs,
-  subscribeBotBackgroundSessionTabs
-} from '../../../bots/bot-background-sessions'
 
 /** Subscribe per open tab so reading a session retires its host's alerts. */
 function StructuredAgentSessionAttention({
@@ -257,15 +253,9 @@ export function StructuredAgentSessionAttentionBridge(): React.JSX.Element {
   const tabs = useAppStore(
     useShallow((state) => getStructuredAgentSessionTabs(state.unifiedTabsByWorktree))
   )
-  const background = useSyncExternalStore(
-    subscribeBotBackgroundSessionTabs,
-    readBotBackgroundSessionTabs,
-    readBotBackgroundSessionTabs
-  )
   return (
     <>
-      {/* A bot's thread or run has no tab until it is opened, and still notifies. */}
-      {[...background, ...tabs].map((tab) => (
+      {tabs.map((tab) => (
         <StructuredAgentSessionAttention key={`${tab.id}:${tab.entityId}`} tab={tab} />
       ))}
     </>

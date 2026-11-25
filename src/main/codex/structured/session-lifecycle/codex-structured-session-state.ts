@@ -11,7 +11,7 @@ import type { AgentJournalDispatchRejection } from '../../../../shared/agent-ses
 import type { CodexAppServerConnection } from '../../app-server/codex-app-server-connection-types'
 import type { openCodexAppServerConnection } from '../../app-server/codex-app-server-connection'
 import { CodexAcquisitionWindow } from '../acquisition/codex-structured-acquisition-window'
-import type { CodexBotLaunchOptions } from '../launch/codex-bot-launch-options'
+import type { CodexSessionLaunchOptions } from '../launch/codex-session-launch-options'
 import { AgentSessionStartEndings } from '../../../native-chat/agent-session-wire/startup/structured-agent-session-start-failure'
 import {
   createCodexTurnOpenWaits,
@@ -33,7 +33,7 @@ import type { AgentChatPermissionChoice } from '../../../../shared/agent-launch/
 import type { CodexSandboxPolicy } from '../launch/codex-structured-sandbox-policy'
 import type { StructuredAgentSessionEventSink } from '../../../native-chat/agent-session-wire/journal-ingress/structured-agent-session-event-sink'
 
-export type CodexStructuredLaunch = CodexBotLaunchOptions & {
+export type CodexStructuredLaunch = CodexSessionLaunchOptions & {
   prefixArgs?: readonly string[]
   command: string
   args: string[]
@@ -140,7 +140,7 @@ export type CodexStructuredSessionAdapterDeps = {
   promptSuggestions?: () => boolean
 }
 
-export type CodexSession = Pick<CodexBotLaunchOptions, 'readOnly'> & {
+export type CodexSession = {
   events?: StructuredAgentSessionEventSink
   account?: AgentSessionAccountKind
   /** CODEX_HOME this app-server launched under. */

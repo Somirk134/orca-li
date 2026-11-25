@@ -16,12 +16,7 @@ export function readJournalSqlObserver(
   const { authority } = input
   const work = readJournalSqlCurrentWork(context, authority)
   const state = withStructuredAgentSessionDiedTurnVerdict(
-    readJournalSqlStatusState(
-      context,
-      authority.record?.currentFence,
-      work.scope,
-      input.botSession === true
-    ),
+    readJournalSqlStatusState(context, authority.record?.currentFence, work.scope),
     work.diedTurn()
   )
   // A dead generation starts no next turn, so its active goal cannot hold completion.

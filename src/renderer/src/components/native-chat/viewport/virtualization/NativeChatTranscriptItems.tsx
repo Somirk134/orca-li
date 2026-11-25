@@ -6,7 +6,6 @@ import {
 } from '../../messages/rows/NativeChatTranscriptRow'
 import { nativeChatSlotKey } from '../../conversation/slots/native-chat-transcript-slot-selection'
 import type { NativeChatTranscriptSlot } from '../../conversation/slots/native-chat-transcript-slots'
-import { nativeChatSlotLeavesWhole } from '../../conversation/slots/native-chat-quiet-turn-rows'
 import { nativeChatSlotJoinsActivityAbove } from '../../conversation/slots/native-chat-activity-row-joins'
 import {
   useNativeChatTimedRows,
@@ -59,16 +58,10 @@ export function NativeChatTranscriptItems({
               return null
             }
             const previousEnd = window.virtualItems[position - 1]?.end ?? window.scrollMargin
-            const leavesWhole = nativeChatSlotLeavesWhole(slot)
             return (
               <Fragment key={item.key}>
                 <div aria-hidden style={{ height: Math.max(0, item.start - previousEnd) }} />
-                {/* A leaving row's negative top margin passes through to close the gap before it. */}
-                <div
-                  data-index={item.index}
-                  ref={window.measureRow}
-                  className={leavesWhole ? 'w-full' : 'flow-root w-full'}
-                >
+                <div data-index={item.index} ref={window.measureRow} className="flow-root w-full">
                   <NativeChatTranscriptRow
                     slot={slot}
                     context={rowContext}
@@ -83,8 +76,7 @@ export function NativeChatTranscriptItems({
                       slot,
                       previous: slots[item.index - 1],
                       timedRowsAfter: placed?.afterMessage,
-                      markerKey: newRowsMarker?.key,
-                      leavesWhole
+                      markerKey: newRowsMarker?.key
                     })}
                   />
                 </div>
@@ -132,8 +124,7 @@ export function NativeChatWaitingTranscriptItems({
             slot,
             previous: slots[index - 1],
             timedRowsAfter: context.timedRows,
-            markerKey: undefined,
-            leavesWhole: nativeChatSlotLeavesWhole(slot)
+            markerKey: undefined
           })}
         />
       ))}

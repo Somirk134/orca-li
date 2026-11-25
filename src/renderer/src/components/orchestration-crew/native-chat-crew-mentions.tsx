@@ -7,12 +7,12 @@ import type {
   OrchestrationCrewSnapshot
 } from '../../../../shared/orchestration/orchestration-crew'
 import type { OrchestrationAgentReference } from '../../../../shared/orchestration/mailbox/orchestration-agent-reference'
-import type { NativeChatRoomMention } from '../native-chat/composer/native-chat-composer-types'
+import type { NativeChatAgentMention } from '../native-chat/composer/native-chat-composer-types'
 import { crewPartyStatus } from './crew-party-status'
 
 const AGENT_VALUE = 'crew-agent:'
 
-/** An `@` menu value that names a crew agent rather than a bot or a file. */
+/** An `@` menu value that names a crew agent. */
 export function isCrewAgentMentionValue(value: string): boolean {
   return value.startsWith(AGENT_VALUE)
 }
@@ -27,7 +27,7 @@ export function crewRowStatus(row: OrchestrationCrewRow) {
 }
 
 export type CrewAgentMentions = {
-  mentions: readonly NativeChatRoomMention[]
+  mentions: readonly NativeChatAgentMention[]
   references: ReadonlyMap<string, OrchestrationAgentReference>
 }
 
@@ -46,7 +46,7 @@ export function crewAgentMentions(
     return NO_CREW_AGENT_MENTIONS
   }
   const seen = new Set<string>()
-  const mentions: NativeChatRoomMention[] = []
+  const mentions: NativeChatAgentMention[] = []
   const references = new Map<string, OrchestrationAgentReference>()
   const sections = [
     [rows.sections.managedBy, t('components.orchestrationCrew.managedBy', 'Managed by')],

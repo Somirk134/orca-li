@@ -32,7 +32,7 @@ export function activateTabStripEntry({
     itemActions.activateTerminal(item.id)
   } else if (item.type === 'browser') {
     itemActions.activateBrowserTab(item.id)
-  } else if (item.type === 'agent-session' || item.type === 'room') {
+  } else if (item.type === 'agent-session') {
     itemActions.activateAgentSession(item.id)
   } else {
     itemActions.activateFile(item.id)

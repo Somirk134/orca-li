@@ -1,4 +1,4 @@
-// Drops are drawn against the order the tab bar shows (a bot's pinned Home first), so they commit against it too.
+// Drops commit against the displayed tab order.
 
 /**
  * The group's next order after moving `activeId` beside `overId` within it; null when nothing moves or either tab is

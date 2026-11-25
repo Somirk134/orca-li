@@ -4,7 +4,6 @@ import { LinkActionPopover } from '@/components/link-actions/LinkActionPopover'
 import { NATIVE_CHAT_APPEARANCE_ROOT_CLASS } from './appearance/native-chat-appearance-style'
 import { NativeChatFindBar } from './viewport/find/NativeChatFindBar'
 import { NativeChatFindQueryContext } from './viewport/find/native-chat-find-query'
-import { NativeChatSessionHistoryScopeContext } from './native-chat-session-history-scope'
 import { NativeChatLinkClickContext } from './links/actions/native-chat-link-click-context'
 import type { NativeChatSurfaceState } from './use-native-chat-surface'
 
@@ -40,11 +39,9 @@ export function NativeChatSurface({
       data-native-chat-scheme={surface.appearance.colorScheme}
     >
       <NativeChatLinkClickContext value={surface.onLinkClick}>
-        <NativeChatSessionHistoryScopeContext.Provider value={surface.sessionHistory}>
-          <NativeChatFindQueryContext value={surface.find.isOpen ? surface.find.query : ''}>
-            {children}
-          </NativeChatFindQueryContext>
-        </NativeChatSessionHistoryScopeContext.Provider>
+        <NativeChatFindQueryContext value={surface.find.isOpen ? surface.find.query : ''}>
+          {children}
+        </NativeChatFindQueryContext>
       </NativeChatLinkClickContext>
 
       {surface.menu}

@@ -8,8 +8,7 @@ export const tabContentTypeSchema = z.enum([
   'check-details',
   'git-graph',
   'agent-session',
-  'browser',
-  'room'
+  'browser'
 ])
 
 export const workspaceVisibleTabTypeSchema = z.enum([

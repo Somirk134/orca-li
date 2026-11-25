@@ -24,7 +24,6 @@ import { isRemoteServerUnreachable } from '../remote-owned/remote-server-unreach
 import { retryRemoteAskNotices } from '../../../rpc/methods/orchestration/messaging/remote-ask-notices'
 import { deletedCoordinatorChat } from '../../../rpc/methods/orchestration/messaging/deleted-coordinator-chat'
 import { settleRemovedPairedServer, settleRepairedServer } from './paired-server-changes'
-import * as asksLoop from '../paired-server-asks/paired-server-asks-loop'
 
 // Under the relay edge's idle cutoff, so an idle pull ends by itself instead of being dropped.
 const PULL_WAIT_MS = 20_000
@@ -40,8 +39,9 @@ export type PeerServerAnswerStatus = {
   unreachableSince?: number
 }
 
-// Named on a server that sends this computer asks; `forceOnce` pulls once with no reason, to announce.
-type Loop = asksLoop.PairedServerAsksHolder & {
+type Loop = {
+  db: OrchestrationDb
+  forceOnce?: boolean
   stopped: boolean
   resending: boolean
   held: HeldPeerConversations
@@ -65,9 +65,8 @@ export class PeerMailRelay {
     if (!transport) {
       return
     }
-    this.unwatch ??= asksLoop.watchPairedServers(this.runtime, transport, (id) =>
-      this.ensure(id, { forceOnce: true })
-    )
+    this.unwatch ??=
+      transport.onEnvironmentVerified?.((id) => this.ensure(id, { forceOnce: true })) ?? null
     const db = this.runtime.getOrchestrationDb()
     for (const environmentId of targetEnvironmentId === undefined
       ? peerMailRelayEnvironments(db)
@@ -76,7 +75,6 @@ export class PeerMailRelay {
       if (current && !current.stopped && current.db === db) {
         // A running loop announces on its next pull, under what the server says now.
         current.forceOnce ||= options.forceOnce
-        current.asksStale ||= options.forceOnce
         continue
       }
       const loop: Loop = {
@@ -100,8 +98,6 @@ export class PeerMailRelay {
     this.unwatch = null
     for (const loop of this.loops.values()) {
       loop.stopped = true
-      // Told now: a stopped loop's pull may wait out its full timeout first.
-      asksLoop.endPairedServerAsks(this.runtime, loop.asks)
     }
     this.loops.clear()
   }
@@ -126,13 +122,11 @@ export class PeerMailRelay {
       try {
         await this.pullOnce(environmentId, loop)
         loop.forceOnce = false
-        asksLoop.afterPairedServerPull(this.runtime, loop.asks)
         retryRemoteAskNotices(environmentId)
         if (failures > 0) {
           // The server answers again: what this Orca owes it goes out now, not after its backoff.
           dueRemoteResendsNow(loop.db, environmentId)
           this.resendOwed(environmentId, loop)
-          loop.asksStale = true
         }
         failures = 0
       } catch {
@@ -154,7 +148,6 @@ export class PeerMailRelay {
         })
       }
     }
-    asksLoop.endPairedServerAsks(this.runtime, loop.asks)
     if (this.loops.get(environmentId) === loop) {
       this.loops.delete(environmentId)
     }
@@ -173,7 +166,6 @@ export class PeerMailRelay {
     // A re-pair is noticed here, not only by the next call through a link: its held Tasks fail now.
     const server = await this.runtime.resolveOrchestrationWorkerServer(environmentId)
     settleRepairedServer(this.runtime, loop.db, server)
-    await asksLoop.refreshPairedServerAsks(this.runtime, loop, server, this.transport())
     this.resendOwed(environmentId, loop)
     const { holdBack, waitMs } = loop.held.forPull(Date.now(), PULL_WAIT_MS)
     const response = await this.runtime
@@ -182,8 +174,7 @@ export class PeerMailRelay {
         'orchestration.peerMailPull',
         {
           waitMs,
-          ...(holdBack.length > 0 ? { holdBack } : {}),
-          ...asksLoop.pairedServerPullParams(loop.asks)
+          ...(holdBack.length > 0 ? { holdBack } : {})
         },
         PULL_TIMEOUT_MS
       )
@@ -201,7 +192,6 @@ export class PeerMailRelay {
     if (!this.isCurrent(environmentId, loop)) {
       return
     }
-    asksLoop.notePairedServerAnswer(loop.db, loop.asks, response)
     const { items } = PulledPeerMail.parse(response)
     if (items.length === 0) {
       return
@@ -224,9 +214,7 @@ export class PeerMailRelay {
       }
       onlyHeldBack = false
       try {
-        const stored = (await asksLoop.importAsk(this.runtime, loop.db, loop.asks, item))
-          ? undefined
-          : await this.importItem(loop.db, environmentId, item)
+        const stored = await this.importItem(loop.db, environmentId, item)
         // Wake before the ack: a replay after a failed ack finds the row stored and stays quiet.
         if (stored) {
           this.runtime.notifyMessageArrived(stored.to, stored.type)

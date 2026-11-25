@@ -128,14 +128,11 @@ export const VERIFY_CHECKS = [
     ],
     inputs: [
       'src/renderer/src/',
-      'src/shared/bots/',
-      'src/shared/composio/',
       'config/localization-coverage-allowlist.json',
       LOCALES,
       'config/scripts/localization/source-extraction/audit-localization-coverage',
       'config/scripts/localization/source-extraction/localization-visible-object-keys',
-      'config/scripts/localization/source-extraction/localization-ast-queries',
-      'config/scripts/localization/source-extraction/localization-coded-copy-rules'
+      'config/scripts/localization/source-extraction/localization-ast-queries'
     ]
   },
   {
@@ -157,7 +154,6 @@ export const VERIFY_CHECKS = [
       'config/scripts/localization/source-extraction/audit-localization-coverage',
       'config/scripts/localization/source-extraction/localization-visible-object-keys',
       'config/scripts/localization/source-extraction/localization-ast-queries',
-      'config/scripts/localization/source-extraction/localization-coded-copy-rules',
       'config/startup-worktree-localization-allowlist.json'
     ]
   },
@@ -294,10 +290,6 @@ const TYPECHECK_INPUTS = [
     inputs: ['src/renderer/', 'src/preload/', 'src/shared/', 'src/main/']
   },
   { config: 'config/tsconfig.tc.cli.json', inputs: ['src/cli/', 'src/shared/', 'src/main/'] },
-  {
-    config: 'config/tsconfig.tc.bot-evals.json',
-    inputs: ['src/cli/', 'src/shared/', 'src/main/', 'cloud/packages/connector-contract/']
-  },
   {
     config: 'src/packages/process-host/tsconfig.test.json',
     inputs: ['src/packages/process-host/']

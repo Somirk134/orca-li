@@ -1,12 +1,9 @@
-// `orca worktree ps --since`: this computer's workspaces and every paired server's, in one list, each
-// row naming the bot it is under even when that bot lives here and the workspace on a server (its
-// parent on another machine, joined by each host's own installationId).
+// Local workspaces and paired-server workspaces in one listing.
 import {
   parseExecutionHostId,
   type ExecutionHostId
 } from '../../shared/execution-host/execution-host'
 import type { RuntimeWorktreePsResult } from '../../shared/worktree/catalog/runtime-worktree-contracts'
-import { nameBotOwners } from '../../shared/bots/bot-workspace-owner'
 import { listEnvironments } from '../../shared/remote-runtime/host-store/runtime-environment-store'
 import { getDefaultUserDataPath } from '../runtime/profile/metadata'
 import { RuntimeClient } from '../runtime/client'
@@ -66,14 +63,7 @@ export async function readWorktreePsAcrossServers(
   })
   const merged = {
     ...result,
-    worktrees: nameBotOwners([
-      { rows: result.worktrees, installationId: result.installationId },
-      ...reached.map((server) => ({
-        rows: server.rows.worktrees,
-        environmentId: server.environmentId,
-        installationId: server.rows.installationId
-      }))
-    ]),
+    worktrees: [result.worktrees, ...reached.map((server) => server.rows.worktrees)].flat(),
     totalCount:
       result.totalCount + reached.reduce((sum, server) => sum + server.rows.totalCount, 0),
     truncated: result.truncated || reached.some((server) => server.rows.truncated),

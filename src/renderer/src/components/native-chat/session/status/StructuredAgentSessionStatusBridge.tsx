@@ -13,15 +13,11 @@ import {
   structuredAgentSessionStatusFeedKey
 } from '@/runtime/native-chat/status/structured-agent-session-status-feed'
 import {
+  getStructuredAgentSessionTabs,
   getStructuredAgentSessionTabsInWorkspace,
   type StructuredTab
 } from './structured-agent-session-tabs'
 import { readTabMapChanges } from '@/store/record-transitions/keyed-record-change-reads'
-import {
-  readBotBackgroundSessionTabs,
-  subscribeBotBackgroundSessionTabs,
-  withBotSessions
-} from '../../../bots/bot-background-sessions'
 import {
   createTabOwnerCache,
   ownerInputChanged,
@@ -47,8 +43,6 @@ function installStatusProjection(): () => void {
   const retired = new Set<Member>()
   let tabs: readonly StructuredTab[] | null = null
   let tabsSource: AppState['unifiedTabsByWorktree'] | null = null
-  // A bot's tabless sessions stand in for tabs; a change to them reconciles from the whole list.
-  let botTabsSource: readonly StructuredTab[] | null = null
   const groups = new Map<string, HostGroup>()
   const queue: (() => void)[] = []
   const ownerForTab = createTabOwnerCache()
@@ -289,7 +283,7 @@ function installStatusProjection(): () => void {
     source: AppState['unifiedTabsByWorktree'],
     placeTab: (tab: StructuredTab, paneKey: string) => void
   ): Member[] => {
-    const nextTabs = withBotSessions(source)
+    const nextTabs = getStructuredAgentSessionTabs(source)
     if (nextTabs === tabs) {
       return []
     }
@@ -303,10 +297,8 @@ function installStatusProjection(): () => void {
     const changed = new Set<Member>()
     const retiring: Member[] = []
     const placeTab = (tab: StructuredTab, paneKey: string) => place(state, tab, paneKey, changed)
-    const botTabs = readBotBackgroundSessionTabs()
-    if (source !== tabsSource || botTabs !== botTabsSource) {
-      const changes =
-        tabsSource && botTabs === botTabsSource ? readTabMapChanges(source, tabsSource) : null
+    if (source !== tabsSource) {
+      const changes = tabsSource ? readTabMapChanges(source, tabsSource) : null
       if (changes?.kind === 'addressed') {
         const listed = [...changes.workspaceIds].flatMap((workspaceId) => [
           ...getStructuredAgentSessionTabsInWorkspace(source, workspaceId)
@@ -324,7 +316,6 @@ function installStatusProjection(): () => void {
     }
     // Advanced only after a normal return, so a throwing pass is retried by the next tab write.
     tabsSource = source
-    botTabsSource = botTabs
     if (ownersChanged) {
       for (const member of legacy) {
         place(state, member.tab, member.paneKey, changed)
@@ -345,10 +336,6 @@ function installStatusProjection(): () => void {
       })
     }
   }
-  // Subscribed first so a closed chat's stand-in exists before the tab write retires its pane.
-  const unsubscribeBackground = subscribeBotBackgroundSessionTabs(() =>
-    boundary(() => !disposed && reconcile(false))
-  )
   const unsubscribeApp = useAppStore.subscribe((state: AppState, previous: AppState) => {
     if (disposed) {
       return
@@ -379,7 +366,6 @@ function installStatusProjection(): () => void {
     burst.dispose()
     unsubscribeApp()
     unsubscribeLaunch()
-    unsubscribeBackground()
     for (const group of groups.values()) {
       group.members.clear()
       group.unsubscribe()

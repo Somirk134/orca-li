@@ -1,5 +1,4 @@
 // Chats that wait on one approval or question, for fixtures: their readers answer from memory, with no host.
-import { botHostTarget } from '@/lib/bot-hosts'
 import {
   getOrCreateStructuredReadOwner,
   retireStructuredAgentSessionReadOwner,
@@ -84,7 +83,7 @@ export function stubSessionPrompts(
       trackSend: () => ({ issue: () => {}, settle: () => {} }),
       publishCreated: () => {}
     } as unknown as StructuredAgentSessionReadOwner
-    const target = botHostTarget('local')
+    const target = { kind: 'local' } as const
     // A reader an earlier fixture left would answer instead.
     retireStructuredAgentSessionReadOwner(sessionId, target)
     getOrCreateStructuredReadOwner(structuredReadOwnerKey(sessionId, target), () => owner)

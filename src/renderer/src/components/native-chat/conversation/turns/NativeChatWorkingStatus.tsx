@@ -1,5 +1,3 @@
-import type { BotChatIdentity } from '../../../bots/use-bot-chat-identity'
-import { BotAvatarTile } from '../../../bots/BotAvatar'
 import type { ReactNode } from 'react'
 import { ChevronRight } from 'lucide-react'
 import { translate } from '@/i18n/i18n'
@@ -46,7 +44,6 @@ function turnStatusLabel(
 
 /** Run the clock beneath the prompt; after settlement its duration toggles turn details. */
 export function NativeChatWorkingStatus({
-  bot,
   pendingLabel,
   startedAt,
   workedSeconds,
@@ -55,7 +52,6 @@ export function NativeChatWorkingStatus({
   onToggleExpanded,
   actions
 }: {
-  bot?: BotChatIdentity | null
   pendingLabel?: string
   startedAt: number | null
   workedSeconds?: number | null
@@ -81,16 +77,6 @@ export function NativeChatWorkingStatus({
     'components.native-chat.status.toggleDetails',
     NATIVE_CHAT_TURN_STATUS_COPY.toggleDetails
   )
-  const identity = bot ? (
-    <span role="img" aria-label={bot.name} className="mr-1 shrink-0">
-      <BotAvatarTile
-        src={bot.src}
-        outfit={bot.outfit}
-        fallback={bot.fallback}
-        className="size-6 text-xs"
-      />
-    </span>
-  ) : null
   // `tabular-nums`: the live clock reflows its own label every second otherwise.
   const className = cn(
     'flex min-h-8 items-center gap-1 text-sm text-chat-foreground-faint tabular-nums',
@@ -109,8 +95,6 @@ export function NativeChatWorkingStatus({
   const active = workedSeconds == null && !pendingLabel
   const content = (
     <>
-      {identity}
-      {bot?.showName ? <span className="mr-1 text-chat-foreground">{bot.name}</span> : null}
       <span>{label}</span>
       {caret}
     </>
@@ -125,7 +109,7 @@ export function NativeChatWorkingStatus({
           className,
           'w-full text-left hover:text-chat-foreground-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring'
         )}
-        aria-label={bot ? `${bot.name}, ${label}, ${detailsLabel}` : detailsLabel}
+        aria-label={detailsLabel}
         aria-expanded={expanded}
         onClick={onToggleExpanded}
       >
@@ -139,7 +123,6 @@ export function NativeChatWorkingStatus({
         aria-label={
           active
             ? [
-                bot?.name,
                 t(
                   'components.native-chat.status.responding',
                   NATIVE_CHAT_TURN_STATUS_COPY.responding

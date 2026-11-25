@@ -101,8 +101,7 @@ export function buildWorkspaceCardFacts(card: WorktreeCardController): Workspace
     },
     provenance: {
       automation: Boolean(worktree.automationProvenance),
-      cli: Boolean(worktree.cliProvenance),
-      bot: Boolean(card.metaBot)
+      cli: Boolean(worktree.cliProvenance)
     },
     ports: { count: card.workspacePorts.length },
     lineage: {

@@ -94,7 +94,7 @@ export function renderTabBarItems({
     if (item.type === 'browser') {
       return activeTabType === 'browser' && activeBrowserTabId === item.id
     }
-    if (item.type === 'agent-session' || item.type === 'room') {
+    if (item.type === 'agent-session') {
       return activeTabType === 'agent-session' && item.id === activeTabId
     }
     return activeTabType === 'editor' && activeFileId === item.id

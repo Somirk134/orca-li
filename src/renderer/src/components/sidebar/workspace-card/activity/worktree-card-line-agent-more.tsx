@@ -20,7 +20,7 @@ export function WorktreeCardLineAgentMore({
         'shrink-0 text-2xs leading-none tabular-nums',
         agent.othersNeedYou ? 'text-status-warning' : 'text-muted-foreground'
       )}
-      aria-label={t('bots.workspaces.moreAgents', '{{count}} more agents', {
+      aria-label={t('sidebar.workspaces.moreAgents', '{{count}} more agents', {
         count: agent.others,
         defaultValue_one: '{{count}} more agent'
       })}

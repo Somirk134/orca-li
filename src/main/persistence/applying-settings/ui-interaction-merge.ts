@@ -57,20 +57,38 @@ export function stripRetiredInteractionStateFromUI(
     featureInteractionTelemetryBuckets?: unknown
     mobileEmulatorTabIntroDismissed?: unknown
     mobileEmulatorAgentSetupDismissed?: unknown
+    activityBarBotOrder?: unknown
+    hideBotCreatedWorkspaces?: unknown
+    botSidebarView?: unknown
+    botChatFolds?: unknown
+    sidebarBotsHeight?: unknown
     pluginsAlphaNoticeDismissed?: unknown
   } = value
   const {
+    activityBarBotOrder: _retiredactivityBarBotOrder,
+    hideBotCreatedWorkspaces: _retiredhideBotCreatedWorkspaces,
+    botSidebarView: _retiredbotSidebarView,
+    botChatFolds: _retiredbotChatFolds,
+    sidebarBotsHeight: _retiredsidebarBotsHeight,
     pluginsAlphaNoticeDismissed: _retiredPluginNotice,
     featureInteractionTelemetryBuckets: _reserved,
     mobileEmulatorTabIntroDismissed: _retiredEmulatorIntro,
     mobileEmulatorAgentSetupDismissed: _retiredEmulatorSetup,
     ...ui
   } = legacyUI
+  void _retiredactivityBarBotOrder
+  void _retiredhideBotCreatedWorkspaces
+  void _retiredbotSidebarView
+  void _retiredbotChatFolds
+  void _retiredsidebarBotsHeight
   void _retiredPluginNotice
   void _reserved
   void _retiredEmulatorIntro
   void _retiredEmulatorSetup
-  if (typeof ui.rightSidebarTab === 'string' && ui.rightSidebarTab.startsWith('plugin:')) {
+  if (
+    typeof ui.rightSidebarTab === 'string' &&
+    (ui.rightSidebarTab.startsWith('plugin:') || ui.rightSidebarTab.startsWith('bot-'))
+  ) {
     ui.rightSidebarTab = 'explorer'
   }
   return ui.featureInteractions === undefined

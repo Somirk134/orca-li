@@ -57,7 +57,14 @@ export type AutomationRunFailure = { error: string } & AutomationRunFailureCodeF
 export function automationRunFailure(
   errorCode: Exclude<
     AutomationRunFailureCode,
-    'projectSetupNotReady' | 'wslDistroStopped' | 'managedHostServer' | 'botPaused'
+    | 'projectSetupNotReady'
+    | 'wslDistroStopped'
+    | 'managedHostServer'
+    | 'botsOff'
+    | 'botsOffByTeam'
+    | 'botMissing'
+    | 'botFolderMissing'
+    | 'botPaused'
   >
 ): AutomationRunFailure
 export function automationRunFailure(
@@ -71,10 +78,6 @@ export function automationRunFailure(
 export function automationRunFailure(
   errorCode: 'managedHostServer',
   params: { host: string }
-): AutomationRunFailure
-export function automationRunFailure(
-  errorCode: 'botPaused',
-  params: { bot: string }
 ): AutomationRunFailure
 export function automationRunFailure(
   errorCode: AutomationRunFailureCode,

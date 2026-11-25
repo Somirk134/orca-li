@@ -1,7 +1,6 @@
 import { useAppStore } from '@/store/index'
 import { Suspense } from 'react'
 import { lazyWithRetry as lazy } from '@/app-shell/startup/lazy-with-retry'
-import { BotChatsSkeleton } from '../bots/BotChatsSkeleton'
 import type { ActiveRightSidebarTab } from '../../../../shared/ui-chrome/ui-chrome-types'
 
 const FileExplorer = lazy(() => import('./file-explorer/panel/FileExplorer'))
@@ -18,9 +17,7 @@ const FolderWorkspaceWorktreesPanel = lazy(
 const FolderWorkspacePrChecksPanel = lazy(
   () => import('./hosted-review/folder-checks/FolderWorkspacePrChecksPanel')
 )
-const BotActivityPanel = lazy(() => import('../bots/BotActivityPanel'))
-const BotConnectorsPanel = lazy(() => import('../bots/BotConnectorsPanel'))
-const BotChatsPanel = lazy(() => import('../bots/BotChatsPanel'))
+const ChatWorkersActivity = lazy(() => import('../orchestration/activity/ChatWorkersActivity'))
 
 type RightSidebarPanelContentProps = {
   effectiveTab: ActiveRightSidebarTab
@@ -39,12 +36,8 @@ export function RightSidebarPanelContent({
     (state) => state.activeWorkspaceKey?.startsWith('folder:') ?? false
   )
   return (
-    <div
-      className="flex min-h-0 flex-1 flex-col overflow-hidden"
-      // Bot panel rows open their hover cards outside this rect's left edge, covering nothing in it.
-      data-right-sidebar-panel=""
-    >
-      <Suspense fallback={effectiveTab === 'bot-chats' ? <BotChatsSkeleton toolbar /> : null}>
+    <div className="flex min-h-0 flex-1 flex-col overflow-hidden" data-right-sidebar-panel="">
+      <Suspense fallback={null}>
         {effectiveTab === 'explorer' && <FileExplorer />}
         {effectiveTab === 'source-control' &&
           (isFolderWorkspace ? (
@@ -69,9 +62,7 @@ export function RightSidebarPanelContent({
             isVisible={rightSidebarOpen && effectiveTab === 'pr-checks'}
           />
         )}
-        {effectiveTab === 'bot-activity' && <BotActivityPanel />}
-        {effectiveTab === 'bot-connectors' && <BotConnectorsPanel />}
-        {effectiveTab === 'bot-chats' && <BotChatsPanel />}
+        {effectiveTab === 'chat-workers' && <ChatWorkersActivity />}
       </Suspense>
     </div>
   )

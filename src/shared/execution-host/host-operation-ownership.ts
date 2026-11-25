@@ -21,11 +21,9 @@ export const HOST_OPERATION_OWNERSHIP = {
   aiVault: 'host',
   artifacts: 'host',
   automation: 'host',
-  bots: 'host',
   browser: 'host',
   clipboard: 'host',
   computer: 'host',
-  connector: 'host',
   desktopBrowserBridge: 'host',
   diagnostics: 'host',
   files: 'host',
@@ -33,7 +31,6 @@ export const HOST_OPERATION_OWNERSHIP = {
   git: 'host',
   github: 'credential',
   gitlab: 'credential',
-  // Google sign-ins live on the host whose bots use them.
   google: 'host',
   host: 'host',
   hostedReview: 'credential',
@@ -72,8 +69,6 @@ export const HOST_OPERATION_OWNERSHIP = {
   ui: 'host',
   updater: 'host',
   usage: 'scope-picked',
-  // A hook belongs to its bot's execution host.
-  webhooks: 'host',
   workspacePorts: 'host',
   worktree: 'host'
 } as const satisfies Record<string, HostOperationOwnership>

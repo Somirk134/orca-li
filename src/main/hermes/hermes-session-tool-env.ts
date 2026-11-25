@@ -11,7 +11,7 @@ import {
 } from './hermes-gateway-plugin-currency'
 import { getConfigEnablement, parseHermesConfig } from './hermes-config-yaml'
 import { inSessionFileTurn } from './hermes-session-file-queue'
-import { SHARED_TOOL_PROCESS_BOT_FIELD } from '../../shared/agent-session/lifecycle/launch/agent-session-caller-env'
+import { SHARED_TOOL_PROCESS_AUTHORITY_FIELD } from '../../shared/agent-session/lifecycle/launch/agent-session-caller-env'
 import { compareAppVersions } from '../../shared/app-lifecycle/identity/app-version'
 import { AgentSessionAcquisitionRefusal } from '../native-chat/agent-session-wire/providers/structured-agent-session-adapter-errors'
 import { AgentCliInstallationError } from '../native-chat/agent-launch/agent-cli-installation-error'
@@ -39,12 +39,12 @@ export const publishHermesSessionToolEnv: PublishSharedToolProcessSessionEnv = a
   // Without Orca's plugin loaded in this profile nothing reads the file; its tools keep no identity.
   const installed = home !== null && pluginDir !== null && (await pluginEnabled(home, pluginDir))
   if (mustReach) {
-    assertBotToolsCanBeReached(installed, agentVersion)
+    assertMcpServersCanBeReached(installed, agentVersion)
   }
   if (!installed || !pluginDir || !home) {
     return async () => undefined
   }
-  // Every chat heals a gateway that predates this build's plugin; only a bot's refuses to run without
+  // Every chat heals a gateway that predates this build's plugin; relay-backed sessions require
   // it. A Hermes with no per-session env can't load it, so its chats never send a reload.
   const sessionEnvSupported =
     !agentVersion || compareAppVersions(agentVersion, HERMES_SESSION_ENV_MINIMUM) >= 0
@@ -52,7 +52,7 @@ export const publishHermesSessionToolEnv: PublishSharedToolProcessSessionEnv = a
   if (mustReach && gateway !== 'current') {
     throw new AgentSessionAcquisitionRefusal(
       "Hermes' gateway runs an older Orca plugin and did not reload it.",
-      'botToolsGatewayOutdated'
+      'mcpServersGatewayOutdated'
     )
   }
   const dir = join(home, HERMES_SESSION_ENV_DIR)
@@ -64,7 +64,7 @@ export const publishHermesSessionToolEnv: PublishSharedToolProcessSessionEnv = a
       return
     }
     await mkdir(dir, { recursive: true, mode: 0o700 })
-    await writeStaged(file, mustReach ? { ...values, [BOT_MARK]: '1' } : values)
+    await writeStaged(file, mustReach ? { ...values, [AUTHORITY_MARK]: '1' } : values)
     owners.set(file, publication)
   })
   return () =>
@@ -74,12 +74,12 @@ export const publishHermesSessionToolEnv: PublishSharedToolProcessSessionEnv = a
         return
       }
       owners.delete(file)
-      // A bot's shell that outlives its chat must still be refused, not run as the owner.
-      await (mustReach ? writeStaged(file, { [BOT_MARK]: '1' }) : rm(file, { force: true }))
+      // A shell that outlives its chat must still be refused after its relay grant ends.
+      await (mustReach ? writeStaged(file, { [AUTHORITY_MARK]: '1' }) : rm(file, { force: true }))
     })
 }
 
-const BOT_MARK = SHARED_TOOL_PROCESS_BOT_FIELD
+const AUTHORITY_MARK = SHARED_TOOL_PROCESS_AUTHORITY_FIELD
 
 /** Renamed into place so a tool spawned meanwhile never reads half a file. */
 async function writeStaged(file: string, values: Readonly<Record<string, string | null>>) {
@@ -88,13 +88,13 @@ async function writeStaged(file: string, values: Readonly<Record<string, string 
   await rename(staged, file)
 }
 
-/** A bot's tools carry its limits only through Orca's plugin, on a Hermes with per-session env,
+/** Session tools carry relay authority only through Orca's plugin, on Hermes with per-session env,
  *  in a gateway that loaded this build's plugin (reloaded in place when it predates it). */
-function assertBotToolsCanBeReached(installed: boolean, version: string | undefined): void {
+function assertMcpServersCanBeReached(installed: boolean, version: string | undefined): void {
   if (!installed) {
     throw new AgentSessionAcquisitionRefusal(
-      "Hermes bots need Orca's agent status hooks for Hermes.",
-      'botToolsNeedStatusHooks'
+      "Hermes MCP servers need Orca's agent status hooks for Hermes.",
+      'mcpServersNeedStatusHooks'
     )
   }
   if (version && compareAppVersions(version, HERMES_SESSION_ENV_MINIMUM) < 0) {

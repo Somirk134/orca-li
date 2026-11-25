@@ -100,10 +100,7 @@ export const STATIC_RIGHT_SIDEBAR_TABS = [
   'source-control',
   'checks',
   'ports',
-  'bot-activity',
-  'bot-automations',
-  'bot-connectors',
-  'bot-chats'
+  'chat-workers'
 ] as const
 export type StaticRightSidebarTab = (typeof STATIC_RIGHT_SIDEBAR_TABS)[number]
 export type RightSidebarTab = StaticRightSidebarTab

@@ -7,9 +7,8 @@ import { useNativeChatDraft } from '../drafts/use-native-chat-draft'
 import { useNativeChatDraftEvents } from './editor/use-native-chat-draft-events'
 import { useNativeChatComposerRecall } from '../drafts/use-native-chat-composer-recall'
 import { useNativeChatLaunchDraftAdoption } from '../drafts/use-native-chat-launch-draft-adoption'
-import { useNativeChatComposerMentions } from '../native-chat-composer-room'
-import { useNativeChatRoomSend } from '../native-chat-room-send'
-import { NativeChatComposerRoomProvider } from '../NativeChatComposerRoomProvider'
+import { useNativeChatComposerMentions } from '../use-native-chat-composer-mentions'
+import { NativeChatComposerMentionsProvider } from '../NativeChatComposerMentionsProvider'
 import { NativeChatComposerWorkspace } from './controls/NativeChatComposerWorkspace'
 import { NativeChatComposerField } from './editor/NativeChatComposerField'
 import { useNativeChatComposerAttachments } from '../attachments/chips/use-native-chat-composer-attachments'
@@ -35,7 +34,6 @@ export const NativeChatComposerPane = forwardRef<ComposerHandle, C.NativeChatCom
   function NativeChatComposerPane(
     {
       terminalTabId,
-      room,
       editSession,
       paneKey,
       draftScopeKey = paneKey,
@@ -112,20 +110,17 @@ export const NativeChatComposerPane = forwardRef<ComposerHandle, C.NativeChatCom
       recalledFromHistory: recall.active,
       disabled,
       isComposing: imeEnterGesture.isComposing,
-      room,
       structuredTransport,
       editor: { textareaRef, setDraft, setCaret, setActiveSuggestion },
       setNotice
     })
     const { classifySend, clearSkillOrigin, completeItem, dismiss, handleDraftOrCaretChange } =
       picker
-    const mentions = useNativeChatComposerMentions(room, draft, picker, {
+    const mentions = useNativeChatComposerMentions(picker, {
       terminalTabId,
-      structuredWorktreeId: structuredTransport?.worktreeId,
-      caret,
-      notices
+      structuredWorktreeId: structuredTransport?.worktreeId
     })
-    const { autocomplete } = mentions
+    const { autocomplete } = picker
 
     const resolveTarget = useCallback(
       () => (targetPtyId ? { ptyId: targetPtyId } : null),
@@ -214,18 +209,16 @@ export const NativeChatComposerPane = forwardRef<ComposerHandle, C.NativeChatCom
     })
     const contextUsageSummary = useNativeChatContextUsageSummary(structuredTransport)
 
-    const sendStructured = useNativeChatRoomSend(
-      useNativeChatStructuredComposerSend({
-        agent,
-        draftScopeKey,
-        imageAttachments,
-        structuredTransport,
-        isComposing: imeEnterGesture.isComposing,
-        clearSkillOrigin,
-        setDraft,
-        setCaret
-      })
-    )
+    const sendStructured = useNativeChatStructuredComposerSend({
+      agent,
+      draftScopeKey,
+      imageAttachments,
+      structuredTransport,
+      isComposing: imeEnterGesture.isComposing,
+      clearSkillOrigin,
+      setDraft,
+      setCaret
+    })
 
     const ptyCommandRouting = {
       ...ptyCommandTarget,
@@ -259,7 +252,6 @@ export const NativeChatComposerPane = forwardRef<ComposerHandle, C.NativeChatCom
       caret,
       imageAttachments,
       disabled,
-      held: mentions.sendHeld,
       sendPty,
       sendStructured,
       submitEmpty: launchPrompt?.onEmptySubmit,
@@ -280,8 +272,7 @@ export const NativeChatComposerPane = forwardRef<ComposerHandle, C.NativeChatCom
       isWorking,
       canStop: hasPty && onStop !== undefined,
       orcaCommand: !pending && !launchPrompt && orcaCommands.matchesDraft(draft),
-      goalMode: goalMode.active,
-      mentionHold: mentions.sendHeld
+      goalMode: goalMode.active
     })
 
     const { send, chooseEditItem, fieldOverrides, dispatchPickerCommand } =
@@ -314,7 +305,6 @@ export const NativeChatComposerPane = forwardRef<ComposerHandle, C.NativeChatCom
       autocomplete: autocomplete,
       mentionFiles: mentions.mentionFiles,
       completeMention: mentions.chooseMention,
-      mentionKey: mentions.handleKey,
       activeSuggestion,
       draft,
       recall: editSession ? undefined : recall.recall,
@@ -352,7 +342,7 @@ export const NativeChatComposerPane = forwardRef<ComposerHandle, C.NativeChatCom
       editSession || launchPrompt ? undefined : <NativeChatComposerWorkspace {...workspace} />
     return (
       <div ref={root} data-native-chat-composer-scope={draftScopeKey}>
-        <NativeChatComposerRoomProvider mentions={mentions}>
+        <NativeChatComposerMentionsProvider agents={mentions.agents}>
           <NativeChatComposerField
             draftScopeKey={draftScopeKey}
             positionTarget={editSession ? undefined : terminalTabId}
@@ -363,11 +353,10 @@ export const NativeChatComposerPane = forwardRef<ComposerHandle, C.NativeChatCom
             hasPty={hasPty}
             canSend={canSend}
             placeholderHint={unavailableHint}
-            idleHint={afterStop ? undefined : mentions.hint}
             autocomplete={autocomplete}
-            mentionFiles={mentions.listed}
-            activeSuggestion={mentions.activeIndex ?? activeSuggestion}
-            notices={mentions.notices}
+            mentionFiles={mentions.mentionFiles}
+            activeSuggestion={activeSuggestion}
+            notices={notices}
             imageAttachments={imageAttachments}
             numberImages={Boolean(structuredTransport)}
             attachmentEnvironmentId={structuredTransport?.runtimeEnvironmentId ?? undefined}
@@ -400,7 +389,7 @@ export const NativeChatComposerPane = forwardRef<ComposerHandle, C.NativeChatCom
             workspaceFooter={workspaceFooter}
             {...fieldOverrides}
           />
-        </NativeChatComposerRoomProvider>
+        </NativeChatComposerMentionsProvider>
       </div>
     )
   }

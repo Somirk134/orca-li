@@ -1,4 +1,4 @@
-import { useNativeChatRewindConfirm } from '../../slack-mirror/native-chat-slack-mirror'
+import { useConfirmationDialog } from '@/components/dismiss/confirmation/confirmation-dialog-context'
 import { Undo2 } from 'lucide-react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
@@ -12,7 +12,7 @@ export function NativeChatRewindAction({
   rewind: NativeChatRewindSurface
 }) {
   const t = useTranslate()
-  const confirm = useNativeChatRewindConfirm()
+  const confirm = useConfirmationDialog()
   const label = t('components.native-chat.rewind.action', 'Rewind to here')
   return (
     <Tooltip>

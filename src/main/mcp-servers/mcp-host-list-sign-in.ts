@@ -2,10 +2,10 @@
 // telling clients when one changes outside an mcpServers.* call.
 import { resolve } from 'node:path'
 import type { McpServer } from '../../shared/mcp-servers/mcp-servers'
-import { readBotToolOAuth } from '../bots/bot-tool-credentials'
-import { onBotToolSignInChanged } from '../bots/bot-tool-sign-in-changed'
-import type { BotToolOAuthKey } from '../bots/tool-oauth/bot-tool-oauth'
-import { signOutBotTool } from '../bots/tool-oauth/bot-tool-oauth-revoke'
+import { readMcpServerOAuth } from './mcp-server-credentials'
+import { onMcpServerSignInChanged } from './mcp-server-sign-in-changed'
+import type { McpServerOAuthKey } from './oauth/mcp-server-oauth'
+import { signOutMcpServer as revokeMcpServerSignIn } from './oauth/mcp-server-oauth-revoke'
 import { entryById, mcpHostListFolder, storedView } from './mcp-host-list'
 import { McpServersError } from './mcp-servers-error'
 import { isMcpServersFeatureEnabled } from './mcp-servers-feature'
@@ -17,9 +17,9 @@ export const noSignIn = (): McpServersError =>
 export async function mcpServerSignInKey(
   id: string,
   folder = mcpHostListFolder()
-): Promise<BotToolOAuthKey | null> {
+): Promise<McpServerOAuthKey | null> {
   const { server } = await entryById(folder, id)
-  return 'url' in server && server.credential && readBotToolOAuth(folder, server.credential)
+  return 'url' in server && server.credential && readMcpServerOAuth(folder, server.credential)
     ? { folder, credentialId: server.credential }
     : null
 }
@@ -33,13 +33,13 @@ export async function signOutMcpServer(
   if (!key) {
     throw noSignIn()
   }
-  await signOutBotTool(key)
+  await revokeMcpServerSignIn(key)
   return storedView(folder, id)
 }
 
 /** Calls `changed` when a sign-in in the host's list changes what its row shows, while the switch is on. */
 export function onMcpHostListSignInChanged(changed: () => void): () => void {
-  return onBotToolSignInChanged((folder) => {
+  return onMcpServerSignInChanged((folder) => {
     if (isMcpServersFeatureEnabled() && folder === resolve(mcpHostListFolder())) {
       changed()
     }

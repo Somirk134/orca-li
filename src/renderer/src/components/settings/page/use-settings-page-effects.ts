@@ -170,8 +170,7 @@ export function useSettingsPageEffects(
     const paneSectionId = getSettingsSectionId(
       settingsNavigationTarget.pane,
       settingsNavigationTarget.repoId,
-      repoIdToRepresentative,
-      settingsNavigationTarget.sectionId
+      repoIdToRepresentative
     )
     if (settingsNavigationTarget.intent === 'toggle' && activeSectionId === paneSectionId) {
       clearSettingsTarget()
@@ -207,10 +206,7 @@ export function useSettingsPageEffects(
     // A newer navigation supersedes any focus an earlier deep link is still waiting to give.
     cancelPendingSettingsTargetFocus({ pendingFocusTargetRef, pendingFocusWatchRef })
     pendingNavSectionRef.current = paneSectionId
-    pendingScrollTargetRef.current =
-      settingsNavigationTarget.pane === 'bots'
-        ? paneSectionId
-        : (settingsNavigationTarget.sectionId ?? paneSectionId)
+    pendingScrollTargetRef.current = settingsNavigationTarget.sectionId ?? paneSectionId
     if (settingsNavigationTarget.focusFirstControl && settingsNavigationTarget.sectionId) {
       holdSettingsTargetFocusRequest(
         { pendingFocusTargetRef, pendingFocusWatchRef },

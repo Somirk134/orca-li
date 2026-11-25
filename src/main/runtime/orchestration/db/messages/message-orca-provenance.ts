@@ -1,5 +1,5 @@
 import { OrchestrationError } from '../../orchestration-error'
-import { BOT_ITEM_MAIL_SENDER } from '../../../../../shared/bots/bot-item-note-runs'
+export const LEGACY_ITEM_MAIL_SENDER = 'orca:items'
 
 export type OrcaAuthoredMail = 'item-mail' | 'bot-request'
 
@@ -14,10 +14,10 @@ export function callerMailProvenance(msg: {
   if (orcaAuthored === 'item-mail') {
     return payload
   }
-  if (from === BOT_ITEM_MAIL_SENDER) {
+  if (from === LEGACY_ITEM_MAIL_SENDER) {
     throw new OrchestrationError(
       'invalid_argument',
-      `${BOT_ITEM_MAIL_SENDER} is Orca's own sender.`
+      `${LEGACY_ITEM_MAIL_SENDER} is Orca's own sender.`
     )
   }
   if (orcaAuthored === 'bot-request' || !payload) {

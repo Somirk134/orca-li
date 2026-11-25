@@ -92,12 +92,7 @@ function publishDeepLink(link: DeepLink): void {
   if (!window || window.isDestroyed()) {
     return
   }
-  if (link.kind === 'skill-share') {
-    window.webContents.send('ui:openSkillShare', link.shareId)
-  } else {
-    // Only a doorbell: the renderer pulls the link, so it is delivered exactly once.
-    window.webContents.send('ui:botLinkPending')
-  }
+  window.webContents.send('ui:openSkillShare', link.shareId)
 }
 
 function requestDesktopActivation(argv: readonly string[] = []): void {

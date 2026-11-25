@@ -1,7 +1,4 @@
-import { useContext } from 'react'
 import { cn } from '@/lib/class-names'
-import { quietBotAnswer } from '../../../../../../shared/bot-quiet-result'
-import { NativeChatBotAnswerContext } from './native-chat-bot-answer-context'
 import { nativeChatAgentRowWords } from './native-chat-message-row-words'
 import type { NativeChatMessage } from '../../../../../../shared/native-chat/native-chat-types'
 import type { deriveNativeChatRowContent } from '../../../../../../shared/native-chat/transcript/row-content/native-chat-row-content'
@@ -10,8 +7,6 @@ import { withLegacyNativeChatIdeasAsList } from '../../../../../../shared/native
 import { NativeChatPacedMarkdown } from '../../markdown/NativeChatPacedMarkdown'
 import { NATIVE_CHAT_QUOTE_SOURCE_PROPS } from '../../../../../../shared/native-chat/input/quotes/native-chat-quote-selection'
 import { NativeChatToolRun } from '../../tools/runs/NativeChatToolRun'
-import { useBotForWorkspace } from '../../../bots/bot-workspace'
-import { useNativeChatVisualOwner } from '../../media/visuals/native-chat-visual-owner'
 import {
   NativeChatCodeBlock,
   NativeChatPlainCodeBlock
@@ -67,15 +62,7 @@ export function NativeChatAssistantMessageRow({
   // The same words slot construction chooses the turn's action holder by; Copy needs them.
   const words = nativeChatAgentRowWords(message, t)
   const streaming = messageIsStreaming(message, activeTurnIsWorking, trailingRun)
-  const inBotHome = useBotForWorkspace(useNativeChatVisualOwner()?.worktreeId ?? null) !== null
-  const inBotChat = useContext(NativeChatBotAnswerContext) || inBotHome
-  const quiet = quietBotAnswer(words, {
-    botAnswer: inBotChat && message.role === 'assistant',
-    streaming,
-    inAutomationTurn: props.inAutomationTurn === true,
-    inActingTurn: props.inActingTurn === true
-  })
-  const shownWords = withLegacyNativeChatIdeasAsList(quiet.words)
+  const shownWords = withLegacyNativeChatIdeasAsList(words)
   // Hide controls on system asides and the still-working frontier, where more content may arrive. In
   // a turn they belong to its holder, which may draw only images when folding hid its words.
   const showControls =
@@ -113,11 +100,6 @@ export function NativeChatAssistantMessageRow({
           // Only the live turn’s prose frontier can be mid-sentence; structured rows have no per-row streaming flag.
           streaming={streaming}
         />
-      ) : null}
-      {quiet.nothingToReport ? (
-        <p className="text-xs text-chat-foreground-faint">
-          {t('bots.chat.nothingToReport', 'Nothing to report')}
-        </p>
       ) : null}
       {/* Tool runs rebuild and reorder their images as reads finish. */}
       {toolRun ? (

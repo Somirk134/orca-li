@@ -40,8 +40,7 @@ const TAB_ID_RULES: Record<TabContentType, 'terminal' | 'kept'> = {
   'check-details': 'kept',
   'git-graph': 'kept',
   'agent-session': 'kept',
-  browser: 'kept',
-  room: 'kept'
+  browser: 'kept'
 }
 
 function isKnownTabKind(kind: string): kind is TabContentType {

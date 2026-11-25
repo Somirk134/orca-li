@@ -32,7 +32,7 @@ import {
 } from './google-files-format'
 import { RuntimeClientError } from '../runtime/connection/types'
 import { callGoogle, googleCallParams } from './google-call'
-import { attachedFile, refuseForwardedShell, saveDownload } from '../slack/slack-action-files'
+import { attachedFile, refuseForwardedShell, saveDownload } from './google-local-files'
 
 type Flags = HandlerContext['flags']
 
@@ -135,7 +135,7 @@ export const GOOGLE_FILES_HANDLERS: Record<string, CommandHandler> = {
     )
   },
   'drive read': async ({ flags, client, json, cwd }) => {
-    // `--download <file>`, as gmail and slack read take it; a bare --download after the file works too.
+    // `--download <file>`, as gmail read takes it; a bare --download after the file works too.
     const download = flags.get('download')
     if (download !== undefined) {
       refuseForwardedShell()

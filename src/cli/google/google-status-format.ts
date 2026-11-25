@@ -1,5 +1,5 @@
 // `orca google status` and `orca google connect`'s lines: the client, each account and its
-// services, and which bots may use them.
+// services.
 import type { GoogleClientView } from '../../shared/google/google-client-config'
 import type {
   GoogleAccountView,
@@ -7,7 +7,7 @@ import type {
   GoogleStatusView
 } from '../../shared/google/google-connect-types'
 import { GOOGLE_SERVICE_INFO } from '../../shared/google/google-scopes'
-import { googleEmailKey } from '../../shared/google/google-bot-accounts'
+import { googleEmailKey } from '../../shared/google/google-account-identity'
 
 const SERVICE_STATE: Record<GoogleServiceReadiness['state'], string> = {
   ready: 'ready',
@@ -50,18 +50,11 @@ export function clientLine(client: GoogleClientView | null): string {
 }
 
 export function formatGoogleStatus(view: GoogleStatusView): string {
-  const bots = view.bots.map(
-    (bot) =>
-      `${bot.name} (${!bot.accounts ? 'every account' : bot.accounts.length > 0 ? bot.accounts.join(', ') : 'no Google accounts chosen'})`
-  )
   return [
     clientLine(view.client),
     view.accounts.length > 0
       ? 'Accounts on this computer:'
       : 'No Google account is connected on this computer.',
-    ...view.accounts.flatMap((account) => formatGoogleAccount(account, view.defaultAccount)),
-    bots.length > 0
-      ? `Bots that may use Google: ${bots.join(', ')}`
-      : 'No bot may use Google yet. Turn one on with `orca google bot <bot> --on`.'
+    ...view.accounts.flatMap((account) => formatGoogleAccount(account, view.defaultAccount))
   ].join('\n')
 }

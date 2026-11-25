@@ -24,14 +24,6 @@ import { NativeChatDeferredMarkdownImage } from '../media/images/NativeChatDefer
 import { remarkNativeChatFileDestinations } from './native-chat-markdown-file-destinations'
 import { remarkNativeChatListItemNumbers } from './native-chat-markdown-list-item-numbers'
 import { NativeChatLinkPeek } from '../links/previews/NativeChatLinkPeek'
-import {
-  createNativeChatMentionExtension,
-  NativeChatMentionEveryoneContext,
-  NativeChatMentionNamesContext,
-  NativeChatSlackPeopleContext,
-  withBoundBotMentions
-} from '../native-chat-markdown-mentions'
-import type { SlackPeople } from '../../../../../shared/connectors/slack-message-markup'
 import { NativeChatLinkPeekContext } from '../links/previews/native-chat-link-peek-context'
 import { useNativeChatLinkClick } from '../links/actions/native-chat-link-click-context'
 import './native-chat-markdown.css'
@@ -61,43 +53,21 @@ type NativeChatMarkdownProps = Omit<
   streaming?: boolean
   /** The transcript row's identity, so reader choices inside the text outlive the row's mount. */
   rowKey?: string
-  /** The content is a Slack message's drawn form: its mention links draw as mentions. */
-  slackMentions?: boolean
 }
-
-const NO_NAMES: readonly string[] = []
 
 /** Every chat surface rewrites `file:` destinations before sanitize can drop them. */
 function withFileDestinations(
-  visualExtension: CommentMarkdownExtension | undefined,
-  mentionNames: readonly string[] | null,
-  everyone = true,
-  slackMentions = false,
-  slackPeople: SlackPeople | null = null
+  visualExtension: CommentMarkdownExtension | undefined
 ): CommentMarkdownExtension {
-  const names = mentionNames ?? (slackMentions || slackPeople ? NO_NAMES : null)
-  const mentions = names
-    ? createNativeChatMentionExtension(
-        names,
-        everyone && names.length > 0,
-        slackMentions,
-        slackPeople
-      )
-    : null
   return {
-    remarkPlugins: [
-      ...(visualExtension?.remarkPlugins ?? []),
-      remarkNativeChatFileDestinations,
-      ...(mentions?.remarkPlugins ?? [])
-    ],
+    remarkPlugins: [...(visualExtension?.remarkPlugins ?? []), remarkNativeChatFileDestinations],
     extraFlowSyntaxMarkers: visualExtension?.remarkPlugins.length
       ? visualExtension.extraFlowSyntaxMarkers
       : [],
     sanitizeAttributes: {
-      ...visualExtension?.sanitizeAttributes,
-      ...mentions?.sanitizeAttributes
+      ...visualExtension?.sanitizeAttributes
     },
-    components: { ...visualExtension?.components, ...mentions?.components }
+    components: { ...visualExtension?.components }
   }
 }
 
@@ -130,20 +100,10 @@ const NATIVE_CHAT_TEXT_BLOCK_COMPONENTS: CommentMarkdownExtension['components'] 
 
 function createNativeChatImageExtension(
   visualExtension: CommentMarkdownExtension | undefined,
-  onLinkClick: CommentMarkdownLinkClickHandler | undefined,
-  mentionNames: readonly string[] | null,
-  everyone: boolean,
-  slackMentions: boolean,
-  slackPeople: SlackPeople | null
+  onLinkClick: CommentMarkdownLinkClickHandler | undefined
 ): CommentMarkdownExtension {
   const Anchor = createDocumentCommentMarkdownComponents(onLinkClick).a
-  const base = withFileDestinations(
-    visualExtension,
-    mentionNames,
-    everyone,
-    slackMentions,
-    slackPeople
-  )
+  const base = withFileDestinations(visualExtension)
   return {
     ...base,
     remarkPlugins: [...base.remarkPlugins, remarkNativeChatListItemNumbers],
@@ -193,30 +153,17 @@ export function NativeChatMarkdown({
   rowKey,
   content,
   variant,
-  slackMentions = false,
   ...props
 }: NativeChatMarkdownProps): React.JSX.Element {
   const onLinkClick = useNativeChatLinkClick()
   const wordFadeArmed = useWordFadeArmed(fadeWords)
   const visualExtension = useNativeChatVisualMarkdownExtension(visualMessageId)
-  const mentionNames = withBoundBotMentions(useContext(NativeChatMentionNamesContext), content)
-  const everyone = useContext(NativeChatMentionEveryoneContext)
-  // A Slack message's drawn form has its tokens drawn already.
-  const chatSlackPeople = useContext(NativeChatSlackPeopleContext)
-  const slackPeople = slackMentions ? null : chatSlackPeople
   const extension = useMemo(
     () =>
       variant === 'document'
-        ? createNativeChatImageExtension(
-            visualExtension,
-            onLinkClick,
-            mentionNames,
-            everyone,
-            slackMentions,
-            slackPeople
-          )
-        : withFileDestinations(visualExtension, mentionNames, everyone, slackMentions, slackPeople),
-    [everyone, mentionNames, onLinkClick, slackMentions, slackPeople, variant, visualExtension]
+        ? createNativeChatImageExtension(visualExtension, onLinkClick)
+        : withFileDestinations(visualExtension),
+    [onLinkClick, variant, visualExtension]
   )
   const fileLinkExists = useNativeChatFileLinkExists(
     linkifyFilePaths && onLinkClick !== undefined,

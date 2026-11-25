@@ -3,61 +3,27 @@ import { Loader2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
-import { translate } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
 import { formatUiRelativeTime } from '@/i18n/relative-time-format'
-import { openBotAutomation } from '@/components/bots/bot-automation-open'
-import { botAgentLabel, botErrorMessage } from '@/components/bots/bot-presentation'
-import { botResultsPlace } from '../../../../shared/automation-bot-target'
-import { botTargetChatTitle } from '@/components/automations/authoring/automation-bot-runs-in-chat'
-import { eventTriggerLine } from '@/components/automations/authoring/AutomationBotEventsField'
-import { formatUiAutomationScheduleDescriptor } from '@/components/automations/details/automation-schedule-label'
+import { formatUiAutomationSchedule } from '@/components/automations/details/automation-schedule-label'
+import { openAutomation } from '@/components/automations/automations-page-navigation'
 import {
   runAutomationNowForTarget,
   updateAutomationForTarget,
   type AutomationHostTarget
 } from '@/components/automations/hosts/automation-host-client'
 import { getAgentCatalog } from '@/lib/agent-catalog/agent-catalog'
-import { botAutomationWhenParts } from '../../../../shared/bots/bot-automation-when'
-import type {
-  Automation,
-  AutomationBotResultsTo
-} from '../../../../shared/automations/automation-definition'
+import type { Automation } from '../../../../shared/automations/automation-definition'
 import type { AutomationRun } from '../../../../shared/automations/history/automation-run'
 import { useNow } from '@/lib/window-activity/use-now'
 import { getRuntimeTargetHostId } from '@/runtime/rpc/targets/runtime-client-target'
 import type { ExecutionHostId } from '../../../../shared/execution-host/execution-host'
 import { useAutomationCardDetails } from './use-automation-card-details'
 
-function whenLines(automation: Automation): string[] {
-  return botAutomationWhenParts(automation).map((part) =>
-    part.kind === 'schedule'
-      ? formatUiAutomationScheduleDescriptor(part.schedule)
-      : eventTriggerLine(part.trigger)
-  )
-}
-
-function resultsPlace(resultsTo: AutomationBotResultsTo | undefined): string {
-  if (resultsTo === undefined) {
-    return translate('components.native-chat.automationSaved.resultsInEachRun', 'In each run')
-  }
-  if (resultsTo === 'chat') {
-    return translate('components.native-chat.automationSaved.resultsChat', 'Chat')
-  }
-  if (resultsTo === 'thread') {
-    return translate('automations.botTarget.resultsToThread', "The event's thread")
-  }
-  if (resultsTo === 'none') {
-    return translate('automations.botTarget.resultsToNone', 'Nowhere')
-  }
-  return botResultsPlace(resultsTo)
-}
-
 function agentLabel(automation: Automation): string {
-  return automation.bot
-    ? botAgentLabel(automation.agentId)
-    : (getAgentCatalog().find((agent) => agent.id === automation.agentId)?.label ??
-        automation.agentId)
+  return (
+    getAgentCatalog().find((agent) => agent.id === automation.agentId)?.label ?? automation.agentId
+  )
 }
 
 /** One label/value row of a card's opened details, inside a two-column `dl`. */
@@ -106,7 +72,7 @@ function RecentRuns({
           <button
             type="button"
             className="flex w-full min-w-0 items-baseline justify-between gap-3 rounded-md px-1 py-1 text-left hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            onClick={() => openBotAutomation(hostId, automationId, run.id)}
+            onClick={() => openAutomation(hostId, automationId, run.id)}
           >
             <span className="min-w-0 truncate text-sm text-foreground">{run.title}</span>
             <span className="shrink-0 text-xs text-muted-foreground">
@@ -141,7 +107,9 @@ function ReadyDetails({
     setSaving(true)
     void updateAutomationForTarget(automation, { enabled }, target)
       .then(onSaved)
-      .catch((error: unknown) => toast.error(botErrorMessage(error)))
+      .catch((error: unknown) =>
+        toast.error(error instanceof Error ? error.message : String(error))
+      )
       .finally(() => setSaving(false))
   }
   const runNow = (): void => {
@@ -153,7 +121,9 @@ function ReadyDetails({
         )
         onRan()
       })
-      .catch((error: unknown) => toast.error(botErrorMessage(error)))
+      .catch((error: unknown) =>
+        toast.error(error instanceof Error ? error.message : String(error))
+      )
       .finally(() => setRunning(false))
   }
   return (
@@ -162,19 +132,12 @@ function ReadyDetails({
       <div className="grid gap-3 @md:grid-cols-2">
         <dl className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-3 gap-y-1">
           <NativeChatCardFact label={t('components.native-chat.automationSaved.when', 'When')}>
-            {whenLines(automation).map((line) => (
-              <div key={line}>{line}</div>
-            ))}
+            {formatUiAutomationSchedule(automation.rrule)}
           </NativeChatCardFact>
-          {automation.bot?.chat ? (
-            <NativeChatCardFact label={t('automations.botTarget.runsIn', 'Runs in')}>
-              {botTargetChatTitle(automation.bot.chat)}
-            </NativeChatCardFact>
-          ) : null}
           <NativeChatCardFact
             label={t('components.native-chat.automationSaved.results', 'Results')}
           >
-            {resultsPlace(automation.bot?.resultsTo)}
+            {t('components.native-chat.automationSaved.resultsInEachRun', 'In each run')}
           </NativeChatCardFact>
           <NativeChatCardFact label={t('components.native-chat.automationSaved.agent', 'Agent')}>
             {agentLabel(automation)}
@@ -197,7 +160,7 @@ function ReadyDetails({
         </Button>
         {onEditInChat ? (
           <Button type="button" variant="outline" size="xs" onClick={onEditInChat}>
-            {t('automations.botEvents.editInChat', 'Edit in chat')}
+            {t('components.native-chat.automationSaved.editInChat', 'Edit in chat')}
           </Button>
         ) : null}
         <Switch
@@ -207,10 +170,10 @@ function ReadyDetails({
           onCheckedChange={setEnabled}
           aria-label={
             automation.enabled
-              ? t('bots.automations.pause', 'Pause {{name}}', {
+              ? t('components.native-chat.automationSaved.pause', 'Pause {{name}}', {
                   name: automation.name
                 })
-              : t('bots.automations.resume', 'Resume {{name}}', {
+              : t('components.native-chat.automationSaved.resume', 'Resume {{name}}', {
                   name: automation.name
                 })
           }
@@ -267,7 +230,7 @@ export function NativeChatAutomationCardDetails({
           variant="link"
           size="inlineText"
           className="mt-3"
-          onClick={() => openBotAutomation(getRuntimeTargetHostId(target), automationId, null)}
+          onClick={() => openAutomation(getRuntimeTargetHostId(target), automationId, null)}
         >
           {t('components.native-chat.automationSaved.openFullPage', 'Open page')}
         </Button>

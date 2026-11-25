@@ -6,16 +6,16 @@ import {
 } from '../../../../../../shared/agent-session/failures/agent-session-failure-copy'
 
 export const START_FAILURE_PIECES = {
-  botToolsNeedStatusHooks: (values) =>
+  mcpServersNeedStatusHooks: (values) =>
     translate(
-      'components.native-chat.failureWords.botToolsNeedStatusHooks',
-      COPY.botToolsNeedStatusHooks,
+      'components.native-chat.failureWords.mcpServersNeedStatusHooks',
+      COPY.mcpServersNeedStatusHooks,
       values
     ),
-  botToolsGatewayOutdated: (values) =>
+  mcpServersGatewayOutdated: (values) =>
     translate(
-      'components.native-chat.failureWords.botToolsGatewayOutdated',
-      COPY.botToolsGatewayOutdated,
+      'components.native-chat.failureWords.mcpServersGatewayOutdated',
+      COPY.mcpServersGatewayOutdated,
       values
     ),
   savedConversationMissing: (values) =>

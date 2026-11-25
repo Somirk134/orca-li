@@ -40,7 +40,7 @@ export function formatWhen(epochMs: number, timeZone?: string): string {
   return `${day} ${time}`
 }
 
-/** Every calendar answer starts here, so a bot never guesses today or the zone. */
+/** Every calendar answer starts here, so the caller has today and the zone. */
 export function formatNow(now: number, timeZone: string): string {
   const { day, time } = parts(now, timeZone, true)
   return `Now: ${day} ${time} ${timeZone}`

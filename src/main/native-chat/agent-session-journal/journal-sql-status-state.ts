@@ -31,10 +31,9 @@ import type { JournalStatusState } from './journal-status-state'
 export function readJournalSqlStatusState(
   state: JournalSqlStatusContext,
   currentFence?: number | null,
-  scope?: StructuredAgentSessionWorkScope,
-  botSession = false
+  scope?: StructuredAgentSessionWorkScope
 ): JournalStatusState {
-  const requests = readJournalSqlRequestStatus(state, currentFence, botSession)
+  const requests = readJournalSqlRequestStatus(state, currentFence)
   if (!requests.hasRequest) {
     return {
       summary: { status: null, latestPrompt: '' },
@@ -114,7 +113,6 @@ export function readJournalSqlStatusState(
   return {
     latestRequest: requests.latestRequest,
     ...(turnFailure ? { turnFailure } : {}),
-    ...(requests.quietAnswer ? { quietAnswer: true as const } : {}),
     owesWork: status !== 'idle' && owesWork,
     pendingPromptIds: status === 'attention' ? actionable.map((item) => item.itemId) : [],
     summary: {

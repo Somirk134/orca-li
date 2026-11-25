@@ -13,7 +13,6 @@ import { hasWorktreeCardDetails } from '../metadata/WorktreeCardMetaBadges'
 import { usePromptCacheCountdownStartedAt } from '../activity/CacheTimer'
 import { useWorktreeAgentRows } from '../activity/useWorktreeAgentRows'
 import type { WorktreeCardSecondaryDetailsInputs } from './worktree-card-secondary-details-inputs'
-import { useWorktreeBot } from '@/components/bots/use-worktree-bot'
 
 export function useWorktreeCardSecondaryDetails({
   worktree,
@@ -26,7 +25,6 @@ export function useWorktreeCardSecondaryDetails({
   showPR,
   showAutomation,
   showCli,
-  showBot = true,
   showComment,
   showPorts,
   issueDisplay,
@@ -61,7 +59,6 @@ export function useWorktreeCardSecondaryDetails({
   const metaReview = showPR ? hoverReview : null
   const metaAutomationProvenance = showAutomation ? worktree.automationProvenance : null
   const metaCliProvenance = showCli ? worktree.cliProvenance : null
-  const metaBot = useWorktreeBot(worktree, showBot && settings?.botsEnabled !== false)
   const metaComment = showComment ? hoverComment : null
   const showInlineAgentList = cardDetails.inlineAgents
   const inlineAgentRows = useWorktreeAgentRows(
@@ -215,8 +212,7 @@ export function useWorktreeCardSecondaryDetails({
       review: reviewInStatusLane ? null : metaReview,
       comment: metaComment,
       automationProvenance: metaAutomationProvenance,
-      cliProvenance: metaCliProvenance,
-      bot: metaBot
+      cliProvenance: metaCliProvenance
     })
   const hasPorts = showPorts && workspacePorts.length > 0
   const cacheStartedAt = usePromptCacheCountdownStartedAt(worktree.id, showAggregateCacheTimer)
@@ -237,7 +233,6 @@ export function useWorktreeCardSecondaryDetails({
     metaReview,
     metaAutomationProvenance,
     metaCliProvenance,
-    metaBot,
     metaComment,
     showInlineAgentList,
     inlineAgentRows,

@@ -1,6 +1,6 @@
 import type { AutomationScheduleRefusalHints } from '../../shared/automations/scheduling/automation-schedule-refusal'
 
-const ONE_TIME_RUN = 'use --once --by <ISO time> (bots only)'
+const ONE_TIME_RUN = 'create a disabled automation and run it with `orca automations run <id>`'
 
 export const TRIGGER_REPEATS_NOTE = `A trigger always repeats; for a single run, ${ONE_TIME_RUN} instead of a schedule.`
 

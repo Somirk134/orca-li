@@ -11,8 +11,6 @@ import {
 } from '../../../orchestration/mutations/orchestration-mutation-receipt'
 import { exposeMessage } from './mailbox-message-receipt'
 import { recordReceiptBeforeNudge, replayMutationNudge } from './mutation-replay-nudge'
-import { botAnswerPayload, groupAnswerTurn } from './bot-request-outcome'
-import { runtimeBotGroups } from '../../../../../bots/bot-group-runtime'
 import { resolveCheckedReplyRecipient } from './reply-follow-up'
 import { replyAccess } from './reply-access'
 import { replyToRemoteRunHome } from '../../../../orchestration/legacy-remote/reply-remote'
@@ -163,12 +161,6 @@ export const ORCHESTRATION_REPLY_METHOD = defineOrchestrationMethod({
       terminalRecipient
     })
     const replyFrom = params.from ?? original.to_handle
-    const answerTurn = await groupAnswerTurn(
-      runtime,
-      original,
-      sessionCallerOf(orchestrationCaller)?.sessionId,
-      params.body
-    )
     const senderDispatchId = db.getActiveDispatchForIdentity(
       replyFrom,
       runtime.getTerminalPaneKey(replyFrom) ?? undefined
@@ -182,18 +174,11 @@ export const ORCHESTRATION_REPLY_METHOD = defineOrchestrationMethod({
         subject: `Re: ${original.subject}`,
         body: params.body,
         threadId: original.thread_id ?? original.id,
-        runId: recipient.runId,
-        // Refuses a second answer to a bot request, before the original is marked read.
-        payload: botAnswerPayload(db, original, answerTurn !== null)
+        runId: recipient.runId
       })
       db.markAsRead([original.id], { kind: 'reply' })
       return stored
     })
-    // Written only now, so a reply refused above (a second answer) never shows in the room.
-    if (answerTurn) {
-      runtimeBotGroups(runtime).saveAnswer(answerTurn, params.body)
-    }
-
     const receipt = {
       message: exposeMessage(reply),
       ...(recipient.warning ? { warnings: [recipient.warning] } : {})

@@ -19,15 +19,7 @@ export function nativeChatSlotJournalPosition(
   if (slot.kind !== 'message' || !(slot.drawsMessage || slot.statusAbove)) {
     return undefined
   }
-  // Item notes are as new as the newest note in them, folded ones included.
-  let newest = slot.message.journalPosition
-  for (const note of slot.itemNotes ?? []) {
-    const at = note.botItemNote?.position ?? note.journalPosition
-    if (at && (!newest || compareAgentJournalPositions(at, newest) > 0)) {
-      newest = at
-    }
-  }
-  return newest
+  return slot.message.journalPosition
 }
 
 /** Before every row the journal places: what the reader has read to when no row precedes. */

@@ -29,7 +29,7 @@ const badgeVariants = cva(
         /** A caution next to a name or action that requires trust. */
         warning:
           'border-status-warning-border bg-status-warning-background text-status-warning-text',
-        /** A skill, file or bot sitting inline in the chat message box, ringed while selected. */
+        /** An inline chat reference, ringed while selected. */
         promptPill:
           'max-w-full border-border bg-secondary px-1.5 py-0 align-baseline text-muted-foreground data-[selected=true]:ring-1 data-[selected=true]:ring-ring data-[muted=true]:border-dashed data-[muted=true]:opacity-70',
         /** Something listed but not offered yet, such as a coming-soon connector. */

@@ -1,11 +1,10 @@
 // `orca worktree ps` as text: per workspace, what an agent reading it needs to tell what the work is
-// and where it stands: its name, project, owner bot, PR and issue, and each agent's last exchange.
+// and where it stands: its name, project, PR and issue, and each agent's last exchange.
 import type {
   RuntimeWorktreeAgentRow,
   RuntimeWorktreePsResult,
   RuntimeWorktreePsSummary
 } from '../../shared/worktree/catalog/runtime-worktree-contracts'
-import type { BotRosterEntry } from '../../shared/bot-roster'
 import {
   formatListingHostScope,
   type WithAnnotatedHostScope
@@ -130,14 +129,12 @@ function lineageLines(row: RuntimeWorktreePsSummary, names: ReadonlyMap<string, 
 }
 
 function formatRow(row: PsRow, now: number, names: ReadonlyMap<string, string>): string {
-  const owner = row.botHome ? `home of bot ${row.bot}` : row.bot ? `under bot ${row.bot}` : null
   const active = ago(worktreePsLastActive(row), now)
   const header = [
     `${row.displayName || row.branch}`,
     `${row.repo}${row.workspaceKind === 'folder-workspace' ? ' (folder)' : ''}`,
     `host=${row.hostId ?? 'unverifiable'}`,
-    ...(active ? [`active ${active}`] : []),
-    ...(owner ? [owner] : [])
+    ...(active ? [`active ${active}`] : [])
   ].join(' · ')
   const links = linkLine(row)
   const agents: readonly RuntimeWorktreeAgentRow[] = row.agents
@@ -157,19 +154,11 @@ function formatRow(row: PsRow, now: number, names: ReadonlyMap<string, string>):
   ].join('\n')
 }
 
-function formatOtherBots(bots: readonly BotRosterEntry[]): string {
-  return [
-    'Other bots, and what each is for:',
-    ...bots.map((bot) => `- ${bot.name}: ${bot.specialty ?? 'not set up yet'}`)
-  ].join('\n')
-}
-
 export function formatWorktreePs(
   result: WithAnnotatedHostScope<
     Omit<RuntimeWorktreePsResult, 'worktrees'> & { worktrees: PsRow[] }
   >,
-  now = Date.now(),
-  otherBots: readonly BotRosterEntry[] = []
+  now = Date.now()
 ): string {
   const scope = formatListingHostScope(result.hostScope)
   if (result.worktrees.length === 0) {
@@ -178,10 +167,7 @@ export function formatWorktreePs(
   const names = new Map(
     result.worktrees.map((row) => [row.worktreeId, row.displayName || row.branch])
   )
-  const body = [
-    ...result.worktrees.map((row) => formatRow(row, now, names)),
-    ...(otherBots.length ? [formatOtherBots(otherBots)] : [])
-  ].join('\n\n')
+  const body = result.worktrees.map((row) => formatRow(row, now, names)).join('\n\n')
   const bodyWithScope = `${body}\n\n${scope}`
   return result.truncated
     ? `${bodyWithScope}\ntruncated: showing ${result.worktrees.length} of ${result.totalCount}`

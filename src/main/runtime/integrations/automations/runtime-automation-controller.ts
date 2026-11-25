@@ -8,8 +8,6 @@ import type {
 import type { AutomationRun } from '../../../../shared/automations/history/automation-run'
 import type { Repo } from '../../../../shared/repository/repo-types'
 import type { RuntimeStore } from '../../construction/runtime-store-contract'
-import type { AutomationRunEvent } from '../../../../shared/automation-event-triggers'
-import { AutomationWebhookSaves } from '../../../webhooks/automation-webhook-saves'
 import type {
   AutomationListParams,
   AutomationListResult
@@ -21,7 +19,6 @@ import type {
   AutomationUpdatePreconditions
 } from '../../../../shared/automations/ownership/automation-owner-precondition'
 import { runAutomationNowFenced } from '../../../automations/dispatch/refused-manual-run'
-import type { EventRunOptions } from '../../../automations/automation-trigger-runs'
 import { paginateAutomationRuns } from '../../../../shared/automations/history/automation-run-cursor'
 import {
   copyRuntimeAutomationPatchValues,
@@ -36,38 +33,13 @@ import {
   type RuntimeAutomationCreateInput,
   type RuntimeAutomationUpdateInput
 } from './runtime-automation-run-context'
-import type { ConnectorRefResolver } from '../../../connector-cloud/connector-ref-resolution'
-import { assertBotPlacesUnchanged } from '../../../automations/bot-automation-place-refs'
-import type { Bot } from '../../../../shared/bot-types'
-import type { TriggerPeopleSearch } from '../../../automations/bot-trigger-people'
-import { botAutomationCreateRules, patchBotAutomationUpdate } from './runtime-automation-bot-update'
 import {
-  assertAutomationBotAtWrite,
-  botAutomationAgent,
-  botAutomationTarget,
-  requireCreatableAutomationBot,
-  assertThreadReplies,
   resolveRuntimeAutomationTarget,
-  type BotChatLookup,
   type RuntimeAutomationTargetResolvers
 } from './runtime-automation-target'
 
 export class RuntimeAutomationController {
   private service: AutomationService | null = null
-  /** Set once this host can make webhooks. */
-  readonly webhooks = new AutomationWebhookSaves()
-
-  /** Whether this host's Orca Cloud binds an event run to its thread; set with the connector. */
-  takesThreadReplies: () => boolean = () => false
-  /** Looks places up as refs where this host's Orca Cloud takes them; set with the connector. */
-  placeRefs: () => ConnectorRefResolver | null = () => null
-  /** Who a rule's from= names, where this host's Orca Cloud takes it; set with the connector. */
-  triggerPeople: (bot: Bot) => TriggerPeopleSearch | null = () => null
-  /** Which rules this host's Orca Cloud takes (CloudTriggers); set with the connector. */
-  cloudTriggers = () => ({ own: false, github2: false, workflows: false, ciFinished: false })
-  /** A bot's chat a run may continue; set with the runtime, which reads its chats. */
-  botChat: BotChatLookup = async () => null
-
   constructor(
     private readonly store: RuntimeStore | null,
     private readonly resolvers: RuntimeAutomationTargetResolvers
@@ -144,53 +116,42 @@ export class RuntimeAutomationController {
       throw new Error('runtime_unavailable')
     }
     const createAutomation = store.createAutomation.bind(store)
-    const bot = requireCreatableAutomationBot(store, input, this.webhooks)
-    assertThreadReplies(this.takesThreadReplies, input.bot)
-    const target = bot
-      ? botAutomationTarget(bot)
-      : await resolveRuntimeAutomationTarget(this.resolvers, input)
+    const target = await resolveRuntimeAutomationTarget(this.resolvers, input)
     assertAutomationRunContextMatchesTarget(input.runContext, target.repo)
     if (input.reuseSession && target.workspaceMode !== 'existing') {
       throw new Error('Session reuse requires an existing workspace target.')
     }
-    const { on: rules, bot: botTarget } = await botAutomationCreateRules(this, bot, input)
     const chosen = destination ?? input.destination
-    return await this.webhooks.save(bot && { botId: bot.id }, rules, async (on, id) => {
-      assertAutomationBotAtWrite(store, botTarget)
-      const automation = createAutomation(
-        {
-          creationKey: input.creationKey,
-          name: input.name,
-          prompt: input.prompt,
-          precheck: input.precheck,
-          agentId: bot ? botAutomationAgent(botTarget, bot) : input.agentId,
-          extraAgentArgs: input.extraAgentArgs,
-          launchSetupPatch: input.launchSetupPatch,
-          runContext: input.runContext,
-          sourceContext: input.sourceContext,
-          ...(botTarget ? { bot: botTarget } : {}),
-          ...(on ? { on } : {}),
-          ...(input.once ? { once: input.once } : {}),
-          projectId: target.projectId,
-          workspaceMode: target.workspaceMode,
-          workspaceId: target.workspaceId,
-          baseBranch: input.baseBranch,
-          setupDecision: input.setupDecision,
-          setupTrustHash: input.setupTrustHash,
-          reuseSession: input.reuseSession,
-          timezone: input.timezone ?? Intl.DateTimeFormat().resolvedOptions().timeZone,
-          timezoneExplicit: input.timezoneExplicit,
-          rrule: input.rrule,
-          dtstart: input.dtstart,
-          enabled: input.enabled,
-          missedRunGraceMinutes: input.missedRunGraceMinutes,
-          createdBy: input.createdBy
-        },
-        { destination: chosen, id, resolvedRepo: target.repo ?? undefined }
-      )
-      await store.flushPendingOrThrowAsync?.({ drainToStableGeneration: false })
-      return automation
-    })
+    const automation = createAutomation(
+      {
+        creationKey: input.creationKey,
+        name: input.name,
+        prompt: input.prompt,
+        precheck: input.precheck,
+        agentId: input.agentId,
+        extraAgentArgs: input.extraAgentArgs,
+        launchSetupPatch: input.launchSetupPatch,
+        runContext: input.runContext,
+        sourceContext: input.sourceContext,
+        projectId: target.projectId,
+        workspaceMode: target.workspaceMode,
+        workspaceId: target.workspaceId,
+        baseBranch: input.baseBranch,
+        setupDecision: input.setupDecision,
+        setupTrustHash: input.setupTrustHash,
+        reuseSession: input.reuseSession,
+        timezone: input.timezone ?? Intl.DateTimeFormat().resolvedOptions().timeZone,
+        timezoneExplicit: input.timezoneExplicit,
+        rrule: input.rrule,
+        dtstart: input.dtstart,
+        enabled: input.enabled,
+        missedRunGraceMinutes: input.missedRunGraceMinutes,
+        createdBy: input.createdBy
+      },
+      { destination: chosen, resolvedRepo: target.repo ?? undefined }
+    )
+    await store.flushPendingOrThrowAsync?.({ drainToStableGeneration: false })
+    return automation
   }
 
   async update(
@@ -210,14 +171,6 @@ export class RuntimeAutomationController {
       hasRuntimeAutomationUpdateValue(updates, 'repo') ||
       hasRuntimeAutomationUpdateValue(updates, 'workspace') ||
       hasRuntimeAutomationUpdateValue(updates, 'workspaceMode')
-    const botChanged = hasRuntimeAutomationUpdateValue(updates, 'bot')
-    if (current.bot ? targetChanged : botChanged) {
-      throw new Error('An automation cannot move between a bot and a project.')
-    }
-    assertThreadReplies(this.takesThreadReplies, updates.bot, current)
-    if (current.bot) {
-      await patchBotAutomationUpdate(this, store, { ...current, bot: current.bot }, updates, patch)
-    }
     let resolvedRepo: Repo | undefined
     if (targetChanged) {
       const target = await resolveRuntimeAutomationTarget(this.resolvers, updates, current)
@@ -250,18 +203,9 @@ export class RuntimeAutomationController {
     if (!targetChanged && patch.reuseSession && current.workspaceMode !== 'existing') {
       throw new Error('Session reuse requires an existing workspace target.')
     }
-    const owner = current.bot ? { botId: current.bot.botId, current } : null
-    return await this.webhooks.save(owner, patch.on, async (on) => {
-      // Checked with the write, so a pass that read it earlier never overwrites a newer edit.
-      assertBotPlacesUnchanged(this.show(id), options?.unchangedSince)
-      assertAutomationBotAtWrite(store, updates.bot)
-      const automation = updateAutomation(id, on ? { ...patch, on } : patch, {
-        ...options,
-        resolvedRepo
-      })
-      await store.flushPendingOrThrowAsync?.({ drainToStableGeneration: false })
-      return automation
-    })
+    const automation = updateAutomation(id, patch, { ...options, resolvedRepo })
+    await store.flushPendingOrThrowAsync?.({ drainToStableGeneration: false })
+    return automation
   }
 
   /** `update` for many automations with one store write and one flush; moves need `update`. */
@@ -291,13 +235,6 @@ export class RuntimeAutomationController {
       service: this.service,
       fence: () => this.assertOwner(id, expectedOwner, 'execute')
     })
-  }
-
-  async runForEvent(id: string, event: AutomationRunEvent, gate?: EventRunOptions) {
-    if (!this.service) {
-      throw new Error('runtime_unavailable')
-    }
-    return await this.service.runForEvent(id, event, gate)
   }
 
   assertOwner(

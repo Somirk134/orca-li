@@ -10,7 +10,7 @@ import {
   isOrcaOwnedAgentMcpServer,
   type AgentMcpConfigEntry
 } from '../../../shared/mcp/agent-mcp-config-entry'
-import type { BotToolServer } from '../../../shared/bot-tools'
+import type { McpServerDefinition } from '../../../shared/mcp-servers/mcp-server-definition'
 import { isDefinitiveAbsence } from '../../../shared/errors/definitive-filesystem-absence'
 import {
   MCP_CONFIG_AGENTS,
@@ -135,7 +135,7 @@ export async function readAgentMcpServers(
 export type DiscoveredAgentMcpServer = {
   /** Opaque and stable while the agents' entries keep their name and URL or command. */
   key: string
-  server: BotToolServer
+  server: McpServerDefinition
   sources: AgentMcpConfigSource[]
 }
 

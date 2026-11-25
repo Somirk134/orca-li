@@ -48,8 +48,8 @@ const TYPED_START_REFUSALS = [
   'agentCommandNotRunnable',
   'runtimeNotInstalled',
   'fullAccessAsRoot',
-  'botToolsNeedStatusHooks',
-  'botToolsGatewayOutdated',
+  'mcpServersNeedStatusHooks',
+  'mcpServersGatewayOutdated',
   'launchPreparationFailed',
   'conversationOpenInTerminal',
   'conversationOpenElsewhere'

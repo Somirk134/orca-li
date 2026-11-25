@@ -1,12 +1,18 @@
 import { describe, expect, it } from 'vitest'
 import type { MessageRow } from '../../db/orchestration-records'
-import type { BotRequestRecord } from '../../../../bots/bot-request-view'
 import { peerMailSenderSnapshot } from '../../federation/peer-mail/peer-mail-sender-snapshot'
 import {
   formatMessageBanner,
   formatMessageBannerWithContent,
   type MessageFormattingOptions
 } from './message-formatting'
+
+type LegacyRequestRecord = {
+  fromBotName?: string | null
+  fromPairedComputer?: string | null
+  fromPairedServer?: string | null
+  fromComputer?: string | null
+}
 
 const PAIRED_LABEL = 'orca_session_id:f2d72b85-0000-4000-8000-000000000000 on MacBook Pro (7)'
 
@@ -31,6 +37,21 @@ function message(overrides: Partial<MessageRow> = {}): MessageRow {
   }
 }
 
+const legacySenderSnapshot = (sender: {
+  name: string
+  computer: string
+  bot?: { id: string; name: string; avatar: null }
+}) =>
+  JSON.stringify({
+    version: 1,
+    sender: {
+      party: { address: PAIRED_LABEL, terminalHandle: null, orcaSessionId: null },
+      name: sender.bot?.name ?? sender.name,
+      host: sender.computer,
+      ...(sender.bot ? { bot: true } : {})
+    }
+  })
+
 const header = (row: MessageRow, options: MessageFormattingOptions = {}) =>
   formatMessageBanner(row, options).split('\n')[0]
 
@@ -49,7 +70,7 @@ describe('the mail header', () => {
   it("names a paired computer's bot, or an agent there, never its raw address", () => {
     const fromBot = message({
       from_handle: PAIRED_LABEL,
-      answer_sender_snapshot: peerMailSenderSnapshot(PAIRED_LABEL, {
+      answer_sender_snapshot: legacySenderSnapshot({
         name: 'Fix the sidebar',
         computer: 'MacBook Pro (7)',
         bot: { id: 'eng', name: 'Eng-Bot-Builder', avatar: null }
@@ -60,7 +81,7 @@ describe('the mail header', () => {
     )
     const fromAgent = message({
       from_handle: PAIRED_LABEL,
-      answer_sender_snapshot: peerMailSenderSnapshot(PAIRED_LABEL, {
+      answer_sender_snapshot: legacySenderSnapshot({
         name: 'Fix RAM',
         computer: "Brennan's MacBook Pro"
       })
@@ -90,7 +111,7 @@ describe('the mail header', () => {
   it("names a paired bot request as its own record does, over the sender's own snapshot", () => {
     const pulled = message({
       from_handle: PAIRED_LABEL,
-      answer_sender_snapshot: peerMailSenderSnapshot(PAIRED_LABEL, {
+      answer_sender_snapshot: legacySenderSnapshot({
         name: 'Ranger',
         computer: 'Lab Mac',
         bot: { id: 'ranger', name: 'Ranger', avatar: null }
@@ -98,7 +119,7 @@ describe('the mail header', () => {
     })
     const recorded = (
       record: Pick<
-        BotRequestRecord,
+        LegacyRequestRecord,
         'fromBotName' | 'fromPairedComputer' | 'fromPairedServer' | 'fromComputer'
       >
     ): MessageFormattingOptions => ({
@@ -123,7 +144,7 @@ describe('the mail header', () => {
   it('names a paired sender from records saved in the older shapes', () => {
     const row = message({
       from_handle: PAIRED_LABEL,
-      answer_sender_snapshot: peerMailSenderSnapshot(PAIRED_LABEL, {
+      answer_sender_snapshot: legacySenderSnapshot({
         name: 'Ranger',
         computer: 'Lab Mac',
         bot: { id: 'ranger', name: 'Ranger', avatar: null }
@@ -136,7 +157,7 @@ describe('the mail header', () => {
       }
     })
     const legacy = (
-      fields: Pick<BotRequestRecord, 'fromBotName' | 'fromPairedServer' | 'fromComputer'>
+      fields: Pick<LegacyRequestRecord, 'fromBotName' | 'fromPairedServer' | 'fromComputer'>
     ) => saved(JSON.stringify({ fromBotId: null, ...fields }))
     expect(header(row, legacy({ fromBotName: null, fromPairedServer: 'Build Box' }))).toBe(
       '──── From: an agent on Build Box (handoff) ────'

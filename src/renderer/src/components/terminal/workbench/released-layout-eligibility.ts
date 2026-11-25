@@ -3,7 +3,7 @@ import { isStructuredTab } from '../../../../../shared/agent-session/view/struct
 import { useAppStore } from '../../../store/index'
 import { isQuickCommandEditorOpen } from '../../tab-bar/quick-commands/quick-command-editor-presence'
 
-/** True when every group's active view is drawn outside the layout (terminal, room or structured chat). */
+/** True when every group's active view is drawn outside the layout (terminal or structured chat). */
 export function layoutHoldsOnlyOverlayViews(
   worktreeId: string,
   groups: readonly TabGroup[]
@@ -19,11 +19,6 @@ export function layoutHoldsOnlyOverlayViews(
   return groups.every((group) => {
     const active = group.activeTabId ? tabById.get(group.activeTabId) : undefined
     // An empty group shows its landing picker, whose search lives in the layout.
-    return (
-      active !== undefined &&
-      (active.contentType === 'terminal' ||
-        active.contentType === 'room' ||
-        isStructuredTab(active))
-    )
+    return active !== undefined && (active.contentType === 'terminal' || isStructuredTab(active))
   })
 }

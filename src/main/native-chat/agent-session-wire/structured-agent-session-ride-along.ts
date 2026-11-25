@@ -1,4 +1,4 @@
-// What rides ahead of a person's words, once: the host's turn context, then unread automation results.
+// What rides ahead of a person's words, once: the host's turn context.
 // Ahead of all that, what this message alone needs said, on every send of a person's message.
 
 import {
@@ -9,19 +9,12 @@ import {
 import {
   agentSessionSendCarriesStoppedHistory,
   agentSessionSendDeliversStoppedHistory,
-  isPromptCommand
+  isPromptCommand,
+  messageWords
 } from '../../../shared/agent-session/lifecycle/stopping/agent-session-stopped-history'
 import type { AgentJournalTurnScope } from '../../../shared/agent-session/journal/agent-session-journal-turn-scope'
 import type { AgentSessionHandoverContext } from './host/structured-agent-session-host-types'
 import { agentSessionInstructionsContext } from '../../runtime/agent-session/records/agent-session-instructions-receipt'
-import type { AutomationResultNote } from '../../../shared/bots/bot-automation-result-note'
-import {
-  automationResultsRideAlong,
-  carriedAutomationResults,
-  markAutomationResultsRead,
-  sendCarriesRideAlong,
-  withRideAlong
-} from './structured-agent-session-automation-results'
 
 export type StructuredAgentSessionRideAlong = {
   /** Claims what rides, after the pending write. A fresh agent started for this send reads the host's
@@ -47,7 +40,10 @@ export function structuredAgentSessionRideAlong(
     if (!ctx.turnContext || scope.kind !== 'thread') {
       return Promise.resolve(null)
     }
-    carried = sendCarriesRideAlong(scope, submission, body)
+    carried =
+      scope.kind === 'thread' &&
+      agentSessionSendDeliversStoppedHistory(submission, body) &&
+      agentSessionSendCarriesStoppedHistory(body)
     if (carried) {
       return ctx.turnContext.plan(ctx.sessionId, body, held)
     }
@@ -60,13 +56,12 @@ export function structuredAgentSessionRideAlong(
   // the message's own blocks.
   let carried = false
   let plan: Awaited<ReturnType<typeof readPlan>> = null
-  let results: AutomationResultNote[] = []
   let mentions: string | null = null
   /** The provider context the plan was read against; its receipt lands only in that one. */
   let context: string | null = null
   let held: string | null | undefined
   return {
-    claim: async (fence, scope) => {
+    claim: async (_fence, scope) => {
       const record = ctx.record?.()
       context = record ? agentSessionInstructionsContext(record) : null
       held = record ? (record.instructionsKey ?? null) : undefined
@@ -78,15 +73,13 @@ export function structuredAgentSessionRideAlong(
       ])
       plan = read
       mentions = named ?? null
-      results = await carriedAutomationResults(ctx.journal, scope, submission, body)
-      await markAutomationResultsRead(ctx.journal, results, submission.clientMessageId, fence)
     },
     outgoing: (sent) => {
       // A plan may only vouch for what the launch gave, with nothing to say.
       const text = plan?.text || null
       const own =
         carried || !text
-          ? withRideAlong(sent, [...(text ? [text] : []), ...automationResultsRideAlong(results)])
+          ? withRideAlong(sent, text ? [text] : [])
           : { ...sent, blocks: [{ type: 'text' as const, text }, ...sent.blocks] }
       if (!mentions) {
         return own
@@ -120,4 +113,13 @@ export function structuredAgentSessionRideAlong(
       )
     }
   }
+}
+
+function withRideAlong(
+  body: AgentJournalMessageItem,
+  parts: readonly string[]
+): AgentJournalMessageItem {
+  return parts.length === 0
+    ? body
+    : { ...body, blocks: [{ type: 'text', text: [...parts, messageWords(body)].join('\n\n') }] }
 }

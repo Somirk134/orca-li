@@ -151,7 +151,6 @@ export function useWorktreeCardController(props: ResolvedWorktreeCardProps) {
     showAutomation,
     // A line under its bot: the bot's avatar and its worker's CLI mark only repeat the section.
     showCli: showCli && !compactLine,
-    showBot: !compactLine,
     showComment,
     showPorts,
     issueDisplay: linked.issueDisplay,

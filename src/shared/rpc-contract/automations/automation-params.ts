@@ -1,11 +1,6 @@
 import * as z from 'zod'
 import { ChoicePatch, OptionKey } from '../agent-launch/agent-launch-settings-params'
 import { AGENT_PERMISSION_CHOICES } from '../../agent-launch/permissions/tui-agent-permission-choice'
-import {
-  AutomationBotTarget,
-  AutomationEventTriggers,
-  AutomationOnceParam
-} from '../automation-bot-params'
 import { isTuiAgent } from '../../agent-launch/catalog/tui-agent-config'
 import {
   OptionalBoolean,
@@ -269,9 +264,11 @@ export const AutomationCreate = z
     launchSetupPatch: AutomationLaunchSetupPatch.optional(),
     runContext: WorkspaceRunContext,
     sourceContext: TaskSourceContext,
-    bot: AutomationBotTarget.optional(),
-    on: AutomationEventTriggers,
-    once: AutomationOnceParam,
+    bot: z.never().optional(),
+    on: z.never().optional(),
+    once: z.never().optional(),
+    runsInDefault: z.never().optional(),
+    waitInCallerChat: z.never().optional(),
     repo: OptionalString,
     workspace: OptionalString,
     workspaceMode: AutomationWorkspaceMode,
@@ -287,11 +284,7 @@ export const AutomationCreate = z
     missedRunGraceMinutes: OptionalPositiveInt,
     destination: Destination,
     // The native chat whose agent ran the command, to show the saved automation there.
-    callerSessionId: OptionalString,
-    // No --runs-in was given: it runs in the calling chat when that is one of the bot's own.
-    runsInDefault: z.literal(true).optional(),
-    // What a CLI from before runsInDefault sends for a wait given no --runs-in.
-    waitInCallerChat: z.literal(true).optional()
+    callerSessionId: OptionalString
   })
   .superRefine(refuseUnknownNamedZone)
 
@@ -305,9 +298,11 @@ export const AutomationUpdateFields = z
     launchSetupPatch: AutomationLaunchSetupPatch.optional(),
     runContext: WorkspaceRunContext,
     sourceContext: TaskSourceContext,
-    bot: AutomationBotTarget.optional(),
-    on: AutomationEventTriggers,
-    once: AutomationOnceParam,
+    bot: z.never().optional(),
+    on: z.never().optional(),
+    once: z.never().optional(),
+    runsInDefault: z.never().optional(),
+    waitInCallerChat: z.never().optional(),
     repo: OptionalString,
     workspace: OptionalString,
     workspaceMode: AutomationWorkspaceMode,

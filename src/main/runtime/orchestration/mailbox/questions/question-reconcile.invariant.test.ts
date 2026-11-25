@@ -31,7 +31,7 @@ import {
 type PartyState = 'resting' | 'running' | 'prompt' | 'closed' | 'paused' | 'deleted'
 type Question = {
   id: string
-  kind: 'bot' | 'worker-ask'
+  kind: 'client-request' | 'worker-ask'
   to: number
   taker: string | null
   answered: boolean
@@ -150,7 +150,7 @@ class World {
 
   startReconciler(): void {
     const write = (messageId: string, kind: QuestionKind, taker: string) => {
-      if (kind === 'bot') {
+      if (kind === 'client-request') {
         this.db.recordBotRequestOutcome(messageId, 'unanswered')
       } else {
         this.tellWorker(messageId, taker)
@@ -361,7 +361,7 @@ class World {
         if (admitted.kind === 'sent') {
           this.questions.push({
             id: admitted.message.id,
-            kind: 'bot',
+            kind: 'client-request',
             to: op.to,
             taker: null,
             answered: false
@@ -426,7 +426,7 @@ class World {
       case 'reply': {
         const held = this.holderOf(op.by + op.pick)
         if (held) {
-          if (held.question.kind === 'bot') {
+          if (held.question.kind === 'client-request') {
             this.db.recordBotAnswer(held.question.id)
             if (this.db.getMessageById(held.question.id)?.read === 0) {
               this.db.markAsRead([held.question.id], { kind: 'reply' })

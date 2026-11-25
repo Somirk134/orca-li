@@ -65,7 +65,7 @@ export function nativeChatSentPrompts(source: NativeChatRecallSource): NativeCha
   )) {
     // `from`, `asker` and `automationRun` mark a prompt another agent, a connector or an automation
     // sent; never typed here.
-    if (message.role !== 'user' || message.from || message.asker || message.automationRun) {
+    if (message.role !== 'user' || message.from) {
       continue
     }
     while (

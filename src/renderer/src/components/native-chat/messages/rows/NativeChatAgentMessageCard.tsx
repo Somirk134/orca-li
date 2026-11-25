@@ -4,7 +4,6 @@ import { AgentTypeIcon } from '@/components/agent/icons/agent-type-icon'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import type { RuntimeFileOperationArgs } from '@/runtime/files/runtime-file-client-types'
-import type { RuntimeClientTarget } from '../../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
 import type { NativeChatMessage } from '../../../../../../shared/native-chat/native-chat-types'
 import {
   agentMessageSendersShown,
@@ -27,10 +26,8 @@ import { NativeChatAgentMessageSenderNames } from '../agent-senders/NativeChatAg
 import { useAgentMessageSenderView } from '../agent-senders/native-chat-agent-message-sender-view'
 import {
   unnamedSenderLabel,
-  useAgentMessageSenderBot,
   useAgentMessageSenderLabel
 } from '../agent-senders/native-chat-agent-message-sender-label'
-import { BotAvatar, CarriedBotAvatar } from '@/components/bots/BotAvatar'
 import { useNativeChatVisualOwner } from '../../media/visuals/native-chat-visual-owner'
 import { useNativeChatWorkers } from '../../native-chat-workers-context'
 import { NativeChatMarkdown } from '../../markdown/NativeChatMarkdown'
@@ -40,7 +37,6 @@ import { NativeChatMessageTimestamp } from './NativeChatMessageTimestamp'
 import { NativeChatImageAttachments } from '../../media/images/NativeChatImageAttachments'
 import type { NativeChatEventBadge } from '../events/NativeChatEventRow'
 import { NativeChatAgentMessageRow } from './NativeChatAgentMessageRow'
-import { ItemChip } from '../../bot-items/NativeChatBotItemNoteRow'
 import { agentMessageRowLead } from './agent-message-row-lead'
 import { NativeChatWaitingAgentMailActions } from '../../queue/NativeChatWaitingAgentMailActions'
 
@@ -106,8 +102,6 @@ export function NativeChatAgentMessageCard({
   const hasImages = message.blocks.some((block) => block.type === 'image-ref')
   const expandable = canCopy || merged.length > 0 || hasImages
   const words = agentMessageRowLead(from, message, t)
-  const items = message.agentStartItems ?? []
-  const forItems = t('components.native-chat.agentMessage.row.forItems', 'for')
   const preview = useMemo(() => agentMessagePreviewLine(text), [text])
   const senderName = useAgentMessageSenderLabel(
     sender ?? NO_SENDER,
@@ -122,42 +116,21 @@ export function NativeChatAgentMessageCard({
   return (
     <NativeChatAgentMessageRow
       className={waiting ? 'w-full opacity-70' : 'w-full'}
-      icon={
-        <AgentMessageAvatar
-          sender={sender}
-          dispatchId={dispatchId}
-          agentType={worker?.agent ?? view.agentType}
-          worktreeId={worktreeId}
-          target={target}
-        />
-      }
+      icon={<AgentTypeIcon agentType={worker?.agent ?? view.agentType} size={14} />}
       badge={agentMessageBadge(worker, view.dot)}
       kind={kindWord(from, message, t)}
       lead={words}
-      spokenNames={`${sender ? senderName : unnamedSenderLabel(t)}${shown.length + more > 1 ? ` +${shown.length + more - 1}` : ''}${items.length > 0 ? ` ${forItems} ${items.map((item) => item.title).join(', ')}` : ''}`}
+      spokenNames={`${sender ? senderName : unnamedSenderLabel(t)}${shown.length + more > 1 ? ` +${shown.length + more - 1}` : ''}`}
       names={(spoken) => (
-        <>
-          <NativeChatAgentMessageSenderNames
-            from={from}
-            shown={shown}
-            more={more}
-            chatWorktreeId={worktreeId}
-            target={target}
-            dispatchId={dispatchId}
-            spoken={spoken}
-          />
-          {/* A start joined with its item link names the items it was for. */}
-          {items.length > 0 ? (
-            <>
-              <span aria-hidden={!spoken || undefined} className="shrink-0 font-normal">
-                {forItems}
-              </span>
-              {items.map((item) => (
-                <ItemChip key={item.uid} item={item} />
-              ))}
-            </>
-          ) : null}
-        </>
+        <NativeChatAgentMessageSenderNames
+          from={from}
+          shown={shown}
+          more={more}
+          chatWorktreeId={worktreeId}
+          target={target}
+          dispatchId={dispatchId}
+          spoken={spoken}
+        />
       )}
       preview={preview.line}
       more={
@@ -231,14 +204,6 @@ function MergedAgentMessage({
     <>
       <p className="flex min-w-0 items-center gap-1 text-xs text-chat-foreground-faint">
         {words && words !== newerLead ? <span>{words}</span> : null}
-        {message.agentStartItems?.length ? (
-          <>
-            <span>{t('components.native-chat.agentMessage.row.forItems', 'for')}</span>
-            {message.agentStartItems.map((item) => (
-              <ItemChip key={item.uid} item={item} />
-            ))}
-          </>
-        ) : null}
         <NativeChatMessageTimestamp timestamp={message.timestamp} />
       </p>
       {text.trim() ? (
@@ -258,36 +223,6 @@ function MergedAgentMessage({
 const NO_SENDER: AgentMessageSource['senders'][number] = {
   party: { address: '', terminalHandle: null, orcaSessionId: null },
   name: null
-}
-
-const BOT_TILE = 'size-3.5 rounded-sm border-0 text-3xs'
-
-function AgentMessageAvatar({
-  dispatchId,
-  sender,
-  agentType,
-  worktreeId,
-  target
-}: {
-  dispatchId?: string
-  sender: AgentMessageSource['senders'][number] | undefined
-  agentType: ReturnType<typeof useAgentMessageSenderView>['agentType']
-  worktreeId: string | null
-  target?: RuntimeClientTarget
-}): React.JSX.Element {
-  const bot = useAgentMessageSenderBot(sender, worktreeId, target, dispatchId)
-  return bot ? (
-    <BotAvatar bot={bot} className={BOT_TILE} />
-  ) : sender?.bot && sender.host ? (
-    // A paired computer's agent, which this computer's catalog doesn't hold.
-    <CarriedBotAvatar
-      name={sender.name ?? ''}
-      avatar={sender.botAvatar ?? null}
-      className={BOT_TILE}
-    />
-  ) : (
-    <AgentTypeIcon agentType={agentType} size={14} />
-  )
 }
 
 /** The worker's Dispatch as its host records it decides the badge, so a restarted worker never

@@ -1,9 +1,11 @@
+import type {
+  AutomationRunEvent,
+  WaitEnding,
+  AutomationFacts
+} from './history/automation-history-facts'
 // What Orca records about a bot automation run on the message it sends, so a chat draws the run as
 // the automation's own row, never as the owner's message. Host-written; a client never sends it.
 import * as z from 'zod'
-import type { AutomationRunEvent } from '../automation-event-triggers'
-import type { WaitEnding } from '../automation-once'
-import type { BotAutomationFacts } from '../bots/bot-automation-rows'
 import type { AutomationRunTrigger } from './history/automation-run'
 
 /** Who the event's person was to the bot when the run was delivered; never recomputed later. */
@@ -30,7 +32,7 @@ export type AutomationRunMessageEvent = {
 export type AutomationRunMessage = {
   runId: string
   /** As saved when it ran: a wait is deleted after, and a recurring one may be edited. */
-  automation: BotAutomationFacts
+  automation: AutomationFacts
   trigger: AutomationRunTrigger
   /** When a scheduled run was due; the message's own time is when it ran. */
   scheduledFor?: number
@@ -67,7 +69,7 @@ const EventSourceSchema = z.custom<AutomationRunEvent['source']>(
 )
 
 // The facts cards read (id, name) are checked; the rest of the snapshot rides along as saved.
-const AutomationFactsSchema = z.custom<BotAutomationFacts>(
+const AutomationFactsSchema = z.custom<AutomationFacts>(
   (value) =>
     typeof value === 'object' &&
     value !== null &&

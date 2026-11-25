@@ -50,5 +50,5 @@
       }
     }
   ],
-  "ignorePatterns": ["**/node_modules", "**/dist", "**/out", "cloud/**"]
+  "ignorePatterns": ["**/node_modules", "**/dist", "**/out"]
 }

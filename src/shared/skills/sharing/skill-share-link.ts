@@ -2,7 +2,7 @@ const SHARE_ID_PATTERN = /^[A-Za-z0-9_-]{1,128}$/
 const PRODUCTION_HOSTS = new Set(['app.orca.dev', 'share.orca.dev', 'share.onorca.dev'])
 
 /** A link's share id: a bare id, `orca://<kind>/share/<id>`, or an Orca share page's https URL. */
-function parseShareId(value: string, kind: 'skills' | 'bots'): string | null {
+function parseShareId(value: string, kind: 'skills'): string | null {
   const trimmed = value.trim()
   if (SHARE_ID_PATTERN.test(trimmed)) {
     return trimmed
@@ -29,10 +29,8 @@ function parseShareId(value: string, kind: 'skills' | 'bots'): string | null {
 
 export const parseSkillShareId = (value: string): string | null => parseShareId(value, 'skills')
 
-export const parseBotShareId = (value: string): string | null => parseShareId(value, 'bots')
-
 /** The share id of a launch argument that is a link, never a bare id. */
-function shareIdFromArguments(argv: readonly string[], kind: 'skills' | 'bots'): string | null {
+function shareIdFromArguments(argv: readonly string[], kind: 'skills'): string | null {
   for (const value of argv) {
     const id = parseShareId(value, kind)
     if (id && (value.includes(`/${kind}/share/`) || value.startsWith('orca:'))) {
@@ -44,6 +42,3 @@ function shareIdFromArguments(argv: readonly string[], kind: 'skills' | 'bots'):
 
 export const skillShareIdFromArguments = (argv: readonly string[]): string | null =>
   shareIdFromArguments(argv, 'skills')
-
-export const botShareIdFromArguments = (argv: readonly string[]): string | null =>
-  shareIdFromArguments(argv, 'bots')

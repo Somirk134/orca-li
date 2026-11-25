@@ -11,7 +11,6 @@ export type JournalStatusState = ReturnType<typeof projectStructuredAgentSession
   /** Why the settled latest request failed, typed; absent unless its verdict is a failure. */
   turnFailure?: AgentSessionFailureFact
   /** The newest answer is a bot's quiet marker. */
-  quietAnswer?: true
   /** Set by the host: the latest request ended in a way its host keeps quiet. */
   quiet?: true
 }

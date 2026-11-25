@@ -1,18 +1,10 @@
 import { useRef } from 'react'
-import { useTranslation } from 'react-i18next'
 import { translate } from '@/i18n/i18n'
-import { useTranslate } from '@/i18n/use-translate'
-import { openBotAutomation } from '@/components/bots/bot-automation-open'
-import { botAutomationWhen } from '@/components/bots/bot-automation-when'
-import { useBotForWorkspace } from '@/components/bots/bot-workspace'
-import { botAgentLabel } from '@/components/bots/bot-presentation'
-import { launchModelLabel } from '@/components/agent/AgentLaunchPicker'
-import { webhookResultsTo, webhookUnknownBotName } from '@/components/bots/webhooks/webhook-copy'
-import { automationHookId } from '../../../../../shared/automation-event-triggers'
+import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
+import { openAutomation } from '@/components/automations/automations-page-navigation'
+import { formatUiAutomationSchedule } from '@/components/automations/details/automation-schedule-label'
 import { getRuntimeTargetHostId } from '@/runtime/rpc/targets/runtime-client-target'
 import type { NativeChatMessage } from '../../../../../shared/native-chat/native-chat-types'
-import { automationRowMark } from '../../../../../shared/automations/automation-chat-row'
-import { useAutomationRunWording } from './automation-run-wording'
 import {
   useNativeChatVisualOwner,
   type NativeChatVisualOwner
@@ -23,30 +15,11 @@ import { structuredAgentSessionTabId } from '../../../../../shared/agent-session
 import { requestNativeChatComposerFocus } from '../composer/focus/native-chat-composer-focus-intent'
 import { NativeChatAutomationRowFrame, ROW_NOTE } from './NativeChatAutomationRowFrame'
 import { RUN_LINK_BUTTON } from './automation-run-link-button'
-import { NativeChatWebhookSetupCard } from './NativeChatWebhookSetupCard'
 
 // Every automation card in a chat shares this prefix, so opening one closes the rest.
 const AUTOMATION_CARD_DISCLOSURE = 'automation-card:'
 
 type AutomationSaved = NonNullable<NativeChatMessage['automationSaved']>
-
-function results(saved: AutomationSaved): string {
-  return saved.resultsTo === undefined
-    ? translate('components.native-chat.automationSaved.resultsInRuns', 'results in each run')
-    : webhookResultsTo(saved.resultsTo)
-}
-
-/** "on Codex · gpt-6.1-terra" for a bot automation on its own agent; nothing on the bot's. */
-function ownAgent(saved: AutomationSaved): string | null {
-  const setup = saved.agentSetup
-  if (!setup) {
-    return null
-  }
-  const name = [botAgentLabel(setup.agent), launchModelLabel(setup.agent, setup.launch?.model)]
-    .filter(Boolean)
-    .join(' · ')
-  return translate('components.native-chat.automationSaved.onAgent', 'on {{name}}', { name })
-}
 
 /** Adds "Change “<name>” so that " to this chat's unsent message, with the caret after it. */
 function draftChangeInChat(owner: NativeChatVisualOwner, name: string): void {
@@ -74,7 +47,7 @@ export function NativeChatAutomationSavedRow({
   disclosureId?: string
 }): React.JSX.Element {
   const t = useTranslate()
-  useTranslation()
+  const intlLocale = useIntlLocale()
   const owner = useNativeChatVisualOwner()
   const { automation } = saved
   const { open, setOpen } = useNativeChatDisclosure(
@@ -83,29 +56,19 @@ export function NativeChatAutomationSavedRow({
     AUTOMATION_CARD_DISCLOSURE
   )
   const toggle = useRef<HTMLButtonElement>(null)
-  const wording = useAutomationRunWording(automation)
-  const hookId = automationHookId(automation)
-  const botName = useBotForWorkspace(owner?.worktreeId ?? null)?.name ?? webhookUnknownBotName()
-  const when = botAutomationWhen(automation)
+  const when = formatUiAutomationSchedule(automation.rrule, t, intlLocale)
   const facts = [
     when,
-    ownAgent(saved),
-    results(saved),
+    t('components.native-chat.automationSaved.resultsInRuns', 'results in each run'),
     ...(automation.enabled ? [] : [t('components.native-chat.automationSaved.paused', 'paused')])
   ].filter(Boolean)
-  const label = wording.say(saved.change === 'updated' ? 'updatedAutomation' : 'createdAutomation')
-  const status = automation.enabled ? when : wording.say('paused')
-  if (hookId && owner) {
-    // Its URL is what the user needs next, so a webhook automation is a card, not a folded row.
-    return (
-      <NativeChatWebhookSetupCard
-        target={owner.target}
-        hookId={hookId}
-        botName={botName}
-        name={automation.name}
-      />
-    )
-  }
+  const label =
+    saved.change === 'updated'
+      ? t('components.native-chat.automationRun.updatedAutomation', 'Updated automation')
+      : t('components.native-chat.automationRun.createdAutomation', 'Created automation')
+  const status = automation.enabled
+    ? when
+    : t('components.native-chat.automationSaved.paused', 'paused')
   return (
     <div
       onKeyDown={(event) => {
@@ -118,7 +81,6 @@ export function NativeChatAutomationSavedRow({
       }}
     >
       <NativeChatAutomationRowFrame
-        mark={automationRowMark(automation)}
         lead={label}
         name={automation.name}
         status={status}
@@ -145,14 +107,14 @@ export function NativeChatAutomationSavedRow({
               type="button"
               className={RUN_LINK_BUTTON}
               onClick={() =>
-                openBotAutomation(
+                openAutomation(
                   getRuntimeTargetHostId(owner?.target ?? { kind: 'local' }),
                   automation.id,
                   null
                 )
               }
             >
-              {wording.say('openAutomation')}
+              {t('components.native-chat.automationRun.openAutomation', 'Open automation')}
             </button>
           </div>
         </>

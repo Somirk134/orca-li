@@ -233,6 +233,17 @@ export function insertPeerMailMessage(
          VALUES (?, ?, ?, ?)`
       )
       .run(message.id, params.conversationId, params.message.from, params.remoteParty)
+    if (message.type === 'question') {
+      this.reserveBotRequest({
+        messageId: message.id,
+        rootKey: message.id,
+        fromBotId: null,
+        toBotId: message.to_handle,
+        purpose: 'question',
+        depth: 0,
+        record: '{}'
+      })
+    }
     this.db.exec('RELEASE peer_mail_insert')
     return { message, duplicate: false }
   } catch (error) {

@@ -1,9 +1,6 @@
 // `orca worktree ps`: every workspace with its agents, or with --since only the recently active ones.
 import type { RuntimeWorktreePsResult } from '../../shared/worktree/catalog/runtime-worktree-contracts'
-import type { BotRosterEntry } from '../../shared/bot-roster'
 import type { CommandHandler } from '../dispatch/dispatch'
-import type { RuntimeClient } from '../runtime/client'
-import { callerChat } from '../automations/automation-caller-chat'
 import { getOptionalPositiveIntegerFlag } from '../arguments/flags'
 import { formatWorktreePs } from './worktree-ps-format'
 import { printResult } from '../output/command-result-output'
@@ -28,7 +25,7 @@ export const runWorktreePs: CommandHandler = async ({ flags, client, json }) => 
     limit: since === undefined ? limit : WORKTREE_PS_SINCE_READ_LIMIT,
     ...(json && flags.has('agent-wait') ? { includeAgentWait: true as const } : {})
   }
-  // The recent view is where a bot looks for work, so it reaches paired servers too.
+  // Recent activity includes paired servers.
   const result =
     since === undefined
       ? await client.call<WithAnnotatedHostScope<RuntimeWorktreePsResult>>('worktree.ps', params)
@@ -42,19 +39,7 @@ export const runWorktreePs: CommandHandler = async ({ flags, client, json }) => 
       ? await annotatePsRows(client, listed.worktrees)
       : <Row>(rows: Row[]): Row[] => rows
   const worktrees = annotate(listed.worktrees.map(projectWorktreePsTerminalVerdict))
-  // Whose area a workspace may already be: the other bots, beside the work they might own.
-  const otherBots = since === undefined ? [] : await otherBotsOf(client)
-  printResult(
-    { ...result, result: { ...listed, worktrees, ...(otherBots.length ? { otherBots } : {}) } },
-    json,
-    () =>
-      formatWorktreePs({ ...listed, worktrees: annotate(listed.worktrees) }, Date.now(), otherBots)
+  printResult({ ...result, result: { ...listed, worktrees } }, json, () =>
+    formatWorktreePs({ ...listed, worktrees: annotate(listed.worktrees) })
   )
-}
-
-async function otherBotsOf(client: RuntimeClient): Promise<BotRosterEntry[]> {
-  const roster = await client
-    .call<{ bots: BotRosterEntry[] }>('bots.roster', callerChat())
-    .catch(() => null)
-  return roster?.result.bots.filter((bot) => !bot.self) ?? []
 }

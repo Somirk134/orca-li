@@ -172,7 +172,7 @@ export function applyHostWorktreeTerminalSleepState(
       if (!shouldApplyHostSleepPhase(key, event.generation, event.phase, existing)) {
         return false
       }
-      if (existing?.generation === event.generation && existing.phase === 'pending') {
+      if (existing && existing.generation === event.generation && existing.phase === 'pending') {
         existing.expiresAt = Date.now() + HOST_SLEEP_DISPOSITION_GRACE_MS
         scheduleHostSleepDispositionExpiry(key, existing)
         return false
@@ -205,7 +205,7 @@ export function applyHostWorktreeTerminalSleepState(
       if (!shouldApplyHostSleepPhase(key, event.generation, event.phase, existing)) {
         continue
       }
-      if (existing?.generation === event.generation) {
+      if (existing && existing.generation === event.generation) {
         existing.snapshot?.commit()
       } else {
         existing?.snapshot?.rollback()
@@ -232,7 +232,7 @@ export function applyHostWorktreeTerminalSleepState(
     if (!shouldApplyHostSleepPhase(key, event.generation, event.phase, disposition)) {
       continue
     }
-    if (disposition?.generation !== event.generation) {
+    if (!disposition || disposition.generation !== event.generation) {
       continue
     }
     const commitMissedSleep = event.phase === 'woken' && disposition.phase === 'pending'

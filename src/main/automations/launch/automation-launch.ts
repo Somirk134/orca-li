@@ -5,7 +5,6 @@ import type {
   AutomationRunOutputSnapshot,
   AutomationRunSetupSkippedReason
 } from '../../../shared/automations/history/automation-run'
-import type { AutomationBotRunTarget } from '../bot-run-target'
 import type { AutomationRepoRunTarget } from '../ownership/run-target-resolution'
 import type { AutomationRunFailureCodeFields } from '../../../shared/automations/history/automation-run-failure-copy'
 
@@ -40,9 +39,6 @@ export type AutomationMainLauncher<Target> = (request: {
 }) => Promise<AutomationLaunch>
 
 export type AutomationLauncher = AutomationMainLauncher<AutomationRepoRunTarget>
-
-/** Bot runs always launch in main: the bot's session needs no window. */
-export type AutomationBotLauncher = AutomationMainLauncher<AutomationBotRunTarget>
 
 /** Main's terminal launcher; `available` is false while no window graph can hold run terminals. */
 export type AutomationTerminalLauncher = {

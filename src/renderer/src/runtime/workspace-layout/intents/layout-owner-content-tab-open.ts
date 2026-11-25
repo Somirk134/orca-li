@@ -4,12 +4,12 @@ import { expectTabFacts, type PendingTabFacts } from './layout-owner-pending-tab
 
 type ContentTabOpenCommand = Extract<
   WindowLayoutCommand,
-  { type: 'openBrowserTab' | 'openAgentSessionTab' | 'openRoomTab' }
+  { type: 'openBrowserTab' | 'openAgentSessionTab' }
 >
 
 export type ContentTabOpen = {
   worktreeId: string
-  /** What the tab shows: a browser record, chat session, bot group. */
+  /** What the tab shows: a browser record or chat session. */
   entityId: string
   command: ContentTabOpenCommand
   facts: Omit<PendingTabFacts, 'worktreeId' | 'tabId'>

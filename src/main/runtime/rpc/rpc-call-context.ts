@@ -6,7 +6,6 @@ import {
   rpcContextFromTransport,
   type RpcDispatchStreamingOptions
 } from './dispatch/dispatcher-stream-options'
-import { assertLookAroundMayCall } from './look-around-rpc-guard'
 
 /** A call's context. Handlers see the scope admission checked, which a pinned dispatcher sets for every call. */
 export function rpcCallContext(
@@ -21,10 +20,6 @@ export function rpcCallContext(
   return rpcContextFromTransport(runtime, request, scoped, caller, params)
 }
 
-/** A unary call's context, refused before any routing when a bot's look-around or tidy-up run may not make it. */
 export function guardedRpcCallContext(...args: Parameters<typeof rpcCallContext>): RpcContext {
-  const context = rpcCallContext(...args)
-  const [runtime, request, , , , params] = args
-  assertLookAroundMayCall(runtime, request, context.pairedDeviceId, params)
-  return context
+  return rpcCallContext(...args)
 }

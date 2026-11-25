@@ -8,7 +8,6 @@ export const CLI_COMMAND_NAMES = [
   'auth',
   'automations',
   'back',
-  'bot',
   'browser',
   'calendar',
   'capture',
@@ -89,6 +88,5 @@ export const CLI_COMMAND_NAMES = [
   'viewport',
   'vm',
   'wait',
-  'webhooks',
   'worktree'
 ] as const

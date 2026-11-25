@@ -20,7 +20,7 @@ type TerminalTabLeadingIconProps = {
   isActive: boolean
   /** Program-reported 0–100 for the tab's live work; fills the state ring. */
   progress?: number
-  /** Shown in place of the agent's icon: a bot's tabs show the bot's picture. */
+  /** Shown in place of the agent icon. */
   identity?: React.ReactNode
   /** Icon-only slot: identity icon with the bell or state as a corner badge, so 32px fits. */
   compact?: boolean

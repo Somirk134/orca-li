@@ -4,14 +4,14 @@
 // and the agent's own transcript stay.
 import type { AgentSessionRecord } from '../../../shared/agent-session/lifecycle/agent-session-record'
 import { isOrcaSessionId } from '../../../shared/agent-session/identity/orca-session-address'
-import { isBotGroupMemberSession } from '../../../shared/bots/bot-group'
+
 import type { OrcaChatDeleteResult } from '../../../shared/agent-session/chat-deletion/orca-chat-delete'
 import { createCanonicalOrcaSessionResolver } from '../../runtime/orchestration/addressing/session-lineage/canonical-orca-session-id'
 import { readAgentSessionRecordStore } from '../../runtime/orchestration/addressing/session-lineage/structured-session-lineage'
-import { dropUnreadBotRequests } from '../../runtime/rpc/methods/orchestration/messaging/bot-request-outcome'
+
 import { structuredAgentRuntimeMetadata } from '../../runtime/agent-session/installation/structured-agent-runtime-metadata'
 import { closeStructuredAgentSessionChild } from '../../runtime/agent-session/lifecycle/structured-agent-session-close'
-import { botOfSession } from '../../bots/bot-session-tabs'
+
 import type { OrcaRuntimeService } from '../../runtime/orca-runtime'
 import type { DeletedChatConversation } from './deleted-chats'
 import { getStructuredAgentSessionHost } from '../agent-session-wire/host/structured-agent-session-registry'
@@ -130,14 +130,9 @@ export async function deleteOrcaChat(
     return { outcome: 'refused', reason: 'not-found' }
   }
   // A group room routes its messages to each member's session, so a member's chat isn't one to delete.
-  if (chat.records.some((record) => isBotGroupMemberSession(record.sessionId))) {
-    return { outcome: 'refused', reason: 'group' }
-  }
-  const bot = botOfSession(runtime.bots, chat.root)
+
   // A managed agent's live Home is where its mail and connectors land; it is not deleted.
-  if (chat.records.some((record) => record.sessionId === bot?.chatSessionId)) {
-    return { outcome: 'refused', reason: 'home' }
-  }
+
   // Before any stop, so a refused delete never interrupts a worker's turn.
   if (ownsOpenDispatch(host, chat.records)) {
     return { outcome: 'refused', reason: 'workers' }
@@ -161,11 +156,6 @@ export async function deleteOrcaChat(
     // It never reads for its Runs again: their open worker asks are told now.
     retireChatRuns(runtime, record.sessionId)
   }
-  if (bot) {
-    for (const record of chat.records) {
-      // Mail it never read goes unanswered, and its senders hear so.
-      await dropUnreadBotRequests(runtime, bot.id, 'chat-deleted', record.sessionId)
-    }
-  }
+
   return { outcome: 'deleted' }
 }

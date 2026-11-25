@@ -24,8 +24,6 @@ export type TabContentType =
   | 'git-graph'
   | 'agent-session'
   | 'browser'
-  /** A bot group's room; its entity is the group id. */
-  | 'room'
 
 export type WorkspaceVisibleTabType = 'terminal' | 'editor' | 'agent-session' | 'browser'
 export type CtrlTabOrderMode = 'mru' | 'sequential'
@@ -47,9 +45,7 @@ export const TAB_CONTENT_TRAITS: Record<
   'check-details': { renderableWithoutRecord: false, visibleType: 'editor' },
   'git-graph': { renderableWithoutRecord: false, visibleType: 'editor' },
   'agent-session': { renderableWithoutRecord: true, visibleType: 'agent-session' },
-  browser: { renderableWithoutRecord: false, visibleType: 'browser' },
-  // A room is a chat surface, shown where an agent chat is.
-  room: { renderableWithoutRecord: true, visibleType: 'agent-session' }
+  browser: { renderableWithoutRecord: false, visibleType: 'browser' }
 }
 
 export function toVisibleTabType(contentType: TabContentType): WorkspaceVisibleTabType {

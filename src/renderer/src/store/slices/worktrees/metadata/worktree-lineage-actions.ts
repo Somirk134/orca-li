@@ -19,7 +19,7 @@ import {
 import { hostRouteForWorktreeOwner } from '../listing/worktree-owner-target'
 import { callRuntimeRpc } from '../../../../runtime/rpc/calls/runtime-rpc-call'
 import { toRuntimeWorktreeSelector } from '../../../../runtime/rpc/targets/runtime-worktree-selector'
-import { buildCrossStoreParentRef, isBotHomeParent } from './cross-store-parent-ref'
+import { buildCrossStoreParentRef } from './cross-store-parent-ref'
 import {
   runtimeStatusSubscriptionsFor,
   type RuntimeStatusStore
@@ -163,7 +163,6 @@ export function createAssignCrossStoreWorktreeParent(
             {
               worktree: toRuntimeWorktreeSelector(child.id),
               crossStoreParent,
-              ...(isBotHomeParent(get(), parent) ? { crossStoreParentIsBotHome: true } : {}),
               ...(options?.ifParentWorkspace !== undefined
                 ? { ifParentWorkspace: options.ifParentWorkspace }
                 : {})

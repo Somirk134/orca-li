@@ -18,7 +18,6 @@ import {
   assertAutomationExtraAgentArgs,
   storedExtraAgentArgs
 } from '../../../shared/automations/launch/automation-extra-agent-args-record'
-import { settleAutomationTriggers } from '../../webhooks/webhook-rule-check'
 import { deriveAutomationExecutionTargetForCreate } from '../../../shared/automations/ownership/automation-execution-target'
 import {
   assertAutomationDestination,
@@ -33,7 +32,6 @@ import {
   normalizeAutomationSetupDecisionForWorkspaceMode
 } from './automation-context-migration'
 import { firstAutomationRunAt } from './automation-schedule-operations'
-import { botAndTriggerFields } from './automation-bot-trigger-fields'
 import { refuseManagedOrcadHost } from '../../automations/ownership/orcad-fenced-automation'
 import {
   automationProjectionContext,
@@ -79,17 +77,14 @@ export function createAutomation(
   const now = Date.now()
   const workspaceId = input.workspaceMode === 'existing' ? (input.workspaceId ?? null) : null
   const workspaceSshPin = automationWorkspaceSshPin(operations.state, workspaceId)
-  // v1 bots live on this computer and have no project to derive a host from.
-  const executionTarget = input.bot
-    ? ({ executionTargetType: 'local', executionTargetId: 'local' } as const)
-    : deriveAutomationExecutionTargetForCreate({
-        repo,
-        sshTargetGeneration: sshTargetGenerationForConnection(
-          operations.state,
-          repo ? getRepoSshConnectionId(repo) : undefined
-        ),
-        workspaceSshPin
-      })
+  const executionTarget = deriveAutomationExecutionTargetForCreate({
+    repo,
+    sshTargetGeneration: sshTargetGenerationForConnection(
+      operations.state,
+      repo ? getRepoSshConnectionId(repo) : undefined
+    ),
+    workspaceSshPin
+  })
   refuseManagedOrcadHost(operations.state, executionTarget, workspaceSshPin)
   if (options?.destination) {
     const context = automationProjectionContext(
@@ -120,7 +115,7 @@ export function createAutomation(
     // Prefer authority-local contexts; client-assigned runtime IDs cannot identify this store's host.
     runContext: contexts.runContext ?? input.runContext ?? null,
     sourceContext: contexts.sourceContext ?? input.sourceContext ?? null,
-    ...botAndTriggerFields(input),
+    ...(input.timezoneExplicit ? { timezoneExplicit: true } : {}),
     projectId: input.projectId,
     ...executionTarget,
     schedulerOwner,
@@ -144,7 +139,6 @@ export function createAutomation(
   }
   applyAutomationSetupTrust(automation, input)
   assertAutomationExtraAgentArgs(automation)
-  settleAutomationTriggers(automation)
   operations.state.automations = [...(operations.state.automations ?? []), automation]
   operations.recordCreated()
   operations.flush()

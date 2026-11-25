@@ -6,9 +6,9 @@ import type { RuntimeRpcResponse } from '../../../../shared/remote-runtime/rpc/r
 import { pairedDesktopInstanceId } from './paired-desktop-instance-id'
 import { sanitizeDeviceLabel } from '../../../../shared/remote-runtime/pairing/device-key-proof'
 import {
-  connectorAccount,
-  connectorAccountName
-} from '../../../connector-cloud/connector-token-mint'
+  activeProfileAccountId,
+  activeProfileAccountName
+} from '../../../orca-profiles/profile-account-identity'
 
 const DECLARE_TIMEOUT_MS = 10_000
 
@@ -29,12 +29,12 @@ export function declarePairedDesktopAccount(request: ControlRequest): void {
   const userData = getAppEnvironment().getPath('userData')
   let account: DeclaredAccount = null
   try {
-    const id = connectorAccount(userData)
+    const id = activeProfileAccountId(userData)
     const computer = sanitizeDeviceLabel(readComputerName(), '')
     account = id
       ? {
           id,
-          name: connectorAccountName(userData).slice(0, 80),
+          name: activeProfileAccountName(userData).slice(0, 80),
           ...(computer ? { computer } : {})
         }
       : null

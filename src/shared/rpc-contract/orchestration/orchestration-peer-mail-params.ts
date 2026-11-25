@@ -32,12 +32,6 @@ export const PeerMailDeliverParams = z.object({
   type: PeerMailMessageType.optional(),
   priority: z.enum(['normal', 'high', 'urgent']).optional(),
   threadId: OptionalString,
-  /** With a `bot:` address: one of that bot's chats, or `new`; resolved by the receiving Orca. */
-  chat: OptionalString,
-  /** With a `bot:` address: an item number of that bot's. */
-  item: OptionalString,
-  /** With `item`: files the sender uploaded to this Orca's attachment store for the item's chat. */
-  attachments: z.array(z.string().min(1).max(4096)).max(30).optional(),
   sender: PeerMailSender.optional()
 })
 
@@ -106,8 +100,7 @@ export const PeerMailRelayPayload = z.object({
  *  chat the asker acts for, which that computer checks its introductions against. */
 export const ClientAskPayload = PeerMailDeliverParams.omit({
   conversationId: true,
-  messageId: true,
-  attachments: true
+  messageId: true
 }).extend({
   rootSession: z.string().min(1).max(500)
 })

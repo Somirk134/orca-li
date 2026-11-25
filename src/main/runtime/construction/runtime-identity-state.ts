@@ -70,7 +70,7 @@ import type { PtyLivenessVerdict } from '../../../shared/terminal/pty/lifecycle/
 import type { HostScopedWorktreeKey } from '../../../shared/worktree/host-qualified-identity'
 import type { TerminalHandleAccess } from '../agent-senders/runtime-agent-sender-associations'
 
-import { RuntimeBotConstructionHooks } from './runtime-bot-construction-hooks'
+import { RuntimeMailConstructionHooks } from './runtime-mail-construction-hooks'
 
 export type ClientHostedPageObservation = MobileSessionTabSubscription | symbol
 
@@ -86,7 +86,7 @@ export type MobileSessionTabSubscription = {
   acceptsWorktree?: (worktree: string) => boolean
 }
 
-export abstract class OrcaRuntimeWithRuntimeId extends RuntimeBotConstructionHooks {
+export abstract class OrcaRuntimeWithRuntimeId extends RuntimeMailConstructionHooks {
   protected getLeafKey(tabId: string, leafId: string): string {
     return `${tabId}::${leafId}`
   }

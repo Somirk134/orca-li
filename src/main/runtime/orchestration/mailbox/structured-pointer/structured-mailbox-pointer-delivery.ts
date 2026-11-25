@@ -267,9 +267,6 @@ export class OrchestrationStructuredMailboxPointerDelivery<
   ): Promise<AdmitStep> {
     const sessionId = target.sessionId
     // Read before the fence, so a slow item read cannot leave the send a stale one; it never stops the send.
-    const reportItem = this.deps.reportItem
-      ? await this.deps.reportItem(db, message).catch(() => null)
-      : null
     const fence = this.deps.host.currentFence(sessionId)
     if (fence === null) {
       return 'park'
@@ -281,9 +278,7 @@ export class OrchestrationStructuredMailboxPointerDelivery<
       message,
       cliCommand: this.deps.getCliCommand(),
       senderSnapshot,
-      followUp: this.replyFollowUp(db, message, sessionId),
-      reportItem,
-      conversationPlace: (from) => this.deps.conversationPlace?.(sessionId, from) ?? null
+      followUp: this.replyFollowUp(db, message, sessionId)
     })
     const attempt: StructuredMailSendRow = {
       mailbox_handle: mailboxHandle,

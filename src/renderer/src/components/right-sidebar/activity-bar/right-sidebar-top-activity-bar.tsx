@@ -31,12 +31,10 @@ export function RightSidebarTopActivityBar({
   activityBarPosition,
   onChangeActivityBarPosition,
   arrangementItems,
-  hiddenActiveItem,
-  isBotPage = false
+  hiddenActiveItem
 }: {
   arrangementItems: ActivityBarItem[]
   hiddenActiveItem?: ActivityBarItem
-  isBotPage?: boolean
   hasDesktopWindowChrome: boolean
   topActivityStripRef: (node: HTMLDivElement | null) => void
   topActivityLayout: TopActivityBarLayout<ActivityBarItem>
@@ -80,7 +78,6 @@ export function RightSidebarTopActivityBar({
       arrangementItems={arrangementItems}
       activityBarPosition={activityBarPosition}
       onChangeActivityBarPosition={onChangeActivityBarPosition}
-      isBotPage={isBotPage}
       stripItemIds={stripItemIds}
     />
   )
@@ -151,7 +148,6 @@ export function RightSidebarTopActivityBar({
         onChangePosition={onChangeActivityBarPosition}
         itemId={contextItem.itemId}
         items={arrangementItems}
-        isBotPage={isBotPage}
         stripItemIds={stripItemIds}
       />
     </ContextMenu>

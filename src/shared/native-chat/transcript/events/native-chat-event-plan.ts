@@ -3,10 +3,8 @@
 // Rows only merge into a newer row, so the merged row was the last one drawn when it arrived: it
 // turns into the newer row in place, and nothing above it moves.
 import type { NativeChatMessage } from '../../native-chat-types'
-import type { AutomationRunNotStartedRow } from '../../../agent-journal-orca-card-items'
 import type { OrchestrationSessionWorker } from '../../../orchestration-session-workers'
 import { agentMessageSessionWorker } from '../../../agent-session/view/messages/agent-message-dispatch'
-import { rowDrawsNothing } from '../../../bots/bot-item-note-runs'
 import { nativeChatTurnBarRows } from '../turns/native-chat-turn-grouping'
 
 export type NativeChatEventPlanInput = {
@@ -27,12 +25,6 @@ function eventSubject(
   if (message.queued) {
     return null
   }
-  const run =
-    message.automationRunNotStarted?.run ??
-    (message.role === 'user' ? message.automationRun : undefined)
-  if (run) {
-    return `run:${run.runId}`
-  }
   if (message.agentStart) {
     return message.agentStartDispatchId ? `dispatch:${message.agentStartDispatchId}` : null
   }
@@ -41,28 +33,6 @@ function eventSubject(
   }
   const worker = agentMessageSessionWorker(message, workers)
   return worker ? `dispatch:${worker.dispatchId}` : null
-}
-
-export type MergedRunFailure = Pick<AutomationRunNotStartedRow, 'error' | 'refusal'> & {
-  id: string
-  timestamp: number | null
-}
-
-/** The tries of this run that couldn't start, merged into its row, newest first. */
-export function mergedRunFailures(message: NativeChatMessage): MergedRunFailure[] | undefined {
-  const failures = message.mergedEvents?.flatMap((earlier) =>
-    earlier.automationRunNotStarted
-      ? [
-          {
-            id: earlier.id,
-            timestamp: earlier.timestamp,
-            error: earlier.automationRunNotStarted.error,
-            refusal: earlier.automationRunNotStarted.refusal
-          }
-        ]
-      : []
-  )
-  return failures?.length ? failures : undefined
 }
 
 /** Same length and order as `messages`, so per-row facts (`turnKeys`) still line up. */
@@ -94,7 +64,7 @@ export function nativeChatEventPlan<T extends readonly NativeChatMessage[]>(
     if (barHere && bar.above) {
       settle()
     }
-    if (!quiet?.rows.has(index) && !rowDrawsNothing(message)) {
+    if (!quiet?.rows.has(index)) {
       const about = eventSubject(message, workers)
       if (about === null || about !== subject) {
         settle()
@@ -102,10 +72,6 @@ export function nativeChatEventPlan<T extends readonly NativeChatMessage[]>(
       if (about !== null) {
         run.push(index)
         subject = about
-        // A run that went is never drawn inside a later row, which only lists tries that couldn't start.
-        if (message.automationRun && !message.automationRunNotStarted) {
-          settle()
-        }
       }
     }
     if (

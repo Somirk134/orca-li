@@ -4,7 +4,6 @@ import type { TuiAgent } from '../agent-launch/catalog/tui-agent'
 import type { DiffComment } from '../file-review/diff-comment-types'
 import type { SmartTier } from '../sidebar-list/sorting/sort-stamps'
 import type { OrcadRetainedMarker } from '../remote-runtime/orcad-lifecycle/orcad-retained-marker'
-import type { ExternalConversationLink } from '../connectors/external-conversation-link'
 import type {
   WorkspaceCreatorProvenance,
   WorkspaceLinkedItem,
@@ -46,6 +45,6 @@ export type FolderWorkspace = {
   diffComments?: DiffComment[]
   /** Local row a WSL host now owns, kept for a downgrade; set only by the mover's retention pass. */
   orcadRetained?: OrcadRetainedMarker
-  /** See {@link WorktreeMeta.externalConversations}. */
-  externalConversations?: ExternalConversationLink[]
+  /** Historical linked-conversation metadata. */
+  externalConversations?: unknown[]
 }

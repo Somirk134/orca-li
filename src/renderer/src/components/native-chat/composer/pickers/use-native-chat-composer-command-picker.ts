@@ -11,8 +11,6 @@ import {
 } from './use-native-chat-resume-command'
 import type { NativeChatStructuredComposerTransport } from '../submit/native-chat-structured-composer-transport'
 import { useNativeChatSideChatCommand } from './use-native-chat-side-chat-command'
-import { useNativeChatMentionNameMatches } from '../../native-chat-composer-room'
-import type { NativeChatComposerRoom } from '../native-chat-composer-types'
 import type { NativeChatPickerItem } from '../../../../../../shared/native-chat/input/composer/native-chat-picker-items'
 import { isNativeChatSideChatCommand } from '../../../../../../shared/native-chat/input/commands/native-chat-side-chat-command'
 
@@ -36,7 +34,6 @@ export function useNativeChatComposerCommandPicker(
       /** An edit saves into a queued message; a launch prompt has no session to resume and
        *  lists its workspace's skills. */
       mode?: 'edit' | 'launch'
-      room: NativeChatComposerRoom | undefined
     }
 ): {
   picker: NativeChatPickerState
@@ -44,7 +41,7 @@ export function useNativeChatComposerCommandPicker(
   /** Send opens a `/btw` or `/side` draft as a side chat, so the editor shows it as one. */
   sideChat: boolean
 } {
-  const { structuredTransport, editor, setNotice, mode, room, ...pickerArgs } = args
+  const { structuredTransport, editor, setNotice, mode, ...pickerArgs } = args
   const { agent, terminalTabId } = pickerArgs
   const { agentCommands, sessionSkills } = useNativeChatComposerCatalog(agent, structuredTransport)
   const reported = structuredTransport?.sessionCommands
@@ -74,7 +71,6 @@ export function useNativeChatComposerCommandPicker(
     agentCommands,
     commandAvailable,
     sessionSkills,
-    mentionNameMatches: useNativeChatMentionNameMatches(room),
     onPickerDemand: structuredTransport?.setCommandsMenuOpen,
     skillsChecking: structuredTransport?.commandsChecking === true,
     ...(!structuredTransport?.setCommandsMenuOpen && structuredTransport?.refreshCommands

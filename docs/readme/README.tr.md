@@ -233,9 +233,6 @@ yay -S stably-orca-bin
 
 Katkıda bulunmak veya yerelde çalıştırmak ister misiniz? [CONTRIBUTING.md](../../.github/CONTRIBUTING.md) rehberimize bakın.
 
-Mobil uygulamayı bir masaüstü sunucusuyla eşleştiren relay de bu repoda,
-[`cloud/`](../../cloud/README.md) altında yer alıyor; ayrı bir pnpm workspace'i ve kurulum rehberi var.
-
 ## İmzalı Derlemeler
 
 Windows kod imzalama [SignPath.io](https://signpath.io) tarafından sağlanmaktadır, sertifika [SignPath Foundation](https://signpath.org) tarafından verilmiştir.

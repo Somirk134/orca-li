@@ -1,13 +1,4 @@
-import {
-  Activity,
-  Files,
-  GitBranch,
-  House,
-  ListChecks,
-  MessagesSquare,
-  Plug,
-  Workflow
-} from 'lucide-react'
+import { Activity, Files, GitBranch, ListChecks, Plug, Workflow } from 'lucide-react'
 import type { Translate } from '@/i18n/use-translate'
 import { AgentSessionHistoryIcon } from './agent-session-history-icon'
 import type { ActivityBarItem } from './activity-bar-buttons'
@@ -17,74 +8,27 @@ export function getDefaultRightSidebarActivityItems({
   explorerShortcut,
   sourceControlShortcut,
   checksShortcut,
-  portsShortcut,
-  isBot = false,
-  showsHomeTab = isBot,
-  needsYou = 0,
-  connectorsNeedingOwner = 0
+  portsShortcut
 }: {
   t: Translate
   explorerShortcut: string
   sourceControlShortcut: string
   checksShortcut: string
   portsShortcut: string
-  isBot?: boolean
-  showsHomeTab?: boolean
-  needsYou?: number
-  connectorsNeedingOwner?: number
 }): ActivityBarItem[] {
   return [
     {
       id: 'explorer',
       icon: Files,
-      title: isBot
-        ? t('bots.files.tab', 'Files')
-        : t('auto.components.right.sidebar.index.8bc2bbc3a0', 'Explorer'),
-      shortcut: explorerShortcut === 'Unassigned' ? '' : explorerShortcut,
-      onBotPage: true,
-      labeledTab: isBot
+      title: t('auto.components.right.sidebar.index.8bc2bbc3a0', 'Explorer'),
+      shortcut: explorerShortcut === 'Unassigned' ? '' : explorerShortcut
     },
     {
-      id: 'bot-activity',
-      icon: showsHomeTab ? House : Activity,
-      title: showsHomeTab ? t('bots.items.tab', 'Home') : t('bots.activity.title', 'Activity'),
+      id: 'chat-workers',
+      icon: Activity,
+      title: t('orchestration.activity.title', 'Activity'),
       shortcut: '',
-      botOnly: true,
-      labeledTab: showsHomeTab,
-      ...(needsYou > 0
-        ? {
-            count: needsYou,
-            countLabel: t('bots.connectors.needYou', '{{count}} need you', {
-              count: needsYou,
-              defaultValue_one: '{{count}} needs you'
-            })
-          }
-        : {})
-    },
-    {
-      id: 'bot-connectors',
-      icon: Plug,
-      title: t('bots.connectors.tab', 'Connectors'),
-      shortcut: '',
-      botPageOnly: true,
-      labeledTab: isBot,
-      ...(connectorsNeedingOwner > 0
-        ? {
-            count: connectorsNeedingOwner,
-            countLabel: t('bots.connectors.needYou', '{{count}} need you', {
-              count: connectorsNeedingOwner,
-              defaultValue_one: '{{count}} needs you'
-            })
-          }
-        : {})
-    },
-    {
-      id: 'bot-chats',
-      icon: MessagesSquare,
-      title: t('bots.chats.title', 'Chats'),
-      shortcut: '',
-      botPageOnly: true,
-      labeledTab: isBot
+      chatWorkersOnly: true
     },
     {
       id: 'vault',

@@ -61,7 +61,6 @@ export function useWorktreeJumpPaletteOpenTabs({
   paletteSearchContext,
   hasQuery,
   worktreeMatches,
-  hidesPaletteWorkspace,
   resolveWorktree
 }: WorktreeJumpPaletteOpenTabsInput) {
   const chatNames = useStructuredChatTabNames()
@@ -186,10 +185,7 @@ export function useWorktreeJumpPaletteOpenTabs({
             }
           : null
       })
-      .filter(
-        (item): item is WorktreePaletteItem =>
-          item !== null && !hidesPaletteWorkspace?.(item.worktree)
-      )
+      .filter((item): item is WorktreePaletteItem => item !== null)
     if (!hasQuery) {
       return items
     }
@@ -212,7 +208,7 @@ export function useWorktreeJumpPaletteOpenTabs({
         }
       )
     )
-  }, [hasQuery, hidesPaletteWorkspace, resolveWorktree, worktreeMatches])
+  }, [hasQuery, resolveWorktree, worktreeMatches])
   const browserItems = useMemo<BrowserPaletteItem[]>(
     () => buildBrowserPaletteItems(browserMatches),
     [browserMatches]

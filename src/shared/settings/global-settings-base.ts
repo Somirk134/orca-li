@@ -17,7 +17,6 @@ import type { TerminalScrollSettings } from '../terminal/appearance/terminal-scr
 import type { WorktreeDeletionPreferences } from '../worktree/removal/worktree-deletion-preferences'
 import type { AgentPermissionGlobalSettings } from '../agent-launch/permissions/tui-agent-permission-choice'
 import type { TerminalColorOverrideGlobalSettings } from '../terminal-themes/terminal-color-overrides'
-import type { BotsGlobalSettings } from '../bots-global-settings'
 import type { WindowMaterialSettings } from '../app-lifecycle/windows/window-material'
 import type { EditorSaveSettings } from '../editor/saving/editor-save-settings'
 import type { NestedWorkerDepthSettings } from '../orchestration/workers/nested-worker-depth'
@@ -61,7 +60,6 @@ export type GlobalSettingsBase = AntigravityChatAuthSettings &
   WindowMaterialSettings &
   DesktopWindowSettings &
   EditorSaveSettings &
-  BotsGlobalSettings &
   BrowserPasswordsGlobalSettings &
   BrowserMemorySaverGlobalSettings &
   PerfNoticeGlobalSettings &

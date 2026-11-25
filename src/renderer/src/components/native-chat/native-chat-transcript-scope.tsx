@@ -21,7 +21,7 @@ export type NativeChatTranscriptScopeValue = {
   existence: NativeChatFileLinkExistence | null
 }
 
-/** Every context a transcript's rows read. Tab chats and bot group rooms both mount this one set. */
+/** Every context a transcript row reads. */
 export function NativeChatTranscriptScope({
   value,
   children

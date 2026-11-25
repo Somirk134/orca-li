@@ -29,7 +29,6 @@ import {
   managedOrcadHostOf,
   ORCAD_FENCED_AUTOMATION
 } from './orcad-fenced-automation'
-import { resolveBotAutomationRunTarget, type AutomationBotRunTarget } from '../bot-run-target'
 
 export type AutomationRepoRunTarget = {
   ok: true
@@ -40,7 +39,6 @@ export type AutomationRepoRunTarget = {
 
 export type AutomationRunTargetResult =
   | AutomationRepoRunTarget
-  | AutomationBotRunTarget
   | ({ ok: false } & AutomationRunFailure)
 
 // Keep diagnoses distinct and stable: skip coalescing keys on exact error text.
@@ -112,7 +110,7 @@ function findLegacyAutomationRunContextStamp(
   automation: Automation,
   options: AutomationRunTargetOptions
 ): WorkspaceRunContext | null {
-  if (automation.runContext || automation.bot) {
+  if (automation.runContext) {
     return null
   }
   const legacy = resolveLegacyAutomationRunTarget(store, automation)
@@ -170,9 +168,6 @@ export function resolveAutomationRunTarget(
   automation: Automation,
   options: AutomationRunTargetOptions = {}
 ): AutomationRunTargetResult {
-  if (automation.bot) {
-    return resolveBotAutomationRunTarget(store, automation.bot)
-  }
   const managedHost = managedOrcadHostOf(store, automation)
   if (managedHost) {
     return { ok: false, ...automationRunFailure('managedHostServer', { host: managedHost.label }) }

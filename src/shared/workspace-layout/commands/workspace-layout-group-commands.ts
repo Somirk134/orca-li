@@ -195,7 +195,7 @@ export function setGroupRatios(
 }
 
 type NewGroupOpen = CommandOf<
-  'createTerminalTab' | 'openEditorTab' | 'openBrowserTab' | 'openAgentSessionTab' | 'openRoomTab'
+  'createTerminalTab' | 'openEditorTab' | 'openBrowserTab' | 'openAgentSessionTab'
 >
 
 /** Open into the named group or create it beside the split target atomically. A group already held by main takes the open without splitting. */

@@ -16,7 +16,6 @@ import type { StructuredAgentSessionRuntimeDeps } from './structured-agent-sessi
 type AtRestDiscoveryDeps = Pick<
   StructuredAgentSessionRuntimeDeps,
   | 'prepareSessionLinkedSkills'
-  | 'readOnlySession'
   | 'nativeChatVisuals'
   | 'resolveLaunchArgs'
   | 'stateDirectory'
@@ -29,8 +28,8 @@ async function linkedSkills(deps: AtRestDiscoveryDeps, record: AgentSessionRecor
 }
 
 /** The visuals skill a launch would load: none for a read-only chat, or with visuals off. */
-async function visualsSkill(deps: AtRestDiscoveryDeps, record: AgentSessionRecord) {
-  return !deps.nativeChatVisuals || deps.readOnlySession?.(record.sessionId)
+async function visualsSkill(deps: AtRestDiscoveryDeps) {
+  return !deps.nativeChatVisuals
     ? null
     : enabledNativeChatVisualsSkill({ isEnabled: deps.nativeChatVisuals.isEnabled })
 }
@@ -40,7 +39,7 @@ export function claudeAtRestDiscovery(deps: AtRestDiscoveryDeps) {
   return async (record: AgentSessionRecord, launch: ClaudeCliLaunch): Promise<string[]> => {
     const [linked, visuals, configuredArgs] = await Promise.all([
       linkedSkills(deps, record),
-      visualsSkill(deps, record),
+      visualsSkill(deps),
       deps.resolveLaunchArgs('claude')
     ])
     const plugins = visuals && (await claudeTakesPluginDirs(deps.claudeCliFlags, launch))
@@ -59,10 +58,7 @@ export function claudeAtRestDiscovery(deps: AtRestDiscoveryDeps) {
  *  it shares the probe of chats without one; a link change retires its menu. */
 export function codexAtRestSkillRoots(deps: AtRestDiscoveryDeps) {
   return async (record: AgentSessionRecord): Promise<string[]> => {
-    const [linked, visuals] = await Promise.all([
-      linkedSkills(deps, record),
-      visualsSkill(deps, record)
-    ])
+    const [linked, visuals] = await Promise.all([linkedSkills(deps, record), visualsSkill(deps)])
     return codexSkillRoots({
       ...(visuals ? { visualsSkillsRoot: visuals.skillsRoot } : {}),
       ...(linked.root && linked.projects.length > 0

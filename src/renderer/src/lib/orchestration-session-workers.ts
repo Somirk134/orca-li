@@ -170,7 +170,7 @@ export function noteOrchestrationSessionWorkersChanged(
   }
 }
 
-/** Several chats' workers at once (a bot's sessions), each from its own shared feed. */
+/** Several chats' workers, each from its own shared feed. */
 export function useOrchestrationSessionsWorkers(
   target: RuntimeClientTarget,
   sessionIds: readonly string[],

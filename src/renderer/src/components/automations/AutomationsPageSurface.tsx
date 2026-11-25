@@ -1,5 +1,3 @@
-import { useBots } from '@/lib/bot-catalog'
-import { automationTargetLabel } from './authoring/automation-bot-target-label'
 import React, { useMemo, useRef } from 'react'
 import { Plus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -36,7 +34,6 @@ export function AutomationsPageSurface({
 }: {
   controller: AutomationsPageController
 }): React.JSX.Element {
-  const bots = useBots()
   const t = useTranslate()
   const intlLocale = useIntlLocale()
   const mainRef = useRef<HTMLElement>(null)
@@ -306,16 +303,14 @@ export function AutomationsPageSurface({
           relativeNow={relativeNow}
           externalActionKey={externalActionKey}
           selectedRepoDisplayName={
-            selected?.bot
-              ? automationTargetLabel(selected, presentation.selectedRepo, bots)
-              : ((selected &&
-                  automationProjectName(
-                    selected,
-                    presentation.selectedRepo,
-                    repoMap,
-                    !!selectedRecoveryHost?.servedBy
-                  )) ??
-                t('auto.components.automations.AutomationsPage.13118faadf', 'Unknown project'))
+            (selected &&
+              automationProjectName(
+                selected,
+                presentation.selectedRepo,
+                repoMap,
+                !!selectedRecoveryHost?.servedBy
+              )) ??
+            t('auto.components.automations.AutomationsPage.13118faadf', 'Unknown project')
           }
           selectedRepoDefaultBaseRef={presentation.selectedRepo?.worktreeBaseRef ?? null}
           selectedWorkspaceName={

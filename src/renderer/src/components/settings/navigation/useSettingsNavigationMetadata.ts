@@ -23,17 +23,11 @@ import {
   useStructuredAgentSessionHostQueuesMessages
 } from '@/runtime/native-chat/host-capabilities/structured-agent-session-host-capability'
 import type { ProjectGroupingModel } from '../../../../../shared/sidebar-list/sections/project-section-grouping'
-import { useBots, useBotsEnabled } from '@/lib/bot-catalog'
-import type { Bot } from '../../../../../shared/bot-types'
 import {
   buildCapabilitySettingsSections,
   buildSetupSettingsSections
 } from './settings-navigation-capability-sections'
 import { buildInterfaceSettingsSections } from './settings-navigation-interface-sections'
-import {
-  buildBotSettingsSections,
-  buildBotsPageSettingsSections
-} from './settings-navigation-bots-sections'
 import {
   buildProjectSettingsSections,
   buildRemoteSettingsSections
@@ -57,14 +51,12 @@ export function buildSettingsNavigationMetadata(
     isLocalWindowsHost = isWindows,
     isWindowsTerminalHost = isWindows,
     isWebClient,
-    botsEnabled = true,
     hostQueuesMessages = false,
     typedChatPermissions = false,
     managedBrowserCreationEnabled = !isWebClient,
     isDev = import.meta.env.DEV,
     isLinearConnected = false,
     repos,
-    bots = [],
     projectGroups,
     projectGrouping
   }: {
@@ -73,7 +65,6 @@ export function buildSettingsNavigationMetadata(
     isLocalWindowsHost?: boolean
     isWindowsTerminalHost?: boolean
     isWebClient: boolean
-    botsEnabled?: boolean
     hostQueuesMessages?: boolean
     typedChatPermissions?: boolean
     managedBrowserCreationEnabled?: boolean
@@ -81,7 +72,6 @@ export function buildSettingsNavigationMetadata(
     isLinearConnected?: boolean
     projectGroups?: readonly ProjectGroupSettingsEntry[]
     repos: readonly Repo[]
-    bots?: readonly Bot[]
     projectGrouping?: ProjectGroupingModel
   },
   t?: Translate
@@ -109,14 +99,12 @@ export function buildSettingsNavigationMetadata(
     isLocalWindowsHost,
     isWindowsTerminalHost,
     isWebClient,
-    botsEnabled,
     hostQueuesMessages,
     typedChatPermissions,
     managedBrowserCreationEnabled,
     isDev,
     isLinearConnected,
     repos,
-    bots,
     projectGroups,
     projectGrouping
   }
@@ -125,12 +113,9 @@ export function buildSettingsNavigationMetadata(
   return [
     ...buildCapabilitySettingsSections(options, t),
     ...buildSetupSettingsSections(options, t),
-    ...buildBotsPageSettingsSections(options),
     ...buildWorkflowSettingsSections(options, terminalPaneSearchEntries, t),
     ...buildInterfaceSettingsSections(options, t),
     ...buildRemoteSettingsSections(options, runtimeEnvironmentsSearchEntry, t),
-    // Directly above Projects, as bots sit above the projects in the sidebar.
-    ...buildBotSettingsSections(options),
     ...buildProjectSettingsSections(options, reposById, t)
   ]
 }
@@ -141,8 +126,6 @@ export function useSettingsNavigationMetadata(): SettingsNavSection[] {
   const languageRevision = useUiLanguageRevision()
   const projectGroups = useSupportedGroupHookSettings()
   const repos = useAppStore((state) => state.repos)
-  const botsEnabled = useBotsEnabled()
-  const bots = useBots(botsEnabled)
   const projectHostSetupProjection = useProjectHostSetupProjection()
   const settings = useAppStore((state) => state.settings)
   const managedBrowserCreationEnabled = useAppStoreWithHostStatuses((state, statuses) => {
@@ -192,14 +175,12 @@ export function useSettingsNavigationMetadata(): SettingsNavSection[] {
           isLocalWindowsHost,
           isWindowsTerminalHost,
           isWebClient,
-          botsEnabled,
           hostQueuesMessages,
           typedChatPermissions,
           managedBrowserCreationEnabled,
           isDev: import.meta.env.DEV,
           isLinearConnected,
           repos,
-          bots,
           projectGroups,
           projectGrouping: {
             projects: projectHostSetupProjection.projects,
@@ -215,13 +196,11 @@ export function useSettingsNavigationMetadata(): SettingsNavSection[] {
       isLocalWindowsHost,
       isWindowsTerminalHost,
       isWebClient,
-      botsEnabled,
       hostQueuesMessages,
       typedChatPermissions,
       managedBrowserCreationEnabled,
       isLinearConnected,
       repos,
-      bots,
       projectGroups,
       projectHostSetupProjection,
       languageRevision,

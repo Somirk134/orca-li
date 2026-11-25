@@ -197,18 +197,6 @@ const OpenAgentSessionTabCommand = z.object({
   split: NewGroupSplit
 })
 
-/** A bot group's room tab; its entity is the group id. */
-const OpenRoomTabCommand = z.object({
-  type: z.literal('openRoomTab'),
-  ...OnTab,
-  botGroupId: z.string().min(1),
-  groupId: z.string().min(1).optional(),
-  afterTabId: z.string().min(1).optional(),
-  index: z.number().int().nonnegative().optional(),
-  createdAt: z.number().int().nonnegative().optional(),
-  split: NewGroupSplit
-})
-
 const OnBrowserPage = {
   workspace: OnPane.workspace,
   browserTabId: z.string().min(1),
@@ -318,7 +306,6 @@ export const LayoutApplyParams = z.object({
     OpenEditorTabCommand,
     OpenAgentSessionTabCommand,
     PromotePreviewTabCommand,
-    OpenRoomTabCommand,
     MoveTabToWorkspaceCommand,
     RenameEditorFilesCommand,
     SleepCommand,

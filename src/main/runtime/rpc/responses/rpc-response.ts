@@ -1,7 +1,5 @@
-import { BotFailureError } from '../../../../shared/bots/bot-failure-copy'
 import { BranchSwitchCollisionError } from '../../../git/worktrees/checkout/branch-switch-target'
-import { BotItemError } from '../../../bots/bot-item-error'
-import { BotSessionRefusedError } from '../../../bots/bot-session-refused-error'
+
 import { AgentConversationRefusal } from '../../agent-conversations/agent-conversation-refusal'
 import { McpServersError } from '../../../mcp-servers/mcp-servers-error'
 import { SparsePresetValidationError } from '../../../../shared/worktree/creation/sparse-preset-failure'
@@ -15,8 +13,7 @@ import {
 } from '../../../../shared/agent-session/failures/agent-session-wire-refusals'
 import type { RpcEnvelopeMeta, RpcFailure, RpcSuccess } from '../core'
 import { RUNTIME_PASSTHROUGH_CODES } from '../runtime-passthrough-codes'
-import { CONNECTOR_ACT_ERROR_CODES } from '../../../../shared/connector-action-contract'
-import { BOTS_DISABLED_CODE } from '../../../../shared/bots-switch'
+
 import { ORCHESTRATION_SESSION_CALLER_ERROR_CODES } from '../../../../shared/orchestration/orchestration-session-caller-codes'
 import { ORCHESTRATION_FEDERATION_ERROR_CODES } from '../../../../shared/orchestration/orchestration-federation-error-codes'
 import { computerUseErrorRecoveryData } from '../../../../shared/computer/computer-use-error-recovery'
@@ -77,7 +74,6 @@ export function errorResponse(
 const COMPUTER_PASSTHROUGH_CODES: ReadonlySet<string> = new Set(Object.values(COMPUTER_ERROR_CODES))
 const LINEAR_PASSTHROUGH_CODES: ReadonlySet<string> = new Set(LINEAR_ERROR_CODES)
 const STRUCTURED_RUNTIME_PASSTHROUGH_CODES: ReadonlySet<string> = new Set([
-  ...CONNECTOR_ACT_ERROR_CODES,
   'runtime_manually_disconnected',
   WORKTREE_CREATE_COLLISION_CODE,
   WORKTREE_CREATE_EXACT_NAME_TAKEN_CODE,
@@ -104,8 +100,6 @@ const STRUCTURED_RUNTIME_PASSTHROUGH_CODES: ReadonlySet<string> = new Set([
   'recipient_ambiguous',
   'recipient_run_mismatch',
   'dispatch_inactive',
-  // Names the send that reaches the sender instead.
-  'bot_reply_not_yours',
   // Its start failed before an agent ran, so there is no output to read.
   'worker_never_started',
   'worker_identity_changed',
@@ -136,6 +130,7 @@ const STRUCTURED_RUNTIME_PASSTHROUGH_CODES: ReadonlySet<string> = new Set([
   'server_pairing_changed',
   'dispatch_preamble_undelivered',
   'question_not_found',
+  'already_answered',
   'answer_conflict',
   // A worker's permission prompt: only a person allows; Orca answers chat prompts only, while open.
   'approval_requires_person',
@@ -147,7 +142,7 @@ const STRUCTURED_RUNTIME_PASSTHROUGH_CODES: ReadonlySet<string> = new Set([
   'incompatible_runtime',
   // Preserve archive-hook failure so callers can retry, waive or skip it (#19334).
   ARCHIVE_HOOK_FAILED_REMOVAL_CODE,
-  // Paired-only method refusal must match the mobile transport allowlist's forbidden code.
+  // Paired-only methods preserve their authorization refusal code.
   'forbidden',
   NESTED_WORKER_DEPTH_EXCEEDED_CODE,
   PROJECT_RUNTIME_REPAIR_REQUIRED_CODE,
@@ -156,7 +151,6 @@ const STRUCTURED_RUNTIME_PASSTHROUGH_CODES: ReadonlySet<string> = new Set([
   // The reset time and limit ride in data; the message already names them for people.
   ARTIFACT_RATE_LIMITED_CODE,
   AGENT_SKILL_SHARING_DISABLED_CODE,
-  BOTS_DISABLED_CODE,
   SHARING_UNAVAILABLE_ON_HOST_CODE,
   AGENT_SKILL_NOT_SHAREABLE_CODE,
   AGENT_SKILL_SELECTOR_AMBIGUOUS_CODE,
@@ -175,9 +169,7 @@ export function mapRuntimeError(id: string, meta: RpcEnvelopeMeta, error: unknow
   if (isAgentSessionRefusalError(error)) {
     return agentSessionRefusalErrorResponse(id, meta, error)
   }
-  if (error instanceof BotItemError) {
-    return errorResponse(id, meta, error.code, message, error.data)
-  }
+
   if (error instanceof AgentConversationRefusal || error instanceof McpServersError) {
     return errorResponse(id, meta, error.code, message)
   }
@@ -185,9 +177,7 @@ export function mapRuntimeError(id: string, meta: RpcEnvelopeMeta, error: unknow
     error instanceof BranchSwitchCollisionError ||
     error instanceof TerminalSplitOutcomeError ||
     error instanceof SparsePresetValidationError ||
-    error instanceof WslHostWindowsDriveRefusalError ||
-    error instanceof BotSessionRefusedError ||
-    error instanceof BotFailureError
+    error instanceof WslHostWindowsDriveRefusalError
   ) {
     // Keep the existing RPC code while preserving structured details.
     return errorResponse(id, meta, 'runtime_error', message, error.data)

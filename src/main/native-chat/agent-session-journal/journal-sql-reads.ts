@@ -19,7 +19,7 @@ import type {
   JournalAcpHistoryRead,
   JournalAcpHistoryRow
 } from './journal-domain-acp-history'
-import type { BotMemorySources } from '../../../shared/bots/bot-memory-source'
+
 import type { AgentSessionForkedFrom } from '../../../shared/agent-session/lifecycle/agent-session-record'
 import type {
   AgentJournalSnapshot,
@@ -54,10 +54,6 @@ export type JournalSqlReads = AgentSessionJournalReads & {
   rewindCut(target: JournalRewindSelection): Promise<JournalRewindCut | null>
   namingPrompt(hostStartedAt?: number): Promise<string>
   automationRun(messageId: string, inputIds: readonly string[]): Promise<AgentJournalSnapshot>
-  /** Where a bot chat's person messages after `after` came from (all when null), never the rows. */
-  botMemorySources(after: number | null): Promise<BotMemorySources>
-  /** Automation-result notes since the last clear, with the sends that read them. */
-  automationResultNotes(): Promise<AgentJournalSnapshot>
   /** The rows and sends that place these anchors' turns, never the whole conversation. */
   operationWindow(anchors: JournalOperationWindowAnchors): Promise<JournalOperationWindow>
   /** Whom a turn acts for, by index over the turn's own rows (never the chat's send history). */
@@ -162,8 +158,6 @@ export function journalSqlReads(
       (await read({ kind: 'naming-prompt', hostStartedAt })).prompt,
     automationRun: async (messageId, inputIds) =>
       (await read({ kind: 'automation-run', messageId, inputIds })).snapshot,
-    botMemorySources: async (after) => (await read({ kind: 'bot-memory-sources', after })).sources,
-    automationResultNotes: async () => (await read({ kind: 'automation-result-notes' })).snapshot,
     operationWindow: async (anchors) => (await read({ kind: 'operation-window', anchors })).window,
     turnAttribution: async (turnId, through) =>
       (await read({ kind: 'turn-attribution', turnId, through })).attribution,

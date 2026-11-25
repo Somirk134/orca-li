@@ -35,86 +35,94 @@ function baseSession(overrides: Record<string, unknown> = {}): Record<string, un
 }
 
 describe('parseWorkspaceSessionSalvaging', () => {
-  it('retires simulator tabs without losing ordinary tabs, split groups or editor drafts', () => {
-    const tabs = ['terminal', 'simulator', 'browser', 'editor'].map((contentType, index) => ({
-      id: contentType,
-      entityId: contentType,
-      contentType,
-      groupId: index < 2 ? 'left' : 'right',
-      worktreeId: WT,
-      label: contentType,
-      customLabel: null,
-      color: null,
-      sortOrder: index,
-      createdAt: 1000
-    }))
-    const result = parseWorkspaceSessionSalvaging(
-      baseSession({
-        tabsByWorktree: { [WT]: [terminalTab('terminal')] },
-        unifiedTabs: { [WT]: tabs },
-        tabGroups: {
-          [WT]: [
-            {
-              id: 'left',
-              worktreeId: WT,
-              activeTabId: 'simulator',
-              tabOrder: ['terminal', 'simulator']
-            },
-            { id: 'right', worktreeId: WT, activeTabId: 'editor', tabOrder: ['browser', 'editor'] }
-          ]
-        },
-        tabGroupLayouts: {
-          [WT]: {
-            type: 'split',
-            direction: 'horizontal',
-            ratio: 0.4,
-            first: { type: 'leaf', groupId: 'left' },
-            second: { type: 'leaf', groupId: 'right' }
-          }
-        },
-        activeTabTypeByWorktree: { [WT]: 'simulator' },
-        openFilesByWorktree: {
-          [WT]: [
-            {
-              filePath: 'editor',
-              relativePath: 'editor',
-              worktreeId: WT,
-              language: 'typescript',
-              dirtyDraftContent: 'unsaved work'
+  it.each(['simulator', 'room'])(
+    'retires %s tabs without losing ordinary tabs, split groups or editor drafts',
+    (retiredKind) => {
+      const tabs = ['terminal', retiredKind, 'browser', 'editor'].map((contentType, index) => ({
+        id: contentType,
+        entityId: contentType,
+        contentType,
+        groupId: index < 2 ? 'left' : 'right',
+        worktreeId: WT,
+        label: contentType,
+        customLabel: null,
+        color: null,
+        sortOrder: index,
+        createdAt: 1000
+      }))
+      const result = parseWorkspaceSessionSalvaging(
+        baseSession({
+          tabsByWorktree: { [WT]: [terminalTab('terminal')] },
+          unifiedTabs: { [WT]: tabs },
+          tabGroups: {
+            [WT]: [
+              {
+                id: 'left',
+                worktreeId: WT,
+                activeTabId: retiredKind,
+                tabOrder: ['terminal', retiredKind]
+              },
+              {
+                id: 'right',
+                worktreeId: WT,
+                activeTabId: 'editor',
+                tabOrder: ['browser', 'editor']
+              }
+            ]
+          },
+          tabGroupLayouts: {
+            [WT]: {
+              type: 'split',
+              direction: 'horizontal',
+              ratio: 0.4,
+              first: { type: 'leaf', groupId: 'left' },
+              second: { type: 'leaf', groupId: 'right' }
             }
-          ]
-        }
+          },
+          activeTabTypeByWorktree: { [WT]: retiredKind },
+          openFilesByWorktree: {
+            [WT]: [
+              {
+                filePath: 'editor',
+                relativePath: 'editor',
+                worktreeId: WT,
+                language: 'typescript',
+                dirtyDraftContent: 'unsaved work'
+              }
+            ]
+          }
+        })
+      )
+      expect(result.ok).toBe(true)
+      if (!result.ok) {
+        return
+      }
+      expect(result.droppedPaths).toEqual([`activeTabTypeByWorktree.${WT}`, `unifiedTabs.${WT}.1`])
+      const saved = saveWorkspaceLayout(
+        loadWorkspaceLayout(LOCAL_EXECUTION_HOST_ID, result.value, {
+          mintId: (seed) => seed,
+          mintLeafId: () => '00000000-0000-4000-8000-000000000001'
+        })
+      )
+      expect(saved.unifiedTabs?.[WT]?.map((tab) => tab.contentType)).toEqual([
+        'terminal',
+        'browser',
+        'editor'
+      ])
+      expect(saved.tabGroups?.[WT]).toEqual([
+        { id: 'left', worktreeId: WT, activeTabId: null, tabOrder: ['terminal'] },
+        { id: 'right', worktreeId: WT, activeTabId: 'editor', tabOrder: ['browser', 'editor'] }
+      ])
+      expect(saved.tabGroupLayouts?.[WT]).toEqual({
+        type: 'split',
+        direction: 'horizontal',
+        ratio: 0.4,
+        first: { type: 'leaf', groupId: 'left' },
+        second: { type: 'leaf', groupId: 'right' }
       })
-    )
-    expect(result.ok).toBe(true)
-    if (!result.ok) {
-      return
+      expect(saved.openFilesByWorktree?.[WT]?.[0]?.dirtyDraftContent).toBe('unsaved work')
     }
-    expect(result.droppedPaths).toEqual([`activeTabTypeByWorktree.${WT}`, `unifiedTabs.${WT}.1`])
-    const saved = saveWorkspaceLayout(
-      loadWorkspaceLayout(LOCAL_EXECUTION_HOST_ID, result.value, {
-        mintId: (seed) => seed,
-        mintLeafId: () => '00000000-0000-4000-8000-000000000001'
-      })
-    )
-    expect(saved.unifiedTabs?.[WT]?.map((tab) => tab.contentType)).toEqual([
-      'terminal',
-      'browser',
-      'editor'
-    ])
-    expect(saved.tabGroups?.[WT]).toEqual([
-      { id: 'left', worktreeId: WT, activeTabId: null, tabOrder: ['terminal'] },
-      { id: 'right', worktreeId: WT, activeTabId: 'editor', tabOrder: ['browser', 'editor'] }
-    ])
-    expect(saved.tabGroupLayouts?.[WT]).toEqual({
-      type: 'split',
-      direction: 'horizontal',
-      ratio: 0.4,
-      first: { type: 'leaf', groupId: 'left' },
-      second: { type: 'leaf', groupId: 'right' }
-    })
-    expect(saved.openFilesByWorktree?.[WT]?.[0]?.dirtyDraftContent).toBe('unsaved work')
-  })
+  )
 
   it('restores outer diagnostics after a nested collection', () => {
     const schema = salvagingArray(z.string())

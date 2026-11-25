@@ -16,7 +16,6 @@ import { CREATE_WORKSPACE_QUICK_ACTION_ID } from '@/components/cmd-j/quick-actio
 import type { CREATE_WORKTREE_ITEM_ID } from '@/lib/workspace/search/worktrees/worktree-palette-create-action'
 
 import type { CmdJTaskSearchResult } from '../cmd-j/task-search-results'
-import type { PaletteExtraResult } from '../cmd-j/palette-extra-results'
 
 export type TaskPaletteItem = { id: string; type: 'task'; result: CmdJTaskSearchResult }
 
@@ -57,21 +56,7 @@ export type ProjectTargetPaletteItem = {
   result: CmdJProjectSearchResult & Pick<CmdJRankedProjectSearchResult, 'qualityClass'>
 }
 
-export type ExtraPaletteItem = {
-  id: string
-  type: 'extra'
-  sourceId: string
-  result: PaletteExtraResult
-}
-
 export type SectionHeader = { id: string; type: 'section-header'; label: string }
-/** Rows that change what the palette searches rather than opening something. */
-export type BotScopeActionItem = {
-  id: string
-  type: 'bot-scope-action'
-  action: 'show-everything' | 'browse-templates'
-  label: string
-}
 export type HintRow = {
   id: string
   type: 'hint'
@@ -91,8 +76,6 @@ export type PaletteItem =
   | QuickActionPaletteItem
   | BrowserPaletteItem
   | WorkspaceTabPaletteItem
-  | ExtraPaletteItem
-  | BotScopeActionItem
 
 export type PaletteListEntry = PaletteItem | CreateWorktreePaletteItem | SectionHeader | HintRow
 export type OpenTabPaletteItem = BrowserPaletteItem | WorkspaceTabPaletteItem

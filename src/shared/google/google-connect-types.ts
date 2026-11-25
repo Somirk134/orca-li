@@ -2,18 +2,8 @@ import type { HostAccountSignInPhase } from '../agent-accounts/host-account-sign
 import type { GoogleClientView } from './google-client-config'
 import type { GoogleService, GoogleServiceChoice } from './google-scopes'
 
-// Host serves google.*: import a Desktop client, connect and disconnect accounts, and the bot toggle.
+// Host serves google.* for desktop client setup and account management.
 export const GOOGLE_CONNECT_RUNTIME_CAPABILITY = 'google.connect.v1' as const
-/** The host checks Gmail and Calendar automation rules itself. */
-export const GOOGLE_TRIGGERS_RUNTIME_CAPABILITY = 'google.triggers.v1' as const
-/** The host starts a Google setup that makes a new app beside the one it has. */
-export const GOOGLE_SETUP_NEW_APP_RUNTIME_CAPABILITY = 'google.setupNewApp.v1' as const
-/** Host serves google.bot.connected: a Connect card's sign-in reaches the bot as a hidden card answer. */
-export const GOOGLE_CONNECTED_ANSWER_RUNTIME_CAPABILITY = 'google.connectedAnswer.v1' as const
-/** Host keeps a bot's chosen Google accounts; an older host drops the list and grants every account. */
-export const GOOGLE_BOT_ACCOUNTS_RUNTIME_CAPABILITY = 'google.botAccounts.v1' as const
-/** A paired window that draws Google setup's Connect card, so a server posts it instead of a line. */
-export const GOOGLE_SETUP_CARDS_CLIENT_CAPABILITY = 'google.setupCards.v1' as const
 
 /** Google never sent the person back in time; often its own Access blocked page stopped them. */
 export const GOOGLE_SIGN_IN_EXPIRED = 'The Google sign-in expired. Start again in Orca.'
@@ -64,12 +54,10 @@ export type GoogleStatusView = {
   clientKey?: GoogleClientKeyState
   accounts: GoogleAccountView[]
   /**
-   * The account calls and triggers without `--account` use; null with no account. Absent from a host
+   * The account calls without `--account` use; null with no account. Absent from a host
    * too old to keep one, where a second account would break those calls.
    */
   defaultAccount?: string | null
-  /** The bots on this host whose Google toggle is on; `accounts` absent is every account. */
-  bots: { id: string; name: string; accounts?: string[] }[]
 }
 
 /** The link the person opens; `redirectUri` is where Google sends the browser back to. */

@@ -10,8 +10,7 @@ import type { SqlAgentSessionJournal } from '../../agent-session-journal/journal
 import type {
   StructuredChatNamingFailure,
   StructuredAgentSessionEndedChild,
-  StructuredAgentSessionProviderChild,
-  QuietTurnEnd
+  StructuredAgentSessionProviderChild
 } from '../host/structured-agent-session-host-types'
 import type { StructuredAgentSessionLogger } from '../host/structured-agent-session-logger'
 import type { StructuredAgentSessionChildWorkProducer } from './structured-agent-session-subagent-rows'
@@ -43,10 +42,6 @@ export type StructuredAgentSessionStatusFeedDeps = {
   rowRetired?: (sessionId: string) => boolean
   /** Absent means no replaced runtime. */
   replacedRuntime?: (sessionId: string) => { fence: number } | undefined
-  /** See `StructuredAgentSessionHostDeps.quietTurnEnd`. */
-  quietTurnEnd?: QuietTurnEnd
-  /** See `StructuredAgentSessionHostDeps.isBotHome`. */
-  isBotHome?: (workspaceId: string) => boolean
   readUsageLimitContinue?: (
     id: string,
     cut: HostUsageLimitCut | null

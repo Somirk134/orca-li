@@ -2,7 +2,7 @@ import '../../../../../shared/remote-runtime/protocol/protocol-version'
 import { AUTOMATION_OWNER_FENCING_RUNTIME_CAPABILITY } from '../../../../../shared/automations/automation-runtime-capabilities'
 import type { AutomationOwnerPrecondition } from '../../../../../shared/automations/ownership/automation-owner-precondition'
 import { remoteRpcContentBudget } from '../../../../../shared/remote-runtime/rpc/remote-rpc-content-budget'
-import { defineMethod, type RpcContext, InvalidArgumentError } from '../../core'
+import { defineMethod, type RpcContext } from '../../core'
 import { previewAutomationRunsPage } from './automation-runs-preview-page'
 import {
   AutomationCreate,
@@ -12,12 +12,6 @@ import {
   AutomationUpdate
 } from '../../../../../shared/rpc-contract/automations/automation-params'
 import { recordAutomationSavedCard } from '../../../automation-saved-card'
-import { deleteAutomationRecordingCancelledWait } from '../../../../bots/bot-wait-cancel'
-import { LOOK_AROUND_REFUSAL } from '../../../../bots/bot-look-around-policy'
-import { automationForClient, readsGoogleRules } from '../../google-rules-for-client'
-import { targetInCallerChat } from './runs-in-caller-chat'
-import type { Automation } from '../../../../../shared/automations/automation-definition'
-import { onceClaimed } from '../../../../../shared/automation-once'
 
 function mutationOwner(
   id: string,
@@ -43,32 +37,6 @@ function chatOfCaller(
   return context.pairedDeviceId === undefined ? callerSessionId : undefined
 }
 
-/** Waits whose one run has started: each is deleted once that run finishes, not waiting meanwhile. */
-function firedWaits(
-  runtime: Pick<RpcContext['runtime'], 'listAutomationRunsByAutomation'>,
-  automations: readonly Automation[]
-): string[] {
-  const waits = automations.filter((automation) => automation.once).map(({ id }) => id)
-  if (waits.length === 0) {
-    return []
-  }
-  try {
-    const runs = runtime.listAutomationRunsByAutomation(waits)
-    return waits.filter((id) => onceClaimed(runs.get(id) ?? []))
-  } catch {
-    // Unreadable run history must not fail the list; its waits read as before.
-    return []
-  }
-}
-
-/** A look-around run only reads, so it can't make or change automations. */
-function refuseFromLookAround(callerSessionId: string | undefined, context: RpcContext): void {
-  const caller = chatOfCaller(callerSessionId, context)
-  if (caller && context.runtime.lookAround?.botOfLook(caller)) {
-    throw new InvalidArgumentError(LOOK_AROUND_REFUSAL)
-  }
-}
-
 export const AUTOMATION_METHODS = [
   defineMethod({
     name: 'automation.list',
@@ -77,16 +45,7 @@ export const AUTOMATION_METHODS = [
     // The projection retains `automations`, so old clients ignore the added owner metadata.
     handler: (params, context) => {
       const listed = context.runtime.listAutomationsForScope(params)
-      const fired = firedWaits(context.runtime, listed.automations)
-      return {
-        ...listed,
-        ...(readsGoogleRules(context)
-          ? {}
-          : {
-              automations: listed.automations.map((entry) => automationForClient(entry, context))
-            }),
-        ...(fired.length > 0 ? { firedWaits: fired } : {})
-      }
+      return listed
     }
   }),
   defineMethod({
@@ -96,10 +55,7 @@ export const AUTOMATION_METHODS = [
     // Return optional owner metadata for CLI mutations; older hosts omit it and older clients ignore it.
     handler: (params, context) => {
       const { runtime } = context
-      const automation = automationForClient(
-        runtime.showAutomation(params.id, params.expectedOwner),
-        context
-      )
+      const automation = runtime.showAutomation(params.id, params.expectedOwner)
       const owner = runtime.automationOwnerPrecondition(params.id)
       return owner ? { automation, owner } : { automation }
     }
@@ -108,16 +64,11 @@ export const AUTOMATION_METHODS = [
     name: 'automation.create',
     permission: 'workspace',
     params: AutomationCreate,
-    handler: async ({ callerSessionId, runsInDefault, waitInCallerChat, ...params }, context) => {
-      refuseFromLookAround(callerSessionId, context)
+    handler: async ({ callerSessionId, ...params }, context) => {
       const caller = chatOfCaller(callerSessionId, context)
-      const bot =
-        params.bot && (runsInDefault || (waitInCallerChat && params.once))
-          ? await targetInCallerChat(context.runtime, caller, params.bot, Boolean(params.once))
-          : params.bot
-      const automation = await context.runtime.createAutomation({ ...params, bot })
+      const automation = await context.runtime.createAutomation(params)
       recordAutomationSavedCard(caller, 'created', automation)
-      return { automation: automationForClient(automation, context) }
+      return { automation: automation }
     }
   }),
   defineMethod({
@@ -125,7 +76,6 @@ export const AUTOMATION_METHODS = [
     permission: 'workspace',
     params: AutomationUpdate,
     handler: async (params, context) => {
-      refuseFromLookAround(params.callerSessionId, context)
       const automation = await context.runtime.updateAutomation(params.id, params.updates, {
         expectedOwner: mutationOwner(params.id, params.expectedOwner, context),
         destination: params.destination,
@@ -133,7 +83,7 @@ export const AUTOMATION_METHODS = [
       })
       const caller = chatOfCaller(params.callerSessionId, context)
       recordAutomationSavedCard(caller, 'updated', automation)
-      return { automation: automationForClient(automation, context) }
+      return { automation: automation }
     }
   }),
   defineMethod({
@@ -141,8 +91,7 @@ export const AUTOMATION_METHODS = [
     permission: 'workspace',
     params: AutomationId,
     handler: (params, context) =>
-      deleteAutomationRecordingCancelledWait(
-        context.runtime,
+      context.runtime.deleteAutomation(
         params.id,
         mutationOwner(params.id, params.expectedOwner, context)
       )

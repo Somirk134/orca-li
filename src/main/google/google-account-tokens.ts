@@ -29,7 +29,7 @@ export class GoogleAccountUnavailableError extends Error {
   }
 }
 
-/** Keeps the account listed (and every bot toggle) but drops tokens Google no longer honours. */
+/** Keeps the account listed but drops tokens Google no longer honours. */
 export function markGoogleAccountReconnect(
   record: GoogleAccountRecord,
   reason: string

@@ -94,9 +94,7 @@ export const LinearIssueUpdateTask = LinearWriteTarget.extend({
 export const LinearIssueAddComment = LinearWriteTarget.extend({
   body: requiredString('Missing comment body'),
   replyTo: OptionalString,
-  writeId: OptionalString,
-  // A bot's chat: its waking issue is refused and a teammate's request is tagged.
-  callerSessionId: OptionalString
+  writeId: OptionalString
 })
 
 const LinearCommentWorkspace = OptionalString.refine((value) => value !== 'all', {

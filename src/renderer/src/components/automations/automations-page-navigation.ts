@@ -1,3 +1,4 @@
+import { useAppStore } from '@/store'
 import {
   toRuntimeExecutionHostId,
   type ExecutionHostId
@@ -144,3 +145,13 @@ export function createAutomationsPageNavigation({
 }
 
 export type AutomationsPageNavigation = ReturnType<typeof createAutomationsPageNavigation>
+
+export function openAutomation(
+  hostId: ExecutionHostId,
+  automationId: string,
+  runId: string | null
+): void {
+  const state = useAppStore.getState()
+  state.setPendingAutomationRunNavigation({ automationId, runId, hostId })
+  state.openAutomationsPage()
+}

@@ -34,19 +34,15 @@ export type ActivityBarItem = {
   folderOnly?: boolean
   /** When true, shown only for workspaces on an SSH host or a paired server. */
   remoteHostOnly?: boolean
-  /** When true, shown on a bot's page, and for a chat whose workers it lists. */
-  botOnly?: boolean
-  /** When true, shown only on a bot's page. */
-  botPageOnly?: boolean
-  /** When true, also shown on a bot's page, which hides every other panel. */
-  onBotPage?: boolean
+  /** The focused chat has workers to show. */
+  chatWorkersOnly?: boolean
   /** Health indicator for the activity tab. */
   statusIndicator?: CheckStatus
-  /** Something new inside, such as a bot's new Up next suggestions; shown while the tab isn't open. */
+  /** Something new inside, shown while the tab isn't open. */
   count?: number
   /** What the count means, for its label; "{{count}} new" when absent. */
   countLabel?: string
-  /** In the top bar, a pill with its icon, title and count (shown even while open), as on a bot's page. */
+  /** In the top bar, a pill with its icon, title and count. */
   labeledTab?: boolean
 }
 
@@ -82,13 +78,11 @@ export function TopActivityOverflowMenu({
   arrangementItems,
   activityBarPosition,
   onChangeActivityBarPosition,
-  isBotPage,
   stripItemIds
 }: {
   arrangementItems: ActivityBarItem[]
   activityBarPosition: ActivityBarPosition
   onChangeActivityBarPosition: (position: ActivityBarPosition) => void
-  isBotPage?: boolean
   stripItemIds?: ReadonlySet<string>
   items: ActivityBarItem[]
   activeTab: ActiveRightSidebarTab
@@ -204,7 +198,6 @@ export function TopActivityOverflowMenu({
                 onChangePosition={onChangeActivityBarPosition}
                 itemId={item.id}
                 items={arrangementItems}
-                isBotPage={isBotPage}
                 stripItemIds={stripItemIds}
               />
             </ContextMenu>

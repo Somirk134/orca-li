@@ -1,32 +1,18 @@
-// `orca google …`: the Google client and accounts kept by the Orca on this computer, and which bots
-// may use them. The host runs the sign-in; this command shows its link and relays a pasted address.
+// Google accounts kept by Orca on this computer; sign-in runs on the host.
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { createInterface } from 'node:readline'
 import type { GoogleClientView } from '../../shared/google/google-client-config'
-import { googleEmailKey } from '../../shared/google/google-bot-accounts'
 import { clientLine, formatGoogleAccount, formatGoogleStatus } from './google-status-format'
-import {
-  GOOGLE_BOT_ACCOUNTS_RUNTIME_CAPABILITY,
-  type GoogleSignInStatus,
-  type GoogleStatusView
-} from '../../shared/google/google-connect-types'
+import type { GoogleSignInStatus, GoogleStatusView } from '../../shared/google/google-connect-types'
 import { GOOGLE_SERVICE_CHOICES, type GoogleServiceChoice } from '../../shared/google/google-scopes'
-import {
-  readInjectedAgentSessionId,
-  readInjectedBotToken
-} from '../../shared/agent-session/lifecycle/launch/agent-session-caller-env'
+import { readInjectedAgentSessionId } from '../../shared/agent-session/lifecycle/launch/agent-session-caller-env'
 import type { CommandHandler, HandlerContext } from '../dispatch/dispatch'
-import {
-  getOptionalStringFlag,
-  getOptionalStringFlagAllowingEmpty,
-  getRequiredStringFlag
-} from '../arguments/flags'
+import { getOptionalStringFlag, getRequiredStringFlag } from '../arguments/flags'
 import { printResult } from '../output/command-result-output'
 import { rejectRemoteSelectionFlags } from '../dispatch/remote-selection-flag-rejection'
 import { RuntimeClientError } from '../runtime/connection/types'
 import { type AuthInterruptSource, processInterrupts } from '../accounts/auth-interrupts'
-import { findBot } from '../bots/bot'
 import { driveHostSignIn } from '../accounts/host-sign-in-driver'
 
 export function prepare(ctx: HandlerContext, command: string): void {
@@ -36,24 +22,10 @@ export function prepare(ctx: HandlerContext, command: string): void {
   )
 }
 
-/** An older host drops --accounts and grants every account, so the list never goes to one. */
-async function assertGoogleBotAccounts(ctx: HandlerContext): Promise<void> {
-  const status = await ctx.client.call<{ machineName?: string; capabilities?: string[] }>(
-    'status.get'
-  )
-  if (!status.result.capabilities?.includes(GOOGLE_BOT_ACCOUNTS_RUNTIME_CAPABILITY)) {
-    throw new RuntimeClientError(
-      'incompatible_runtime',
-      `Update Orca on ${status.result.machineName?.trim() || 'this computer'} to choose accounts.`
-    )
-  }
-}
-
-/** A bot run's token, which the host refuses owner-only changes from, and the chat it runs from. */
+/** The chat making the request, when invoked from an agent session. */
 export const caller = () => {
-  const botToken = readInjectedBotToken()
   const callerSessionId = readInjectedAgentSessionId()
-  return { ...(botToken ? { botToken } : {}), ...(callerSessionId ? { callerSessionId } : {}) }
+  return callerSessionId ? { callerSessionId } : {}
 }
 
 /** `--services gmail,calendar,files`, each once; undefined when not given. */
@@ -73,22 +45,6 @@ export function readServices(value: string | undefined): GoogleServiceChoice[] |
     )
   }
   return GOOGLE_SERVICE_CHOICES.filter((choice) => names.includes(choice))
-}
-
-/** `--accounts a@x.com,b@y.com`, each once and lowercased; undefined when not given. */
-export function readAccounts(value: string | undefined): string[] | undefined {
-  if (value === undefined) {
-    return undefined
-  }
-  const emails = [...new Set(value.split(',').map(googleEmailKey))]
-  const invalid = emails.filter((email) => !/^[^\s@]+@[^\s@]+$/.test(email))
-  if (invalid.length > 0) {
-    throw new RuntimeClientError(
-      'invalid_argument',
-      `--accounts takes Google account emails, comma-separated, not ${invalid.join(', ') || 'an empty one'}. \`orca google status\` lists the accounts here.`
-    )
-  }
-  return emails
 }
 
 /** Relays each pasted line until one is taken; a refused paste prints why and keeps listening. */
@@ -243,48 +199,6 @@ export const GOOGLE_HANDLERS: Record<string, CommandHandler> = {
             : `Removed ${removed} from this computer, but Google didn't confirm the revoke. Remove Orca at https://myaccount.google.com/permissions.`,
         ...(defaultAccount ? [`Default account: ${defaultAccount}.`] : [])
       ].join(' ')
-    )
-  },
-  'google bot': async (ctx) => {
-    prepare(ctx, 'orca google bot')
-    // An empty --accounts is refused, never read as absent (which --on would make every account).
-    const accounts = readAccounts(getOptionalStringFlagAllowingEmpty(ctx.flags, 'accounts'))
-    const picked = [
-      ctx.flags.get('on') === true,
-      ctx.flags.get('off') === true,
-      accounts !== undefined
-    ]
-    if (picked.filter(Boolean).length !== 1) {
-      throw new RuntimeClientError('invalid_argument', 'Pass one of --on, --off or --accounts.')
-    }
-    const on = ctx.flags.get('off') !== true
-    const bot = await findBot(ctx.client, getRequiredStringFlag(ctx.flags, 'bot'))
-    if (accounts) {
-      await assertGoogleBotAccounts(ctx)
-    }
-    // --on is every account; without allAccounts the host keeps a list the bot already has.
-    const result = await ctx.client.call<{
-      bot: { name: string; google: boolean; accounts?: string[] }
-      warning?: string
-    }>('google.bot.set', {
-      ...caller(),
-      botId: bot.id,
-      on,
-      ...(accounts ? { accounts } : on ? { allAccounts: true } : {})
-    })
-    if (accounts && result.result.bot.google && !result.result.bot.accounts) {
-      throw new RuntimeClientError(
-        'incompatible_runtime',
-        `This Orca didn't keep the account list: ${result.result.bot.name} now has every Google account. Run \`orca google bot --bot ${bot.id} --off\`, update Orca, then try again.`
-      )
-    }
-    printResult(result, ctx.json, ({ bot: saved, warning }) =>
-      saved.google
-        ? [
-            `${saved.name} may now use ${saved.accounts ? `Google as ${saved.accounts.join(', ')}` : 'Google as you, with every account on this computer'}, for whoever can ask it and its automations.`,
-            ...(warning ? [`Note: ${warning} Change that in its Who can ask.`] : [])
-          ].join('\n')
-        : `${saved.name} can no longer use Google.`
     )
   }
 }

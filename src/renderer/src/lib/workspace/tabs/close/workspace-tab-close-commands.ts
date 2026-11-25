@@ -106,10 +106,8 @@ export function createWorkspaceTabCloseCommands({
       if (!plan.closesLocally || plan.localCloseReason === 'cleanup') {
         return
       }
-    } else if (item.contentType === 'room') {
-      closeUnifiedTab(item.id)
     } else {
-      // Why: a custom editor frame may still hold edits the dirty check must see.
+      // Why: an editor frame may still hold edits the dirty check must see.
       runAfterEditorFramesFlush(useAppStore.getState(), [item.entityId], (deferred) => {
         // A rename during the flush keeps the tab id but moves its entity; act on the live one.
         const live = deferred

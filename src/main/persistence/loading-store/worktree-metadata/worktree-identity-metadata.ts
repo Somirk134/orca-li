@@ -18,8 +18,7 @@ import type { StoreRuntimeState } from '../store-runtime-state'
 import {
   type WriteSchedulingOperations,
   scheduleSave,
-  withUnreadStateHint,
-  workspaceLinkWriteOptions
+  withUnreadStateHint
 } from '../profile-writing/write-scheduling'
 import { mergeWorktreeMetaForWrite } from './worktree-meta-write-normalization'
 import { WORKTREE_METADATA_DOMAINS } from '../../profile-save-domains'
@@ -276,17 +275,6 @@ export function setWorktreeMetaForHost(
     !migrated &&
     identityKeys.length <= 1 &&
     (!existing?.hostId || existing.hostId === executionHostId)
-  const linkWriteOptions = singleWorkspaceUnmoved
-    ? workspaceLinkWriteOptions(
-        {
-          worktreeId,
-          sshHostId: executionHostId === LOCAL_EXECUTION_HOST_ID ? null : executionHostId
-        },
-        'externalConversations' in meta ||
-          existing?.externalConversations !== updated.externalConversations,
-        updated.externalConversations
-      )
-    : undefined
   scheduleSave(
     scheduling,
     WORKTREE_METADATA_DOMAINS,
@@ -294,8 +282,8 @@ export function setWorktreeMetaForHost(
     undefined,
     // A migrated, rehomed or adopted row can change what this or another locator reads.
     singleWorkspaceUnmoved && meta.instanceId === undefined
-      ? withUnreadStateHint(linkWriteOptions, existing, updated)
-      : linkWriteOptions
+      ? withUnreadStateHint(undefined, existing, updated)
+      : undefined
   )
   for (const listener of runtime.worktreeMetaWriteListeners ?? []) {
     try {

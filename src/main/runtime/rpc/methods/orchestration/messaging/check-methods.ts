@@ -8,12 +8,7 @@ import { checkDirectMailbox } from './check-direct'
 import { withOwnDirectMail } from './check-own-direct-mail'
 import { CheckMailReconciliation } from './check-mail-reconciliation'
 import { callerMailTaker } from '../../../../orchestration/db/messages/mail-taker'
-import {
-  checkedMailboxes,
-  handsOverBatch,
-  withReplyFollowUps,
-  withReportItems
-} from './mailbox-message-receipt'
+import { checkedMailboxes, handsOverBatch, withReplyFollowUps } from './mailbox-message-receipt'
 import { withRunCheckNext } from '../receipt-next'
 import {
   ORCHESTRATION_UNBOUND_RUN_ID,
@@ -69,18 +64,13 @@ export const ORCHESTRATION_CHECK_METHODS = [
       const consumingCheck = params.peek !== true && params.all !== true && params.unread !== false
       const reader = sessionCallerOf(orchestrationCaller)
       // Mail this check takes may still wait as a card in a chat's queue; that card must not run too.
-      // The item line is read for this answer only; the check's recorded receipt never holds it.
-      const releasing = <T>(result: T): Promise<T> => {
+      const releasing = <T>(result: T): T => {
         if (consumingCheck && params.ack && !params.wait) {
           runtime.withdrawStaleChatMail(checkedMailboxes(result))
         }
-        return withReportItems(
-          runtime,
-          db,
-          consumingCheck && !(params.ack && !params.wait)
-            ? result
-            : withReplyFollowUps(runtime, db, reader, result)
-        )
+        return consumingCheck && !(params.ack && !params.wait)
+          ? result
+          : withReplyFollowUps(runtime, db, reader, result)
       }
       const livePane = runtime.getTerminalPaneKey(handle)
       const process = runtime.getTerminalProcessIncarnation(handle)
@@ -95,7 +85,7 @@ export const ORCHESTRATION_CHECK_METHODS = [
           )
         }
       }
-      // run_unbound is the id the caller's own direct mail (bot item mail) carries, not a Run.
+      // run_unbound names direct mail outside a Run.
       const unboundOnly = params.run === ORCHESTRATION_UNBOUND_RUN_ID
       const reconciliation = new CheckMailReconciliation(
         runtime,

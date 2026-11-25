@@ -1,5 +1,5 @@
 import type { TabGroup } from '../../../../../shared/workspace-layout/tab-groups/tab-types'
-import type { TuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent'
+import type { TerminalAgent } from '../../../../../shared/agent-status/identity/terminal-agent'
 import type { TabSplitDirection } from '../../../store/slices/tabs/tabs-slice-contract'
 
 export type TabDropZone = 'center' | TabSplitDirection
@@ -10,13 +10,11 @@ export type TabDragItemData = {
   groupId: string
   unifiedTabId: string
   visibleTabId: string
-  tabType: 'terminal' | 'editor' | 'agent-session' | 'browser' | 'room'
+  tabType: 'terminal' | 'editor' | 'agent-session' | 'browser'
   label: string
   iconPath?: string
   color?: string | null
-  agent?: TuiAgent | null
-  /** A bot's Home: first in its group, so it does not drag and nothing drops before it. */
-  fixedFirst?: true
+  agent?: TerminalAgent | null
 }
 
 export type TabPaneDropData = {

@@ -8,7 +8,7 @@ import { killAllPty } from '../ipc/pty/provider/kill-all'
 import * as daemon from '../daemon/providers/lifecycle/daemon-provider-state'
 import { beginSshShutdown } from '../ipc/ssh/ssh-shutdown-drain'
 import { agentHookServer } from '../agent-hooks/server/agent-hook-server'
-import { botToolRelay } from '../bots/tool-relay/bot-tool-relay'
+import { mcpServerRelay } from '../mcp-servers/relay/mcp-server-relay'
 import { wslHookRelayManager } from '../agent-hooks/wsl-relay/wsl-hook-relay-manager'
 import { removeManagedAgentHooksAsync } from '../agent-hooks/installation/managed-agent-hook-controls'
 import { stopStructuredAgentSessionRuntime } from '../runtime/agent-session/installation/structured-agent-session-runtime'
@@ -20,8 +20,7 @@ import { stopCodexAccountHistoryWork } from '../codex/history/shared-store/codex
 import { awaitPackedRefsLockRelease } from '../git/refs/maintenance/local-repo-ref-maintenance'
 import { worktreeRemovalLifetime } from '../workspaces/removal/worktree-removal-lifetime'
 import { cancelHistoryGc } from '../pty/history/terminal-history-gc'
-import { fenceMainProcessCloudOnQuit } from '../startup/cloud-startup/main-process-connector-startup'
-import { ConnectorTurnEvents } from '../connector-cloud/connector-turn-events'
+
 import { getCanonicalUserDataPath } from '../persistence/loading-store/user-data-path'
 import { flushUnsavedCloudSessions } from '../orca-profiles/cloud-session/profile-cloud-session-owner'
 import { getWorkspaceCleanupRunner } from '../workspaces/cleanup/workspace-cleanup-runner-registry'
@@ -48,7 +47,6 @@ export type DesktopCoreShutdownNative = {
 /** Before-quit: fence new work while a renderer can still veto. `releaseAgentAwake` keeps its place. */
 export function fenceDesktopCore(core: DesktopCore, releaseAgentAwake: () => void): void {
   flushUnsavedCloudSessions()
-  fenceMainProcessCloudOnQuit()
   core.uninstallHookStatusRepublish?.()
   core.uninstallHookStatusRepublish = null
   releaseAgentAwake()
@@ -148,19 +146,13 @@ export function beginDesktopCoreShutdown(
   core.uninstallRepoMaintenanceIdleGate = null
   // Chat teardown reads background work afterward; clearing status loses subagent/command-only resume offers.
   agentHookServer.stop({ keepStatus: true })
-  botToolRelay.close()
+  mcpServerRelay.close()
   const grokHookCleanup = cleanUpGrokHooksOnWindows()
   // Dispose relay timers and wsl.exe children explicitly rather than rely on pipe teardown.
   wslHookRelayManager.disposeAll()
   // A closed WSL-host channel still in its EOF grace must not outlive the app.
   killWslChannelsInCloseGrace()
   const statsFlush = core.stats?.flushAsync() ?? Promise.resolve()
-  // The connector was fenced at before-quit; its last turn ends and memory history rows land now.
-  const connectorTurnEndsFlush = ConnectorTurnEvents.settled()
-  const botMemoryHistoryFlush = runtime?.bots.memory.historySettled() ?? Promise.resolve()
-  // Which Slack drawing each bot shows, unsaved after a failed write: one bounded last try.
-  const botSlackIconRecordsFlush =
-    runtime?.bots.slackIcons.shownRecords.finalSave() ?? Promise.resolve()
   const browserJoins = native.retireBrowsers()
   const finalStore = profile.store
   const beginSshShutdownAndFinalSave = (removalStopped: boolean) => {
@@ -241,9 +233,6 @@ export function beginDesktopCoreShutdown(
     { name: 'usage-cache', promise: usageCacheFlush },
     { name: 'notification-dismissals', promise: notificationDismissalClose },
     { name: 'stats', promise: statsFlush },
-    { name: 'connector-turn-ends', promise: connectorTurnEndsFlush },
-    { name: 'bot-memory-history', promise: botMemoryHistoryFlush },
-    { name: 'bot-slack-icon-records', promise: botSlackIconRecordsFlush },
     { name: 'state', promise: storeFlush }
   ]
 }

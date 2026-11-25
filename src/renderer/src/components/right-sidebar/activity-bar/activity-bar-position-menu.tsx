@@ -11,7 +11,7 @@ import {
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store/index'
 import type { ActivityBarItem } from './activity-bar-buttons'
-import { moveStripActivity, reorderActivityOrders } from './activity-bar-arrangement'
+import { moveStripActivity, mergeActivityOrder } from './activity-bar-arrangement'
 
 export function useActivityBarContextItem(): {
   itemId: string | null
@@ -43,14 +43,12 @@ export function ActivityBarPositionMenu({
   onChangePosition,
   itemId,
   items,
-  isBotPage = false,
   stripItemIds
 }: {
   currentPosition: ActivityBarPosition
   onChangePosition: (pos: ActivityBarPosition) => void
   itemId?: string | null
   items: ActivityBarItem[]
-  isBotPage?: boolean
   /** Top layout: moves run only among the tabs in the strip, not those under More. */
   stripItemIds?: ReadonlySet<string>
 }): React.JSX.Element {
@@ -58,9 +56,7 @@ export function ActivityBarPositionMenu({
   const hidden = useAppStore((s) => s.activityBarHidden)
   const setHidden = useAppStore((s) => s.setActivityBarHidden)
   const order = useAppStore((s) => s.activityBarOrder)
-  const botOrder = useAppStore((s) => s.activityBarBotOrder)
   const setOrder = useAppStore((s) => s.setActivityBarOrder)
-  const setBotOrder = useAppStore((s) => s.setActivityBarBotOrder)
   const shown = items
   // Top layout: a Move only steps between strip tabs; the tab itself is moved within every shown tab.
   const strip = stripItemIds ? shown.filter((item) => stripItemIds.has(item.id)) : shown
@@ -82,12 +78,7 @@ export function ActivityBarPositionMenu({
     if (!ids) {
       return
     }
-    const next = reorderActivityOrders({ order, botOrder }, isBotPage, ids)
-    if (isBotPage) {
-      setBotOrder(next.botOrder)
-    } else {
-      setOrder(next.order)
-    }
+    setOrder(mergeActivityOrder(order, ids))
   }
   return (
     <ContextMenuContent data-activity-bar-menu="">
@@ -114,10 +105,9 @@ export function ActivityBarPositionMenu({
         </>
       )}
       <ContextMenuItem
-        disabled={order.length === 0 && botOrder.length === 0 && hidden.length === 0}
+        disabled={order.length === 0 && hidden.length === 0}
         onSelect={() => {
           setOrder([])
-          setBotOrder([])
           setHidden([])
         }}
       >

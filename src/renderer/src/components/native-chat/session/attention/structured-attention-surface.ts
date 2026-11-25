@@ -16,16 +16,11 @@ import {
   findTabByIdOrChatAlias,
   isStructuredTab
 } from '../../../../../../shared/agent-session/view/structured-agent-session-tab'
-import { readBotBackgroundSessionTabs } from '../../../bots/bot-background-sessions'
 
 type StoreSnapshot = ReturnType<typeof useAppStore.getState>
 
 function structuredTabsIn(state: StoreSnapshot, workspaceId: string): StructuredTab[] {
-  return [
-    ...(state.unifiedTabsByWorktree[workspaceId] ?? []).filter(isStructuredTab),
-    // A bot's tabless sessions still notify; only a group member's open room shows one.
-    ...readBotBackgroundSessionTabs().filter((tab) => tab.worktreeId === workspaceId)
-  ]
+  return (state.unifiedTabsByWorktree[workspaceId] ?? []).filter(isStructuredTab)
 }
 
 /** Resolve a subject only while its tab still owns that session; rebound tabs reject old keys. */
@@ -88,11 +83,9 @@ export function createStructuredAttentionSurface(state: StoreSnapshot): AgentAtt
     isWorkspaceMuted: (workspaceId) =>
       isWorkspaceNotificationMutedBySidebarFilters(state, readRuntimeStatuses(), workspaceId),
     resolveViewedSubjectKey: (groupId) => {
-      // A stand-in is viewed through the room that shows its session.
-      const tab = [
-        ...Object.values(state.unifiedTabsByWorktree).flat(),
-        ...readBotBackgroundSessionTabs()
-      ].find((candidate) => candidate.id === groupId)
+      const tab = Object.values(state.unifiedTabsByWorktree)
+        .flat()
+        .find((candidate) => candidate.id === groupId)
       return tab && isStructuredTab(tab)
         ? structuredAgentSessionPaneKey(tab.id, tab.entityId)
         : null

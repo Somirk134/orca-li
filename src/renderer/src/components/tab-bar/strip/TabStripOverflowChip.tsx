@@ -29,7 +29,6 @@ import {
 import { agentTypeToIconAgent } from '../../../../../shared/agent-status/presentation/agent-type-icon-agent'
 import type { ClientHostedBrowserRow } from '../../../../../shared/browser/client-hosting/client-hosted-browser-rows'
 import type { TerminalTab } from '../../../../../shared/workspace-layout/terminal-tab-types'
-import { BotGroupTabIcon, useBotGroupTabMembers } from '../../bots/BotGroupTabIcon'
 import { ShellIcon } from '../../terminal/shells/ShellIcon'
 import { getTabDragLabel, type TabBarItem } from '../model/tab-bar-item-model'
 import { getClientHostedBrowserRowLabel } from '../browser-tabs/client-hosted-browser-row-label'
@@ -49,10 +48,6 @@ function TerminalEntryIcon({ tab }: { tab: TerminalTab }): React.JSX.Element {
   )
 }
 
-function RoomEntryIcon({ roomId }: { roomId: string }): React.JSX.Element {
-  return <BotGroupTabIcon members={useBotGroupTabMembers(roomId)} />
-}
-
 function EntryIcon({ entry }: { entry: TabStripEntry }): React.JSX.Element {
   if (entry.kind === 'paired') {
     return <Laptop className="size-3 shrink-0 text-callout-note" aria-hidden />
@@ -63,8 +58,6 @@ function EntryIcon({ entry }: { entry: TabStripEntry }): React.JSX.Element {
       return <TerminalEntryIcon tab={item.data} />
     case 'agent-session':
       return <AgentIcon agent={agentTypeToIconAgent(item.data.agentSessionAgent)} size={12} />
-    case 'room':
-      return <RoomEntryIcon roomId={item.data.entityId} />
     case 'browser':
       return (
         <BrowserFavicon

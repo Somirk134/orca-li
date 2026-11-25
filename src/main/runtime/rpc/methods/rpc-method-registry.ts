@@ -1,3 +1,4 @@
+import { CLIENT_ASK_OUTCOME_METHOD } from './orchestration/messaging/client-ask-outcome'
 import { STATUS_METHODS } from './host-management/status'
 import { DESKTOP_WINDOW_METHODS } from './host-management/desktop-window'
 import { SIDEBAR_INPUT_METHODS } from './sidebar-inputs/sidebar-inputs'
@@ -26,7 +27,6 @@ import { BROWSER_CLIENT_FILE_CHANNEL_METHODS } from './browser/browser-client-fi
 import { BROWSER_NETWORK_TUNNEL_METHODS } from './browser/browser-network-tunnel'
 import { ORCHESTRATION_METHODS } from './orchestration/orchestration'
 import { NOTIFICATION_METHODS } from './notifications/notifications'
-import { PAIRED_SERVER_ASKS_METHODS } from './paired-server-asks/paired-server-asks-methods'
 import { STATS_METHODS } from './host-management/stats'
 import { USAGE_ANALYTICS_METHODS } from './host-management/usage-analytics'
 import { DIAGNOSTICS_METHODS } from './host-management/diagnostics'
@@ -75,39 +75,8 @@ import { ARTIFACT_METHODS } from './artifacts/artifacts'
 import { AGENT_HOOK_METHODS } from './agent-hooks/agent-hooks'
 import { AGENT_LAUNCH_METHODS } from './agent-launch/agent-launch'
 import { AGENT_CONVERSATION_METHODS } from './agent-conversations/agent-conversation-methods'
-import { CONNECTOR_METHODS } from './connectors/connector'
-import { CONNECTOR_SLACK_MIRROR_METHODS } from './connectors/connector-slack-mirror'
-import { BOT_GROUP_METHODS } from './bot-groups'
-import { BOT_METHODS } from './bots'
-import { BOT_TAKE_OVER_METHOD } from './bots-take-over'
-import { BOT_RUN_SEND_AGAIN_METHOD } from './bots-run-send-again'
-import { BOT_ACCESS_METHODS } from './bots-access'
-import { BOT_SLACK_METHODS } from './bots-slack'
-import { BOT_LINEAR_METHODS } from './bots-linear'
-import { BOT_GITHUB_METHODS } from './bots-github'
-import { BOT_CONNECT_METHODS } from './bots-connect'
-import { BOT_LOOK_AROUND_METHODS } from './bots-look-around'
-import { BOT_TIDY_UP_METHODS } from './bots-tidy-up'
-import { BOT_WORK_METHODS } from './bots-work'
-import { BOT_ITEMS_METHODS } from './bots-items'
-import { BOT_CONNECTOR_OFFER_METHOD } from './bots-connector-offer'
-import { GOOGLE_SETUP_METHODS } from './bots-google-setup'
-import { GOOGLE_SETUP_SAVED_KEY_METHODS } from './bots-google-setup-saved-key'
-import { BOT_REQUEST_OUTCOME_METHOD } from './bots-request-outcome'
-import { WORKTREE_RELEASE_BOT_HOME_METHOD } from './bots-home-release'
-import { BOT_CREATE_OFFER_METHOD } from './bots-create-offer'
-import { BOT_TEMPLATE_METHODS } from './bots-templates'
-import { BOT_IMPORT_METHODS } from './bots-import'
-import { BOT_SHARE_METHODS } from './bots-share'
-import { BOT_SHARE_RECEIVE_METHODS } from './bots-share-receive'
-import { BOT_CONNECTORS_METHOD } from './bots-connectors'
-import { BOT_TOOLS_METHODS } from './bots-tools'
-import { BOT_TOOLS_OWNED_SIGN_IN_METHODS } from './bots-tools-owned-sign-in'
 import { MCP_SERVER_METHODS } from './mcp-servers'
 import { MCP_SERVER_SIGN_IN_METHODS } from './mcp-servers-sign-in'
-import { BOT_COMPOSIO_METHODS } from './bots-composio'
-import { BOT_COMPOSIO_EVENTS_METHODS } from './bots-composio-events'
-import { WEBHOOK_METHODS } from './webhooks'
 import {
   LAYOUT_APPLY_METHODS,
   LAYOUT_VIEW_REPORT_METHODS,
@@ -119,7 +88,6 @@ import { ORCA_SIDEBAR_INPUTS_IS_MAIN } from '../../../../shared/sidebar-list/fee
 // Keep registration order and the full RPC/security surface visible in one manifest.
 const CORE_RPC_METHODS = [
   ...STATUS_METHODS,
-  ...PAIRED_SERVER_ASKS_METHODS,
   ...DESKTOP_WINDOW_METHODS,
   ...ORCAD_TERMINAL_CENSUS_METHODS,
   ...ORCAD_MIGRATION_METHODS,
@@ -142,43 +110,7 @@ const CORE_RPC_METHODS = [
   ...MANAGED_RUNTIME_INSTALL_METHODS,
   ...AGENT_CLI_UPDATE_METHODS,
   ...AGENT_LAUNCH_METHODS,
-  ...AGENT_CONVERSATION_METHODS,
-  ...CONNECTOR_METHODS,
-  ...CONNECTOR_SLACK_MIRROR_METHODS
-] as const
-
-const BOT_RPC_METHODS = [
-  ...BOT_METHODS,
-  BOT_TAKE_OVER_METHOD,
-  BOT_RUN_SEND_AGAIN_METHOD,
-  ...BOT_GROUP_METHODS,
-  ...BOT_ACCESS_METHODS,
-  ...BOT_SLACK_METHODS,
-  ...BOT_LINEAR_METHODS,
-  ...BOT_GITHUB_METHODS,
-  ...BOT_CONNECT_METHODS,
-  ...BOT_LOOK_AROUND_METHODS,
-  ...BOT_TIDY_UP_METHODS,
-  ...BOT_WORK_METHODS,
-  ...BOT_ITEMS_METHODS,
-  BOT_CONNECTOR_OFFER_METHOD,
-  ...GOOGLE_SETUP_METHODS,
-  ...GOOGLE_SETUP_SAVED_KEY_METHODS,
-  BOT_REQUEST_OUTCOME_METHOD,
-  WORKTREE_RELEASE_BOT_HOME_METHOD,
-  BOT_CREATE_OFFER_METHOD,
-  ...BOT_TEMPLATE_METHODS,
-  ...BOT_IMPORT_METHODS,
-  ...BOT_SHARE_METHODS,
-  ...BOT_SHARE_RECEIVE_METHODS,
-  BOT_CONNECTORS_METHOD,
-  ...BOT_TOOLS_METHODS,
-  ...BOT_TOOLS_OWNED_SIGN_IN_METHODS,
-  ...MCP_SERVER_METHODS,
-  ...MCP_SERVER_SIGN_IN_METHODS,
-  ...BOT_COMPOSIO_METHODS,
-  ...BOT_COMPOSIO_EVENTS_METHODS,
-  ...WEBHOOK_METHODS
+  ...AGENT_CONVERSATION_METHODS
 ] as const
 
 const SERVICE_RPC_METHODS = [
@@ -195,6 +127,9 @@ const SERVICE_RPC_METHODS = [
   ...BROWSER_NETWORK_TUNNEL_METHODS,
   ...NETWORK_PORT_FORWARD_METHODS,
   ...ORCHESTRATION_METHODS,
+  CLIENT_ASK_OUTCOME_METHOD,
+  ...MCP_SERVER_METHODS,
+  ...MCP_SERVER_SIGN_IN_METHODS,
   ...NOTIFICATION_METHODS,
   ...STATS_METHODS,
   ...USAGE_ANALYTICS_METHODS,
@@ -246,7 +181,7 @@ type ConcatMethods<A extends readonly unknown[], B extends readonly unknown[]> =
 ]
 
 // Named segments keep declaration serialization bounded without erasing method params.
-export const ALL_RPC_METHODS: ConcatMethods<
-  ConcatMethods<typeof CORE_RPC_METHODS, typeof BOT_RPC_METHODS>,
-  typeof SERVICE_RPC_METHODS
-> = [...CORE_RPC_METHODS, ...BOT_RPC_METHODS, ...SERVICE_RPC_METHODS] as const
+export const ALL_RPC_METHODS: ConcatMethods<typeof CORE_RPC_METHODS, typeof SERVICE_RPC_METHODS> = [
+  ...CORE_RPC_METHODS,
+  ...SERVICE_RPC_METHODS
+] as const

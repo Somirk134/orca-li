@@ -1,0 +1,27 @@
+// A status line Orca writes into a bot's chat, as the journal shows it: no turn, no notification.
+import { randomUUID } from 'node:crypto'
+import type { AgentJournalPlainStatusItem } from '../../shared/agent-session/journal/agent-session-journal-types'
+import { getStructuredAgentSessionHost } from './agent-session-wire/host/structured-agent-session-registry'
+
+/** A status line or card in a chat; a failed write is logged, never thrown. */
+export function writeInChat(
+  sessionId: string | undefined,
+  body: AgentJournalPlainStatusItem,
+  idPrefix: string
+): void {
+  if (!sessionId) {
+    return
+  }
+  try {
+    const host = getStructuredAgentSessionHost()
+    const destination = host?.captureAgentStartDestination(sessionId)
+    if (host && destination) {
+      const line = { body, messageId: `${idPrefix}:${randomUUID()}` }
+      void destination
+        .then((captured) => captured && host.appendAgentStart(captured, line, Date.now()))
+        .catch((error: unknown) => console.warn('[native-chat] chat status line failed', error))
+    }
+  } catch (error) {
+    console.warn('[native-chat] chat status line failed', error)
+  }
+}

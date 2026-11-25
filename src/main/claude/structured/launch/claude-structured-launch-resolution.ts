@@ -1,5 +1,5 @@
-import { claudeBotSessionOptions } from './claude-bot-session-options'
-import { withBotLaunchToolsEnv } from '../../../bots/bot-launch-tools'
+import { claudeSessionOptions } from './claude-session-options'
+import { withMcpLaunchToolsEnv } from '../../../mcp-servers/mcp-launch-tools'
 import type { ClaudeAccountRecipe } from '../../../../shared/agent-session/lifecycle/accounts/agent-session-acquired-account'
 import { prepareClaudeLaunchAccount, withClaudeLaunchAccountPin } from './claude-launch-account'
 import { assertStructuredAgentResolutionCurrent } from '../../../native-chat/agent-launch/structured-agent-command-resolution'
@@ -62,7 +62,7 @@ export type ClaudeStructuredSdkOptions = Pick<
   | 'forkSession'
 > &
   ClaudePermissionOptions & { promptSuggestions?: boolean } & Awaited<
-    ReturnType<typeof claudeBotSessionOptions>
+    ReturnType<typeof claudeSessionOptions>
   >
 
 /** Replay acknowledgements require an explicit flag; the SDK supplies the other transport flags. */
@@ -232,7 +232,7 @@ export function claudeStructuredLaunchPart(
       envDeps,
       (base) =>
         withNativeChatVisualsEnv(
-          withBotLaunchToolsEnv(
+          withMcpLaunchToolsEnv(
             {
               ...withClaudeArtifactDefault(base),
               // The turn translator relies on Claude's authoritative idle frame when no result arrives.
@@ -275,7 +275,7 @@ export function claudeStructuredLaunchPart(
           ...CLAUDE_STRUCTURED_BASE_OPTIONS,
           ...permission,
           ...discovery,
-          ...(await claudeBotSessionOptions(basis, linked.projects, tools, refused)),
+          ...(await claudeSessionOptions(basis, linked.projects, tools, refused)),
           ...(promptSuggestions ? { promptSuggestions } : {}),
           extraArgs: {
             ...discovery.extraArgs,

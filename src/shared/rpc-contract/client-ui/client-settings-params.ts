@@ -129,8 +129,6 @@ export const SettingsUpdate = z
       .optional(),
     experimentalNewWorktreeCardStyle: z.boolean().optional(),
     worktreeCardDetailsRow: z.boolean().optional(),
-    /** The host-side switch for bots, so a headless server can turn them on. */
-    botsEnabled: z.boolean().optional(),
     agentStatusHooksEnabled: z.boolean().optional(),
     claudeSubagentNavigationEnabled: z.boolean().optional(),
     defaultRepoSelection: z.array(z.string()).nullable().optional(),

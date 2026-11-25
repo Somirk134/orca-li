@@ -40,7 +40,7 @@ export type PublishSharedToolProcessSessionEnv = (input: {
   values: Readonly<Record<string, string | null>>
   /** False once the child ended: a write still waiting must not land. */
   live: () => boolean
-  /** A bot's session, whose limits its tools must carry: rejects unless they will reach them. */
+  /** The session uses the MCP relay, so publication must succeed before it starts. */
   mustReach: boolean
   /** The launched program's version, when known. */
   agentVersion?: string

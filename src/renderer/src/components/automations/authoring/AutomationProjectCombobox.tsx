@@ -13,7 +13,6 @@ import { useMountedRef } from '@/hooks/useMountedRef'
 import { useTranslate } from '@/i18n/use-translate'
 import { projectHostCountLabel } from '@/components/host-picker/project-host-count-label'
 import type { Repo } from '../../../../../shared/repository/repo-types'
-import type { Bot } from '../../../../../shared/bot-types'
 import {
   getAutomationProjectGroupForRepo,
   getAutomationProjectGroups,
@@ -22,12 +21,6 @@ import {
   getAutomationProjectSelectedSource
 } from './automation-project-groups'
 import { AutomationProjectHostMenu } from './AutomationProjectHostMenu'
-import { BotAvatar } from '@/components/bots/BotAvatar'
-import { AutomationBotTargetOptions } from './AutomationBotTargetOptions'
-import { botTargetLabel } from './automation-bot-target-label'
-import type { BotRef } from '@/lib/bot-hosts'
-
-type BotTargetOption = Pick<Bot, 'id' | 'name' | 'avatar' | 'hostId'>
 
 type AutomationProjectComboboxProps = {
   repos: readonly Repo[]
@@ -38,13 +31,7 @@ type AutomationProjectComboboxProps = {
   triggerClassName?: string
   getRepoHostLabel?: (repo: Repo) => string | null | undefined
   allowAddProject?: boolean
-  /** Bots offered as targets beside projects; choosing one runs the automation as that bot. */
-  bots?: readonly BotTargetOption[]
-  selectedBot?: BotTargetOption | null
-  onBotChange?: (bot: BotRef) => void
 }
-
-const NO_BOTS: readonly BotTargetOption[] = []
 
 export default function AutomationProjectCombobox({
   repos,
@@ -54,10 +41,7 @@ export default function AutomationProjectCombobox({
   placeholder = 'Select project',
   triggerClassName,
   getRepoHostLabel,
-  allowAddProject = true,
-  bots = NO_BOTS,
-  selectedBot = null,
-  onBotChange
+  allowAddProject = true
 }: AutomationProjectComboboxProps): React.JSX.Element {
   const t = useTranslate()
   const [open, setOpen] = useState(false)
@@ -86,8 +70,9 @@ export default function AutomationProjectCombobox({
     recordedProject && !repos.some((repo) => repo.id === recordedProject.id)
       ? recordedProject
       : null
-  const selectedRepo =
-    !selectedBot && selectedGroup ? getAutomationProjectSelectedSource(selectedGroup, value) : null
+  const selectedRepo = selectedGroup
+    ? getAutomationProjectSelectedSource(selectedGroup, value)
+    : null
   const showHostLabels = useMemo(() => hasMultipleAutomationProjectHosts(repos), [repos])
   const filteredGroups = useMemo(() => {
     if (isRepoSearchQueryTooLarge(query)) {
@@ -99,11 +84,6 @@ export default function AutomationProjectCombobox({
     }
     return groups.filter((group) => searchRepos(group.sources, trimmed).length > 0)
   }, [groups, query])
-  const filteredBots = useMemo(() => {
-    const needle = query.trim().toLowerCase()
-    return needle ? bots.filter((bot) => bot.name.toLowerCase().includes(needle)) : bots
-  }, [bots, query])
-
   const cancelFocusFrame = useCallback((): void => {
     if (focusFrameRef.current !== null) {
       cancelAnimationFrame(focusFrameRef.current)
@@ -191,11 +171,6 @@ export default function AutomationProjectCombobox({
     [onValueChange, resetHostMenuHover]
   )
 
-  const handleSelectBot = (bot: BotRef): void => {
-    onBotChange?.(bot)
-    handleOpenChange(false)
-  }
-
   const handleAddFolder = useCallback(async () => {
     if (isAdding) {
       return
@@ -232,12 +207,7 @@ export default function AutomationProjectCombobox({
             triggerClassName
           )}
         >
-          {selectedBot ? (
-            <span className="inline-flex min-w-0 items-center gap-1.5">
-              <BotAvatar bot={selectedBot} className="size-4 rounded-[4px] text-3xs" />
-              <span className="truncate">{botTargetLabel(selectedBot.name)}</span>
-            </span>
-          ) : recordedChoice?.id === value ? (
+          {recordedChoice?.id === value ? (
             recordedChoice.label
           ) : selectedRepo ? (
             <span className="inline-flex min-w-0 items-center gap-1.5">
@@ -264,26 +234,14 @@ export default function AutomationProjectCombobox({
         <Command shouldFilter={false} value={commandValue} onValueChange={setCommandValue}>
           <CommandInput
             ref={setInputNode}
-            placeholder={
-              bots.length > 0
-                ? t('automations.botTarget.search', 'Search bots and projects...')
-                : t(
-                    'auto.components.automations.AutomationProjectCombobox.search',
-                    'Search projects/folders...'
-                  )
-            }
+            placeholder={t(
+              'auto.components.automations.AutomationProjectCombobox.search',
+              'Search projects/folders...'
+            )}
             value={query}
             onValueChange={setQuery}
           />
           <CommandList>
-            {/* Bots first: a long project list would push them out of view. */}
-            <AutomationBotTargetOptions
-              bots={filteredBots}
-              selectedBot={selectedBot}
-              highlightedValue={commandValue}
-              onHighlight={setCommandValue}
-              onSelect={handleSelectBot}
-            />
             {recordedChoice ? (
               <button
                 type="button"
@@ -294,14 +252,12 @@ export default function AutomationProjectCombobox({
                 {recordedChoice.label}
               </button>
             ) : null}
-            {filteredGroups.length === 0 && filteredBots.length === 0 && !recordedChoice ? (
+            {filteredGroups.length === 0 && !recordedChoice ? (
               <div className="px-3 py-6 text-center text-xs text-muted-foreground">
-                {bots.length > 0
-                  ? t('automations.botTarget.searchEmpty', 'No bots or projects match your search.')
-                  : t(
-                      'auto.components.automations.AutomationProjectCombobox.empty',
-                      'No projects/folders match your search.'
-                    )}
+                {t(
+                  'auto.components.automations.AutomationProjectCombobox.empty',
+                  'No projects/folders match your search.'
+                )}
               </div>
             ) : null}
             {filteredGroups.map((group) => {

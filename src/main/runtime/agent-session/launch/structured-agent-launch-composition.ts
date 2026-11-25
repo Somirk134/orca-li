@@ -1,7 +1,6 @@
 // Compose shared admission, cwd, environment, visuals and child sealing; agent parts add only agent-specific inputs and never set cwd/sealed env.
 
-import type { ReadOnlySessionMode } from '../../../bots/bot-look-around-policy'
-import { BotLaunchTools } from '../../../bots/bot-launch-tools'
+import { McpLaunchTools } from '../../../mcp-servers/mcp-launch-tools'
 import type { AgentSessionJournalIdentity } from '../../../../shared/agent-session/journal/agent-session-journal-identity'
 import type { AgentChatPermissionChoice } from '../../../../shared/agent-launch/permissions/agent-chat-permission-mode'
 import type { AgentSessionRecord } from '../../../../shared/agent-session/lifecycle/agent-session-record'
@@ -47,15 +46,13 @@ export type StructuredAgentLaunchSources = {
   /** Rereads the base environment after a lookup that started at `askedAt` found no program in
    *  it; absent never retries. */
   refreshAfterMissingProgram?: (askedAt: number) => Promise<void>
-  /** How a session may only read (a bot's look-around or tidy-up); absent or null: it isn't. */
-  readOnlySession?: (sessionId: string) => ReadOnlySessionMode | null
   /** Work every launch of this session waits for, read-only ones too; a rejection stops the launch. */
   prepareLaunch?: (record: AgentSessionRecord, launchDirectory: string) => Promise<void>
   /** A bot's own tools for a session in its home folder; absent or empty adds none. */
   resolveToolServers?: (
     record: AgentSessionRecord,
     launchDirectory: string
-  ) => Promise<BotLaunchTools>
+  ) => Promise<McpLaunchTools>
   /** A bot's linked-skills folder and the projects in it, scanned for this launch; absent: none. */
   resolveLinkedSkills?: (record: AgentSessionRecord) => Promise<LinkedSkills>
   /** The agent loaded fewer linked skills than its instructions said; this section replaces it. */
@@ -77,7 +74,7 @@ export type StructuredAgentLaunchBasis = {
   /** Null when there are none. A resumed conversation keeps the ones it started with, in both agents. */
   instructions(linkedSkills?: string | null): Promise<string | null>
   /** A bot's own tools (MCP servers), for agents that take them per thread; empty for any other chat. */
-  toolServers(): Promise<BotLaunchTools>
+  toolServers(): Promise<McpLaunchTools>
   /** The bot's linked-skills folder the chat loads beside the agent's own; none for any other chat. */
   linkedSkills(): Promise<LinkedSkills>
   /** After launch, when the agent turned the linked skill roots down. */
@@ -87,8 +84,6 @@ export type StructuredAgentLaunchBasis = {
   refreshAfterMissingProgram?: (askedAt: number) => Promise<void>
   /** The permission mode the host decided this start runs with; absent asks. */
   permissionMode?: AgentChatPermissionChoice
-  /** The session may only read: the agent's part adds its own enforcement of this mode. */
-  readOnly: ReadOnlySessionMode | null
 }
 
 export type StructuredLaunchRequest = {
@@ -187,17 +182,13 @@ async function composedPart<L>(
   })
   let environments = readEnvironments()
   const refresh = sources.refreshAfterMissingProgram
-  const readOnly = sources.readOnlySession?.(record.sessionId) ?? null
   const basis: StructuredAgentLaunchBasis = {
     record,
     launchDirectory,
     baseEnvironment: () => environments.base(),
     launchEnv,
     environment: () => environments.agent(),
-    // A read-only session gets no visuals folder, which is a place it could write.
-    visuals: once(async () =>
-      readOnly ? null : ((await sources.prepareVisuals?.(record.sessionId)) ?? null)
-    ),
+    visuals: once(async () => (await sources.prepareVisuals?.(record.sessionId)) ?? null),
     // A launch asks once; the section is the first call's.
     instructions: (() => {
       let read: Promise<string | null> | null = null
@@ -207,10 +198,9 @@ async function composedPart<L>(
             ? sources.resolveInstructions(record, await launchDirectory(), linkedSkills)
             : linkedSkills)())
     })(),
-    // A read-only session gets none: Look around keeps every tool off.
     toolServers: once(async () =>
-      readOnly || !sources.resolveToolServers
-        ? BotLaunchTools.none
+      !sources.resolveToolServers
+        ? McpLaunchTools.none
         : sources.resolveToolServers(record, await launchDirectory())
     ),
     linkedSkills: once(
@@ -227,9 +217,7 @@ async function composedPart<L>(
           }
         }
       : {}),
-    // Ask, whatever the chat chose: the agent's part answers its asks from the read-only allow-list.
-    ...(readOnly ? { permissionMode: 'ask' as const } : permissionMode ? { permissionMode } : {}),
-    readOnly
+    ...(permissionMode ? { permissionMode } : {})
   }
   await sources.prepareLaunch?.(record, await launchDirectory())
   const composed = await part(basis, identity)
@@ -302,7 +290,6 @@ export function structuredAgentLaunchSources(
     ...(deps.resolveSessionInstructions
       ? { resolveInstructions: deps.resolveSessionInstructions }
       : {}),
-    ...(deps.readOnlySession ? { readOnlySession: deps.readOnlySession } : {}),
     ...(deps.resolveSessionToolServers
       ? { resolveToolServers: deps.resolveSessionToolServers }
       : {}),

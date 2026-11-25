@@ -3,7 +3,6 @@ import { useAppStore } from '../../../store/index'
 import { captureWorkspaceEmptiedReaction } from '../../../lib/workspace/tabs/close/workspace-emptied-reaction'
 import { isEditorTabContentType } from '@/store/slices/editor/tabs/editor-tab-content-type'
 import { useBulkTabCloseConfirmation } from '../../terminal/tab-lifecycle/use-bulk-tab-close-confirmation'
-import { displayedTabOrder } from '../../bots/bot-home-tab-order'
 import { directionalCloseIds } from './directional-close-ids'
 import type { BulkTabCloseScope } from '../../../../../shared/workspace-layout/tab-groups/bulk-tab-close-confirmation'
 
@@ -43,13 +42,7 @@ export function useTabGroupCloseScopeCommands({
       if (scope === 'others') {
         return tabs.filter((tab) => tab.id !== itemId && !tab.isPinned).map((tab) => tab.id)
       }
-      // Left and right of a tab as the bar draws them, with a bot's pinned Home first wherever it is stored.
-      return directionalCloseIds(
-        displayedTabOrder(group.tabOrder, tabs, worktreeId),
-        tabs,
-        itemId,
-        scope
-      )
+      return directionalCloseIds(group.tabOrder, tabs, itemId, scope)
     },
     [groupId, worktreeId]
   )

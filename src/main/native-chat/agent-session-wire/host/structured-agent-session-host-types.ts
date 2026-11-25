@@ -258,22 +258,9 @@ export type StructuredAgentSessionHostDeps = {
   conversationNaming?: StructuredAgentSessionConversationNaming
   /** What rides ahead of a person's words for this host; absent adds nothing. */
   turnContext?: StructuredAgentSessionTurnContext
-  /** A turn here that ends this way is no news (a bot's look-around: its owner hears through Up
-   *  next and the failure rule); absent: only the quiet marker is. */
-  quietTurnEnd?: QuietTurnEnd
-  /** Whether a workspace is a bot's home, whose quiet-marker answers previews skip; absent: none is. */
-  isBotHome?: (workspaceId: string) => boolean
   /** Carries the user's chat name into the agent's own conversation; never delays the caller. */
   nameProviderConversation?: (record: AgentSessionRecord) => void
 }
-
-/** Whether a turn of this session that ended with this outcome is no news. */
-/** `usageLimited`: the turn ended at the agent's usage limit. */
-export type QuietTurnEnd = (
-  sessionId: string,
-  outcome: 'success' | 'failure',
-  usageLimited?: boolean
-) => boolean
 
 export type SetUserConversationName = StructuredAgentSessionConversationNaming['setUserName']
 

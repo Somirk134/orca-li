@@ -12,24 +12,18 @@ import {
 } from '../worktree-jump-palette-model'
 import { buildPaletteListEntryRenderKeys } from '@/components/cmd-j/palette-list-entry-render-keys'
 import { BROWSER_NAVIGATION_ACTION_ID } from '@/components/cmd-j/browser-navigation-action'
-import {
-  buildPaletteExtraSectionEntries,
-  type PaletteExtraSlot
-} from './worktree-jump-palette-extra-list-entries'
 import { appendMultiPrimaryPaletteSections } from './worktree-jump-palette-multi-primary-entries'
 import type { WorktreeJumpPaletteSections } from './use-worktree-jump-palette-sections'
 import type { WorktreeJumpPaletteWorktrees } from '../workspaces/use-worktree-jump-palette-worktrees'
 import type { WorktreeJumpPaletteLocalState } from '../state/use-worktree-jump-palette-local-state'
 
 import type { WorktreeJumpPaletteTaskSearch } from '../tasks/use-worktree-jump-palette-task-search'
-import type { WorktreeJumpPaletteBotScopeEntries } from '../worktree-jump-palette-bot-scope-entries'
 
 type WorktreeJumpPaletteListEntriesInput = WorktreeJumpPaletteSections &
   Pick<WorktreeJumpPaletteTaskSearch, 'taskItems'> &
   Pick<WorktreeJumpPaletteWorktrees, 'hasQuery'> &
   Pick<WorktreeJumpPaletteLocalState, 'autoSelectedItemIdRef' | 'taskSourceUrl'> &
-  Pick<WorktreeJumpPaletteSections, 'middleLeadsSections' | 'handleExpandSection'> &
-  Omit<WorktreeJumpPaletteBotScopeEntries, 'botScopeNote'>
+  Pick<WorktreeJumpPaletteSections, 'middleLeadsSections' | 'handleExpandSection'>
 
 export function useWorktreeJumpPaletteListEntries({
   hasQuery,
@@ -40,15 +34,11 @@ export function useWorktreeJumpPaletteListEntries({
   taskSourceUrl,
   handleExpandSection,
   middleLeadsSections,
-  taskItems,
-  botScopeEntries
+  taskItems
 }: WorktreeJumpPaletteListEntriesInput) {
   const t = useTranslate()
   const languageRevision = useUiLanguageRevision()
   const { listEntries, defaultSelectionStart } = useMemo(() => {
-    if (botScopeEntries) {
-      return { listEntries: botScopeEntries, defaultSelectionStart: 0 }
-    }
     const entries: PaletteListEntry[] = []
     const {
       visibleWorktreeItems,
@@ -60,8 +50,7 @@ export function useWorktreeJumpPaletteListEntries({
       middleOverflowCount,
       openTabOverflowCount,
       multiPrimaryFirstScreen,
-      multiPrimaryLayout,
-      visibleExtraSections
+      multiPrimaryLayout
     } = paletteSections
     // Exact entity matches keep priority; issue/PR URLs keep their jump and create rows first.
     const browserNavigationItem =
@@ -93,11 +82,6 @@ export function useWorktreeJumpPaletteListEntries({
           onSeeMore
         })
       }
-    }
-    const pushExtras = (slot: PaletteExtraSlot): void => {
-      entries.push(
-        ...buildPaletteExtraSectionEntries(visibleExtraSections, slot, t, handleExpandSection)
-      )
     }
     const showWorktreeHeader = visibleWorktreeItems.length > 0
     const showOpenTabsHeader = visibleOpenTabItems.length > 0
@@ -195,19 +179,17 @@ export function useWorktreeJumpPaletteListEntries({
       return { listEntries: entries, defaultSelectionStart: 0 }
     }
     if (!hasQuery) {
-      pushExtras({ emptyQuery: 'first' })
       // Rows above this index lead the list without taking the default selection.
       const defaultSelectionStart = entries.length
       pushOpenTabSection()
       pushWorktreeSection()
-      pushExtras({ emptyQuery: 'last' })
+
       return { listEntries: entries, defaultSelectionStart }
     }
     if (browserNavigationItem) {
       entries.push(browserNavigationItem)
     }
     if (multiPrimaryFirstScreen && multiPrimaryLayout) {
-      pushExtras('leading')
       appendMultiPrimaryPaletteSections({
         entries,
         layout: multiPrimaryLayout,
@@ -215,10 +197,9 @@ export function useWorktreeJumpPaletteListEntries({
         pushOpenTabsHeader,
         pushWorktreesHeader,
         pushOverflowHint,
-        handleExpandSection,
-        pushExtras
+        handleExpandSection
       })
-      pushExtras('after-workspaces')
+
       pushProjectAndMiddleSections()
       pushTasks()
       if (showCreateAction) {
@@ -229,13 +210,13 @@ export function useWorktreeJumpPaletteListEntries({
     if (middleLeadsSections) {
       pushProjectAndMiddleSections()
     }
-    pushExtras('leading')
+
     if (openTabsLeadSections) {
       pushOpenTabSection()
     }
-    pushExtras('before-workspaces')
+
     pushWorktreeSection()
-    pushExtras('after-workspaces')
+
     if (!middleLeadsSections) {
       pushProjectAndMiddleSections()
     }
@@ -249,7 +230,6 @@ export function useWorktreeJumpPaletteListEntries({
     return { listEntries: entries, defaultSelectionStart: 0 }
     // oxlint-disable-next-line react-hooks/exhaustive-deps -- translate() reads the UI language implicitly.
   }, [
-    botScopeEntries,
     handleExpandSection,
     hasQuery,
     middleLeadsSections,

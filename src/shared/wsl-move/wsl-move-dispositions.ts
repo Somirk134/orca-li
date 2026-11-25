@@ -103,15 +103,9 @@ export const PERSISTED_STATE_DISPOSITIONS = {
   automationRuns: moveDisposition(19, {
     note: "An in-flight run in scope blocks the move. The desktop's history stays as written, beside its automation."
   }),
-  bots: notApplicableDisposition(
+  retiredBackgroundBotState: notApplicableDisposition(
     62,
-    "A bot's hidden project group is never offered for a move; the bot stays with its host."
-  ),
-  botsNewerAgents: notApplicableDisposition(62, 'Bots on newer agents; same as bots.'),
-  botOrder: notApplicableDisposition(62, 'Bot order; same as bots.'),
-  botsPermissionDefaultMigrated: notApplicableDisposition(
-    62,
-    'A one-time migration marker for bots.'
+    'Archived configuration stays with its profile.'
   ),
   orcadMigrationImportReceipts: notApplicableDisposition(67, 'Mover-owned.'),
   orcadMigrationEvictedReceipts: notApplicableDisposition(67, 'Mover-owned.'),

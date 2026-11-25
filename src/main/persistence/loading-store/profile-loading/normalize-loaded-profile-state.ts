@@ -1,3 +1,4 @@
+import { retireBackgroundBotState } from './retire-background-bot-state'
 import { retireAppPluginSettings } from '../../../../shared/settings/retired-app-plugin-settings'
 import { decodeSavedLocalPtyReference } from '../../restoring-sessions/saved-local-terminal-ids'
 import { normalizePersistedMobileClientTabSelections } from '../../../runtime/client/navigation/client-session-tab-selection-persistence'
@@ -10,13 +11,6 @@ import { normalizeOrcadMigrationStagedCatalogs } from '../../../../shared/orcad-
 import { normalizeWorkspaceLineageByChildKey } from '../../applying-settings/ui-interaction-merge'
 import { dropInferredParentsOverFolderParents } from '../workspace-lineage/folder-parent-lineage-persistence'
 import { normalizeCrossStoreLineageByChildKey } from '../../../../shared/worktree/lineage/cross-store-lineage-records'
-import { normalizePersistedBots, splitBotsByOlderBuildSupport } from '../../../../shared/bot-types'
-import { migrateRetiredBotAgent } from '../../../../shared/bots/bot-retired-agents'
-import {
-  markImmutableBotSnapshot,
-  orderBotsBySavedOrder
-} from '../../../../shared/bots/bot-lookup-index'
-import { withBotAutomationAgents } from '../../../bots/bot-automation-agent-sync'
 import {
   normalizeSshRemotePtyLease,
   normalizeSshTarget
@@ -42,11 +36,16 @@ import { normalizeRetiredNameRegistryMap } from '../project-catalog/retired-name
 import { hydrateWorktreeMetaAliasProjection } from '../worktree-metadata/worktree-meta-alias-projection'
 
 export function normalizeLoadedProfileState(
-  parsed: PersistedState,
+  incoming: PersistedState,
   terminal: PreparedLoadedTerminalSettings,
   profile: PreparedLoadedProfileSettings,
   markNeedsSave: () => void
 ): PersistedState {
+  const retired = retireBackgroundBotState(incoming)
+  const parsed = retired.state
+  if (retired.changed) {
+    markNeedsSave()
+  }
   const { defaults, migratedExternalVisibility, osc52ClipboardNoticePending } = terminal
   if (
     [
@@ -75,49 +74,6 @@ export function normalizeLoadedProfileState(
   const projectCatalog = normalizeLoadedProjectCatalog(parsed, markNeedsSave)
   // Normalize local first; host partitions drop global fields already owned here.
   const workspaceSession = normalizeLoadedLocalSession(parsed, defaults, markNeedsSave)
-  const parsedBotOrder = Array.isArray(parsed.botOrder)
-    ? parsed.botOrder.filter((id): id is string => typeof id === 'string')
-    : undefined
-  const savedBots = [
-    ...(Array.isArray(parsed.bots) ? parsed.bots : []),
-    ...(Array.isArray(parsed.botsNewerAgents) ? parsed.botsNewerAgents : [])
-  ]
-  const normalizedBots =
-    parsed.bots === undefined && parsed.botsNewerAgents === undefined
-      ? undefined
-      : normalizePersistedBots(savedBots)
-  // Saved Gemini CLI bots load as Antigravity bots; save once so the switch is on disk.
-  if (savedBots.some((bot) => migrateRetiredBotAgent(bot) !== bot)) {
-    markNeedsSave()
-  }
-  const allBots =
-    normalizedBots && parsedBotOrder
-      ? orderBotsBySavedOrder(normalizedBots, parsedBotOrder)
-      : normalizedBots
-  const { readable: bots, newer: botsNewerAgents } = allBots
-    ? splitBotsByOlderBuildSupport(allBots)
-    : { readable: undefined, newer: [] }
-  if (bots) {
-    markImmutableBotSnapshot(bots)
-  }
-  const hasStaleNewerBotState =
-    botsNewerAgents.length === 0 &&
-    (parsed.botsNewerAgents !== undefined || parsed.botOrder !== undefined)
-  if (
-    hasStaleNewerBotState ||
-    (botsNewerAgents.length > 0 && parsed.bots?.length !== bots?.length)
-  ) {
-    markNeedsSave()
-  }
-  if (allBots !== undefined && parsed.botsPermissionDefaultMigrated !== true) {
-    // Old bots were created with Ask; later explicit Ask overrides must survive reloads.
-    for (const bot of allBots) {
-      if (bot.permissionMode === 'ask') {
-        delete bot.permissionMode
-      }
-    }
-    markNeedsSave()
-  }
   const workspaceLineageByChildKey = normalizeWorkspaceLineageByChildKey(
     parsed.workspaceLineageByChildKey
   )
@@ -144,8 +100,6 @@ export function normalizeLoadedProfileState(
   })
 
   const {
-    botsNewerAgents: _parsedBotsNewerAgents,
-    botOrder: _parsedBotOrder,
     featureInteractionTelemetryBuckets: _retiredTrackingBuckets,
     ...restParsed
   }: PersistedState & { featureInteractionTelemetryBuckets?: unknown } = parsed
@@ -215,27 +169,8 @@ export function normalizeLoadedProfileState(
     sshPtyConsumerRecoveries: parsed.sshPtyConsumerRecoveries,
     migrationUnsupportedPtyEntries,
     legacyPaneKeyAliasEntries,
-    // Bots that switched agents before their automations followed: those catch up once.
-    automations: withBotAutomationAgents(
-      Array.isArray(parsed.automations) ? parsed.automations : [],
-      allBots ?? [],
-      markNeedsSave
-    ),
+    automations: Array.isArray(parsed.automations) ? parsed.automations : [],
     automationRuns: normalizeLoadedAutomationRuns(parsed, markNeedsSave),
-    ...(bots === undefined
-      ? {}
-      : {
-          bots,
-          botsPermissionDefaultMigrated: true as const,
-          ...(botsNewerAgents.length > 0
-            ? {
-                botsNewerAgents: markImmutableBotSnapshot(botsNewerAgents),
-                botOrder: markImmutableBotSnapshot(
-                  parsedBotOrder ?? (allBots ?? []).map((bot) => bot.id)
-                )
-              }
-            : {})
-        }),
     orcadMigrationImportReceipts: normalizeOrcadMigrationImportReceipts(
       parsed.orcadMigrationImportReceipts
     ),
