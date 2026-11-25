@@ -1,6 +1,6 @@
 /**
  * The renderer's stores of a UNC Windows-drive conversion (D1c): a converted workspace's quick-open
- * history, CSV and PDF view preferences and notebook interpreter choices gain a copy under its drive
+ * history, CSV and PDF view preferences gain a copy under its drive
  * path, as the WSL move's renderer rewrite does for a host (wsl-move-renderer-store-rewrites.ts).
  * Storage flushes lazily, so each startup re-applies a store unless this window's marker says it
  * landed; the marker is written only after the store's own write.
@@ -8,7 +8,6 @@
 import {
   convertedCsvColumnWidthsKey,
   convertedFileViewPreferenceKey,
-  convertedNotebookEnvironment,
   convertedQuickOpenHistoryScope,
   wslDriveUncRendererKeys
 } from '../../../../../shared/wsl-move/wsl-drive-unc-renderer-store-keys'
@@ -42,13 +41,6 @@ const STORE_REWRITES: Record<StoreId, (keys: WslDriveUncRendererKeys) => Promise
     )
     copyFileViewPreferences(csv.CSV_COLUMN_WIDTHS_STORAGE_KEY, (key) =>
       convertedCsvColumnWidthsKey(key, keys)
-    )
-  },
-  'notebook-environments': async (keys) => {
-    const { copyEnvironments } =
-      await import('../../../components/editor/notebook/kernel/ipynb-kernel-store')
-    copyEnvironments((filePath, environment) =>
-      convertedNotebookEnvironment(filePath, environment, keys)
     )
   }
 }

@@ -1,6 +1,6 @@
 /**
  * The renderer's stores of a committed WSL move: a moved workspace's quick-open history,
- * CSV and PDF view preferences and notebook interpreter choices gain a copy keyed for the WSL host,
+ * CSV and PDF view preferences gain a copy keyed for the WSL host,
  * beside the local entry a downgrade still reads. Native chats stay local (owner decision C).
  *
  * Storage here flushes lazily and main's flush before a ledger entry is only a request, so every
@@ -24,7 +24,6 @@ import {
 import {
   hostCsvColumnWidthsKey,
   hostFileViewPreferenceKey,
-  hostNotebookEnvironment,
   hostQuickOpenHistoryScope
 } from './wsl-move-renderer-store-keys'
 
@@ -53,13 +52,6 @@ const STORE_REWRITES: Record<
     )
     copyFileViewPreferences(csv.CSV_COLUMN_WIDTHS_STORAGE_KEY, (key) =>
       hostCsvColumnWidthsKey(key, scope)
-    )
-  },
-  'notebook-environments': async (scope) => {
-    const { copyEnvironments } =
-      await import('../../../components/editor/notebook/kernel/ipynb-kernel-store')
-    copyEnvironments((filePath, environment) =>
-      hostNotebookEnvironment(filePath, environment, scope)
     )
   }
 }

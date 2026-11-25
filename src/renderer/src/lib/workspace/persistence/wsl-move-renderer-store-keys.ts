@@ -4,7 +4,6 @@
  */
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../../shared/execution-host/execution-host'
 import { normalizeRuntimePathForComparison } from '../../../../../shared/file-access/cross-platform-path'
-import type { PythonEnvironment } from '../../../../../shared/editor/notebooks/notebook-kernel-types'
 import type { WslMoveRendererRewriteScope } from '../../../../../shared/wsl-move/wsl-move-renderer-rewrite-scope'
 
 function parseArray(value: string): unknown[] | null {
@@ -79,21 +78,4 @@ export function hostCsvColumnWidthsKey(
   }
   const hostFileKey = hostFileViewPreferenceKey(parsed[0], move)
   return hostFileKey === null ? null : JSON.stringify([hostFileKey, parsed[1]])
-}
-
-/**
- * A notebook's interpreter choice, keyed by its host path. A Windows interpreter cannot run on the
- * host, so only an interpreter inside the distro carries over; the host picks again otherwise.
- */
-export function hostNotebookEnvironment(
-  filePath: string,
-  environment: PythonEnvironment,
-  move: WslMoveRendererRewriteScope
-): [string, PythonEnvironment] | null {
-  const hostFilePath = move.hostPath(filePath)
-  if (hostFilePath === null || !move.inMovedRoot(hostFilePath)) {
-    return null
-  }
-  const interpreter = move.hostPath(environment.path)
-  return interpreter === null ? null : [hostFilePath, { ...environment, path: interpreter }]
 }

@@ -1,40 +1,24 @@
-import { isImeOwnedKeyboardEvent } from '@/lib/text-input/ime/ime-composition-keyboard-event'
 import { useCallback, useMemo, useState } from 'react'
-import { AlertCircle, Save } from 'lucide-react'
+import { AlertCircle, Eraser, Save } from 'lucide-react'
 import { computeEditorFontSize } from '../../../../../../shared/editor/editor-font-zoom'
 import { NEW_IPYNB_CONTENT } from '../../../../../../shared/editor/notebooks/new-ipynb-content'
 import { useAppStore } from '@/store/index'
-import { Button } from '@/components/ui/button'
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle
-} from '@/components/ui/dialog'
 import { useShortcutKeyDetails } from '@/lib/keyboard/useShortcutLabel'
 import { useTranslate } from '@/i18n/use-translate'
 import { editorShortcutMatches } from '../../commands/editor-shortcuts'
-import { getShortcutPlatform } from '@/lib/keyboard/shortcut-platform'
-import { findFirstIndexedWorktree } from '@/lib/workspace/ownership/worktree-runtime-owner-index'
 import { IpynbCellToolbar, IpynbToolbarButton } from '../cells/IpynbCellToolbar'
 import { IpynbCellSource } from '../cells/IpynbCellEditor'
-import { IpynbCellRunOutputs, IpynbCellRunPrompt } from '../outputs/IpynbCellRun'
-import { IpynbKernelToolbar } from '../kernel/IpynbKernelToolbar'
+import { IpynbCellOutputs } from '../outputs/IpynbCellOutputs'
 import { parseIpynb } from './ipynb-parse'
+import { clearIpynbOutputs } from './ipynb-cell-mutations'
 import { hasIpynbSourceDraft, useIpynbDocumentEditing } from './useIpynbDocumentEditing'
 import { getIpynbCellKey } from './ipynb-source-drafts'
-import { useIpynbCellExecution } from '../kernel/useIpynbCellExecution'
-import { resolveNotebookExecutionHost } from '../kernel/ipynb-execution-host'
 import { useIpynbScrollRestoration } from './useIpynbScrollRestoration'
-import { selectWorktreesByRepo } from '@/store/workspaces/catalog/workspace-record-fields'
 
 type IpynbViewerProps = {
   content: string
   fileId: string
   filePath: string
-  worktreeId: string
   scrollCacheKey: string
   onContentChange: (content: string) => void
   onDirtyStateHint: (dirty: boolean) => void
@@ -45,7 +29,6 @@ export default function IpynbViewer({
   content: fileContent,
   fileId,
   filePath,
-  worktreeId,
   scrollCacheKey,
   onContentChange,
   onDirtyStateHint,
@@ -54,10 +37,6 @@ export default function IpynbViewer({
   const content = fileContent === '' ? NEW_IPYNB_CONTENT : fileContent
   const t = useTranslate()
   const editorFontZoomLevel = useAppStore((s) => s.editorFontZoomLevel)
-  const rootPath = useAppStore(
-    (s) => findFirstIndexedWorktree(selectWorktreesByRepo(s), worktreeId)?.path ?? null
-  )
-  const executionHost = useAppStore((s) => resolveNotebookExecutionHost(s, worktreeId))
   const [editingCellKey, setEditingCellKey] = useState<string | null>(null)
   const parsed = useMemo(() => {
     try {
@@ -91,13 +70,6 @@ export default function IpynbViewer({
     onDirtyStateHint,
     onDeactivateEditor: deactivateEditor
   })
-  const execution = useIpynbCellExecution({
-    filePath,
-    worktreeId,
-    rootPath,
-    flushSourceDrafts,
-    applyContent
-  })
   useIpynbScrollRestoration(rootRef, scrollCacheKey, parsed.notebook !== null)
   const saveShortcut = useShortcutKeyDetails('editor.save')
   const fontSize = computeEditorFontSize(13, editorFontZoomLevel)
@@ -119,29 +91,6 @@ export default function IpynbViewer({
     [saveNotebook]
   )
 
-  // Shift+Enter runs a cell and moves to the next; Cmd/Ctrl+Enter runs it in place.
-  const handleCellKeyDownCapture = (
-    event: React.KeyboardEvent<HTMLElement>,
-    index: number
-  ): void => {
-    const mod = getShortcutPlatform() === 'darwin' ? event.metaKey : event.ctrlKey
-    if (
-      isImeOwnedKeyboardEvent(event) ||
-      event.key !== 'Enter' ||
-      event.altKey ||
-      event.shiftKey === mod
-    ) {
-      return
-    }
-    event.preventDefault()
-    event.stopPropagation()
-    execution.runCell(index)
-    if (event.shiftKey) {
-      // Focusing the next cell's preview also ends editing here, so repeated presses walk the notebook.
-      event.currentTarget.nextElementSibling?.querySelector<HTMLElement>('[tabindex="0"]')?.focus()
-    }
-  }
-
   if (parsed.error || !parsed.notebook) {
     return (
       <div className="flex h-full items-center justify-center bg-editor-surface p-6 text-sm text-muted-foreground">
@@ -162,8 +111,6 @@ export default function IpynbViewer({
   }
 
   const { notebook } = parsed
-  // Kernels are local Python only; other notebooks still render and edit.
-  const canRun = notebook.language === 'python' && executionHost === 'local'
   return (
     <div
       ref={setRootRef}
@@ -182,14 +129,12 @@ export default function IpynbViewer({
         </span>
         <span>{notebook.language}</span>
         <div className="ml-auto flex items-center gap-2">
-          {canRun ? (
-            <IpynbKernelToolbar
-              filePath={filePath}
-              rootPath={rootPath}
-              onRunAll={() => execution.runAll(notebook.cells.length)}
-              onClearAll={execution.clearAllOutputs}
-            />
-          ) : null}
+          <IpynbToolbarButton
+            label={t('auto.components.editor.IpynbViewer.clearAll', 'Clear all outputs')}
+            onClick={() => applyContent(clearIpynbOutputs(flushSourceDrafts()))}
+          >
+            <Eraser className="size-3.5" />
+          </IpynbToolbarButton>
           <IpynbToolbarButton
             label={t('auto.components.editor.IpynbViewer.15ec40a735', 'Save notebook')}
             shortcut={saveShortcut}
@@ -211,20 +156,13 @@ export default function IpynbViewer({
               ? (sourceDrafts[cellKey] ?? '')
               : cell.source
             return (
-              <section
-                key={cellKey}
-                className="group relative flex gap-2 py-1.5"
-                onKeyDownCapture={(event) => handleCellKeyDownCapture(event, index)}
-              >
+              <section key={cellKey} className="group relative flex gap-2 py-1.5">
                 {/* Mirrors the code surface's border and padding so the count shares the first line's box. */}
                 <div className="flex w-12 shrink-0 justify-center border-y border-transparent py-1">
                   {cell.kind === 'code' ? (
-                    <IpynbCellRunPrompt
-                      filePath={filePath}
-                      cellKey={cellKey}
-                      executionCount={cell.executionCount}
-                      onRun={() => execution.runCell(index)}
-                    />
+                    <span className="flex h-5 items-center font-mono text-2xs text-muted-foreground">
+                      [{cell.executionCount ?? ' '}]
+                    </span>
                   ) : null}
                 </div>
                 <div className="min-w-0 flex-1">
@@ -241,7 +179,7 @@ export default function IpynbViewer({
                     }
                     onChange={(nextSource) => updateCellSource(index, nextSource)}
                   />
-                  <IpynbCellRunOutputs filePath={filePath} cellKey={cellKey} cell={cell} />
+                  <IpynbCellOutputs cell={cell} />
                 </div>
                 <IpynbCellToolbar
                   kind={cell.kind}
@@ -257,36 +195,6 @@ export default function IpynbViewer({
           })
         )}
       </div>
-      <Dialog
-        open={execution.pendingRun !== null}
-        onOpenChange={(open) => {
-          if (!open) {
-            execution.cancelPendingRun()
-          }
-        }}
-      >
-        <DialogContent surface="security" className="max-w-md sm:max-w-md" showCloseButton={false}>
-          <DialogHeader>
-            <DialogTitle className="text-sm">
-              {t('auto.components.editor.IpynbViewer.9e06ae5d36', 'Run Notebook Code?')}
-            </DialogTitle>
-            <DialogDescription className="text-xs">
-              {t(
-                'auto.components.editor.IpynbViewer.10ed04a685',
-                'Notebook cells execute local Python on this machine from the notebook folder. Only run cells from files you trust.'
-              )}
-            </DialogDescription>
-          </DialogHeader>
-          <DialogFooter className="gap-2">
-            <Button type="button" variant="outline" size="sm" onClick={execution.cancelPendingRun}>
-              {t('auto.components.editor.IpynbViewer.7f0d7077c6', 'Cancel')}
-            </Button>
-            <Button type="button" size="sm" autoFocus onClick={execution.confirmPendingRun}>
-              {t('auto.components.editor.IpynbViewer.859bf9fc21', 'Run cell')}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
     </div>
   )
 }

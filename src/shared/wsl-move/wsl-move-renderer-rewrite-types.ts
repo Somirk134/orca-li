@@ -4,8 +4,7 @@ import type { WslMappedDrive } from './wsl-mapped-drive-paths'
 /** The renderer-side stores, in run order; main registers each so the ledger waits on it. */
 export const WSL_MOVE_RENDERER_REWRITE_STORE_IDS = [
   'quick-open-history',
-  'file-view-preferences',
-  'notebook-environments'
+  'file-view-preferences'
 ] as const
 
 export type WslMoveRendererRewriteStoreId = (typeof WSL_MOVE_RENDERER_REWRITE_STORE_IDS)[number]

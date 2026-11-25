@@ -1,6 +1,6 @@
 /**
  * The window's half of a UNC Windows-drive conversion (D1c): its stores (quick-open history, file
- * view preferences, notebook interpreters) live in the renderer's own storage, so it converts them
+ * view preferences) live in the renderer's own storage, so it converts them
  * once it opens and records each here. The journal goes once every store is recorded.
  */
 import type { WslDriveUncPendingRendererRewrite } from '../../../shared/wsl-move/wsl-drive-unc-renderer-store-keys'

@@ -5,7 +5,6 @@
  */
 import { normalizeRuntimePathForComparison } from '../file-access/cross-platform-path'
 import { LOCAL_EXECUTION_HOST_ID } from '../execution-host/execution-host'
-import type { PythonEnvironment } from '../editor/notebooks/notebook-kernel-types'
 import { wslUncDrivePathToWindows } from '../file-access/wsl-paths'
 
 /** A converted conversion's renderer half, as main lists it. */
@@ -126,14 +125,4 @@ export function convertedCsvColumnWidthsKey(
   }
   const fileKey = convertedFileViewPreferenceKey(parsed[0], keys)
   return fileKey === null ? null : JSON.stringify([fileKey, parsed[1]])
-}
-
-/** A notebook's interpreter choice, keyed by its path; the interpreter's own path still names it. */
-export function convertedNotebookEnvironment(
-  filePath: string,
-  environment: PythonEnvironment,
-  keys: WslDriveUncRendererKeys
-): [string, PythonEnvironment] | null {
-  const nextPath = keys.path(filePath)
-  return nextPath === null ? null : [nextPath, environment]
 }

@@ -104,7 +104,7 @@ function parseDisplayItems(data: unknown): IpynbOutputItem[] {
     })
 }
 
-export function parseIpynbOutput(rawOutput: unknown): IpynbOutput | null {
+function parseIpynbOutput(rawOutput: unknown): IpynbOutput | null {
   if (!isRecord(rawOutput) || typeof rawOutput.output_type !== 'string') {
     return null
   }

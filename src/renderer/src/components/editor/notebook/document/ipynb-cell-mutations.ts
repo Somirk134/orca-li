@@ -139,54 +139,6 @@ export function moveIpynbCell(content: string, index: number, direction: -1 | 1)
   return serializeNotebook(root)
 }
 
-export function updateIpynbCellRun(
-  content: string,
-  index: number,
-  outputs: Record<string, unknown>[],
-  executionCount: number | null
-): string {
-  const root = parseNotebookRoot(content)
-  applyIpynbCellRun(root, index, outputs, executionCount)
-  return serializeNotebook(root)
-}
-
-function applyIpynbCellRun(
-  root: Record<string, unknown>,
-  index: number,
-  outputs: Record<string, unknown>[],
-  executionCount: number | null
-): void {
-  const cell = ensureCell(root, index)
-  // Like Jupyter, store stream text as lines so notebook diffs stay line-oriented.
-  cell.outputs = outputs.map((output) =>
-    output.output_type === 'stream' && typeof output.text === 'string'
-      ? { ...output, text: splitIpynbSource(output.text) }
-      : output
-  )
-  cell.execution_count = executionCount
-}
-
-export function updateIpynbCellRuns(
-  content: string,
-  updates: { index: number; outputs: Record<string, unknown>[]; executionCount: number | null }[]
-): string {
-  if (updates.length === 0) {
-    return content
-  }
-  const root = parseNotebookRoot(content)
-  let changed = false
-  for (const update of updates) {
-    try {
-      applyIpynbCellRun(root, update.index, update.outputs, update.executionCount)
-      changed = true
-    } catch {
-      // Preserve the successful prefix when a later cell no longer exists.
-      break
-    }
-  }
-  return changed ? serializeNotebook(root) : content
-}
-
 export function clearIpynbOutputs(content: string): string {
   const root = parseNotebookRoot(content)
   for (const cell of Array.isArray(root.cells) ? root.cells : []) {
@@ -195,22 +147,5 @@ export function clearIpynbOutputs(content: string): string {
       cell.execution_count = null
     }
   }
-  return serializeNotebook(root)
-}
-
-/** Gives every cell an nbformat 4.5 id, as Jupyter does when it upgrades a 4.4 notebook. */
-export function withIpynbCellIds(content: string): string {
-  const root = parseNotebookRoot(content)
-  const cells = Array.isArray(root.cells) ? root.cells.filter(isRecord) : []
-  if (cells.every((cell) => typeof cell.id === 'string')) {
-    return content
-  }
-  for (const cell of cells) {
-    cell.id = typeof cell.id === 'string' ? cell.id : createBrowserUuid()
-  }
-  root.nbformat_minor = Math.max(
-    typeof root.nbformat_minor === 'number' ? root.nbformat_minor : 0,
-    5
-  )
   return serializeNotebook(root)
 }

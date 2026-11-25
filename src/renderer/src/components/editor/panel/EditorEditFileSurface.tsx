@@ -335,7 +335,6 @@ export function EditorEditFileSurface({
       content={currentContent}
       fileId={activeFile.id}
       filePath={activeFile.filePath}
-      worktreeId={activeFile.worktreeId}
       scrollCacheKey={`${editorViewStateKey}:notebook`}
       onContentChange={handleContentChange}
       onDirtyStateHint={handleDirtyStateHint}

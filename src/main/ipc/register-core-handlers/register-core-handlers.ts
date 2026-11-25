@@ -32,7 +32,6 @@ import { registerAiVaultHandlers } from '../ai-vault/ai-vault'
 import { registerAiVaultSearchHandlers } from '../ai-vault/ai-vault-search'
 import { registerNativeChatHandlers } from '../native-chat'
 import { registerNotificationHandlers } from '../notifications/notifications'
-import { registerNotebookHandlers } from '../notebook'
 import { registerOnboardingHandlers } from '../onboarding'
 import { registerDashboardPopoutHandlers } from '../dashboard/dashboard-popout'
 import { registerWorkspaceSpaceWindowHandlers } from '../workspace-space/workspace-space-window'
@@ -164,7 +163,6 @@ export async function registerCoreHandlers(
     registerStatsHandlers(stats)
     registerMemoryHandlers(store)
     registerNotificationHandlers(store, runtime)
-    registerNotebookHandlers(store)
     registerOnboardingHandlers(store)
     registerDashboardPopoutHandlers(store, keybindings)
     registerWorkspaceSpaceWindowHandlers(store)

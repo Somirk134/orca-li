@@ -7,10 +7,6 @@ export const LOCAL_STORAGE_MODULE_DISPOSITIONS: Record<string, WslMoveFieldDispo
     disposition: 'rewrite-desktop',
     item: 42
   },
-  'src/renderer/src/components/editor/notebook/kernel/ipynb-kernel-store.ts': {
-    disposition: 'rewrite-desktop',
-    item: 43
-  },
   'src/renderer/src/lib/agent-session/launch/structured-agent-session-launch-persistence.ts':
     notApplicableDisposition(
       44,
