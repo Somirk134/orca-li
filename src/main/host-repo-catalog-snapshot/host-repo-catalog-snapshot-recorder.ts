@@ -17,7 +17,7 @@ export type HostRepoCatalogSnapshotStore = {
 
 type SavedEnvironment = { id: string; orcadDeployment?: OrcadDeploymentLink | null }
 
-/** Paired servers and recipe VMs are out of scope: only a WSL host is routinely stopped while saved. */
+/** Paired servers are out of scope: only a WSL host is routinely stopped while saved. */
 export function recordHostRepoCatalogAnswer(
   store: Pick<HostRepoCatalogSnapshotStore, 'setHostRepoCatalogSnapshot'>,
   environment: SavedEnvironment,

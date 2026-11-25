@@ -49,8 +49,6 @@ import { onRuntimeEnvironmentStatusPublished } from '../status/runtime-environme
 import { watchRuntimeEnvironmentRegistry } from '../catalog/runtime-environment-preference'
 import { getRuntimeEnvironmentTransportGeneration } from '../connections/runtime-environment-transport-generation'
 import { getRuntimeEnvironmentRegistryRoot } from '../catalog/runtime-environment-registry-root'
-import { recipeVmServerState } from '../managed-orcad/runtime-environment-recipe-vm-wake'
-import { RECIPE_VM_PHONE_OPEN_HOLD_MS } from '../../../../shared/remote-runtime/recipe-vm-wake'
 
 const retirementListeners = new Set<(environmentId: string) => void>()
 
@@ -61,10 +59,8 @@ export function retireMobileDesktopRelayEnvironment(environmentId: string): void
 }
 
 // Why: a WSL host is this desktop's own distro; a phone reaches it only while it already runs.
-// A phone's open of a sleeping recipe VM is answered before the phone itself gives up.
 const PHONE_CALL_PREPARATION: ManagedRuntimeCallPreparation = {
-  wslStart: 'never',
-  recipeVmHoldMs: RECIPE_VM_PHONE_OPEN_HOLD_MS
+  wslStart: 'never'
 }
 
 /** Servers a phone may reach, each with its WSL host reach (null for any other server). */
@@ -162,9 +158,6 @@ export function createRuntimeEnvironmentMobileRelayHosts(): MobileDesktopRelayHo
         environmentId,
         fence: relayHostFence(environment),
         pairingRevision: pairingRevision(environment),
-        ...(prepared.wokenPairingRevision === pairingRevision(environment)
-          ? { wokenByOpening: true as const }
-          : {}),
         pairing: getPreferredPairingOffer(environment)
       }
     },
@@ -185,8 +178,6 @@ export function createRuntimeEnvironmentMobileRelayHosts(): MobileDesktopRelayHo
             : {})
         }
       ),
-    serverStateForOpening: async (environmentId) =>
-      await recipeVmServerState(userDataPath, environmentId),
     userDisconnects: runtimeEnvironmentManualDisconnectCount,
     hostsBrowserPage: pairedRuntimeBrowserClientHostsPage,
     browserHostClientId: pairedRuntimeBrowserClientHostId,

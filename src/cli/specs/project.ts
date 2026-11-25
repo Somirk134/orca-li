@@ -120,7 +120,7 @@ export const PROJECT_COMMAND_SPECS: CommandSpec[] = [
       'Path and availability state changes are only supported for independent setup records.'
     ],
     examples: [
-      'orca project setup-update --setup github:stablyai/orca::gpu --display-name "GPU VM"',
+      'orca project setup-update --setup github:stablyai/orca::gpu --display-name "GPU host"',
       'orca project setup-update --setup github:stablyai/orca::gpu --path /srv/orca --state ready --json'
     ]
   },

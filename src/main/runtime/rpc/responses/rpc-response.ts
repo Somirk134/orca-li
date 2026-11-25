@@ -5,11 +5,6 @@ import { BotSessionRefusedError } from '../../../bots/bot-session-refused-error'
 import { AgentConversationRefusal } from '../../agent-conversations/agent-conversation-refusal'
 import { McpServersError } from '../../../mcp-servers/mcp-servers-error'
 import { SparsePresetValidationError } from '../../../../shared/worktree/creation/sparse-preset-failure'
-import {
-  RECIPE_VM_REFUSAL_CODES,
-  RecipeVmWakeUnavailableError
-} from '../../../../shared/remote-runtime/recipe-vm-wake'
-import { RecipeWorkspaceRemovalError } from '../../../../shared/remote-runtime/ephemeral-vm-recipes/recipe-host-removal'
 import { formatTerminalStartFailure } from '../../../../shared/terminal/pty/lifecycle/terminal-start-failure'
 // Centralize the runtimeId envelope and error-code contracts that clients use for decisions and display.
 import { AGENT_LAUNCH_SURFACE_UNAVAILABLE_CODE } from '../../../../shared/agent-launch/contracts/agent-launch-surface'
@@ -84,7 +79,7 @@ const COMPUTER_PASSTHROUGH_CODES: ReadonlySet<string> = new Set(Object.values(CO
 const LINEAR_PASSTHROUGH_CODES: ReadonlySet<string> = new Set(LINEAR_ERROR_CODES)
 const STRUCTURED_RUNTIME_PASSTHROUGH_CODES: ReadonlySet<string> = new Set([
   ...CONNECTOR_ACT_ERROR_CODES,
-  ...RECIPE_VM_REFUSAL_CODES,
+  'runtime_manually_disconnected',
   WORKTREE_CREATE_COLLISION_CODE,
   WORKTREE_CREATE_EXACT_NAME_TAKEN_CODE,
   AGENT_LAUNCH_SURFACE_UNAVAILABLE_CODE,
@@ -187,13 +182,6 @@ export function mapRuntimeError(id: string, meta: RpcEnvelopeMeta, error: unknow
   }
   if (error instanceof AgentConversationRefusal || error instanceof McpServersError) {
     return errorResponse(id, meta, error.code, message)
-  }
-  // A recipe workspace removal keeps its environment's own code (archive hook, PTY stop, selector).
-  if (
-    error instanceof RecipeVmWakeUnavailableError ||
-    error instanceof RecipeWorkspaceRemovalError
-  ) {
-    return errorResponse(id, meta, error.code, message, 'data' in error ? error.data : undefined)
   }
   if (
     error instanceof BranchSwitchCollisionError ||

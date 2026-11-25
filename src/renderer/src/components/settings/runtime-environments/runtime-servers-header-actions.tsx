@@ -1,7 +1,6 @@
 import { useRef } from 'react'
-import { ArrowUpRight, ChevronDown, Cloud, Link2, Plus, TerminalSquare } from 'lucide-react'
+import { ChevronDown, Link2, Plus, TerminalSquare } from 'lucide-react'
 import { useTranslate } from '@/i18n/use-translate'
-import { useAppStore } from '@/store/index'
 import { Button } from '../../ui/button'
 import { ButtonGroup } from '../../ui/button-group'
 import {
@@ -45,7 +44,6 @@ export function RuntimeServersHeaderActions(): React.JSX.Element {
   const t = useTranslate()
   const { setDialog, addButtonRef } = useRuntimeServersPage()
   const addMenuTriggerRef = useRef<HTMLButtonElement>(null)
-  const openSettingsTarget = useAppStore((state) => state.openSettingsTarget)
   const canInstall = getManagedOrcadApi() !== undefined
 
   return (
@@ -96,22 +94,6 @@ export function RuntimeServersHeaderActions(): React.JSX.Element {
               onSelect={() => setDialog('install')}
             />
           ) : null}
-          <AddServerMenuItem
-            icon={<Cloud />}
-            label={t('auto.components.settings.serverList.cloudVm', 'Cloud VM')}
-            trailing={<ArrowUpRight className="ml-auto" />}
-            description={t(
-              'auto.components.settings.serverList.cloudVmHelp',
-              'Created per workspace from an environment recipe.'
-            )}
-            onSelect={() =>
-              openSettingsTarget({
-                pane: 'experimental',
-                repoId: null,
-                sectionId: 'ephemeral-vms'
-              })
-            }
-          />
         </DropdownMenuContent>
       </DropdownMenu>
     </ButtonGroup>

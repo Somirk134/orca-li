@@ -115,7 +115,6 @@ export function usePluginPageAction({
           shortcuts={model.shortcuts}
           replacements={model.replacements}
           editorFileTypes={model.editorFileTypes}
-          installed={plugin}
           official={plugin.official}
           publisher={plugin.publisher}
           managedByTeams={plugin.managedByTeams}
@@ -214,7 +213,6 @@ export function usePluginPageAction({
           reading={preview === null && !model.stale}
           failed={model.previewFailed}
           onRetry={model.retryPreview}
-          installed={null}
           official={listing.official}
           publisher={entry.publisher ?? ''}
           managedByTeams={listing.managedByTeams}

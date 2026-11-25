@@ -11,9 +11,7 @@ export function pluginTrustLabel(trust: PluginTrust, t: Translate = translate): 
     if (trust.serversOnly) {
       return t('auto.components.settings.pluginConsentCopy.addsMcpServers', 'Adds MCP servers')
     }
-    return trust.recipesOnly
-      ? t('auto.components.settings.pluginConsentCopy.addsVmRecipes', 'Adds VM recipes')
-      : t('auto.components.settings.pluginConsentCopy.addsCommands', 'Adds commands')
+    return t('auto.components.settings.pluginConsentCopy.addsCommands', 'Adds commands')
   }
   if (trust.panel) {
     return trust.editor

@@ -9,7 +9,6 @@ import type { PluginFileMatch } from '../contributions/plugin-file-match'
 import { validatePluginStatusBarItems } from '../contributions/plugin-status-bar-item-contribution'
 
 type IdentifiedContribution = { id: string }
-type PathContribution = { path: string }
 
 type ContributionValidationManifest = {
   main?: string
@@ -24,7 +23,6 @@ type ContributionValidationManifest = {
     hooks: { event: string }[]
     languagePacks: { locale: string }[]
     keybindings: { command: string; key: string; when?: 'global' | 'workspace' }[]
-    vmRecipes: PathContribution[]
     themes: IdentifiedContribution[]
     terminalThemes: IdentifiedContribution[]
     iconThemes: IdentifiedContribution[]
@@ -148,13 +146,6 @@ export function validatePluginManifestContributions(
     String,
     'mcpServers',
     'MCP server name',
-    ctx
-  )
-  rejectDuplicateValues(
-    manifest.contributes.vmRecipes,
-    (entry) => (entry as PathContribution).path,
-    'vmRecipes',
-    'vmRecipes path',
     ctx
   )
   const keybindingIdentities = new Set<string>()

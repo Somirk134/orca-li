@@ -5,15 +5,13 @@ import type { ExecutionHostId } from '../../../../../shared/execution-host/execu
 export function resolveComposerAddProjectDefaultHostId({
   projectHostSetupOptions,
   selectedProjectHostSetupId,
-  selectedRepoExecutionHostId,
-  selectedEphemeralVmRecipeId
+  selectedRepoExecutionHostId
 }: {
   projectHostSetupOptions?: readonly ProjectHostSetupOption[]
   selectedProjectHostSetupId?: string | null
   selectedRepoExecutionHostId?: ExecutionHostId | null
-  selectedEphemeralVmRecipeId?: string | null
 }): ExecutionHostId | null {
-  if (!selectedEphemeralVmRecipeId && projectHostSetupOptions && selectedProjectHostSetupId) {
+  if (projectHostSetupOptions && selectedProjectHostSetupId) {
     const isSelected = (candidate: { id: string; hostId: ExecutionHostId }): boolean =>
       candidate.id === selectedProjectHostSetupId &&
       (!selectedRepoExecutionHostId || candidate.hostId === selectedRepoExecutionHostId)

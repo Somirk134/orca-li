@@ -109,17 +109,14 @@ export const CORE_HANDLERS: Record<string, CommandHandler> = {
       process.exitCode = result.exitCode
       return
     }
-    const projectRootValue = flags.get('project-root')
-    const projectRoot = typeof projectRootValue === 'string' ? projectRootValue : null
     const noPairing = flags.get('no-pairing') === true
     const mobilePairing = flags.get('mobile-pairing') === true
     const grantDesktopControl = flags.get('grant-desktop-control') === true
     const allowPublic = flags.get('allow-public') === true
     const refusePublic = flags.get('refuse-public') === true
-    const recipeJson = flags.get('recipe-json') === true
     const force = flags.get('force') === true
     const supervise = flags.get('supervise') === true
-    const superviseError = getServeSuperviseValidationError({ supervise, recipeJson })
+    const superviseError = getServeSuperviseValidationError({ supervise })
     if (superviseError) {
       throw new RuntimeClientError('invalid_argument', superviseError)
     }
@@ -130,9 +127,7 @@ export const CORE_HANDLERS: Record<string, CommandHandler> = {
       mobilePairing,
       grantDesktopControl,
       allowPublic,
-      refusePublic,
-      recipeJson,
-      projectRoot
+      refusePublic
     })
     if (validationError) {
       throw new RuntimeClientError('invalid_argument', validationError)
@@ -148,8 +143,6 @@ export const CORE_HANDLERS: Record<string, CommandHandler> = {
       noPairing,
       mobilePairing,
       grantDesktopControl,
-      recipeJson,
-      projectRoot,
       ...(allowPublic ? { allowPublic: true } : {}),
       ...(refusePublic ? { refusePublic: true } : {}),
       ...(force ? { force: true } : {}),

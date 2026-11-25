@@ -45,7 +45,7 @@ export function pluginPageExecutionProfile({
 export type PluginTrust = {
   /** Its own process with full access. */
   worker: boolean
-  /** Commands, shortcuts, recipes or agent instructions that act under your authority. */
+  /** Commands, shortcuts or agent instructions that act under your authority. */
   declarative: boolean
   /** Publisher code drawing a view inside Orca (a panel or an editor); trusted, not sandboxed. */
   panel: boolean
@@ -53,8 +53,6 @@ export type PluginTrust = {
   editor: boolean
   /** Known to add a sidebar panel. */
   sidebarPanel: boolean
-  /** Its only declarative contributions are VM recipes. */
-  recipesOnly: boolean
   /** Its only declarative contributions are MCP servers for your agents. */
   serversOnly: boolean
 }
@@ -119,7 +117,6 @@ export function pluginTrust({
     panel,
     editor: points?.has('customEditors') === true,
     sidebarPanel: points?.has('panels') === true,
-    recipesOnly: only('vmRecipes'),
     serversOnly: only('mcpServers')
   }
 }
@@ -130,7 +127,6 @@ const NOTHING_RUNS: PluginTrust = {
   panel: false,
   editor: false,
   sidebarPanel: false,
-  recipesOnly: false,
   serversOnly: false
 }
 

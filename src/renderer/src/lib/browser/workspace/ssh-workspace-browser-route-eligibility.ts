@@ -32,7 +32,7 @@ export function resolveSshWorkspaceBrowserRouteEligibility(
   // WSL pages use the paired-runtime tunnel over wsl.exe, never SSH/localhost-forwarded routing.
   const deployment = environment && getOrcadSshDeployment(environment)
   const targetId = parsed?.kind === 'ssh' ? parsed.targetId : deployment?.sshTargetId
-  // Why: a recipe VM's target is never a direct workspace host, but routes pages as its deployment's.
+  // Runtime-owned targets route browser pages through their server deployment.
   if (!targetId || (parsed?.kind === 'ssh' && isRuntimeOwnedSshTargetId(targetId))) {
     return null
   }

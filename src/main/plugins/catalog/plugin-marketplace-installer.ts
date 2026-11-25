@@ -6,8 +6,6 @@ import type { PluginManifest } from '../../../shared/plugins/manifest/plugin-man
 import type { PluginHostImages } from '../../../shared/plugins/images/plugin-image-url'
 import type { PluginImageCache } from '../media/plugin-image-cache'
 import { cachePluginPreviewImages } from './plugin-marketplace-preview-images'
-import { readPluginVmRecipeIdentities } from '../contributions/plugin-vm-recipe-identities'
-import type { PluginVmRecipeIdentities } from '../../../shared/plugins/approval/plugin-update-access-growth'
 import { pluginCatalogReleaseCompatibilityError } from '../../../shared/plugins/manifest/plugin-manifest-compatibility'
 import { isQualifiedPluginKey } from '../../../shared/plugins/manifest/plugin-manifest'
 import { getUserPluginsDir } from '../discovery/plugin-discovery'
@@ -51,8 +49,6 @@ export type PluginMarketplaceInstallPreview = {
   blockedByKillList?: PluginBlockNotice
   /** The manifest's images, verified at preview and cached by hash. */
   images?: PluginHostImages
-  /** What each recipe file can run, read before the staging tree is deleted; null if unreadable. */
-  vmRecipeIdentities?: PluginVmRecipeIdentities
   /** The catalog now points at a different repository than the installed copy came from. */
   repositoryMoved?: true
 }
@@ -122,10 +118,6 @@ export class PluginMarketplaceInstaller {
         stagingDirectory,
         inspection.manifest
       )
-      const vmRecipeIdentities =
-        inspection.manifest.contributes.vmRecipes.length > 0
-          ? await readPluginVmRecipeIdentities(stagingDirectory, inspection.manifest)
-          : undefined
       // Why every preview, not only updates: an install link to an installed plugin replaces it too.
       const moved = marketplaceInstallMoved(await this.readLockEntry(pluginKey), listing.source)
       return {
@@ -144,7 +136,6 @@ export class PluginMarketplaceInstaller {
         bundled: listing.bundled,
         ...(listing.blockedByKillList ? { blockedByKillList: listing.blockedByKillList } : {}),
         ...(images ? { images } : {}),
-        ...(vmRecipeIdentities !== undefined ? { vmRecipeIdentities } : {}),
         ...(moved ? { repositoryMoved: true as const } : {})
       }
     } finally {

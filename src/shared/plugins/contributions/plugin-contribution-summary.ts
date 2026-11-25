@@ -88,7 +88,6 @@ export function pluginContributionSummary(
       (binding) => binding.key,
       (binding) => binding.command
     ),
-    ...named('vmRecipes', c.vmRecipes, (recipe) => recipe.path),
     ...named('themes', c.themes, (theme) => theme.title),
     ...named('terminalThemes', c.terminalThemes, (theme) => theme.title),
     ...named('iconThemes', c.iconThemes, (theme) => theme.title),

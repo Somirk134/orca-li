@@ -2,8 +2,6 @@ import { defineFixture } from '../../../component-fixtures/component-fixture'
 import type { ProjectHostSetupOption } from '@/lib/workspace/creation/project-host-setup-options'
 import WorkspaceRunTargetCombobox from './WorkspaceRunTargetCombobox'
 
-// Shape produced by buildProjectHostSetupOptions with local + ephemeral VM setups and SSH hosts:
-// the VM is dropped entirely, SSH hosts become needs-setup rows.
 const options: ProjectHostSetupOption[] = [
   {
     id: 'mac',
@@ -14,6 +12,16 @@ const options: ProjectHostSetupOption[] = [
     label: 'Local Mac',
     detail: 'desktop-app',
     path: '/private/tmp/orca-38669/desktop-app'
+  },
+  {
+    id: 'remote',
+    kind: 'ready',
+    projectId: 'p',
+    hostId: 'runtime:remote',
+    repoId: 'remote',
+    label: 'Development server',
+    detail: 'desktop-app',
+    path: '/work/desktop-app'
   },
   ...['devbox', 'gpu-box', 'staging', 'bastion', 'build-01', 'build-02', 'pi'].map(
     (name): ProjectHostSetupOption => ({
@@ -30,16 +38,14 @@ const options: ProjectHostSetupOption[] = [
   )
 ]
 
-function Preview({ vmSelected }: { vmSelected: boolean }): React.JSX.Element {
+function Preview({ remoteSelected }: { remoteSelected: boolean }): React.JSX.Element {
   return (
     <div className="h-[460px] p-4">
       <WorkspaceRunTargetCombobox
         hostOptions={options}
-        hostValue={vmSelected ? 'vm' : 'mac'}
-        hostExecutionHostId={vmSelected ? 'runtime:vm-1' : 'local'}
+        hostValue={remoteSelected ? 'remote' : 'mac'}
+        hostExecutionHostId={remoteSelected ? 'runtime:remote' : 'local'}
         onHostChange={() => {}}
-        recipes={[]}
-        recipeValue={null}
         onAddSshHost={() => {}}
         onAddRemoteServer={() => {}}
         onConnectHost={async () => {}}
@@ -52,10 +58,13 @@ function Preview({ vmSelected }: { vmSelected: boolean }): React.JSX.Element {
 const open = (frame: HTMLElement): void => {
   frame.querySelector<HTMLInputElement>('[aria-label="Run on"][role="combobox"]')?.focus()
 }
-export const vmSelectedClosed = defineFixture({ width: 420, render: () => <Preview vmSelected /> })
-export const vmSelected = defineFixture({ ...vmSelectedClosed, interact: open })
+export const remoteSelectedClosed = defineFixture({
+  width: 420,
+  render: () => <Preview remoteSelected />
+})
+export const remoteSelected = defineFixture({ ...remoteSelectedClosed, interact: open })
 export const localSelected = defineFixture({
   width: 420,
-  render: () => <Preview vmSelected={false} />,
+  render: () => <Preview remoteSelected={false} />,
   interact: open
 })

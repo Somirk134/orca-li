@@ -43,7 +43,7 @@ export function savedForwardLocalPorts(): Set<number> {
     ...savedPairedPortForwardEnvironmentIds().flatMap(
       (id) => savedPairedPortForwards(id)?.forwards.map((forward) => forward.localPort) ?? []
     ),
-    // Every persisted target, including a suspended recipe VM's the SSH list leaves out.
+    // Include hidden runtime-owned transports when restoring saved forwards.
     ...(persistedStore?.getSshTargets() ?? []).flatMap((target) =>
       (target.portForwards ?? []).map((forward) => forward.localPort)
     )

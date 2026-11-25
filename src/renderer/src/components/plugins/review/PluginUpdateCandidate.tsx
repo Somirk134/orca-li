@@ -64,9 +64,6 @@ const contributionGrowthLabel = (point: PluginContributionPoint, t: Translate): 
       'Reacts to more Orca events'
     )
   }
-  if (point === 'vmRecipes') {
-    return t('auto.components.settings.PluginUpdateAllDialog.newRecipes', 'Machine recipes')
-  }
   if (point === 'mcpServers') {
     return t('auto.components.settings.PluginUpdateAllDialog.newMcpServers', 'MCP servers')
   }

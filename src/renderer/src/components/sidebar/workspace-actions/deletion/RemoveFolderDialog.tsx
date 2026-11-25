@@ -13,12 +13,10 @@ import { useTranslate } from '@/i18n/use-translate'
 import { useUiLanguageRevision } from '@/i18n/use-ui-language-revision'
 import {
   getRepoExecutionHostId,
-  isRuntimeOwnedSshTargetId,
   normalizeExecutionHostId
 } from '../../../../../../shared/execution-host/execution-host'
 import { countOpenRepoTerminalTabs } from '@/store/repos/repo-removal'
 import { worktreeBelongsToHost } from '@/store/repos/repo-host-identity'
-import { getRecipeVmSshTargetForHost } from '@/runtime/ephemeral-vm/recipe-vm-managed-host'
 import { RemovalUnsavedFilesNotice } from './RemovalUnsavedFilesNotice'
 import { confirmUnsavedDiscard } from '@/store/slices/worktrees/teardown/removed-workspace-unsaved-files'
 import { projectRemovalTargets } from './removal-unsaved-files'
@@ -61,15 +59,6 @@ const RemoveFolderDialog = React.memo(function RemoveFolderDialog() {
       sshConnectionId
     )
   })
-
-  const onRecipeVmServer = useAppStore(
-    (s) =>
-      getRecipeVmSshTargetForHost(s.runtimeEnvironments, hostId) !== null ||
-      (selectWorktreesByRepo(s)[repoId] ?? []).some(
-        (worktree) =>
-          worktree.hostId === hostId && worktree.ephemeralVmCheckoutMode === 'provisioned-root'
-      )
-  )
 
   const worktreesByRepo = useAppStore((s) => selectWorktreesByRepo(s))
   const detectedWorktreesByRepo = useAppStore((s) => selectDetectedWorktreesByRepo(s))
@@ -120,24 +109,23 @@ const RemoveFolderDialog = React.memo(function RemoveFolderDialog() {
         )
 
   // Translate the whole sentence for reorderable locales, then restore emphasis at the name sentinel.
-  const description =
-    onRecipeVmServer || isRuntimeOwnedSshTargetId(sshConnectionId)
+  const description = sshHostLabel
+    ? t(
+        'auto.components.sidebar.RemoveFolderDialog.removeDescriptionSsh',
+        'This only removes {{name}} from Orca. Its files stay on {{host}} — re-add that SSH host to recover it.',
+        { name: NAME_TOKEN, host: sshHostLabel }
+      )
+    : hostId && hostId !== 'local'
       ? t(
-          'auto.components.sidebar.RemoveFolderDialog.removeDescriptionVmRecipe',
-          'This removes {{name}} from Orca. Its VM recipe determines whether the environment and its files are permanently deleted.',
+          'auto.components.sidebar.RemoveFolderDialog.removeDescriptionRemote',
+          'This removes {{name}} from Orca. Its files stay on the remote host.',
           { name: NAME_TOKEN }
         )
-      : sshHostLabel
-        ? t(
-            'auto.components.sidebar.RemoveFolderDialog.removeDescriptionSsh',
-            'This only removes {{name}} from Orca. Its files stay on {{host}} — re-add that SSH host to recover it.',
-            { name: NAME_TOKEN, host: sshHostLabel }
-          )
-        : t(
-            'auto.components.sidebar.RemoveFolderDialog.removeDescriptionLocal',
-            'This only removes {{name}} from Orca. It is still on your disk.',
-            { name: NAME_TOKEN }
-          )
+      : t(
+          'auto.components.sidebar.RemoveFolderDialog.removeDescriptionLocal',
+          'This only removes {{name}} from Orca. It is still on your disk.',
+          { name: NAME_TOKEN }
+        )
   const [descriptionBeforeName, descriptionAfterName] = description.split(NAME_TOKEN)
 
   const handleConfirm = useCallback(() => {

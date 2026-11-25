@@ -1651,13 +1651,6 @@
         "distroMissing": "選択した WSL ディストリビューションは利用できません。利用可能なものを選ぶか、このプロジェクトを Windows に切り替えてください。",
         "wslDefault": "WSL のデフォルト"
       },
-      "sidebarWorktreeActivation": {
-        "wakeEphemeralVmFailed": "一時的なVMワークスペースの起動に失敗しました"
-      },
-      "ephemeralVmWorkspaceTarget": {
-        "projectRootRegistrationFailed": "レシピによって作成されたプロジェクトルートをランタイムに登録できませんでした。",
-        "provisionedRootRequiresSsh": "現在、プロビジョニングされたルートレシピには直接 SSH 接続が必要です。"
-      },
       "blocked": {
         "notification": {
           "fallback": {
@@ -1759,9 +1752,6 @@
         "chatOpenShowDetails": "詳細を表示",
         "chatOpenHideDetails": "詳細を非表示"
       },
-      "ephemeralVmWorktreeCreation": {
-        "sparseCheckoutUnsupported": "プロビジョニングされたルートレシピはスパースチェックアウトをサポートしません。"
-      },
       "worktreeJumpNavigation": {
         "filteredNotice": "このワークツリーはサイドバーフィルターによって非表示になります。ワークスペースが開かれましたが、スペースに表示されません。"
       },
@@ -1812,13 +1802,10 @@
       },
       "pendingWorktreeCreation": {
         "checkingOutFiles": "ファイルをチェックアウト中… {{percent}}%",
-        "provisioningVm": "VMをプロビジョニング中…",
         "settingUpWorkspace": "ワークスペースをセットアップ中…",
         "preparingWorkspace": "ワークスペースを準備中…",
         "creatingWorktree": "ワークツリーを作成中…",
-        "fetchingBaseBranch": "ベースブランチを取得中…",
-        "checkingVmEnvironment": "VM 環境を確認中…",
-        "vmChecksFailed": "環境チェックに失敗しました"
+        "fetchingBaseBranch": "ベースブランチを取得中…"
       },
       "duplicatePairedServers": {
         "ambiguousSameServer": "{{value0}} と {{value1}} は二重にペアリングされた同じサーバーです。[設定] > [リモート Orca サーバー] でどちらかを削除してください。"
@@ -1861,15 +1848,6 @@
         "descriptionWithPath": "{{value0}} は Windows ドライブ上にあります。WSL の Git はそこで誤った改行コードの変更を報告し、Windows から行った編集を見逃し、検索も遅くなります。",
         "description": "このフォルダーは Windows ドライブ上にあります。WSL の Git はそこで誤った改行コードの変更を報告し、Windows から行った編集を見逃し、検索も遅くなります。"
       },
-      "environmentSetupAgentLaunch": {
-        "noAgent": "このワークスペースで有効な AI Agent が検出されませんでした。",
-        "noWorkspace": "先にこのプロジェクトのワークスペースを開いてから、もう一度お試しください。"
-      },
-      "ephemeralVmEnvironmentCheck": {
-        "backgroundFailed": "新しい VM ワークスペースの環境チェックに失敗しました。続行するにはサイドバーで開いてください。",
-        "openedDegraded": "環境チェックに失敗した VM 上にワークスペースを作成しています。",
-        "unreachable": "環境チェックを完了できませんでした: {{error}}"
-      },
       "cli": {
         "detail": {
           "registerForWsl": "WSL から Orca を使用するには {{path}} を登録してください。",
@@ -1898,9 +1876,6 @@
           "wslRegistrationUnavailable": "WSL CLI の登録を利用できません。",
           "wslWindowsOnly": "WSL CLI の登録は Windows でのみ利用できます。"
         }
-      },
-      "ephemeralVm": {
-        "provisionedRootNeedsUpdate": "この VM 上の Orca サーバーは、プロビジョニングされたルートを採用できません。VM 上の Orca を更新してください。"
       },
       "executionHostFacts": {
         "sshPlatformWithheld": "SSH ホストからオペレーティングシステムがまだ報告されていません。ホストに接続してから、もう一度お試しください。",
@@ -2651,13 +2626,8 @@
         "notePasteTooLarge": "メモ欄への貼り付け内容が大きすぎます。",
         "createMultiple": "さらに作成",
         "waitForSetupBeforeAgent": "セットアップが完了するまで待ってから Agent を開始してください",
-        "destroyDisabled": "破壊は無効です",
-        "destroyConfigured": "設定されたものを破棄する",
-        "noDestroyConfigured": "破壊しない",
-        "ephemeralVm": "ワークスペースごとの環境",
         "chooseRunTarget": "ターゲットを選択",
         "noRunTargets": "このプロジェクトには実行ターゲットが準備されていません。",
-        "perWorkspaceEnvHint": "レシピからオンデマンド環境をプロビジョニングする",
         "branchName": "ブランチ名",
         "branchNamePlaceholder": "feature/my-branch",
         "connectTimedOut": "接続がタイムアウトしました。バックグラウンドで接続が続いている可能性があります。",
@@ -3764,9 +3734,7 @@
             "ed2a664f8b": "ワークツリーを作成できませんでした",
             "a3346fc6ed": "ワークツリーの作成をキャンセルする",
             "532aea14ce": "キャンセル",
-            "767951265d": "ワークツリーの作成中に問題が発生しました。",
-            "cancelProvisioning": "キャンセル",
-            "vmProvisioningLogEmpty": "レシピの出力を待っています…"
+            "767951265d": "ワークツリーの作成中に問題が発生しました。"
           },
           "PendingNativeChatCreation": {
             "sendBlockedFailed": "送信するにはワークツリーの作成を再試行してください",
@@ -3779,18 +3747,6 @@
             "create": "ワークツリーを作成",
             "setup": "ワークスペースをセットアップ",
             "startAgent": "{{agent}} を起動"
-          },
-          "VmBuildSheet": {
-            "checks": "環境をチェック",
-            "checksFailed": "VM は起動しましたが、環境チェックに失敗しました",
-            "create": "ワークスペースを作成",
-            "editRecipe": "レシピを編集",
-            "fixWithAgent": "Agent で修正",
-            "openAnyway": "このまま開く",
-            "openAnywayHint": "「このまま開く」を選ぶと、この VM を残し、現状のままワークスペースを作成します。「閉じる」を選ぶと VM を破棄します。",
-            "provision": "VM をプロビジョニング",
-            "retryChecks": "チェックを再試行",
-            "title": "VM を構築中"
           }
         }
       },
@@ -6052,27 +6008,21 @@
           "setupChangedTitle": "{{repo}} のセットアップスクリプトが変更されました。新しいバージョンを実行しますか？",
           "archiveChangedTitle": "{{repo}} のアーカイブスクリプトが変更されました。新しいバージョンを実行しますか？",
           "issueCommandChangedTitle": "{{repo}} の Issue コマンドが変更されました。新しいバージョンを実行しますか？",
-          "vmRecipeChangedTitle": "{{repo}} の VM レシピが変更されました。新しいバージョンを実行しますか？",
           "setupRunTitle": "{{repo}} のセットアップスクリプトを実行しますか？",
           "archiveRunTitle": "{{repo}} のアーカイブスクリプトを実行しますか？",
           "issueCommandRunTitle": "{{repo}} の Issue コマンドを実行しますか？",
-          "vmRecipeRunTitle": "{{repo}} の VM レシピを実行しますか？",
           "setupChangedBody": "<code>orca.yaml</code> は前回の承認後に変更されました。このワークスペースの作成時に実行される前に、再確認してください。",
           "archiveChangedBody": "<code>orca.yaml</code> は前回の承認後に変更されました。このワークスペースの削除時に実行される前に、再確認してください。",
           "issueCommandChangedBody": "<code>orca.yaml</code> は前回の承認後に変更されました。リンクされた Issue があるこのワークスペースの起動時に実行される前に、再確認してください。",
-          "vmRecipeChangedBody": "<code>orca.yaml</code> は前回の承認後に変更されました。VM のプロビジョニングに先立って実行される前に、再確認してください。",
           "setupRunBody": "このリポジトリの <code>orca.yaml</code> は、このワークスペースの作成時にお使いのマシンで実行されます。<repo/> を信頼できる場合のみ実行してください。",
           "archiveRunBody": "このリポジトリの <code>orca.yaml</code> は、このワークスペースの削除時にお使いのマシンで実行されます。<repo/> を信頼できる場合のみ実行してください。",
           "issueCommandRunBody": "このリポジトリの <code>orca.yaml</code> は、リンクされた Issue があるこのワークスペースの起動時にお使いのマシンで実行されます。<repo/> を信頼できる場合のみ実行してください。",
-          "vmRecipeRunBody": "このリポジトリの <code>orca.yaml</code> は、VM のプロビジョニング前にお使いのマシンで実行されます。<repo/> を信頼できる場合のみ実行してください。",
           "newSetupScript": "新しいセットアップスクリプト",
           "setupScript": "セットアップスクリプト",
           "newArchiveScript": "新しいアーカイブスクリプト",
           "archiveScript": "アーカイブスクリプト",
           "newIssueCommand": "新しい Issue コマンド",
           "issueCommand": "Issue コマンド",
-          "newVmRecipe": "新しい VM レシピ",
-          "vmRecipe": "VM レシピ",
           "thisRepository": "このリポジトリ"
         },
         "PendingWorktreeRow": {
@@ -6124,9 +6074,9 @@
           "b79b39d865": "プロジェクトの削除",
           "removeDescriptionSsh": "この操作は {{name}} を Orca から削除するだけです。ファイルは {{host}} に残っており、その SSH ホストを再追加すれば復元できます。",
           "removeDescriptionLocal": "この操作は {{name}} を Orca から削除するだけです。ファイルはディスクに残っています。",
-          "removeDescriptionVmRecipe": "これにより、{{name}} が Orca から削除されます。その VM レシピによって、環境とそのファイルが完全に削除されるかどうかが決まります。",
           "linkedWorkspaceWarning_other": "このプロジェクトの {{count}} 個のワークスペースも Orca から削除されます。",
-          "openTerminalWarning_other": "このプロジェクトで開いている {{count}} 個のターミナルが閉じられます。"
+          "openTerminalWarning_other": "このプロジェクトで開いている {{count}} 個のターミナルが閉じられます。",
+          "removeDescriptionRemote": "{{name}} を Orca から削除します。ファイルはリモートホストに残ります。"
         },
         "SetupGuideSidebarEntry": {
           "b0a7bfc34c": "サイドバーから非表示",
@@ -6543,12 +6493,7 @@
           "projectGroupRefreshSuccess_other": "{{group}} に {{count}} 件のプロジェクトを追加しました",
           "projectGroupRefreshing": "{{group}} を更新中…",
           "refreshProjectGroup": "プロジェクトを更新",
-          "hostServerReplaced": "別のサーバー：登録を解除してから接続",
-          "hostVmResumeFailed": "再開に失敗しました",
-          "hostVmSetupFailed": "セットアップに失敗しました",
-          "hostVmSuspended": "一時停止中",
-          "hostVmWaking": "復帰中…",
-          "hostVmProvisioning": "プロビジョニング中…"
+          "hostServerReplaced": "別のサーバー：登録を解除してから接続"
         },
         "WorktreeMetaDialog": {
           "3db0a2a593": "キャンセル",
@@ -6753,9 +6698,6 @@
               "retry": "ワークスペースは開いたままです。もう一度お試しください。問題が続く場合は、ホストへの接続を確認してください。",
               "chat": {
                 "partial": "ホストはチャットが停止したことを確認できませんでした。他のパネルが閉じている可能性があります。接続を確認して再試行してください。"
-              },
-              "vm": {
-                "running": "ワークスペースのターミナルは停止しましたが、そのマシンは一時停止できず、まだ実行中です。"
               }
             }
           }
@@ -11349,76 +11291,6 @@
           "orcaCloudNotConfigured": "ORCA_CLOUD_API_URLとORCA_CLOUD_CLIENT_IDを設定して、この開発ビルドで Orca Cloudのサインインをプレビューします。",
           "deleteAnywayClicked": "とにかく削除をクリックしました"
         },
-        "EphemeralVmRecipeRow": {
-          "useInWorkspace": "ワークスペースでの使用",
-          "envLimited": "スクリプトが受け取るのは、passEnv に記載された変数と、PATH、HOME などの基本的な変数のみです。",
-          "envNamesMore": "{{names}} ほか {{count}} 件",
-          "envExposedAllowlist": "スクリプトはこのコンピュータで実行され、passEnv から次の認証情報を受け取ります: {{names}}。",
-          "envExposedAll": "スクリプトは {{names}} を含むすべての環境変数を使って、このコンピュータで実行されます。必要なものだけを渡すには、レシピに passEnv を設定してください。"
-        },
-        "EphemeralVmRuntimesSection": {
-          "cleanupFailed": "クリーンアップに失敗しました",
-          "cleanupRunning": "クリーンアップ実行中",
-          "cleanupDisabled": "クリーンアップが無効になっています",
-          "running": "実行中",
-          "failed": "失敗",
-          "copiedCleanupCommand": "クリーンアップコマンドをコピーしました。",
-          "copiedCleanupPayload": "クリーンアップ用ペイロードをコピーしました。",
-          "copyCleanupFailed": "クリーンアップコマンドをコピーできませんでした。",
-          "copyCleanup": "コマンドをコピー",
-          "retry": "クリーンアップを再試行します",
-          "cleanup": "クリーンアップ",
-          "cloudVmLoadFailed": "クラウド VM ランタイムを読み込めませんでした。",
-          "cloudVmCleanupFailedToast": "クラウド VM ランタイムをクリーンアップできませんでした。",
-          "cloudVmMarkedCleaned": "クラウド VM ランタイムをクリーンアップ済みとして記録しました。",
-          "cloudVmCleaned": "クラウド VM ランタイムをクリーンアップしました。",
-          "cloudVmRefresh": "クラウド VM ランタイムを更新",
-          "stoppingCleanup": "停止中…",
-          "stopCleanup": "クリーンアップを停止する",
-          "cleanupStopped": "クリーンアップが停止されました",
-          "stopCleanupFailed": "クラウド VM のクリーンアップを停止できませんでした。",
-          "provisioning": "プロビジョニング中",
-          "untrackedRuntimeHint": "Orca はこの VM の詳細を受け取っていません。クリーンアップはインスタンス ID {{instanceId}} のみを指定して destroy を実行します。失敗した場合は、プロバイダー側で VM を削除してから、この一覧から削除してください。",
-          "removeFromList": "一覧から削除",
-          "removeFromListFailed": "クラウド VM ランタイムを一覧から削除できませんでした。",
-          "cca21fb369": "クラウド VM を更新"
-        },
-        "ephemeralVms": {
-          "search": {
-            "description": "リポジトリ所有のレシピが各ワークスペースに独自のオンデマンドの使い捨て環境を与える方法を学びましょう。",
-            "cloudVmTitle": "クラウド VM",
-            "keywordVm": "vm",
-            "keywordSandbox": "サンドボックス",
-            "keywordCloud": "雲",
-            "keywordRecipe": "レシピ",
-            "keywordEphemeral": "一時的な"
-          }
-        },
-        "EphemeralVmsPane": {
-          "loadError": "レシピを読み込めませんでした。",
-          "copyError": "プロンプトをコピーできませんでした。",
-          "skillDescription": "リポジトリが所有する環境レシピをセットアップ、構築、認証、および検証します。",
-          "whatTitle": "スキルが何をするのか、あなたと一緒に",
-          "whatScaffold": "Orca サーバーまたは SSH 経由で接続されているプロバイダーのレシピとスクリプトを作成します。",
-          "whatBuild": "再利用可能な基本イメージを構築し、Agent をサインインします。",
-          "whatValidate": "ワークスペースを作成できるようにそれを検証します。",
-          "promptHint": "どのワークスペースでも、Agent に次のように尋ねます。",
-          "copy": "コピー",
-          "copied": "コピーしました",
-          "recipes": "レシピ",
-          "recipesHelp": "orca.yaml と有効なプラグインのレシピがここに表示され、ワークスペースを起動できます。",
-          "checking": "レシピを確認中…",
-          "none": "レシピはまだ見つかりません。",
-          "cloudVmSkillTitle": "クラウド VM セットアップスキル",
-          "cloudVmRefresh": "クラウド VM レシピを更新",
-          "setUpWithAgent": "Agent でセットアップ",
-          "setUpWithAgentHint": "{{repo}} でデフォルトの Agent を起動します。Agent が orca.yaml を編集し、doctor が成功するまで実行して、PR を作成します。",
-          "setUpWithAgentNoRepo": "先にプロジェクトを追加してください。"
-        },
-        "ephemeralVmsExperimentalSetting": {
-          "description": "リポジトリが所有するオンデマンド環境のセットアップコントロールとワークスペース実行ターゲットを示します。",
-          "cloudVmToggleLabel": "クラウド VM を切り替える"
-        },
         "SourceControlActionRepoOverrideNote": {
           "agent": "Agent",
           "agentArgs": "CLI 引数",
@@ -11752,14 +11624,6 @@
           "invalidPluginError": "このプラグインのファイルが無効です。修正してから更新してください。",
           "syntaxFailed": "ハイライトを停止しました: この文法でエラーが発生しました。"
         },
-        "PluginVmRecipeConsentPreview": {
-          "create": "作成",
-          "suspend": "一時停止",
-          "resume": "再開",
-          "destroy": "破棄",
-          "heading": "VMレシピコマンド",
-          "commandLabel": "{{value0}} · {{value1}}個のコマンド"
-        },
         "PluginThemeUseNow": {
           "label": "今すぐ使う:",
           "useForLight": "ライトで使う:",
@@ -11932,11 +11796,6 @@
           "nameLabel": "名前",
           "optional": "(任意)",
           "headlessHelpPrefix": "ウィンドウなしで Orca を実行していますか？そのコンピューターで次を実行してください:"
-        },
-        "CloudVmSetupGuide": {
-          "cardTitle": "クラウド VM",
-          "cardDescription": "環境レシピからワークスペースごとに作成されます。",
-          "setUpRecipes": "レシピを設定"
         },
         "GlobalWorktreeVisibilitySourcesSetting": {
           "saveFailed": "表示設定のデフォルトを保存できませんでした。",
@@ -12180,13 +12039,6 @@
               "credentialName": "Bitbucket 認証情報"
             }
           }
-        },
-        "EphemeralVmCleanupStopDialog": {
-          "title": "クリーンアップを停止しますか？",
-          "description": "VM は実行されたままになり、料金が発生する可能性があります。後でクリーンアップを再試行できます。",
-          "cancel": "クリーンアップを続ける",
-          "stopping": "停止中…",
-          "confirm": "クリーンアップを停止する"
         },
         "contrast": {
           "description": "テキストの読みやすさを向上させるか、ターミナルプログラムによって選択された色を保持します。",
@@ -12671,8 +12523,6 @@
           "lastSeen": "最終確認 {{when}}",
           "retry": "再試行",
           "pasteAccessLinkHelp": "別のマシンですでに動作している Orca とペアリングします。",
-          "cloudVm": "クラウド VM",
-          "cloudVmHelp": "環境レシピからワークスペースごとに作成されます。",
           "addDescriptionShort": "もう一方のマシンの「このコンピューターを共有」で作成したアクセスリンクを貼り付けます。",
           "installHostPlaceholder": "Orca のない SSH ホストを選択",
           "oneActiveLink": "有効なリンク 1 件",
@@ -12834,7 +12684,6 @@
           "changeShortcuts": "ショートカットで変更",
           "command": "コマンド",
           "panel": "サイドバーパネル",
-          "recipe": "マシンレシピ",
           "access": "アクセスできる範囲",
           "accessLoading": "プラグインを読み込み中…",
           "logs": "ログ",
@@ -12888,7 +12737,6 @@
           "commands": "コマンドとパネル",
           "catalogLabel": "カタログで絞り込む",
           "editors": "エディター",
-          "remoteVms": "リモート/VM",
           "games": "ゲーム",
           "agents": "Agent",
           "integrations": "連携"
@@ -12910,7 +12758,6 @@
           "newContributions": "あなたの代わりに動作する機能",
           "newEvents": "より多くの Orca イベントに反応します",
           "newPanels": "パネルを追加します",
-          "newRecipes": "マシンレシピ",
           "newShortcuts": "キーボードショートカット",
           "update": "アップデート",
           "replacesAction": "Orca の {{value1}} の代わりに {{value0}} が実行されます",
@@ -13052,7 +12899,6 @@
           "addsPanel": "パネルを追加します",
           "contentOnly": "コンテンツのみ",
           "fullAccess": "フルアクセス",
-          "addsVmRecipes": "VM レシピを追加します",
           "opensAndEditsFiles": "ファイルを開いて編集します",
           "runsPluginCode": "プラグインのコードを実行します"
         },
@@ -13175,7 +13021,6 @@
           }
         },
         "RepositoryRemoveProjectSection": {
-          "filesNoteVmRecipe": "環境とファイルを削除するかどうかは VM レシピによって決まります。",
           "filesNote": "ファイルはディスク上に残るため、後で再度追加できます。",
           "hostCount_other": "{{count}} 台のホスト",
           "checkoutCount_other": "{{count}} 件のチェックアウト",
@@ -17880,10 +17725,7 @@
         "statusConnectionIssue": "接続に問題あり",
         "statusDisconnected": "未接続",
         "hostStatus": "{{host}} {{status}}",
-        "availabilityTitle": "利用可否: {{hosts}}",
-        "statusProvisioning": "プロビジョニング中",
-        "statusSuspended": "一時停止中",
-        "statusWaking": "再開中"
+        "availabilityTitle": "利用可否: {{hosts}}"
       },
       "ShortcutKeyCombo": {
         "07eb4985a1": "{{value0}} を 2 回押す"
@@ -23166,30 +23008,6 @@
       "draft": "{{review}}: 下書き",
       "merged": "{{review}}: マージ済み",
       "open": "{{review}}: オープン"
-    },
-    "vm": {
-      "menu": {
-        "waking": "VM を復帰中…",
-        "retryResume": "VM の再開を再試行",
-        "resume": "VM を再開",
-        "suspend": "VM を一時停止",
-        "suspendDescription": "このワークスペースのパネルを閉じて、VM を一時停止します。ワークスペースを開くと復帰します。"
-      },
-      "state": {
-        "provisioning": "VM をプロビジョニング中",
-        "suspended": "VM 一時停止中",
-        "waking": "VM 復帰中",
-        "resumeFailed": "VM の再開に失敗",
-        "provisionFailed": "VM のセットアップに失敗"
-      },
-      "hint": {
-        "provisioning": "VM を作成しています。",
-        "suspended": "コストを節約するためにスリープしています。ワークスペースを開くと復帰します。",
-        "waking": "VM を再開して再接続しています。",
-        "resumeFailed": "VM を再開できませんでした。右クリックして [VM を再開] を選択すると再試行できます。",
-        "provisionFailed": "VM が作成されなかったか、作成が中断されました。設定を開いて、破棄または削除してください。"
-      },
-      "suspendFailed": "VM ワークスペースの一時停止に失敗しました"
     }
   },
   "tabHoverCard": {
@@ -23901,12 +23719,7 @@
       "mixed": "混在",
       "repair": "再ペアリングが必要",
       "update": "更新が必要",
-      "serverReplaced": "別のサーバー",
-      "resumeFailed": "再開に失敗しました",
-      "setupFailed": "セットアップに失敗しました",
-      "provisioning": "プロビジョニング中",
-      "suspended": "一時停止中",
-      "waking": "復帰中"
+      "serverReplaced": "別のサーバー"
     },
     "compat": {
       "compatible": "ランタイムのクライアントとサーバーは互換性があります。",
@@ -23919,8 +23732,6 @@
       "managedDeployment": "Orca が SSH ホスト上でこのサーバーを実行しているため、ここではペアリングを置き換えたり解除したりできません。廃止するには `orca environment stop --environment <name> --yes` を実行するか、設定 > SSH ホスト上の Orca を使用してください。ホストが存在しない場合は `orca environment forget --environment <name> --yes` を実行してください。",
       "sshAccessChangePending": "このサーバーの SSH アクセスの変更が完了しませんでした。ペアリングの置き換えやサーバーの削除を行う前に、設定 > リモート Orca サーバー > ペアリング済みサーバーの SSH アクセスで再試行するかキャンセルしてください。",
       "sshAccessLinked": "設定 > リモート Orca サーバー > ペアリング済みサーバーの SSH アクセスでこのサーバーの SSH アクセスのリンクを解除してから、ペアリングを置き換えるかサーバーを削除してください。",
-      "alreadyPairedCloudWorkspace": "このサーバーはすでに「{{name}}」としてペアリングされています。クラウドワークスペースに属しており、ワークスペースの再開時に再びペアリングされます。",
-      "alreadyPairedCloudIdentity": "このサーバーはすでに「{{name}}」としてペアリングされています。クラウドワークスペースのサーバーがそのサーバーの識別情報を再利用しているため、保存されませんでした。",
       "alreadyPairedWslHost": "このサーバーはすでに「{{name}}」としてペアリングされています。Orca が WSL ホストとして管理しているため、ここではペアリングを置き換えられません。",
       "alreadyPairedManagedDeployment": "このサーバーはすでに「{{name}}」としてペアリングされています。Orca が SSH ホスト上でこのサーバーを実行しているため、ここではペアリングを置き換えたり解除したりできません。廃止するには `orca environment stop --environment <name> --yes` を実行するか、設定 > SSH ホスト上の Orca を使用してください。ホストが存在しない場合は `orca environment forget --environment <name> --yes` を実行してください。",
       "alreadyPairedSshAccessChangePending": "このサーバーはすでに「{{name}}」としてペアリングされています。このサーバーの SSH アクセスの変更が完了しませんでした。ペアリングの置き換えやサーバーの削除を行う前に、設定 > リモート Orca サーバー > ペアリング済みサーバーの SSH アクセスで再試行するかキャンセルしてください。",
@@ -23930,8 +23741,7 @@
       "nameTaken": "「{{name}}」という名前のサーバーはすでに存在します。",
       "idNeedsNewerOrca": "この ID のサーバーは、新しいバージョンの Orca が必要な形式ですでに存在します。",
       "hostSaveFailed": "Orca はホストを検証しましたが、保存できませんでした。ローカル設定の保存先を確認し、もう一度お試しください。",
-      "repairSaveFailed": "Orca はサーバーを検証しましたが、新しいペアリングを保存できませんでした。ローカル設定の保存先を確認し、もう一度お試しください。",
-      "repairCloudWorkspace": "このサーバーはクラウドワークスペースに属しており、ワークスペースの再開時に再びペアリングされます。"
+      "repairSaveFailed": "Orca はサーバーを検証しましたが、新しいペアリングを保存できませんでした。ローカル設定の保存先を確認し、もう一度お試しください。"
     }
   },
   "native": {
@@ -24533,39 +24343,6 @@
       "packageManager": "パッケージマネージャー"
     }
   },
-  "ephemeralVm": {
-    "errors": {
-      "repoNotFound": "リポジトリが見つかりません: {{repoId}}",
-      "remoteRepoUnsupported": "v1 では、一時的な VM のレシピはローカルのデスクトップホストで実行されます。",
-      "recipeNotFound": "レシピが見つかりません: {{recipeId}}",
-      "runtimeNotFound": "不明な一時 VM ランタイム: {{runtimeId}}",
-      "runtimeRepoMissing": "一時 VM ランタイムにリポジトリ ID がありません: {{runtimeId}}",
-      "provisionCancelled": "プロビジョニングがキャンセルされました。",
-      "startRefUnresolved": "プロビジョニングされたルートの開始参照を解決できませんでした: {{ref}}",
-      "defaultStartRefUnresolved": "プロビジョニングされたルートのデフォルトの開始参照を解決できませんでした。",
-      "recipeExited": "レシピはコード {{exitCode}} で終了しました。",
-      "recipeResultMissing": "レシピが JSON の結果を出力しませんでした。",
-      "recipeResultNotJsonObject": "レシピの stdout は単一の JSON オブジェクトである必要があります。",
-      "recipeResultPairingCodeInvalid": "レシピの結果の pairingCode は有効な Orca ペアリングコードではありません。",
-      "recipeResultProjectRootNotAbsolute": "レシピの結果の projectRoot はランタイム内の絶対パスである必要があります。",
-      "provisionedRootResultRequired": "プロビジョニングされたルートレシピは、schemaVersion 2 と checkoutMode \"provisioned-root\" を返す必要があります。",
-      "provisionedRootNotConfigured": "レシピの結果はプロビジョニングされたルートでのチェックアウトを要求していますが、レシピはそのように設定されていません。",
-      "destroyExited": "破棄処理はコード {{exitCode}} で終了しました。",
-      "destroyFailed": "破棄に失敗しました。",
-      "destroyDisabled": "このレシピでは破棄が無効になっています。",
-      "cleanupStopped": "ユーザーがクリーンアップを停止しました。",
-      "cleanupInterrupted": "クリーンアップが中断されました。続行するにはクリーンアップを再試行してください。",
-      "sshTargetRemoveFailed": "非表示の SSH ターゲットを削除できませんでした。",
-      "recipeExitedWithoutCode": "レシピは不明なコードで終了しました。",
-      "destroyExitedWithoutCode": "破棄処理は不明なコードで終了しました。",
-      "suspendExited": "一時停止の処理がコード {{exitCode}} で終了しました。",
-      "suspendExitedWithoutCode": "一時停止の処理が不明なコードで終了しました。",
-      "resumeExited": "再開の処理がコード {{exitCode}} で終了しました。",
-      "resumeExitedWithoutCode": "再開の処理が不明なコードで終了しました。",
-      "recipeTimedOut": "レシピの {{mode}} ステップが {{timeout}} 以内に完了しなかったため、Orca が停止しました。レシピの出力を確認するか、さらに時間が必要な場合は orca.yaml の timeoutSeconds を増やしてください。",
-      "provisionInterrupted": "この VM の作成中に Orca が停止しました。プロバイダーのリソースを解放するには、この VM を破棄してください。"
-    }
-  },
   "installDirAcl": {
     "cause": "Orca のインストールフォルダーに設定された Windows の権限により、Orca 自身のサンドボックス内のプロセスが同梱ファイルを読み取れません。",
     "repaired": "Orca が権限を修復しました。適用するにはリロードしてください。",
@@ -24662,10 +24439,8 @@
     "displayText": {
       "tb0b38488": "Orca 用 GitHub テーマ",
       "tb8aa98fc": "Orca 用 VS Code デフォルトテーマ",
-      "tfc425a57": "Multipass VM レシピ",
       "t0f9f5503": "GitHub 公式の VS Code テーマ: Light Default、Dark Default、Dark Dimmed、およびハイコントラストのバリエーション。",
-      "t0b4f7e19": "VS Code のデフォルトのカラーテーマの非公式ポート: Dark Modern、Light Modern、Dark+、Light+。",
-      "tc86eed7d": "使い捨ての Multipass ワークスペース向けに、レビュー済みのスターターライフサイクルを提供します。"
+      "t0b4f7e19": "VS Code のデフォルトのカラーテーマの非公式ポート: Dark Modern、Light Modern、Dark+、Light+。"
     }
   },
   "checks": {

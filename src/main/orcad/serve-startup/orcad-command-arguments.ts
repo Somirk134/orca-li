@@ -28,8 +28,6 @@ Options:
   --mobile-pairing         Create a mobile-scoped pairing offer with a QR code.
   --grant-desktop-control  Allow desktop control in the default runtime offer;
                            cannot combine with --no-pairing or --mobile-pairing.
-  --recipe-json            Print only the VM recipe line; requires --project-root.
-  --project-root <dir>     Existing absolute project directory for --recipe-json.
   --web-client-root <dir>  Serve the browser client from this directory (holds web-index.html).
   --help, -h               Print this text and exit without starting the server.
   --reclaim-stale-lock [--yes]
@@ -70,15 +68,6 @@ export function parseArgs(argv: string[]): OrcadCommandArguments {
       options.mobilePairing = true
     } else if (arg === '--grant-desktop-control') {
       options.grantDesktopControl = true
-    } else if (arg === '--recipe-json') {
-      options.recipeJson = true
-    } else if (arg === '--project-root') {
-      const value = argv[i + 1]
-      if (!value) {
-        throw new Error('--project-root expects a value')
-      }
-      options.projectRoot = value
-      i += 1
     } else if (arg === '--bind') {
       const value = argv[i + 1]
       if (value === undefined) {
@@ -110,9 +99,7 @@ export function parseArgs(argv: string[]): OrcadCommandArguments {
     mobilePairing: options.mobilePairing === true,
     grantDesktopControl: options.grantDesktopControl,
     allowPublic: options.allowPublic,
-    refusePublic: options.refusePublic,
-    recipeJson: options.recipeJson === true,
-    projectRoot: options.projectRoot
+    refusePublic: options.refusePublic
   })
   if (validationError) {
     throw new Error(validationError)

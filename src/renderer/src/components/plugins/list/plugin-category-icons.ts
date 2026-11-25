@@ -1,5 +1,4 @@
 import {
-  Server,
   Bot,
   Code,
   FilePen,
@@ -20,7 +19,7 @@ import { pluginFilterKinds } from './plugin-list-filter'
 
 /**
  * The one catalog category→icon table, mirrored by the marketing site. Filter kinds (themes,
- * languages, translations, icons, editors, commands, machines) are keys too, so a chip reads its
+ * languages, translations, icons, editors, commands) are keys too, so a chip reads its
  * kind's row.
  */
 export const PLUGIN_CATEGORY_ICONS: Readonly<Record<string, LucideIcon>> = {
@@ -43,9 +42,6 @@ export const PLUGIN_CATEGORY_ICONS: Readonly<Record<string, LucideIcon>> = {
   panels: PanelRight,
   integrations: Plug,
   agents: Bot,
-  'vm-recipes': Server,
-  machines: Server,
-  recipes: Server,
   games: Gamepad2
 }
 

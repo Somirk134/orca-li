@@ -366,8 +366,6 @@ module.exports = {
     'out/main/plugins/artifacts/plugin-content-hash.js',
     'out/main/plugins/artifacts/plugin-host-call-validation.js',
     'out/main/plugins/catalog/plugin-catalog-release-entry.js',
-    'out/main/environment-doctor/environment-doctor.js',
-    'out/main/environment-doctor/environment-doctor-host.js',
     // `orca plugin test` and `orca plugin check` load the runtime, kit and hooks in Node.
     'resources/plugins/declarative/*.mjs',
     'out/main/skills/bundled-skill-install/bundled-skill-local-host.js',

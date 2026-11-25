@@ -1,11 +1,9 @@
 import {
   desktopWorkspaceSleepPlatform,
-  installDesktopWorkspaceVmWaker,
   configureDesktopCloudServices
 } from '../../runtime/construction/desktop-workspace-services'
 import { setBeforeRuntimeEnvironmentRemoval } from '../../ipc/runtime-environments/catalog/runtime-environment-removal-hooks'
 import { settlePairedServerAsksOnRemoval } from '../../runtime/orchestration/federation/paired-server-asks/paired-server-ask-removal'
-import { wireRecipeWorkspaceRemoval } from '../../ephemeral-vm/recipe-workspace-removal-wiring'
 import { wireGitHubIssueLinkTitleFill } from '../../github/workspace-links/github-issue-link-title-wiring'
 import {
   applySessionSearchSettingsChange,
@@ -73,7 +71,7 @@ export function initializeMainProcessRuntime(
   core: DesktopCore,
   deps: DesktopRuntimeServiceDeps
 ): OrcaRuntimeService {
-  const { store, stats, userDataPath } = deps
+  const { store, stats } = deps
   // Desktop and headless serve alike: whichever runs the profile's cleanup reports through here.
 
   // Process-scope subscription covers desktop, headless serve and fleet status.
@@ -120,7 +118,7 @@ export function initializeMainProcessRuntime(
       onEnvironmentVerified: (listener) =>
         onRuntimeEnvironmentStatusPublished(trackRuntimeEnvironmentVerifiedTransitions(listener))
     },
-    workspaceSleepPlatform: desktopWorkspaceSleepPlatform(store, () => userDataPath),
+    workspaceSleepPlatform: desktopWorkspaceSleepPlatform(),
     // Paired/local settings writes must reconcile the scanner child through the same path.
     applySessionSearchSettings: applySessionSearchSettingsChange,
     skillTransactionRecovery: core.skillTransactionRecovery
@@ -137,14 +135,12 @@ export function initializeMainProcessRuntime(
   startAgentStateRulesLiveUpdates(store, (rules) =>
     recordDurableCrashBreadcrumb('agent_state_rules_active', rules)
   )
-  wireRecipeWorkspaceRemoval(runtime, store, () => userDataPath)
   // Each host titles its own workspaces' untitled GitHub issue links once, when they are linked.
   const disposeIssueLinkTitleFill = wireGitHubIssueLinkTitleFill(store, runtime)
   deps.registerCleanup(disposeIssueLinkTitleFill)
   bindTerminalPaneStatusLifecycle(runtime, store)
   core.runtime = runtime
   providePairedDesktopComputerName(() => runtime.readMachineName())
-  installDesktopWorkspaceVmWaker(runtime, () => userDataPath)
   runtime.attachAgentStatusStore(agentHookServer)
   agentHookServer.subscribeEnrichedStatus((enriched) =>
     recordObservedAgentStatusPaneIdentity(observedPaneIdentities, enriched, runtime)

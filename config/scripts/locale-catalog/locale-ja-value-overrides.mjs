@@ -342,7 +342,6 @@ const JA_AUDIT_OVERRIDES = {
   key: 'キー',
   failing: '失敗',
   'Selected host': '選択したホスト',
-  'Copied cleanup payload.': 'クリーンアップ用ペイロードをコピーしました。',
   'Jump to...': '移動先…',
   'Start work': '作業を開始',
   'Remove {{value0}} contained {{value1}} from Orca':
@@ -355,10 +354,6 @@ const JA_AUDIT_OVERRIDES = {
     'ソース管理のコミット、PR、ブランチ名、修正操作に使うアクションレシピを追加します。',
   'Repo fallback for text actions that select Custom command.':
     '「カスタムコマンド」を選択したテキスト操作に使う、リポジトリ単位のフォールバック。',
-  'Recipe-created runtimes are workspace-owned. Clean up stale entries after crashes, failed creates, or manual recovery.':
-    'レシピで作成されたランタイムはワークスペースに紐づいています。クラッシュ、作成失敗、手動リカバリの後に残った古いエントリをクリーンアップします。',
-  'Failed to register the recipe-created project root on the runtime.':
-    'レシピによって作成されたプロジェクトルートをランタイムに登録できませんでした。',
   'Update all {{value0}} servers': '{{value0}} 台のサーバーをすべて更新',
   'This QR code grants limited (mobile) access. To use the full web app, open the browser access link from Settings → Runtime Environments → Share this Orca server → New Link.':
     'この QR コードでは、モバイル向けの制限付きアクセスのみ利用できます。完全版の Web アプリを使用するには、[設定] → [リモート Orca サーバー] → [この Orca サーバーを共有する] → [新規リンク] から、ブラウザ用アクセスリンクを開いてください。',

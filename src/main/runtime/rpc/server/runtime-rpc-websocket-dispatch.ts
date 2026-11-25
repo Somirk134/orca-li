@@ -19,7 +19,6 @@ import { MOBILE_RPC_METHOD_ALLOWLIST } from './runtime-rpc-mobile-method-allowli
 import { MOBILE_RPC_METHOD_ROUTES } from './runtime-rpc-mobile-method-routing'
 import { isUntaggedTrackerCall, withDefaultScopeServer } from './runtime-rpc-mobile-tracker-methods'
 import { parseExecutionHostId } from '../../../../shared/execution-host/execution-host'
-import { WorktreeRemove } from '../../../../shared/rpc-contract/workspaces/worktree-params'
 
 export class RuntimeRpcWebSocketDispatch extends RuntimeRpcMobileDevices {
   private readonly stagedReplies = new RuntimeRpcStagedReplies(() => this.runtime.getRuntimeId())
@@ -39,29 +38,6 @@ export class RuntimeRpcWebSocketDispatch extends RuntimeRpcMobileDevices {
     const target = parseExecutionHostId(typeof executionHost === 'string' ? executionHost : null)
     if (target?.kind === 'local' || target?.kind === 'ssh') {
       return request
-    }
-    if (target?.kind === 'runtime' && request.method === 'worktree.rm') {
-      const params = WorktreeRemove.safeParse({
-        ...(typeof request.params === 'object' && request.params !== null ? request.params : {}),
-        hostId: target.id
-      })
-      try {
-        if (params.success && this.runtime.ownsRecipeWorkspaceRemoval?.(params.data)) {
-          return { ...request, params: params.data }
-        }
-      } catch (error) {
-        // Ambiguous ownership must answer the phone instead of leaving it waiting.
-        reply(
-          JSON.stringify(
-            this.buildError(
-              request.id,
-              'invalid_argument',
-              error instanceof Error ? error.message : String(error)
-            )
-          )
-        )
-        return null
-      }
     }
     // Phone workspace tags cannot choose routing; only this Mac's table does.
     if (target && MOBILE_RPC_METHOD_ROUTES.get(request.method) === 'paired-desktop') {

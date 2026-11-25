@@ -94,7 +94,7 @@ function saveEnvironmentFromPairingCode(
     throw remoteServerPairingStoreError('alreadyPairedUnreadable', { name: samePersisted.name })
   }
   if (samePaired) {
-    assertPairingReplaceableByAdd(samePaired, args.source, refreshSameServer)
+    assertPairingReplaceableByAdd(samePaired, refreshSameServer)
     const sameSpelling = { ...offer, publicKeyB64: savedHostKeySpelling(samePaired, offer) }
     const environment = replaceEnvironmentPairing(userDataPath, samePaired.id, sameSpelling, {
       now,

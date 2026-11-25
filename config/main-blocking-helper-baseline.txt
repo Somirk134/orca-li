@@ -86,7 +86,7 @@
 2 src/main/automations/runtime-automation-service.ts
 1 src/main/avatar-generation/avatar-generation-ipc.ts # per Generate click: the agent env prep commit-message generation shares; its sync read is a shell rc lookup for GROK_HOME only when it is unset
 5 src/main/backend/backend-entry.ts
-11 src/main/backend/core-runtime-activation.ts
+10 src/main/backend/core-runtime-activation.ts
 2 src/main/backend/core-runtime.ts
 1 src/main/bots/bot-access-request-watch.ts
 1 src/main/bots/bot-group-store-tables.ts # indexRemoteAsks at store open (one-shot startup); its SQL is in main-blocking-sqlite-baseline
@@ -477,19 +477,6 @@
 2 src/main/droid/droid-hook-config-files.ts # hooks.json, or legacy hooks/hooks.json while it is absent, is read on the same one-shot startup install, toggle, status and uninstall paths as settings.json
 6 src/main/droid/hook-service.ts
 11 src/main/dsh/hook-service.ts
-2 src/main/environment-doctor/environment-doctor-host.ts
-4 src/main/environment-providers/shell-recipe-driver.ts
-2 src/main/ephemeral-vm/failed-start-cleanup.ts
-6 src/main/ephemeral-vm/owned-runtime-cleanup.ts
-2 src/main/ephemeral-vm/recipe-vm-asleep.ts
-4 src/main/ephemeral-vm/recipe-workspace-removal-wiring.ts
-2 src/main/ephemeral-vm/runtime-attachment.ts
-21 src/main/ephemeral-vm/runtime-provisioning-persistence.ts
-19 src/main/ephemeral-vm/runtime-service.ts
-9 src/main/ephemeral-vm/runtime-ssh-cleanup.ts
-4 src/main/ephemeral-vm/workspace-removal.ts
-8 src/main/ephemeral-vm/workspace-resume.ts
-3 src/main/ephemeral-vm/workspace-suspend.ts
 8 src/main/external-editors/external-editor-launch.ts
 1 src/main/external-editors/remote-ssh-editor-launch.ts
 23 src/main/filesystem/atomic-file-publication.ts
@@ -573,9 +560,6 @@
 2 src/main/ipc/computer-use-permissions.ts
 2 src/main/ipc/custom-app-icon.ts
 22 src/main/ipc/diagnostics.ts
-6 src/main/ipc/ephemeral-vm/ephemeral-vm-recipe-context.ts
-7 src/main/ipc/ephemeral-vm/ephemeral-vm-runtime-handlers.ts
-11 src/main/ipc/ephemeral-vm/ephemeral-vm.ts
 15 src/main/ipc/filesystem/access/filesystem-auth.ts
 20 src/main/ipc/filesystem/access/local-file-access-resolution.ts
 3 src/main/ipc/filesystem/filesystem.ts
@@ -637,7 +621,7 @@
 1 src/main/ipc/pty/runtime/spawn-options.ts
 1 src/main/ipc/pty/spawn/spawn-begin.ts
 1 src/main/ipc/pty/spawn/spawn-options-assembly.ts
-16 src/main/ipc/register-core-handlers/register-core-handlers.ts # clipboard path authorization moved here from window/clipboard/clipboard-ipc-handlers.ts
+15 src/main/ipc/register-core-handlers/register-core-handlers.ts # clipboard path authorization moved here from window/clipboard/clipboard-ipc-handlers.ts
 1 src/main/ipc/register-core-handlers/runtime-host-handler-registration.ts
 5 src/main/ipc/repos.ts
 1 src/main/ipc/repos/local-repo-registration.ts
@@ -651,7 +635,6 @@
 2 src/main/ipc/runtime-environments/connections/paired-desktop-account-declaration.ts
 1 src/main/ipc/runtime-environments/managed-orcad/managed-orcad-actions.ts
 1 src/main/ipc/runtime-environments/managed-orcad/orcad-runtime-lifecycle-handlers.ts
-1 src/main/ipc/runtime-environments/managed-orcad/runtime-environment-recipe-vm-wake.ts
 1 src/main/ipc/runtime-environments/mobile-relay/runtime-environment-mobile-relay-hosts.ts
 1 src/main/ipc/runtime-environments/runtime-environments.ts
 2 src/main/ipc/session.ts
@@ -666,7 +649,7 @@
 1 src/main/ipc/workspace-cleanup/workspace-cleanup-git-evidence.ts
 1 src/main/ipc/workspace-cleanup/workspace-cleanup-worktree-listing.ts
 2 src/main/ipc/worktrees.ts
-3 src/main/ipc/worktrees/create/register-worktree-create-handlers.ts
+2 src/main/ipc/worktrees/create/register-worktree-create-handlers.ts
 3 src/main/ipc/worktrees/floating-workspace-directory.ts
 1 src/main/ipc/worktrees/listing/detected-provider-listing.ts
 3 src/main/ipc/worktrees/listing/detected-worktree-scan-cache.ts
@@ -1110,7 +1093,6 @@
 1 src/main/runtime/agent-session/records/local-agent-session-record-store-startup-open.ts
 4 src/main/runtime/browser/commands/browser-profiles.ts
 1 src/main/runtime/client/settings/runtime-client-settings.ts
-3 src/main/runtime/construction/desktop-workspace-services.ts
 1 src/main/runtime/construction/runtime-identity-state.ts
 2 src/main/runtime/files/chat-scratch-file-root.ts
 4 src/main/runtime/files/file-mutations.ts
@@ -1209,7 +1191,6 @@
 1 src/main/runtime/rpc/methods/browser/browser-identity-rpc.ts
 15 src/main/runtime/rpc/methods/computer/computer.ts
 1 src/main/runtime/rpc/methods/google-files.ts
-1 src/main/runtime/rpc/methods/host-management/environment-doctor.ts
 1 src/main/runtime/rpc/methods/host-management/host-capabilities.ts
 1 src/main/runtime/rpc/methods/host-management/managed-runtime-install.ts
 3 src/main/runtime/rpc/methods/mcp-servers-sign-in.ts # the host MCP list reuses the bot tools file and its synchronous credential store, read per user action as bots-tools.ts does
@@ -1270,7 +1251,6 @@
 2 src/main/runtime/workspaces/removal/workspace-registration-removal.ts
 2 src/main/runtime/workspaces/removal/workspace-removal.ts
 1 src/main/runtime/workspaces/workspace-removal-target.ts
-1 src/main/server/serve-pairing-readiness.ts
 2 src/main/skills/cloud/skill-cloud-auth.ts
 1 src/main/skills/cloud/skill-cloud-package-service.ts
 1 src/main/skills/discovery/claude-plugin-skill-sources-wsl.ts
@@ -1351,7 +1331,7 @@
 15 src/main/startup/runtime-startup/main-process-runtime-launch.ts
 4 src/main/startup/runtime-startup/main-process-runtime-service.ts
 1 src/main/startup/serve-launch/headless-serve-ssh-registration.ts
-3 src/main/startup/serve-launch/main-process-serve.ts
+2 src/main/startup/serve-launch/main-process-serve.ts
 3 src/main/startup/serve-launch/serve-cli-registration.ts
 1 src/main/startup/serve-launch/serve-user-data-path-guard.ts
 4 src/main/startup/shell-environment/windows-shell-path-hydration.ts
@@ -1422,7 +1402,6 @@
 5 src/main/workspace-hooks/worktree-runner-script.ts
 8 src/main/workspaces/catalog/folder-repo-git-conversion.ts
 1 src/main/workspaces/catalog/folder-upgrade-worktree-path.ts
-2 src/main/workspaces/catalog/provisioned-root-ssh-adoption.ts
 2 src/main/workspaces/catalog/repo-worktree-catalog-owner.ts
 5 src/main/workspaces/catalog/repo-worktrees.ts
 1 src/main/workspaces/cleanup/chat-history/deleted-workspace-chat-history.ts
@@ -1514,13 +1493,6 @@
 2 src/shared/file-content/node-source-copy-content-equality.ts
 4 src/shared/plugins/declarative/testing/orca-testing.ts
 7 src/shared/remote-runtime/e2ee/node/remote-runtime-e2ee-v2-host-latch.ts
-4 src/shared/remote-runtime/ephemeral-vm-recipes/ephemeral-vm-recipe-doctor.ts
-4 src/shared/remote-runtime/ephemeral-vm-recipes/ephemeral-vm-recipe-runner.ts
-1 src/shared/remote-runtime/ephemeral-vm-store/ephemeral-vm-environment-sleep.ts
-4 src/shared/remote-runtime/ephemeral-vm-store/ephemeral-vm-runtime-feature-store.ts
-14 src/shared/remote-runtime/ephemeral-vm-store/ephemeral-vm-runtime-store.ts
-6 src/shared/remote-runtime/ephemeral-vm-store/ephemeral-vm-runtime-write-ahead-store.ts
-1 src/shared/remote-runtime/ephemeral-vm-store/ephemeral-vm-workspace-runtime.ts
 2 src/shared/remote-runtime/host-store/runtime-e2ee-keypair-file.ts
 3 src/shared/remote-runtime/host-store/runtime-environment-managed-orcad-operations.ts
 2 src/shared/remote-runtime/host-store/runtime-environment-resume-pairing-operations.ts

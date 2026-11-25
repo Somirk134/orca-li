@@ -13,7 +13,6 @@ import { useComposerAsyncState } from './async-composer-state'
 import { useComposerProviderRuntimeSync } from './workspace-setup/provider-runtime-sync'
 import { useDerivedComposerState } from './derived-composer-state'
 import { useDraftTargetSync } from './workspace-target/draft-target-sync'
-import { needsVisibleRunTargetHost } from '@/lib/workspace/creation/run-target-host-visibility'
 import { resolveComposerAgentRows } from './card-projection/composer-agent-rows-target'
 
 export function useComposerTargetState(
@@ -45,7 +44,6 @@ export function useComposerTargetState(
     activeRepoId: composerTargetStore.activeRepoId,
     eligibleRepos: composerTargetStore.eligibleRepos,
     hostOptions: composerTargetStore.hostOptions,
-    initialEphemeralVmRecipeId: composerTargetStore.initialEphemeralVmRecipeId,
     pendingInitialWorkspaceTarget: initialTargetSeedState.pendingInitialWorkspaceTarget,
     projectGroups: composerTargetStore.projectGroups,
     projectHostSetups: composerTargetStore.projectHostSetups,
@@ -205,17 +203,7 @@ export function useComposerTargetState(
   return {
     composerTargetStore,
     initialTargetState,
-    runtimeTargetSelection: {
-      ...runtimeTargetSelection,
-      // Keep the active project selected; Create waits for a visible host (#38669).
-      selectedTargetNeedsVisibleHost:
-        !runtimeTargetSelection.isProjectGroupTarget &&
-        needsVisibleRunTargetHost(
-          runtimeTargetSelection.selectedWorkspaceTarget,
-          composerTargetStore.hostOptions,
-          runtimeTargetSelection.selectedEphemeralVmRecipeId
-        )
-    },
+    runtimeTargetSelection,
     sourceContextState,
     workspaceIdentityState,
     asyncComposerState,

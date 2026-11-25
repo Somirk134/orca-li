@@ -6,7 +6,6 @@ import { isRuntimeEnvironmentCapabilityPaused } from './runtime-environment-capa
 import { isRuntimeEnvironmentManuallyDisconnected } from '../connectivity/runtime-environment-manual-disconnect'
 import { handleSharedControlRefusal } from '../pairing/runtime-environment-pairing-refusal-registry'
 import { traceSharedControlSocketClose } from '../status/runtime-environment-control-socket-close-trace'
-import { prepareRecipeVmServerSleepCheck } from '../../../ephemeral-vm/recipe-vm-asleep'
 import { isWslOrcadEnvironmentId } from '../../../wsl/orcad/wsl-orcad-environment-id'
 import {
   isWslHostIdleStopped,
@@ -23,7 +22,6 @@ export function sharedControlEnvironmentPolicy(
   | 'isCapabilityPaused'
   | 'isIdleStopped'
   | 'onIdleStop'
-  | 'prepareSleepCheck'
   | 'onAuthenticationRejected'
   | 'onSocketClosed'
 > {
@@ -38,7 +36,6 @@ export function sharedControlEnvironmentPolicy(
           onIdleStop: () => noteWslHostIdleStop(environmentId)
         }
       : {}),
-    prepareSleepCheck: () => prepareRecipeVmServerSleepCheck(environmentId),
     onAuthenticationRejected: () => handleSharedControlRefusal(environmentId),
     onSocketClosed: (record) => traceSharedControlSocketClose(environmentId, record)
   }

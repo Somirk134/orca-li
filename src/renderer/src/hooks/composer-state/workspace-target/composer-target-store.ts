@@ -18,7 +18,6 @@ import { selectAllKnownWorkspaceStatuses } from '@/store/workspaces/status/host-
 
 export type ComposerStateInput = {
   initialRepoId?: string
-  initialEphemeralVmRecipeId?: string
   initialProjectGroupId?: string
   initialName?: string
   initialNote?: string
@@ -44,7 +43,6 @@ const NEVER_CANCEL_COMPOSER_SUBMIT = (): boolean => false
 export function useComposerTargetStore(options: ComposerStateInput, decisions: ComposerDecisions) {
   const {
     initialRepoId,
-    initialEphemeralVmRecipeId,
     initialName = '',
     initialPrompt = '',
     initialNote = '',
@@ -158,13 +156,12 @@ export function useComposerTargetStore(options: ComposerStateInput, decisions: C
   )
 
   const seedActiveRepoId = useMemo(
-    () => resolveComposerSeedRepoId(repos, eligibleRepos, activeRepoId, runtimeEnvironments),
-    [repos, eligibleRepos, activeRepoId, runtimeEnvironments]
+    () => resolveComposerSeedRepoId(repos, eligibleRepos, activeRepoId),
+    [repos, eligibleRepos, activeRepoId]
   )
 
   return {
     initialRepoId,
-    initialEphemeralVmRecipeId,
     initialName,
     initialPrompt,
     initialNote,

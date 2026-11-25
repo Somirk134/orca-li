@@ -9,9 +9,6 @@ export type OrcadOptions = {
   /** Request a mobile-scoped pairing offer and terminal QR. */
   mobilePairing?: boolean
   grantDesktopControl?: boolean
-  /** Print only the ephemeral-VM recipe line. */
-  recipeJson?: boolean
-  projectRoot?: string
   bind?: string
   /** Accept clients from public addresses, not only localhost, LAN and Tailscale. */
   allowPublic?: boolean

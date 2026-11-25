@@ -2,10 +2,7 @@ import { showWorktreeCreateWarningToast } from './worktree-create-warning-toast'
 import { reviewSetupTrustMismatch } from './created-worktree-setup-trust'
 import { runtimeRpcTargetForAuthorityKey } from '@/runtime/rpc/targets/runtime-client-target'
 import { repoHostId } from '../listing/worktree-host-ownership'
-import {
-  isUnresolvedOwnerHostId,
-  toRuntimeExecutionHostId
-} from '../../../../../../shared/execution-host/execution-host'
+import { isUnresolvedOwnerHostId } from '../../../../../../shared/execution-host/execution-host'
 import { adoptFromEndpoint } from '../../../host-catalog/endpoint-catalog-adoption'
 import type { WorktreeSlice } from '../worktree-slice-contract'
 import type { WorktreeSliceGet, WorktreeSliceSet } from '../listing/worktree-slice-types'
@@ -118,9 +115,6 @@ export function createCreateWorktree(
         resolveOwnHostId: () => repoHostId(get(), repoId)
       })
       if (options?.branchIntent === 'create-exact') {
-        if (options.provisionedRoot) {
-          throw new Error('An exact-name create cannot adopt a provisioned root.')
-        }
         // The caller checked this host's capability; another await here would let the active parent drift.
         request.branchIntent = 'create-exact'
       } else if (options?.branchIntent) {
@@ -167,13 +161,6 @@ export function createCreateWorktree(
           'Update the remote runtime to link Jira'
         )
       }
-      if (
-        options?.provisionedRoot &&
-        target.kind === 'environment' &&
-        options.provisionedRoot.executionHostId !== toRuntimeExecutionHostId(target.environmentId)
-      ) {
-        throw new Error("The provisioned root's host does not match the workspace host.")
-      }
       for (let attempt = 0; attempt < CLIENT_WORKTREE_CREATE_MAX_ATTEMPTS; attempt += 1) {
         try {
           const outcome = await runCreateAttempt(
@@ -203,14 +190,7 @@ export function createCreateWorktree(
           }
           const { result } = outcome
           showWorktreeCreateWarningToast(result.warning)
-          reviewSetupTrustMismatch(
-            get,
-            repoId,
-            creationHostId,
-            result,
-            target,
-            options?.hookTrustContext
-          )
+          reviewSetupTrustMismatch(get, repoId, creationHostId, result, target)
           showCreatedWorktreeBaseRefNotices(result, target, creationHostId, get)
           return result
         } catch (error) {

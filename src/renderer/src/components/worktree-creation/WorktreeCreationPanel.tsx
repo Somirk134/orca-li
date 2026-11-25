@@ -10,7 +10,6 @@ import { Progress } from '@/components/ui/progress'
 import { useTranslate } from '@/i18n/use-translate'
 import WorktreeCreationTabStrip from './WorktreeCreationTabStrip'
 import { formatElapsedTime, useWorktreeCreationClock } from './worktree-creation-clock'
-import { VmBuildSheet } from './VmBuildSheet'
 
 /** Debounced in-frame creation placeholder: tab strip names the workspace while body shows status, enabling same-frame handoff without duplicating labels. */
 export default function WorktreeCreationPanel({
@@ -31,8 +30,6 @@ export default function WorktreeCreationPanel({
 
   const dismiss = (): void => useAppStore.getState().removePendingWorktreeCreation(creationId)
   const isError = entry.status === 'error'
-  // Failed VM creations retain provisioning-vm phase so error and progress share the centered layout.
-  const isVmCreation = entry.phase === 'provisioning-vm'
   const title = entry.request.displayName || entry.request.name
   const elapsedLabel = formatElapsedTime(now - entry.startedAt)
   const checkoutProgress = getVisibleCheckoutProgress(entry)
@@ -47,35 +44,7 @@ export default function WorktreeCreationPanel({
       />
 
       <div className="min-h-0 flex-1 p-3">
-        {isVmCreation ? (
-          // Keep the log fixed across provisioning/failure; swap only header and actions.
-          <VmBuildSheet
-            creationId={creationId}
-            entry={entry}
-            elapsedLabel={elapsedLabel}
-            error={
-              isError
-                ? (entry.error ??
-                  t(
-                    'auto.components.worktree.creation.WorktreeCreationPanel.767951265d',
-                    'Something went wrong while creating the worktree.'
-                  ))
-                : null
-            }
-            onCancel={dismiss}
-            onRetry={() => retryBackgroundWorktreeCreation(creationId)}
-            onDismiss={dismiss}
-            onEditRecipe={() => {
-              const state = useAppStore.getState()
-              state.openSettingsTarget({
-                pane: 'experimental',
-                repoId: null,
-                sectionId: 'ephemeral-vms'
-              })
-              state.openSettingsPage()
-            }}
-          />
-        ) : isError ? (
+        {isError ? (
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
             <span className="font-medium text-destructive">
               {t(

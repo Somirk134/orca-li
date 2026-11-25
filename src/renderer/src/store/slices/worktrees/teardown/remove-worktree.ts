@@ -179,7 +179,7 @@ export function createRemoveWorktree(
         })
       }
 
-      // Same-ID survivor keeps shared surfaces; remove only confirmed host row, but still clean its unshared VM (completeSameIdHostScopedRemoval).
+      // A same-ID survivor keeps shared surfaces, so remove only the confirmed host row.
       if (requiredExecutionHostId) {
         const currentSameIdSurvivingHostId = resolveSameIdSurvivingHostId(
           get(),

@@ -45,9 +45,7 @@ const OrcaYamlTrustDialog = React.memo(function OrcaYamlTrustDialog() {
       ? 'archive'
       : modalData.scriptKind === 'issueCommand'
         ? 'issueCommand'
-        : modalData.scriptKind === 'vmRecipe'
-          ? 'vmRecipe'
-          : 'setup'
+        : 'setup'
   const scriptContent = typeof modalData.scriptContent === 'string' ? modalData.scriptContent : ''
   const contentHash = typeof modalData.contentHash === 'string' ? modalData.contentHash : ''
   const versionOnly = modalData.versionOnly === true

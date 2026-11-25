@@ -31,22 +31,6 @@ const COPY: Record<RemoteServerPairingFailureCode, (name: string | null) => stri
       'runtime.remoteServerPairingErrors.sshAccessLinked',
       REMOTE_SERVER_PAIRING_FAILURE_COPY.sshAccessLinked
     ),
-  alreadyPairedCloudWorkspace: (name) =>
-    name === null
-      ? null
-      : translate(
-          'runtime.remoteServerPairingErrors.alreadyPairedCloudWorkspace',
-          REMOTE_SERVER_PAIRING_FAILURE_COPY.alreadyPairedCloudWorkspace,
-          { name }
-        ),
-  alreadyPairedCloudIdentity: (name) =>
-    name === null
-      ? null
-      : translate(
-          'runtime.remoteServerPairingErrors.alreadyPairedCloudIdentity',
-          REMOTE_SERVER_PAIRING_FAILURE_COPY.alreadyPairedCloudIdentity,
-          { name }
-        ),
   alreadyPairedWslHost: (name) =>
     name === null
       ? null
@@ -123,11 +107,6 @@ const COPY: Record<RemoteServerPairingFailureCode, (name: string | null) => stri
     translate(
       'runtime.remoteServerPairingErrors.repairSaveFailed',
       REMOTE_SERVER_PAIRING_FAILURE_COPY.repairSaveFailed
-    ),
-  repairCloudWorkspace: () =>
-    translate(
-      'runtime.remoteServerPairingErrors.repairCloudWorkspace',
-      REMOTE_SERVER_PAIRING_FAILURE_COPY.repairCloudWorkspace
     )
 }
 

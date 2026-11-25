@@ -1,4 +1,4 @@
-import { useMemo, useSyncExternalStore } from 'react'
+import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useShallow } from 'zustand/react/shallow'
 import { useRuntimeStatusByEnvironmentId } from '@/store/slices/runtime-status/views/use-runtime-status-view'
@@ -7,11 +7,6 @@ import { usePluginCommands } from '@/store/plugins/catalog/plugin-contribution-c
 import { usePluginNewFiles } from '@/store/plugins/file-creation/plugin-new-files'
 import { useSettingsNavigationMetadata } from '@/components/settings/navigation/useSettingsNavigationMetadata'
 import { dedupePaletteWorktrees } from '@/lib/workspace/search/palette-repo-resolution'
-import {
-  readHiddenVmCheckouts,
-  subscribeHiddenVmCheckouts,
-  withoutHiddenVmWorktreesByRepo
-} from '@/runtime/ephemeral-vm/vm-create-hidden-checkouts'
 import {
   selectPaletteIndexStatusSnapshot,
   selectPaletteStatusInputs
@@ -42,13 +37,7 @@ export function useWorktreeJumpPaletteStoreState({
   const openSettingsTarget = useAppStore((state) => state.openSettingsTarget)
   const recordFeatureInteraction = useAppStore((state) => state.recordFeatureInteraction)
   const revealSidebarRow = useAppStore((state) => state.revealSidebarRow)
-  const storedWorktreesByRepo = useAppStore((state) => selectWorktreesByRepo(state))
-  const hiddenVmCheckouts = useSyncExternalStore(subscribeHiddenVmCheckouts, readHiddenVmCheckouts)
-  // Why: a VM create's checkout is not a workspace until the create adopts it.
-  const worktreesByRepo = useMemo(
-    () => withoutHiddenVmWorktreesByRepo(storedWorktreesByRepo, hiddenVmCheckouts),
-    [storedWorktreesByRepo, hiddenVmCheckouts]
-  )
+  const worktreesByRepo = useAppStore((state) => selectWorktreesByRepo(state))
   const folderWorkspaces = useAppStore((state) => selectFolderWorkspaces(state))
   const repos = useAppStore((state) => state.repos)
   const projectGroups = useAppStore((state) => state.projectGroups)
@@ -165,7 +154,6 @@ export function useWorktreeJumpPaletteStoreState({
     recordFeatureInteraction,
     revealSidebarRow,
     worktreesByRepo,
-    pendingVmRepoIds: hiddenVmCheckouts.repoIds,
     workspaces,
     repos,
     projectGroups,

@@ -144,7 +144,6 @@ function ComposerRunOnUbuntuFrame(): React.JSX.Element {
         selectedProjectHostSetupId="setup-ubuntu"
         selectedRepoExecutionHostId="runtime:wsl-ubuntu"
         handleProjectHostSetupChange={() => {}}
-        ephemeralVmRecipes={[]}
         handleAddSshHost={() => {}}
         handleAddRemoteServer={() => {}}
         handleConnectRunTargetHost={async () => {}}

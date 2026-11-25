@@ -61,7 +61,7 @@ export function AgentCliUpdateStatusSegment(): React.JSX.Element | null {
       .map(([hostKey, host]) => ({ hostKey, rows: agentCliUpdateRows(hostKey, host) }))
       .filter((group) => group.rows.length > 0)
       .sort((a, b) => (a.hostKey === '' ? -1 : b.hostKey === '' ? 1 : 0))
-    // With any other host added (server, WSL host or VM), a local-only list still names this computer.
+    // With other hosts added, a local-only list still names this computer.
     const showHostHeadings = hasOtherHosts || listed.some((group) => group.hostKey !== '')
     return listed.map((group) => ({
       ...group,

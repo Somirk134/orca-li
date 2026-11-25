@@ -16,7 +16,6 @@ import { DESKTOP_RPC_CALLER } from '../runtime/rpc/callers/rpc-caller-identity'
 import { ORCHESTRATION_CONTRACT_VERSION } from '../../shared/orchestration/orchestration-runtime-capabilities'
 import { ALL_RPC_METHODS } from '../runtime/rpc/methods/rpc-method-registry'
 import { DesktopRuntimeSenderLifecycle } from './runtime-client/desktop-runtime-sender-lifecycle'
-import { toWorkspaceLifecycleResult } from '../ephemeral-vm/workspace-lifecycle-result'
 import { publishMobileProjectSections } from '../runtime/sidebar-inputs/catalog/mobile-project-sections-snapshot'
 
 function boundTerminalFitRestore(pending: Promise<boolean>): Promise<boolean> {
@@ -36,20 +35,6 @@ export function registerRuntimeHandlers(runtime: OrcaRuntimeService): void {
   ipcMain.removeHandler('runtime:call')
   ipcMain.removeHandler('runtime:subscribe')
   ipcMain.removeAllListeners('runtime:unsubscribe')
-  ipcMain.removeHandler('ephemeralVm:resumeWorkspace')
-  ipcMain.removeHandler('ephemeralVm:suspendWorkspace')
-
-  // The window's wake shares the runtime's single VM wake path with its sleep's suspend.
-  ipcMain.handle('ephemeralVm:resumeWorkspace', (_event, args: { workspaceId: string }) =>
-    toWorkspaceLifecycleResult(() => runtime.wakeWorkspaceVm(args.workspaceId))
-  )
-  // Suspend VM with nothing open; a workspace with open panels sleeps, which suspends it after.
-  ipcMain.handle('ephemeralVm:suspendWorkspace', (_event, args: { workspaceId: string }) =>
-    toWorkspaceLifecycleResult(async () => {
-      await runtime.suspendWorkspaceVm(args.workspaceId)
-      return null
-    })
-  )
 
   ipcMain.handle(
     'runtime:syncWindowGraph',

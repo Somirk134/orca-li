@@ -6,10 +6,7 @@ import { isWithinComboboxRoot, useTypeAheadCombobox } from '../type-ahead/use-ty
 import { COMBOBOX_POPOVER_SURFACE } from '../type-ahead/type-ahead-combobox-styles'
 import {
   buildRunTargetRows,
-  getEphemeralVmLabel,
-  getRecipeDetail,
   RUN_TARGET_ADD_HOST_KEY,
-  type EphemeralVmRecipeOption,
   type RunTargetHostOption
 } from './run-target-options'
 import { AddHostSubmenuRow } from './RunTargetSubmenus'
@@ -20,9 +17,6 @@ import { HostListOverflowNote } from '@/components/host-picker/HostListOverflowN
 type RunTargetComboboxProps = {
   hostOptions: readonly RunTargetHostOption[]
   selectedHostId: string | null
-  recipes?: readonly EphemeralVmRecipeOption[]
-  recipeValue?: string | null
-  onRecipeChange?: (recipeId: string | null) => void
   onAddRemoteServer?: () => void
   onAddSshHost?: () => void
   onOpenChange?: (open: boolean) => void
@@ -34,15 +28,11 @@ type RunTargetComboboxProps = {
 }
 
 const ROOT_ATTRIBUTE = 'data-run-target-combobox-root'
-const NO_RECIPES: readonly EphemeralVmRecipeOption[] = []
 
-/** Match project-picker navigation; Connect must not select its host, and recipe/Add host rows open nested lists. */
+/** Match project-picker navigation while keeping connection actions separate from selection. */
 export default function RunTargetCombobox({
   hostOptions,
   selectedHostId,
-  recipes = NO_RECIPES,
-  recipeValue = null,
-  onRecipeChange,
   onAddRemoteServer,
   onAddSshHost,
   onOpenChange,
@@ -52,27 +42,26 @@ export default function RunTargetCombobox({
   truncateMiddle
 }: RunTargetComboboxProps): React.JSX.Element {
   const t = useTranslate()
-  const [submenu, setSubmenu] = useState<'recipes' | 'add-host' | 'add-host-keyboard' | null>(null)
+  const [submenu, setSubmenu] = useState<'add-host' | 'add-host-keyboard' | null>(null)
   const addHostOpen = submenu === 'add-host' || submenu === 'add-host-keyboard'
 
   const hasAddHost = Boolean(onAddSshHost || onAddRemoteServer)
   const deriveRowKeys = useCallback(
     (query: string): string[] =>
-      buildRunTargetRows({ hostOptions, recipes, query, hasAddHost }).rows.map((row) => row.key),
-    [hasAddHost, hostOptions, recipes]
+      buildRunTargetRows({ hostOptions, query, hasAddHost }).rows.map((row) => row.key),
+    [hasAddHost, hostOptions]
   )
   const combobox = useTypeAheadCombobox(deriveRowKeys)
   const { query, setQuery, open, setOpen, armedKey, arm, moveArm, inputRef, listId, setListNode } =
     combobox
 
-  const { rows, matchedRecipes, hiddenHostCount } = useMemo(
-    () => buildRunTargetRows({ hostOptions, recipes, query, hasAddHost }),
-    [hasAddHost, hostOptions, query, recipes]
+  const { rows, hiddenHostCount } = useMemo(
+    () => buildRunTargetRows({ hostOptions, query, hasAddHost }),
+    [hasAddHost, hostOptions, query]
   )
   const selectedHost = hostOptions.find((option) => option.id === selectedHostId) ?? null
-  const selectedRecipe = recipes.find((recipe) => recipe.id === recipeValue) ?? null
   const armedRow = rows.find((row) => row.key === armedKey) ?? rows[0] ?? null
-  const committed = query.length === 0 && (selectedRecipe !== null || selectedHost !== null)
+  const committed = query.length === 0 && selectedHost !== null
 
   // Closing also drops any open submenu, which the shared hook doesn't know about.
   const close = useCallback((): void => {
@@ -99,19 +88,8 @@ export default function RunTargetCombobox({
         close()
       }
       option.onSelect()
-      if (option.available) {
-        onRecipeChange?.(null)
-      }
     },
-    [close, onRecipeChange]
-  )
-
-  const selectRecipe = useCallback(
-    (recipeId: string): void => {
-      onRecipeChange?.(recipeId)
-      close()
-    },
-    [close, onRecipeChange]
+    [close]
   )
 
   const activate = useCallback(
@@ -124,7 +102,7 @@ export default function RunTargetCombobox({
         selectHost(row.option)
         return
       }
-      setSubmenu(row.kind === 'recipes' ? 'recipes' : 'add-host-keyboard')
+      setSubmenu('add-host-keyboard')
     },
     [rows, selectHost]
   )
@@ -167,12 +145,8 @@ export default function RunTargetCombobox({
     [close, openPicker]
   )
 
-  const fieldLabel = selectedRecipe
-    ? `${getEphemeralVmLabel(t)} / ${selectedRecipe.name}`
-    : (selectedHost?.label ?? '')
-  const fieldDetail = selectedRecipe
-    ? getRecipeDetail(selectedRecipe, t)
-    : (selectedHost?.detail ?? '')
+  const fieldLabel = selectedHost?.label ?? ''
+  const fieldDetail = selectedHost?.detail ?? ''
 
   return (
     <Popover open={open} onOpenChange={handleOpenChange}>
@@ -189,7 +163,6 @@ export default function RunTargetCombobox({
         onOpenRequest={openPicker}
         onToggle={() => handleOpenChange(!open)}
         committed={committed}
-        isRecipe={selectedRecipe !== null}
         hostId={selectedHost?.hostId ?? null}
         label={fieldLabel}
         detail={fieldDetail}
@@ -244,20 +217,15 @@ export default function RunTargetCombobox({
               rows={rows}
               armedKey={armedRow?.key ?? null}
               listId={listId}
-              selectedHostId={selectedRecipe === null ? selectedHostId : null}
-              selectedRecipeId={selectedRecipe?.id ?? null}
-              matchedRecipes={matchedRecipes}
-              recipesOpen={submenu === 'recipes'}
-              onArm={(key, nextSubmenu) => {
+              selectedHostId={selectedHostId}
+              onArm={(key) => {
                 arm(key)
                 if (submenu === 'add-host-keyboard') {
                   inputRef.current?.focus()
                 }
-                setSubmenu(nextSubmenu)
+                setSubmenu(null)
               }}
-              onRecipesOpenChange={(next) => setSubmenu(next ? 'recipes' : null)}
               onSelectHost={selectHost}
-              onSelectRecipe={selectRecipe}
             />
           </div>
           <HostListOverflowNote hiddenCount={hiddenHostCount} />

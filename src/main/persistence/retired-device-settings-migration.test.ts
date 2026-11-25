@@ -25,11 +25,12 @@ afterEach(async () => {
   rmSync(testState.dir, { recursive: true, force: true })
 })
 
-it('retires device settings on active and inactive profiles while preserving ordinary preferences', async () => {
+it('retires removed feature settings on active and inactive profiles while preserving ordinary preferences', async () => {
   const legacy = {
     settings: {
       uiLanguage: 'zh',
       terminalFontSize: 17,
+      experimentalEphemeralVms: true,
       mobileEmulatorEnabled: true,
       mobileEmulatorDefaultDeviceUdid: 'retired-device',
       mobileEmulatorOpeningMode: 'specific',
@@ -49,7 +50,9 @@ it('retires device settings on active and inactive profiles while preserving ord
   await closeTestStores()
 
   const savedJson = readPersistedStateJson()
-  expect(savedJson).not.toMatch(/mobileEmulator|androidSdkPath|retired-device|retired-sdk/)
+  expect(savedJson).not.toMatch(
+    /experimentalEphemeralVms|mobileEmulator|androidSdkPath|retired-device|retired-sdk/
+  )
   expect(JSON.parse(savedJson).ui.browserImportHintHidden).toBe(true)
   expect(createStore().getSettings()).toMatchObject({ uiLanguage: 'zh', terminalFontSize: 17 })
 
@@ -57,6 +60,6 @@ it('retires device settings on active and inactive profiles while preserving ord
   expect(inactive.settings).toMatchObject({ uiLanguage: 'zh', terminalFontSize: 17 })
   expect(inactive.ui.browserImportHintHidden).toBe(true)
   expect(JSON.stringify(inactive)).not.toMatch(
-    /mobileEmulator|androidSdkPath|retired-device|retired-sdk/
+    /experimentalEphemeralVms|mobileEmulator|androidSdkPath|retired-device|retired-sdk/
   )
 })

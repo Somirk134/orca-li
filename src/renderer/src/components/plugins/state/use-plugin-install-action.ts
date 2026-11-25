@@ -153,14 +153,7 @@ export function usePluginInstallAction({
         if (!result.ok) {
           throw new Error(result.error)
         }
-        // Why recipes wait: their command lines are read from the installed files, so they are
-        // reviewed on the page after install rather than approved unseen.
-        if (
-          approve &&
-          !moved &&
-          execution !== 'data' &&
-          preview.manifest.contributes.vmRecipes.length === 0
-        ) {
+        if (approve && !moved && execution !== 'data') {
           await window.api.plugins
             .consent({
               pluginKey,
@@ -200,9 +193,8 @@ export function usePluginInstallAction({
         if (themed && (await applyThemes(pluginKey).catch(() => false))) {
           return
         }
-        // Why: only a plugin that is on by now has anything to try; recipes still wait for review.
-        const on =
-          execution === 'data' || (approve && preview.manifest.contributes.vmRecipes.length === 0)
+        // Only an enabled plugin has anything to try.
+        const on = execution === 'data' || approve
         const tryIt = on ? pluginTryAction(pluginKey, preview.manifest) : null
         toast.success(
           translate(

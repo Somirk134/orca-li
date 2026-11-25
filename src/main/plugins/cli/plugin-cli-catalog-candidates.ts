@@ -165,7 +165,6 @@ function candidateFromPreview(
     contentHash: preview.contentHash,
     consentFingerprint: preview.consentFingerprint,
     resolvedCommit: preview.resolvedCommit,
-    vmRecipeIdentities: preview.vmRecipeIdentities,
     source: {
       kind: 'catalog',
       official: preview.official && state.official,

@@ -16,7 +16,6 @@ import {
   fontContributionRows,
   mcpServerContributionRows,
   statusBarContributionRows,
-  vmRecipeContributionRows,
   statusBarItemTitles,
   withMode
 } from './plugin-contribution-row-labels'
@@ -61,7 +60,6 @@ export type PluginContributionSource = {
     /** Absent when only a catalog summary names the editor. */
     priority?: 'default' | 'option'
   }[]
-  vmRecipes: readonly string[]
   newFiles: readonly { title: string; extension: string }[]
   statusBarItems: readonly string[]
   /** Each server's name with its URL or the command line that starts it. */
@@ -77,20 +75,9 @@ export const EMPTY_CONTRIBUTION_SOURCE: PluginContributionSource = {
   languagePacks: [],
   panels: [],
   customEditors: [],
-  vmRecipes: [],
   newFiles: [],
   statusBarItems: [],
   mcpServers: []
-}
-
-/** "recipes/ubuntu-dev.json" → "Ubuntu dev"; manifests name these files by path only. */
-export function nameFromContributionPath(path: string): string {
-  const file = path.split('/').pop() ?? path
-  const words = file
-    .replace(/\.json$/i, '')
-    .replace(/[-_.]+/g, ' ')
-    .trim()
-  return words ? words.charAt(0).toUpperCase() + words.slice(1) : path
 }
 
 export function manifestContributionSource(manifest: PluginManifest): PluginContributionSource {
@@ -113,7 +100,6 @@ export function manifestContributionSource(manifest: PluginManifest): PluginCont
       ...editor,
       priority: editor.priority ?? 'default'
     })),
-    vmRecipes: contributes.vmRecipes.map((recipe) => nameFromContributionPath(recipe.path)),
     newFiles: contributes.newFiles,
     statusBarItems: statusBarItemTitles(contributes.statusBarItems),
     mcpServers: contributes.mcpServers.map(pluginMcpServerListing)
@@ -154,7 +140,6 @@ export function summaryContributionSource(
       extensions: item.detail ? item.detail.split(', ') : [],
       filenames: []
     })),
-    vmRecipes: of('vmRecipes').map((item) => nameFromContributionPath(item.name)),
     newFiles: of('newFiles').map((item) => ({ title: item.name, extension: item.detail ?? '' })),
     statusBarItems: of('statusBarItems').map((item) => item.name),
     // Why no detail: install checks a summary's names, not its details, so a catalog's address or
@@ -303,7 +288,6 @@ export function describePluginContributions(
   }
   rows.push(...statusBarContributionRows(source.statusBarItems, t))
   rows.push(...mcpServerContributionRows(source.mcpServers, t))
-  rows.push(...vmRecipeContributionRows(source.vmRecipes, t))
   return rows
 }
 

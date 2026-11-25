@@ -1,6 +1,6 @@
 import type { OrcaRuntimeRpcServer } from '../runtime/rpc/server/runtime-rpc'
 import { resolveAdvertisedPairingEndpoint } from '../runtime/rpc/server/pairing/network/pairing-endpoint'
-import { assertServeProjectRoot, renderServePairingQr } from './serve-pairing-output'
+import { renderServePairingQr } from './serve-pairing-output'
 import type { ServeReadiness, ServeReadinessOutput } from './serve-readiness'
 
 export async function buildServePairingReadiness(
@@ -46,12 +46,6 @@ export async function buildServePairingReadiness(
   }
 }
 
-export function servePublishMode(options: {
-  recipeJson?: boolean
-  projectRoot?: string | null
-  json?: boolean
-}): ServeReadinessOutput {
-  return options.recipeJson && options.projectRoot
-    ? { mode: 'recipe-json', projectRoot: assertServeProjectRoot(options.projectRoot) }
-    : { mode: options.json ? 'json' : 'human' }
+export function servePublishMode(options: { json?: boolean }): ServeReadinessOutput {
+  return { mode: options.json ? 'json' : 'human' }
 }

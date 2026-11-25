@@ -9,7 +9,6 @@ import {
   parseServeRuntimeSelection,
   type ServeRuntimeSelection
 } from '../../../../shared/remote-runtime/serve-supervisor/orcad-local-serve-selection'
-import { waitForRecipeJson } from './serve-recipe-json'
 import { superviseForegroundServe } from '../updates/serve-update-supervisor'
 import { isSupervisedSpawnHeld } from '../supervision/serve-supervised-stop'
 import { redactingSpawn, shouldRedactSupervisedStdout } from './serve-pairing-redaction'
@@ -80,9 +79,8 @@ export function serveWithOrcad(
   const spec: ProcessSpec = {
     program: selection.runtime,
     args: [selection.entry, ...orcadServeArgs(args, webClientRoot)],
-    detached: args.recipeJson === true,
     cwd: dirname(selection.entry),
-    stdio: args.recipeJson === true ? ['ignore', 'pipe', 'inherit'] : 'inherit',
+    stdio: 'inherit',
     env: {
       ...baseEnv,
       // The desktop's profile: its instance lock makes the two refuse each other.
@@ -100,9 +98,6 @@ export function serveWithOrcad(
     return Promise.resolve(0)
   }
   const child = spawnChild(spec)
-  if (args.recipeJson) {
-    return waitForRecipeJson(child)
-  }
   return superviseForegroundServe({
     spec,
     spawnChild,

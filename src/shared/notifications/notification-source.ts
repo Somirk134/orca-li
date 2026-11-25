@@ -4,10 +4,7 @@ import {
   toRuntimeExecutionHostId,
   type ExecutionHostId
 } from '../execution-host/execution-host'
-import {
-  isEphemeralVmRuntimeEnvironment,
-  type PublicKnownRuntimeEnvironment
-} from '../remote-runtime/host-catalog/runtime-environments'
+import type { PublicKnownRuntimeEnvironment } from '../remote-runtime/host-catalog/runtime-environments'
 
 /** A client-configured notification source, not authority for executing work. */
 export type NotificationSourceId = ExecutionHostId
@@ -58,9 +55,7 @@ export function notificationSourceForOwner(
     if (!environment) {
       return undefined
     }
-    return isEphemeralVmRuntimeEnvironment(environment)
-      ? 'local'
-      : toRuntimeExecutionHostId(environmentId)
+    return toRuntimeExecutionHostId(environmentId)
   }
   if (host?.kind === 'ssh') {
     if (isRuntimeOwnedSshTargetId(host.targetId)) {

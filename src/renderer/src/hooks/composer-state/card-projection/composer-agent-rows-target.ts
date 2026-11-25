@@ -16,8 +16,6 @@ type ComposerAgentRowsInput = Pick<
   | 'folderTargetRuntimeEnvironmentId'
   | 'folderTargetAgentDetectionTarget'
   | 'resolvedRepoId'
-  | 'ephemeralVmsEnabled'
-  | 'selectedEphemeralVmRecipeId'
   | 'selectedRepoRuntimeEnvironmentId'
   | 'selectedRepoConnectionId'
   | 'selectedWorkspaceTarget'
@@ -25,7 +23,7 @@ type ComposerAgentRowsInput = Pick<
   | 'selectedRepoExecutionHostId'
 >
 
-/** Resolve the same launch workspace as submit; unknown pre-create hosts such as ephemeral VMs keep the unfiltered agent list. */
+/** Resolve the launch workspace and detection owner used by submit. */
 export function resolveComposerAgentRows(state: ComposerAgentRowsInput): ComposerAgentRows | null {
   if (state.isProjectGroupTarget) {
     const group = state.selectedProjectGroup
@@ -42,7 +40,7 @@ export function resolveComposerAgentRows(state: ComposerAgentRowsInput): Compose
         }
       : null
   }
-  if (!state.resolvedRepoId || (state.ephemeralVmsEnabled && state.selectedEphemeralVmRecipeId)) {
+  if (!state.resolvedRepoId) {
     return null
   }
   const runtimeEnvironmentId = state.selectedRepoRuntimeEnvironmentId?.trim() || null

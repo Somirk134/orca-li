@@ -1879,13 +1879,6 @@
         "distroMissing": "所選 WSL 發行版不可用。請選擇可用發行版，或將此專案切換到 Windows。",
         "wslDefault": "WSL 預設"
       },
-      "sidebarWorktreeActivation": {
-        "wakeEphemeralVmFailed": "喚醒臨時虛擬機器工作區失敗"
-      },
-      "ephemeralVmWorkspaceTarget": {
-        "projectRootRegistrationFailed": "在執行環境中註冊由配方建立的專案根目錄失敗。",
-        "provisionedRootRequiresSsh": "使用已佈建根目錄的配方目前需要直接 SSH 連線。"
-      },
       "blocked": {
         "notification": {
           "fallback": {
@@ -1987,9 +1980,6 @@
         "chatOpenShowDetails": "顯示詳細資料",
         "chatOpenHideDetails": "隱藏詳細資料"
       },
-      "ephemeralVmWorktreeCreation": {
-        "sparseCheckoutUnsupported": "使用已佈建根目錄的配方不支援稀疏檢出。"
-      },
       "worktreeJumpNavigation": {
         "filteredNotice": "此工作樹被側邊欄篩選器隱藏。工作區已打開，但未在空間中顯示。"
       },
@@ -2049,7 +2039,6 @@
       },
       "pendingWorktreeCreation": {
         "checkingOutFiles": "正在檢出檔案… {{percent}}%",
-        "provisioningVm": "正在佈建虛擬機器…",
         "settingUpWorkspace": "正在設定工作區…",
         "preparingWorkspace": "正在準備工作區…",
         "creatingWorktree": "正在建立工作樹…",
@@ -2757,13 +2746,8 @@
         "notConnected": "未連線",
         "notePasteTooLarge": "貼上的內容過大，無法放入備註欄位。",
         "waitForSetupBeforeAgent": "等待設定完成後再啟動代理程式",
-        "destroyDisabled": "已停用銷燬",
-        "destroyConfigured": "已設定銷燬",
-        "noDestroyConfigured": "未設定銷燬",
-        "ephemeralVm": "工作區專屬環境",
         "chooseRunTarget": "選擇目標",
         "noRunTargets": "此專案還沒有可用的執行目標。",
-        "perWorkspaceEnvHint": "透過環境範本依需求建立環境",
         "branchName": "分支名稱",
         "branchNamePlaceholder": "feature/my-branch",
         "connectTimedOut": "連線逾時，可能仍在背景連線中。",
@@ -3879,9 +3863,7 @@
             "ed2a664f8b": "無法建立工作樹",
             "a3346fc6ed": "取消工作樹建立",
             "532aea14ce": "取消",
-            "767951265d": "建立工作樹時出現問題。",
-            "cancelProvisioning": "取消",
-            "vmProvisioningLogEmpty": "正在等待環境範本輸出…"
+            "767951265d": "建立工作樹時出現問題。"
           }
         }
       },
@@ -6136,27 +6118,21 @@
           "setupChangedTitle": "{{repo}} 的設定指令碼已變更 — 執行新版本？",
           "archiveChangedTitle": "{{repo}} 的封存指令碼已變更 — 執行新版本？",
           "issueCommandChangedTitle": "{{repo}} 的議題命令已變更 — 執行新版本？",
-          "vmRecipeChangedTitle": "{{repo}} 的 VM 配方已變更 — 執行新版本？",
           "setupRunTitle": "執行 {{repo}} 的設定指令碼？",
           "archiveRunTitle": "執行 {{repo}} 的封存指令碼？",
           "issueCommandRunTitle": "執行 {{repo}} 的議題命令？",
-          "vmRecipeRunTitle": "執行 {{repo}} 的 VM 配方？",
           "setupChangedBody": "<code>orca.yaml</code> 自您上次核准後已變更。它會在建立此工作區時執行，請在執行前重新審查。",
           "archiveChangedBody": "<code>orca.yaml</code> 自您上次核准後已變更。它會在移除此工作區時執行，請在執行前重新審查。",
           "issueCommandChangedBody": "<code>orca.yaml</code> 自您上次核准後已變更。它會在啟動已連結議題的此工作區時執行，請在執行前重新審查。",
-          "vmRecipeChangedBody": "<code>orca.yaml</code> 自您上次核准後已變更。它會在佈建 VM 前執行，請在執行前重新審查。",
           "setupRunBody": "此存放庫的 <code>orca.yaml</code> 會在建立此工作區時於您的電腦上執行。僅在信任 <repo/> 時執行。",
           "archiveRunBody": "此存放庫的 <code>orca.yaml</code> 會在移除此工作區時於您的電腦上執行。僅在信任 <repo/> 時執行。",
           "issueCommandRunBody": "此存放庫的 <code>orca.yaml</code> 會在啟動已連結議題的此工作區時於您的電腦上執行。僅在信任 <repo/> 時執行。",
-          "vmRecipeRunBody": "此存放庫的 <code>orca.yaml</code> 會在佈建 VM 前於您的電腦上執行。僅在信任 <repo/> 時執行。",
           "newSetupScript": "新的設定指令碼",
           "setupScript": "設定指令碼",
           "newArchiveScript": "新的封存指令碼",
           "archiveScript": "封存指令碼",
           "newIssueCommand": "新的議題命令",
           "issueCommand": "議題命令",
-          "newVmRecipe": "新的 VM 配方",
-          "vmRecipe": "VM 配方",
           "thisRepository": "此存放庫"
         },
         "PendingWorktreeRow": {
@@ -6208,9 +6184,9 @@
           "b79b39d865": "移除專案",
           "removeDescriptionSsh": "此操作僅將 {{name}} 從 Orca 中移除。檔案仍保留在 {{host}} 上 — 重新新增該 SSH 主機即可恢復。",
           "removeDescriptionLocal": "此操作僅將 {{name}} 從 Orca 中移除。檔案仍保留在您的磁碟上。",
-          "removeDescriptionVmRecipe": "這會從 Orca 中移除 {{name}}。其 VM 配方決定是否永久刪除環境及其檔案。",
           "linkedWorkspaceWarning_other": "此專案中的 {{count}} 個工作區也會從 Orca 中移除。",
-          "openTerminalWarning_other": "此專案中開啟的 {{count}} 個終端機將會關閉。"
+          "openTerminalWarning_other": "此專案中開啟的 {{count}} 個終端機將會關閉。",
+          "removeDescriptionRemote": "這會將 {{name}} 從 Orca 中移除，其檔案會保留在遠端主機上。"
         },
         "SetupGuideSidebarEntry": {
           "b0a7bfc34c": "從側邊欄隱藏",
@@ -6789,9 +6765,6 @@
               "retry": "工作區已保持開啟。請重試；如果問題仍然存在，請檢查主機連線。",
               "chat": {
                 "partial": "主機無法確認聊天是否已停止。其他面板可能已關閉；請檢查連線後再試一次。"
-              },
-              "vm": {
-                "running": "工作區的終端機已停止，但所在的機器無法暫停，仍在執行。"
               }
             }
           }
@@ -11298,65 +11271,6 @@
           "orcaCloudNotConfigured": "設定 ORCA_CLOUD_API_URL 和 ORCA_CLOUD_CLIENT_ID 以在此開發版本中預覽 Orca Cloud 登入。",
           "deleteAnywayClicked": "已點選「仍然刪除」"
         },
-        "EphemeralVmRecipeRow": {
-          "useInWorkspace": "在工作區中使用"
-        },
-        "EphemeralVmRuntimesSection": {
-          "cleanupFailed": "清理失敗",
-          "cleanupRunning": "正在清理",
-          "cleanupDisabled": "清理已停用",
-          "running": "執行中",
-          "failed": "失敗",
-          "copiedCleanupCommand": "已複製清理命令。",
-          "copiedCleanupPayload": "已複製清理承載資料。",
-          "copyCleanupFailed": "無法複製清理命令。",
-          "copyCleanup": "複製命令",
-          "retry": "重試清理",
-          "cleanup": "清理",
-          "cloudVmLoadFailed": "無法載入雲端虛擬機器執行環境。",
-          "cloudVmCleanupFailedToast": "無法清理雲端虛擬機器執行環境。",
-          "cloudVmMarkedCleaned": "已將雲端虛擬機器執行環境標記為已清理。",
-          "cloudVmCleaned": "已清理雲端虛擬機器執行環境。",
-          "cloudVmRefresh": "重新整理雲端虛擬機器執行環境",
-          "stoppingCleanup": "正在停止…",
-          "stopCleanup": "停止清理",
-          "cleanupStopped": "清理已停止",
-          "stopCleanupFailed": "無法停止雲端虛擬機器清理。",
-          "cca21fb369": "重新整理雲端虛擬機器"
-        },
-        "ephemeralVms": {
-          "search": {
-            "description": "瞭解存放庫自帶的環境範本如何為每個工作區提供隨需建立、可丟棄的獨立環境。",
-            "cloudVmTitle": "雲端虛擬機器",
-            "keywordVm": "vm",
-            "keywordSandbox": "沙箱",
-            "keywordCloud": "雲",
-            "keywordRecipe": "環境範本",
-            "keywordEphemeral": "短暫的"
-          }
-        },
-        "EphemeralVmsPane": {
-          "loadError": "無法載入環境範本。",
-          "copyError": "無法複製提示詞。",
-          "skillDescription": "設定與建置存放庫內附的環境範本，並完成身分驗證及環境驗證。",
-          "whatTitle": "此技能會與你一起完成",
-          "whatScaffold": "為你的供應商編寫環境範本和指令碼，可透過 Orca 伺服器或 SSH 連線。",
-          "whatBuild": "建置可重複使用的基礎映像檔，並讓代理程式完成登入。",
-          "whatValidate": "驗證環境，以便你可以在其上建立工作區。",
-          "promptHint": "在任意工作區中，可以這樣詢問代理程式：",
-          "copy": "複製",
-          "copied": "已複製",
-          "recipes": "環境範本",
-          "recipesHelp": "orca.yaml 和已啟用外掛中的環境範本會顯示在這裡，可用於啟動工作區。",
-          "checking": "正在檢查環境範本...",
-          "none": "還沒有找到環境範本。",
-          "cloudVmSkillTitle": "雲端虛擬機器設定技能",
-          "cloudVmRefresh": "重新整理雲端虛擬機器環境範本"
-        },
-        "ephemeralVmsExperimentalSetting": {
-          "description": "顯示存放庫自帶隨需環境的設定控制項和工作區執行目標。",
-          "cloudVmToggleLabel": "切換雲端虛擬機器"
-        },
         "SourceControlActionRepoOverrideNote": {
           "agent": "代理程式",
           "agentArgs": "CLI 參數",
@@ -11693,14 +11607,6 @@
           "invalidPluginError": "外掛清單或安裝的檔案無效。請修復外掛，然後重新整理。",
           "syntaxFailed": "已停止醒目提示：此語法定義發生錯誤。"
         },
-        "PluginVmRecipeConsentPreview": {
-          "create": "建立",
-          "suspend": "暫停",
-          "resume": "恢復",
-          "destroy": "銷燬",
-          "heading": "VM 配方命令",
-          "commandLabel": "{{value0}} · {{value1}} 命令"
-        },
         "pluginError": {
           "installManifestMissing": "未找到可讀的 orca-plugin.json。請選擇外掛的根資料夾。",
           "installManifestInvalid": "orca-plugin.json 無效。請要求外掛作者修復清單。",
@@ -11820,11 +11726,6 @@
           "nameLabel": "名稱",
           "optional": "（選填）",
           "headlessHelpPrefix": "以無視窗模式執行 Orca？請在該電腦上執行"
-        },
-        "CloudVmSetupGuide": {
-          "cardTitle": "雲端虛擬機器",
-          "cardDescription": "依據環境配方，為每個工作區各自建立。",
-          "setUpRecipes": "設定配方"
         },
         "ReleaseBuildPicker": {
           "build": "版本",
@@ -12074,13 +11975,6 @@
           "saveFailed": "無法儲存可見性預設值。",
           "updateServer": "更新此伺服器以設定來源預設值。",
           "updateServerDefaults": "更新此伺服器以設定可見性預設值。"
-        },
-        "EphemeralVmCleanupStopDialog": {
-          "title": "停止清理？",
-          "description": "VM 可能會繼續運作並產生費用。您可以稍後重試清理。",
-          "cancel": "繼續清理",
-          "stopping": "正在停止…",
-          "confirm": "停止清理"
         },
         "shortcutDefinitionCatalog": {
           "missionControlConflict": "已被 Mission Control 攔截。請在此重新對應，或在系統設定中變更。",
@@ -12550,8 +12444,6 @@
           "lastSeen": "上次上線：{{when}}",
           "retry": "重試",
           "pasteAccessLinkHelp": "與另一台電腦上正在執行的 Orca 配對。",
-          "cloudVm": "雲端 VM",
-          "cloudVmHelp": "依環境配方為每個工作區建立。",
           "addDescriptionShort": "請貼上另一台電腦上「共用此電腦」提供的存取連結。",
           "installHostPlaceholder": "選擇尚未安裝 Orca 的 SSH 主機",
           "oneActiveLink": "1 個有效連結",
@@ -12677,7 +12569,6 @@
           "newCommands": "命令",
           "newPanels": "新增面板",
           "newEvents": "回應更多 Orca 事件",
-          "newRecipes": "機器配方",
           "newContributions": "代替你執行動作的功能",
           "allAccess": "查看所有存取權限",
           "update": "更新",
@@ -12785,7 +12676,6 @@
           "retry": "重試",
           "customEditor": "編輯器",
           "panel": "側邊欄面板",
-          "recipe": "機器配方",
           "logs": "記錄",
           "copyLogs": "複製",
           "noAccessReach": "不會存取自身檔案以外的任何內容"
@@ -12801,7 +12691,6 @@
           "commands": "命令和面板",
           "catalogLabel": "依目錄篩選",
           "editors": "編輯器",
-          "remoteVms": "遠端/虛擬機",
           "games": "遊戲",
           "agents": "代理程式",
           "integrations": "整合"
@@ -12900,7 +12789,6 @@
           "addsPanel": "新增面板",
           "contentOnly": "僅內容",
           "fullAccess": "完整存取權限",
-          "addsVmRecipes": "新增虛擬機配方",
           "opensAndEditsFiles": "開啟並編輯檔案",
           "runsPluginCode": "執行外掛程式碼"
         },
@@ -13038,7 +12926,6 @@
           "noMatches": "沒有符合的項目。"
         },
         "RepositoryRemoveProjectSection": {
-          "filesNoteVmRecipe": "VM 配方決定是否刪除其環境與檔案。",
           "filesNote": "檔案會保留在磁碟上，之後可以重新新增。",
           "hostCount_one": "{{count}} 台主機",
           "hostCount_other": "{{count}} 台主機",
@@ -22566,8 +22453,6 @@
       "managedDeployment": "Orca 會在 SSH 主機上為你執行此伺服器；無法在此取代或移除其配對。若要停用，請執行 `orca environment stop --environment <name> --yes`，或使用設定 > SSH 主機上的 Orca；若主機已不存在，請執行 `orca environment forget --environment <name> --yes`。",
       "sshAccessChangePending": "此伺服器的 SSH 存取變更未完成。取代配對或移除此伺服器前，請在設定 > 遠端 Orca 伺服器 > 已配對伺服器的 SSH 存取中重試或取消變更。",
       "sshAccessLinked": "取代配對或移除此伺服器前，請在設定 > 遠端 Orca 伺服器 > 已配對伺服器的 SSH 存取中解除此伺服器的 SSH 存取連結。",
-      "alreadyPairedCloudWorkspace": "此伺服器已配對為「{{name}}」。它屬於雲端工作區，該工作區恢復執行時會再次與其配對。",
-      "alreadyPairedCloudIdentity": "此伺服器已配對為「{{name}}」。雲端工作區的伺服器重複使用了該伺服器的身分，因此未儲存。",
       "alreadyPairedWslHost": "此伺服器已配對為「{{name}}」。Orca 將其作為 WSL 主機管理，因此無法在此取代其配對。",
       "alreadyPairedManagedDeployment": "此伺服器已配對為「{{name}}」。Orca 會在 SSH 主機上為你執行此伺服器；無法在此取代或移除其配對。若要停用，請執行 `orca environment stop --environment <name> --yes`，或使用設定 > SSH 主機上的 Orca；若主機已不存在，請執行 `orca environment forget --environment <name> --yes`。",
       "alreadyPairedSshAccessChangePending": "此伺服器已配對為「{{name}}」。此伺服器的 SSH 存取變更未完成。取代配對或移除此伺服器前，請在設定 > 遠端 Orca 伺服器 > 已配對伺服器的 SSH 存取中重試或取消變更。",
@@ -22577,8 +22462,7 @@
       "nameTaken": "名為「{{name}}」的伺服器已存在。",
       "idNeedsNewerOrca": "具有此 ID 的伺服器已存在，其格式需要較新版本的 Orca。",
       "hostSaveFailed": "Orca 已驗證主機，但無法儲存。請檢查本機設定儲存區後再試一次。",
-      "repairSaveFailed": "Orca 已驗證伺服器，但無法儲存新的配對。請檢查本機設定儲存區後再試一次。",
-      "repairCloudWorkspace": "此伺服器屬於雲端工作區，該工作區恢復執行時會再次與其配對。"
+      "repairSaveFailed": "Orca 已驗證伺服器，但無法儲存新的配對。請檢查本機設定儲存區後再試一次。"
     }
   },
   "taskProviders": {
@@ -23113,33 +22997,6 @@
     "candidateLabels": {
       "codexEnvironment": "Codex 環境",
       "packageManager": "套件管理員"
-    }
-  },
-  "ephemeralVm": {
-    "errors": {
-      "repoNotFound": "找不到存放庫：{{repoId}}",
-      "remoteRepoUnsupported": "在 v1 中，臨時虛擬機器環境範本會在本機桌面主機上執行。",
-      "recipeNotFound": "找不到環境範本：{{recipeId}}",
-      "runtimeNotFound": "未知的臨時虛擬機器執行環境：{{runtimeId}}",
-      "runtimeRepoMissing": "臨時虛擬機器執行環境沒有存放庫 ID：{{runtimeId}}",
-      "provisionCancelled": "已取消佈建。",
-      "startRefUnresolved": "無法解析已佈建根目錄的起始參照：{{ref}}",
-      "defaultStartRefUnresolved": "無法解析已佈建根目錄的預設起始參照。",
-      "recipeExited": "環境範本已結束，結束代碼為 {{exitCode}}。",
-      "recipeResultMissing": "環境範本未產生 JSON 結果。",
-      "recipeResultNotJsonObject": "環境範本的 stdout 必須是單一 JSON 物件。",
-      "recipeResultPairingCodeInvalid": "環境範本結果中的 pairingCode 不是有效的 Orca 配對碼。",
-      "recipeResultProjectRootNotAbsolute": "環境範本結果中的 projectRoot 必須是執行環境中的絕對路徑。",
-      "provisionedRootResultRequired": "使用已佈建根目錄的環境範本必須回傳 schemaVersion 2，且 checkoutMode 為 \"provisioned-root\"。",
-      "provisionedRootNotConfigured": "環境範本結果要求使用已佈建根目錄檢出模式，但環境範本尚未設定為使用此模式。",
-      "destroyExited": "銷燬作業已結束，結束代碼為 {{exitCode}}。",
-      "destroyFailed": "銷燬失敗。",
-      "destroyDisabled": "此環境範本已停用銷燬。",
-      "cleanupStopped": "使用者已停止清理。",
-      "cleanupInterrupted": "清理已中斷。請重試清理以繼續。",
-      "sshTargetRemoveFailed": "無法移除隱藏的 SSH 目標。",
-      "recipeExitedWithoutCode": "環境範本已結束，結束代碼未知。",
-      "destroyExitedWithoutCode": "銷燬作業已結束，結束代碼未知。"
     }
   },
   "installDirAcl": {
@@ -23800,10 +23657,8 @@
     "displayText": {
       "tb0b38488": "Orca 的 GitHub 主題",
       "tb8aa98fc": "Orca 的 VS Code 預設主題",
-      "tfc425a57": "Multipass 虛擬機器範本",
       "t0f9f5503": "GitHub 自家的 VS Code 主題：Light Default、Dark Default、Dark Dimmed 以及高對比變體。",
-      "t0b4f7e19": "VS Code 預設色彩主題的非官方移植版：Dark Modern、Light Modern、Dark+ 和 Light+。",
-      "tc86eed7d": "經過審查的入門生命週期，適用於可丟棄的 Multipass 工作區。"
+      "t0b4f7e19": "VS Code 預設色彩主題的非官方移植版：Dark Modern、Light Modern、Dark+ 和 Light+。"
     }
   },
   "agentPicker": {

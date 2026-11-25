@@ -162,7 +162,7 @@ export async function registerRuntimeEnvironmentHandlers(
 ): Promise<void> {
   stopPreferenceWatch?.()
   stopPreferenceWatch = watchRuntimeEnvironmentPreference(store, getUserDataPath(), async () => {
-    // CLI and recipe removals skip the Settings path; drop their session partitions here too.
+    // Removals outside Settings must also retire their session partitions.
     await retireStateOfRemovedEnvironments(store)
     publishRuntimeEnvironmentCatalogChanged()
   })

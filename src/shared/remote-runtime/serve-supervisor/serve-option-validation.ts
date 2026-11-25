@@ -8,8 +8,6 @@ export type ServeOptionValidationInput = {
   grantDesktopControl?: boolean
   allowPublic?: boolean
   refusePublic?: boolean
-  recipeJson: boolean
-  projectRoot: string | null | undefined
 }
 
 export function getServeOptionValidationError(options: ServeOptionValidationInput): string | null {
@@ -26,15 +24,6 @@ export function getServeOptionValidationError(options: ServeOptionValidationInpu
   if (options.allowPublic && options.refusePublic) {
     return 'Use either --allow-public or --refuse-public, not both.'
   }
-  if (options.recipeJson && options.noPairing) {
-    return 'Recipe JSON output requires runtime pairing; remove --no-pairing.'
-  }
-  if (options.recipeJson && options.mobilePairing) {
-    return 'Recipe JSON output requires runtime pairing; remove --mobile-pairing.'
-  }
-  if (options.recipeJson && !options.projectRoot) {
-    return 'Recipe JSON output requires --project-root.'
-  }
   return null
 }
 
@@ -45,8 +34,6 @@ const SERVE_SECURITY_FLAG_NAMES = [
   '--serve-mobile-pairing',
   '--grant-desktop-control',
   '--serve-grant-desktop-control',
-  '--recipe-json',
-  '--serve-recipe-json',
   '--pairing-address',
   '--serve-pairing-address',
   '--bind',
@@ -64,8 +51,6 @@ const SERVE_VALUE_FLAG_NAMES = new Set([
   '--serve-bind',
   '--pairing-address',
   '--serve-pairing-address',
-  '--project-root',
-  '--serve-project-root',
   '--pairing-code',
   '--environment'
 ])

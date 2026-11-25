@@ -8,7 +8,6 @@ import {
   type ExecutionHostId
 } from '../../../../../../shared/execution-host/execution-host'
 import type { SshConnectionState } from '../../../../../../shared/remote-runtime/ssh/ssh-types'
-import { isEphemeralVmRuntimeEnvironment } from '../../../../../../shared/remote-runtime/host-catalog/runtime-environments'
 import type { AddRepoDialogStep } from '../dialog/add-repo-dialog-types'
 import { useSidebarHostScopeOptions } from '../../worktree-list/controls/use-sidebar-host-scope-options'
 import { canConnectAddRepoHost, canSelectAddRepoHost } from './add-repo-host-availability'
@@ -53,28 +52,15 @@ export function useAddRepoHostSelection({
   const settings = useAppStore((s) => s.settings)
   const setSshConnectionState = useAppStore((s) => s.setSshConnectionState)
   const sshConnectionStates = useAppStore((s) => s.sshConnectionStates)
-  const runtimeEnvironments = useAppStore((s) => s.runtimeEnvironments)
   const { hostOptions } = useSidebarHostScopeOptions()
   const isWebClient = isWebClientLocation()
-  const ephemeralRuntimeEnvironmentIds = useMemo(
-    () =>
-      new Set(
-        runtimeEnvironments
-          .filter(isEphemeralVmRuntimeEnvironment)
-          .map((environment) => environment.id)
-      ),
-    [runtimeEnvironments]
-  )
   const selectableHostOptions = useMemo(
     () =>
       pickerExecutionHosts(hostOptions).filter((host) => {
         const parsed = parseExecutionHostId(host.id)
-        return (
-          !(isWebClient && parsed?.kind === 'local') &&
-          (parsed?.kind !== 'runtime' || !ephemeralRuntimeEnvironmentIds.has(parsed.environmentId))
-        )
+        return !(isWebClient && parsed?.kind === 'local')
       }),
-    [ephemeralRuntimeEnvironmentIds, hostOptions, isWebClient]
+    [hostOptions, isWebClient]
   )
   const pairedWebRuntimeHost = isWebClient
     ? selectableHostOptions.find((host) => host.kind === 'runtime' && canSelectAddRepoHost(host))

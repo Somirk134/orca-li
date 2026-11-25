@@ -17,7 +17,6 @@ import { pluginFileMatchFields } from './plugin-file-match'
 
 export const PLUGIN_LANGUAGE_PACK_LIMIT = 16
 export const PLUGIN_KEYBINDING_LIMIT = 256
-export const PLUGIN_VM_RECIPE_LIMIT = 64
 export const PLUGIN_THEME_LIMIT = 64
 export const PLUGIN_TERMINAL_THEME_LIMIT = 64
 export const PLUGIN_ICON_THEME_LIMIT = 32
@@ -112,17 +111,6 @@ export const pluginKeybindingContributionSchema = z
   })
   .strict()
   .meta({ id: 'KeybindingContribution', description: 'A keyboard shortcut for a command.' })
-
-export const pluginVmRecipeContributionSchema = z
-  .object({
-    path: pluginRelativePathSchema.meta(
-      pluginPathFieldDoc('JSON environment recipe file, listed once.', PLUGIN_SCHEMA_SINCE_V1, [
-        'recipes/ubuntu.json'
-      ])
-    )
-  })
-  .strict()
-  .meta({ id: 'VmRecipeContribution', description: 'A virtual machine environment recipe.' })
 
 /** App, terminal and icon themes share one shape: a titled JSON artifact. */
 export const pluginThemeContributionSchema = z

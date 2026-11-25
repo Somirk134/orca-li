@@ -66,8 +66,6 @@ import { MACHINE_NAME_PUBLISH_WAIT_MS } from './platform-probe/runtime-machine-n
 import { getManagedServerActions } from './management/managed-server-actions-registry'
 import { isRemoteServerUpdaterConfigured } from './management/remote-server-updater'
 import { REMOTE_SERVER_UPDATE_CAPABILITY } from '../../../shared/remote-runtime/host-catalog/remote-server-update'
-import { getRecipeVmWaker } from '../workspaces/sleep/recipe-vm-waker-registry'
-import { HOST_RECIPE_VM_WAKE_CAPABILITY } from '../../../shared/remote-runtime/recipe-vm-wake'
 import { isDesktopBrowserBridgeHostEnabled } from '../desktop-browser-bridge/desktop-browser-bridge-registry'
 import { DESKTOP_BROWSER_BRIDGE_RUNTIME_CAPABILITY } from '../../../shared/browser/client-hosting/desktop-browser-bridge-protocol'
 import { darkSwitchRuntimeCapabilities } from '../construction/dark-switch-runtime-capabilities'
@@ -146,9 +144,6 @@ export abstract class OrcaRuntimeWithGetStatus extends RuntimeWorkspaceChangeEve
     capabilities.push(...googleRuntimeCapabilities())
     if (getManagedServerActions()) {
       capabilities.push(MANAGED_SERVER_RUNTIME_CAPABILITY)
-    }
-    if (getRecipeVmWaker()) {
-      capabilities.push(HOST_RECIPE_VM_WAKE_CAPABILITY)
     }
     if (isDesktopBrowserBridgeHostEnabled()) {
       capabilities.push(DESKTOP_BROWSER_BRIDGE_RUNTIME_CAPABILITY)

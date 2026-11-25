@@ -1,4 +1,3 @@
-import type { RecipeEnvironmentDescription } from '../../../shared/remote-runtime/ephemeral-vm-recipes/recipe-host-removal'
 import {
   parseExecutionHostId,
   toRuntimeExecutionHostId,
@@ -24,15 +23,6 @@ import {
   RelayHostListAnnouncer,
   type RelayHostListAnnouncerSources
 } from './mobile-relay-host-list-announcer'
-import {
-  isPendingVmCheckout,
-  type PendingVmCheckoutIndex
-} from '../../../shared/remote-runtime/ephemeral-vm-store/pending-vm-checkouts'
-
-export type MobileRelayRecipeEnvironmentLookup = (
-  hostId: string
-) => ReadonlyMap<string, RecipeEnvironmentDescription>
-
 /** Sidebar live rows or per-phone-request fetches, always read as the desktop. */
 export type ServerWorktreeRows = {
   sync: () => void | Promise<void>
@@ -63,9 +53,6 @@ export class MobileRelayHostCatalog {
       serverRows: ServerWorktreeRows
       hostLabelOverrides: () => ReadonlyMap<ExecutionHostId, string>
       getWorkspaceSession: (hostId: ExecutionHostId) => WorkspaceSessionState | null
-      recipeEnvironmentsFor?: MobileRelayRecipeEnvironmentLookup
-      /** VM checkouts a desktop create has not adopted yet; the phone must not list them. */
-      pendingVmCheckouts?: () => PendingVmCheckoutIndex
       now?: () => number
     }
   ) {}
@@ -134,9 +121,8 @@ export class MobileRelayHostCatalog {
       return undefined
     }
     const key = worktreeIdentityKey(worktreeId)
-    const pending = this.options.pendingVmCheckouts?.()
     for (const raw of rows) {
-      if (raw.removing === true || (pending && isPendingVmCheckout(pending, raw))) {
+      if (raw.removing === true) {
         continue
       }
       const row = normalizePairedServerRow(hostId, raw)
@@ -245,46 +231,15 @@ export class MobileRelayHostCatalog {
         )
       ].map(worktreeIdentityKey)
     )
-    let recipeEnvironments: ReadonlyMap<string, RecipeEnvironmentDescription> | undefined
-    try {
-      recipeEnvironments = this.options.recipeEnvironmentsFor?.(
-        toRuntimeExecutionHostId(host.environmentId)
-      )
-    } catch {
-      // The tag only decorates rows; an unreadable VM store must not blank the phone's list.
-      recipeEnvironments = undefined
-    }
-    const pending = this.options.pendingVmCheckouts?.()
     // Only desktop reads request background-removal support.
     return {
       worktrees: rows
-        .filter((row) => row.removing !== true && !(pending && isPendingVmCheckout(pending, row)))
+        .filter((row) => row.removing !== true)
         .map((row) =>
-          stampRecipeEnvironment(
-            stampDesktopSidebarView(row, host.environmentId, desktopDeviceIds, sessionActivity),
-            recipeEnvironments
-          )
+          stampDesktopSidebarView(row, host.environmentId, desktopDeviceIds, sessionActivity)
         )
     }
   }
-}
-
-/** Only this desktop knows which workspaces live on VMs it created; the server's rows can't say. */
-function stampRecipeEnvironment(
-  row: MobileRelayServerWorktreeRow,
-  recipeEnvironments: ReadonlyMap<string, RecipeEnvironmentDescription> | undefined
-): MobileRelayServerWorktreeRow {
-  const environment =
-    typeof row.worktreeId === 'string' ? recipeEnvironments?.get(row.worktreeId) : undefined
-  if (environment) {
-    return { ...row, recipeEnvironment: environment }
-  }
-  // Only this desktop may say a row's VM is its own; drop the field if the server sent one.
-  if ('recipeEnvironment' in row) {
-    const { recipeEnvironment: _serverClaim, ...rest } = row
-    return { ...rest, hostId: row.hostId }
-  }
-  return row
 }
 
 /** Bound waiting even while the call sits in the desktop queue, before its own timeout starts. */

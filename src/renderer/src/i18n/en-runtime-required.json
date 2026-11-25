@@ -3360,39 +3360,6 @@
       }
     }
   },
-  "ephemeralVm": {
-    "errors": {
-      "cleanupInterrupted": "Cleanup was interrupted. Retry cleanup to continue.",
-      "cleanupStopped": "Cleanup stopped by user.",
-      "defaultStartRefUnresolved": "Could not resolve a default provisioned-root start ref.",
-      "destroyDisabled": "Destroy is disabled for this recipe.",
-      "destroyExited": "Destroy exited with code {{exitCode}}.",
-      "destroyExitedWithoutCode": "Destroy exited with code unknown.",
-      "destroyFailed": "Destroy failed.",
-      "provisionCancelled": "Provisioning cancelled.",
-      "provisionInterrupted": "Orca stopped while this VM was being created. Destroy it to release any provider resources.",
-      "provisionedRootNotConfigured": "Recipe result requests provisioned-root checkout, but the recipe is not configured for it.",
-      "provisionedRootResultRequired": "Provisioned-root recipes must return schemaVersion 2 with checkoutMode \"provisioned-root\".",
-      "recipeExited": "Recipe exited with code {{exitCode}}.",
-      "recipeExitedWithoutCode": "Recipe exited with code unknown.",
-      "recipeNotFound": "Recipe not found: {{recipeId}}",
-      "recipeResultMissing": "Recipe produced no JSON result.",
-      "recipeResultNotJsonObject": "Recipe stdout must be one JSON object.",
-      "recipeResultPairingCodeInvalid": "Recipe result pairingCode is not a valid Orca pairing code.",
-      "recipeResultProjectRootNotAbsolute": "Recipe result projectRoot must be an absolute runtime path.",
-      "recipeTimedOut": "The recipe {{mode}} step did not finish within {{timeout}}, so Orca stopped it. Check the recipe output, or raise timeoutSeconds in orca.yaml if it needs longer.",
-      "remoteRepoUnsupported": "Ephemeral VM recipes run on the local desktop host in v1.",
-      "repoNotFound": "Repo not found: {{repoId}}",
-      "resumeExited": "Resume exited with code {{exitCode}}.",
-      "resumeExitedWithoutCode": "Resume exited with code unknown.",
-      "runtimeNotFound": "Unknown ephemeral VM runtime: {{runtimeId}}",
-      "runtimeRepoMissing": "Ephemeral VM runtime has no repo id: {{runtimeId}}",
-      "sshTargetRemoveFailed": "Failed to remove the hidden SSH target.",
-      "startRefUnresolved": "Could not resolve provisioned-root start ref: {{ref}}",
-      "suspendExited": "Suspend exited with code {{exitCode}}.",
-      "suspendExitedWithoutCode": "Suspend exited with code unknown."
-    }
-  },
   "jira": {
     "workspace": {
       "linkedCount_one": "{{count}} workspace linked to {{key}}",
@@ -3465,9 +3432,7 @@
       "t0b4f7e19": "Unofficial ports of VS Code's default color themes: Dark Modern, Light Modern, Dark+ and Light+.",
       "t0f9f5503": "GitHub's own VS Code themes: Light Default, Dark Default, Dark Dimmed and the high-contrast variants.",
       "tb0b38488": "GitHub Themes for Orca",
-      "tb8aa98fc": "VS Code Default Themes for Orca",
-      "tc86eed7d": "A reviewed starter lifecycle for disposable Multipass workspaces.",
-      "tfc425a57": "Multipass VM Recipes"
+      "tb8aa98fc": "VS Code Default Themes for Orca"
     }
   },
   "projectViews": {
@@ -3485,8 +3450,6 @@
   "runtime": {
     "remoteServerPairingErrors": {
       "alreadyPairedAddAgain": "This server is already paired as \"{{name}}\". To update its connection, add it again under Settings > Remote Orca Servers.",
-      "alreadyPairedCloudIdentity": "This server is already paired as \"{{name}}\". The cloud workspace's server reuses that server's identity, so it was not saved.",
-      "alreadyPairedCloudWorkspace": "This server is already paired as \"{{name}}\". It belongs to a cloud workspace, which pairs it again when it resumes.",
       "alreadyPairedManagedDeployment": "This server is already paired as \"{{name}}\". Orca runs this server on an SSH host for you; its pairing cannot be replaced or removed here. To decommission it, run `orca environment stop --environment <name> --yes` or use Settings > Orca on your SSH hosts; for a host that is gone, run `orca environment forget --environment <name> --yes`.",
       "alreadyPairedSshAccessChangePending": "This server is already paired as \"{{name}}\". This server's SSH access change didn't finish. Retry or cancel it under Settings > Remote Orca Servers > SSH access for paired servers before replacing its pairing or removing it.",
       "alreadyPairedSshAccessLinked": "This server is already paired as \"{{name}}\". Unlink this server's SSH access under Settings > Remote Orca Servers > SSH access for paired servers before replacing its pairing or removing it.",
@@ -3497,7 +3460,6 @@
       "invalidPairingCode": "Invalid pairing code. Expected an orca://pair?... URL or bare pairing payload.",
       "managedDeployment": "Orca runs this server on an SSH host for you; its pairing cannot be replaced or removed here. To decommission it, run `orca environment stop --environment <name> --yes` or use Settings > Orca on your SSH hosts; for a host that is gone, run `orca environment forget --environment <name> --yes`.",
       "nameTaken": "A server named \"{{name}}\" already exists.",
-      "repairCloudWorkspace": "This server belongs to a cloud workspace, which pairs it again when it resumes.",
       "repairSaveFailed": "Orca verified the server but could not save the new pairing. Check local settings storage and try again.",
       "selfPairingCode": "This pairing code is for this Orca itself. Generate the code on the other computer instead.",
       "sshAccessChangePending": "This server's SSH access change didn't finish. Retry or cancel it under Settings > Remote Orca Servers > SSH access for paired servers before replacing its pairing or removing it.",

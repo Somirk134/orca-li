@@ -37,7 +37,7 @@ export function getWorkspaceEditorSshHost(
   const { environmentId } = match.owner.endpoint
   const environment = state.runtimeEnvironments?.find((entry) => entry.id === environmentId)
   const targetId = environment ? getRuntimeSshAccess(environment)?.sshTargetId : undefined
-  // Why: an ephemeral VM's target is an implementation detail, not a host the user's editor knows.
+  // Runtime-owned SSH targets are routing internals without user editor configuration.
   return targetId && !isRuntimeOwnedSshTargetId(targetId)
     ? { environmentId, sshTargetId: targetId }
     : null

@@ -120,15 +120,6 @@ export type PluginHostListEntry = {
   hasWorker: boolean
   /** The MCP servers its manifest adds, each with its URL or command line. Absent on older hosts. */
   mcpServers?: { name: string; detail: string }[]
-  vmRecipes?: {
-    id: string
-    name: string
-    description?: string
-    commands: {
-      phase: 'create' | 'suspend' | 'resume' | 'destroy'
-      command: string
-    }[]
-  }[]
   restarts: number
   blockedByKillList?: PluginBlockNotice
   source?: {

@@ -42,7 +42,6 @@ import {
   createSidebarHostLabelsSelector
 } from '../controls/sidebar-host-options'
 import { selectPendingWorktreeCreationKeys } from './pending-worktree-creation-keys'
-import { selectEphemeralVmHostLifecycles } from '@/store/slices/ephemeral-vm/ephemeral-vm-lifecycle'
 
 function createSidebarHostOptionsSelector() {
   let inputs: readonly unknown[] = []
@@ -64,8 +63,7 @@ function createSidebarHostOptionsSelector() {
       hostLabelOverrides,
       state.wslHostStatuses,
       selectWslHostsServing(state),
-      state.wslHostServerFiles === 'missing',
-      selectEphemeralVmHostLifecycles(state)
+      state.wslHostServerFiles === 'missing'
     ]
     if (shallow(inputs, nextInputs)) {
       return result
@@ -81,8 +79,7 @@ function createSidebarHostOptionsSelector() {
       hostLabelOverrides,
       wslHostStatuses: state.wslHostStatuses,
       wslHostsEnabled: selectWslHostsServing(state),
-      wslHostServerFilesMissing: state.wslHostServerFiles === 'missing',
-      ephemeralVmHosts: selectEphemeralVmHostLifecycles(state)
+      wslHostServerFilesMissing: state.wslHostServerFiles === 'missing'
     })
     if (!persistedUIValuesEqual(result.map(sidebarHostSemantics), next.map(sidebarHostSemantics))) {
       result = next

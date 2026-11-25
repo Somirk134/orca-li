@@ -42,9 +42,7 @@ export async function wslMoveSleepFailures(
   return outcomes
     .filter(
       (outcome) =>
-        outcome.chatFailed ||
-        Boolean(outcome.vmSuspendFailure) ||
-        (Boolean(outcome.failure) && !removed.has(outcome.worktreeId))
+        outcome.chatFailed || (Boolean(outcome.failure) && !removed.has(outcome.worktreeId))
     )
     .map((outcome) => outcome.worktreeId)
 }

@@ -53,7 +53,7 @@ export async function removeRegisteredSshTarget(targetId: string): Promise<void>
       )
     }
   })
-  // Every removal (Settings, CLI, paired client, a recipe VM's cleanup) ends here: the window
+  // Every target removal (Settings, CLI, paired client) ends here: the window
   // drops the target's live state, and its rename must not outlive it.
   broadcastSshTargetRemoved(targetId)
   dropRemovedSshTargetDisplayLabel(targetId)

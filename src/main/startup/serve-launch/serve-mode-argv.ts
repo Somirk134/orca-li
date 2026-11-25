@@ -9,15 +9,13 @@ const CLI_TO_SERVE_FLAG = new Map([
   ['--mobile-pairing', '--serve-mobile-pairing'],
   ['--grant-desktop-control', '--serve-grant-desktop-control'],
   ['--allow-public', '--serve-allow-public'],
-  ['--refuse-public', '--serve-refuse-public'],
-  ['--recipe-json', '--serve-recipe-json']
+  ['--refuse-public', '--serve-refuse-public']
 ])
 
 const CLI_TO_SERVE_VALUE_FLAG = new Map([
   ['--port', '--serve-port'],
   ['--bind', '--serve-bind'],
-  ['--pairing-address', '--serve-pairing-address'],
-  ['--project-root', '--serve-project-root']
+  ['--pairing-address', '--serve-pairing-address']
 ])
 
 /** Flags consuming values in either argv shape; omitted flags with values named serve can cause false subcommand detection. */
@@ -26,7 +24,6 @@ export const VALUE_TAKING_FLAGS = new Set([
   '--serve-port',
   '--serve-bind',
   '--serve-pairing-address',
-  '--serve-project-root',
   '--disable-features',
   '--user-data-dir',
   '--proxy-server',
@@ -53,7 +50,7 @@ function requestsHelp(argv: readonly string[]): boolean {
     if (token === '--') {
       return false
     }
-    // Skip values so a project-root directory named help is not mistaken for a request.
+    // Skip values so an argument named help is not mistaken for a request.
     if (HELP_FLAGS.has(token)) {
       return true
     }

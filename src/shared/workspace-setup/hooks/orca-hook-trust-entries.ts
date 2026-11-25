@@ -8,8 +8,7 @@ export type OrcaHookTrustKind = Exclude<keyof PersistedTrustedOrcaHookRepo, 'all
 const ORCA_HOOK_TRUST_KINDS = [
   'setup',
   'archive',
-  'issueCommand',
-  'vmRecipe'
+  'issueCommand'
 ] as const satisfies readonly OrcaHookTrustKind[]
 
 export function isOrcaHookRepoIdOnSeveralHosts(

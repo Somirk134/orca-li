@@ -34,7 +34,6 @@ export type CreateWorktreeCallOptions = {
   }
   legacyStartup?: () => WorktreeStartupLaunch | undefined
   setupOnly?: boolean
-  hookTrustContext?: 'vm'
   /** Hash of the confirmed setup content; see CreateWorktreeArgs. */
   approvedSetupHash?: string
   approvedSetupHashes?: string[]
@@ -45,12 +44,6 @@ export type CreateWorktreeCallOptions = {
   parentWorktreeId?: string
   /** Saved with the workspace, so a task id in it nests the workspace at creation. */
   note?: string
-  provisionedRoot?: {
-    runtimeId: string
-    executionHostId: ExecutionHostId
-    expectedPath: string
-    expectedRefHead?: string
-  }
 }
 
 export type HostAgentLaunch = {

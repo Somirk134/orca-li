@@ -12,7 +12,6 @@ import {
   PanelRight,
   PenTool,
   Plug,
-  Server,
   SquareTerminal,
   Type
 } from 'lucide-react'
@@ -95,7 +94,6 @@ const CONTRIBUTION_ICON: Record<PluginContributionKind, React.ReactNode> = {
   languagePacks: <Languages />,
   panels: <PanelRight />,
   customEditors: <PenTool />,
-  vmRecipes: <Server />,
   mcpServers: <Plug />,
   newFiles: <FilePlus />,
   statusBarItems: <PanelBottom />
@@ -248,7 +246,6 @@ function useContributionRowActions(
       case 'terminalThemes':
       case 'fonts':
       case 'customEditors':
-      case 'vmRecipes':
       case 'mcpServers':
       case 'statusBarItems':
         // Themes have "Use now" above; fonts are picked in Settings; the rest has nothing to try here.

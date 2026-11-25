@@ -93,6 +93,7 @@ export function readLegacyTerminalScrollbackSettings(
 }
 
 type RetiredGlobalSettings = {
+  experimentalEphemeralVms?: unknown
   mobileEmulatorEnabled?: unknown
   mobileEmulatorDefaultDeviceUdid?: unknown
   mobileEmulatorOpeningMode?: unknown
@@ -133,6 +134,7 @@ export function stripRetiredGlobalSettings(
   settings: Partial<GlobalSettings> | undefined
 ): Partial<GlobalSettings> {
   const {
+    experimentalEphemeralVms: _retiredVmExperiment,
     mobileEmulatorEnabled: _retiredEmulatorEnabled,
     mobileEmulatorDefaultDeviceUdid: _retiredEmulatorDefaultDevice,
     mobileEmulatorOpeningMode: _retiredEmulatorOpeningMode,
@@ -164,6 +166,7 @@ export function stripRetiredGlobalSettings(
     featureEducation: rawEducation,
     ...rest
   } = (settings ?? {}) as Partial<GlobalSettings> & RetiredGlobalSettings
+  void _retiredVmExperiment
   void _retiredEmulatorEnabled
   void _retiredEmulatorDefaultDevice
   void _retiredEmulatorOpeningMode

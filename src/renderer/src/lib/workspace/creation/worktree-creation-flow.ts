@@ -69,11 +69,7 @@ function revealPendingCreation(
 ): void {
   const store = useAppStore.getState()
   const indeterminate = getWorktreeCreationIndeterminate(request)
-  const loaderVisible = !(
-    isInstantFolderWorktreeCreation(store, request) &&
-    phase !== 'preparing' &&
-    phase !== 'provisioning-vm'
-  )
+  const loaderVisible = !(isInstantFolderWorktreeCreation(store, request) && phase !== 'preparing')
   store.beginPendingWorktreeCreation({
     creationId,
     phase,
@@ -137,7 +133,6 @@ export function continueBackgroundWorktreeCreation(
     status: 'creating',
     startedAt: Date.now(),
     error: undefined,
-    provisioningLog: undefined,
     checkoutProgress: undefined,
     request
   })
@@ -171,8 +166,6 @@ export function retryBackgroundWorktreeCreation(creationId: string): void {
     startedAt: Date.now(),
     phase: getInitialWorktreeCreationPhase(entry.request),
     error: undefined,
-    provisioningLog: undefined,
-    environmentCheck: undefined,
     checkoutProgress: undefined,
     worktreeId: undefined,
     chatHandedOffAt: undefined

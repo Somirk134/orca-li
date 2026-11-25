@@ -460,8 +460,6 @@ export type GlobalSettings = GlobalSettingsBase & {
   experimentalNewWorktreeCardStyle?: boolean
   /** Plugin frames as isolated guests (default on); main-only kill switch, see plugin-frame-isolation.ts. */
   experimentalPluginIsolatedFrames?: boolean
-  /** Experimental: per-workspace on-demand environment recipes and setup surface. */
-  experimentalEphemeralVms?: boolean
   /** Experimental (Windows): add WSL distros as hosts, each running its own Orca server. */
   experimentalWslHosts?: boolean
   /** Declined the add-project offer to run a `\\wsl.localhost` project's distro as a host. */

@@ -25,7 +25,7 @@ import type { WorktreeJumpPaletteStoreState } from '../state/use-worktree-jump-p
 import type { WorktreeJumpPaletteWorktrees } from './use-worktree-jump-palette-worktrees'
 import { recomputeOn } from '@/lib/recompute-on'
 
-/** Prefetch the repo New workspace will seed, mapping a per-workspace VM repo to its visible checkout. */
+/** Prefetch the visible project that New workspace will seed. */
 function getComposerPrefetchRepoId(
   state: ReturnType<typeof useAppStore.getState>,
   initialRepoId?: string
@@ -34,12 +34,7 @@ function getComposerPrefetchRepoId(
   return resolveNewWorkspaceDialogGitRepoId({
     eligibleRepos,
     initialRepoId,
-    activeRepoId: resolveComposerActiveRepoId(
-      state.repos,
-      eligibleRepos,
-      state.activeRepoId,
-      state.runtimeEnvironments
-    ),
+    activeRepoId: resolveComposerActiveRepoId(state.repos, eligibleRepos, state.activeRepoId),
     focusedHostScope: state.workspaceHostScope
   })
 }

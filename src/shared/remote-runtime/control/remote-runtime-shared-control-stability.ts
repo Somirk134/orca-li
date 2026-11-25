@@ -42,11 +42,7 @@ export class SharedControlReadinessTimer {
   constructor(
     private readonly options: Pick<
       RemoteRuntimeSharedControlConnectionOptions,
-      | 'reconnectStableResetMs'
-      | 'readyDeadlineMs'
-      | 'appHeartbeat'
-      | 'isManuallyDisconnected'
-      | 'prepareSleepCheck'
+      'reconnectStableResetMs' | 'readyDeadlineMs' | 'appHeartbeat' | 'isManuallyDisconnected'
     >,
     private readonly args: {
       getState: () => SharedControlConnectionState
@@ -64,7 +60,7 @@ export class SharedControlReadinessTimer {
             probe,
             // clear() stops the heartbeat whenever the socket changes, so only readiness needs checking.
             isCurrent: () => args.getState() === 'ready',
-            // The same hold that stops reconnects: a disconnected or sleeping host is never probed.
+            // Honor the same intentional disconnect and idle-stop hold as reconnects.
             shouldProbe: async () => {
               const held = await prepareRetryHold(options)
               return () => !held()

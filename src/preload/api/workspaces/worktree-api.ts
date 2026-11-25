@@ -37,7 +37,6 @@ import type {
   WorktreeRemoteBranchConflictEvent
 } from '../../../shared/worktree/base-refs/base-ref-drift-types'
 import type {
-  AdoptProvisionedRootArgs,
   CreateWorktreeArgs,
   CreateWorktreeProgressEvent,
   CreateWorktreeResult,
@@ -79,7 +78,6 @@ export type WorktreeApi = {
   /** User act: scan a local repo inside its WSL distro's user-act scope, which may start it. */
   scanStartingWslDistro?: (args: { repoId: string }) => Promise<void>
   create: (args: CreateWorktreeArgs) => Promise<CreateWorktreeResult>
-  adoptProvisionedRoot: (args: AdoptProvisionedRootArgs) => Promise<CreateWorktreeResult>
   /** Absent on clients whose host cannot run an existing worktree's approved setup. */
   runApprovedSetup?: (args: RunApprovedWorktreeSetupArgs) => Promise<RunApprovedWorktreeSetupResult>
   /** Local creates report progress by creationId; remote/runtime creates emit nothing. */
@@ -111,7 +109,6 @@ export type WorktreeApi = {
     hostId?: ExecutionHostId
   }) => Promise<GitWorktreeInfo[]>
   sleep: (request: WorkspaceSleepRequest) => Promise<WorkspaceSleepOutcome[]>
-  sleepReopened: (worktreeId: string) => Promise<void>
   /** True once running, so the renderer's subsequent spawn reattaches. */
   resumeSleptPane: (
     pane: { worktreeId: string; tabId: string; leafId: string },

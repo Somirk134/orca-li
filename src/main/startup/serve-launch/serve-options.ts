@@ -14,8 +14,6 @@ export type ServeOptions = {
   grantDesktopControl: boolean
   allowPublic: boolean
   refusePublic: boolean
-  recipeJson: boolean
-  projectRoot: string | null
 }
 
 function optionsBeforeTerminator(argv: readonly string[]): readonly string[] {
@@ -133,14 +131,7 @@ export function getServeOptions(argv: readonly string[]): ServeOptions {
       '--grant-desktop-control'
     ]),
     allowPublic: lastBooleanValue(optionsArgv, ['--serve-allow-public', '--allow-public']),
-    refusePublic: lastBooleanValue(optionsArgv, ['--serve-refuse-public', '--refuse-public']),
-    recipeJson: lastBooleanValue(optionsArgv, ['--serve-recipe-json', '--recipe-json']),
-    projectRoot: valueAfter(
-      optionsArgv,
-      ['--serve-project-root', '--project-root'],
-      false,
-      '--serve-project-root'
-    )
+    refusePublic: lastBooleanValue(optionsArgv, ['--serve-refuse-public', '--refuse-public'])
   }
   const validationError = getServeOptionValidationError(options)
   if (validationError) {

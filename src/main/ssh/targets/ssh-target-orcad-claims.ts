@@ -240,7 +240,7 @@ export function collectTargetCatalogBlockers(
 function targetHolder(
   target: SshTarget
 ): Extract<OrcadMigrationBlocker, { code: 'orcad_migration_target_owned' }>['holder'] | null {
-  // Why: a recipe VM's runtime owns when the host is created and destroyed, not which server runs it.
+  // Why: runtime transport ownership is separate from the server claim.
   if (target.owner && !isEphemeralRuntimeSshOwner(target.owner)) {
     return { kind: 'runtime', runtimeId: target.owner.runtimeId }
   }

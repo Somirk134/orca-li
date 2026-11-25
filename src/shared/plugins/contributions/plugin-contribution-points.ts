@@ -11,12 +11,10 @@ import {
   PLUGIN_SYNTAX_LIMIT,
   PLUGIN_TERMINAL_THEME_LIMIT,
   PLUGIN_THEME_LIMIT,
-  PLUGIN_VM_RECIPE_LIMIT,
   pluginKeybindingContributionSchema,
   pluginLanguagePackContributionSchema,
   pluginSyntaxContributionSchema,
-  pluginThemeContributionSchema,
-  pluginVmRecipeContributionSchema
+  pluginThemeContributionSchema
 } from './plugin-content-pack-contributions'
 import {
   PLUGIN_EVENT_SUBSCRIPTION_LIMIT,
@@ -68,7 +66,6 @@ export const PLUGIN_CONTRIBUTION_POINTS = [
   'hooks',
   'languagePacks',
   'keybindings',
-  'vmRecipes',
   'themes',
   'terminalThemes',
   'iconThemes',
@@ -179,12 +176,6 @@ export const pluginContributesFields = {
     'Keyboard shortcuts for contributed commands.',
     V1
   ),
-  vmRecipes: contributionList(
-    pluginVmRecipeContributionSchema,
-    PLUGIN_VM_RECIPE_LIMIT,
-    'Virtual machine environment recipes.',
-    V1
-  ),
   themes: contributionList(
     pluginThemeContributionSchema,
     PLUGIN_THEME_LIMIT,
@@ -278,7 +269,6 @@ export const PLUGIN_CONTRIBUTION_POINT_POLICY: Record<
   hooks: { execution: 'trusted-worker', catalogType: null, bindsContent: false },
   languagePacks: { execution: 'data', catalogType: 'interface-language', bindsContent: false },
   keybindings: { execution: 'declarative', catalogType: 'instructions', bindsContent: true },
-  vmRecipes: { execution: 'declarative', catalogType: 'instructions', bindsContent: true },
   themes: { execution: 'data', catalogType: 'app-theme', bindsContent: false },
   terminalThemes: { execution: 'data', catalogType: 'terminal-theme', bindsContent: false },
   iconThemes: { execution: 'data', catalogType: 'icon-theme', bindsContent: false },

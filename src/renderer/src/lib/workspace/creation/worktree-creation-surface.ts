@@ -22,10 +22,7 @@ export function isInstantFolderWorktreeCreation(
     request.worktreeCreateProgressMode === 'stepped' &&
     repos.length === 1 &&
     isFolderRepo(repos[0]) &&
-    request.agentLaunchRoute !== 'structured-native-chat' &&
-    !request.ephemeralVmRecipe &&
-    !request.ephemeralVmRuntimeId &&
-    !request.ephemeralVmRuntimeEnvironmentId
+    request.agentLaunchRoute !== 'structured-native-chat'
   )
 }
 
@@ -99,8 +96,7 @@ export function showWorktreeCreationError(
   >,
   creationId: string,
   originView: UISlice['activeView'],
-  message: string,
-  request?: WorktreeCreationRequest
+  message: string
 ): void {
   const selected = isWorktreeCreationSelected(state, creationId, originView)
   if (!selected && state.activePendingCreationId === creationId) {
@@ -108,8 +104,7 @@ export function showWorktreeCreationError(
   }
   state.updatePendingWorktreeCreation(creationId, {
     status: 'error',
-    error: message,
-    ...(request ? { request } : {})
+    error: message
   })
   if (selected) {
     state.setActiveView('terminal')

@@ -1,7 +1,6 @@
 import type { AppState } from '@/store/types'
 import type { ExecutionHostId } from '../../../../shared/execution-host/execution-host'
 import {
-  canUseRepoWideTrust,
   isOrcaHookContentApproved,
   isOrcaHookRepoIdOnSeveralHosts,
   isOrcaHookRepoTrusted,
@@ -11,25 +10,15 @@ import { MODAL_DISMISSED_KEY } from '@/store/slices/ui/modal-slot-dismissal'
 import { hashOrcaHookScript } from './orca-hook-trust'
 import { findHookRepo } from './hook-owner-resolution'
 
-export type HookTrustContext = 'workspace' | 'vm' | 'automation'
+export type HookTrustContext = 'workspace' | 'automation'
 export type SkippedSetupReview = 'created-branch' | 'automation'
 
-export function usesVersionedHookTrust(
-  state: AppState,
-  repoId: string,
-  context: HookTrustContext
-): boolean {
-  return context === 'vm' || isOrcaHookRepoIdOnSeveralHosts(state.repos, repoId)
+export function usesVersionedHookTrust(state: AppState, repoId: string): boolean {
+  return isOrcaHookRepoIdOnSeveralHosts(state.repos, repoId)
 }
 
-export function isDesktopHookRepoTrusted(
-  state: AppState,
-  repoId: string,
-  context: HookTrustContext
-): boolean {
-  return context === 'vm'
-    ? canUseRepoWideTrust(state.trustedOrcaHooks, state.repos, repoId)
-    : isOrcaHookRepoTrusted(state.trustedOrcaHooks, state.repos, repoId)
+export function isDesktopHookRepoTrusted(state: AppState, repoId: string): boolean {
+  return isOrcaHookRepoTrusted(state.trustedOrcaHooks, state.repos, repoId)
 }
 
 const NEVER_CANCEL_TRUST_CHECK = (): boolean => false
@@ -54,11 +43,11 @@ export async function confirmScriptContent(
   if (isCancelled() || signal?.aborted) {
     return SKIP
   }
-  if (isDesktopHookRepoTrusted(state, repoId, context)) {
+  if (isDesktopHookRepoTrusted(state, repoId)) {
     return RUN_ANY
   }
 
-  const versionOnly = usesVersionedHookTrust(state, repoId, context)
+  const versionOnly = usesVersionedHookTrust(state, repoId)
   const contentHash = await hashOrcaHookScript(scriptContent)
   if (isCancelled() || signal?.aborted) {
     return SKIP

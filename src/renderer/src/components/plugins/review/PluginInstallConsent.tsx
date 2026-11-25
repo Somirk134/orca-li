@@ -1,6 +1,5 @@
 import { useId } from 'react'
 import { AlertTriangle, Check, Loader2, ShieldAlert } from 'lucide-react'
-import type { PluginHostListEntry } from '../../../../../shared/plugins/plugin-list-entry'
 import { getIntlLocaleForCopy } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
 import { getShortcutPlatform } from '@/lib/keyboard/shortcut-platform'
@@ -16,7 +15,6 @@ import type { PluginTrust } from '../presentation/plugin-access-profile'
 import { pluginTrustLabel, pluginTrustWarnings } from '../presentation/plugin-consent-copy'
 import { PluginConsentProvenance, type PluginConsentSource } from './PluginConsentProvenance'
 import { shadowedKeybindingTitles } from '../presentation/plugin-keybinding-conflicts'
-import { PluginVmRecipeConsentPreview } from './PluginVmRecipeConsentPreview'
 import type { PluginPageReplacement, PluginPageShortcut } from '../state/use-plugin-page-model'
 import { builtInActionTitle } from '../page/PluginCommandReplacementRow'
 
@@ -35,8 +33,6 @@ type PluginInstallConsentProps = {
   /** Its files couldn't be read, so nothing is known about what it can do. */
   failed?: boolean
   onRetry?: () => void
-  /** Installed only: its exact commands, shortcuts and recipe commands. */
-  installed: PluginHostListEntry | null
   official: boolean
   publisher: string
   managedByTeams?: string[] | undefined
@@ -71,7 +67,6 @@ export function PluginInstallConsent({
   reading = false,
   failed = false,
   onRetry,
-  installed,
   official,
   publisher,
   managedByTeams,
@@ -213,7 +208,6 @@ export function PluginInstallConsent({
               )}
             </p>
           )}
-          {installed ? <PluginVmRecipeConsentPreview recipes={installed.vmRecipes ?? []} /> : null}
         </div>
         {error ? <p className="px-4 pb-2 text-xs text-destructive">{error}</p> : null}
         {/* Why no button here: the page's one decision sits top-right, beside the name. */}

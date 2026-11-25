@@ -2759,13 +2759,6 @@
         "distroMissing": "The selected WSL distro is unavailable. Choose an available distro or switch this project to Windows.",
         "wslDefault": "WSL default"
       },
-      "sidebarWorktreeActivation": {
-        "wakeEphemeralVmFailed": "Failed to wake ephemeral VM workspace"
-      },
-      "ephemeralVmWorkspaceTarget": {
-        "projectRootRegistrationFailed": "Failed to register the recipe-created project root on the runtime.",
-        "provisionedRootRequiresSsh": "Provisioned-root recipes currently require a direct SSH connection."
-      },
       "blocked": {
         "notification": {
           "fallback": {
@@ -2869,9 +2862,6 @@
         "chatOpenShowDetails": "Show details",
         "chatOpenHideDetails": "Hide details"
       },
-      "ephemeralVmWorktreeCreation": {
-        "sparseCheckoutUnsupported": "Provisioned-root recipes do not support sparse checkout."
-      },
       "worktreeJumpNavigation": {
         "filteredNotice": "This worktree is hidden by sidebar filters. The workspace was opened, but it is not shown in Spaces."
       },
@@ -2931,13 +2921,10 @@
       },
       "pendingWorktreeCreation": {
         "checkingOutFiles": "Checking out files… {{percent}}%",
-        "provisioningVm": "Provisioning VM…",
         "settingUpWorkspace": "Setting up your workspace…",
         "preparingWorkspace": "Preparing workspace…",
         "creatingWorktree": "Creating worktree…",
-        "fetchingBaseBranch": "Fetching base branch…",
-        "checkingVmEnvironment": "Checking VM environment…",
-        "vmChecksFailed": "Environment checks failed"
+        "fetchingBaseBranch": "Fetching base branch…"
       },
       "duplicatePairedServers": {
         "ambiguousSameServer": "{{value0}} and {{value1}} are the same server paired twice. Remove one in Settings > Remote Orca Servers."
@@ -2971,15 +2958,6 @@
         "descriptionWithPath": "{{value0}} is on a Windows drive. Git in WSL reports false line-ending changes there, misses edits made from Windows, and searches it slowly.",
         "description": "This folder is on a Windows drive. Git in WSL reports false line-ending changes there, misses edits made from Windows, and searches it slowly."
       },
-      "environmentSetupAgentLaunch": {
-        "noAgent": "No enabled AI agent was detected for this workspace.",
-        "noWorkspace": "Open a workspace for this project first, then try again."
-      },
-      "ephemeralVmEnvironmentCheck": {
-        "backgroundFailed": "Environment checks failed for a new VM workspace. Open it in the sidebar to continue.",
-        "openedDegraded": "Creating the workspace on a VM whose environment checks failed.",
-        "unreachable": "The environment checks could not finish: {{error}}"
-      },
       "cli": {
         "detail": {
           "registerForWsl": "Register {{path}} to use Orca from WSL.",
@@ -3008,9 +2986,6 @@
           "wslRegistrationUnavailable": "WSL CLI registration is unavailable.",
           "wslWindowsOnly": "WSL CLI registration is only available on Windows."
         }
-      },
-      "ephemeralVm": {
-        "provisionedRootNeedsUpdate": "The Orca server on this VM cannot adopt a provisioned root. Update Orca on the VM."
       },
       "executionHostFacts": {
         "sshPlatformWithheld": "The SSH host has not reported its operating system yet. Connect to it and try again.",
@@ -3770,13 +3745,8 @@
         "notConnected": "Not connected",
         "notePasteTooLarge": "Paste is too large for the note field.",
         "waitForSetupBeforeAgent": "Wait for setup to complete before starting agent",
-        "destroyDisabled": "destroy disabled",
-        "destroyConfigured": "destroy configured",
-        "noDestroyConfigured": "no destroy",
-        "ephemeralVm": "Per-Workspace Environment",
         "chooseRunTarget": "Choose target",
         "noRunTargets": "No run targets are ready for this project.",
-        "perWorkspaceEnvHint": "Provision an on-demand environment from a recipe",
         "branchName": "Branch name",
         "branchNamePlaceholder": "feature/my-branch",
         "connectTimedOut": "Connection timed out. It may still be connecting in the background.",
@@ -4910,9 +4880,7 @@
             "ed2a664f8b": "Couldn’t create worktree",
             "a3346fc6ed": "Cancel worktree creation",
             "532aea14ce": "Cancel",
-            "767951265d": "Something went wrong while creating the worktree.",
-            "cancelProvisioning": "Cancel",
-            "vmProvisioningLogEmpty": "Waiting for recipe output…"
+            "767951265d": "Something went wrong while creating the worktree."
           },
           "PendingNativeChatCreation": {
             "sendBlockedFailed": "Retry creating the worktree to send",
@@ -4925,18 +4893,6 @@
             "create": "Create worktree",
             "setup": "Set up workspace",
             "startAgent": "Start {{agent}}"
-          },
-          "VmBuildSheet": {
-            "checks": "Check environment",
-            "checksFailed": "The VM is up, but its environment checks failed",
-            "create": "Create workspace",
-            "editRecipe": "Edit recipe",
-            "fixWithAgent": "Fix with agent",
-            "openAnyway": "Open anyway",
-            "openAnywayHint": "Open anyway keeps this VM and creates the workspace on it as is. Dismiss destroys the VM.",
-            "provision": "Provision VM",
-            "retryChecks": "Retry checks",
-            "title": "Building your VM"
           }
         }
       },
@@ -7330,27 +7286,21 @@
           "setupChangedTitle": "{{repo}}'s setup script changed — run the new version?",
           "archiveChangedTitle": "{{repo}}'s archive script changed — run the new version?",
           "issueCommandChangedTitle": "{{repo}}'s issue command changed — run the new version?",
-          "vmRecipeChangedTitle": "{{repo}}'s VM recipe changed — run the new version?",
           "setupRunTitle": "Run setup script from {{repo}}?",
           "archiveRunTitle": "Run archive script from {{repo}}?",
           "issueCommandRunTitle": "Run issue command from {{repo}}?",
-          "vmRecipeRunTitle": "Run VM recipe from {{repo}}?",
           "setupChangedBody": "<code>orca.yaml</code> changed since you last approved. Re-review before it runs when this workspace is created.",
           "archiveChangedBody": "<code>orca.yaml</code> changed since you last approved. Re-review before it runs when this workspace is removed.",
           "issueCommandChangedBody": "<code>orca.yaml</code> changed since you last approved. Re-review before it runs when this workspace launches with a linked issue.",
-          "vmRecipeChangedBody": "<code>orca.yaml</code> changed since you last approved. Re-review before it runs before provisioning a VM.",
           "setupRunBody": "This repository's <code>orca.yaml</code> runs on your machine when this workspace is created. Only run if you trust <repo/>.",
           "archiveRunBody": "This repository's <code>orca.yaml</code> runs on your machine when this workspace is removed. Only run if you trust <repo/>.",
           "issueCommandRunBody": "This repository's <code>orca.yaml</code> runs on your machine when this workspace launches with a linked issue. Only run if you trust <repo/>.",
-          "vmRecipeRunBody": "This repository's <code>orca.yaml</code> runs on your machine before provisioning a VM. Only run if you trust <repo/>.",
           "newSetupScript": "New setup script",
           "setupScript": "Setup script",
           "newArchiveScript": "New archive script",
           "archiveScript": "Archive script",
           "newIssueCommand": "New issue command",
           "issueCommand": "Issue command",
-          "newVmRecipe": "New VM recipe",
-          "vmRecipe": "VM recipe",
           "thisRepository": "this repository"
         },
         "PendingWorktreeRow": {
@@ -7404,11 +7354,11 @@
           "b79b39d865": "Remove Project",
           "removeDescriptionSsh": "This only removes {{name}} from Orca. Its files stay on {{host}} — re-add that SSH host to recover it.",
           "removeDescriptionLocal": "This only removes {{name}} from Orca. It is still on your disk.",
-          "removeDescriptionVmRecipe": "This removes {{name}} from Orca. Its VM recipe determines whether the environment and its files are permanently deleted.",
           "linkedWorkspaceWarning_one": "{{count}} workspace in this project will also be removed from Orca.",
           "linkedWorkspaceWarning_other": "{{count}} workspaces in this project will also be removed from Orca.",
           "openTerminalWarning_one": "{{count}} open terminal in this project will be closed.",
-          "openTerminalWarning_other": "{{count}} open terminals in this project will be closed."
+          "openTerminalWarning_other": "{{count}} open terminals in this project will be closed.",
+          "removeDescriptionRemote": "This removes {{name}} from Orca. Its files stay on the remote host."
         },
         "SetupGuideSidebarEntry": {
           "b0a7bfc34c": "Hide from sidebar",
@@ -7843,12 +7793,7 @@
           "projectGroupRefreshSuccess_other": "Added {{count}} projects to {{group}}",
           "projectGroupRefreshing": "Refreshing {{group}}…",
           "refreshProjectGroup": "Refresh projects",
-          "hostServerReplaced": "Different server: forget it, then connect",
-          "hostVmResumeFailed": "Resume failed",
-          "hostVmSetupFailed": "Setup failed",
-          "hostVmSuspended": "Suspended",
-          "hostVmWaking": "Waking…",
-          "hostVmProvisioning": "Provisioning…"
+          "hostServerReplaced": "Different server: forget it, then connect"
         },
         "WorktreeMetaDialog": {
           "3db0a2a593": "Cancel",
@@ -8028,9 +7973,6 @@
               "retry": "The workspace was kept open. Try again; if the problem continues, check the host connection.",
               "chat": {
                 "partial": "The host could not confirm the chat stopped. Other panels may have closed; check the connection and try again."
-              },
-              "vm": {
-                "running": "The workspace's terminals stopped, but its machine couldn't be suspended and is still running."
               }
             }
           }
@@ -12644,76 +12586,6 @@
           "orcaCloudNotConfigured": "Set ORCA_CLOUD_API_URL and ORCA_CLOUD_CLIENT_ID to preview Orca Cloud sign-in in this dev build.",
           "deleteAnywayClicked": "Delete Anyway clicked"
         },
-        "EphemeralVmRecipeRow": {
-          "useInWorkspace": "Use in workspace",
-          "envLimited": "Scripts only receive the variables listed in passEnv, plus PATH, HOME and similar basics.",
-          "envNamesMore": "{{names}} +{{count}} more",
-          "envExposedAllowlist": "Scripts run on this computer and receive these credentials from passEnv: {{names}}.",
-          "envExposedAll": "Scripts run on this computer with your full environment, including {{names}}. Set passEnv on the recipe to pass only what it needs."
-        },
-        "EphemeralVmRuntimesSection": {
-          "cleanupFailed": "Cleanup failed",
-          "cleanupRunning": "Cleanup running",
-          "cleanupDisabled": "Cleanup disabled",
-          "running": "Running",
-          "failed": "Failed",
-          "copiedCleanupCommand": "Copied cleanup command.",
-          "copiedCleanupPayload": "Copied cleanup payload.",
-          "copyCleanupFailed": "Couldn’t copy cleanup command.",
-          "copyCleanup": "Copy command",
-          "retry": "Retry cleanup",
-          "cleanup": "Cleanup",
-          "cloudVmLoadFailed": "Couldn’t load Cloud VM runtimes.",
-          "cloudVmCleanupFailedToast": "Couldn’t clean up Cloud VM runtime.",
-          "cloudVmMarkedCleaned": "Marked Cloud VM runtime as cleaned.",
-          "cloudVmCleaned": "Cleaned up Cloud VM runtime.",
-          "cloudVmRefresh": "Refresh Cloud VM runtimes",
-          "stoppingCleanup": "Stopping…",
-          "stopCleanup": "Stop cleanup",
-          "cleanupStopped": "Cleanup stopped",
-          "stopCleanupFailed": "Couldn’t stop Cloud VM cleanup.",
-          "provisioning": "Provisioning",
-          "untrackedRuntimeHint": "Orca never received this VM’s details. Cleanup runs destroy with only instance ID {{instanceId}}; if it fails, delete the VM in your provider, then remove it from this list.",
-          "removeFromList": "Remove from list",
-          "removeFromListFailed": "Couldn’t remove Cloud VM runtime from the list.",
-          "cca21fb369": "Refresh cloud VMs"
-        },
-        "ephemeralVms": {
-          "search": {
-            "description": "Learn how repo-owned recipes give each workspace its own on-demand, disposable environment.",
-            "cloudVmTitle": "Cloud VM",
-            "keywordVm": "vm",
-            "keywordSandbox": "sandbox",
-            "keywordCloud": "cloud",
-            "keywordRecipe": "recipe",
-            "keywordEphemeral": "ephemeral"
-          }
-        },
-        "EphemeralVmsPane": {
-          "loadError": "Could not load recipes.",
-          "copyError": "Could not copy the prompt.",
-          "skillDescription": "Sets up, builds, authenticates, and validates repo-owned environment recipes.",
-          "whatTitle": "What the skill does, with you",
-          "whatScaffold": "Writes the recipe & scripts for your provider — connected over an Orca server or SSH.",
-          "whatBuild": "Builds a reusable base image and signs your agent in.",
-          "whatValidate": "Validates it so you can create a workspace on it.",
-          "promptHint": "In any workspace, ask your agent:",
-          "copy": "Copy",
-          "copied": "Copied",
-          "recipes": "Recipes",
-          "recipesHelp": "Recipes from orca.yaml and enabled plugins show up here, ready to launch a workspace on.",
-          "checking": "Checking recipes...",
-          "none": "No recipes found yet.",
-          "cloudVmSkillTitle": "Cloud VM setup skill",
-          "cloudVmRefresh": "Refresh Cloud VM recipes",
-          "setUpWithAgent": "Set up with agent",
-          "setUpWithAgentHint": "Starts your default agent in {{repo}}. It edits orca.yaml, runs the doctors until they pass, and opens a PR.",
-          "setUpWithAgentNoRepo": "Add a project first."
-        },
-        "ephemeralVmsExperimentalSetting": {
-          "description": "Shows setup controls and workspace run targets for repo-owned, on-demand environments.",
-          "cloudVmToggleLabel": "Toggle Cloud VM"
-        },
         "SourceControlActionRepoOverrideNote": {
           "agent": "Agent",
           "agentArgs": "CLI arguments",
@@ -13054,14 +12926,6 @@
           "invalidPluginError": "This plugin's files are invalid. Fix them, then refresh.",
           "syntaxFailed": "Highlighting stopped: this grammar failed."
         },
-        "PluginVmRecipeConsentPreview": {
-          "create": "Create",
-          "suspend": "Suspend",
-          "resume": "Resume",
-          "destroy": "Destroy",
-          "heading": "VM recipe commands",
-          "commandLabel": "{{value0}} · {{value1}} command"
-        },
         "pluginError": {
           "installManifestMissing": "No readable orca-plugin.json was found. Choose the plugin's root folder.",
           "installManifestInvalid": "orca-plugin.json is invalid. Ask the plugin author to fix the manifest.",
@@ -13182,11 +13046,6 @@
           "nameLabel": "Name",
           "optional": "(optional)",
           "headlessHelpPrefix": "Running Orca without a window? On that computer, run"
-        },
-        "CloudVmSetupGuide": {
-          "cardTitle": "Cloud VMs",
-          "cardDescription": "Created per workspace from an environment recipe.",
-          "setUpRecipes": "Set up recipes"
         },
         "ReleaseBuildPicker": {
           "build": "Build",
@@ -13436,13 +13295,6 @@
           "saveFailed": "Could not save visibility defaults.",
           "updateServer": "Update this server to configure source defaults.",
           "updateServerDefaults": "Update this server to configure visibility defaults."
-        },
-        "EphemeralVmCleanupStopDialog": {
-          "title": "Stop cleanup?",
-          "description": "The VM may remain running and incur charges. You can retry cleanup later.",
-          "cancel": "Keep cleaning",
-          "stopping": "Stopping…",
-          "confirm": "Stop cleanup"
         },
         "shortcutDefinitionCatalog": {
           "missionControlConflict": "Blocked by Mission Control. Remap here or change it in System Settings.",
@@ -13922,8 +13774,6 @@
           "lastSeen": "Last seen {{when}}",
           "retry": "Retry",
           "pasteAccessLinkHelp": "Pair with Orca already running on another machine.",
-          "cloudVm": "Cloud VM",
-          "cloudVmHelp": "Created per workspace from an environment recipe.",
           "addDescriptionShort": "Paste the access link from Share this computer on the other machine.",
           "installHostPlaceholder": "Choose an SSH host without Orca",
           "oneActiveLink": "1 active link",
@@ -14127,7 +13977,6 @@
           "changeShortcuts": "Change in Shortcuts",
           "command": "Command",
           "panel": "Sidebar panel",
-          "recipe": "Machine recipe",
           "mcpServer": "MCP server",
           "access": "Can access",
           "accessLoading": "Reading the plugin…",
@@ -14182,7 +14031,6 @@
           "commands": "Commands & panels",
           "catalogLabel": "Filter by catalog",
           "editors": "Editors",
-          "remoteVms": "Remote/VMs",
           "games": "Games",
           "agents": "Agents",
           "integrations": "Integrations"
@@ -14203,7 +14051,6 @@
           "newCommands": "Commands",
           "newPanels": "Adds panels",
           "newEvents": "Reacts to more Orca events",
-          "newRecipes": "Machine recipes",
           "newMcpServers": "MCP servers",
           "newContributions": "Features that act for you",
           "allAccess": "See all access",
@@ -14306,7 +14153,6 @@
           "addsPanel": "Adds a panel",
           "contentOnly": "Content only",
           "fullAccess": "Full access",
-          "addsVmRecipes": "Adds VM recipes",
           "addsMcpServers": "Adds MCP servers",
           "opensAndEditsFiles": "Opens and edits files",
           "runsPluginCode": "Runs plugin code"
@@ -14517,7 +14363,6 @@
           }
         },
         "RepositoryRemoveProjectSection": {
-          "filesNoteVmRecipe": "VM recipes decide whether their environments and files are deleted.",
           "filesNote": "Files stay on disk, so you can add it again later.",
           "hostCount_one": "{{count}} host",
           "hostCount_other": "{{count}} hosts",
@@ -19360,10 +19205,7 @@
         "projectCount_one": "{{count}} project",
         "selectedProjectCount_one": "{{count}} selected project",
         "sourceHostCount_one": "{{count}} source host",
-        "unavailableCount_one": "{{count}} unavailable",
-        "statusProvisioning": "provisioning",
-        "statusSuspended": "suspended",
-        "statusWaking": "waking"
+        "unavailableCount_one": "{{count}} unavailable"
       },
       "ShortcutKeyCombo": {
         "07eb4985a1": "Double-tap {{value0}}"
@@ -24814,30 +24656,6 @@
       "checksPending": "{{review}} checks: Pending",
       "checksPassing": "{{review}} checks: Passing",
       "open": "{{review}}: Open"
-    },
-    "vm": {
-      "menu": {
-        "waking": "Waking VM…",
-        "retryResume": "Retry Resume VM",
-        "resume": "Resume VM",
-        "suspend": "Suspend VM",
-        "suspendDescription": "Close this workspace's panels and suspend its VM. Opening the workspace wakes it."
-      },
-      "state": {
-        "provisioning": "VM provisioning",
-        "suspended": "VM suspended",
-        "waking": "VM waking",
-        "resumeFailed": "VM resume failed",
-        "provisionFailed": "VM setup failed"
-      },
-      "hint": {
-        "provisioning": "The VM is being created.",
-        "suspended": "Asleep to save cost. Opening the workspace wakes it.",
-        "waking": "Resuming the VM and reconnecting.",
-        "resumeFailed": "The VM could not be resumed. Right-click and choose Resume VM to retry.",
-        "provisionFailed": "The VM was not created, or creation was interrupted. Open Settings to destroy or remove it."
-      },
-      "suspendFailed": "Failed to suspend VM workspace"
     }
   },
   "tabHoverCard": {
@@ -25746,12 +25564,7 @@
       "error": "Needs attention",
       "repair": "Re-pair needed",
       "update": "Update needed",
-      "serverReplaced": "Different server",
-      "resumeFailed": "Resume failed",
-      "setupFailed": "Setup failed",
-      "provisioning": "Provisioning",
-      "suspended": "Suspended",
-      "waking": "Waking"
+      "serverReplaced": "Different server"
     },
     "compat": {
       "compatible": "Runtime client and server are compatible.",
@@ -25764,8 +25577,6 @@
       "managedDeployment": "Orca runs this server on an SSH host for you; its pairing cannot be replaced or removed here. To decommission it, run `orca environment stop --environment <name> --yes` or use Settings > Orca on your SSH hosts; for a host that is gone, run `orca environment forget --environment <name> --yes`.",
       "sshAccessChangePending": "This server's SSH access change didn't finish. Retry or cancel it under Settings > Remote Orca Servers > SSH access for paired servers before replacing its pairing or removing it.",
       "sshAccessLinked": "Unlink this server's SSH access under Settings > Remote Orca Servers > SSH access for paired servers before replacing its pairing or removing it.",
-      "alreadyPairedCloudWorkspace": "This server is already paired as \"{{name}}\". It belongs to a cloud workspace, which pairs it again when it resumes.",
-      "alreadyPairedCloudIdentity": "This server is already paired as \"{{name}}\". The cloud workspace's server reuses that server's identity, so it was not saved.",
       "alreadyPairedWslHost": "This server is already paired as \"{{name}}\". Orca manages it as a WSL host, so its pairing cannot be replaced here.",
       "alreadyPairedManagedDeployment": "This server is already paired as \"{{name}}\". Orca runs this server on an SSH host for you; its pairing cannot be replaced or removed here. To decommission it, run `orca environment stop --environment <name> --yes` or use Settings > Orca on your SSH hosts; for a host that is gone, run `orca environment forget --environment <name> --yes`.",
       "alreadyPairedSshAccessChangePending": "This server is already paired as \"{{name}}\". This server's SSH access change didn't finish. Retry or cancel it under Settings > Remote Orca Servers > SSH access for paired servers before replacing its pairing or removing it.",
@@ -25775,8 +25586,7 @@
       "nameTaken": "A server named \"{{name}}\" already exists.",
       "idNeedsNewerOrca": "A server with this id already exists in a format that needs a newer version of Orca.",
       "hostSaveFailed": "Orca verified the host but could not save it. Check local settings storage and try again.",
-      "repairSaveFailed": "Orca verified the server but could not save the new pairing. Check local settings storage and try again.",
-      "repairCloudWorkspace": "This server belongs to a cloud workspace, which pairs it again when it resumes."
+      "repairSaveFailed": "Orca verified the server but could not save the new pairing. Check local settings storage and try again."
     }
   },
   "native": {
@@ -26323,39 +26133,6 @@
     "candidateLabels": {
       "codexEnvironment": "Codex environment",
       "packageManager": "package manager"
-    }
-  },
-  "ephemeralVm": {
-    "errors": {
-      "repoNotFound": "Repo not found: {{repoId}}",
-      "remoteRepoUnsupported": "Ephemeral VM recipes run on the local desktop host in v1.",
-      "recipeNotFound": "Recipe not found: {{recipeId}}",
-      "runtimeNotFound": "Unknown ephemeral VM runtime: {{runtimeId}}",
-      "runtimeRepoMissing": "Ephemeral VM runtime has no repo id: {{runtimeId}}",
-      "provisionCancelled": "Provisioning cancelled.",
-      "startRefUnresolved": "Could not resolve provisioned-root start ref: {{ref}}",
-      "defaultStartRefUnresolved": "Could not resolve a default provisioned-root start ref.",
-      "recipeExited": "Recipe exited with code {{exitCode}}.",
-      "recipeResultMissing": "Recipe produced no JSON result.",
-      "recipeResultNotJsonObject": "Recipe stdout must be one JSON object.",
-      "recipeResultPairingCodeInvalid": "Recipe result pairingCode is not a valid Orca pairing code.",
-      "recipeResultProjectRootNotAbsolute": "Recipe result projectRoot must be an absolute runtime path.",
-      "provisionedRootResultRequired": "Provisioned-root recipes must return schemaVersion 2 with checkoutMode \"provisioned-root\".",
-      "provisionedRootNotConfigured": "Recipe result requests provisioned-root checkout, but the recipe is not configured for it.",
-      "destroyExited": "Destroy exited with code {{exitCode}}.",
-      "destroyFailed": "Destroy failed.",
-      "destroyDisabled": "Destroy is disabled for this recipe.",
-      "cleanupStopped": "Cleanup stopped by user.",
-      "cleanupInterrupted": "Cleanup was interrupted. Retry cleanup to continue.",
-      "sshTargetRemoveFailed": "Failed to remove the hidden SSH target.",
-      "recipeExitedWithoutCode": "Recipe exited with code unknown.",
-      "destroyExitedWithoutCode": "Destroy exited with code unknown.",
-      "suspendExited": "Suspend exited with code {{exitCode}}.",
-      "suspendExitedWithoutCode": "Suspend exited with code unknown.",
-      "resumeExited": "Resume exited with code {{exitCode}}.",
-      "resumeExitedWithoutCode": "Resume exited with code unknown.",
-      "recipeTimedOut": "The recipe {{mode}} step did not finish within {{timeout}}, so Orca stopped it. Check the recipe output, or raise timeoutSeconds in orca.yaml if it needs longer.",
-      "provisionInterrupted": "Orca stopped while this VM was being created. Destroy it to release any provider resources."
     }
   },
   "installDirAcl": {
@@ -29644,10 +29421,8 @@
     "displayText": {
       "tb0b38488": "GitHub Themes for Orca",
       "tb8aa98fc": "VS Code Default Themes for Orca",
-      "tfc425a57": "Multipass VM Recipes",
       "t0f9f5503": "GitHub's own VS Code themes: Light Default, Dark Default, Dark Dimmed and the high-contrast variants.",
-      "t0b4f7e19": "Unofficial ports of VS Code's default color themes: Dark Modern, Light Modern, Dark+ and Light+.",
-      "tc86eed7d": "A reviewed starter lifecycle for disposable Multipass workspaces."
+      "t0b4f7e19": "Unofficial ports of VS Code's default color themes: Dark Modern, Light Modern, Dark+ and Light+."
     }
   },
   "checks": {

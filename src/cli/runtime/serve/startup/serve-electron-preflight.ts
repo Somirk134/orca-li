@@ -83,12 +83,8 @@ function refusalEnvelope(code: string, message: string, data: unknown): RuntimeR
   return { id: 'local', ok: false, error: { code, message, data }, _meta: { runtimeId: null } }
 }
 
-/** Recipe stdout has a strict schema; refusals belong on stderr. */
-function writeRefusal(
-  args: { json?: boolean; recipeJson?: boolean },
-  envelope: RuntimeRpcFailure
-): void {
-  if (args.json === true && args.recipeJson !== true) {
+function writeRefusal(args: { json?: boolean }, envelope: RuntimeRpcFailure): void {
+  if (args.json === true) {
     process.stdout.write(`${JSON.stringify(envelope, null, 2)}\n`)
   } else {
     process.stderr.write(`${envelope.error.message}\n`)
@@ -113,7 +109,6 @@ export function serveEnvironmentFingerprint(env: NodeJS.ProcessEnv = process.env
 
 export type ElectronServePreflightArgs = {
   json?: boolean
-  recipeJson?: boolean
   force?: boolean
 }
 

@@ -37,9 +37,6 @@ export function buildComposerCardProps(state: ComposerModel) {
     creating,
     detectedAgentIds,
     eligibleRepos,
-    ephemeralVmRecipeError,
-    ephemeralVmRecipes,
-    ephemeralVmsEnabled,
     filteredLinkItems,
     folderDetectedAgentIds,
     folderSourceRepos,
@@ -92,7 +89,6 @@ export function buildComposerCardProps(state: ComposerModel) {
     repoId,
     reuseEligibleBranch,
     reuseSelectedBranch,
-    selectedEphemeralVmRecipeId,
     selectedProjectHostSetupId,
     selectedProjectId,
     selectedRepo,
@@ -104,7 +100,6 @@ export function buildComposerCardProps(state: ComposerModel) {
     selectedRepoRequiresConnection,
     sourceIntentBlocksCreate,
     sparseError,
-    selectedTargetNeedsVisibleHost,
     selectedRepoSshStatus,
     setAdvancedOpen,
     setAgentPrompt,
@@ -113,7 +108,6 @@ export function buildComposerCardProps(state: ComposerModel) {
     setLinkQuery,
     setNote,
     setParentWorktreeId,
-    setSelectedEphemeralVmRecipeId,
     setSmartNameMode,
     setTuiAgent,
     shouldApplyLinkedOnlyTemplate,
@@ -133,7 +127,6 @@ export function buildComposerCardProps(state: ComposerModel) {
     creating,
     sourceIntentBlocksCreate,
     selectedRepoRequiresConnection,
-    selectedTargetNeedsVisibleHost,
     sparseError
   })
   const createDisabled = isProjectGroupTarget ? folderCreateDisabled : repoCreateDisabled
@@ -153,12 +146,6 @@ export function buildComposerCardProps(state: ComposerModel) {
     projectHostSetupOptions: isProjectGroupTarget ? [] : projectHostSetupOptions,
     selectedProjectHostSetupId: isProjectGroupTarget ? null : selectedProjectHostSetupId,
     onProjectHostSetupChange: handleProjectHostSetupChange,
-    ephemeralVmRecipes: isProjectGroupTarget || !ephemeralVmsEnabled ? [] : ephemeralVmRecipes,
-    selectedEphemeralVmRecipeId:
-      isProjectGroupTarget || !ephemeralVmsEnabled ? null : selectedEphemeralVmRecipeId,
-    onEphemeralVmRecipeChange: setSelectedEphemeralVmRecipeId,
-    ephemeralVmRecipeError:
-      isProjectGroupTarget || !ephemeralVmsEnabled ? null : ephemeralVmRecipeError,
     repoBackedSearchRepos: isProjectGroupTarget ? folderSourceRepos : undefined,
     repoBackedSourcesDisabled: isProjectGroupTarget ? folderSourceRepos.length === 0 : false,
     allowSmartNameAddProject: !isProjectGroupTarget,

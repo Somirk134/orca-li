@@ -14,7 +14,6 @@ import { hasRuntimeRpcErrorCode } from '../../../../shared/remote-runtime/rpc/ru
 import { ipcOrRuntimeTargetForHostId } from '../../runtime/rpc/targets/runtime-client-target'
 // oxfmt-ignore
 import { getRepoExecutionHostId, LOCAL_EXECUTION_HOST_ID } from '../../../../shared/execution-host/execution-host'
-import { destroyRecipeVmBeforeProjectRemoval } from './recipe-vm-project-removal'
 import { stopRuntimeProjectTerminalsBeforeRemoval } from './runtime-project-terminal-stop'
 import type { RepoSlice } from './repo-state'
 import { mergeProjectCompatibilityForHostRepoChange } from './repo-catalog-identity'
@@ -101,14 +100,6 @@ export function createRepoRemovalActions(
           return
         }
         const ownerHostId = getRepoExecutionHostId(ownerRepo)
-        // Why only awaited for a VM: concurrent removals of one row must reach the host together.
-        const vmDestroy = destroyRecipeVmBeforeProjectRemoval(
-          get(),
-          ownerRepo,
-          ownerHostId,
-          getKnownRepoWorktreeIds(get(), projectId, ownerHostId)
-        )
-        const vmServerDestroyed = vmDestroy !== false && (await vmDestroy)
         // Why: derive the target from the owner row's host so an SSH host removal never routes repo.rm to the focused runtime.
         const target = ipcOrRuntimeTargetForHostId(ownerHostId)
         if (!target) {
@@ -138,9 +129,8 @@ export function createRepoRemovalActions(
         const removeLocallyOnly = target.kind === 'environment' && options.localOnly === true
         const hostGone =
           target.kind === 'environment' &&
-          !vmServerDestroyed &&
           (removeLocallyOnly || !(await isRuntimeEnvironmentRegistered(target.environmentId)))
-        if (target.kind === 'environment' && !vmServerDestroyed && !hostGone) {
+        if (target.kind === 'environment' && !hostGone) {
           await stopRuntimeProjectTerminalsBeforeRemoval(
             target.environmentId,
             projectId,
@@ -149,8 +139,7 @@ export function createRepoRemovalActions(
           )
         }
         try {
-          // Why: destroying the VM took its server, and the catalog holding this row, with it.
-          if (!vmServerDestroyed && !hostGone) {
+          if (!hostGone) {
             // Why: always host-scoped; this catalog may be stale and miss a same-id row on another host (#13071).
             await removeRepoOnOwner(target, projectId, ownerHostId)
           }
@@ -162,7 +151,7 @@ export function createRepoRemovalActions(
           }
         }
         chatDrafts.deleteProjectChatDrafts(projectId, ownerHostId)
-        if (removeLocallyOnly && !vmServerDestroyed) {
+        if (removeLocallyOnly) {
           // Before the purge: a catalog refresh it triggers must already be fenced.
           recordPendingRuntimeRepoRemoval(target.environmentId, projectId)
           replayPendingRuntimeRepoRemovalsIfReady(target.environmentId)

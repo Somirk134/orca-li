@@ -47,7 +47,7 @@ export function getAddRepoHostStatusDetail(host: SidebarHostOption, t?: Translat
     return describeRuntimeCompatBlock(host.compatibility, t)
   }
   const detail = host.failureReason ?? translateExecutionHostDetail(host.detail)
-  return `${getSidebarHostHealthLabel(host.health, host.blockedReason, t, host.vmState)}${detail ? ` - ${detail}` : ''}`
+  return `${getSidebarHostHealthLabel(host.health, host.blockedReason, t)}${detail ? ` - ${detail}` : ''}`
 }
 
 export function AddRepoHostSelector({
@@ -99,12 +99,7 @@ export function AddRepoHostSelector({
                 title={getAddRepoHostStatusDetail(selectedHost, t)}
                 className="shrink-0 text-[11px] font-normal text-muted-foreground"
               >
-                {getSidebarHostHealthLabel(
-                  selectedHost.health,
-                  selectedHost.blockedReason,
-                  t,
-                  selectedHost.vmState
-                )}
+                {getSidebarHostHealthLabel(selectedHost.health, selectedHost.blockedReason, t)}
               </span>
             ) : null}
             <ChevronsUpDown className="size-3.5 shrink-0 opacity-50" />

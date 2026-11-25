@@ -39,7 +39,6 @@ import {
   serveOptionArgs,
   type ServeOrcaAppArgs
 } from '../../shared/remote-runtime/serve-supervisor/orcad-serve-argv'
-import { waitForRecipeJson } from './serve/startup/serve-recipe-json'
 import {
   preflightElectronServe,
   recordElectronServeStartupAbort,
@@ -195,7 +194,7 @@ async function serveWithSelectedRuntime(
     executable,
     appRoot: resolveAppRoot(),
     userDataPath,
-    usesMacUpdateHandoff: args.recipeJson !== true && getMacAppBundlePath(executable) !== null
+    usesMacUpdateHandoff: getMacAppBundlePath(executable) !== null
   })
   if (selection.kind === 'orcad') {
     // Exit 3 waits for the profile owner; orcad’s exit 78 would count against the crash brake.
@@ -257,10 +256,9 @@ function spawnElectronServe(
   // Isolated profiles need keychain bypass to avoid blocking readiness on authorization (#25453).
   childArgs.push(...foregroundServeIsolatedProfileSwitches())
   childArgs.push(...headlessServeOzonePlatformSwitches(process.platform))
-  const handoffPath =
-    args.recipeJson !== true && getMacAppBundlePath(executable)
-      ? getServeUpdateHandoffPath(userDataPath)
-      : null
+  const handoffPath = getMacAppBundlePath(executable)
+    ? getServeUpdateHandoffPath(userDataPath)
+    : null
   const childEnv = pinned.env
   if (handoffPath) {
     childEnv[SERVE_UPDATE_HANDOFF_PATH_ENV] = handoffPath
@@ -268,14 +266,8 @@ function spawnElectronServe(
   const spec: ProcessSpec = {
     program: executable,
     args: childArgs,
-    detached: args.recipeJson === true,
     cwd: resolveAppChildCwd(userDataPath),
-    stdio:
-      args.recipeJson === true
-        ? ['ignore', 'pipe', 'inherit']
-        : handoffPath
-          ? ['inherit', 'inherit', 'inherit', 'ipc']
-          : 'inherit',
+    stdio: handoffPath ? ['inherit', 'inherit', 'inherit', 'ipc'] : 'inherit',
     env: childEnv
   }
   const spawnServer: ServeSpawnChild = shouldRedactSupervisedStdout(args.supervise === true)
@@ -305,9 +297,6 @@ function spawnElectronServe(
   const child = spawnServeChild(spec)
   const spawnedAt = Date.now()
 
-  if (args.recipeJson) {
-    return waitForRecipeJson(child)
-  }
   return superviseForegroundServe({
     spec,
     spawnChild: spawnServeChild,

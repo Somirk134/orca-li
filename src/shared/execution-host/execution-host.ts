@@ -74,12 +74,12 @@ export function toRuntimeExecutionHostId(environmentId: string): `runtime:${stri
 }
 
 // Renderer lacks target.owner, so deterministic prefixes identify hidden plumbing; main shares this prefix.
-// Only recipe VMs use runtime-ssh-: each provision replaces their address/filesystem. Main hides targets by owner.
+// Keep legacy transport IDs distinct from user-configured SSH hosts.
 export const RUNTIME_OWNED_SSH_TARGET_ID_PREFIX = 'runtime-ssh-'
-/** Machine-provider targets: owned like recipe VMs, but persistent, so not `runtime-ssh-`. */
+/** Persistent machine-provider transport targets. */
 export const MACHINE_SSH_TARGET_ID_PREFIX = 'machine-'
 
-/** A recipe VM's target, whose address and filesystem are replaced every provision. */
+/** Legacy runtime-owned SSH transport. */
 export function isRuntimeOwnedSshTargetId(targetId: string | null | undefined): boolean {
   return typeof targetId === 'string' && targetId.startsWith(RUNTIME_OWNED_SSH_TARGET_ID_PREFIX)
 }

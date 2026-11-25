@@ -450,8 +450,6 @@
 3 src/renderer/src/components/settings/updates/GeneralUpdateSettingsSection.tsx
 1 src/renderer/src/components/settings/updates/ReleaseBuildPicker.tsx
 1 src/renderer/src/components/settings/updates/ReleaseChannelSection.tsx
-1 src/renderer/src/components/settings/virtual-machines/recipes/EphemeralVmsPane.tsx
-4 src/renderer/src/components/settings/virtual-machines/runtimes/EphemeralVmRuntimesSection.tsx
 1 src/renderer/src/components/settings/wsl/hosts/WslHostsSection.tsx
 4 src/renderer/src/components/setup-guide/SetupGuideSidebarEntry.tsx
 1 src/renderer/src/components/setup-guide/use-setup-guide-progress.ts

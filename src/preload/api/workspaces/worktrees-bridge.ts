@@ -29,8 +29,6 @@ export const worktreesApi = {
 
   create: (args) => ipcRenderer.invoke('worktrees:create', args),
 
-  adoptProvisionedRoot: (args) => ipcRenderer.invoke('worktrees:adoptProvisionedRoot', args),
-
   runApprovedSetup: (args) => ipcRenderer.invoke('worktrees:runApprovedSetup', args),
 
   onCreateProgress: (callback: (data: CreateWorktreeProgressEvent) => void): (() => void) => {
@@ -49,7 +47,6 @@ export const worktreesApi = {
   previewNestedRemoval: (args) => ipcRenderer.invoke('worktrees:previewNestedRemoval', args),
 
   sleep: (request) => ipcRenderer.invoke('worktrees:sleep', request),
-  sleepReopened: (worktreeId) => ipcRenderer.invoke('worktrees:sleepReopened', worktreeId),
   resumeSleptPane: (pane, automatic) =>
     ipcRenderer.invoke('worktrees:resumeSleptPane', pane, automatic),
   retireStrandedSleepRecord: (args) =>

@@ -1641,13 +1641,6 @@
         "distroMissing": "La distro WSL sélectionnée est indisponible. Choisissez une distro disponible ou basculez ce projet sur Windows.",
         "wslDefault": "WSL par défaut"
       },
-      "sidebarWorktreeActivation": {
-        "wakeEphemeralVmFailed": "Échec du réveil de l'espace de travail VM éphémère"
-      },
-      "ephemeralVmWorkspaceTarget": {
-        "projectRootRegistrationFailed": "Échec de l'enregistrement sur le runtime de la racine de projet créée par la recette.",
-        "provisionedRootRequiresSsh": "Les recettes à racine provisionnée nécessitent actuellement une connexion SSH directe."
-      },
       "blocked": {
         "notification": {
           "fallback": {
@@ -1737,9 +1730,6 @@
           }
         }
       },
-      "ephemeralVmWorktreeCreation": {
-        "sparseCheckoutUnsupported": "Les recettes à racine provisionnée ne prennent pas en charge le sparse checkout."
-      },
       "activateAiVaultStructuredSession": {
         "gone": "Ce chat n'est plus sur cet hôte, il ne peut donc pas être rouvert ici.",
         "hostCannotOpen": "Ce chat ne peut pas être rouvert tant qu'Orca n'est pas mis à jour.",
@@ -1802,7 +1792,6 @@
       },
       "pendingWorktreeCreation": {
         "checkingOutFiles": "Extraction des fichiers… {{percent}}%",
-        "provisioningVm": "Provisionnement de la VM…",
         "settingUpWorkspace": "Configuration de votre espace de travail…",
         "preparingWorkspace": "Préparation de l'espace de travail…",
         "creatingWorktree": "Création du worktree…",
@@ -2552,13 +2541,8 @@
         "notConnected": "Non connecté",
         "notePasteTooLarge": "Le contenu collé est trop volumineux pour le champ de note.",
         "waitForSetupBeforeAgent": "Attendre la fin du setup avant de démarrer l'agent",
-        "destroyDisabled": "destroy désactivé",
-        "destroyConfigured": "destroy configuré",
-        "noDestroyConfigured": "pas de destroy",
-        "ephemeralVm": "Environnement par espace de travail",
         "chooseRunTarget": "Choisir la cible",
         "noRunTargets": "Aucune cible d'exécution n'est prête pour ce projet.",
-        "perWorkspaceEnvHint": "Provisionner un environnement à la demande depuis une recette",
         "branchName": "Nom de branche",
         "branchNamePlaceholder": "feature/my-branch",
         "connectTimedOut": "La connexion a expiré. Elle se poursuit peut-être en arrière-plan.",
@@ -3688,9 +3672,7 @@
             "ed2a664f8b": "Impossible de créer le worktree",
             "a3346fc6ed": "Annuler la création du worktree",
             "532aea14ce": "Annuler",
-            "767951265d": "Un problème est survenu lors de la création du worktree.",
-            "cancelProvisioning": "Annuler",
-            "vmProvisioningLogEmpty": "En attente de la sortie de la recette…"
+            "767951265d": "Un problème est survenu lors de la création du worktree."
           }
         }
       },
@@ -6103,27 +6085,21 @@
           "setupChangedTitle": "Le script de setup de {{repo}} a changé — exécuter la nouvelle version ?",
           "archiveChangedTitle": "Le script d'archivage de {{repo}} a changé — exécuter la nouvelle version ?",
           "issueCommandChangedTitle": "La commande d'issue de {{repo}} a changé — exécuter la nouvelle version ?",
-          "vmRecipeChangedTitle": "La recette de VM de {{repo}} a changé — exécuter la nouvelle version ?",
           "setupRunTitle": "Exécuter le script de setup de {{repo}} ?",
           "archiveRunTitle": "Exécuter le script d'archivage de {{repo}} ?",
           "issueCommandRunTitle": "Exécuter la commande d'issue de {{repo}} ?",
-          "vmRecipeRunTitle": "Exécuter la recette de VM de {{repo}} ?",
           "setupChangedBody": "<code>orca.yaml</code> a changé depuis votre dernière approbation. Revérifiez-le avant son exécution à la création de cet espace de travail.",
           "archiveChangedBody": "<code>orca.yaml</code> a changé depuis votre dernière approbation. Revérifiez-le avant son exécution à la suppression de cet espace de travail.",
           "issueCommandChangedBody": "<code>orca.yaml</code> a changé depuis votre dernière approbation. Revérifiez-le avant son exécution au lancement de cet espace de travail avec une issue liée.",
-          "vmRecipeChangedBody": "<code>orca.yaml</code> a changé depuis votre dernière approbation. Revérifiez-le avant son exécution préalable au provisionnement d'une VM.",
           "setupRunBody": "Le fichier <code>orca.yaml</code> de ce dépôt s'exécute sur votre machine à la création de cet espace de travail. Ne l'exécutez que si vous faites confiance à <repo/>.",
           "archiveRunBody": "Le fichier <code>orca.yaml</code> de ce dépôt s'exécute sur votre machine à la suppression de cet espace de travail. Ne l'exécutez que si vous faites confiance à <repo/>.",
           "issueCommandRunBody": "Le fichier <code>orca.yaml</code> de ce dépôt s'exécute sur votre machine au lancement de cet espace de travail avec une issue liée. Ne l'exécutez que si vous faites confiance à <repo/>.",
-          "vmRecipeRunBody": "Le fichier <code>orca.yaml</code> de ce dépôt s'exécute sur votre machine avant le provisionnement d'une VM. Ne l'exécutez que si vous faites confiance à <repo/>.",
           "newSetupScript": "Nouveau script de setup",
           "setupScript": "Script de setup",
           "newArchiveScript": "Nouveau script d'archivage",
           "archiveScript": "Script d'archivage",
           "newIssueCommand": "Nouvelle commande d'issue",
           "issueCommand": "Commande d'issue",
-          "newVmRecipe": "Nouvelle recette de VM",
-          "vmRecipe": "Recette de VM",
           "thisRepository": "ce dépôt"
         },
         "PendingWorktreeRow": {
@@ -6179,13 +6155,13 @@
           "b79b39d865": "Retirer le projet",
           "removeDescriptionSsh": "Ceci retire uniquement {{name}} d'Orca. Ses fichiers restent sur {{host}} — rajoutez cet hôte SSH pour le récupérer.",
           "removeDescriptionLocal": "Ceci retire uniquement {{name}} d'Orca. Il est toujours sur votre disque.",
-          "removeDescriptionVmRecipe": "Ceci retire {{name}} d'Orca. Sa recette de VM détermine si l'environnement et ses fichiers sont définitivement supprimés.",
           "linkedWorkspaceWarning_one": "{{count}} espace de travail de ce projet sera aussi retiré d'Orca.",
           "linkedWorkspaceWarning_other": "{{count}} espaces de travail de ce projet seront aussi retirés d'Orca.",
           "linkedWorkspaceWarning_many": "{{count}} espaces de travail de ce projet seront aussi retirés d'Orca.",
           "openTerminalWarning_one": "{{count}} terminal ouvert dans ce projet sera fermé.",
           "openTerminalWarning_other": "{{count}} terminaux ouverts dans ce projet seront fermés.",
-          "openTerminalWarning_many": "{{count}} terminaux ouverts dans ce projet seront fermés."
+          "openTerminalWarning_many": "{{count}} terminaux ouverts dans ce projet seront fermés.",
+          "removeDescriptionRemote": "Cela supprime {{name}} d’Orca. Ses fichiers restent sur l’hôte distant."
         },
         "SetupGuideSidebarEntry": {
           "b0a7bfc34c": "Masquer de la barre latérale",
@@ -6775,9 +6751,6 @@
               "retry": "L'espace de travail est resté ouvert. Réessayez ; si le problème persiste, vérifiez la connexion de l'hôte.",
               "chat": {
                 "partial": "L'hôte n'a pas pu confirmer l'arrêt du chat. D'autres panneaux peuvent avoir été fermés ; vérifiez la connexion et réessayez."
-              },
-              "vm": {
-                "running": "Les terminaux de l'espace de travail se sont arrêtés, mais sa machine n'a pas pu être suspendue et fonctionne toujours."
               }
             }
           }
@@ -11331,65 +11304,6 @@
           "orcaCloudNotConfigured": "Définissez ORCA_CLOUD_API_URL et ORCA_CLOUD_CLIENT_ID pour prévisualiser la connexion à Orca Cloud dans ce build de développement.",
           "deleteAnywayClicked": "Supprimer quand même cliqué"
         },
-        "EphemeralVmRecipeRow": {
-          "useInWorkspace": "Utiliser dans l'espace de travail"
-        },
-        "EphemeralVmRuntimesSection": {
-          "cleanupFailed": "Échec du nettoyage",
-          "cleanupRunning": "Nettoyage en cours",
-          "cleanupDisabled": "Nettoyage désactivé",
-          "running": "En cours",
-          "failed": "Échec",
-          "copiedCleanupCommand": "Commande de nettoyage copiée.",
-          "copiedCleanupPayload": "Contenu de nettoyage copié.",
-          "copyCleanupFailed": "Impossible de copier la commande de nettoyage.",
-          "copyCleanup": "Copier la commande",
-          "retry": "Réessayer le nettoyage",
-          "cleanup": "Nettoyage",
-          "cloudVmLoadFailed": "Impossible de charger les runtimes de VM Cloud.",
-          "cloudVmCleanupFailedToast": "Impossible de nettoyer le runtime de VM Cloud.",
-          "cloudVmMarkedCleaned": "Runtime de VM Cloud marqué comme nettoyé.",
-          "cloudVmCleaned": "Runtime de VM Cloud nettoyé.",
-          "cloudVmRefresh": "Actualiser les runtimes de VM Cloud",
-          "stoppingCleanup": "Arrêt…",
-          "stopCleanup": "Arrêter le nettoyage",
-          "cleanupStopped": "Nettoyage arrêté",
-          "stopCleanupFailed": "Impossible d'arrêter le nettoyage de la VM Cloud.",
-          "cca21fb369": "Actualiser les Cloud VM"
-        },
-        "ephemeralVms": {
-          "search": {
-            "description": "Découvrez comment les recettes détenues par le dépôt offrent à chaque workspace son propre environnement jetable à la demande.",
-            "cloudVmTitle": "VM cloud",
-            "keywordVm": "machine virtuelle",
-            "keywordSandbox": "bac à sable",
-            "keywordCloud": "nuage",
-            "keywordRecipe": "recette",
-            "keywordEphemeral": "éphémère"
-          }
-        },
-        "EphemeralVmsPane": {
-          "loadError": "Impossible de charger les recettes.",
-          "copyError": "Impossible de copier le prompt.",
-          "skillDescription": "Configure, construit, authentifie et valide les recettes d'environnement détenues par le dépôt.",
-          "whatTitle": "Ce que fait la skill, avec vous",
-          "whatScaffold": "Écrit la recette et les scripts pour votre fournisseur — connecté via un serveur Orca ou SSH.",
-          "whatBuild": "Construit une image de base réutilisable et connecte votre agent.",
-          "whatValidate": "La valide pour que vous puissiez créer un espace de travail dessus.",
-          "promptHint": "Dans n'importe quel espace de travail, demandez à votre agent :",
-          "copy": "Copier",
-          "copied": "Copied",
-          "recipes": "Recettes",
-          "recipesHelp": "Les recettes issues d'orca.yaml et des plugins activés apparaissent ici, prêtes à lancer un espace de travail.",
-          "checking": "Vérification des recettes...",
-          "none": "Aucune recette trouvée pour l'instant.",
-          "cloudVmSkillTitle": "Skill de configuration de VM Cloud",
-          "cloudVmRefresh": "Actualiser les recettes de VM Cloud"
-        },
-        "ephemeralVmsExperimentalSetting": {
-          "description": "Affiche les contrôles de configuration et les cibles d'exécution espace de travail pour les environnements détenus par le dépôt, à la demande.",
-          "cloudVmToggleLabel": "Activer/désactiver Cloud VM"
-        },
         "SourceControlActionRepoOverrideNote": {
           "agent": "Agent",
           "agentArgs": "Arguments CLI",
@@ -11733,14 +11647,6 @@
           "invalidPluginError": "Les fichiers de ce plugin ne sont pas valides. Corrigez-les, puis actualisez.",
           "syntaxFailed": "Coloration arrêtée : cette grammaire a échoué."
         },
-        "PluginVmRecipeConsentPreview": {
-          "create": "Créer",
-          "suspend": "Suspendre",
-          "resume": "Reprendre",
-          "destroy": "Détruire",
-          "heading": "Commandes de recette de VM",
-          "commandLabel": "{{value0}} · {{value1}} commande"
-        },
         "PluginThemeUseNow": {
           "label": "Utiliser maintenant :",
           "useForLight": "Utiliser en clair :",
@@ -11910,11 +11816,6 @@
           "nameLabel": "Nom",
           "optional": "(facultatif)",
           "headlessHelpPrefix": "Vous exécutez Orca sans fenêtre ? Sur cet ordinateur, lancez"
-        },
-        "CloudVmSetupGuide": {
-          "cardTitle": "Cloud VM",
-          "cardDescription": "Créées pour chaque espace de travail à partir d’une recette d’environnement.",
-          "setUpRecipes": "Configurer les recettes"
         },
         "ReleaseChannelSection": {
           "switchFailed": "Impossible de passer à cette version.",
@@ -12140,13 +12041,6 @@
           "saveFailed": "Impossible d'enregistrer les valeurs de visibilité par défaut.",
           "updateServer": "Mettez à jour ce serveur pour configurer les sources par défaut.",
           "updateServerDefaults": "Mettez à jour ce serveur pour configurer les visibilités par défaut."
-        },
-        "EphemeralVmCleanupStopDialog": {
-          "title": "Arrêter le nettoyage ?",
-          "description": "La VM peut continuer à tourner et générer des frais. Vous pourrez relancer le nettoyage plus tard.",
-          "cancel": "Continuer le nettoyage",
-          "stopping": "Arrêt…",
-          "confirm": "Arrêter le nettoyage"
         },
         "shortcutDefinitionCatalog": {
           "missionControlConflict": "Bloqué par Mission Control. Remappez ici ou changez-le dans Réglages Système.",
@@ -12659,8 +12553,6 @@
           "lastSeen": "Vu pour la dernière fois {{when}}",
           "retry": "Réessayer",
           "pasteAccessLinkHelp": "Associez-vous à un Orca qui tourne déjà sur une autre machine.",
-          "cloudVm": "Cloud VM",
-          "cloudVmHelp": "Créées pour chaque espace de travail à partir d’une recette d’environnement.",
           "addDescriptionShort": "Collez le lien d’accès de « Partager cet ordinateur » sur l’autre machine.",
           "installHostPlaceholder": "Choisissez un hôte SSH sans Orca",
           "oneActiveLink": "1 lien actif",
@@ -12817,7 +12709,6 @@
           "changeShortcuts": "Modifier dans Raccourcis",
           "command": "Commande",
           "panel": "Panneau latéral",
-          "recipe": "Recette de machine",
           "access": "Peut accéder à",
           "accessLoading": "Lecture du plugin…",
           "logs": "Journaux",
@@ -12871,7 +12762,6 @@
           "commands": "Commandes et panneaux",
           "catalogLabel": "Filtrer par catalogue",
           "editors": "Éditeurs",
-          "remoteVms": "Distants/VM",
           "games": "Jeux",
           "agents": "Agents",
           "integrations": "Intégrations"
@@ -12893,7 +12783,6 @@
           "newContributions": "Fonctions qui agissent pour vous",
           "newEvents": "Réagit à davantage d’événements Orca",
           "newPanels": "Ajoute des panneaux",
-          "newRecipes": "Recettes de machine",
           "newShortcuts": "Raccourcis clavier",
           "update": "Mettre à jour",
           "newFileTypes": "Change les fichiers qu’il ouvre",
@@ -13031,7 +12920,6 @@
           "addsPanel": "Ajoute un panneau",
           "contentOnly": "Contenu uniquement",
           "fullAccess": "Accès complet",
-          "addsVmRecipes": "Ajoute des recettes de VM",
           "opensAndEditsFiles": "Ouvre et modifie des fichiers",
           "runsPluginCode": "Exécute le code du plugin"
         },
@@ -13089,7 +12977,6 @@
           "noMatches": "Aucun résultat."
         },
         "RepositoryRemoveProjectSection": {
-          "filesNoteVmRecipe": "Les recettes de VM déterminent si leurs environnements et fichiers sont supprimés.",
           "filesNote": "Les fichiers restent sur le disque, vous pouvez donc l’ajouter à nouveau plus tard.",
           "hostCount_one": "{{count}} hôte",
           "hostCount_other": "{{count}} hôtes",
@@ -23339,8 +23226,6 @@
       "managedDeployment": "Orca exécute ce serveur pour vous sur un hôte SSH ; son appairage ne peut être ni remplacé ni supprimé ici. Pour le mettre hors service, exécutez `orca environment stop --environment <name> --yes` ou utilisez Paramètres > Orca sur vos hôtes SSH ; si l’hôte n’existe plus, exécutez `orca environment forget --environment <name> --yes`.",
       "sshAccessChangePending": "La modification de l’accès SSH de ce serveur n’a pas abouti. Réessayez ou annulez-la dans Paramètres > Serveurs Orca distants > Accès SSH aux serveurs appairés avant de remplacer son appairage ou de le supprimer.",
       "sshAccessLinked": "Dissociez l’accès SSH de ce serveur dans Paramètres > Serveurs Orca distants > Accès SSH aux serveurs appairés avant de remplacer son appairage ou de le supprimer.",
-      "alreadyPairedCloudWorkspace": "Ce serveur est déjà appairé sous le nom « {{name}} ». Il appartient à un espace de travail cloud, qui l’appaire à nouveau à chaque reprise.",
-      "alreadyPairedCloudIdentity": "Ce serveur est déjà appairé sous le nom « {{name}} ». Le serveur de l’espace de travail cloud réutilise l’identité de ce serveur ; il n’a donc pas été enregistré.",
       "alreadyPairedWslHost": "Ce serveur est déjà appairé sous le nom « {{name}} ». Orca le gère comme un hôte WSL ; son appairage ne peut donc pas être remplacé ici.",
       "alreadyPairedManagedDeployment": "Ce serveur est déjà appairé sous le nom « {{name}} ». Orca exécute ce serveur pour vous sur un hôte SSH ; son appairage ne peut être ni remplacé ni supprimé ici. Pour le mettre hors service, exécutez `orca environment stop --environment <name> --yes` ou utilisez Paramètres > Orca sur vos hôtes SSH ; si l’hôte n’existe plus, exécutez `orca environment forget --environment <name> --yes`.",
       "alreadyPairedSshAccessChangePending": "Ce serveur est déjà appairé sous le nom « {{name}} ». La modification de l’accès SSH de ce serveur n’a pas abouti. Réessayez ou annulez-la dans Paramètres > Serveurs Orca distants > Accès SSH aux serveurs appairés avant de remplacer son appairage ou de le supprimer.",
@@ -23350,8 +23235,7 @@
       "nameTaken": "Un serveur nommé « {{name}} » existe déjà.",
       "idNeedsNewerOrca": "Un serveur avec cet identifiant existe déjà dans un format qui nécessite une version plus récente d’Orca.",
       "hostSaveFailed": "Orca a vérifié l’hôte, mais n’a pas pu l’enregistrer. Vérifiez le stockage local des paramètres, puis réessayez.",
-      "repairSaveFailed": "Orca a vérifié le serveur, mais n’a pas pu enregistrer le nouvel appairage. Vérifiez le stockage local des paramètres, puis réessayez.",
-      "repairCloudWorkspace": "Ce serveur appartient à un espace de travail cloud, qui l’appaire à nouveau à chaque reprise."
+      "repairSaveFailed": "Orca a vérifié le serveur, mais n’a pas pu enregistrer le nouvel appairage. Vérifiez le stockage local des paramètres, puis réessayez."
     }
   },
   "native": {
@@ -23949,33 +23833,6 @@
     "candidateLabels": {
       "codexEnvironment": "Environnement Codex",
       "packageManager": "gestionnaire de packages"
-    }
-  },
-  "ephemeralVm": {
-    "errors": {
-      "repoNotFound": "Dépôt introuvable : {{repoId}}",
-      "remoteRepoUnsupported": "En v1, les recettes de VM éphémères s’exécutent sur l’hôte local de l’application de bureau.",
-      "recipeNotFound": "Recette introuvable : {{recipeId}}",
-      "runtimeNotFound": "Runtime de VM éphémère inconnu : {{runtimeId}}",
-      "runtimeRepoMissing": "Le runtime de VM éphémère n’a pas d’identifiant de dépôt : {{runtimeId}}",
-      "provisionCancelled": "Provisionnement annulé.",
-      "startRefUnresolved": "Impossible de résoudre la référence de départ de la racine provisionnée : {{ref}}",
-      "defaultStartRefUnresolved": "Impossible de résoudre une référence de départ par défaut pour la racine provisionnée.",
-      "recipeExited": "La recette s’est terminée avec le code {{exitCode}}.",
-      "recipeResultMissing": "La recette n’a produit aucun résultat JSON.",
-      "recipeResultNotJsonObject": "La sortie stdout de la recette doit être un seul objet JSON.",
-      "recipeResultPairingCodeInvalid": "Le champ pairingCode du résultat de la recette n’est pas un code d’appairage Orca valide.",
-      "recipeResultProjectRootNotAbsolute": "Le champ projectRoot du résultat de la recette doit être un chemin absolu sur le runtime.",
-      "provisionedRootResultRequired": "Les recettes à racine provisionnée doivent renvoyer schemaVersion 2 avec checkoutMode \"provisioned-root\".",
-      "provisionedRootNotConfigured": "Le résultat de la recette demande un checkout à racine provisionnée, mais la recette n’est pas configurée pour cela.",
-      "destroyExited": "La destruction s’est terminée avec le code {{exitCode}}.",
-      "destroyFailed": "Échec de la destruction.",
-      "destroyDisabled": "La destruction est désactivée pour cette recette.",
-      "cleanupStopped": "Nettoyage arrêté par l’utilisateur.",
-      "cleanupInterrupted": "Le nettoyage a été interrompu. Réessayez le nettoyage pour continuer.",
-      "sshTargetRemoveFailed": "Impossible de supprimer la cible SSH masquée.",
-      "recipeExitedWithoutCode": "La recette s’est terminée avec un code inconnu.",
-      "destroyExitedWithoutCode": "La destruction s’est terminée avec un code inconnu."
     }
   },
   "installDirAcl": {
@@ -24738,10 +24595,8 @@
     "displayText": {
       "tb0b38488": "Thèmes GitHub pour Orca",
       "tb8aa98fc": "Thèmes par défaut de VS Code pour Orca",
-      "tfc425a57": "Recettes de VM Multipass",
       "t0f9f5503": "Les thèmes VS Code officiels de GitHub : Light Default, Dark Default, Dark Dimmed et les variantes à contraste élevé.",
-      "t0b4f7e19": "Portages non officiels des thèmes de couleurs par défaut de VS Code : Dark Modern, Light Modern, Dark+ et Light+.",
-      "tc86eed7d": "Un cycle de vie de démarrage vérifié pour les espaces de travail Multipass jetables."
+      "t0b4f7e19": "Portages non officiels des thèmes de couleurs par défaut de VS Code : Dark Modern, Light Modern, Dark+ et Light+."
     }
   },
   "checks": {

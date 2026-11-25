@@ -111,7 +111,7 @@ type ApprovalSubject = {
 const EXECUTION_DESCRIPTIONS: Record<PluginExecutionProfile, string> = {
   data: 'Content only (themes, icons, syntaxes, translations); nothing runs.',
   declarative:
-    'Runs Orca actions you could run yourself through the commands, shortcuts or VM recipes it declares.',
+    'Runs Orca actions you could run yourself through the commands or shortcuts it declares.',
   'sandboxed-ui':
     'Shows its own code in sandboxed panels or editors inside Orca; an editor reads every file it opens.',
   'trusted-worker':

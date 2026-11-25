@@ -1,5 +1,4 @@
 import { openRelayedPhoneSocket } from './relayed-phone-socket'
-import { PHONE_RELAY_CONNECT_BUDGET_MS } from '../../../shared/remote-runtime/recipe-vm-wake'
 import { verifyRelayedGitHubAuthority } from './relay-github-authority'
 import { createRelayedBrowserTab } from './relayed-browser-tab-create'
 import { GITHUB_EXACT_OPERATION_UNSUPPORTED } from '../../../shared/github/work-items/work-item-target'
@@ -27,7 +26,7 @@ import {
   type RelayedDesktopDefaults
 } from './relayed-phone-frames'
 
-const RELAY_CONNECT_TIMEOUT_MS = PHONE_RELAY_CONNECT_BUDGET_MS
+const RELAY_CONNECT_TIMEOUT_MS = 15_000
 
 /** One socket per (phone connection, configured server), authenticated with memory-only delegated phone grants.
  * Forward execution-host methods only; old servers require an update, and revocation lasts until the next sync.
@@ -209,7 +208,7 @@ export class MobileDesktopRelay {
     this.grants.delete(environmentId)
     for (const link of this.links.values()) {
       if (link.environmentId === environmentId) {
-        link.retire(() => this.endLink(link, unavailable('The server connection was reset.')))
+        this.endLink(link, unavailable('The server connection was reset.'))
       }
     }
   }
@@ -230,36 +229,15 @@ export class MobileDesktopRelay {
     } catch {}
   }
 
-  // The request that opens a link decides whether it may wake a recipe VM behind the server.
   private async linkFor(
     phone: RelayedPhone,
     environmentId: string,
     method: string
   ): Promise<RelayLink> {
     const key = linkKey(phone.connectionId, environmentId)
-    for (;;) {
-      const existing = this.links.get(key)
-      if (!existing) {
-        break
-      }
-      let endedHere = false
-      const carries = await existing.carries(method, this.options.hosts, (refusal) => {
-        if (this.links.get(key) === existing) {
-          endedHere = true
-          this.endLink(existing, refusal)
-        }
-      })
-      const current = this.links.get(key)
-      if (current !== existing && !(endedHere && !current)) {
-        if (!current) {
-          throw unavailable('The server connection was reset.')
-        }
-        continue
-      }
-      if (carries) {
-        return existing
-      }
-      break
+    const existing = this.links.get(key)
+    if (existing) {
+      return existing
     }
     const link = new RelayLink(environmentId, phone, this.options.allocateStreamId, (opening) =>
       this.open(opening, method)

@@ -1,9 +1,8 @@
-import { ipcMain, app } from 'electron'
+import { ipcMain } from 'electron'
 import { getLocalWorktreeCatalogVersion } from '../../../workspaces/catalog/local-worktree-scan-generation'
 import type {
   CreateWorktreeArgs,
   CreateWorktreeResult,
-  AdoptProvisionedRootArgs,
   RunApprovedWorktreeSetupArgs,
   RunApprovedWorktreeSetupResult
 } from '../../../../shared/worktree/create-types'
@@ -17,10 +16,8 @@ import { isFolderRepo } from '../../../../shared/repository/repo-kind'
 import { createLocalWorktree, notifyWorktreesChanged } from '../worktree-remote'
 import { SshHostNotServedError } from '../../../providers/ssh-host-not-served-error'
 
-import { adoptProvisionedRootSshCheckout } from '../../../workspaces/catalog/provisioned-root-ssh-adoption'
 import { normalizeLinkedWorkItemFields } from '../ipc-context-schemas'
 import { createFolderWorkspace } from './folder-workspace-creation'
-import { findExactRepoOwner, isCapturedRepoCurrent } from '../listing/worktree-host-ownership'
 import { requireWorktreeCreateRoute } from '../../../workspaces/creation/worktree-create-execution-host-route'
 import { getRepoExecutionHostId } from '../../../../shared/execution-host/execution-host'
 import { workspaceLifecycleKey } from '../../../runtime/workspaces/lifecycle/workspace-lifecycle-commands'
@@ -109,36 +106,5 @@ export function registerWorktreeCreateHandlers(context: WorktreeIpcContext): voi
       runApprovedCreatedWorktreeSetup(runtime, `id:${args.worktreeId}`, args.approvedSetupHash, {
         wslUserAct: true
       })
-  )
-
-  ipcMain.handle(
-    'worktrees:adoptProvisionedRoot',
-    async (_event, rawArgs: AdoptProvisionedRootArgs): Promise<CreateWorktreeResult> => {
-      const args = normalizeLinkedWorkItemFields(rawArgs)
-      return withWorktreeSpan({ stage: 'create' }, async () => {
-        const repo = findExactRepoOwner(store, args.repoId, args.executionHostId)
-        if (!repo || isFolderRepo(repo)) {
-          throw new Error('Provisioned-root repository ownership is missing or ambiguous.')
-        }
-        assertWslMoveRepoWritable(store, repo)
-        const result = await adoptProvisionedRootSshCheckout({
-          userDataPath: app.getPath('userData'),
-          request: args,
-          repo,
-          store,
-          isRepoCurrent: () => isCapturedRepoCurrent(store, repo, args.executionHostId)
-        })
-
-        notifyWorktreesChanged(mainWindow, repo.id)
-        options?.onWorktreeLifecycle?.({
-          kind: 'created',
-          worktreeId: result.worktree.id,
-          path: result.worktree.path,
-          branch: result.worktree.branch,
-          ...createdWorktreeLifecycleIdentity(result.worktree)
-        })
-        return { ...result, catalogVersion: getLocalWorktreeCatalogVersion(repo.id) }
-      })
-    }
   )
 }

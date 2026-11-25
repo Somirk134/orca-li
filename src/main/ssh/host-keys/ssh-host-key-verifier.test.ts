@@ -19,7 +19,6 @@ function deps(overrides: Partial<HostKeyVerifierDeps> = {}): HostKeyVerifierDeps
     port: 22,
     displayHost: 'example.com',
     strictHostKeyChecking: 'ask',
-    policy: { kind: 'standard' },
     siteConfigSuppressed: false,
     knownHostsUnreadable: false,
     entries: [],

@@ -97,13 +97,9 @@ function customEditorsGrow(installed: readonly unknown[], next: readonly unknown
   })
 }
 
-/** Each recipe's authority (id, checkout mode, commands) from its file; null when unreadable. */
-export type PluginVmRecipeIdentities = readonly string[] | null
-
 export function pluginUpdateAccessGrowth(
   installed: GrowthSubject,
-  next: GrowthSubject,
-  vmRecipes?: { installed: PluginVmRecipeIdentities; next: PluginVmRecipeIdentities }
+  next: GrowthSubject
 ): PluginUpdateAccessGrowth {
   // Why whole entries: a same-kind grant with a wider scope is still more access.
   const held = new Set(installed.capabilities.map(canonicalizeCapability))
@@ -128,12 +124,6 @@ export function pluginUpdateAccessGrowth(
     const before = new Set(
       (installed.contributes[point] ?? []).map((entry) => entryIdentity(point, entry))
     )
-    // Why files: recipe command lines live there, not in the manifest; unread files always count.
-    if (point === 'vmRecipes' && (next.contributes.vmRecipes?.length ?? 0) > 0) {
-      const held = vmRecipes?.installed
-      const asked = vmRecipes?.next
-      return !held || !asked || asked.some((recipe) => !held.includes(recipe))
-    }
     return (next.contributes[point] ?? []).some((entry) => !before.has(entryIdentity(point, entry)))
   })
   return { capabilities, execution, contributions }

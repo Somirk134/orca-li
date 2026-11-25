@@ -25,7 +25,6 @@ import type { WorkspaceCreationTargetHint } from '@/lib/workspace/creation/proje
 
 export type ComposerTargetStoreModel = {
   initialRepoId: string | undefined
-  initialEphemeralVmRecipeId: string | undefined
   initialName: string
   initialNote: string
   initialPrompt: string

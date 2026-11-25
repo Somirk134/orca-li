@@ -68,17 +68,3 @@ export function mcpServerContributionRows(
     tone: 'default'
   }))
 }
-
-export function vmRecipeContributionRows(
-  titles: readonly string[],
-  t: Translate = translate
-): PluginContribution[] {
-  const detail = t('auto.components.settings.PluginDetailSections.recipe', 'Machine recipe')
-  return titles.map((title, index) => ({
-    key: `vmRecipes:${index}`,
-    kind: 'vmRecipes',
-    title,
-    detail,
-    tone: 'default'
-  }))
-}

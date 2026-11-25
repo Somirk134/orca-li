@@ -14,7 +14,7 @@ import type {
   HostAgentLaunch
 } from '@/store/slices/worktrees/create/worktree-create-payload'
 
-/** Use host settings for terminal agents; chats have a separate host path. VM hosts lack user settings, and drafts stay desktop-planned because host startupDraft can substitute a disabled agent. */
+/** Drafts stay desktop-planned because host startupDraft can substitute a disabled agent. */
 export function hostPlannableAgentLaunch(
   request: WorktreeCreationRequest
 ): HostAgentLaunch | undefined {
@@ -23,8 +23,7 @@ export function hostPlannableAgentLaunch(
     request.launchInputs !== undefined ||
     !request.startupPlan ||
     request.launchDraftPrompt ||
-    request.agentLaunchRoute === 'structured-native-chat' ||
-    request.ephemeralVmRecipe
+    request.agentLaunchRoute === 'structured-native-chat'
   ) {
     return undefined
   }
@@ -99,8 +98,6 @@ export function worktreeCreationAgentLaunchOptions(
 ): Pick<CreateWorktreeCallOptions, 'creationAgentLaunch' | 'legacyStartup'> {
   if (
     request.agentLaunchRoute === 'structured-native-chat' ||
-    request.ephemeralVmCheckoutMode === 'provisioned-root' ||
-    request.ephemeralVmRecipe ||
     !request.agent ||
     (request.launchInputs === undefined && !request.launchDraftPrompt)
   ) {

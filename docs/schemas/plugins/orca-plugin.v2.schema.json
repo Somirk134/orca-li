@@ -245,16 +245,6 @@
             "$ref": "#/$defs/KeybindingContribution"
           }
         },
-        "vmRecipes": {
-          "default": [],
-          "description": "Virtual machine environment recipes. At most 64.",
-          "x-orca-since": "1.4.160",
-          "maxItems": 64,
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/VmRecipeContribution"
-          }
-        },
         "themes": {
           "default": [],
           "description": "App color themes. At most 64.",
@@ -924,27 +914,6 @@
       ],
       "additionalProperties": false,
       "description": "A keyboard shortcut for a command."
-    },
-    "VmRecipeContribution": {
-      "type": "object",
-      "properties": {
-        "path": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 1024,
-          "pattern": "^[^<>:\"|?*\\x00-\\x1f\\\\/]*[^<>:\"|?*\\x00-\\x1f\\\\/. ](?:[\\\\/][^<>:\"|?*\\x00-\\x1f\\\\/]*[^<>:\"|?*\\x00-\\x1f\\\\/. ])*$",
-          "description": "JSON environment recipe file, listed once. Relative to the plugin root; `..` segments and Windows device names such as `CON` are refused.",
-          "x-orca-since": "1.4.160",
-          "examples": [
-            "recipes/ubuntu.json"
-          ]
-        }
-      },
-      "required": [
-        "path"
-      ],
-      "additionalProperties": false,
-      "description": "A virtual machine environment recipe."
     },
     "ThemeContribution": {
       "type": "object",

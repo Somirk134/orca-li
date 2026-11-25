@@ -6,7 +6,7 @@ import {
   getDefaultServerHostKeyAlgorithms,
   orderServerHostKeyAlgorithms
 } from './ssh-host-key-verifier'
-import { HostKeyVerificationError, hostKeyPolicyForOwner } from './ssh-host-key-decision'
+import { HostKeyVerificationError } from './ssh-host-key-decision'
 import {
   siteConfigMayRestrictHostKeys,
   sshGArgsForHost,
@@ -133,7 +133,6 @@ export async function installSsh2HostKeyVerification(
     hostKeyStoreFile: boundSshHostKeyStoreFile() ?? undefined,
     strictHostKeyChecking: hostKeyResolved?.strictHostKeyChecking ?? 'ask',
     isHostKeyAlias,
-    policy: hostKeyPolicyForOwner(host.target.owner),
     siteConfigSuppressed,
     // Existing unreadable sources withhold evidence; connect as SSH does but record nothing. Absent files remain normal first-contact evidence.
     knownHostsUnreadable: knownHostsEvidence.unreadableFileCount > 0,

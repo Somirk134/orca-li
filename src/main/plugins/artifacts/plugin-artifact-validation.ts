@@ -5,7 +5,6 @@ import {
   PLUGIN_SYNTAX_CONFIGURATION_MAX_BYTES,
   PLUGIN_SYNTAX_GRAMMAR_MAX_BYTES
 } from '../../../shared/plugins/artifacts/plugin-syntax-artifact'
-import { parsePluginVmRecipeArtifact } from '../../../shared/plugins/artifacts/plugin-vm-recipe-artifact'
 import { PLUGIN_IMAGE_RULES } from '../../../shared/plugins/images/plugin-image-fields'
 import { PLUGIN_NEW_FILE_TEMPLATE_MAX_BYTES } from '../../../shared/plugins/contributions/plugin-new-file-contribution'
 import { validatePluginImageArtifacts } from '../media/plugin-image-artifact-validation'
@@ -15,7 +14,6 @@ import { PLUGIN_PANEL_ENTRY_MAX_BYTES } from '../../../shared/plugins/frames/plu
 import {
   PLUGIN_WORKER_ENTRY_MAX_BYTES,
   readContainedPluginArtifactBytes,
-  readContainedPluginArtifactText,
   resolvePathFromRealRoot
 } from './plugin-contained-artifact'
 
@@ -23,7 +21,6 @@ export type PluginArtifactValidationResult = { ok: true } | { ok: false; error: 
 
 const PLUGIN_ICON_MAX_BYTES = 2 * 1024 * 1024
 export const PLUGIN_LANGUAGE_PACK_MAX_BYTES = 5 * 1024 * 1024
-export const PLUGIN_VM_RECIPE_MAX_BYTES = 256 * 1024
 // Why 16 KiB: a theme is a few dozen tokens or palette slots.
 export const PLUGIN_THEME_MAX_BYTES = 16 * 1024
 // Why larger: an icon theme maps up to 512 file names and extensions.
@@ -79,9 +76,6 @@ function declaredArtifactPaths(manifest: PluginManifest): DeclaredArtifact[] {
     ]),
     ...c.languagePacks.flatMap((pack) =>
       declaredFile(`language pack "${pack.locale}"`, pack.path, PLUGIN_LANGUAGE_PACK_MAX_BYTES)
-    ),
-    ...c.vmRecipes.flatMap((recipe) =>
-      declaredFile('VM recipe', recipe.path, PLUGIN_VM_RECIPE_MAX_BYTES)
     ),
     ...c.themes.flatMap((theme) =>
       declaredFile(`theme "${theme.id}"`, theme.path, PLUGIN_THEME_MAX_BYTES)
@@ -202,27 +196,6 @@ export async function validatePluginInstallContent(
   const fonts = await validatePluginFontArtifacts(rootDir, manifest)
   if (!fonts.ok) {
     return fonts
-  }
-  const vmRecipeIds = new Set<string>()
-  for (const contribution of manifest.contributes.vmRecipes) {
-    try {
-      const recipe = parsePluginVmRecipeArtifact(
-        await readContainedPluginArtifactText(
-          rootDir,
-          contribution.path,
-          PLUGIN_VM_RECIPE_MAX_BYTES
-        )
-      )
-      if (vmRecipeIds.has(recipe.id)) {
-        throw new Error(`duplicate VM recipe id "${recipe.id}"`)
-      }
-      vmRecipeIds.add(recipe.id)
-    } catch (error) {
-      return {
-        ok: false,
-        error: `VM recipe ${contribution.path}: ${error instanceof Error ? error.message : String(error)}`
-      }
-    }
   }
   for (const newFile of manifest.contributes.newFiles) {
     if (newFile.template === undefined) {

@@ -107,7 +107,7 @@ export type Worktree = {
   creatorProvenance?: WorkspaceCreatorProvenance
   /** Host-specific setup used to create/run this workspace. */
   projectHostSetupId?: string
-  /** Checkout ownership for a recipe-provisioned main workspace. */
+  /** Legacy checkout provenance retained for workspace visibility and downgrades. */
   ephemeralVmCheckoutMode?: EphemeralVmCheckoutMode
   displayName: string
   /** Projection of persisted display-name provenance. */

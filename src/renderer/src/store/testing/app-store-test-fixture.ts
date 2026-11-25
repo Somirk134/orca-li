@@ -55,7 +55,6 @@ import { createStructuredSessionLaunchDirectorySlice } from '../slices/agent-sta
 import { createStructuredChatSleptAtSlice } from '../slices/agent-status/structured-sessions/structured-chat-slept-at'
 import { createStructuredChatCompanionWritesSlice } from '../slices/agent-status/structured-sessions/structured-chat-companion-writes'
 import { createWorkspaceAttentionSlice } from '../slices/workspace-attention/workspace-attention-slice'
-import { createEphemeralVmLifecycleSlice } from '../slices/ephemeral-vm/ephemeral-vm-lifecycle'
 import '@/i18n/i18n'
 import { withEditorBufferRecords } from '../slices/editor/buffers/editor-buffer-record-lifecycle'
 import { withAgentConversationRetention } from '../slices/agent-status/conversation/agent-conversation-retention'
@@ -125,8 +124,7 @@ export function createTestStore(
         ...createStructuredSessionLaunchDirectorySlice(...a),
         ...createStructuredChatSleptAtSlice(...a),
         ...createStructuredChatCompanionWritesSlice(...a),
-        ...createWorkspaceAttentionSlice(...a),
-        ...createEphemeralVmLifecycleSlice(...a)
+        ...createWorkspaceAttentionSlice(...a)
       }),
       true
     )

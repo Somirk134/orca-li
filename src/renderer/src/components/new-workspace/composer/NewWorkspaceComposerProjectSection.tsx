@@ -12,7 +12,6 @@ import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { getSelectedNewWorkspaceProjectOptionId } from '@/lib/workspace/creation/new-workspace-project-options'
 import { resolveComposerAddProjectDefaultHostId } from '../project-selection/composer-add-project-default-host'
-import type { EphemeralVmRecipeOption } from '../run-target/run-target-options'
 import type { NeedsSetupProjectHostOption } from '../../../lib/workspace/creation/project-host-setup-options'
 import type { NewWorkspaceComposerCardProps } from './new-workspace-composer-card-props'
 import { EMPTY_PROJECT_OPTIONS } from './new-workspace-composer-card-props'
@@ -33,9 +32,6 @@ type NewWorkspaceComposerProjectSectionProps = Pick<
   | 'onConnectSelectedRepo'
   | 'selectedProjectHostSetupId'
   | 'selectedRepoExecutionHostId'
-  | 'onEphemeralVmRecipeChange'
-  | 'selectedEphemeralVmRecipeId'
-  | 'ephemeralVmRecipeError'
 > & {
   disabled?: boolean
   projectDescriptionId: string
@@ -45,7 +41,6 @@ type NewWorkspaceComposerProjectSectionProps = Pick<
   focusNameInput: () => void
   shouldShowRunTargetPicker: boolean
   projectHostSetupOptions: NewWorkspaceComposerCardProps['projectHostSetupOptions']
-  ephemeralVmRecipes: EphemeralVmRecipeOption[]
   handleProjectHostSetupChange: (setupId: string) => void
   handleAddSshHost: () => void
   handleAddRemoteServer: () => void
@@ -76,14 +71,10 @@ export function NewWorkspaceComposerProjectSection({
   selectedProjectHostSetupId,
   selectedRepoExecutionHostId,
   handleProjectHostSetupChange,
-  ephemeralVmRecipes,
-  selectedEphemeralVmRecipeId = null,
-  onEphemeralVmRecipeChange,
   handleAddSshHost,
   handleAddRemoteServer,
   handleConnectRunTargetHost,
   handleSetLocation,
-  ephemeralVmRecipeError,
   selectedRepoRequiresConnection,
   selectedRepoConnectionId,
   selectedRepoConnectInProgress,
@@ -99,15 +90,9 @@ export function NewWorkspaceComposerProjectSection({
       resolveComposerAddProjectDefaultHostId({
         projectHostSetupOptions,
         selectedProjectHostSetupId,
-        selectedRepoExecutionHostId,
-        selectedEphemeralVmRecipeId
+        selectedRepoExecutionHostId
       }),
-    [
-      projectHostSetupOptions,
-      selectedEphemeralVmRecipeId,
-      selectedProjectHostSetupId,
-      selectedRepoExecutionHostId
-    ]
+    [projectHostSetupOptions, selectedProjectHostSetupId, selectedRepoExecutionHostId]
   )
   // Why: the combobox cascade lives inside a popover that closes before a remote-host dialog
   // could open, so it needs the caller-owned dialog; otherwise fall back to the plain row.
@@ -218,25 +203,14 @@ export function NewWorkspaceComposerProjectSection({
               hostValue={selectedProjectHostSetupId ?? null}
               hostExecutionHostId={selectedRepoExecutionHostId}
               onHostChange={handleProjectHostSetupChange}
-              recipes={ephemeralVmRecipes}
-              recipeValue={selectedEphemeralVmRecipeId}
-              onRecipeChange={onEphemeralVmRecipeChange}
               onAddSshHost={handleAddSshHost}
               onAddRemoteServer={handleAddRemoteServer}
               onConnectHost={handleConnectRunTargetHost}
               onSetLocation={handleSetLocation}
             />
-            {ephemeralVmRecipeError ? (
-              <p className="whitespace-pre-line text-[11px] text-destructive">
-                {ephemeralVmRecipeError}
-              </p>
-            ) : null}
           </div>
         ) : null}
       </div>
-      {!shouldShowRunTargetPicker && ephemeralVmRecipeError ? (
-        <p className="whitespace-pre-line text-2xs text-destructive">{ephemeralVmRecipeError}</p>
-      ) : null}
       {selectedRepoRequiresConnection && selectedRepoConnectionId ? (
         <div
           role="status"

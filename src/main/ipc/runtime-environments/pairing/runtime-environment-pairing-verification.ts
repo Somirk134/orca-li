@@ -20,7 +20,6 @@ import { sendRemoteRuntimeRequestOnSocket } from '../../../../shared/remote-runt
 import { ELECTRON_REMOTE_RUNTIME_CLIENT_CAPABILITIES } from '../../../../shared/remote-runtime/protocol/electron-remote-runtime-client-capabilities'
 import {
   getPreferredPairingOffer,
-  isEphemeralVmRuntimeEnvironment,
   redactRuntimeEnvironment
 } from '../../../../shared/remote-runtime/host-catalog/runtime-environments'
 import type { RuntimeStatus } from '../../../../shared/remote-runtime/session-graph/runtime-session-contracts'
@@ -133,9 +132,7 @@ export async function verifyAndRepairRuntimeEnvironmentFromPairingCode(
   args: { selector: string; pairingCode: string }
 ): Promise<VerifyAndAddRuntimeEnvironmentResult> {
   const existing = await resolveEnvironment(userDataPath, args.selector)
-  if (isEphemeralVmRuntimeEnvironment(existing)) {
-    return pairingSaveFailure(null, 'repairCloudWorkspace')
-  }
+
   // SSH tunnel pairings legitimately use loopback links.
   const verified = await verifyPairingCode(
     args.pairingCode,

@@ -55,9 +55,6 @@ const ART_TYPE_BY_CATEGORY: Readonly<Record<string, PluginCatalogType>> = {
   translations: 'interface-language',
   keybindings: 'instructions',
   commands: 'instructions',
-  'vm-recipes': 'instructions',
-  recipes: 'instructions',
-  machines: 'instructions',
   panels: 'panel',
   editors: 'editor'
 }

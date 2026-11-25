@@ -124,8 +124,6 @@ export type RemoteRuntimeSharedControlConnectionOptions = {
   isIdleStopped?: () => boolean
   /** The server closed this socket saying it stopped idle, before the close is handled. */
   onIdleStop?: () => void
-  /** The server's VM is asleep: no socket is opened or retried until its workspace wakes it. */
-  prepareSleepCheck?: () => (() => boolean) | Promise<() => boolean>
   /** Publishes local transport diagnostics after a meaningful state transition. */
   onDiagnosticsChanged?: (diagnostics: RemoteRuntimeSharedConnectionDiagnostics) => void
   /** Any inbound frame, ping or pong on the current socket. */

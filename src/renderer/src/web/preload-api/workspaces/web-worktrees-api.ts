@@ -116,11 +116,6 @@ export function createWorktreesApi(): NonNullable<Partial<PreloadApi>['worktrees
       }
     },
     runApprovedSetup: runApprovedSetupOnWebHost,
-    // Why: adoption verifies a desktop-owned hidden SSH target and is intentionally not a remote-server operation.
-    adoptProvisionedRoot: () =>
-      Promise.reject(
-        new Error('Provisioned-root recipes require a direct SSH connection from the desktop app.')
-      ),
     // Why: the runtime create path emits no two-phase progress, so the panel falls back to an indeterminate spinner.
     onCreateProgress: () => noopUnsubscribe,
     prefetchCreateBase: async ({ repoId, baseBranch }) => {
@@ -161,7 +156,7 @@ export function createWorktreesApi(): NonNullable<Partial<PreloadApi>['worktrees
         isCrossRepository,
         ...(wakeWslDistro ? { wakeWslDistro } : {})
       }),
-    // Each workspace sleeps on the paired host, which runs its terminals, chats and VM.
+    // Each workspace sleeps on the paired host that runs its terminals and chats.
     sleep: async ({ targets, markChatsAsleep }) =>
       Promise.all(
         targets.map(async ({ worktreeId }) => {
@@ -197,8 +192,6 @@ export function createWorktreesApi(): NonNullable<Partial<PreloadApi>['worktrees
           }
         })
       ),
-    // A web client runs no VM, so a reopen during a sleep changes nothing.
-    sleepReopened: async () => {},
     resumeSleptPane: async () => false,
     retireStrandedSleepRecord: async () => {},
     ...createWebWorktreeRemovalCalls(),

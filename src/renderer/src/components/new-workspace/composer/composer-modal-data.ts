@@ -24,7 +24,6 @@ export type ComposerModalData = {
   directSetup?: DirectWorkItemSetupRequest
   prefilledName?: string
   initialRepoId?: string
-  initialEphemeralVmRecipeId?: string
   initialProjectGroupId?: string
   linkedWorkItem?: LinkedWorkItemSummary | null
   initialGitHubWorkItem?: GitHubWorkItem | null

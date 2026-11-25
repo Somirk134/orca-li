@@ -1,6 +1,4 @@
 /** Keep host-key policy independent of handshake wiring and inject trust evidence for deterministic decisions. */
-import { isEphemeralRuntimeSshOwner } from '../../../shared/remote-runtime/ssh/managed-orcad-ssh-owner'
-import type { SshTargetOwner } from '../../../shared/remote-runtime/ssh/ssh-types'
 import type { KnownHostsOutcome } from './ssh-known-hosts'
 
 /** Prompt is reserved for future UI; current decisions never produce it. */
@@ -14,21 +12,11 @@ export type HostKeyDecision = {
   reason?: string
 }
 
-export type HostKeyPolicy =
-  | { kind: 'standard' }
-  /** Ephemeral VMs rotate keys each launch; accept first contact without accumulating stale trust. */
-  | { kind: 'ephemeral' }
-
-export function hostKeyPolicyForOwner(owner: SshTargetOwner | undefined): HostKeyPolicy {
-  return isEphemeralRuntimeSshOwner(owner) ? { kind: 'ephemeral' } : { kind: 'standard' }
-}
-
 export type HostKeyDecisionInput = {
   knownHostsOutcome: KnownHostsOutcome
   storeOutcome: 'match' | 'mismatch' | 'unknown-type-known-host' | 'unknown'
   /** Effective `StrictHostKeyChecking`; anything unrecognised is treated as `ask`. */
   strictHostKeyChecking: string
-  policy: HostKeyPolicy
   /** Suppressed site config may hide strict policy: refuse new durable-host trust while retaining already-known matches. */
   siteConfigSuppressed: boolean
   /** Existing unreadable known_hosts may hide a mismatch. Follow ssh by connecting, but never persist trust from incomplete evidence. */
@@ -82,7 +70,6 @@ export function decideHostKey(input: HostKeyDecisionInput): HostKeyDecision {
   const {
     knownHostsOutcome,
     storeOutcome,
-    policy,
     siteConfigSuppressed,
     knownHostsUnreadable,
     displayHost,
@@ -168,10 +155,6 @@ export function decideHostKey(input: HostKeyDecisionInput): HostKeyDecision {
         'The host is not listed in your known_hosts file and StrictHostKeyChecking is enabled.'
       )
     }
-  }
-  // Ephemeral VMs cannot have prior trust; accept without recording after explicit strict policy but before incomplete site-config evidence.
-  if (policy.kind === 'ephemeral') {
-    return { action: 'accept', outcome: unknownOutcome }
   }
   if (siteConfigSuppressed) {
     // Unreadable site policy cannot authorize extending new durable-host trust.

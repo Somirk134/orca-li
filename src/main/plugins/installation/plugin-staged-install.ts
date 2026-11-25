@@ -2,13 +2,11 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import type { PluginManifestWithPublisher } from '../../../shared/plugins/manifest/plugin-manifest'
-import type { PluginVmRecipeIdentities } from '../../../shared/plugins/approval/plugin-update-access-growth'
 import {
   gitUrlPluginPublisher,
   localPluginPublisher
 } from '../../../shared/plugins/installation/plugin-publisher-derivation'
 import { isSameGitRepository } from '../../../shared/plugins/catalog/plugin-marketplace'
-import { readPluginVmRecipeIdentities } from '../contributions/plugin-vm-recipe-identities'
 import { checkoutPluginGitSource } from './plugin-git-repository'
 import {
   declaredPublisher,
@@ -26,7 +24,6 @@ export type StagedPluginInstall = {
   contentHash: string
   consentFingerprint: string
   resolvedCommit: string | null
-  vmRecipeIdentities: PluginVmRecipeIdentities
   /** Publishes exactly the staged bytes. */
   install: () => Promise<PluginInstallResult>
   dispose: () => Promise<void>
@@ -49,8 +46,7 @@ async function inspectStaged(input: {
     pluginKey: inspection.pluginKey,
     manifest: inspection.manifest,
     contentHash: inspection.contentHash,
-    consentFingerprint: inspection.consentFingerprint,
-    vmRecipeIdentities: await readPluginVmRecipeIdentities(input.rootDir, inspection.manifest)
+    consentFingerprint: inspection.consentFingerprint
   }
 }
 

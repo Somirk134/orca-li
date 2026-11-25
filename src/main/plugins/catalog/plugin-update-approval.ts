@@ -1,10 +1,8 @@
 import {
   pluginUpdateAccessGrowth,
   pluginUpdateGrowsAccess,
-  type PluginUpdateAccessGrowth,
-  type PluginVmRecipeIdentities
+  type PluginUpdateAccessGrowth
 } from '../../../shared/plugins/approval/plugin-update-access-growth'
-import { readPluginVmRecipeIdentities } from '../contributions/plugin-vm-recipe-identities'
 import {
   livePluginActivationState,
   type PluginPolicySource
@@ -31,12 +29,9 @@ export function readApprovedPredecessor(
 /** What a previewed update asks for beyond the installed plugin. */
 export async function readPreviewAccessGrowth(
   installed: ValidDiscoveredPlugin,
-  preview: Pick<PluginMarketplaceInstallPreview, 'manifest' | 'vmRecipeIdentities'>
+  preview: Pick<PluginMarketplaceInstallPreview, 'manifest'>
 ): Promise<PluginUpdateAccessGrowth> {
-  return pluginUpdateAccessGrowth(installed.manifest, preview.manifest, {
-    installed: await readPluginVmRecipeIdentities(installed.rootDir, installed.manifest),
-    next: preview.vmRecipeIdentities ?? null
-  })
+  return pluginUpdateAccessGrowth(installed.manifest, preview.manifest)
 }
 
 /**
@@ -45,8 +40,6 @@ export async function readPreviewAccessGrowth(
  */
 async function carryPluginApprovalAcrossUpdate(input: {
   previous: ValidDiscoveredPlugin | null
-  /** Read before the install, which may replace the previous version's files. */
-  previousVmRecipes: PluginVmRecipeIdentities
   installedFingerprint: string
   findValidPlugin: (pluginKey: string) => ValidDiscoveredPlugin | null
   isDisabled: (pluginKey: string) => boolean
@@ -63,13 +56,7 @@ async function carryPluginApprovalAcrossUpdate(input: {
   if (next.consentFingerprint === previous.consentFingerprint) {
     return true
   }
-  const vmRecipes = {
-    installed: input.previousVmRecipes,
-    next: await readPluginVmRecipeIdentities(next.rootDir, next.manifest)
-  }
-  if (
-    pluginUpdateGrowsAccess(pluginUpdateAccessGrowth(previous.manifest, next.manifest, vmRecipes))
-  ) {
+  if (pluginUpdateGrowsAccess(pluginUpdateAccessGrowth(previous.manifest, next.manifest))) {
     return false
   }
   // Why recheck after the waits: approving re-enables, and the user may have disabled it meanwhile.
@@ -110,9 +97,6 @@ export async function installCatalogReleaseWithApproval(input: {
     pluginService.options,
     pluginService.findValidPlugin(input.pluginKey)
   )
-  const previousVmRecipes = predecessor
-    ? await readPluginVmRecipeIdentities(predecessor.rootDir, predecessor.manifest)
-    : null
   const result = await input.install()
   if (!result.ok) {
     return result
@@ -127,7 +111,6 @@ export async function installCatalogReleaseWithApproval(input: {
   if (
     await carryPluginApprovalAcrossUpdate({
       previous: predecessor,
-      previousVmRecipes,
       installedFingerprint: result.consentFingerprint,
       findValidPlugin,
       isDisabled: (key) => pluginService.options.getDisabledPlugins().includes(key),

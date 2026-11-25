@@ -49,7 +49,7 @@ import {
 // changed field meaning (units/nullability), framing or auth; optional fields, new methods and ignorable events are additive.
 // Raise minimum client/server versions to refuse unsupported peers; never require equal app versions.
 
-export const RUNTIME_PROTOCOL_VERSION = 4
+export const RUNTIME_PROTOCOL_VERSION = 5
 export const MIN_COMPATIBLE_RUNTIME_CLIENT_VERSION = 2
 export const MIN_COMPATIBLE_RUNTIME_SERVER_VERSION = 2
 

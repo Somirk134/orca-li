@@ -16,7 +16,7 @@ type NewWorkspaceDialogRepo = Pick<
 export function getNewWorkspaceDialogEligibleRepos<T extends Pick<Repo, 'path' | 'connectionId'>>(
   repos: readonly T[]
 ): T[] {
-  // Runtime-owned SSH repos are hidden plumbing. Selecting them after VM creation seeds a recipe-less repo and hides Run on in the next create.
+  // Internal SSH transports are selected through their runtime host.
   return repos.filter((repo) => Boolean(repo.path) && !isRuntimeOwnedSshTargetId(repo.connectionId))
 }
 
@@ -33,7 +33,6 @@ export function resolveNewWorkspaceDialogRepoId({
   activeRepoId?: string | null
   focusedHostScope?: ExecutionHostScope | null
 }): string {
-  // Share repo seeding across the desktop dialogs and mobile.
   // Explicit draft/initial targets may name a hidden project; implicit defaults never pick one.
   const listedRepos = eligibleRepos.filter((repo) => !isRepoHidden(repo))
   const focusedHostRepo =

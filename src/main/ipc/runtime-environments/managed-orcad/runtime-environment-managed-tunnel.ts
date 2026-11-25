@@ -46,16 +46,12 @@ import {
 } from '../../../wsl/host-lifecycle/wsl-host-phone-reach'
 import { broadcastSshState } from '../../ssh/ssh-renderer-broadcast'
 import { restoreManagedHostPortForwards } from '../../ssh/ssh-managed-port-forward-restore'
-import { recipeVmWakeIntentFor } from '../../../../shared/remote-runtime/recipe-vm-wake'
-import { prepareRecipeVm } from './runtime-environment-recipe-vm-wake'
 
 /** `wslStart: 'never'` serves a WSL host only while it runs: a paired phone never boots a distro.
- *  `recipeVmHoldMs` bounds how long an open of a sleeping recipe VM workspace is held.
  *  `background`: a poll, no use of an idle host. `wake`: the user's call, which may boot a WSL
  *  host Orca stopped idle (nothing else does). */
 export type ManagedRuntimeCallPreparation = {
   wslStart?: 'never'
-  recipeVmHoldMs?: number
   background?: boolean
   wake?: boolean
 }
@@ -64,7 +60,6 @@ export async function resolveManagedRuntimeEnvironment(
   userDataPath: string,
   selector: string,
   preparation?: ManagedRuntimeCallPreparation,
-  /** The request that needs the server: only one that opens a workspace wakes a sleeping recipe VM. */
   method?: string,
   signal?: AbortSignal
 ): Promise<Awaited<ReturnType<typeof resolveEnvironment>>> {
@@ -72,7 +67,7 @@ export async function resolveManagedRuntimeEnvironment(
     .environment
 }
 
-/** The server prepared for a request, with the record from before preparation. */
+/** The server prepared for a request. */
 export async function prepareManagedRuntimeRequest(
   userDataPath: string,
   selector: string,
@@ -83,13 +78,7 @@ export async function prepareManagedRuntimeRequest(
   const environment = await resolveEnvironment(userDataPath, selector)
   // Enforce the WSL gate for calls, subscriptions and status probes.
   assertWslHostReachable(environment)
-  const vm = await prepareRecipeVm(
-    userDataPath,
-    environment,
-    method ? recipeVmWakeIntentFor(method) : 'none',
-    preparation?.recipeVmHoldMs,
-    signal
-  )
+  signal?.throwIfAborted()
   const host = classifyRuntimeEnvironmentHost(environment)
   switch (host.kind) {
     case 'wsl':
@@ -105,20 +94,15 @@ export async function prepareManagedRuntimeRequest(
       await prepareNetworkServerForCall(userDataPath, environment)
       break
   }
+  signal?.throwIfAborted()
   const prepared = await resolveEnvironment(userDataPath, environment.id)
   return {
-    environment: prepared,
-    before: environment,
-    wokenPairingRevision: vm.wokenPairingRevision
+    environment: prepared
   }
 }
 
 type PreparedManagedRuntimeRequest = {
   environment: KnownRuntimeEnvironment
-  /** The record before preparation, and, when a recipe VM wake this request waited for re-paired
-   *  the server, the pairing revision that wake made. */
-  before: KnownRuntimeEnvironment
-  wokenPairingRevision: number | null
 }
 
 /** Check-only: a WSL host is held to the preparation; every other server is left untouched. */

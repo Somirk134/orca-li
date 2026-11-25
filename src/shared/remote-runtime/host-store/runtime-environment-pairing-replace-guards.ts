@@ -1,8 +1,4 @@
-import {
-  isEphemeralVmRuntimeEnvironment,
-  type KnownRuntimeEnvironment,
-  type RuntimeEnvironmentSource
-} from '../host-catalog/runtime-environments'
+import type { KnownRuntimeEnvironment } from '../host-catalog/runtime-environments'
 import { alreadyPairedGuardCode } from '../pairing/remote-server-pairing-failure-copy'
 import {
   remoteServerPairingStoreError,
@@ -25,17 +21,9 @@ export function assertNoIndependentSshAccess(environment: KnownRuntimeEnvironmen
 /** Refuses folding a new code into a saved server that another flow owns, naming that server. */
 export function assertPairingReplaceableByAdd(
   environment: KnownRuntimeEnvironment,
-  source: RuntimeEnvironmentSource | undefined,
   refreshable: boolean
 ): void {
   const named = { name: environment.name }
-  // Why: a cloud workspace pairs its own server on resume; a hand-made pairing would be swept with it.
-  if (isEphemeralVmRuntimeEnvironment(environment)) {
-    throw remoteServerPairingStoreError('alreadyPairedCloudWorkspace', named)
-  }
-  if (source === 'ephemeral-vm') {
-    throw remoteServerPairingStoreError('alreadyPairedCloudIdentity', named)
-  }
   if (environment.orcadDeployment?.kind === 'wsl') {
     throw remoteServerPairingStoreError('alreadyPairedWslHost', named)
   }

@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Installs a server-only tarball the documented way, starts `orca serve --recipe-json`, then pairs a
+// Installs a server-only tarball the documented way, starts `orca serve --json`, then pairs a
 // second CLI profile with the printed code. Uses only node: builtins so the archive's own Node can run it
 // on an image that has nothing else.
 //   node smoke-orcad-server-artifact.mjs --archive out/orca-server/orca-server-linux-x64.tar.gz
-import { execFileSync, spawnSync } from 'node:child_process'
+import { execFileSync, spawn, spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import {
   closeSync,
@@ -16,6 +16,7 @@ import {
 } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, join, resolve } from 'node:path'
+import { createInterface } from 'node:readline'
 
 const argv = process.argv.slice(2)
 const archiveArg = argv[argv.indexOf('--archive') + 1]
@@ -30,6 +31,7 @@ const serverProfile = join(work, 'server-profile')
 const clientProfile = join(work, 'client-profile')
 // Linux names the CLI orca-ide, like the desktop package.
 const orca = join(install, 'bin', 'orca-ide')
+let server = null
 
 try {
   verifyChecksum()
@@ -44,23 +46,13 @@ try {
   console.log(`installed ${version.stdout.trim()}`)
 
   const started = Date.now()
-  const serve = run(
-    [orca, 'serve', '--recipe-json', '--project-root', projectRoot, '--port', '0'],
-    serverProfile,
-    { timeout: 120_000 }
-  )
-  assert(serve.status === 0, `serve --recipe-json exited ${serve.status}:\n${serve.stderr}`)
-  const recipe = JSON.parse(serve.stdout.trim().split('\n').at(-1))
-  const pairingCode = recipe.pairingCode ?? recipe.connection?.pairingCode
+  const readiness = await startServer()
+  const pairingCode = readiness.pairing?.available ? readiness.pairing.url : null
   assert(
     typeof pairingCode === 'string' && pairingCode.length > 0,
-    `no pairing code: ${serve.stdout}`
+    `no pairing code: ${JSON.stringify(readiness)}`
   )
-  assert(
-    (recipe.projectRoot ?? recipe.connection?.projectRoot) === projectRoot,
-    `recipe JSON names another project root: ${serve.stdout}`
-  )
-  console.log(`PASS serve --recipe-json printed a pairing code in ${Date.now() - started} ms`)
+  console.log(`PASS serve --json printed a pairing code in ${Date.now() - started} ms`)
 
   const status = run([orca, '--pairing-code', pairingCode, 'status', '--json'], clientProfile, {
     timeout: 60_000
@@ -75,7 +67,8 @@ try {
     `PASS a second profile paired and saw runtime ${result.runtime.runtimeId ?? ''} ready`
   )
 } finally {
-  stopServersFrom(install)
+  await stopServer()
+  stopInstalledProcesses()
   rmSync(work, { recursive: true, force: true })
 }
 
@@ -90,7 +83,6 @@ function verifyChecksum() {
   console.log('PASS checksum')
 }
 
-// stderr goes to a file: the detached server keeps it open, and a pipe would hold spawnSync until timeout.
 function run(command, profile, { timeout = 30_000 } = {}) {
   const [program, ...args] = command
   const log = join(work, `${basename(profile)}.stderr.log`)
@@ -109,12 +101,94 @@ function run(command, profile, { timeout = 30_000 } = {}) {
   }
 }
 
-// --recipe-json leaves the server running on purpose; this smoke must not.
-function stopServersFrom(dir) {
+async function startServer() {
+  const log = join(work, `${basename(serverProfile)}.stderr.log`)
+  const fd = openSync(log, 'a')
+  try {
+    server = spawn(orca, ['serve', '--json', '--port', '0'], {
+      cwd: projectRoot,
+      detached: true,
+      stdio: ['ignore', 'pipe', fd],
+      env: { ...process.env, ORCA_USER_DATA_PATH: serverProfile, ORCA_BACKGROUND_LAUNCH: '1' }
+    })
+  } finally {
+    closeSync(fd)
+  }
+  const lines = createInterface({ input: server.stdout })
+  let clearListeners = () => {}
+  try {
+    return await new Promise((resolveReady, reject) => {
+      const timeout = setTimeout(() => {
+        reject(new Error(`serve --json did not become ready:\n${readFileSync(log, 'utf8')}`))
+      }, 120_000)
+      const onError = (error) => {
+        clearTimeout(timeout)
+        reject(error)
+      }
+      const onExit = (code, signal) => {
+        clearTimeout(timeout)
+        reject(
+          new Error(
+            `serve exited ${code ?? signal} before readiness:\n${readFileSync(log, 'utf8')}`
+          )
+        )
+      }
+      server.once('error', onError)
+      server.once('exit', onExit)
+      clearListeners = () => {
+        clearTimeout(timeout)
+        server.off('error', onError)
+        server.off('exit', onExit)
+      }
+      lines.on('line', (line) => {
+        let value
+        try {
+          value = JSON.parse(line)
+        } catch {
+          return
+        }
+        if (value?.type !== 'orca_server_ready') {
+          return
+        }
+        resolveReady(value)
+      })
+    })
+  } finally {
+    clearListeners()
+    lines.close()
+    server.stdout.resume()
+  }
+}
+
+async function stopServer() {
+  if (!server?.pid) {
+    return
+  }
+  const group = -server.pid
+  try {
+    process.kill(group, 'SIGTERM')
+  } catch {
+    return
+  }
+  if (server.exitCode === null && server.signalCode === null) {
+    await new Promise((resolveExit) => {
+      const timeout = setTimeout(resolveExit, 5_000)
+      server.once('exit', () => {
+        clearTimeout(timeout)
+        resolveExit()
+      })
+    })
+  }
+  try {
+    process.kill(group, 'SIGKILL')
+  } catch {}
+}
+
+function stopInstalledProcesses() {
   const listing = spawnSync('ps', ['-eo', 'pid=,args='], { encoding: 'utf8' })
   for (const line of (listing.stdout ?? '').split('\n')) {
     const match = /^\s*(\d+)\s+(.*)$/.exec(line)
-    if (match && match[2].includes(dir) && Number(match[1]) !== process.pid) {
+    if (match && match[2].includes(install) && Number(match[1]) !== process.pid) {
       try {
         process.kill(Number(match[1]), 'SIGKILL')
       } catch {}

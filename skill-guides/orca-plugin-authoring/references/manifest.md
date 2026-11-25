@@ -39,7 +39,6 @@
 - `hooks` (HookContribution[], since 1.4.248): Hooks the worker runs before or after Orca acts; Orca waits only on plugins that list one. At most 8.
 - `languagePacks` (LanguagePackContribution[], since 1.4.160): Interface translations. At most 16.
 - `keybindings` (KeybindingContribution[], since 1.4.160): Keyboard shortcuts for contributed commands. At most 256.
-- `vmRecipes` (VmRecipeContribution[], since 1.4.160): Virtual machine environment recipes. At most 64.
 - `themes` (ThemeContribution[], since 1.4.245): App color themes. At most 64.
 - `terminalThemes` (ThemeContribution[], since 1.4.245): Terminal ANSI palettes. At most 64.
 - `iconThemes` (ThemeContribution[], since 1.4.245): File icon themes. At most 32.
@@ -101,12 +100,6 @@ A keyboard shortcut for a command.
 - `command` (string, required, since 1.4.160): Id of a command this plugin contributes in `contributes.commands`.
 - `key` (string, required, since 1.4.160): Key chord Orca recognizes, such as `Mod+Shift+K`. `Mod` is Cmd on macOS and Ctrl elsewhere. Each chord may be bound once on every platform.
 - `when` ("global" | "workspace", since 1.4.160): Where the shortcut is active; must match its command's `when`.
-
-## VmRecipeContribution
-
-A virtual machine environment recipe.
-
-- `path` (string, required, since 1.4.160): JSON environment recipe file, listed once.
 
 ## ThemeContribution
 

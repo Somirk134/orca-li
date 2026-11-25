@@ -13,7 +13,6 @@ import {
 import { pluginInstalledHostImages } from '../media/plugin-manifest-images'
 import { markCommandReplacementOwners } from '../commands/plugin-command-replacement-owners'
 import type { PluginService } from '../plugin-service'
-import { listPluginVmRecipeCommands } from '../../../shared/plugins/artifacts/plugin-vm-recipe-artifact'
 import { pluginMcpServerListing } from '../../../shared/plugins/contributions/plugin-mcp-server-contribution'
 import {
   isOfficialMarketplaceGitSource,
@@ -138,7 +137,6 @@ export async function buildPluginList(
           newFiles: [],
           commands: [],
           hasWorker: false,
-          vmRecipes: [],
           restarts: 0,
           ...lockEntrySource(lockEntry)
         }
@@ -265,12 +263,6 @@ export async function buildPluginList(
         hooks: plugin.manifest.contributes.hooks.map((hook) => hook.event),
         hasWorker: Boolean(plugin.manifest.main),
         mcpServers: plugin.manifest.contributes.mcpServers.map(pluginMcpServerListing),
-        vmRecipes: service.contentPacks.vmRecipes.preview(plugin.pluginKey).map(({ recipe }) => ({
-          id: recipe.id,
-          name: recipe.name,
-          ...(recipe.description ? { description: recipe.description } : {}),
-          commands: listPluginVmRecipeCommands(recipe)
-        })),
         restarts: worker.restarts,
         ...(killListEntry
           ? {

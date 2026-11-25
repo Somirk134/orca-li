@@ -64,7 +64,6 @@ import { appIconApi } from './api/window-ui/app-icon-bridge'
 import { browserPasswordsApi } from './api/browser/browser-passwords-bridge'
 import { browserApi } from './api/browser/browser-bridge'
 import { hooksApi } from './api/agent-hooks/hooks-bridge'
-import { ephemeralVmApi } from './api/cloud-workspaces/ephemeral-vm-bridge'
 import { cacheApi } from './api/github/cache-bridge'
 import { sessionApi } from './api/workspaces/session-bridge'
 import { updaterApi } from './api/updater/updater-bridge'
@@ -165,7 +164,6 @@ const api = {
   browser: browserApi,
   browserPasswords: browserPasswordsApi,
   hooks: hooksApi,
-  ephemeralVm: ephemeralVmApi,
   cache: cacheApi,
   session: sessionApi,
   updater: updaterApi,

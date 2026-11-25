@@ -1,10 +1,7 @@
 import type { WorktreeSlice } from '../worktree-slice-contract'
 import type { WorktreeSliceGet, WorktreeSliceSet } from '../listing/worktree-slice-types'
 import type { AppState } from '../../../types'
-import { cleanupFailedEphemeralVmWorkspace } from '@/runtime/ephemeral-vm/ephemeral-vm-failed-create-cleanup'
 import { endWindowCreation } from '@/components/sidebar/sidebar-feed/sidebar-ended-creations'
-import { settleVmCreateCheckoutAfterCleanup } from '@/runtime/ephemeral-vm/vm-create-hidden-checkouts'
-import { cancelVmEnvironmentCheck } from '@/runtime/ephemeral-vm/ephemeral-vm-environment-check-decision'
 import {
   pendingCreationChatDraftScopeKey,
   type PendingWorktreeCreation
@@ -93,9 +90,9 @@ export function createUpdatePendingWorktreeCreation(
 
 export function createRemovePendingWorktreeCreation(
   set: WorktreeSliceSet,
-  get: WorktreeSliceGet
+  _get: WorktreeSliceGet
 ): WorktreeSlice['removePendingWorktreeCreation'] {
-  return (creationId, options) => {
+  return (creationId) => {
     let removedEntry: AppState['pendingWorktreeCreations'][string] | undefined
     set((s) => {
       const entry = s.pendingWorktreeCreations[creationId]
@@ -111,34 +108,12 @@ export function createRemovePendingWorktreeCreation(
       }
     })
     if (removedEntry) {
-      // A VM build checking or paused on failed checks stops at once; its create then cleans up the VM.
-      cancelVmEnvironmentCheck(creationId)
       endWindowCreation(creationId)
       const scope = pendingCreationChatDraftScopeKey(creationId)
       releaseNativeChatStagedFiles(scope)
       deleteNativeChatComposerDraft(scope)
       clearNativeChatPendingAttachments(scope)
     }
-    if (!removedEntry || options?.cleanupVm === false || typeof window === 'undefined') {
-      return
-    }
-    if (removedEntry.phase === 'provisioning-vm' && window.api?.ephemeralVm?.cancelProvision) {
-      void window.api.ephemeralVm
-        .cancelProvision({ provisionId: creationId })
-        .catch(() => undefined)
-    }
-    if (!removedEntry.request.ephemeralVmRuntimeId || !window.api?.ephemeralVm?.cleanup) {
-      return
-    }
-    void cleanupFailedEphemeralVmWorkspace(removedEntry.request, {
-      deleteProjectHostSetup: (setupId, hostId) =>
-        get().deleteProjectHostSetup({ setupId, hostId }),
-      cleanupRuntime: (runtimeId) => window.api.ephemeralVm.cleanup({ runtimeId }),
-      reportSetupError: (error) =>
-        console.error('Failed to remove cancelled provisioned-root project setup:', error),
-      reportRuntimeError: (error) =>
-        console.error('Failed to clean up cancelled ephemeral VM runtime:', error)
-    }).then((cleanedUp) => settleVmCreateCheckoutAfterCleanup(creationId, cleanedUp))
   }
 }
 

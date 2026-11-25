@@ -32,7 +32,6 @@ type QuickSubmitActionInput = Pick<
   | 'resolvePendingSmartGitHubSubmit'
   | 'selectedRepo'
   | 'selectedRepoRequiresConnection'
-  | 'selectedTargetNeedsVisibleHost'
   | 'selectedWorkspaceTarget'
   | 'revealSetupChoice'
   | 'setCreateError'
@@ -63,7 +62,6 @@ export function useQuickSubmitAction(input: QuickSubmitActionInput) {
     resolvePendingSmartGitHubSubmit,
     selectedRepo,
     selectedRepoRequiresConnection,
-    selectedTargetNeedsVisibleHost,
     selectedWorkspaceTarget,
     revealSetupChoice,
     setCreateError,
@@ -101,7 +99,6 @@ export function useQuickSubmitAction(input: QuickSubmitActionInput) {
         !workspaceNameSeed ||
         sourceIntentBlocksCreate ||
         selectedRepoRequiresConnection ||
-        selectedTargetNeedsVisibleHost ||
         sparseError !== null
       ) {
         return
@@ -224,7 +221,6 @@ export function useQuickSubmitAction(input: QuickSubmitActionInput) {
       resolvePendingSmartGitHubSubmit,
       selectedRepo,
       selectedRepoRequiresConnection,
-      selectedTargetNeedsVisibleHost,
       selectedWorkspaceTarget,
       revealSetupChoice,
       setCreateError,

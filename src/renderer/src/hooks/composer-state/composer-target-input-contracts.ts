@@ -6,7 +6,6 @@ export type ComposerRuntimeTargetSelectionInput = Pick<
   | 'activeRepoId'
   | 'eligibleRepos'
   | 'hostOptions'
-  | 'initialEphemeralVmRecipeId'
   | 'pendingInitialWorkspaceTarget'
   | 'projectGroups'
   | 'projectHostSetups'

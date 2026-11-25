@@ -28,7 +28,7 @@ export function reviewSetupTrustMismatch(
   hostId: ExecutionHostId | undefined,
   result: Pick<CreateWorktreeResult, 'setupTrustMismatch' | 'worktree'>,
   target: RuntimeClientTarget,
-  context: 'workspace' | 'vm' = 'workspace'
+  context: 'workspace' = 'workspace'
 ): void {
   const mismatch = result.setupTrustMismatch
   if (!mismatch) {
@@ -46,7 +46,7 @@ type CreatedWorktreeSetupReview = {
   hostId: ExecutionHostId | undefined
   worktreeId: string
   target: RuntimeClientTarget
-  context: 'workspace' | 'vm'
+  context: 'workspace'
 }
 
 function reviewCreatedWorktreeSetup(

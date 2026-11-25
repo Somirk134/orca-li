@@ -25,8 +25,6 @@ import { useAppStore } from '@/store'
 import type { AppState } from '@/store/types'
 import { selectExecutionHostDisplayLabel } from '@/runtime/hosts/display/execution-host-display-label'
 import { countOpenRepoTerminalTabs } from '@/store/repos/repo-removal'
-import { getRecipeVmRemovalTargets } from '@/store/repos/recipe-vm-project-removal'
-import { selectWorktreesByRepo } from '@/store/workspaces/catalog/workspace-record-fields'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 
@@ -139,40 +137,14 @@ export function RepositoryRemoveProjectSection({
   const hostLabels = useAppStore(
     useShallow((state) => setups.map((setup) => selectSetupHostLabel(state, setup, t)))
   )
-  // Select only these repos' lists so writes to other repos don't re-render this pane.
-  const setupWorktrees = useAppStore(
-    useShallow((state) => setups.map((setup) => selectWorktreesByRepo(state)[setup.repoId]))
-  )
-  const runtimeEnvironments = useAppStore((state) => state.runtimeEnvironments)
-  // Removal can destroy a recipe VM, where "files stay on disk" would be false.
-  const removesRecipeVm = useMemo(
-    () =>
-      setups.some(
-        (setup, index) =>
-          getRecipeVmRemovalTargets(
-            {
-              worktreesByRepo: { [setup.repoId]: setupWorktrees[index] ?? [] },
-              runtimeEnvironments
-            },
-            { id: setup.repoId, connectionId: setup.connectionId },
-            setup.hostId
-          ) !== null
-      ),
-    [setups, setupWorktrees, runtimeEnvironments]
-  )
   const groups = useMemo(() => groupSetupsByHost(setups, hostLabels), [setups, hostLabels])
   const hostCount = new Set(setups.map((setup) => setup.hostId)).size
   const description = getRemoveProjectDescription(removalScope, t)
 
-  const filesNote = removesRecipeVm
-    ? t(
-        'auto.components.settings.RepositoryRemoveProjectSection.filesNoteVmRecipe',
-        'VM recipes decide whether their environments and files are deleted.'
-      )
-    : t(
-        'auto.components.settings.RepositoryRemoveProjectSection.filesNote',
-        'Files stay on disk, so you can add it again later.'
-      )
+  const filesNote = t(
+    'auto.components.settings.RepositoryRemoveProjectSection.filesNote',
+    'Files stay on disk, so you can add it again later.'
+  )
   const summary = [
     t('auto.components.settings.RepositoryRemoveProjectSection.hostCount', '{{count}} hosts', {
       count: hostCount,

@@ -10,8 +10,6 @@ export type OrcaHooks = {
   setupAgentStartupPolicy?: SetupAgentStartupPolicy
   issueCommand?: string // Shared default command for linked GitHub issues
   defaultTabs?: OrcaDefaultTabTemplate[] // Terminal tabs to create once for a new worktree
-  environmentRecipes?: OrcaVmRecipe[] // Project-scoped per-workspace environment recipes
-  environmentRecipeDiagnostics?: OrcaVmRecipeDiagnostic[] // Non-fatal validation issues from environmentRecipes
   worktree?: OrcaWorktreeDefaults // Project-scoped defaults applied when a worktree is created
 }
 
@@ -27,33 +25,6 @@ export type OrcaDefaultTabTemplate = {
 }
 
 export type EphemeralVmCheckoutMode = 'orca-worktree' | 'provisioned-root'
-
-export type OrcaVmRecipe = {
-  id: string
-  name: string
-  create: string
-  checkoutMode?: EphemeralVmCheckoutMode
-  description?: string
-  suspend?: string
-  resume?: string
-  destroy?: string
-  destroyDisabled?: boolean
-  // Per-mode wall-clock limits; orca.yaml accepts one number for every mode or a per-mode map.
-  timeoutSeconds?: OrcaVmRecipeTimeoutSeconds
-  // Opt-in allowlist of Orca's environment variables the scripts receive (plus a safe base set).
-  // Omitted means scripts inherit the full environment.
-  passEnv?: string[]
-}
-
-export type OrcaVmRecipeLifecycleMode = 'create' | 'suspend' | 'resume' | 'destroy'
-
-export type OrcaVmRecipeTimeoutSeconds = Partial<Record<OrcaVmRecipeLifecycleMode, number>>
-
-export type OrcaVmRecipeDiagnostic = {
-  index: number
-  field?: string
-  message: string
-}
 
 export type RepoHookSettings = {
   // Retain the old hook-UI mode so persisted state reads without migration.
@@ -81,7 +52,6 @@ export type PersistedTrustedOrcaHookRepo = {
   setup?: PersistedTrustedOrcaHookEntry
   archive?: PersistedTrustedOrcaHookEntry
   issueCommand?: PersistedTrustedOrcaHookEntry
-  vmRecipe?: PersistedTrustedOrcaHookEntry
 }
 
 export type PersistedTrustedOrcaHooks = Record<string, PersistedTrustedOrcaHookRepo>

@@ -5,7 +5,6 @@ import { folderIdOfSelector } from '../../shared/workspace/identity/workspace-sc
 import { refuseFolderWorkspaceActivation } from './folder-workspace-mutations'
 
 export const WORKTREE_ACTIVATE_HANDLERS: Record<string, CommandHandler> = {
-  // Opening a workspace is the request that wakes a sleeping recipe VM behind it (#36923).
   'worktree activate': async ({ flags, client, cwd, json }) => {
     const worktree = await getRequiredWorktreeSelector(flags, 'worktree', cwd, client)
     const folderId = folderIdOfSelector(worktree)

@@ -18,20 +18,18 @@ export function buildWorktreeCreationStartupOpt(
     return undefined
   }
   const intent = request.creationStartup
-  const freshAgentLaunch = !request.ephemeralVmRecipe
-    ? {
-        ...request.launchInputs,
-        prompt: request.launchDraftPrompt ?? request.quickPrompt,
-        promptDelivery: request.launchDraftPrompt ? ('draft' as const) : ('auto-submit' as const),
-        recovery: true as const,
-        legacy: () =>
-          intent?.legacy().promptPlan ?? {
-            startupPlan: plan ?? null,
-            pasteDraftAfterLaunch: plan?.draftPrompt ?? plan?.followupPrompt ?? null,
-            submitPastedPrompt: Boolean(plan?.followupPrompt)
-          }
+  const freshAgentLaunch = {
+    ...request.launchInputs,
+    prompt: request.launchDraftPrompt ?? request.quickPrompt,
+    promptDelivery: request.launchDraftPrompt ? ('draft' as const) : ('auto-submit' as const),
+    recovery: true as const,
+    legacy: () =>
+      intent?.legacy().promptPlan ?? {
+        startupPlan: plan ?? null,
+        pasteDraftAfterLaunch: plan?.draftPrompt ?? plan?.followupPrompt ?? null,
+        submitPastedPrompt: Boolean(plan?.followupPrompt)
       }
-    : undefined
+  }
   const launchToken = intent ? (intent.launchToken ??= createBrowserUuid()) : plan?.launchToken
   return {
     command: plan?.launchCommand ?? '',
@@ -69,5 +67,5 @@ export function getInitialWorktreeCreationPhase(
   if (request.hookPreparation) {
     return 'preparing'
   }
-  return request.ephemeralVmRecipe && !request.ephemeralVmRuntimeId ? 'provisioning-vm' : 'fetching'
+  return 'fetching'
 }

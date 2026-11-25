@@ -15,7 +15,7 @@ export const LINEAR_COMMAND_SPECS: CommandSpec[] = [
     ],
     examples: [
       'printf %s "$LINEAR_API_KEY" | orca linear connect',
-      'printf %s "$LINEAR_API_KEY" | orca linear connect --environment build-vm --json',
+      'printf %s "$LINEAR_API_KEY" | orca linear connect --environment build-server --json',
       '$env:LINEAR_API_KEY | orca linear connect'
     ]
   },

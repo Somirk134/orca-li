@@ -7,7 +7,7 @@ import {
 import type { ExecutionHostId } from '../../../../../shared/execution-host/execution-host'
 import RunTargetCombobox from './RunTargetCombobox'
 import { ConnectHostButton, NeedsSetupHostIcon, SetLocationButton } from './RunTargetRowActions'
-import type { EphemeralVmRecipeOption, RunTargetHostOption } from './run-target-options'
+import type { RunTargetHostOption } from './run-target-options'
 
 export default function WorkspaceRunTargetCombobox({
   hostOptions,
@@ -24,9 +24,6 @@ export default function WorkspaceRunTargetCombobox({
   onHostChange?: (setupId: string) => void
   onConnectHost?: (option: NeedsSetupProjectHostOption) => Promise<void> | void
   onSetLocation?: (option: NeedsSetupProjectHostOption) => void
-  recipes: readonly EphemeralVmRecipeOption[]
-  recipeValue: string | null
-  onRecipeChange?: (recipeId: string | null) => void
   onAddRemoteServer?: () => void
   onAddSshHost?: () => void
 }): React.JSX.Element {

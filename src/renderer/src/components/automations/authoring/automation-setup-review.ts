@@ -140,9 +140,7 @@ export async function confirmAutomationSaveSetup(
 
 /** Only a repo trusted for automations runs later setup unpinned; any other approval keeps its content pin. */
 function automationSetupPin(repoId: string, approvedContentHash: string | undefined) {
-  return isDesktopHookRepoTrusted(useAppStore.getState(), repoId, 'automation')
-    ? undefined
-    : approvedContentHash
+  return isDesktopHookRepoTrusted(useAppStore.getState(), repoId) ? undefined : approvedContentHash
 }
 
 /**

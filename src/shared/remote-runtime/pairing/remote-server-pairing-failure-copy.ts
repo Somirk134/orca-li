@@ -10,10 +10,6 @@ export const REMOTE_SERVER_PAIRING_FAILURE_COPY = {
     "This server's SSH access change didn't finish. Retry or cancel it under Settings > Remote Orca Servers > SSH access for paired servers before replacing its pairing or removing it.",
   sshAccessLinked:
     "Unlink this server's SSH access under Settings > Remote Orca Servers > SSH access for paired servers before replacing its pairing or removing it.",
-  alreadyPairedCloudWorkspace:
-    'This server is already paired as "{{name}}". It belongs to a cloud workspace, which pairs it again when it resumes.',
-  alreadyPairedCloudIdentity:
-    'This server is already paired as "{{name}}". The cloud workspace\'s server reuses that server\'s identity, so it was not saved.',
   alreadyPairedWslHost:
     'This server is already paired as "{{name}}". Orca manages it as a WSL host, so its pairing cannot be replaced here.',
   alreadyPairedManagedDeployment:
@@ -32,9 +28,7 @@ export const REMOTE_SERVER_PAIRING_FAILURE_COPY = {
   hostSaveFailed:
     'Orca verified the host but could not save it. Check local settings storage and try again.',
   repairSaveFailed:
-    'Orca verified the server but could not save the new pairing. Check local settings storage and try again.',
-  repairCloudWorkspace:
-    'This server belongs to a cloud workspace, which pairs it again when it resumes.'
+    'Orca verified the server but could not save the new pairing. Check local settings storage and try again.'
 } as const
 
 export type RemoteServerPairingFailureCode = keyof typeof REMOTE_SERVER_PAIRING_FAILURE_COPY

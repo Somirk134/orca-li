@@ -7,7 +7,7 @@ import {
   type KnownHostsEntry,
   type KnownHostsOutcome
 } from './ssh-known-hosts'
-import { decideHostKey, type HostKeyDecision, type HostKeyPolicy } from './ssh-host-key-decision'
+import { decideHostKey, type HostKeyDecision } from './ssh-host-key-decision'
 
 type TrustedHostKeyLookup = (query: {
   host: string
@@ -23,7 +23,6 @@ export type HostKeyVerifierDeps = {
   /** True when `host` came from HostKeyAlias; ssh looks those up without the port. */
   isHostKeyAlias?: boolean
   strictHostKeyChecking: string
-  policy: HostKeyPolicy
   siteConfigSuppressed: boolean
   knownHostsUnreadable: boolean
   entries: readonly KnownHostsEntry[]
@@ -170,7 +169,6 @@ export function createHostKeyVerifier(
         }),
         storeOutcome: deps.isTrusted({ host: deps.host, port: deps.port, keyType, key }),
         strictHostKeyChecking: deps.strictHostKeyChecking,
-        policy: deps.policy,
         siteConfigSuppressed: deps.siteConfigSuppressed,
         knownHostsUnreadable: deps.knownHostsUnreadable,
         displayHost: deps.displayHost,

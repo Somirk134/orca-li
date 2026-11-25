@@ -4,13 +4,6 @@ import { activateAndRevealWorktree } from '@/lib/workspace/activation/worktree-a
 import type { ActivateAndRevealResult } from '@/lib/workspace/activation/worktree-activation-outcome'
 import { ensureWorktreeHasInitialTerminal } from '@/lib/workspace/activation/initial-surface/worktree-initial-terminal-seeding'
 import {
-  attachEphemeralVmRuntimeToWorkspace,
-  cleanupEphemeralVmRuntimeForFailedCreate,
-  prepareRequestForCreate
-} from '@/lib/workspace/creation/ephemeral-vm-worktree-creation'
-import { getProvisionedRootCreateOptions } from '@/lib/workspace/creation/provisioned-root-create-options'
-import { releaseVmCreateCheckout } from '@/runtime/ephemeral-vm/vm-create-hidden-checkouts'
-import {
   formatWorkspaceCreateError,
   getWorkspaceCreateErrorToastMessage
 } from '@/lib/workspace/creation/workspace-create-error-format'
@@ -43,11 +36,9 @@ export async function executeWorktreeCreation(
   request: WorktreeCreationRequest,
   originView: UISlice['activeView'] = 'terminal'
 ): Promise<void> {
-  const trustedRequest = request.hookPreparation
+  const preparedRequest = request.hookPreparation
     ? await prepareWorktreeCreationHooks(creationId, request)
     : request
-  const preparedRequest =
-    trustedRequest && (await prepareRequestForCreate(creationId, trustedRequest))
   if (!preparedRequest) {
     return
   }
@@ -59,9 +50,9 @@ export async function executeWorktreeCreation(
   const hostAgentLaunch = hostPlannableAgentLaunch(preparedRequest)
   let result: CreatedWorktreeResult
   try {
-    const provisionedRoot = getProvisionedRootCreateOptions(preparedRequest)
-    const backendStartup =
-      provisionedRoot || structuredLaunch ? undefined : resolveBackendDraftStartup(preparedRequest)
+    const backendStartup = structuredLaunch
+      ? undefined
+      : resolveBackendDraftStartup(preparedRequest)
     result = await useAppStore
       .getState()
       .createWorktree(
@@ -113,7 +104,6 @@ export async function executeWorktreeCreation(
           preparedRequest.launchDraftPrompt
             ? { startupDraft: preparedRequest.launchDraftPrompt }
             : {}),
-          ...(provisionedRoot ? { provisionedRoot } : {}),
           ...(preparedRequest.parentWorktreeId
             ? { parentWorktreeId: preparedRequest.parentWorktreeId }
             : {}),
@@ -125,34 +115,18 @@ export async function executeWorktreeCreation(
     if (!useAppStore.getState().pendingWorktreeCreations[creationId]) {
       return
     }
-    if (preparedRequest.ephemeralVmRuntimeId) {
-      await cleanupEphemeralVmRuntimeForFailedCreate(preparedRequest, creationId)
-    }
     if (recoverWorktreeLegacyPreparation(creationId, preparedRequest, error)) {
       return
     }
     const message = getWorkspaceCreateErrorToastMessage(formatWorkspaceCreateError(error))
-    showWorktreeCreationError(
-      useAppStore.getState(),
-      creationId,
-      originView,
-      message,
-      preparedRequest.ephemeralVmRecipe ? request : undefined
-    )
+    showWorktreeCreationError(useAppStore.getState(), creationId, originView, message)
     return
   }
 
   const worktree = result.worktree
-  // Why: cancellation can race a successful backend adoption; clean up again after it settles so an adopted workspace cannot outlive its destroyed VM.
   if (!useAppStore.getState().pendingWorktreeCreations[creationId]) {
-    if (preparedRequest.ephemeralVmRuntimeId) {
-      await cleanupEphemeralVmRuntimeForFailedCreate(preparedRequest, creationId)
-    }
     return
   }
-  // The VM's checkout is now this workspace (or its project), so the sidebar may list it.
-  releaseVmCreateCheckout(creationId)
-  await attachEphemeralVmRuntimeToWorkspace(preparedRequest, worktree.id)
 
   const backendSpawned = result.startupTerminal?.spawned === true
   const windowStartup = windowStartupAfterCreate(creationId, preparedRequest, result)

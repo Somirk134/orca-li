@@ -195,8 +195,6 @@ export type WorktreeSlice = {
       loaderVisible?: boolean
       request?: PendingWorktreeCreation['request']
       chatSessionOptions?: Readonly<Record<string, string>>
-      provisioningLog?: string
-      environmentCheck?: PendingWorktreeCreation['environmentCheck']
       checkoutProgress?: PendingWorktreeCreation['checkoutProgress']
       worktreeId?: string
       heldChatMessage?: string
@@ -206,8 +204,8 @@ export type WorktreeSlice = {
       chatHandedOffAt?: number
     }
   ) => void
-  /** Drop pending/active creation; VM cleanup applies to cancellation/dismissal, never successful handoff. */
-  removePendingWorktreeCreation: (creationId: string, options?: { cleanupVm?: boolean }) => void
+  /** Drop pending creation and its owned draft input. */
+  removePendingWorktreeCreation: (creationId: string) => void
   /** Point the content panel at a pending creation (or clear it with null). */
   setActivePendingWorktreeCreation: (creationId: string | null) => void
   prefetchWorktreeCreateBase: (repoId: string, baseBranch?: string) => Promise<void>

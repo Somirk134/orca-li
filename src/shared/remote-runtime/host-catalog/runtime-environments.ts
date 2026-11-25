@@ -224,23 +224,11 @@ export function createEnvironmentFromPairingOffer(args: {
   })
 }
 
-export function isEphemeralVmRuntimeEnvironment(
-  environment: Pick<PublicKnownRuntimeEnvironment, 'source'>
-): boolean {
-  return environment.source === 'ephemeral-vm'
-}
-
-export function isUserManagedRuntimeEnvironment(
-  environment: Pick<PublicKnownRuntimeEnvironment, 'source'>
-): boolean {
-  return !isEphemeralVmRuntimeEnvironment(environment)
-}
-
-/** Only the user re-pairs these, with an access link; Orca pairs managed and cloud servers itself. */
+/** Managed deployments pair through their owning transport. */
 export function isRepairableWithAccessLink(
   environment: Pick<PublicKnownRuntimeEnvironment, 'source' | 'orcadDeployment'>
 ): boolean {
-  return !environment.orcadDeployment && isUserManagedRuntimeEnvironment(environment)
+  return !environment.orcadDeployment
 }
 
 /** Who pairs a server that refused this desktop: the user with a link, Orca over SSH, or Orca on Connect. */
@@ -262,14 +250,11 @@ export function isWslHostRuntimeEnvironment<
   return environment.orcadDeployment?.kind === 'wsl'
 }
 
-/**
- * A server the generic remote-server surfaces list (Settings, status bar, server updates):
- * neither a recipe VM nor a WSL host, which each have their own place.
- */
+/** WSL hosts have their own settings and status surface. */
 export function isListedRemoteServer(
   environment: Pick<PublicKnownRuntimeEnvironment, 'source' | 'orcadDeployment'>
 ): boolean {
-  return isUserManagedRuntimeEnvironment(environment) && !isWslHostRuntimeEnvironment(environment)
+  return !isWslHostRuntimeEnvironment(environment)
 }
 
 type PreferredEndpointSource = Pick<

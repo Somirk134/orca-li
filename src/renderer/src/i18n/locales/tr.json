@@ -2754,13 +2754,6 @@
         "distroMissing": "Seçilen WSL dağıtımı kullanılamıyor. Kullanılabilir bir dağıtım seçin veya bu projeyi Windows'a geçirin.",
         "wslDefault": "WSL varsayılanı"
       },
-      "sidebarWorktreeActivation": {
-        "wakeEphemeralVmFailed": "Geçici VM çalışma alanı uyandırılamadı"
-      },
-      "ephemeralVmWorkspaceTarget": {
-        "projectRootRegistrationFailed": "Tarif ile oluşturulan proje kökü çalışma zamanına kaydedilemedi.",
-        "provisionedRootRequiresSsh": "Sağlanmış kök tarifleri şu anda doğrudan bir SSH bağlantısı gerektirir."
-      },
       "blocked": {
         "notification": {
           "fallback": {
@@ -2864,9 +2857,6 @@
         "chatOpenShowDetails": "Ayrıntıları göster",
         "chatOpenHideDetails": "Ayrıntıları gizle"
       },
-      "ephemeralVmWorktreeCreation": {
-        "sparseCheckoutUnsupported": "Sağlanmış kök tarifleri sparse checkout'u desteklemez."
-      },
       "worktreeJumpNavigation": {
         "filteredNotice": "Bu worktree, kenar çubuğu filtreleri tarafından gizleniyor. Çalışma alanı açıldı, ancak Alanlar'da gösterilmiyor."
       },
@@ -2926,13 +2916,10 @@
       },
       "pendingWorktreeCreation": {
         "checkingOutFiles": "Dosyalar çalışma dizinine alınıyor… {{percent}}%",
-        "provisioningVm": "Sanal makine hazırlanıyor…",
         "settingUpWorkspace": "Çalışma alanınız kuruluyor…",
         "preparingWorkspace": "Çalışma alanı hazırlanıyor…",
         "creatingWorktree": "Worktree oluşturuluyor…",
-        "fetchingBaseBranch": "Temel branch getiriliyor…",
-        "checkingVmEnvironment": "Sanal makine ortamı denetleniyor…",
-        "vmChecksFailed": "Ortam denetimleri başarısız oldu"
+        "fetchingBaseBranch": "Temel branch getiriliyor…"
       },
       "duplicatePairedServers": {
         "ambiguousSameServer": "{{value0}} ve {{value1}}, iki kez eşleştirilmiş aynı sunucudur. Ayarlar > Uzak Orca Sunucuları bölümünden birini kaldırın."
@@ -3020,18 +3007,6 @@
       "updateCheckClickOptions": {
         "releaseHint": "{{rcKey}}+tıklama en son sürüm adayını (RC), {{perfKey}}+tıklama ise en son performans testi derlemesini denetler.",
         "localMacBuildHint": "⌥+tıklama yerel bir macOS derlemesi seçmenizi sağlar."
-      },
-      "environmentSetupAgentLaunch": {
-        "noAgent": "Bu çalışma alanında etkin bir yapay zekâ ajanı bulunamadı.",
-        "noWorkspace": "Önce bu proje için bir çalışma alanı açın, ardından yeniden deneyin."
-      },
-      "ephemeralVmEnvironmentCheck": {
-        "backgroundFailed": "Yeni sanal makine çalışma alanının ortam denetimleri başarısız oldu. Devam etmek için çalışma alanını kenar çubuğundan açın.",
-        "openedDegraded": "Çalışma alanı, ortam denetimleri başarısız olan bir sanal makinede oluşturuluyor.",
-        "unreachable": "Ortam denetimleri tamamlanamadı: {{error}}"
-      },
-      "ephemeralVm": {
-        "provisionedRootNeedsUpdate": "Bu sanal makinedeki Orca sunucusu, önceden hazırlanmış kök dizini kullanamıyor. Sanal makinedeki Orca’yı güncelleyin."
       },
       "executionHostFacts": {
         "sshPlatformWithheld": "SSH cihazı işletim sistemini henüz bildirmedi. Cihaza bağlanıp yeniden deneyin.",
@@ -3765,13 +3740,8 @@
         "notConnected": "Bağlı değil",
         "notePasteTooLarge": "Yapıştırılan içerik not alanı için çok büyük.",
         "waitForSetupBeforeAgent": "Ajanı başlatmadan önce kurulumun tamamlanmasını bekle",
-        "destroyDisabled": "yok etme devre dışı",
-        "destroyConfigured": "yok etme yapılandırıldı",
-        "noDestroyConfigured": "yok etme yok",
-        "ephemeralVm": "Çalışma Alanı Başına Ortam",
         "chooseRunTarget": "Hedef seçin",
         "noRunTargets": "Bu proje için hazır çalıştırma hedefi yok.",
-        "perWorkspaceEnvHint": "Bir tarifle isteğe bağlı bir ortam sağlayın",
         "branchName": "Branch adı",
         "branchNamePlaceholder": "feature/my-branch",
         "connectTimedOut": "Bağlantı zaman aşımına uğradı. Arka planda hâlâ bağlanıyor olabilir.",
@@ -4905,9 +4875,7 @@
             "ed2a664f8b": "Worktree oluşturulamadı",
             "a3346fc6ed": "Worktree oluşturmayı iptal et",
             "532aea14ce": "İptal",
-            "767951265d": "Worktree oluşturulurken bir şeyler ters gitti.",
-            "cancelProvisioning": "İptal",
-            "vmProvisioningLogEmpty": "Kurulum çıktısı bekleniyor…"
+            "767951265d": "Worktree oluşturulurken bir şeyler ters gitti."
           },
           "PendingNativeChatCreation": {
             "sendBlockedFailed": "Göndermek için worktree oluşturmayı yeniden deneyin",
@@ -4920,18 +4888,6 @@
             "create": "Worktree oluştur",
             "setup": "Çalışma alanını kur",
             "startAgent": "{{agent}} ajanını başlat"
-          },
-          "VmBuildSheet": {
-            "checks": "Ortamı denetle",
-            "checksFailed": "Sanal makine çalışıyor ancak ortam denetimleri başarısız oldu",
-            "create": "Çalışma alanı oluştur",
-            "editRecipe": "Kurulum tarifini düzenle",
-            "fixWithAgent": "Ajanla düzelt",
-            "openAnyway": "Yine de aç",
-            "openAnywayHint": "Yine de aç seçeneği sanal makineyi korur ve çalışma alanını olduğu gibi bu makinede oluşturur. Kapat seçeneği sanal makineyi siler.",
-            "provision": "Sanal makineyi hazırla",
-            "retryChecks": "Denetimleri yeniden çalıştır",
-            "title": "Sanal makineniz hazırlanıyor"
           }
         }
       },
@@ -7325,27 +7281,21 @@
           "setupChangedTitle": "{{repo}} için kurulum betiği değişti — yeni sürüm çalıştırılsın mı?",
           "archiveChangedTitle": "{{repo}} için arşiv betiği değişti — yeni sürüm çalıştırılsın mı?",
           "issueCommandChangedTitle": "{{repo}} için sorun komutu değişti — yeni sürüm çalıştırılsın mı?",
-          "vmRecipeChangedTitle": "{{repo}} için VM tarifi değişti — yeni sürüm çalıştırılsın mı?",
           "setupRunTitle": "{{repo}} kaynaklı kurulum betiği çalıştırılsın mı?",
           "archiveRunTitle": "{{repo}} kaynaklı arşiv betiği çalıştırılsın mı?",
           "issueCommandRunTitle": "{{repo}} kaynaklı sorun komutu çalıştırılsın mı?",
-          "vmRecipeRunTitle": "{{repo}} kaynaklı VM tarifi çalıştırılsın mı?",
           "setupChangedBody": "<code>orca.yaml</code> son onayınızdan bu yana değişti. Bu çalışma alanı oluşturulurken çalıştırılmadan önce yeniden inceleyin.",
           "archiveChangedBody": "<code>orca.yaml</code> son onayınızdan bu yana değişti. Bu çalışma alanı kaldırılırken çalıştırılmadan önce yeniden inceleyin.",
           "issueCommandChangedBody": "<code>orca.yaml</code> son onayınızdan bu yana değişti. Bu çalışma alanı bağlantılı bir sorunla başlatılırken çalıştırılmadan önce yeniden inceleyin.",
-          "vmRecipeChangedBody": "<code>orca.yaml</code> son onayınızdan bu yana değişti. VM sağlanmasından önce çalıştırılacağı için çalıştırılmadan önce yeniden inceleyin.",
           "setupRunBody": "Bu repository'nin <code>orca.yaml</code> dosyası, bu çalışma alanı oluşturulurken makinenizde çalışır. Yalnızca bu repository'ye (<repo/>) güveniyorsanız çalıştırın.",
           "archiveRunBody": "Bu repository'nin <code>orca.yaml</code> dosyası, bu çalışma alanı kaldırılırken makinenizde çalışır. Yalnızca bu repository'ye (<repo/>) güveniyorsanız çalıştırın.",
           "issueCommandRunBody": "Bu repository'nin <code>orca.yaml</code> dosyası, bu çalışma alanı bağlantılı bir sorunla başlatılırken makinenizde çalışır. Yalnızca bu repository'ye (<repo/>) güveniyorsanız çalıştırın.",
-          "vmRecipeRunBody": "Bu repository'nin <code>orca.yaml</code> dosyası, VM sağlanmadan önce makinenizde çalışır. Yalnızca bu repository'ye (<repo/>) güveniyorsanız çalıştırın.",
           "newSetupScript": "Yeni kurulum betiği",
           "setupScript": "Kurulum betiği",
           "newArchiveScript": "Yeni arşiv betiği",
           "archiveScript": "Arşiv betiği",
           "newIssueCommand": "Yeni sorun komutu",
           "issueCommand": "Sorun komutu",
-          "newVmRecipe": "Yeni VM tarifi",
-          "vmRecipe": "VM tarifi",
           "thisRepository": "bu repository"
         },
         "PendingWorktreeRow": {
@@ -7399,11 +7349,11 @@
           "b79b39d865": "Projeyi Kaldır",
           "removeDescriptionSsh": "Bu işlem yalnızca {{name}} öğesini Orca'dan kaldırır. Dosyaları {{host}} üzerinde kalır, geri almak için o SSH sunucusunu yeniden ekleyin.",
           "removeDescriptionLocal": "Bu işlem yalnızca {{name}} öğesini Orca'dan kaldırır. Hâlâ diskinizde bulunur.",
-          "removeDescriptionVmRecipe": "Bu işlem {{name}} öğesini Orca'dan kaldırır. Ortamın ve dosyalarının kalıcı olarak silinip silinmeyeceğini VM tarifi belirler.",
           "linkedWorkspaceWarning_one": "Bu projedeki {{count}} çalışma alanı da Orca'dan kaldırılacak.",
           "linkedWorkspaceWarning_other": "Bu projedeki {{count}} çalışma alanı da Orca'dan kaldırılacak.",
           "openTerminalWarning_one": "Bu projedeki {{count}} açık terminal kapatılacak.",
-          "openTerminalWarning_other": "Bu projedeki {{count}} açık terminal kapatılacak."
+          "openTerminalWarning_other": "Bu projedeki {{count}} açık terminal kapatılacak.",
+          "removeDescriptionRemote": "Bu işlem {{name}} öğesini Orca’dan kaldırır. Dosyaları uzak ana bilgisayarda kalır."
         },
         "SetupGuideSidebarEntry": {
           "b0a7bfc34c": "Kenar çubuğundan gizle",
@@ -7833,12 +7783,7 @@
           "projectGroupRefreshSuccess_one": "{{group}} grubuna {{count}} proje eklendi",
           "projectGroupRefreshSuccess_other": "{{group}} grubuna {{count}} proje eklendi",
           "projectGroupRefreshing": "{{group}} yenileniyor…",
-          "refreshProjectGroup": "Projeleri yenile",
-          "hostVmResumeFailed": "Devam edilemedi",
-          "hostVmSetupFailed": "Kurulum başarısız oldu",
-          "hostVmSuspended": "Askıya alındı",
-          "hostVmWaking": "Uyandırılıyor…",
-          "hostVmProvisioning": "Hazırlanıyor…"
+          "refreshProjectGroup": "Projeleri yenile"
         },
         "WorktreeMetaDialog": {
           "3db0a2a593": "İptal",
@@ -8018,9 +7963,6 @@
               "retry": "Çalışma alanı açık tutuldu. Tekrar deneyin; sorun devam ederse host bağlantısını kontrol edin.",
               "chat": {
                 "partial": "Ana makine, sohbetin durduğunu doğrulayamadı. Diğer paneller kapanmış olabilir; bağlantıyı kontrol edip tekrar deneyin."
-              },
-              "vm": {
-                "running": "Çalışma alanının terminalleri durdu, ancak makinesi askıya alınamadı ve hâlâ çalışıyor."
               }
             }
           }
@@ -12642,76 +12584,6 @@
           "orcaCloudNotConfigured": "Bu geliştirme sürümünde Orca Cloud girişini önizlemek için ORCA_CLOUD_API_URL ve ORCA_CLOUD_CLIENT_ID ayarlayın.",
           "deleteAnywayClicked": "Yine de Sil'e tıklandı"
         },
-        "EphemeralVmRecipeRow": {
-          "useInWorkspace": "Çalışma alanında kullan",
-          "envLimited": "Betikler yalnızca passEnv içinde listelenen değişkenleri ve PATH, HOME gibi temel değişkenleri alır.",
-          "envNamesMore": "{{names}} ve {{count}} tane daha",
-          "envExposedAllowlist": "Betikler bu bilgisayarda çalışır ve şu kimlik bilgilerini passEnv üzerinden alır: {{names}}.",
-          "envExposedAll": "Betikler bu bilgisayarda {{names}} dahil tüm ortam değişkenlerinizle çalışır. Yalnızca gereken değişkenleri aktarmak için kurulum tarifinde passEnv ayarını kullanın."
-        },
-        "EphemeralVmRuntimesSection": {
-          "cleanupFailed": "Temizleme başarısız oldu",
-          "cleanupRunning": "Temizleme çalışıyor",
-          "cleanupDisabled": "Temizleme devre dışı",
-          "running": "Çalışıyor",
-          "failed": "Başarısız oldu",
-          "copiedCleanupCommand": "Temizleme komutu kopyalandı.",
-          "copiedCleanupPayload": "Temizleme yükü kopyalandı.",
-          "copyCleanupFailed": "Temizleme komutu kopyalanamadı.",
-          "copyCleanup": "Komutu kopyala",
-          "retry": "Temizlemeyi yeniden dene",
-          "cleanup": "Temizle",
-          "cloudVmLoadFailed": "Cloud VM çalışma zamanları yüklenemedi.",
-          "cloudVmCleanupFailedToast": "Cloud VM çalışma zamanı temizlenemedi.",
-          "cloudVmMarkedCleaned": "Cloud VM çalışma zamanı temizlendi olarak işaretlendi.",
-          "cloudVmCleaned": "Cloud VM çalışma zamanı temizlendi.",
-          "cloudVmRefresh": "Cloud VM çalışma zamanlarını yenile",
-          "stoppingCleanup": "Durduruluyor…",
-          "stopCleanup": "Temizlemeyi durdur",
-          "cleanupStopped": "Temizleme durduruldu",
-          "stopCleanupFailed": "Cloud VM temizlemesi durdurulamadı.",
-          "cca21fb369": "Bulut sanal makinelerini yenile",
-          "provisioning": "Hazırlanıyor",
-          "untrackedRuntimeHint": "Orca bu sanal makinenin ayrıntılarını alamadı. Temizleme işlemi yalnızca {{instanceId}} örnek kimliğiyle silmeyi dener. Başarısız olursa sanal makineyi sağlayıcınızdan silip bu listeden kaldırın.",
-          "removeFromList": "Listeden kaldır",
-          "removeFromListFailed": "Bulut sanal makinesinin çalışma ortamı listeden kaldırılamadı."
-        },
-        "ephemeralVms": {
-          "search": {
-            "description": "Repository'e ait tariflerin her çalışma alanına kendi isteğe bağlı, tek kullanımlık ortamını nasıl verdiğini öğrenin.",
-            "cloudVmTitle": "Cloud VM",
-            "keywordVm": "vm",
-            "keywordSandbox": "sandbox",
-            "keywordCloud": "bulut",
-            "keywordRecipe": "tarif",
-            "keywordEphemeral": "geçici"
-          }
-        },
-        "EphemeralVmsPane": {
-          "loadError": "Tarifler yüklenemedi.",
-          "copyError": "İstem kopyalanamadı.",
-          "skillDescription": "Repository'e ait ortam tariflerini kurar, oluşturur, doğrular ve kimlik doğrulaması yapar.",
-          "whatTitle": "Becerinin sizinle birlikte yaptıkları",
-          "whatScaffold": "Sağlayıcınız için tarifi ve betikleri yazar; bir Orca sunucusu veya SSH üzerinden bağlanır.",
-          "whatBuild": "Yeniden kullanılabilir bir temel imaj oluşturur ve ajanınızın oturumunu açar.",
-          "whatValidate": "Üzerinde bir çalışma alanı oluşturabilmeniz için doğrular.",
-          "promptHint": "Herhangi bir çalışma alanında ajanınıza şunu sorun:",
-          "copy": "Kopyala",
-          "copied": "Kopyalandı",
-          "recipes": "Tarifler",
-          "recipesHelp": "orca.yaml ve etkin eklentilerden gelen tarifler burada görünür, üzerlerinde bir çalışma alanı başlatmaya hazırdır.",
-          "checking": "Tarifler kontrol ediliyor...",
-          "none": "Henüz tarif bulunamadı.",
-          "cloudVmSkillTitle": "Cloud VM kurulum becerisi",
-          "cloudVmRefresh": "Cloud VM tariflerini yenile",
-          "setUpWithAgent": "Ajanla kur",
-          "setUpWithAgentHint": "Varsayılan ajanınızı {{repo}} içinde başlatır. Ajan orca.yaml dosyasını düzenler, tanılama kontrollerini başarılı olana kadar çalıştırır ve bir PR açar.",
-          "setUpWithAgentNoRepo": "Önce bir proje ekleyin."
-        },
-        "ephemeralVmsExperimentalSetting": {
-          "description": "Repository'e ait, isteğe bağlı ortamlar için kurulum kontrollerini ve çalışma alanı çalıştırma hedeflerini gösterir.",
-          "cloudVmToggleLabel": "Cloud VM'i Aç/Kapat"
-        },
         "SourceControlActionRepoOverrideNote": {
           "agent": "Ajan",
           "agentArgs": "CLI argümanları",
@@ -13051,14 +12923,6 @@
           "invalidPluginError": "Eklenti manifest'i veya yüklü dosyalar geçersiz. Eklentiyi düzeltip yenileyin.",
           "syntaxFailed": "Vurgulama durdu: bu dil bilgisi başarısız oldu."
         },
-        "PluginVmRecipeConsentPreview": {
-          "create": "Oluştur",
-          "suspend": "Askıya al",
-          "resume": "Devam ettir",
-          "destroy": "Yok et",
-          "heading": "VM tarifi komutları",
-          "commandLabel": "{{value0}} · {{value1}} komutu"
-        },
         "pluginError": {
           "installManifestMissing": "Okunabilir bir orca-plugin.json bulunamadı. Eklentinin kök klasörünü seçin.",
           "installManifestInvalid": "orca-plugin.json geçersiz. Eklenti yazarından manifest'i düzeltmesini isteyin.",
@@ -13179,11 +13043,6 @@
           "nameLabel": "Ad",
           "optional": "(isteğe bağlı)",
           "headlessHelpPrefix": "Orca'yı pencere olmadan mı çalıştırıyorsunuz? O bilgisayarda şu komutu çalıştırın:"
-        },
-        "CloudVmSetupGuide": {
-          "cardTitle": "Bulut sanal makineleri",
-          "cardDescription": "Her çalışma alanı için bir ortam tarifinden oluşturulur.",
-          "setUpRecipes": "Tarifleri ayarla"
         },
         "ReleaseBuildPicker": {
           "build": "Sürüm",
@@ -13433,13 +13292,6 @@
           "saveFailed": "Görünürlük varsayılanları kaydedilemedi.",
           "updateServer": "Kaynak varsayılanlarını yapılandırmak için bu sunucuyu güncelleyin.",
           "updateServerDefaults": "Görünürlük varsayılanlarını yapılandırmak için bu sunucuyu güncelleyin."
-        },
-        "EphemeralVmCleanupStopDialog": {
-          "title": "Temizleme durdurulsun mu?",
-          "description": "VM çalışır durumda kalabilir ve ücret oluşturabilir. Temizlemeyi daha sonra tekrar deneyebilirsiniz.",
-          "cancel": "Temizlemeye devam et",
-          "stopping": "Durduruluyor…",
-          "confirm": "Temizlemeyi durdur"
         },
         "shortcutDefinitionCatalog": {
           "missionControlConflict": "Mission Control tarafından engellendi. Burada yeniden eşleyin veya Sistem Ayarları'ndan değiştirin.",
@@ -13921,8 +13773,6 @@
           "lastSeen": "Son görülme: {{when}}",
           "retry": "Yeniden dene",
           "pasteAccessLinkHelp": "Başka bir makinede zaten çalışan Orca ile eşleştirin.",
-          "cloudVm": "Bulut sanal makinesi",
-          "cloudVmHelp": "Bir ortam tarifinden her çalışma alanı için oluşturulur.",
           "addDescriptionShort": "Diğer makinedeki Bu bilgisayarı paylaş bölümünden erişim bağlantısını alıp yapıştırın.",
           "installHostPlaceholder": "Orca bulunmayan bir SSH sunucusu seçin",
           "oneActiveLink": "1 etkin bağlantı",
@@ -14053,7 +13903,6 @@
           "newCommands": "Komutlar",
           "newPanels": "Paneller ekler",
           "newEvents": "Daha fazla Orca olayına tepki verir",
-          "newRecipes": "Makine tarifleri",
           "newContributions": "Sizin adınıza işlem yapan özellikler",
           "allAccess": "Tüm erişimi gör",
           "update": "Güncelle",
@@ -14162,7 +14011,6 @@
           "retry": "Tekrar dene",
           "customEditor": "Düzenleyici",
           "panel": "Kenar çubuğu paneli",
-          "recipe": "Makine tarifi",
           "logs": "Günlükler",
           "copyLogs": "Kopyala",
           "noAccessReach": "Kendi dosyaları dışında hiçbir şey"
@@ -14178,7 +14026,6 @@
           "commands": "Komutlar ve paneller",
           "catalogLabel": "Kataloğa göre filtrele",
           "editors": "Düzenleyiciler",
-          "remoteVms": "Uzak/VM'ler",
           "games": "Oyunlar",
           "agents": "Ajanlar",
           "integrations": "Entegrasyonlar"
@@ -14278,7 +14125,6 @@
           "addsPanel": "Panel ekler",
           "contentOnly": "Yalnızca içerik",
           "fullAccess": "Tam erişim",
-          "addsVmRecipes": "VM tarifleri ekler",
           "opensAndEditsFiles": "Dosyaları açar ve düzenler",
           "runsPluginCode": "Eklenti kodunu çalıştırır"
         },
@@ -14433,7 +14279,6 @@
           "searchLanguages": "Dil ara…"
         },
         "RepositoryRemoveProjectSection": {
-          "filesNoteVmRecipe": "VM tarifleri, ortamlarının ve dosyalarının silinip silinmeyeceğini belirler.",
           "filesNote": "Dosyalar diskte kalır; projeyi daha sonra yeniden ekleyebilirsiniz.",
           "hostCount_one": "{{count}} sunucu",
           "hostCount_other": "{{count}} sunucu",
@@ -19350,10 +19195,7 @@
         "statusConnectionIssue": "bağlantı sorunu",
         "statusDisconnected": "bağlantı kesildi",
         "hostStatus": "{{host}} {{status}}",
-        "availabilityTitle": "Kullanılabilirlik: {{hosts}}",
-        "statusProvisioning": "hazırlanıyor",
-        "statusSuspended": "askıya alındı",
-        "statusWaking": "uyandırılıyor"
+        "availabilityTitle": "Kullanılabilirlik: {{hosts}}"
       },
       "ShortcutKeyCombo": {
         "07eb4985a1": "{{value0}} tuşuna iki kez basın"
@@ -24779,30 +24621,6 @@
       "draft": "{{review}}: Taslak",
       "merged": "{{review}}: Merge edildi",
       "open": "{{review}}: Açık"
-    },
-    "vm": {
-      "menu": {
-        "waking": "Sanal makine uyandırılıyor…",
-        "retryResume": "Sanal makineyi sürdürmeyi yeniden dene",
-        "resume": "Sanal makineyi sürdür",
-        "suspend": "Sanal makineyi askıya al",
-        "suspendDescription": "Bu çalışma alanının panellerini kapatıp sanal makinesini askıya alın. Çalışma alanını açtığınızda makine yeniden çalışır."
-      },
-      "state": {
-        "provisioning": "Sanal makine hazırlanıyor",
-        "suspended": "Sanal makine askıya alındı",
-        "waking": "Sanal makine uyandırılıyor",
-        "resumeFailed": "Sanal makine sürdürülemedi",
-        "provisionFailed": "Sanal makine kurulumu başarısız oldu"
-      },
-      "hint": {
-        "provisioning": "Sanal makine oluşturuluyor.",
-        "suspended": "Maliyeti azaltmak için uyku modunda. Çalışma alanını açtığınızda makine uyanır.",
-        "waking": "Sanal makine uyandırılıyor ve bağlantı yeniden kuruluyor.",
-        "resumeFailed": "Sanal makine sürdürülemedi. Yeniden denemek için sağ tıklayıp “Sanal makineyi sürdür”ü seçin.",
-        "provisionFailed": "Sanal makine oluşturulamadı veya oluşturma işlemi yarıda kesildi. Makineyi yok etmek veya kaydını kaldırmak için Ayarlar’ı açın."
-      },
-      "suspendFailed": "Sanal makinedeki çalışma alanı askıya alınamadı"
     }
   },
   "tabHoverCard": {
@@ -25541,12 +25359,7 @@
       "mixed": "Karma",
       "repair": "Yeniden eşleştirme gerekiyor",
       "update": "Güncelleme gerekiyor",
-      "serverReplaced": "Farklı sunucu",
-      "resumeFailed": "Devam edilemedi",
-      "setupFailed": "Kurulum başarısız oldu",
-      "provisioning": "Hazırlanıyor",
-      "suspended": "Askıya alındı",
-      "waking": "Uyandırılıyor"
+      "serverReplaced": "Farklı sunucu"
     },
     "remoteServerPairingErrors": {
       "invalidPairingCode": "Geçersiz eşleştirme kodu. orca://pair?... biçiminde bir URL veya salt eşleştirme verisi bekleniyor.",
@@ -25554,8 +25367,6 @@
       "managedDeployment": "Orca bu sunucuyu sizin için bir SSH sunucusunda çalıştırır; eşleştirmesi burada değiştirilemez veya kaldırılamaz. Hizmetten çıkarmak için `orca environment stop --environment <name> --yes` komutunu çalıştırın ya da Ayarlar > SSH sunucularınızda Orca bölümünü kullanın; SSH sunucusu artık yoksa `orca environment forget --environment <name> --yes` komutunu çalıştırın.",
       "sshAccessChangePending": "Bu sunucunun SSH erişimi değişikliği tamamlanamadı. Eşleştirmesini değiştirmeden veya sunucuyu kaldırmadan önce Ayarlar > Uzak Orca Sunucuları > Eşleştirilmiş sunucular için SSH erişimi bölümünden yeniden deneyin veya iptal edin.",
       "sshAccessLinked": "Eşleştirmesini değiştirmeden veya sunucuyu kaldırmadan önce Ayarlar > Uzak Orca Sunucuları > Eşleştirilmiş sunucular için SSH erişimi bölümünden bu sunucunun SSH erişimi bağlantısını kaldırın.",
-      "alreadyPairedCloudWorkspace": "Bu sunucu zaten \"{{name}}\" olarak eşleştirilmiş. Devam ettirildiğinde sunucuyu yeniden eşleştiren bir bulut çalışma alanına ait.",
-      "alreadyPairedCloudIdentity": "Bu sunucu zaten \"{{name}}\" olarak eşleştirilmiş. Bulut çalışma alanının sunucusu bu sunucunun kimliğini yeniden kullandığı için kaydedilmedi.",
       "alreadyPairedWslHost": "Bu sunucu zaten \"{{name}}\" olarak eşleştirilmiş. Orca bu sunucuyu bir WSL ana makinesi olarak yönetir; bu nedenle eşleştirmesi burada değiştirilemez.",
       "alreadyPairedManagedDeployment": "Bu sunucu zaten \"{{name}}\" olarak eşleştirilmiş. Orca bu sunucuyu sizin için bir SSH sunucusunda çalıştırır; eşleştirmesi burada değiştirilemez veya kaldırılamaz. Hizmetten çıkarmak için `orca environment stop --environment <name> --yes` komutunu çalıştırın ya da Ayarlar > SSH sunucularınızda Orca bölümünü kullanın; SSH sunucusu artık yoksa `orca environment forget --environment <name> --yes` komutunu çalıştırın.",
       "alreadyPairedSshAccessChangePending": "Bu sunucu zaten \"{{name}}\" olarak eşleştirilmiş. Bu sunucunun SSH erişimi değişikliği tamamlanamadı. Eşleştirmesini değiştirmeden veya sunucuyu kaldırmadan önce Ayarlar > Uzak Orca Sunucuları > Eşleştirilmiş sunucular için SSH erişimi bölümünden yeniden deneyin veya iptal edin.",
@@ -25565,8 +25376,7 @@
       "nameTaken": "\"{{name}}\" adlı bir sunucu zaten var.",
       "idNeedsNewerOrca": "Bu kimliğe sahip bir sunucu, Orca'nın daha yeni bir sürümünü gerektiren bir biçimde zaten var.",
       "hostSaveFailed": "Orca sunucuyu doğruladı ancak sunucu kaydedilemedi. Yerel ayar depolamasını kontrol edip yeniden deneyin.",
-      "repairSaveFailed": "Orca sunucuyu doğruladı ancak yeni eşleştirme kaydedilemedi. Yerel ayar depolamasını kontrol edip yeniden deneyin.",
-      "repairCloudWorkspace": "Bu sunucu, devam ettirildiğinde onu yeniden eşleştiren bir bulut çalışma alanına ait."
+      "repairSaveFailed": "Orca sunucuyu doğruladı ancak yeni eşleştirme kaydedilemedi. Yerel ayar depolamasını kontrol edip yeniden deneyin."
     }
   },
   "taskProviders": {
@@ -26204,39 +26014,6 @@
     "candidateLabels": {
       "codexEnvironment": "Codex ortamı",
       "packageManager": "paket yöneticisi"
-    }
-  },
-  "ephemeralVm": {
-    "errors": {
-      "repoNotFound": "Repo bulunamadı: {{repoId}}",
-      "remoteRepoUnsupported": "v1'de geçici VM tarifleri yerel masaüstü ana makinesinde çalışır.",
-      "recipeNotFound": "Tarif bulunamadı: {{recipeId}}",
-      "runtimeNotFound": "Bilinmeyen geçici VM çalışma zamanı: {{runtimeId}}",
-      "runtimeRepoMissing": "Geçici VM çalışma zamanında repo kimliği yok: {{runtimeId}}",
-      "provisionCancelled": "Hazırlama iptal edildi.",
-      "startRefUnresolved": "Sağlanmış kökün başlangıç referansı çözümlenemedi: {{ref}}",
-      "defaultStartRefUnresolved": "Sağlanmış kök için varsayılan bir başlangıç referansı çözümlenemedi.",
-      "recipeExited": "Tarif {{exitCode}} koduyla sonlandı.",
-      "recipeResultMissing": "Tarif hiçbir JSON sonucu üretmedi.",
-      "recipeResultNotJsonObject": "Tarifin stdout çıktısı tek bir JSON nesnesi olmalıdır.",
-      "recipeResultPairingCodeInvalid": "Tarif sonucundaki pairingCode geçerli bir Orca eşleştirme kodu değil.",
-      "recipeResultProjectRootNotAbsolute": "Tarif sonucundaki projectRoot, çalışma zamanı ortamındaki mutlak bir yol olmalıdır.",
-      "provisionedRootResultRequired": "Sağlanmış kök tarifleri, checkoutMode \"provisioned-root\" ile schemaVersion 2 döndürmelidir.",
-      "provisionedRootNotConfigured": "Tarif sonucu sağlanmış kök checkout'u istiyor, ancak tarif bunun için yapılandırılmamış.",
-      "destroyExited": "Yok etme işlemi {{exitCode}} koduyla sonlandı.",
-      "destroyFailed": "Yok etme işlemi gerçekleştirilemedi.",
-      "destroyDisabled": "Bu tarifte yok etme devre dışı.",
-      "cleanupStopped": "Temizleme kullanıcı tarafından durduruldu.",
-      "cleanupInterrupted": "Temizleme kesintiye uğradı. Devam etmek için temizlemeyi yeniden deneyin.",
-      "sshTargetRemoveFailed": "Gizli SSH hedefi kaldırılamadı.",
-      "recipeExitedWithoutCode": "Tarif bilinmeyen bir kodla sonlandı.",
-      "destroyExitedWithoutCode": "Yok etme işlemi bilinmeyen bir kodla sonlandı.",
-      "suspendExited": "Askıya alma işlemi {{exitCode}} çıkış koduyla sona erdi.",
-      "suspendExitedWithoutCode": "Askıya alma işlemi sona erdi. Çıkış kodu bilinmiyor.",
-      "resumeExited": "Sürdürme işlemi {{exitCode}} çıkış koduyla sona erdi.",
-      "resumeExitedWithoutCode": "Sürdürme işlemi sona erdi. Çıkış kodu bilinmiyor.",
-      "recipeTimedOut": "Kurulum tarifinin {{mode}} adımı {{timeout}} içinde tamamlanmadığı için Orca adımı durdurdu. Tarifin çıktısını kontrol edin. Daha fazla süre gerekiyorsa orca.yaml dosyasında timeoutSeconds değerini artırın.",
-      "provisionInterrupted": "Sanal makine oluşturulurken Orca durdu. Sağlayıcıda ayrılmış olabilecek kaynakları serbest bırakmak için sanal makineyi silin."
     }
   },
   "installDirAcl": {
@@ -29525,10 +29302,8 @@
     "displayText": {
       "tb0b38488": "Orca için GitHub Temaları",
       "tb8aa98fc": "Orca için VS Code Varsayılan Temaları",
-      "tfc425a57": "Multipass VM Tarifleri",
       "t0f9f5503": "GitHub'ın kendi VS Code temaları: Light Default, Dark Default, Dark Dimmed ve yüksek kontrastlı varyantlar.",
-      "t0b4f7e19": "VS Code'un varsayılan renk temalarının resmî olmayan portları: Dark Modern, Light Modern, Dark+ ve Light+.",
-      "tc86eed7d": "Tek kullanımlık Multipass çalışma alanları için gözden geçirilmiş bir başlangıç yaşam döngüsü."
+      "t0b4f7e19": "VS Code'un varsayılan renk temalarının resmî olmayan portları: Dark Modern, Light Modern, Dark+ ve Light+."
     }
   },
   "checks": {

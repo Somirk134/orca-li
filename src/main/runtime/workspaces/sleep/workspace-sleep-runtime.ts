@@ -1,15 +1,4 @@
-import {
-  holdOpenUntilUp,
-  pendingVmWake,
-  trackPendingVmOperation,
-  vmStateOf,
-  WorkspaceSleepRequests,
-  type RecipeVmOpening,
-  type RecipeVmState,
-  type VmOperation
-} from './recipe-vm-operations'
 import type { RuntimeWorktreeTerminalSleepResult } from '../../../../shared/terminal/runtime/runtime-terminal-contracts'
-import type { EphemeralVmRuntimeRecord } from '../../../../shared/remote-runtime/ephemeral-vm-store/ephemeral-vm-runtimes'
 import type { SleepingAgentSessionRecord } from '../../../../shared/agent-session/lifecycle/agent-session-resume'
 import { toRuntimeExecutionHostId } from '../../../../shared/execution-host/execution-host'
 import type {
@@ -31,7 +20,6 @@ import type { WorkspaceLifecycleQueue } from '../lifecycle/workspace-lifecycle-q
 import { WORKSPACE_DELETED_ERROR } from '../lifecycle/workspace-lifecycle-command'
 import type { RestoredPane, StartedPty } from '../../terminal/recovery/restored-pane-start'
 import {
-  explicitKey,
   observeTerminals,
   queueTerminalWorkspaceCommand,
   runWorkspaceLifecycleCommand,
@@ -81,30 +69,19 @@ function environmentCall(platform: WorkspaceSleepPlatform | null, environmentId:
   return call
 }
 
-/** A sleep that kept the workspace open, left a chat unconfirmed, or left its VM running. */
+/** A sleep that kept the workspace open or left a chat unconfirmed. */
 function needsWindowToast(outcome: WorkspaceSleepOutcome): boolean {
   // A delete that cancelled the sleep removed the workspace; nothing was kept open.
   return (
     (outcome.failure !== undefined && outcome.failure !== WORKSPACE_DELETED_ERROR) ||
-    outcome.chatFailed ||
-    outcome.vmSuspendFailure !== undefined
+    outcome.chatFailed
   )
 }
 
 export class WorkspaceSleepCoordinator {
-  /** Reopening during sleep prevents subsequent VM suspension. */
-  private readonly reopenings = new Map<string, number>()
-  private readonly vmOperations = new Map<string, Promise<void>>()
-  /** The VM operations asked for per workspace, in order, until each settles. */
-  private readonly pendingVmOperations = new Map<string, VmOperation[]>()
-  private readonly sleepRequests = new WorkspaceSleepRequests()
-
   constructor(private readonly runtime: WorkspaceSleepRuntime) {}
 
   sleep(request: WorkspaceSleepRequest, admit?: WorkspaceChatStopAdmission) {
-    for (const { worktreeId } of request.targets) {
-      this.sleepRequests.noteRequested(worktreeId)
-    }
     return sleepWorkspaces(this.deps(), this.queue(), request, admit)
   }
 
@@ -138,13 +115,8 @@ export class WorkspaceSleepCoordinator {
     return slept ?? { worktreeId }
   }
 
-  noteReopened(worktreeId: string): void {
-    this.reopenings.set(worktreeId, (this.reopenings.get(worktreeId) ?? 0) + 1)
-  }
-
   /** Queue wake behind sleep and await agent starts so later sleep/delete cannot overtake it. */
   wake(worktreeId: string): Promise<void> {
-    this.noteReopened(worktreeId)
     return queueTerminalWorkspaceCommand(this.runtime, `id:${worktreeId}`, {
       kind: 'wake',
       run: async () => {
@@ -154,128 +126,8 @@ export class WorkspaceSleepCoordinator {
     })
   }
 
-  /** The one path that resumes a workspace's recipe VM. Each workspace's VM resumes and suspends
-   *  one at a time, so a wake behind a running suspend resumes the VM it leaves asleep, and a wake
-   *  behind another wake finds the VM already up (the recipe's resume only runs on a suspended VM).
-   *  Not through the lifecycle queue: that waits to observe the workspace's host, which is the VM
-   *  this wake brings back. */
-  wakeVm(worktreeId: string): Promise<EphemeralVmRuntimeRecord | null> {
-    const platform = this.runtime.workspaceSleepPlatform
-    if (!platform?.ownsVm(worktreeId)) {
-      return Promise.resolve(null)
-    }
-    this.noteReopened(worktreeId)
-    const request = platform.acceptWake(worktreeId)
-    const run = this.afterVmOperations(worktreeId, () => platform.resumeVm(worktreeId, request))
-    return this.trackVmOperation(worktreeId, { kind: 'wake', settled: run }, run)
-  }
-
-  /** Runs a VM-destroying operation behind this workspace's running wake or suspend, and ahead of
-   *  any asked for later, which then find no VM. Untracked: a destroyed VM is neither up nor asleep. */
-  destroyVm<T>(worktreeId: string, destroy: () => Promise<T>): Promise<T> {
-    return this.afterVmOperations(worktreeId, destroy)
-  }
-
-  /** Where the VM stands, from its pending operations, which outrank its stored record: a wake
-   *  still reconnecting has already marked it running, and a running suspend has not yet marked
-   *  it suspended. A suspend still waiting its turn leaves the server as it is for now. */
-  vmState(worktreeId: string, recordSuspended: boolean): RecipeVmState {
-    return vmStateOf(this.pendingVmOperations.get(worktreeId) ?? [], recordSuspended)
-  }
-
-  /** Holds a client's open of the workspace until its recipe VM is up: a sleep not yet
-   *  suspending leaves the VM up, and a VM asleep or suspending wakes after it. A Sleep asked for
-   *  while the open is held wins; the open then ends `slept` and wakes nothing more. */
-  async holdOpen(
-    worktreeId: string,
-    recordSuspended: boolean,
-    timeoutMs: number,
-    signal?: AbortSignal
-  ): Promise<RecipeVmOpening> {
-    signal?.throwIfAborted()
-    const state = this.vmState(worktreeId, recordSuspended)
-    this.noteReopened(worktreeId)
-    if (state === 'up') {
-      return 'up'
-    }
-    const sleep = this.sleepRequests.next(worktreeId)
-    const wake =
-      state === 'asleep'
-        ? this.wakeVm(worktreeId)
-        : pendingVmWake(this.pendingVmOperations.get(worktreeId) ?? [])
-    try {
-      return await holdOpenUntilUp(wake, sleep.requested, timeoutMs, signal)
-    } finally {
-      sleep.stop()
-    }
-  }
-
-  /** The user's Suspend VM on a workspace with nothing open to sleep: queued like a sleep's
-   *  suspend, so it never runs beside a wake of the same VM, and skipped if the workspace is
-   *  opened before its turn. */
-  suspendVm(worktreeId: string): Promise<void> {
-    const platform = this.runtime.workspaceSleepPlatform
-    if (!platform?.ownsVm(worktreeId)) {
-      return Promise.resolve()
-    }
-    // A second Suspend VM while one is queued or running would rerun the recipe's suspend on a
-    // VM already going to sleep.
-    const pending = (this.pendingVmOperations.get(worktreeId) ?? []).at(-1)
-    if (pending?.kind === 'suspend') {
-      return Promise.resolve()
-    }
-    // Opening the workspace while this waits its turn keeps the VM up, as it does for a Sleep.
-    const at = this.reopenings.get(worktreeId) ?? 0
-    return this.queueVmSuspend(
-      platform,
-      worktreeId,
-      () => (this.reopenings.get(worktreeId) ?? 0) === at
-    )
-  }
-
-  private queueVmSuspend(
-    platform: WorkspaceSleepPlatform,
-    worktreeId: string,
-    wanted: () => boolean
-  ): Promise<void> {
-    const operation: VmOperation = { kind: 'suspend', suspending: false }
-    return this.trackVmOperation(
-      worktreeId,
-      operation,
-      this.afterVmOperations(worktreeId, async () => {
-        if (wanted()) {
-          operation.suspending = true
-          await platform.suspendVm(worktreeId)
-        }
-      })
-    )
-  }
-
-  private trackVmOperation<T>(worktreeId: string, operation: VmOperation, run: Promise<T>) {
-    return trackPendingVmOperation(this.pendingVmOperations, worktreeId, operation, run)
-  }
-
-  /** One VM operation at a time per workspace, whether or not lifecycle queueing is on. */
-  private afterVmOperations<T>(worktreeId: string, operation: () => Promise<T>): Promise<T> {
-    const run = (this.vmOperations.get(worktreeId) ?? Promise.resolve()).then(operation)
-    const settled = run.then(
-      () => {},
-      () => {}
-    )
-    this.vmOperations.set(worktreeId, settled)
-    void settled.then(() => {
-      if (this.vmOperations.get(worktreeId) === settled) {
-        this.vmOperations.delete(worktreeId)
-      }
-    })
-    return run
-  }
-
   /** A slept pane was opened: main resumes it, queued like any wake, and the opener attaches. */
   resumePane(pane: RestoredPane, automatic = false): Promise<boolean> {
-    if (!automatic) {
-      this.noteReopened(pane.worktreeId)
-    }
     return queueTerminalWorkspaceCommand(this.runtime, `id:${pane.worktreeId}`, {
       kind: 'wake',
       run: async () => (await this.runtime.ensureRestoredPaneStarted(pane, { automatic })) !== null
@@ -297,16 +149,7 @@ export class WorkspaceSleepCoordinator {
         }
         return host.sleepWorkspace(worktreeId, markAsleep, admit)
       },
-      suspendVm: platform
-        ? (worktreeId, wanted) => this.queueVmSuspend(platform, worktreeId, wanted)
-        : null,
-      vmWakeSettled: (worktreeId) =>
-        pendingVmWake(this.pendingVmOperations.get(worktreeId) ?? []).catch(() => {}),
-      ownRecords: (worktreeId) => runtime.wakeRecordsForWorktree(worktreeId),
-      watchReopen: (worktreeId) => {
-        const at = this.reopenings.get(worktreeId) ?? 0
-        return () => (this.reopenings.get(worktreeId) ?? 0) !== at
-      }
+      ownRecords: (worktreeId) => runtime.wakeRecordsForWorktree(worktreeId)
     }
   }
 
@@ -315,14 +158,6 @@ export class WorkspaceSleepCoordinator {
     const environmentKey = (environmentId: string, worktreeId: string): string =>
       workspaceLifecycleKey(toRuntimeExecutionHostId(environmentId), worktreeId)
     return {
-      paused: (target) => {
-        const host = target.terminalHost
-        const key =
-          host.kind === 'environment'
-            ? environmentKey(host.environmentId, target.worktreeId)
-            : explicitKey(runtime.listRepos(), `id:${target.worktreeId}`)
-        return key !== null && runtime.workspaceLifecycle?.pausedKeys().includes(key) === true
-      },
       submit: (target, command) => {
         const host = target.terminalHost
         const selector = `id:${target.worktreeId}`

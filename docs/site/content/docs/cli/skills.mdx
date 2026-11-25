@@ -17,14 +17,13 @@ Orca ships **skills** that agents install into their skill directories. Public i
 
 Use `npx skills add` with the public Orca repo and the skill name. Default agent setup usually installs `orca-cli`, `orca-computer-use`, and `orchestration`.
 
-| Skill                                               | Install                                                                                   | Use it for                                                    |
-| --------------------------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| [`orca-cli`](#orca-cli)                             | `npx skills add https://github.com/stablyai/orca --skill orca-cli --global`               | Worktrees, terminals, files, automations, embedded browser.   |
-| [`orchestration`](#orchestration)                   | `npx skills add https://github.com/stablyai/orca --skill orchestration --global`          | Multi-agent Runs, tasks, supervised workers, messages, gates. |
-| [`orca-computer-use`](#orca-computer-use)           | `npx skills add https://github.com/stablyai/orca --skill orca-computer-use --global`      | Desktop apps via accessibility trees and safe UI actions.     |
-| [`orca-linear`](#orca-linear)                       | `npx skills add https://github.com/stablyai/orca --skill orca-linear --global`            | Linear ticket read/write through `orca linear`.               |
-| [`orca-per-workspace-env`](#orca-per-workspace-env) | `npx skills add https://github.com/stablyai/orca --skill orca-per-workspace-env --global` | Per-workspace environment recipes (`orca.yaml`).              |
-| [`orca-plugin-authoring`](#orca-plugin-authoring)   | `npx skills add https://github.com/stablyai/orca --skill orca-plugin-authoring --global`  | Build, debug and publish Orca plugins.                        |
+| Skill                                             | Install                                                                                  | Use it for                                                    |
+| ------------------------------------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| [`orca-cli`](#orca-cli)                           | `npx skills add https://github.com/stablyai/orca --skill orca-cli --global`              | Worktrees, terminals, files, automations, embedded browser.   |
+| [`orchestration`](#orchestration)                 | `npx skills add https://github.com/stablyai/orca --skill orchestration --global`         | Multi-agent Runs, tasks, supervised workers, messages, gates. |
+| [`orca-computer-use`](#orca-computer-use)         | `npx skills add https://github.com/stablyai/orca --skill orca-computer-use --global`     | Desktop apps via accessibility trees and safe UI actions.     |
+| [`orca-linear`](#orca-linear)                     | `npx skills add https://github.com/stablyai/orca --skill orca-linear --global`           | Linear ticket read/write through `orca linear`.               |
+| [`orca-plugin-authoring`](#orca-plugin-authoring) | `npx skills add https://github.com/stablyai/orca --skill orca-plugin-authoring --global` | Build, debug and publish Orca plugins.                        |
 
 ## Hybrid stubs vs the live guide
 
@@ -131,14 +130,6 @@ npx skills add https://github.com/stablyai/orca --skill orca-linear --global
 ```
 
 Agents should load `orca skills get orca-linear` before mutating tickets. Covers `issue --full`, `save-issue`, `list-issues`, relations, completion attach+comment flow, and untrusted-ticket rules. Existing `linear-tickets` installs still resolve. See [CLI reference → Linear](/docs/cli/reference#linear).
-
-## orca-per-workspace-env
-
-```bash
-npx skills add https://github.com/stablyai/orca --skill orca-per-workspace-env --global
-```
-
-Use when setting up or debugging per-workspace environment recipes in `orca.yaml`. See [Ways to run Orca](/docs/ways-to-run#4-cloud-vms-per-workspace-environments).
 
 ## orca-plugin-authoring
 

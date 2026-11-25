@@ -34,9 +34,6 @@ const KIND_BY_CATEGORY: Readonly<Record<string, PluginFilterKind>> = {
   keybindings: 'commands',
   commands: 'commands',
   panels: 'commands',
-  'vm-recipes': 'machines',
-  machines: 'machines',
-  recipes: 'machines',
   games: 'games'
 }
 
@@ -47,7 +44,6 @@ const PLUGIN_FILTER_KINDS = [
   'icons',
   'editors',
   'commands',
-  'machines',
   'games'
 ] as const
 export type PluginFilterKind = (typeof PLUGIN_FILTER_KINDS)[number]

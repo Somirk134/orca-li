@@ -27,12 +27,11 @@ import type {
 import type { AgentLaunchRoute } from '@/lib/agent-session/launch/routing/agent-launch-routing'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
-import type { EnvironmentDoctorCheck } from '../../../../../shared/workspace-setup/environment-doctor/environment-doctor-types'
 import type { NativeChatComposerDraftImage } from '@/components/native-chat/drafts/native-chat-composer-draft-storage'
 import type { AgentJournalSkillRef } from '../../../../../shared/agent-session/journal/agent-session-journal-types'
 
-/** Creation phases include renderer preflight, base fetch and worktree add; remote/runtime can skip git phases, while VM recipes provision before runtime creation. */
-export type WorktreeCreationPhase = 'preparing' | 'provisioning-vm' | 'fetching' | 'creating'
+/** Renderer preflight, base fetch and worktree add; remote hosts can skip git phases. */
+export type WorktreeCreationPhase = 'preparing' | 'fetching' | 'creating'
 
 export type WorktreeCreationProgressMode = 'stepped' | 'indeterminate'
 
@@ -47,22 +46,6 @@ export type WorktreeCreationRequest = {
   linkedTaskSourceContext?: TaskSourceContext | null
   // Preserve project-first host intent for retry/diagnostics/metadata; repoId remains for older create APIs.
   workspaceRunContext?: WorkspaceRunContext | null
-  // Best-effort cleanup owns this VM runtime until workspace handoff succeeds.
-  ephemeralVmRuntimeId?: string
-  /** Runtime environment created from the VM's pairing code. Used to refresh
-   *  live status immediately after the workspace takes ownership. */
-  ephemeralVmRuntimeEnvironmentId?: string
-  /** Checkout ownership selected by the provisioned recipe. */
-  ephemeralVmCheckoutMode?: 'orca-worktree' | 'provisioned-root'
-  /** Source-host commit captured before a provisioned-root recipe starts. */
-  ephemeralVmExpectedRefHead?: string
-  // Retain a serializable recipe so failed creates can rerun provisioning.
-  ephemeralVmRecipe?: {
-    sourceRepoId: string
-    recipeId: string
-    projectId: string
-    checkoutMode?: 'orca-worktree' | 'provisioned-root'
-  }
   // Capture local/runtime progress routing at submit so focus changes cannot alter Retry behavior.
   worktreeCreateProgressMode?: WorktreeCreationProgressMode
   name: string
@@ -79,7 +62,6 @@ export type WorktreeCreationRequest = {
   /** Inspect and confirm scripts on the captured host after the composer closes. */
   hookPreparation?: {
     executionHostId?: ExecutionHostId
-    confirmVmRecipe?: boolean
     issueCommand?: {
       provider: FolderWorkspaceLinkedTask['provider'] | null
       issueNumber: number
@@ -144,12 +126,6 @@ export type WorktreeCreationRequest = {
   setupOnly?: boolean
 }
 
-export type PendingVmEnvironmentCheck = {
-  /** `skipped`: the VM's server predates the checks. */
-  status: 'running' | 'passed' | 'skipped' | 'failed'
-  checks?: readonly EnvironmentDoctorCheck[]
-}
-
 /** Session-only creation status drives sidebar/panel and vanishes on reload; completed worktrees reconcile normally. request owns display fields and retry intent so they cannot drift. */
 export type PendingWorktreeCreation = {
   creationId: string
@@ -163,9 +139,6 @@ export type PendingWorktreeCreation = {
   // Instant folder creates retain the initiating surface; explicit opens and retries reveal progress.
   loaderVisible: boolean
   error?: string
-  provisioningLog?: string
-  /** VM creates: the provisioned VM's environment checks, run before the workspace is created. */
-  environmentCheck?: PendingVmEnvironmentCheck
   // Local git checkout meter; absent when git emits none or creation runs over SSH/runtime.
   checkoutProgress?: WorktreeCheckoutProgress
   /** Phases entered so far with their start times, so the chat checklist can time each step. */
@@ -221,12 +194,7 @@ export function withPendingChatInput(
 export function pendingCreationOpensNativeChat(
   entry: Pick<PendingWorktreeCreation, 'phase' | 'request'>
 ): boolean {
-  return (
-    entry.request.agentLaunchRoute === 'structured-native-chat' &&
-    entry.request.agent !== null &&
-    entry.phase !== 'provisioning-vm' &&
-    !entry.request.ephemeralVmRecipe
-  )
+  return entry.request.agentLaunchRoute === 'structured-native-chat' && entry.request.agent !== null
 }
 
 export function findPendingWorktreeCreationId(
@@ -282,7 +250,7 @@ export function getVisibleCheckoutProgress(
 export function getCreationProgressLabel(
   entry: Pick<
     PendingWorktreeCreation,
-    'status' | 'phase' | 'indeterminate' | 'request' | 'checkoutProgress' | 'environmentCheck'
+    'status' | 'phase' | 'indeterminate' | 'request' | 'checkoutProgress'
   >,
   t: Translate = translate
 ): string {
@@ -293,14 +261,6 @@ export function getCreationProgressLabel(
       'Checking out files… {{percent}}%',
       { percent: checkout.percent }
     )
-  }
-  if (entry.phase === 'provisioning-vm') {
-    if (entry.environmentCheck?.status === 'failed') {
-      return t('auto.lib.pendingWorktreeCreation.vmChecksFailed', 'Environment checks failed')
-    }
-    return entry.environmentCheck
-      ? t('auto.lib.pendingWorktreeCreation.checkingVmEnvironment', 'Checking VM environment…')
-      : t('auto.lib.pendingWorktreeCreation.provisioningVm', 'Provisioning VM…')
   }
   if (entry.indeterminate) {
     return t('auto.lib.pendingWorktreeCreation.settingUpWorkspace', 'Setting up your workspace…')

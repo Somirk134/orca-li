@@ -19,9 +19,6 @@ export const CLI_MAIN_ENTRY_NAMES = [
   'plugins/artifacts/plugin-content-hash',
   'plugins/artifacts/plugin-host-call-validation',
   'plugins/catalog/plugin-catalog-release-entry',
-  // `orca vm env doctor` runs its checks in the CLI process.
-  'environment-doctor/environment-doctor',
-  'environment-doctor/environment-doctor-host',
   'persistence/profile-state/access/profile-state-access',
   'persistence/profile-state/offline-access/profile-state-active-location',
   'persistence/profile-state/database/profile-state-storage-classification',

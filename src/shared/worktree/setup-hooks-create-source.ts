@@ -7,18 +7,13 @@ export type SetupHooksCreateSource =
   | { kind: 'branch'; ref: string; baseBranch?: string }
 
 /**
- * Only explicit reuse checks out the named branch; every other create starts from the base. A VM
- * create picks its base after this check, so it keeps reading the project checkout.
+ * Only explicit reuse checks out the named branch; every other create starts from the base.
  */
 export function setupHooksCreateSource(request: {
   branchIntent?: string
   branchNameOverride?: string
   baseBranch?: string
-  ephemeralVmRecipe?: unknown
 }): SetupHooksCreateSource | undefined {
-  if (request.ephemeralVmRecipe) {
-    return undefined
-  }
   return request.branchIntent === 'open-existing-v2' && request.branchNameOverride
     ? { kind: 'branch', ref: request.branchNameOverride, baseBranch: request.baseBranch }
     : { kind: 'base', baseBranch: request.baseBranch }

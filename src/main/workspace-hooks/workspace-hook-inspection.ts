@@ -16,7 +16,6 @@ const RECOGNIZED_ORCA_YAML_KEYS = new Set([
   'setupAgentStartupPolicy',
   'issueCommand',
   'defaultTabs',
-  'environmentRecipes',
   'worktree'
 ])
 

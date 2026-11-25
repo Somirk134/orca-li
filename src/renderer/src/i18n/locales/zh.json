@@ -2069,13 +2069,6 @@
         "distroMissing": "所选 WSL 发行版不可用，请选择可用发行版，或将此项目切换到 Windows",
         "wslDefault": "WSL"
       },
-      "sidebarWorktreeActivation": {
-        "wakeEphemeralVmFailed": "唤醒临时虚拟机工作区失败"
-      },
-      "ephemeralVmWorkspaceTarget": {
-        "projectRootRegistrationFailed": "在运行时上注册环境模板创建的项目根目录失败",
-        "provisionedRootRequiresSsh": "Provisioned-root 配方目前需要直接 SSH 连接"
-      },
       "blocked": {
         "notification": {
           "fallback": {
@@ -2179,9 +2172,6 @@
         "chatOpenShowDetails": "显示详情",
         "chatOpenHideDetails": "隐藏详情"
       },
-      "ephemeralVmWorktreeCreation": {
-        "sparseCheckoutUnsupported": "Provisioned-root 配方不支持稀疏检出"
-      },
       "worktreeJumpNavigation": {
         "filteredNotice": "此工作树已被侧边栏筛选条件隐藏，工作区已打开，但不会显示在\"空间\"中"
       },
@@ -2241,13 +2231,10 @@
       },
       "pendingWorktreeCreation": {
         "checkingOutFiles": "正在检出文件… {{percent}}%",
-        "provisioningVm": "正在预配虚拟机…",
         "settingUpWorkspace": "正在设置工作区…",
         "preparingWorkspace": "正在准备工作区…",
         "creatingWorktree": "正在创建工作树…",
-        "fetchingBaseBranch": "正在获取基础分支…",
-        "checkingVmEnvironment": "正在检查虚拟机环境…",
-        "vmChecksFailed": "环境检查失败"
+        "fetchingBaseBranch": "正在获取基础分支…"
       },
       "duplicatePairedServers": {
         "ambiguousSameServer": "{{value0}} 和 {{value1}} 是同一台服务器被配对了两次，请在“设置 > 远程 Orca 服务器”中移除其中一个"
@@ -2385,9 +2372,6 @@
           "wslKimiHomeUnavailable": "WSL Kimi 主目录不可用({{distro}})"
         }
       },
-      "ephemeralVm": {
-        "provisionedRootNeedsUpdate": "此虚拟机上的 Orca 服务器无法接管预置的根目录，请更新虚拟机上的 Orca"
-      },
       "executionHostFacts": {
         "sshPlatformWithheld": "SSH 主机尚未报告其操作系统，请连接后重试",
         "runtimePlatformWithheld": "Orca 服务器尚未报告其操作系统，请重新连接后重试",
@@ -2432,15 +2416,6 @@
         "mergeRequest": "合并请求",
         "linkedIssue": "关联的议题",
         "listeningPort": "监听端口"
-      },
-      "environmentSetupAgentLaunch": {
-        "noAgent": "此工作区未检测到已启用的 AI 智能体",
-        "noWorkspace": "请先为此项目打开一个工作区，然后重试"
-      },
-      "ephemeralVmEnvironmentCheck": {
-        "backgroundFailed": "新虚拟机工作区的环境检查失败，请在侧边栏中打开它以继续",
-        "openedDegraded": "正在环境检查未通过的虚拟机上创建工作区",
-        "unreachable": "环境检查未能完成：{{error}}"
       }
     },
     "hooks": {
@@ -3071,13 +3046,8 @@
         "notePasteTooLarge": "笔记字段的粘贴内容过大",
         "createMultiple": "创建更多",
         "waitForSetupBeforeAgent": "等待设置完成后再启动代理",
-        "destroyDisabled": "已禁用销毁",
-        "destroyConfigured": "已配置销毁",
-        "noDestroyConfigured": "未配置销毁",
-        "ephemeralVm": "工作区专属环境",
         "chooseRunTarget": "选择目标",
         "noRunTargets": "此项目还没有可用的运行目标",
-        "perWorkspaceEnvHint": "通过环境模板按需创建环境",
         "branchName": "分支名称",
         "branchNamePlaceholder": "feature/my-branch",
         "connectTimedOut": "连接超时，可能仍在后台连接中",
@@ -4184,9 +4154,7 @@
             "ed2a664f8b": "无法创建工作树",
             "a3346fc6ed": "取消工作树创建",
             "532aea14ce": "取消",
-            "767951265d": "创建工作树时出现问题",
-            "cancelProvisioning": "取消",
-            "vmProvisioningLogEmpty": "正在等待环境模板输出…"
+            "767951265d": "创建工作树时出现问题"
           },
           "PendingNativeChatCreation": {
             "sendBlockedFailed": "请重试创建工作树后再发送",
@@ -4199,18 +4167,6 @@
             "create": "创建工作树",
             "setup": "设置工作区",
             "startAgent": "启动 {{agent}}"
-          },
-          "VmBuildSheet": {
-            "checks": "检查环境",
-            "checksFailed": "虚拟机已启动，但环境检查未通过",
-            "create": "创建工作区",
-            "editRecipe": "编辑环境模板",
-            "fixWithAgent": "使用智能体修复",
-            "openAnyway": "仍然打开",
-            "openAnywayHint": "“仍然打开”会保留此虚拟机并按原样在其上创建工作区，“关闭”则会销毁该虚拟机",
-            "provision": "预配虚拟机",
-            "retryChecks": "重试检查",
-            "title": "正在构建虚拟机"
           }
         }
       },
@@ -6498,27 +6454,21 @@
           "setupChangedTitle": "{{repo}} 的设置脚本已更改 — 运行新版本？",
           "archiveChangedTitle": "{{repo}} 的归档脚本已更改 — 运行新版本？",
           "issueCommandChangedTitle": "{{repo}} 的议题命令已更改 — 运行新版本？",
-          "vmRecipeChangedTitle": "{{repo}} 的 VM 配方已更改 — 运行新版本？",
           "setupRunTitle": "运行 {{repo}} 的设置脚本？",
           "archiveRunTitle": "运行 {{repo}} 的归档脚本？",
           "issueCommandRunTitle": "运行 {{repo}} 的议题命令？",
-          "vmRecipeRunTitle": "运行 {{repo}} 的 VM 配方？",
           "setupChangedBody": "<code>orca.yaml</code> 自您上次批准后已更改。它会在创建此工作区时运行，请在运行前重新审查",
           "archiveChangedBody": "<code>orca.yaml</code> 自您上次批准后已更改。它会在移除此工作区时运行，请在运行前重新审查",
           "issueCommandChangedBody": "<code>orca.yaml</code> 自您上次批准后已更改。它会在启动带有关联议题的此工作区时运行，请在运行前重新审查",
-          "vmRecipeChangedBody": "<code>orca.yaml</code> 自您上次批准后已更改。它会在预配 VM 前运行，请在运行前重新审查",
           "setupRunBody": "此仓库的 <code>orca.yaml</code> 会在创建此工作区时在您的计算机上运行。仅在信任 <repo/> 时运行",
           "archiveRunBody": "此仓库的 <code>orca.yaml</code> 会在移除此工作区时在您的计算机上运行。仅在信任 <repo/> 时运行",
           "issueCommandRunBody": "此仓库的 <code>orca.yaml</code> 会在启动带有关联议题的此工作区时在您的计算机上运行。仅在信任 <repo/> 时运行",
-          "vmRecipeRunBody": "此仓库的 <code>orca.yaml</code> 会在预配 VM 前在您的计算机上运行。仅在信任 <repo/> 时运行",
           "newSetupScript": "新的设置脚本",
           "setupScript": "设置脚本",
           "newArchiveScript": "新的归档脚本",
           "archiveScript": "归档脚本",
           "newIssueCommand": "新的议题命令",
           "issueCommand": "议题命令",
-          "newVmRecipe": "新的 VM 配方",
-          "vmRecipe": "VM 配方",
           "thisRepository": "此仓库"
         },
         "PendingWorktreeRow": {
@@ -6570,9 +6520,9 @@
           "b79b39d865": "删除项目",
           "removeDescriptionSsh": "此操作仅将 {{name}} 从 Orca 中移除，文件仍保留在 {{host}} 上 — 重新添加该 SSH 主机即可恢复",
           "removeDescriptionLocal": "此操作仅将 {{name}} 从 Orca 中移除，文件仍保留在您的磁盘上",
-          "removeDescriptionVmRecipe": "这将从 Orca 中移除 {{name}}，其 VM 配方决定是否永久删除环境及其文件",
           "linkedWorkspaceWarning_other": "此项目中的 {{count}} 个工作区也将从 Orca 中移除",
-          "openTerminalWarning_other": "此项目中打开的 {{count}} 个终端将被关闭"
+          "openTerminalWarning_other": "此项目中打开的 {{count}} 个终端将被关闭",
+          "removeDescriptionRemote": "这会将 {{name}} 从 Orca 中移除，其文件会保留在远程主机上。"
         },
         "SetupGuideSidebarEntry": {
           "b0a7bfc34c": "从侧边栏隐藏",
@@ -6986,12 +6936,7 @@
           "projectGroupRefreshIncomplete": "文件夹扫描提前停止，可能有部分新项目未被找到",
           "projectGroupRefreshSuccess_other": "已将 {{count}} 个项目添加到 {{group}}",
           "projectGroupRefreshing": "正在刷新 {{group}}…",
-          "refreshProjectGroup": "刷新项目",
-          "hostVmResumeFailed": "恢复失败",
-          "hostVmSetupFailed": "配置失败",
-          "hostVmSuspended": "已挂起",
-          "hostVmWaking": "正在唤醒…",
-          "hostVmProvisioning": "正在预配…"
+          "refreshProjectGroup": "刷新项目"
         },
         "WorktreeMetaDialog": {
           "3db0a2a593": "取消",
@@ -7194,9 +7139,6 @@
                 "unverified": "主机无法确认终端已关闭，工作区已保持打开，请检查连接后重试"
               },
               "retry": "工作区已保持打开，请重试，如果问题仍然存在，请检查主机连接",
-              "vm": {
-                "running": "工作区的终端已停止，但其机器无法挂起，仍在运行"
-              },
               "chat": {
                 "partial": "主机无法确认聊天已停止，其他面板可能已关闭，请检查连接后重试"
               }
@@ -11832,76 +11774,6 @@
           "orcaCloudNotConfigured": "设置 ORCA_CLOUD_API_URL 和 ORCA_CLOUD_CLIENT_ID 以在此开发版本中预览 Orca Cloud 登录",
           "deleteAnywayClicked": "已点击“仍然删除”"
         },
-        "EphemeralVmRecipeRow": {
-          "useInWorkspace": "在工作区中使用",
-          "envLimited": "脚本只会收到 passEnv 中列出的变量，以及 PATH、HOME 等基础变量",
-          "envNamesMore": "{{names}} 及另外 {{count}} 个",
-          "envExposedAllowlist": "脚本在这台计算机上运行，并会通过 passEnv 收到这些凭据：{{names}}",
-          "envExposedAll": "脚本在这台计算机上运行，可获得你的全部环境变量，包括 {{names}}，请在环境模板中设置 passEnv，只传递它所需的变量"
-        },
-        "EphemeralVmRuntimesSection": {
-          "cleanupFailed": "清理失败",
-          "cleanupRunning": "正在清理",
-          "cleanupDisabled": "清理已禁用",
-          "running": "运行中",
-          "failed": "失败",
-          "copiedCleanupCommand": "已复制清理命令",
-          "copiedCleanupPayload": "已复制清理载荷",
-          "copyCleanupFailed": "无法复制清理命令",
-          "copyCleanup": "复制命令",
-          "retry": "重试清理",
-          "cleanup": "清理",
-          "cloudVmLoadFailed": "无法加载云虚拟机运行时",
-          "cloudVmCleanupFailedToast": "无法清理云虚拟机运行时",
-          "cloudVmMarkedCleaned": "已将云虚拟机运行时标记为已清理",
-          "cloudVmCleaned": "已清理云虚拟机运行时",
-          "cloudVmRefresh": "刷新云虚拟机运行时",
-          "stoppingCleanup": "正在停止…",
-          "stopCleanup": "停止清理",
-          "cleanupStopped": "清理已停止",
-          "stopCleanupFailed": "无法停止云虚拟机清理",
-          "cca21fb369": "刷新云虚拟机",
-          "provisioning": "正在预配",
-          "untrackedRuntimeHint": "Orca 从未收到这台虚拟机的详细信息，清理时只能凭实例 ID {{instanceId}} 运行销毁操作；如果失败，请在你的提供商处删除该虚拟机，然后将其从此列表中移除",
-          "removeFromList": "从列表中移除",
-          "removeFromListFailed": "无法从列表中移除云虚拟机运行时"
-        },
-        "ephemeralVms": {
-          "search": {
-            "description": "了解仓库自带的环境模板如何为每个工作区提供按需创建、可丢弃的独立环境",
-            "cloudVmTitle": "云虚拟机",
-            "keywordVm": "虚拟机",
-            "keywordSandbox": "沙盒",
-            "keywordCloud": "云",
-            "keywordRecipe": "配方",
-            "keywordEphemeral": "临时"
-          }
-        },
-        "EphemeralVmsPane": {
-          "loadError": "无法加载环境模板",
-          "copyError": "无法复制提示词",
-          "skillDescription": "设置、构建、认证并验证仓库自带的环境模板",
-          "whatTitle": "此技能会与你一起完成",
-          "whatScaffold": "为你的提供商编写环境模板和脚本，可通过 Orca 服务器或 SSH 连接",
-          "whatBuild": "构建可复用的基础镜像，并让代理完成登录",
-          "whatValidate": "验证环境，以便你可以在其上创建工作区",
-          "promptHint": "在任意工作区中，可以这样询问代理：",
-          "copy": "复制",
-          "copied": "已复制",
-          "recipes": "环境模板",
-          "recipesHelp": "orca.yaml 和已启用插件中的配方会显示在这里，可用于启动工作区",
-          "checking": "正在检查环境模板...",
-          "none": "还没有找到环境模板",
-          "cloudVmSkillTitle": "云虚拟机设置技能",
-          "cloudVmRefresh": "刷新云虚拟机环境模板",
-          "setUpWithAgent": "用智能体设置",
-          "setUpWithAgentHint": "在 {{repo}} 中启动你的默认智能体，它会编辑 orca.yaml，反复运行 doctor 检查直到通过，然后创建 PR",
-          "setUpWithAgentNoRepo": "请先添加项目"
-        },
-        "ephemeralVmsExperimentalSetting": {
-          "description": "显示仓库自带按需环境的设置控件和工作区运行目标",
-          "cloudVmToggleLabel": "切换云虚拟机"
-        },
         "SourceControlActionRepoOverrideNote": {
           "agent": "代理",
           "agentArgs": "CLI 参数",
@@ -12235,14 +12107,6 @@
           "invalidPluginError": "此插件的文件无效。修复后请刷新",
           "syntaxFailed": "高亮已停止：此语法出错"
         },
-        "PluginVmRecipeConsentPreview": {
-          "create": "创建",
-          "suspend": "挂起",
-          "resume": "恢复",
-          "destroy": "销毁",
-          "heading": "VM 配方命令",
-          "commandLabel": "{{value0}} · {{value1}} 个命令"
-        },
         "PluginThemeUseNow": {
           "label": "立即使用：",
           "useForLight": "用于浅色：",
@@ -12415,11 +12279,6 @@
           "nameLabel": "名称",
           "optional": "（可选）",
           "headlessHelpPrefix": "在无窗口模式下运行 Orca？请在那台电脑上运行"
-        },
-        "CloudVmSetupGuide": {
-          "cardTitle": "Cloud VM",
-          "cardDescription": "根据环境配方为每个工作区创建",
-          "setUpRecipes": "设置配方"
         },
         "GlobalWorktreeVisibilitySourcesSetting": {
           "saveFailed": "无法保存可见性默认值",
@@ -12663,13 +12522,6 @@
               "credentialName": "您的 Bitbucket 凭证"
             }
           }
-        },
-        "EphemeralVmCleanupStopDialog": {
-          "title": "停止清理？",
-          "description": "虚拟机可能保持运行并产生费用，您可以稍后重试清理",
-          "cancel": "继续清理",
-          "stopping": "正在停止…",
-          "confirm": "停止清理"
         },
         "contrast": {
           "description": "提高文本可读性，或保留终端程序设置的颜色",
@@ -13163,8 +13015,6 @@
           "lastSeen": "上次在线 {{when}}",
           "retry": "重试",
           "pasteAccessLinkHelp": "与已在另一台机器上运行的 Orca 配对",
-          "cloudVm": "Cloud VM",
-          "cloudVmHelp": "根据环境配方为每个工作区创建",
           "addDescriptionShort": "粘贴另一台机器上“共享此电脑”生成的访问链接",
           "installHostPlaceholder": "选择未安装 Orca 的 SSH 主机",
           "oneActiveLink": "1 个有效链接",
@@ -13355,7 +13205,6 @@
           "changeShortcuts": "在“快捷键”中更改",
           "command": "命令",
           "panel": "侧边栏面板",
-          "recipe": "机器配方",
           "access": "可访问",
           "accessLoading": "正在读取插件…",
           "logs": "日志",
@@ -13409,7 +13258,6 @@
           "commands": "命令和面板",
           "catalogLabel": "按目录筛选",
           "editors": "编辑器",
-          "remoteVms": "远程/虚拟机",
           "games": "游戏",
           "agents": "智能体",
           "integrations": "集成"
@@ -13431,7 +13279,6 @@
           "newContributions": "代你执行操作的功能",
           "newEvents": "响应更多 Orca 事件",
           "newPanels": "添加面板",
-          "newRecipes": "机器配方",
           "newShortcuts": "键盘快捷键",
           "update": "更新",
           "replacesAction": "{{value0}} 代替 Orca 自带的 {{value1}} 运行",
@@ -13545,7 +13392,6 @@
           "addsPanel": "添加面板",
           "contentOnly": "仅内容",
           "fullAccess": "完全访问权限",
-          "addsVmRecipes": "添加虚拟机配置",
           "opensAndEditsFiles": "打开并编辑文件",
           "runsPluginCode": "运行插件代码"
         },
@@ -13682,7 +13528,6 @@
           "kitty_not_found": "此计算机上未找到 kitty.conf，请选择一个配置文件，从其他位置导入"
         },
         "RepositoryRemoveProjectSection": {
-          "filesNoteVmRecipe": "虚拟机环境模板会决定是否删除其环境和文件",
           "filesNote": "文件会保留在磁盘上，你之后可以重新添加它",
           "hostCount_other": "{{count}} 个主机",
           "checkoutCount_other": "{{count}} 个仓库副本",
@@ -18423,10 +18268,7 @@
         "statusConnectionIssue": "连接异常",
         "statusDisconnected": "已断开连接",
         "hostStatus": "{{host}} {{status}}",
-        "availabilityTitle": "可用性：{{hosts}}",
-        "statusProvisioning": "正在预配",
-        "statusSuspended": "已挂起",
-        "statusWaking": "正在唤醒"
+        "availabilityTitle": "可用性：{{hosts}}"
       },
       "ShortcutKeyCombo": {
         "07eb4985a1": "双击 {{value0}}"
@@ -24338,30 +24180,6 @@
       "draft": "{{review}}：草稿",
       "merged": "{{review}}：已合并",
       "open": "{{review}}：开放"
-    },
-    "vm": {
-      "menu": {
-        "waking": "正在唤醒虚拟机…",
-        "retryResume": "重试恢复虚拟机",
-        "resume": "恢复虚拟机",
-        "suspend": "挂起虚拟机",
-        "suspendDescription": "关闭此工作区的面板并挂起其虚拟机，打开工作区时会将其唤醒"
-      },
-      "state": {
-        "provisioning": "虚拟机预配中",
-        "suspended": "虚拟机已挂起",
-        "waking": "虚拟机唤醒中",
-        "resumeFailed": "虚拟机恢复失败",
-        "provisionFailed": "虚拟机配置失败"
-      },
-      "hint": {
-        "provisioning": "正在创建虚拟机",
-        "suspended": "已休眠以节省费用，打开工作区即可将其唤醒",
-        "waking": "正在恢复虚拟机并重新连接",
-        "resumeFailed": "无法恢复虚拟机，请右键点击并选择“恢复虚拟机”以重试",
-        "provisionFailed": "虚拟机未创建，或创建过程被中断，请打开设置将其销毁或移除"
-      },
-      "suspendFailed": "挂起虚拟机工作区失败"
     }
   },
   "tabHoverCard": {
@@ -25042,12 +24860,7 @@
       "mixed": "混合状态",
       "repair": "需要重新配对",
       "update": "需要更新",
-      "serverReplaced": "不同的服务器",
-      "resumeFailed": "恢复失败",
-      "setupFailed": "配置失败",
-      "provisioning": "预配中",
-      "suspended": "已挂起",
-      "waking": "唤醒中"
+      "serverReplaced": "不同的服务器"
     },
     "compat": {
       "compatible": "运行时客户端与服务器兼容",
@@ -25060,8 +24873,6 @@
       "managedDeployment": "Orca 为你在 SSH 主机上运行此服务器；无法在此替换或移除其配对。要停用它，请运行 `orca environment stop --environment <name> --yes`，或前往设置 > SSH 主机上的 Orca；如果主机已不存在，请运行 `orca environment forget --environment <name> --yes`",
       "sshAccessChangePending": "此服务器的 SSH 访问更改未完成。替换配对或移除此服务器之前，请在设置 > 远程 Orca 服务器 > 已配对服务器的 SSH 访问下重试或取消更改",
       "sshAccessLinked": "替换配对或移除此服务器之前，请在设置 > 远程 Orca 服务器 > 已配对服务器的 SSH 访问下解除此服务器的 SSH 访问关联",
-      "alreadyPairedCloudWorkspace": "此服务器已作为“{{name}}”配对。它属于一个云工作区，该工作区恢复运行时会再次与其配对",
-      "alreadyPairedCloudIdentity": "此服务器已作为“{{name}}”配对。云工作区的服务器复用了该服务器的身份，因此未保存",
       "alreadyPairedWslHost": "此服务器已作为“{{name}}”配对。Orca 将其作为 WSL 主机管理，因此无法在此替换其配对",
       "alreadyPairedManagedDeployment": "此服务器已作为“{{name}}”配对。Orca 为你在 SSH 主机上运行此服务器；无法在此替换或移除其配对。要停用它，请运行 `orca environment stop --environment <name> --yes`，或前往设置 > SSH 主机上的 Orca；如果主机已不存在，请运行 `orca environment forget --environment <name> --yes`",
       "alreadyPairedSshAccessChangePending": "此服务器已作为“{{name}}”配对。此服务器的 SSH 访问更改未完成。替换配对或移除此服务器之前，请在设置 > 远程 Orca 服务器 > 已配对服务器的 SSH 访问下重试或取消更改",
@@ -25071,8 +24882,7 @@
       "nameTaken": "名为“{{name}}”的服务器已存在",
       "idNeedsNewerOrca": "具有此 ID 的服务器已存在，其格式需要更新版本的 Orca",
       "hostSaveFailed": "Orca 已验证主机，但无法保存。请检查本地设置存储并重试",
-      "repairSaveFailed": "Orca 已验证服务器，但无法保存新的配对。请检查本地设置存储并重试",
-      "repairCloudWorkspace": "此服务器属于一个云工作区，该工作区恢复运行时会再次与其配对"
+      "repairSaveFailed": "Orca 已验证服务器，但无法保存新的配对。请检查本地设置存储并重试"
     }
   },
   "native": {
@@ -25785,39 +25595,6 @@
     "candidateLabels": {
       "codexEnvironment": "Codex 环境",
       "packageManager": "包管理器"
-    }
-  },
-  "ephemeralVm": {
-    "errors": {
-      "repoNotFound": "未找到仓库：{{repoId}}",
-      "remoteRepoUnsupported": "在 v1 中，临时虚拟机环境模板在本地桌面主机上运行",
-      "recipeNotFound": "未找到环境模板：{{recipeId}}",
-      "runtimeNotFound": "未知的临时虚拟机运行时：{{runtimeId}}",
-      "runtimeRepoMissing": "临时虚拟机运行时没有仓库 ID：{{runtimeId}}",
-      "provisionCancelled": "预配已取消",
-      "startRefUnresolved": "无法解析已预配根目录的起始引用：{{ref}}",
-      "defaultStartRefUnresolved": "无法解析已预配根目录的默认起始引用",
-      "recipeExited": "环境模板已退出，退出码为 {{exitCode}}",
-      "recipeResultMissing": "环境模板未生成 JSON 结果",
-      "recipeResultNotJsonObject": "环境模板的 stdout 必须是单个 JSON 对象",
-      "recipeResultPairingCodeInvalid": "环境模板结果中的 pairingCode 不是有效的 Orca 配对码",
-      "recipeResultProjectRootNotAbsolute": "环境模板结果中的 projectRoot 必须是运行时中的绝对路径",
-      "provisionedRootResultRequired": "使用已预配根目录的环境模板必须返回 schemaVersion 2，且 checkoutMode 为 \"provisioned-root\"",
-      "provisionedRootNotConfigured": "环境模板结果请求使用已预配根目录检出模式，但环境模板未配置为使用此模式",
-      "destroyExited": "销毁操作已退出，退出码为 {{exitCode}}",
-      "destroyFailed": "销毁失败",
-      "destroyDisabled": "此环境模板已禁用销毁",
-      "cleanupStopped": "用户已停止清理",
-      "cleanupInterrupted": "清理已中断。请重试清理以继续",
-      "sshTargetRemoveFailed": "无法移除隐藏的 SSH 目标",
-      "recipeExitedWithoutCode": "环境模板已退出，退出码未知",
-      "destroyExitedWithoutCode": "销毁操作已退出，退出码未知",
-      "suspendExited": "挂起操作已退出，退出码为 {{exitCode}}",
-      "suspendExitedWithoutCode": "挂起操作已退出，退出码未知",
-      "resumeExited": "恢复操作已退出，退出码为 {{exitCode}}",
-      "resumeExitedWithoutCode": "恢复操作已退出，退出码未知",
-      "recipeTimedOut": "环境模板的 {{mode}} 步骤未在 {{timeout}} 内完成，Orca 已将其停止，请检查环境模板的输出，如果它需要更长时间，可在 orca.yaml 中调高 timeoutSeconds",
-      "provisionInterrupted": "Orca 在创建此虚拟机时停止了，请将其销毁，以释放提供方的所有资源"
     }
   },
   "installDirAcl": {
@@ -29134,10 +28911,8 @@
     "displayText": {
       "tb0b38488": "适用于 Orca 的 GitHub 主题",
       "tb8aa98fc": "适用于 Orca 的 VS Code 默认主题",
-      "tfc425a57": "Multipass 虚拟机配方",
       "t0f9f5503": "GitHub 官方的 VS Code 主题：Light Default、Dark Default、Dark Dimmed 以及高对比度版本",
-      "t0b4f7e19": "VS Code 默认配色主题的非官方移植版：Dark Modern、Light Modern、Dark+ 和 Light+",
-      "tc86eed7d": "一套经过审核的入门生命周期，适用于一次性的 Multipass 工作区"
+      "t0b4f7e19": "VS Code 默认配色主题的非官方移植版：Dark Modern、Light Modern、Dark+ 和 Light+"
     }
   },
   "checks": {

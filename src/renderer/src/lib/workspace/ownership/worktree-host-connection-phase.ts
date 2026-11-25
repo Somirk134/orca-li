@@ -132,8 +132,7 @@ export function selectWorktreeHostConnectionPhase(
 }
 
 /**
- * The SSH connection this client's browser route dials. A recipe VM's target publishes no SSH
- * state, but its server's tunnel runs over that same connection, so the server's state stands in.
+ * Runtime-owned SSH targets use their server's connection state for the browser tunnel.
  */
 export function resolveBrowserRouteHostConnection(
   state: AppState,

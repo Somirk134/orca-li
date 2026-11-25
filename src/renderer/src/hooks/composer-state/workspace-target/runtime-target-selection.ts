@@ -20,7 +20,6 @@ import { repoIsRemote } from '../../../../../shared/agent-launch/startup/agent-l
 import { buildProjectHostSetupOptions } from '@/lib/workspace/creation/project-host-setup-options'
 import { buildNewWorkspaceCreateTargetOptions } from '@/lib/workspace/creation/new-workspace-project-options'
 import { getRuntimeEnvironmentIdForRepo } from '@/lib/workspace/ownership/repo-runtime-owner'
-import { useEphemeralVmRecipeOptions } from '@/hooks/composer-state/workspace-target/useEphemeralVmRecipeOptions'
 import { selectProjectFirstReason } from './runtime-target-selection-copy'
 import type { ComposerRuntimeTargetSelectionInput } from '../composer-target-input-contracts'
 import type { TuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent'
@@ -33,7 +32,6 @@ export function useComposerRuntimeTargetSelection(input: ComposerRuntimeTargetSe
     activeRepoId,
     eligibleRepos,
     hostOptions,
-    initialEphemeralVmRecipeId,
     pendingInitialWorkspaceTarget,
     projectGroups,
     projectHostSetups,
@@ -249,29 +247,6 @@ export function useComposerRuntimeTargetSelection(input: ComposerRuntimeTargetSe
     [selectedRepo]
   )
 
-  // Key recipes by repo ID; updateRepo object replacement must not erase the user’s selection.
-  const selectedRecipeRepoId = selectedRepo?.id ?? null
-
-  const selectedRecipeRepoConnectionId = selectedRepo?.connectionId ?? null
-
-  // Only probe enabled experiments or hidden features can raise setup errors.
-  const ephemeralVmsEnabled = settings?.experimentalEphemeralVms === true
-
-  const {
-    recipes: ephemeralVmRecipes,
-    selectedRecipeId: selectedEphemeralVmRecipeId,
-    setSelectedRecipeId: setSelectedEphemeralVmRecipeId,
-    error: ephemeralVmRecipeError
-  } = useEphemeralVmRecipeOptions({
-    enabled: ephemeralVmsEnabled,
-    repoId: selectedRecipeRepoId,
-    repoIsGit: selectedRepoIsGit,
-    repoConnectionId: selectedRecipeRepoConnectionId,
-    repoExecutionHostId: selectedRepo ? getRepoExecutionHostId(selectedRepo) : null,
-    projectGroupTarget: isProjectGroupTarget,
-    initialRecipeId: initialEphemeralVmRecipeId
-  })
-
   // Why the shared gate: a paired server's own SSH target is read from that server (#25887).
   const selectedRepoSshGateInput = selectedRepo
     ? selectRepoSshGateInput(
@@ -329,13 +304,6 @@ export function useComposerRuntimeTargetSelection(input: ComposerRuntimeTargetSe
     projectOptions,
     selectedRepoRuntimeEnvironmentId,
     selectedRepoTarget,
-    selectedRecipeRepoId,
-    selectedRecipeRepoConnectionId,
-    ephemeralVmsEnabled,
-    ephemeralVmRecipes,
-    selectedEphemeralVmRecipeId,
-    setSelectedEphemeralVmRecipeId,
-    ephemeralVmRecipeError,
     selectedRepoConnectionId,
     selectedRepoSshState,
     selectedRepoSshStatus,

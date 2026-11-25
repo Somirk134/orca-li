@@ -28,7 +28,6 @@ import { registerMemoryHandlers } from '../memory'
 import { registerRateLimitHandlers } from '../rate-limits'
 import { registerRuntimeHandlers } from '../runtime'
 import { registerRuntimeHostHandlers } from './runtime-host-handler-registration'
-import { registerEphemeralVmHandlers } from '../ephemeral-vm/ephemeral-vm'
 import { registerAiVaultHandlers } from '../ai-vault/ai-vault'
 import { registerAiVaultSearchHandlers } from '../ai-vault/ai-vault-search'
 import { registerNativeChatHandlers } from '../native-chat'
@@ -217,7 +216,6 @@ export async function registerCoreHandlers(
     registerWslMoveWiring(store, runtime)
     registerWslDriveProjectHandlers(store, runtime)
     installProjectRuntimeGitRouter(store)
-    registerEphemeralVmHandlers(store, pluginService)
     // Session history and terminal resume are not chats; skip booting an empty chat journal host.
     const ensureStructuredSessionOwnership = () =>
       ensurePersistedStructuredAgentSessionHostUnlessRefused(() =>

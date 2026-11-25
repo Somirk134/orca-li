@@ -50,7 +50,6 @@ function useInstalledPluginContributionSource(
       languagePacks: ours(languagePacks),
       panels: plugin.panels.map((panel) => panel.title),
       customEditors: plugin.customEditors ?? [],
-      vmRecipes: plugin.vmRecipes?.map((recipe) => recipe.name) ?? [],
       newFiles: plugin.newFiles ?? [],
       statusBarItems: statusBarItemTitles(plugin.statusBarItems),
       mcpServers: plugin.mcpServers ?? []

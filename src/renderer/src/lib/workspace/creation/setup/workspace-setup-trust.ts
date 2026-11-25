@@ -23,7 +23,7 @@ export async function confirmWorkspaceSetupDecision<T extends SetupDecision | un
   isCancelled: () => boolean,
   signal?: AbortSignal,
   createSource?: SetupHooksCreateSource,
-  context: 'workspace' | 'vm' = 'workspace'
+  context: 'workspace' = 'workspace'
 ): Promise<
   | ({ setupDecision: T | 'skip' | 'run'; trustDecision: 'run' | 'skip' } & ApprovedSetupHashes)
   | 'cancelled'

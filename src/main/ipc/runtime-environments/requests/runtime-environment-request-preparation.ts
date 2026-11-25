@@ -9,13 +9,7 @@ import { resolveEnvironment } from '../../../../shared/remote-runtime/host-store
 
 type Expected = { pairingRevision: number | undefined; runtimeId: string | undefined }
 
-/**
- * Prepares the server for a request and holds it to its caller's pairing fence. A recipe VM wake
- * this request asked for re-pairs the server; the caller's fence named the pairing before that
- * wake, so it is checked against the record from before it, and past the fence the request
- * expects the pairing its own wake made, whatever process now serves it. Any other change still
- * refuses the request.
- */
+/** Prepare the server while preserving the caller's pairing and runtime identity fence. */
 export async function prepareFencedRuntimeRequest(
   userDataPath: string,
   environmentId: string,
@@ -27,7 +21,7 @@ export async function prepareFencedRuntimeRequest(
   | { failure: Rpc.RuntimeRpcResponse<never> }
   | { failure: null; environment: KnownRuntimeEnvironment; expected: Expected }
 > {
-  // A stale caller is refused before its request can wake (and re-pair) a VM.
+  // Reject stale callers before preparation can start a managed server.
   const stale = runtimeEnvironmentRevisionFailure(
     await resolveEnvironment(userDataPath, environmentId),
     expected.pairingRevision,
@@ -44,37 +38,19 @@ export async function prepareFencedRuntimeRequest(
     method,
     signal
   )
-  const { environment, wokenPairingRevision: woken } = prepared
-  const failure =
-    woken === null
-      ? runtimeEnvironmentRevisionFailure(
-          environment,
-          expected.pairingRevision,
-          method,
-          expected.runtimeId
-        )
-      : (runtimeEnvironmentRevisionFailure(
-          prepared.before,
-          expected.pairingRevision,
-          method,
-          expected.runtimeId
-        ) ??
-        // Past its own wake, the request is held to exactly the pairing that wake made.
-        runtimeEnvironmentRevisionFailure(environment, woken, method))
+  const { environment } = prepared
+  const failure = runtimeEnvironmentRevisionFailure(
+    environment,
+    expected.pairingRevision,
+    method,
+    expected.runtimeId
+  )
   if (failure) {
     return { failure }
   }
   return {
     failure: null,
     environment,
-    expected:
-      woken === null
-        ? expected
-        : {
-            pairingRevision: expected.pairingRevision === undefined ? undefined : woken,
-            // The resumed server may be a new process the saved record has not learned yet; the
-            // new pairing already authenticates it.
-            runtimeId: undefined
-          }
+    expected
   }
 }

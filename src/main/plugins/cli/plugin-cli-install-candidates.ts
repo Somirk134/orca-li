@@ -16,7 +16,6 @@ import {
 } from '../../../shared/plugins/installation/plugin-install-source-info'
 import type { PluginInstallSource } from '../../../shared/plugins/installation/plugin-install-lockfile'
 import type { PluginManifest } from '../../../shared/plugins/manifest/plugin-manifest'
-import type { PluginVmRecipeIdentities } from '../../../shared/plugins/approval/plugin-update-access-growth'
 import type { PluginMarketplaceInstallResult } from '../catalog/plugin-marketplace-installer'
 import { resolvePluginGitSource } from '../installation/plugin-git-ref-resolution'
 import { pluginInstallTrustError } from '../installation/plugin-install-trust'
@@ -39,7 +38,6 @@ export type PluginCliInstallCandidate = {
   contentHash: string
   consentFingerprint: string
   resolvedCommit: string | null
-  vmRecipeIdentities?: PluginVmRecipeIdentities
   source: PluginInstallSourceInfo
   location: PluginInstallLocation
   install: () => Promise<PluginMarketplaceInstallResult>

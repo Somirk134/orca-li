@@ -51,13 +51,6 @@ function describeSleepFailure(error: unknown): string {
   )
 }
 
-function describeVmSuspendFailure(): string {
-  return translate(
-    'auto.components.sidebar.sleep.worktree.flow.vm.running',
-    "The workspace's terminals stopped, but its machine couldn't be suspended and is still running."
-  )
-}
-
 function describeChatStopFailure(): string {
   return translate(
     'auto.components.sidebar.sleep.worktree.flow.chat.partial',
@@ -68,18 +61,17 @@ function describeChatStopFailure(): string {
 export async function runSleepWorktrees(
   worktreeIds: readonly string[]
 ): Promise<WorkspaceSleepResult[]> {
-  const { errors, results, vmStillRunningIds } = await sleepWorktreesReportingFailures(
-    worktreeIds,
-    { markChatsAsleep: true }
-  )
-  toastSleepFailures(new Set(worktreeIds).size, errors, vmStillRunningIds.length > 0)
+  const { errors, results } = await sleepWorktreesReportingFailures(worktreeIds, {
+    markChatsAsleep: true
+  })
+  toastSleepFailures(new Set(worktreeIds).size, errors)
   return results
 }
 
 /** A phone or CLI's sleep that did not fully succeed: the same toast as the window's own Sleep. */
 export function toastWorkspaceSleepOutcome(outcome: WorkspaceSleepOutcome): void {
   const errors = outcomeErrors(outcome)
-  toastSleepFailures(1, errors, outcome.vmSuspendFailure !== undefined)
+  toastSleepFailures(1, errors)
 }
 
 function outcomeErrors(outcome: WorkspaceSleepOutcome): string[] {
@@ -89,14 +81,7 @@ function outcomeErrors(outcome: WorkspaceSleepOutcome): string[] {
   return outcome.chatFailed ? [describeChatStopFailure()] : []
 }
 
-function toastSleepFailures(
-  workspaceCount: number,
-  errors: readonly string[],
-  vmStillRunning: boolean
-): void {
-  if (vmStillRunning) {
-    toast.warning(describeVmSuspendFailure())
-  }
+function toastSleepFailures(workspaceCount: number, errors: readonly string[]): void {
   if (errors.length > 0) {
     // Why: callers are fire-and-forget; surface actionable teardown failures after restoring retryable UI state.
     toast.error(
@@ -120,8 +105,6 @@ export type WorktreeSleepOutcome = {
   /** Every workspace not verifiably slept, including one whose chat stop went unconfirmed. */
   failedWorktreeIds: string[]
   errors: string[]
-  /** Slept, but the VM suspend failed: the workspace is asleep and its machine still runs. */
-  vmStillRunningIds: string[]
   results: WorkspaceSleepResult[]
 }
 
@@ -134,7 +117,7 @@ export async function sleepWorktreesReportingFailures(
   // Host twins share one ID and must sleep only once.
   const worktreeIds = [...new Set(requestedWorktreeIds)]
   if (worktreeIds.length === 0) {
-    return { failedWorktreeIds: [], errors: [], vmStillRunningIds: [], results: [] }
+    return { failedWorktreeIds: [], errors: [], results: [] }
   }
   const state = useAppStore.getState()
   const errors: string[] = []
@@ -163,17 +146,12 @@ export async function sleepWorktreesReportingFailures(
           )
       : []
   const results: WorkspaceSleepResult[] = []
-  const vmStillRunningIds: string[] = []
   for (const outcome of outcomes) {
     if (outcome.failure !== undefined) {
       console.error('[sleep-worktree] sleep failed', outcome)
       failedWorktreeIds.add(outcome.worktreeId)
     }
     errors.push(...outcomeErrors(outcome))
-    if (outcome.vmSuspendFailure !== undefined) {
-      console.error('[sleep-worktree] VM suspend failed', outcome)
-      vmStillRunningIds.push(outcome.worktreeId)
-    }
     const completed = outcome.failure === undefined && !outcome.chatFailed
     results.push(
       ...outcome.receipts.map((receipt) => ({
@@ -191,7 +169,6 @@ export async function sleepWorktreesReportingFailures(
       ])
     ],
     errors: [...new Set(errors)],
-    vmStillRunningIds,
     results
   }
 }
