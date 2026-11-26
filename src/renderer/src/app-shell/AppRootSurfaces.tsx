@@ -38,7 +38,6 @@ const StatusBar = lazy(() =>
   import('../components/status-bar/StatusBar').then((module) => ({ default: module.StatusBar }))
 )
 const SetupGuideModal = lazy(() => import('../components/setup-guide/SetupGuideModal'))
-const FeatureWallModal = lazy(() => import('../components/feature-wall/FeatureWallModal'))
 const FeatureTipsModal = lazy(() => import('../components/feature-tips/FeatureTipsModal'))
 const AddRepoDialog = lazy(
   () => import('../components/sidebar/project-admission/dialog/AddRepoDialog')
@@ -235,11 +234,6 @@ export const AppRootSurfaces = memo(function AppRootSurfaces(props: {
         {mountedLazyModalIds.has('setup-guide') ? (
           <ModalBoundary boundaryId="modal.setup-guide" resetKey={activeModal === 'setup-guide'}>
             <SetupGuideModal />
-          </ModalBoundary>
-        ) : null}
-        {mountedLazyModalIds.has('feature-wall') ? (
-          <ModalBoundary boundaryId="modal.feature-wall" resetKey={activeModal === 'feature-wall'}>
-            <FeatureWallModal />
           </ModalBoundary>
         ) : null}
         {mountedLazyModalIds.has('feature-tips') ? (

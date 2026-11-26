@@ -1037,7 +1037,6 @@
   "menu": {
     "checkForUpdates": "检查更新...",
     "settings": "设置",
-    "exploreOrca": "探索 Orca",
     "gettingStarted": "Orca 入门",
     "reportCrash": "报告崩溃...",
     "file": "文件",
@@ -13756,64 +13755,9 @@
             "1f9468c5c9": "{{value0}} 不支持",
             "unsupportedAgent": "不支持 {{agent}}。请选择 Claude、Codex 或自定义"
           },
-          "BrowserAnimatedVisual": {
-            "46df009982": "开始免费试用",
-            "25f15c2219": "专业版",
-            "59ae327405": "入门版",
-            "9e0f530390": "定价",
-            "0ce7c24b4d": "处理中…",
-            "f2034c4930": ">",
-            "6e4616d039": "Claude",
-            "0f8481e1a7": "发送给 Claude",
-            "3d2352f94b": "描述一下变化……",
-            "d8856b604a": "div.pricing-grid > div.card.starter:nth-of-type(1) > a.cta",
-            "7da6eed7bf": "localhost:3000",
-            "0a2bd01c02": "新浏览器选项卡",
-            "04096318ab": "终端 1",
-            "eb88125c6f": "✓ 已验证 — 免费试用仍然有效",
-            "051c97d15a": ".pp-card[data-card=\"starter\"] .pp-cta",
-            "4fa59ca545": "✓ 更新",
-            "1bec24acc1": "@keyframes browserFlash { 0% { opacity: 0; } 20% { opacity: 0.85; } 100% { opacity: 0; } } @keyframes browserTabIn { from { opacity: 0; transform: translateY(-2px); } to { opacity: 1; transform: none; } } @keyframes browserViewIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }",
-            "73bbb46073": "/定价",
-            "f39be6ca14": "/报名"
-          },
           "BrowserUseSkillSetupCard": {
             "cbc45022d4": "使代理能够在 Orca 浏览器中导航和验证页面",
             "d5bb1cd4ba": "浏览器使用技能"
-          },
-          "EditorAnimatedVisual": {
-            "7a763daf2f": "斜体",
-            "8521536429": "粗体 ·",
-            "8341391520": "用于块·",
-            "3fe42a1da0": "类型",
-            "8268b2376b": "代码块",
-            "37fa4948ce": "项目符号列表",
-            "f25687c588": "引用",
-            "abbdeea15d": "基本块",
-            "a26a68d30c": "标题 2",
-            "722170663a": "标题 1",
-            "1fb29ad710": "标题",
-            "4426aab46f": "新图块落地后更新文档索引",
-            "95f0c3a46f": "在新机器上对安装流程进行冒烟测试",
-            "22ae7b4d9d": "给团队的一句简短说明——在发布前汇总剩余工作",
-            "5a55c00a81": "推出计划",
-            "218503f9f3": "自动保存",
-            "cda56c5915": "笔记/launch-plan.md",
-            "e16479c1c5": "[data-slash-menu] [data-slash-row].slash-active { background: rgba(24,24,27,0.07); box-shadow: inset 0 0 0 1px rgba(24,24,27,0.06); } [data-md-active-line][data-role=\"active\"] { color: rgb(113 113 122); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; } [data-md-active-line][data-role=\"h1\"] { color: inherit; font-family: inherit; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; margin-top: 6px; } [data-md-caret] { display: inline-block; width: 1.5px; height: 1em; background: currentColor; vertical-align: -2px; margin-left: 1px; animation: md-caret-blink 1.05s steps(1) infinite; } @keyframes md-caret-blink { 0%, 50% { opacity: 1 } 51%, 100% { opacity: 0 } } @keyframes md-block-in { from { opacity: 0; transform: translateY(-2px); } to { opacity: 1; transform: none; } } @keyframes md-cursor-ripple { 0% { transform: scale(0.4); opacity: 0.9; } 100% { transform: scale(1.4); opacity: 0; } } [data-clicking=\"1\"] [data-cursor-ripple] { animation: md-cursor-ripple 460ms ease-out forwards; }"
-          },
-          "FeatureWallBody": {
-            "25ec5356d6": "设置"
-          },
-          "FeatureWallModal": {
-            "33dca8bbbe": "Orca 的一个简短的、逐个工作流程的浏览",
-            "3567e147c8": "了解 Orca"
-          },
-          "FeatureWallPreview": {
-            "a666384798": "也在这个工作流程中"
-          },
-          "FeatureWallRail": {
-            "69ea857689": "已完成",
-            "7593d15f94": "工作流程"
           },
           "FeatureWallSetupChecklist": {
             "1a6a7d6c80": "设置",
@@ -13831,97 +13775,6 @@
             "f0bbf7da77": "尝试一下",
             "522cce9e33": "添加项目",
             "addProjectFirst": "请先添加一个你想参与的项目"
-          },
-          "FeatureWallTourPanel": {
-            "af7d622f6f": "可选"
-          },
-          "KeepAwakeCard": {
-            "209713d3c7": "可选"
-          },
-          "ReviewNotesAnimatedVisual": {
-            "5dbd27c4c2": "Codex",
-            "09094f25e2": "Claude Code",
-            "294aaff104": "发送注释至",
-            "ea4e45b71b": "添加备注",
-            "271ea0cbf3": "取消",
-            "a7a89d8f94": "线",
-            "5cb213f967": "AI 笔记",
-            "1eee3a397e": "src/server/migrate.ts(差异)"
-          },
-          "ReviewPRViewAnimatedVisual": {
-            "7c2808ecff": "合并前截断",
-            "c2062da7ec": "标准错误",
-            "6f4c2d7cb7": "添加承保案例",
-            "71828fba75": "我们可以将失败的命令包含在诊断负载中吗？",
-            "fb1a856b6d": "打开",
-            "7a8b896e11": "评论",
-            "ca36f7b27c": "通过",
-            "25f6838e43": "Lint",
-            "2ef0b97954": "类型检查",
-            "8ed213397c": "执行中",
-            "d340c052fb": "核实",
-            "9a097cae12": "1 待定",
-            "2f37142229": "压缩合并",
-            "0aab7ab84a": "添加本地诊断错误跟踪",
-            "dfe313e0c9": "打开",
-            "6e3f5223c5": "资源管理器",
-            "ab2901bce6": "检查项",
-            "d7f80060ca": "源代码控制",
-            "8e715588e4": "搜索",
-            "a6c8b9e32f": "检查已通过",
-            "f4d5e1a7b2": "3 个检查"
-          },
-          "ReviewShipAnimatedVisual": {
-            "4d99496b8c": "创建 PR",
-            "62544e0852": "取消",
-            "bcd5cae3c4": "PR 描述",
-            "3774b80eae": "描述",
-            "07da9245cc": "PR 标题",
-            "54a093c52d": "标题",
-            "3b9b96d6a6": "main",
-            "ce7d5d3a18": "基础分支",
-            "e4473d438f": "用 AI 生成",
-            "c30cd930ff": "创建 PR",
-            "ea0100dd15": "查看全部",
-            "e725000cd7": "更改",
-            "a079083a6c": "提交",
-            "7347fa5839": "信息",
-            "d1a7f15876": "使用 AI 生成提交信息",
-            "cd8a3a39d7": "领先 3 个提交"
-          },
-          "TasksAnimatedVisual": {
-            "b68c92fbdc": "启动工作区",
-            "4331c4d0f8": "打开",
-            "b13375617e": "工作树选择器截断名称",
-            "fe47c9c9e8": "工作区准备就绪",
-            "61ffda7601": "创建工作区",
-            "readingIssue": "正在读取议题 #{{number}}…"
-          },
-          "WorkbenchAnimatedVisual": {
-            "633a91e358": "思考中…",
-            "932c4b3a97": ">",
-            "ca2cfbf188": "向下拆分终端",
-            "e370fa8c2b": "向右拆分终端",
-            "b85eab49dd": "src/auth/session.ts",
-            "99f5224f1e": "编辑",
-            "0d93c298a7": "抛出 src/auth",
-            "17cfdc3344": "格雷普",
-            "9923847785": "读",
-            "c0eb94125e": "审查授权边缘情况",
-            "431ca9842a": "Claude Code 会话已开始",
-            "000106adfe": "claude",
-            "7d9f1d5f7d": "(0.8秒)",
-            "944199e54a": "› 购物车总更新",
-            "623881d72e": "checkout.spec.ts",
-            "5c5cbd783f": "(1.2秒)",
-            "3261c6853b": "› 可以登录",
-            "defe550fe2": "login.spec.ts",
-            "0b20782e0f": "使用 4 名工作人员运行 12 项测试",
-            "4371cc9931": "pnpm playwright test",
-            "16877e038d": "向下拆分",
-            "a2b114dad0": "向右拆分 ·",
-            "0bc9ad0cd1": "同一窗格：",
-            "fc84f17fe7": "Codex 会话已开始"
           },
           "agent": {
             "capability": {
@@ -13941,13 +13794,6 @@
           },
           "feature": {
             "wall": {
-              "usage": {
-                "tracking": {
-                  "b94ec70eda": "未设置跟踪",
-                  "cc39a87288": "已连接·系统默认",
-                  "00087eecb2": "已连接 · {{value0}}"
-                }
-              },
               "setup": {
                 "checklist": {
                   "localized": {
@@ -13974,63 +13820,6 @@
               }
             }
           },
-          "review": {
-            "animated": {
-              "visual": {
-                "shared": {
-                  "e7894927a2": "Codex",
-                  "9deecb021c": "Claude"
-                }
-              }
-            },
-            "notes": {
-              "diff": {
-                "rows": {
-                  "f621c734f8": "注释 · 行"
-                }
-              }
-            }
-          },
-          "agents": {
-            "orchestration": {
-              "OrchestrationPage": {
-                "30b509a467": "2 个子工作区",
-                "862605d066": "2 个子工作区",
-                "coordinatorName": "重新设计身份验证流程",
-                "childPr1Name": "PR 1/2: 迁移 users.sql",
-                "childPr2Name": "PR 2/2: withSession 中间件"
-              },
-              "StatusesPage": {
-                "2f549fc0ba": "src/auth/session.test.ts",
-                "139e3d7458": "已更新",
-                "7b26349cb2": "pnpm 迁移最新",
-                "78f0318ac1": "想跑",
-                "79971d1539": "重新设计身份验证流程"
-              },
-              "UsageAccountsCard": {
-                "6986b36708": "表面利率限制和内联掉期账户",
-                "d90d2e1f6d": "跟踪会话和每周使用情况",
-                "8919321417": "Codex 登录失败",
-                "c7b90c140b": "添加了 Codex 账户",
-                "9ddeb558f9": "已添加 Claude 账户",
-                "29d0653961": "登入",
-                "945865332e": "登录",
-                "accountStatusUnknown": "账户状态未知",
-                "4e71d72912": "Claude 登录失败"
-              },
-              "UsagePage": {
-                "64265cb295": "29% 已用 5小时",
-                "be5a165875": "切换到",
-                "277a9c65a9": "Codex 账户",
-                "4dce5ca3aa": "4d 3h后重置",
-                "05ce4ecdd3": "已用 38%",
-                "0470aaed99": "每周",
-                "f421abf962": "会话",
-                "5e45fb1238": "更新于 1 分钟前",
-                "6a4b1d3c38": "Codex"
-              }
-            }
-          },
           "FeatureWallBrowserAction": {
             "5022c43a88": "无法打开浏览器",
             "c9eb68b474": "此工作树尚无可用的工作区组",
@@ -14040,29 +13829,6 @@
             "78e65f19d9": "浏览器设置失败",
             "b7345c18db": "发生了意外错误",
             "5f97caf76b": "正在安装…"
-          },
-          "ConnectIntegrationsList": {
-            "33b650af52": "连接团队用于跟踪工作的地方，Orca 会在启动工作区时自动附上议题标题、链接和上下文",
-            "list_end": "，以及",
-            "list_pair": " 和 ",
-            "list_mid": ", ",
-            "code_host_tasks_caption": "代码托管平台的议题也可以作为任务使用",
-            "review_step_title": "在代理工作时查看 PR 状态",
-            "review_step_description": "连接评审提供方，让 Orca 显示 PR 或 MR 状态、检查和评审",
-            "task_step_title": "无需离开 Orca，即可让代理处理任务",
-            "reviewConnectedSummary": "<provider>{{provider}}</provider> 已连接，可查看审查状态",
-            "tasksConnectedSummary": "<sources/> 已连接，可用于任务",
-            "githubTasksSummary": "<provider>{{provider}}</provider> 的议题可用作任务 · 如果团队在 Linear 中规划工作，请添加 Linear"
-          },
-          "connect": {
-            "integration": {
-              "step": {
-                "0f47ff17c6": "更改",
-                "5538eb6743": "完成",
-                "open_step": "打开",
-                "close_step": "关闭"
-              }
-            }
           },
           "FullDiskAccessSetupPrompt": {
             "bbb3f1e404": "检查中",
@@ -14074,11 +13840,6 @@
             "0d6efe9cf4": "当项目或工作树位于受保护文件夹时，建议在 macOS 上开启",
             "dac08ec03e": "正在打开...",
             "6e3d62b816": "打开完全磁盘访问权限"
-          },
-          "FeatureWallTourSurface": {
-            "reopenHint": "可随时从 帮助 > 探索 Orca 重新打开",
-            "done": "完成",
-            "continue": "继续"
           }
         },
         "tips": {
@@ -22466,109 +22227,6 @@
         "prHeadBranchMissing": "PR #{{number}} 没有源分支",
         "forkHeadUnresolved": "获取后，无法解析来自 fork 的 PR #{{number}} 的头部引用",
         "headShaEmpty": "解析 PR #{{number}} 的头部引用时得到空 SHA"
-      }
-    }
-  },
-  "featureWall": {
-    "workflows": {
-      "workspaces": {
-        "title": "工作区",
-        "lede": "Orca 为每项任务分配独立的工作区，让智能体能够并行工作"
-      },
-      "tasks": {
-        "title": "任务",
-        "lede": "直接从 GitHub 或 Linear 开始工作"
-      },
-      "agents": {
-        "title": "智能体",
-        "lede": "同时运行多个智能体，跟踪进度，并在需要时通过自动化操控 Orca"
-      },
-      "workbench": {
-        "title": "工作台",
-        "lede": "将常用的终端配置带入 Orca，再拆分窗格，让服务器、测试、日志和智能体并排运行"
-      },
-      "review": {
-        "title": "代码评审",
-        "lede": "审阅更改，留下有针对性的反馈，再发送给智能体"
-      }
-    },
-    "steps": {
-      "statuses": {
-        "name": "可见性",
-        "subtitle": "智能体可见性",
-        "description": "了解哪些智能体正在工作、等待、处于活跃状态或已被阻塞"
-      },
-      "orchestration": {
-        "name": "编排",
-        "description": "让智能体管理和协调 Orca 工作区，以执行更大规模的任务"
-      },
-      "usage": {
-        "name": "用量",
-        "description": "查看所有已连接账户的用量和速率限制，掌握切换账户的时机"
-      },
-      "terminal": {
-        "name": "终端",
-        "description": "同时查看智能体、测试和开发日志"
-      },
-      "editor": {
-        "name": "编辑器",
-        "description": "使用 Notion 风格的 Markdown 编辑器，无需离开 Orca 即可记笔记"
-      },
-      "browser": {
-        "name": "浏览器",
-        "description": "在 Orca 浏览器中运行应用，将选中的 UI 元素发送给智能体，并让智能体与你的网页交互"
-      },
-      "notes": {
-        "name": "笔记",
-        "subtitle": "笔记与差异",
-        "description": "向智能体发送有针对性的评审笔记"
-      },
-      "prView": {
-        "name": "PR 检查项",
-        "subtitle": "PR 检查项与评论",
-        "description": "在“检查项”标签页中查看 PR 状态"
-      },
-      "ship": {
-        "name": "借助 AI 交付",
-        "description": "让 AI 为你准备提交和 PR 草稿"
-      }
-    },
-    "tiles": {
-      "tile01": {
-        "title": "并行工作区编排"
-      },
-      "tile02": {
-        "title": "Ghostty 级终端"
-      },
-      "tile03": {
-        "title": "原生集成 GitHub 与 Linear"
-      },
-      "tile04": {
-        "title": "支持的 CLI 智能体"
-      },
-      "tile05": {
-        "title": "内嵌浏览器 + 设计模式"
-      },
-      "tile06": {
-        "title": "远程工作区"
-      },
-      "tile07": {
-        "title": "Monaco 编辑器，拖给智能体"
-      },
-      "tile08": {
-        "title": "行内评审，反馈给智能体"
-      },
-      "tile09": {
-        "title": "Orca CLI"
-      },
-      "tile10": {
-        "title": "键盘优先"
-      },
-      "tile11": {
-        "title": "掌握用量与速率限制"
-      },
-      "tile12": {
-        "title": "PDF、图片、CSV、Markdown"
       }
     }
   },

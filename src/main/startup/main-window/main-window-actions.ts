@@ -293,10 +293,6 @@ function resolveMenuTargetRenderer(targetWindow?: BrowserWindow | null): WebCont
   return mainWindow.webContents
 }
 
-export function sendOpenFeatureTour(targetWindow?: BrowserWindow | null): void {
-  resolveMenuTargetRenderer(targetWindow)?.send('ui:openFeatureTour')
-}
-
 export function sendOpenSetupGuide(targetWindow?: BrowserWindow | null): void {
   resolveMenuTargetRenderer(targetWindow)?.send('ui:openSetupGuide')
 }

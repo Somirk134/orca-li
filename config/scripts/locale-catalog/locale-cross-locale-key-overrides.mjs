@@ -7,7 +7,6 @@ export const CROSS_LOCALE_KEY_OVERRIDES = {
     fr: 'Réflexion en cours',
     es: 'Pensando'
   },
-  'auto.components.feature.wall.WorkbenchAnimatedVisual.633a91e358': { zh: '思考中…' },
   'auto.components.TaskPage.524f095d55': {
     zh: '待评审',
     ja: 'レビュー待ち'

@@ -890,7 +890,6 @@
   "menu": {
     "checkForUpdates": "アップデートを確認…",
     "settings": "設定",
-    "exploreOrca": "Orca を探索",
     "gettingStarted": "Orca を使い始める",
     "reportCrash": "クラッシュを報告…",
     "file": "ファイル",
@@ -13532,64 +13531,9 @@
             "1f9468c5c9": "{{value0}} はサポートされていません",
             "unsupportedAgent": "{{agent}} はサポートされていません。Claude、Codex、カスタムのいずれかを選択してください。"
           },
-          "BrowserAnimatedVisual": {
-            "46df009982": "無料トライアルを開始する",
-            "25f15c2219": "プロ",
-            "59ae327405": "スターター",
-            "9e0f530390": "価格設定",
-            "0ce7c24b4d": "処理中…",
-            "f2034c4930": ">",
-            "6e4616d039": "Claude",
-            "0f8481e1a7": "Claude に送る",
-            "3d2352f94b": "変化を説明してください…",
-            "d8856b604a": "div.pricing-grid > div.card.starter:nth-of-type(1) > a.cta",
-            "7da6eed7bf": "localhost:3000",
-            "0a2bd01c02": "新規ブラウザタブ",
-            "04096318ab": "ターミナル 1",
-            "eb88125c6f": "✓ 検証済み – 無料お試し版はまだ機能します。",
-            "051c97d15a": ".pp-card[data-card=\"starter\"] .pp-cta",
-            "4fa59ca545": "✓ 更新されました",
-            "1bec24acc1": "@keyframes browserFlash { 0% { opacity: 0; } 20% { opacity: 0.85; } 100% { opacity: 0; } } @keyframes browserTabIn { from { opacity: 0; transform: translateY(-2px); } to { opacity: 1; transform: none; } } @keyframes browserViewIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }",
-            "73bbb46073": "/pricing",
-            "f39be6ca14": "/signup"
-          },
           "BrowserUseSkillSetupCard": {
             "cbc45022d4": "Agent が Orca のブラウザでページに移動して確認できるようにします。",
             "d5bb1cd4ba": "ブラウザ使用スキル"
-          },
-          "EditorAnimatedVisual": {
-            "7a763daf2f": "イタリック",
-            "8521536429": "太字 ·",
-            "8341391520": "ブロック用 ·",
-            "3fe42a1da0": "タイプ",
-            "8268b2376b": "コードブロック",
-            "37fa4948ce": "箇条書きリスト",
-            "f25687c588": "引用",
-            "abbdeea15d": "基本ブロック",
-            "a26a68d30c": "見出し2",
-            "722170663a": "見出し1",
-            "1fb29ad710": "見出し",
-            "4426aab46f": "新規タイルが表示されたら、ドキュメントインデックスを更新します。",
-            "95f0c3a46f": "新しいマシンでインストールフローをスモークテストします。",
-            "22ae7b4d9d": "チームへの簡単なメモ — 出荷前に残っているものをまとめます。",
-            "5a55c00a81": "起動プラン",
-            "218503f9f3": "自動保存された",
-            "cda56c5915": "メモ / launch-plan.md",
-            "e16479c1c5": "[data-slash-menu] [data-slash-row].slash-active { background: rgba(24,24,27,0.07); box-shadow: inset 0 0 0 1px rgba(24,24,27,0.06); } [data-md-active-line][data-role=\"active\"] { color: rgb(113 113 122); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; } [data-md-active-line][data-role=\"h1\"] { color: inherit; font-family: inherit; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; margin-top: 6px; } [data-md-caret] { display: inline-block; width: 1.5px; height: 1em; background: currentColor; vertical-align: -2px; margin-left: 1px; animation: md-caret-blink 1.05s steps(1) infinite; } @keyframes md-caret-blink { 0%, 50% { opacity: 1 } 51%, 100% { opacity: 0 } } @keyframes md-block-in { from { opacity: 0; transform: translateY(-2px); } to { opacity: 1; transform: none; } } @keyframes md-cursor-ripple { 0% { transform: scale(0.4); opacity: 0.9; } 100% { transform: scale(1.4); opacity: 0; } } [data-clicking=\"1\"] [data-cursor-ripple] { animation: md-cursor-ripple 460ms ease-out forwards; }"
-          },
-          "FeatureWallBody": {
-            "25ec5356d6": "設定"
-          },
-          "FeatureWallModal": {
-            "33dca8bbbe": "Orca のワークフローごとの短いツアー。",
-            "3567e147c8": "Orca を知る"
-          },
-          "FeatureWallPreview": {
-            "a666384798": "このワークフローでも"
-          },
-          "FeatureWallRail": {
-            "69ea857689": "完了",
-            "7593d15f94": "ワークフロー"
           },
           "FeatureWallSetupChecklist": {
             "1a6a7d6c80": "設定",
@@ -13607,97 +13551,6 @@
             "f0bbf7da77": "試してみる",
             "522cce9e33": "プロジェクトを追加",
             "addProjectFirst": "まず、作業したいプロジェクトを追加してください。"
-          },
-          "FeatureWallTourPanel": {
-            "af7d622f6f": "任意"
-          },
-          "KeepAwakeCard": {
-            "209713d3c7": "任意"
-          },
-          "ReviewNotesAnimatedVisual": {
-            "5dbd27c4c2": "Codex",
-            "09094f25e2": "Claude Code",
-            "294aaff104": "メモの送信先",
-            "ea4e45b71b": "メモを追加",
-            "271ea0cbf3": "キャンセル",
-            "a7a89d8f94": "ライン",
-            "5cb213f967": "AIメモ",
-            "1eee3a397e": "src/server/移行.ts (差分)"
-          },
-          "ReviewPRViewAnimatedVisual": {
-            "7c2808ecff": "マージ前の切り捨て。",
-            "c2062da7ec": "標準エラー",
-            "6f4c2d7cb7": "対象ケースを追加",
-            "71828fba75": "失敗したコマンドを診断ペイロードに含めることはできますか?",
-            "fb1a856b6d": "開く",
-            "7a8b896e11": "コメント",
-            "ca36f7b27c": "通過",
-            "25f6838e43": "lint",
-            "2ef0b97954": "タイプチェック",
-            "8ed213397c": "実行中",
-            "d340c052fb": "確認する",
-            "9a097cae12": "保留中 1 件",
-            "2f37142229": "スカッシュしてマージする",
-            "0aab7ab84a": "ローカル診断エラー追跡を追加する",
-            "dfe313e0c9": "開く",
-            "6e3f5223c5": "エクスプローラ",
-            "ab2901bce6": "チェック",
-            "d7f80060ca": "ソース管理",
-            "8e715588e4": "検索",
-            "a6c8b9e32f": "チェックに合格しました",
-            "f4d5e1a7b2": "チェック 3 件"
-          },
-          "ReviewShipAnimatedVisual": {
-            "4d99496b8c": "PR を作成",
-            "62544e0852": "キャンセル",
-            "bcd5cae3c4": "PR の説明",
-            "3774b80eae": "説明",
-            "07da9245cc": "PR のタイトル",
-            "54a093c52d": "タイトル",
-            "3b9b96d6a6": "main",
-            "ce7d5d3a18": "ベースブランチ",
-            "e4473d438f": "AIで生成",
-            "c30cd930ff": "PR の作成",
-            "ea0100dd15": "すべて見る",
-            "e725000cd7": "変更点",
-            "a079083a6c": "Commit",
-            "7347fa5839": "メッセージ",
-            "d1a7f15876": "AIでコミットメッセージを生成",
-            "cd8a3a39d7": "3 コミット進んでいます"
-          },
-          "TasksAnimatedVisual": {
-            "b68c92fbdc": "ワークスペースを開始",
-            "4331c4d0f8": "オープン",
-            "b13375617e": "ワークツリーピッカーが名前を切り捨てる",
-            "fe47c9c9e8": "ワークスペースの準備完了",
-            "61ffda7601": "ワークスペースの作成",
-            "readingIssue": "Issue #{{number}} を読み取り中…"
-          },
-          "WorkbenchAnimatedVisual": {
-            "633a91e358": "思考中…",
-            "932c4b3a97": ">",
-            "ca2cfbf188": "ターミナルを下に分割",
-            "e370fa8c2b": "ターミナルを右に分割",
-            "b85eab49dd": "src/auth/session.ts",
-            "99f5224f1e": "編集",
-            "0d93c298a7": "throw src/auth",
-            "17cfdc3344": "グレップ",
-            "9923847785": "読む",
-            "c0eb94125e": "認証のエッジケースを確認する",
-            "431ca9842a": "Claude Code セッションが開始されました",
-            "000106adfe": "claude",
-            "7d9f1d5f7d": "(0.8秒)",
-            "944199e54a": "› カート合計の更新",
-            "623881d72e": "checkout.spec.ts",
-            "5c5cbd783f": "(1.2秒)",
-            "3261c6853b": "› サインインできます",
-            "defe550fe2": "login.spec.ts",
-            "0b20782e0f": "4 人のワーカーを使用して 12 個のテストを実行する",
-            "4371cc9931": "pnpm playwright test",
-            "16877e038d": "分割する",
-            "a2b114dad0": "右に分割します ·",
-            "0bc9ad0cd1": "同じペイン:",
-            "fc84f17fe7": "Codex セッションが開始されました"
           },
           "agent": {
             "capability": {
@@ -13717,13 +13570,6 @@
           },
           "feature": {
             "wall": {
-              "usage": {
-                "tracking": {
-                  "b94ec70eda": "追跡が設定されていません",
-                  "cc39a87288": "接続済み · システムのデフォルト",
-                  "00087eecb2": "接続されました · {{value0}}"
-                }
-              },
               "setup": {
                 "checklist": {
                   "localized": {
@@ -13750,63 +13596,6 @@
               }
             }
           },
-          "review": {
-            "animated": {
-              "visual": {
-                "shared": {
-                  "e7894927a2": "Codex",
-                  "9deecb021c": "Claude"
-                }
-              }
-            },
-            "notes": {
-              "diff": {
-                "rows": {
-                  "f621c734f8": "注・行"
-                }
-              }
-            }
-          },
-          "agents": {
-            "orchestration": {
-              "OrchestrationPage": {
-                "30b509a467": "2 つの子ワークスペース",
-                "862605d066": "2 つの子ワークスペース",
-                "coordinatorName": "認証フローを再設計する",
-                "childPr1Name": "PR 1/2: users.sql を移行",
-                "childPr2Name": "PR 2/2: withSession ミドルウェア"
-              },
-              "StatusesPage": {
-                "2f549fc0ba": "src/auth/session.test.ts",
-                "139e3d7458": "更新済み",
-                "7b26349cb2": "pnpm 移行最新",
-                "78f0318ac1": "実行をリクエスト中",
-                "79971d1539": "認証フローを再設計する"
-              },
-              "UsageAccountsCard": {
-                "6986b36708": "表面レート制限とインラインのスワップ口座。",
-                "d90d2e1f6d": "セッションと毎週の使用状況を追跡します。",
-                "8919321417": "Codex のサインインに失敗しました。",
-                "c7b90c140b": "Codex アカウントが追加されました。",
-                "9ddeb558f9": "Claude アカウントが追加されました。",
-                "29d0653961": "サインイン",
-                "945865332e": "サインインする",
-                "accountStatusUnknown": "アカウントのステータスが不明です",
-                "4e71d72912": "Claude のサインインに失敗しました。"
-              },
-              "UsagePage": {
-                "64265cb295": "29% 使用 5時間",
-                "be5a165875": "切り替え先",
-                "277a9c65a9": "Codex アカウント",
-                "4dce5ca3aa": "4d 3h でリセット",
-                "05ce4ecdd3": "38%使用",
-                "0470aaed99": "毎週",
-                "f421abf962": "セッション",
-                "5e45fb1238": "1分前に更新されました",
-                "6a4b1d3c38": "Codex"
-              }
-            }
-          },
           "FeatureWallBrowserAction": {
             "5022c43a88": "ブラウザを開けませんでした",
             "c9eb68b474": "このワークツリーで利用できるワークスペースグループがまだありません。",
@@ -13816,29 +13605,6 @@
             "78e65f19d9": "ブラウザのセットアップに失敗しました",
             "b7345c18db": "予期しないエラーが発生しました。",
             "5f97caf76b": "インストール中…"
-          },
-          "ConnectIntegrationsList": {
-            "33b650af52": "チームが作業を管理している場所に接続します。Orca は、Issue のタイトル・リンク・コンテキストを引き継いだ状態でワークスペースを開始します。",
-            "list_end": ", and ",
-            "list_pair": " と ",
-            "list_mid": ", ",
-            "code_host_tasks_caption": "コードホストの Issue も、タスクとして利用できます。",
-            "review_step_title": "Agent の作業中に PR の状態を確認",
-            "review_step_description": "レビュープロバイダーを接続すると、Orca が PR や MR の状態・チェック・レビューを表示できます。",
-            "task_step_title": "Orca から離れずに、タスクから Agent を開始",
-            "reviewConnectedSummary": "レビュー状況の確認用に <provider>{{provider}}</provider> と接続済み",
-            "tasksConnectedSummary": "タスク用に <sources/> と接続済み",
-            "githubTasksSummary": "<provider>{{provider}}</provider> の Issue をタスクとして利用できます · チームが Linear で作業を計画している場合は追加してください"
-          },
-          "connect": {
-            "integration": {
-              "step": {
-                "0f47ff17c6": "変更",
-                "5538eb6743": "完了",
-                "open_step": "オープン",
-                "close_step": "閉じる"
-              }
-            }
           },
           "FullDiskAccessSetupPrompt": {
             "bbb3f1e404": "確認中",
@@ -13850,11 +13616,6 @@
             "0d6efe9cf4": "プロジェクトやワークツリーが保護されたフォルダーにある場合、macOS で推奨されます。",
             "dac08ec03e": "開いています…",
             "6e3d62b816": "フルディスクアクセスを開く"
-          },
-          "FeatureWallTourSurface": {
-            "reopenHint": "ヘルプ > Orca を探索 からいつでも再度開けます。",
-            "done": "完了",
-            "continue": "続行"
           }
         },
         "tips": {
@@ -21878,109 +21639,6 @@
         "prHeadBranchMissing": "PR #{{number}} にヘッドブランチがありません。",
         "forkHeadUnresolved": "フェッチ後にフォークの PR #{{number}} のヘッドを解決できませんでした。",
         "headShaEmpty": "PR #{{number}} のヘッド解決時に SHA が空でした。"
-      }
-    }
-  },
-  "featureWall": {
-    "workflows": {
-      "workspaces": {
-        "title": "ワークスペース",
-        "lede": "Orca はタスクごとに独立したワークスペースを用意し、Agent が並行して作業できるようにします。"
-      },
-      "tasks": {
-        "title": "タスク",
-        "lede": "GitHub や Linear から直接作業を開始できます。"
-      },
-      "agents": {
-        "title": "Agent",
-        "lede": "複数の Agent を同時に実行し、進捗を追跡。必要に応じて自動化で Orca を操作できます。"
-      },
-      "workbench": {
-        "title": "ワークベンチ",
-        "lede": "使い慣れたターミナル環境を Orca に取り込み、ペインを分割してサーバー、テスト、ログ、Agent を並べて実行できます。"
-      },
-      "review": {
-        "title": "コードレビュー",
-        "lede": "変更内容を確認し、的確なフィードバックを Agent に返せます。"
-      }
-    },
-    "steps": {
-      "statuses": {
-        "name": "可視性",
-        "subtitle": "Agent の可視性",
-        "description": "どの Agent が作業中、待機中、稼働中、ブロック中かを把握できます。"
-      },
-      "orchestration": {
-        "name": "オーケストレーション",
-        "description": "Agent が Orca のワークスペースを管理・連携させ、より大きなタスクを実行できるようにします。"
-      },
-      "usage": {
-        "name": "使用量",
-        "description": "接続済みの全アカウントの使用量とレート制限を確認し、切り替え時を把握できます。"
-      },
-      "terminal": {
-        "name": "ターミナル",
-        "description": "Agent、テスト、開発ログを同時に確認できます。"
-      },
-      "editor": {
-        "name": "エディター",
-        "description": "Notion スタイルの Markdown エディターで、Orca を離れずにノートを書けます。"
-      },
-      "browser": {
-        "name": "ブラウザ",
-        "description": "Orca のブラウザでアプリを実行し、選択した UI 要素を Agent に送信。Agent にウェブページを操作させることもできます。"
-      },
-      "notes": {
-        "name": "ノート",
-        "subtitle": "ノートと差分",
-        "description": "要点を絞ったレビューコメントを Agent に送信できます。"
-      },
-      "prView": {
-        "name": "PR チェック",
-        "subtitle": "PR チェックとコメント",
-        "description": "「チェック」タブで PR のステータスを確認できます。"
-      },
-      "ship": {
-        "name": "AI でリリース",
-        "description": "AI にコミットと PR の下書きを作成させることができます。"
-      }
-    },
-    "tiles": {
-      "tile01": {
-        "title": "ワークスペースの並列オーケストレーション"
-      },
-      "tile02": {
-        "title": "Ghostty クラスのターミナル"
-      },
-      "tile03": {
-        "title": "GitHub・Linear とネイティブ連携"
-      },
-      "tile04": {
-        "title": "対応する CLI Agent"
-      },
-      "tile05": {
-        "title": "内蔵ブラウザ + デザインモード"
-      },
-      "tile06": {
-        "title": "リモートワークスペース"
-      },
-      "tile07": {
-        "title": "Monaco エディターから Agent へドラッグ"
-      },
-      "tile08": {
-        "title": "インラインレビューを Agent にフィードバック"
-      },
-      "tile09": {
-        "title": "Orca CLI"
-      },
-      "tile10": {
-        "title": "キーボード中心の操作"
-      },
-      "tile11": {
-        "title": "使用量とレート制限を把握"
-      },
-      "tile12": {
-        "title": "PDF、画像、CSV、Markdown"
       }
     }
   },

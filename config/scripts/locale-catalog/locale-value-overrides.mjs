@@ -4,7 +4,6 @@ import { ZH_VALUE_OVERRIDES } from './locale-zh-value-overrides.mjs'
 
 export const LOCALE_VALUE_OVERRIDES = {
   es: {
-    'Explore Orca': 'Explorar Orca',
     'OpenCode Go': 'OpenCode Go',
     'Open in Cursor': 'Abrir en Cursor',
     'Local project, Git repo, or folder with many repos':
@@ -213,7 +212,6 @@ export const LOCALE_VALUE_OVERRIDES = {
     linear: 'Linear',
     Custom: '自定义',
     'Terminal 1': '终端 1',
-    Starter: '入门版',
     Turns: '轮次',
     'Recent sessions': '最近的会话',
     Installed: '已安装',
@@ -411,7 +409,6 @@ export const LOCALE_VALUE_OVERRIDES = {
     PR: 'PR',
     Custom: 'カスタム',
     'Terminal 1': 'ターミナル 1',
-    Starter: 'スターター',
     Turns: 'ターン',
     'Recent sessions': '最近のセッション',
     Installed: 'インストール済み',

@@ -1716,7 +1716,6 @@
   "menu": {
     "checkForUpdates": "Güncellemeleri Kontrol Et...",
     "settings": "Ayarlar",
-    "exploreOrca": "Orca'yı Keşfet",
     "gettingStarted": "Orca ile Başlarken",
     "reportCrash": "Çökme Bildir...",
     "file": "Dosya",
@@ -14622,64 +14621,9 @@
             "1f9468c5c9": "{{value0}} desteklenmiyor",
             "unsupportedAgent": "{{agent}} desteklenmiyor. Claude, Codex veya Özel seçeneklerinden birini seçin."
           },
-          "BrowserAnimatedVisual": {
-            "46df009982": "Ücretsiz denemenizi başlatın",
-            "25f15c2219": "Pro",
-            "59ae327405": "Başlangıç",
-            "9e0f530390": "Fiyatlandırma",
-            "0ce7c24b4d": "Çalışıyor…",
-            "f2034c4930": ">",
-            "6e4616d039": "Claude",
-            "0f8481e1a7": "Claude'a gönder",
-            "3d2352f94b": "Değişikliği açıklayın…",
-            "d8856b604a": "div.pricing-grid > div.card.starter:nth-of-type(1) > a.cta",
-            "7da6eed7bf": "localhost:3000",
-            "0a2bd01c02": "Yeni Tarayıcı Sekmesi",
-            "04096318ab": "Terminal 1",
-            "eb88125c6f": "✓ Doğrulandı, Ücretsiz dene hâlâ çalışıyor.",
-            "051c97d15a": ".pp-card[data-card=\"starter\"] .pp-cta",
-            "4fa59ca545": "✓ Güncellendi",
-            "1bec24acc1": "@keyframes browserFlash { 0% { opacity: 0; } 20% { opacity: 0.85; } 100% { opacity: 0; } } @keyframes browserTabIn { from { opacity: 0; transform: translateY(-2px); } to { opacity: 1; transform: none; } } @keyframes browserViewIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }",
-            "73bbb46073": "/pricing",
-            "f39be6ca14": "/signup"
-          },
           "BrowserUseSkillSetupCard": {
             "cbc45022d4": "Ajanların Orca'nın tarayıcısında sayfalarda gezinmesini ve sayfaları doğrulamasını sağlar.",
             "d5bb1cd4ba": "Tarayıcı Kullanımı becerisi"
-          },
-          "EditorAnimatedVisual": {
-            "7a763daf2f": "italik",
-            "8521536429": "kalın ·",
-            "8341391520": "bloklar için ·",
-            "3fe42a1da0": "Yazın",
-            "8268b2376b": "Kod Bloğu",
-            "37fa4948ce": "Madde İşaretli Liste",
-            "f25687c588": "Alıntı",
-            "abbdeea15d": "Temel bloklar",
-            "a26a68d30c": "Başlık 2",
-            "722170663a": "Başlık 1",
-            "1fb29ad710": "Başlıklar",
-            "4426aab46f": "Yeni kutucuk eklendiğinde belge dizinini güncelleyin.",
-            "95f0c3a46f": "Kurulum akışını temiz bir makinede duman testinden geçirin.",
-            "22ae7b4d9d": "Ekip için hızlı bir not, gönderim öncesi kalanları bir araya topluyoruz.",
-            "5a55c00a81": "Lansman planı",
-            "218503f9f3": "otomatik kaydedildi",
-            "cda56c5915": "notes / launch-plan.md",
-            "e16479c1c5": "[data-slash-menu] [data-slash-row].slash-active { background: rgba(24,24,27,0.07); box-shadow: inset 0 0 0 1px rgba(24,24,27,0.06); } [data-md-active-line][data-role=\"active\"] { color: rgb(113 113 122); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; } [data-md-active-line][data-role=\"h1\"] { color: inherit; font-family: inherit; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; margin-top: 6px; } [data-md-caret] { display: inline-block; width: 1.5px; height: 1em; background: currentColor; vertical-align: -2px; margin-left: 1px; animation: md-caret-blink 1.05s steps(1) infinite; } @keyframes md-caret-blink { 0%, 50% { opacity: 1 } 51%, 100% { opacity: 0 } } @keyframes md-block-in { from { opacity: 0; transform: translateY(-2px); } to { opacity: 1; transform: none; } } @keyframes md-cursor-ripple { 0% { transform: scale(0.4); opacity: 0.9; } 100% { transform: scale(1.4); opacity: 0; } } [data-clicking=\"1\"] [data-cursor-ripple] { animation: md-cursor-ripple 460ms ease-out forwards; }"
-          },
-          "FeatureWallBody": {
-            "25ec5356d6": "Kurulum"
-          },
-          "FeatureWallModal": {
-            "33dca8bbbe": "Orca'nın iş akışlarını tek tek gösteren kısa bir tur.",
-            "3567e147c8": "Orca'yı tanıyın"
-          },
-          "FeatureWallPreview": {
-            "a666384798": "Bu iş akışında ayrıca"
-          },
-          "FeatureWallRail": {
-            "69ea857689": "Tamamlandı",
-            "7593d15f94": "İş Akışları"
           },
           "FeatureWallSetupChecklist": {
             "1a6a7d6c80": "Kurulum",
@@ -14697,97 +14641,6 @@
             "f0bbf7da77": "Deneyin",
             "522cce9e33": "Proje ekle",
             "addProjectFirst": "Önce üzerinde çalışmak istediğiniz bir proje ekleyin."
-          },
-          "FeatureWallTourPanel": {
-            "af7d622f6f": "Opsiyonel"
-          },
-          "KeepAwakeCard": {
-            "209713d3c7": "Opsiyonel"
-          },
-          "ReviewNotesAnimatedVisual": {
-            "5dbd27c4c2": "Codex",
-            "09094f25e2": "Claude Code",
-            "294aaff104": "Notları gönder:",
-            "ea4e45b71b": "Not ekle",
-            "271ea0cbf3": "İptal",
-            "a7a89d8f94": "Satır",
-            "5cb213f967": "AI notları",
-            "1eee3a397e": "src/server/migrate.ts (diff)"
-          },
-          "ReviewPRViewAnimatedVisual": {
-            "7c2808ecff": "merge öncesi kırpma.",
-            "c2062da7ec": "stderr",
-            "6f4c2d7cb7": "Şunun için bir kapsama durumu ekle:",
-            "71828fba75": "Başarısız olan komutu tanılama yüküne dahil edebilir miyiz?",
-            "fb1a856b6d": "açık",
-            "7a8b896e11": "Yorumlar",
-            "ca36f7b27c": "Geçti",
-            "25f6838e43": "lint",
-            "2ef0b97954": "typecheck",
-            "8ed213397c": "Çalışıyor",
-            "d340c052fb": "verify",
-            "9a097cae12": "1 beklemede",
-            "2f37142229": "Squash and merge",
-            "0aab7ab84a": "Yerel tanılama hata izlemesini ekle",
-            "dfe313e0c9": "AÇIK",
-            "6e3f5223c5": "Gezgin",
-            "ab2901bce6": "Kontroller",
-            "d7f80060ca": "Kaynak Kontrolü",
-            "8e715588e4": "Ara",
-            "a6c8b9e32f": "Kontroller geçti",
-            "f4d5e1a7b2": "3 kontrol"
-          },
-          "ReviewShipAnimatedVisual": {
-            "4d99496b8c": "PR Oluştur",
-            "62544e0852": "İptal",
-            "bcd5cae3c4": "Pull request açıklaması",
-            "3774b80eae": "Açıklama",
-            "07da9245cc": "Pull request başlığı",
-            "54a093c52d": "Başlık",
-            "3b9b96d6a6": "main",
-            "ce7d5d3a18": "Temel branch",
-            "e4473d438f": "AI ile oluştur",
-            "c30cd930ff": "Pull Request Oluştur",
-            "ea0100dd15": "Tümünü görüntüle",
-            "e725000cd7": "Değişiklikler",
-            "a079083a6c": "Commit",
-            "7347fa5839": "Mesaj",
-            "d1a7f15876": "AI ile commit mesajı oluştur",
-            "cd8a3a39d7": "3 commit ileride"
-          },
-          "TasksAnimatedVisual": {
-            "b68c92fbdc": "Çalışma alanını başlat",
-            "4331c4d0f8": "Aç",
-            "b13375617e": "Worktree seçici isimleri kısaltıyor",
-            "fe47c9c9e8": "Çalışma alanı hazır",
-            "61ffda7601": "Çalışma alanı oluşturuluyor",
-            "readingIssue": "#{{number}} numaralı sorun okunuyor…"
-          },
-          "WorkbenchAnimatedVisual": {
-            "633a91e358": "Düşünüyor…",
-            "932c4b3a97": ">",
-            "ca2cfbf188": "Terminali Aşağı Böl",
-            "e370fa8c2b": "Terminali Sağa Böl",
-            "b85eab49dd": "src/auth/session.ts",
-            "99f5224f1e": "Edit",
-            "0d93c298a7": "throw src/auth",
-            "17cfdc3344": "Grep",
-            "9923847785": "Read",
-            "c0eb94125e": "auth uç durumlarını gözden geçir",
-            "431ca9842a": "Claude Code oturumu başlatıldı",
-            "000106adfe": "claude",
-            "7d9f1d5f7d": "(0.8sn)",
-            "944199e54a": "› sepet toplamı güncellemeleri",
-            "623881d72e": "checkout.spec.ts",
-            "5c5cbd783f": "(1.2sn)",
-            "3261c6853b": "› oturum açabiliyor",
-            "defe550fe2": "login.spec.ts",
-            "0b20782e0f": "4 işçi kullanılarak 12 test çalıştırılıyor",
-            "4371cc9931": "pnpm playwright test",
-            "16877e038d": "aşağı böler",
-            "a2b114dad0": "sağa böler ·",
-            "0bc9ad0cd1": "Aynı bölme:",
-            "fc84f17fe7": "Codex oturumu başlatıldı"
           },
           "agent": {
             "capability": {
@@ -14830,70 +14683,6 @@
                     }
                   }
                 }
-              },
-              "usage": {
-                "tracking": {
-                  "b94ec70eda": "İzleme kurulmadı",
-                  "cc39a87288": "Bağlandı · Sistem varsayılanı",
-                  "00087eecb2": "Bağlandı · {{value0}}"
-                }
-              }
-            }
-          },
-          "review": {
-            "animated": {
-              "visual": {
-                "shared": {
-                  "e7894927a2": "Codex",
-                  "9deecb021c": "Claude"
-                }
-              }
-            },
-            "notes": {
-              "diff": {
-                "rows": {
-                  "f621c734f8": "Not · satır"
-                }
-              }
-            }
-          },
-          "agents": {
-            "orchestration": {
-              "OrchestrationPage": {
-                "30b509a467": "2 alt öğe",
-                "862605d066": "2 alt çalışma alanı",
-                "coordinatorName": "auth akışını yeniden tasarla",
-                "childPr1Name": "PR 1/2: users.sql migrasyonu",
-                "childPr2Name": "PR 2/2: withSession middleware"
-              },
-              "StatusesPage": {
-                "2f549fc0ba": "src/auth/session.test.ts",
-                "139e3d7458": "Güncellendi",
-                "7b26349cb2": "pnpm migrate latest",
-                "78f0318ac1": "Çalıştırmak istiyor",
-                "79971d1539": "auth akışını yeniden tasarla"
-              },
-              "UsageAccountsCard": {
-                "6986b36708": "Hız sınırlarını görünür kılın ve hesapları satır içinde değiştirin.",
-                "d90d2e1f6d": "Oturum ve haftalık kullanımı izleyin.",
-                "8919321417": "Codex'te oturum açılamadı.",
-                "c7b90c140b": "Codex hesabı eklendi.",
-                "9ddeb558f9": "Claude hesabı eklendi.",
-                "29d0653961": "Oturum aç",
-                "945865332e": "Oturum açılıyor",
-                "accountStatusUnknown": "Hesap durumu bilinmiyor",
-                "4e71d72912": "Claude'da oturum açılamadı."
-              },
-              "UsagePage": {
-                "64265cb295": "%29 kullanıldı, 5s",
-                "be5a165875": "Şuna geç:",
-                "277a9c65a9": "Codex Hesabı",
-                "4dce5ca3aa": "4g 3s içinde sıfırlanır",
-                "05ce4ecdd3": "%38 kullanıldı",
-                "0470aaed99": "Haftalık",
-                "f421abf962": "Oturum",
-                "5e45fb1238": "1dk önce güncellendi",
-                "6a4b1d3c38": "Codex"
               }
             }
           },
@@ -14907,29 +14696,6 @@
             "b7345c18db": "Beklenmeyen bir hata oluştu.",
             "5f97caf76b": "Kuruluyor…"
           },
-          "ConnectIntegrationsList": {
-            "33b650af52": "Ekibinizin işi takip ettiği yeri bağlayın. Orca, sorun başlığı, bağlantısı ve bağlamı önceden eklenmiş şekilde çalışma alanları başlatır.",
-            "list_end": ", ve ",
-            "list_pair": " ve ",
-            "list_mid": ", ",
-            "code_host_tasks_caption": "Kod barındırma hizmetinizdeki sorunlar da görev olarak kullanılabilir.",
-            "review_step_title": "Ajanlar çalışırken PR durumunu görün",
-            "review_step_description": "Orca'nın PR veya MR durumunu, kontrolleri ve incelemeleri gösterebilmesi için bir inceleme sağlayıcısı bağlayın.",
-            "task_step_title": "Orca'dan çıkmadan görevleriniz üzerinde ajan başlatın",
-            "reviewConnectedSummary": "İnceleme durumu için <provider>{{provider}}</provider> bağlandı",
-            "tasksConnectedSummary": "<sources/> görevler için bağlandı",
-            "githubTasksSummary": "<provider>{{provider}}</provider> sorunları görev olarak kullanılabilir · ekibiniz çalışmaları Linear’da planlıyorsa Linear’ı ekleyin"
-          },
-          "connect": {
-            "integration": {
-              "step": {
-                "0f47ff17c6": "Değiştir",
-                "5538eb6743": "Bitti",
-                "open_step": "Aç",
-                "close_step": "Kapat"
-              }
-            }
-          },
           "FullDiskAccessSetupPrompt": {
             "bbb3f1e404": "Kontrol ediliyor",
             "48d87edcd2": "Verildi",
@@ -14940,11 +14706,6 @@
             "0d6efe9cf4": "Projeler veya worktree'ler korunan klasörlerde bulunduğunda macOS'ta önerilir.",
             "dac08ec03e": "Açılıyor...",
             "6e3d62b816": "Tam Disk Erişimini Aç"
-          },
-          "FeatureWallTourSurface": {
-            "reopenHint": "Yardım > Orca'yı keşfet bölümünden istediğiniz zaman yeniden açın.",
-            "done": "Bitti",
-            "continue": "Devam et"
           }
         },
         "tips": {
@@ -22822,109 +22583,6 @@
         "prHeadBranchMissing": "PR #{{number}} için head branch yok.",
         "forkHeadUnresolved": "Getirme işleminden sonra fork PR #{{number}} için head çözümlenemedi.",
         "headShaEmpty": "PR #{{number}} için head çözümlenirken boş SHA alındı."
-      }
-    }
-  },
-  "featureWall": {
-    "workflows": {
-      "workspaces": {
-        "title": "Çalışma Alanları",
-        "lede": "Orca, ajanların paralel çalışabilmesi için her görevi yalıtılmış bir çalışma alanına yerleştirir."
-      },
-      "tasks": {
-        "title": "Görevler",
-        "lede": "Doğrudan GitHub veya Linear üzerinden çalışmaya başlayın."
-      },
-      "agents": {
-        "title": "Ajanlar",
-        "lede": "Birden fazla ajanı aynı anda çalıştırın, ilerlemelerini izleyin ve yararlı olduğunda otomasyonun Orca'yı yönetmesini sağlayın."
-      },
-      "workbench": {
-        "title": "İş Tezgâhı",
-        "lede": "Terminal düzeninizi Orca'ya taşıyın, ardından bölmeleri ayırarak sunucuları, testleri, günlükleri ve ajanları yan yana çalıştırın."
-      },
-      "review": {
-        "title": "Kod İncelemesi",
-        "lede": "Değişiklikleri inceleyin, belirli noktalara yönelik geri bildirim bırakın ve ajana geri gönderin."
-      }
-    },
-    "steps": {
-      "statuses": {
-        "name": "Görünürlük",
-        "subtitle": "Ajan Görünürlüğü",
-        "description": "Hangi ajanların çalıştığını, beklediğini, etkin veya engellenmiş olduğunu görün."
-      },
-      "orchestration": {
-        "name": "Orkestrasyon",
-        "description": "Ajanların daha büyük görevleri yürütmek için Orca çalışma alanlarını yönetmesini ve koordine etmesini sağlayın."
-      },
-      "usage": {
-        "name": "Kullanım",
-        "description": "Ne zaman hesap değiştireceğinizi bilmek için bağlı tüm hesapların kullanımını ve hız sınırlarını izleyin."
-      },
-      "terminal": {
-        "name": "Terminal",
-        "description": "Ajanlarınızı, testlerinizi ve geliştirme günlüklerinizi aynı anda görünür tutun."
-      },
-      "editor": {
-        "name": "Düzenleyici",
-        "description": "Orca'dan ayrılmadan not yazmak için Notion tarzı Markdown düzenleyicimizi kullanın."
-      },
-      "browser": {
-        "name": "Tarayıcı",
-        "description": "Uygulamanızı Orca'nın tarayıcısında çalıştırın, seçili arayüz öğelerini ajanlara gönderin ve ajanların web sayfanızla etkileşime girmesini sağlayın."
-      },
-      "notes": {
-        "name": "Notlar",
-        "subtitle": "Notlar ve diff'ler",
-        "description": "Bir ajana belirli noktalara yönelik inceleme notları gönderin."
-      },
-      "prView": {
-        "name": "PR kontrolleri",
-        "subtitle": "PR kontrolleri ve yorumları",
-        "description": "PR durumunu Kontroller sekmesinde görün."
-      },
-      "ship": {
-        "name": "Yapay zekâyla yayınla",
-        "description": "Yapay zekânın sizin için commit ve PR taslakları hazırlamasını sağlayın."
-      }
-    },
-    "tiles": {
-      "tile01": {
-        "title": "Paralel çalışma alanı orkestrasyonu"
-      },
-      "tile02": {
-        "title": "Ghostty düzeyinde terminal"
-      },
-      "tile03": {
-        "title": "GitHub ve Linear, yerleşik entegrasyon"
-      },
-      "tile04": {
-        "title": "Desteklenen CLI ajanları"
-      },
-      "tile05": {
-        "title": "Yerleşik tarayıcı + Tasarım Modu"
-      },
-      "tile06": {
-        "title": "Uzak çalışma alanları"
-      },
-      "tile07": {
-        "title": "Monaco düzenleyici, ajana sürükle"
-      },
-      "tile08": {
-        "title": "Satır içi inceleme, ajana geri iletim"
-      },
-      "tile09": {
-        "title": "Orca CLI"
-      },
-      "tile10": {
-        "title": "Klavye odaklı"
-      },
-      "tile11": {
-        "title": "Kullanım ve hız sınırı takibi"
-      },
-      "tile12": {
-        "title": "PDF'ler, görseller, CSV, Markdown"
       }
     }
   },

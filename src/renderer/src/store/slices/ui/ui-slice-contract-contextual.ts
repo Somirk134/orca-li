@@ -52,7 +52,6 @@ export type UISliceContextual = {
     | 'project-added'
     | 'worktree-visibility'
     | 'setup-guide'
-    | 'feature-wall'
     | 'feature-tips'
     | 'new-workspace-composer'
     | 'confirm-orca-yaml-hooks'

@@ -39,8 +39,6 @@ export const appApi = {
       () => ipcRenderer.invoke('app:restartAsAdministrator'),
       awaitBeforeUnloadCheckpoint
     ),
-  getFeatureWallAssetBaseUrl: (): Promise<string> =>
-    ipcRenderer.invoke('app:getFeatureWallAssetBaseUrl'),
   setWindowMaterialSuppressed: (suppressed: boolean): Promise<void> =>
     ipcRenderer.invoke('app:setWindowMaterialSuppressed', suppressed),
   relaunch: (): Promise<void> =>

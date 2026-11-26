@@ -1,9 +1,6 @@
 import { getSystemLanguageDetection } from '../i18n/system-language'
 import { setMainUiLanguage } from '../i18n/main-i18n'
 import { rebuildAppMenu } from '../menu/register-app-menu'
-import { existsSync } from 'node:fs'
-import path from 'node:path'
-import { pathToFileURL } from 'node:url'
 import { app, BrowserWindow, dialog, ipcMain, type IpcMainInvokeEvent } from 'electron'
 import type { AppIdentity } from '../../shared/app-lifecycle/identity/app-identity'
 import type { MarkdownDocument } from '../../shared/file-listing/file-document'
@@ -97,33 +94,6 @@ async function pickFloatingWorkspaceDirectory(
   return selectedDir
 }
 
-function getFeatureWallAssetBaseUrl(): string {
-  const assetDir = app.isPackaged
-    ? path.join(process.resourcesPath, 'onboarding', 'feature-wall')
-    : resolveDevFeatureWallAssetDir()
-
-  if (!app.isPackaged && process.env.ELECTRON_RENDERER_URL) {
-    const vitePath = assetDir.split(path.sep).join('/')
-    const absoluteVitePath = vitePath.startsWith('/') ? vitePath : `/${vitePath}`
-    // Dev HTTP origins cannot load file images; serve media through Vite /@fs.
-    return new URL(`/@fs${absoluteVitePath}/`, process.env.ELECTRON_RENDERER_URL).toString()
-  }
-
-  return `${pathToFileURL(assetDir).toString()}/`
-}
-
-function resolveDevFeatureWallAssetDir(): string {
-  const relativeDir = path.join('resources', 'onboarding', 'feature-wall')
-  const candidates = [
-    path.join(app.getAppPath(), relativeDir),
-    path.resolve(app.getAppPath(), '..', '..', relativeDir),
-    path.join(process.cwd(), relativeDir)
-  ]
-
-  // E2E app paths can be out/main while resources remain at the repository root.
-  return candidates.find((candidate) => existsSync(candidate)) ?? candidates[0]
-}
-
 export function registerAppHandlers(store: Store, options: RegisterAppHandlersOptions): void {
   registerRendererShutdownCheckpointHandler(options.rendererCheckpoint)
   registerMacKeyboardLayoutChangeNotifications()
@@ -149,8 +119,6 @@ export function registerAppHandlers(store: Store, options: RegisterAppHandlersOp
   ipcMain.handle('app:getMacosUpgradeSupport', (_event, minimumMacosVersion: unknown) =>
     getMacosUpgradeSupport(minimumMacosVersion)
   )
-
-  ipcMain.handle('app:getFeatureWallAssetBaseUrl', (): string => getFeatureWallAssetBaseUrl())
 
   ipcMain.handle('app:getIdentity', (): AppIdentity => {
     const identity = getDevInstanceIdentity(!app.isPackaged)

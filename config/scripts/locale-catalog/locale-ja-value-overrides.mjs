@@ -73,7 +73,6 @@ const JA_AUDIT_OVERRIDES = {
   inline: 'インライン',
   Launch: '起動',
   'Launch:': '起動：',
-  'Launch plan': '起動プラン',
   'Launch agent': 'Agent を起動',
   'Launch {{value0}} in a new terminal': '新規ターミナルで {{value0}} を起動',
   Play: '再生',
@@ -186,7 +185,6 @@ const JA_AUDIT_OVERRIDES = {
   'Mobile driving': 'モバイルで操作中',
   'Phone driving': 'スマホ操作中',
   'Mobile is driving this browser': 'モバイルがこのブラウザを操作しています',
-  'Wants to run': '実行をリクエスト中',
   'No states found': 'ステータスが見つかりません',
   'Loading states': 'ステータスを読み込み中',
   vibrancy: '透過効果',
@@ -213,7 +211,6 @@ const JA_AUDIT_OVERRIDES = {
   'Previous conflict': '前の競合',
   '1 commit ahead of {{value0}}': '{{value0}} より 1 コミット進んでいます',
   '1 commit behind {{value0}}': '{{value0}} より 1 コミット遅れています',
-  '3 commits ahead': '3 コミット進んでいます',
   'Fast-forwarded {{branch}} by 1 commit.': '{{branch}} を 1 コミット分 fast-forward しました。',
   'e.g. cloudflared access ssh --hostname %h': '例: cloudflared access ssh --hostname %h',
   'Git is not installed': 'Git がインストールされていません',
@@ -241,7 +238,6 @@ const JA_AUDIT_OVERRIDES = {
   'Split Down': '下に分割',
   "Install the Browser Use skill so agents can operate Orca's browser.":
     'Browser Use スキルをインストールすると、 Agent が Orca のブラウザを操作できるようになります。',
-  'bold ·': '太字 ·',
   'Duplicate of another issue in this repository': 'このリポジトリ内の別の Issue と重複',
   'Choose a different issue.': '別の Issue を選択してください。',
   'No matching issues loaded.': '一致する Issue がありません。',
@@ -318,7 +314,6 @@ const JA_AUDIT_OVERRIDES = {
   'This QR code grants limited (mobile) access. To use the full web app, open the browser access link from Settings → Runtime Environments → Share this Orca server → New Link.':
     'この QR コードでは、モバイル向けの制限付きアクセスのみ利用できます。完全版の Web アプリを使用するには、[設定] → [リモート Orca サーバー] → [この Orca サーバーを共有する] → [新規リンク] から、ブラウザ用アクセスリンクを開いてください。',
   'Loading skills...': 'スキルを読み込み中…',
-  'Start agents on your tasks without leaving Orca': 'Orca から離れずに、タスクから Agent を開始',
   'Workspace created from {{value0}}, but Orca could not fast-forward local {{value1}} because {{value2}}':
     'ワークスペースは {{value0}} から作成されましたが、{{value2}} のため Orca はローカル {{value1}} を fast-forward できませんでした',
   'Terminal, browser, or editor rendering failed in this workspace. Retry to remount it.':
@@ -465,7 +460,6 @@ const JA_AUDIT_OVERRIDES = {
   'Creating...': '作成中…',
   'Creating…': '作成中…',
   'Reopening...': '再オープン中…',
-  'Thinking…': '思考中…',
   'Hide from sidebar': 'サイドバーから非表示',
   'Recent or tab strip.': '「最近」またはタブストリップ。',
   // Settings-search proper nouns keep canonical spelling; repair wrong-sense windows/gitignore/component translations.

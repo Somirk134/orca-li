@@ -916,7 +916,6 @@
   "menu": {
     "checkForUpdates": "Rechercher les mises à jour...",
     "settings": "Paramètres",
-    "exploreOrca": "Découvrir Orca",
     "gettingStarted": "Premiers pas avec Orca",
     "reportCrash": "Signaler un plantage...",
     "file": "Fichier",
@@ -13550,64 +13549,9 @@
             "1f9468c5c9": "{{value0}} non pris en charge",
             "unsupportedAgent": "{{agent}} n'est pas pris en charge. Choisissez Claude, Codex ou Personnalisé."
           },
-          "BrowserAnimatedVisual": {
-            "46df009982": "Démarrer l'essai gratuit",
-            "25f15c2219": "Pro",
-            "59ae327405": "Starter",
-            "9e0f530390": "Tarifs",
-            "0ce7c24b4d": "Traitement…",
-            "f2034c4930": ">",
-            "6e4616d039": "Claude",
-            "0f8481e1a7": "Envoyer à Claude",
-            "3d2352f94b": "Décrivez la modification…",
-            "d8856b604a": "div.pricing-grid > div.card.starter:nth-of-type(1) > a.cta",
-            "7da6eed7bf": "localhost:3000",
-            "0a2bd01c02": "Nouvel onglet de navigateur",
-            "04096318ab": "Terminal 1",
-            "eb88125c6f": "✓ Vérifié — Essai gratuit toujours fonctionnel.",
-            "051c97d15a": ".pp-card[data-card=\"starter\"] .pp-cta",
-            "4fa59ca545": "✓ Mis à jour",
-            "1bec24acc1": "@keyframes browserFlash { 0% { opacity: 0; } 20% { opacity: 0.85; } 100% { opacity: 0; } } @keyframes browserTabIn { from { opacity: 0; transform: translateY(-2px); } to { opacity: 1; transform: none; } } @keyframes browserViewIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }",
-            "73bbb46073": "/pricing",
-            "f39be6ca14": "/signup"
-          },
           "BrowserUseSkillSetupCard": {
             "cbc45022d4": "Permet aux agents de naviguer et de vérifier des pages dans le navigateur d'Orca.",
             "d5bb1cd4ba": "Skill Browser Use"
-          },
-          "EditorAnimatedVisual": {
-            "7a763daf2f": "italique",
-            "8521536429": "gras ·",
-            "8341391520": "pour les blocs ·",
-            "3fe42a1da0": "Tapez",
-            "8268b2376b": "Bloc de code",
-            "37fa4948ce": "Liste à puces",
-            "f25687c588": "Citation",
-            "abbdeea15d": "Blocs de base",
-            "a26a68d30c": "Titre 2",
-            "722170663a": "Titre 1",
-            "1fb29ad710": "Titres",
-            "4426aab46f": "Mettre à jour l'index de la doc dès que la nouvelle tuile arrive.",
-            "95f0c3a46f": "Tester le parcours d'installation sur une machine vierge.",
-            "22ae7b4d9d": "Note rapide pour l'équipe — le point sur ce qui reste avant la sortie.",
-            "5a55c00a81": "Plan de lancement",
-            "218503f9f3": "enregistrement auto",
-            "cda56c5915": "notes / launch-plan.md",
-            "e16479c1c5": "[data-slash-menu] [data-slash-row].slash-active { background: rgba(24,24,27,0.07); box-shadow: inset 0 0 0 1px rgba(24,24,27,0.06); } [data-md-active-line][data-role=\"active\"] { color: rgb(113 113 122); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; } [data-md-active-line][data-role=\"h1\"] { color: inherit; font-family: inherit; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; margin-top: 6px; } [data-md-caret] { display: inline-block; width: 1.5px; height: 1em; background: currentColor; vertical-align: -2px; margin-left: 1px; animation: md-caret-blink 1.05s steps(1) infinite; } @keyframes md-caret-blink { 0%, 50% { opacity: 1 } 51%, 100% { opacity: 0 } } @keyframes md-block-in { from { opacity: 0; transform: translateY(-2px); } to { opacity: 1; transform: none; } } @keyframes md-cursor-ripple { 0% { transform: scale(0.4); opacity: 0.9; } 100% { transform: scale(1.4); opacity: 0; } } [data-clicking=\"1\"] [data-cursor-ripple] { animation: md-cursor-ripple 460ms ease-out forwards; }"
-          },
-          "FeatureWallBody": {
-            "25ec5356d6": "Configuration"
-          },
-          "FeatureWallModal": {
-            "33dca8bbbe": "Une brève visite d'Orca, workflow par workflow.",
-            "3567e147c8": "Découvrez Orca"
-          },
-          "FeatureWallPreview": {
-            "a666384798": "Aussi dans ce workflow"
-          },
-          "FeatureWallRail": {
-            "69ea857689": "Terminé",
-            "7593d15f94": "Workflows"
           },
           "FeatureWallSetupChecklist": {
             "1a6a7d6c80": "Configuration",
@@ -13625,97 +13569,6 @@
             "f0bbf7da77": "Essayez",
             "522cce9e33": "Ajouter un projet",
             "addProjectFirst": "Ajoutez d'abord un projet sur lequel vous souhaitez travailler."
-          },
-          "FeatureWallTourPanel": {
-            "af7d622f6f": "Facultatif"
-          },
-          "KeepAwakeCard": {
-            "209713d3c7": "Facultatif"
-          },
-          "ReviewNotesAnimatedVisual": {
-            "5dbd27c4c2": "Codex",
-            "09094f25e2": "Claude Code",
-            "294aaff104": "Envoyer les notes à",
-            "ea4e45b71b": "Ajouter une note",
-            "271ea0cbf3": "Annuler",
-            "a7a89d8f94": "Ligne",
-            "5cb213f967": "Notes IA",
-            "1eee3a397e": "src/server/migrate.ts (diff)"
-          },
-          "ReviewPRViewAnimatedVisual": {
-            "7c2808ecff": "troncation avant le merge.",
-            "c2062da7ec": "stderr",
-            "6f4c2d7cb7": "Ajouter un cas de couverture pour",
-            "71828fba75": "Peut-on inclure la commande qui échoue dans la charge utile de diagnostic ?",
-            "fb1a856b6d": "ouvrir",
-            "7a8b896e11": "Commentaires",
-            "ca36f7b27c": "Réussi",
-            "25f6838e43": "lint",
-            "2ef0b97954": "typecheck",
-            "8ed213397c": "En cours",
-            "d340c052fb": "verify",
-            "9a097cae12": "1 en attente",
-            "2f37142229": "Squasher et merger",
-            "0aab7ab84a": "Ajouter le suivi d'erreurs des diagnostics locaux",
-            "dfe313e0c9": "OPEN",
-            "6e3f5223c5": "Explorateur",
-            "ab2901bce6": "Vérifications",
-            "d7f80060ca": "Contrôle de code source",
-            "8e715588e4": "Recherche",
-            "a6c8b9e32f": "Vérifications réussies",
-            "f4d5e1a7b2": "3 vérifications"
-          },
-          "ReviewShipAnimatedVisual": {
-            "4d99496b8c": "Créer une PR",
-            "62544e0852": "Annuler",
-            "bcd5cae3c4": "Description de la pull request",
-            "3774b80eae": "Description",
-            "07da9245cc": "Titre de la pull request",
-            "54a093c52d": "Titre",
-            "3b9b96d6a6": "main",
-            "ce7d5d3a18": "Branche de base",
-            "e4473d438f": "Générer avec l'IA",
-            "c30cd930ff": "Créer la pull request",
-            "ea0100dd15": "Tout afficher",
-            "e725000cd7": "Modifications",
-            "a079083a6c": "Commit",
-            "7347fa5839": "Message",
-            "d1a7f15876": "Générer le message de commit avec l'IA",
-            "cd8a3a39d7": "3 commits d'avance"
-          },
-          "TasksAnimatedVisual": {
-            "b68c92fbdc": "Démarrer l'espace de travail",
-            "4331c4d0f8": "Ouvert",
-            "b13375617e": "Le sélecteur de worktrees tronque les noms",
-            "fe47c9c9e8": "Espace de travail prêt",
-            "61ffda7601": "Création de l'espace de travail",
-            "readingIssue": "Lecture de l'issue #{{number}}…"
-          },
-          "WorkbenchAnimatedVisual": {
-            "633a91e358": "Réflexion…",
-            "932c4b3a97": ">",
-            "ca2cfbf188": "Scinder le terminal vers le bas",
-            "e370fa8c2b": "Scinder le terminal vers la droite",
-            "b85eab49dd": "src/auth/session.ts",
-            "99f5224f1e": "Édition",
-            "0d93c298a7": "throw src/auth",
-            "17cfdc3344": "Grep",
-            "9923847785": "Lecture",
-            "c0eb94125e": "revue des cas limites d'authentification",
-            "431ca9842a": "Session Claude Code démarrée",
-            "000106adfe": "claude",
-            "7d9f1d5f7d": "(0,8 s)",
-            "944199e54a": "› la mise à jour du total du panier",
-            "623881d72e": "checkout.spec.ts",
-            "5c5cbd783f": "(1,2 s)",
-            "3261c6853b": "› la connexion fonctionne",
-            "defe550fe2": "login.spec.ts",
-            "0b20782e0f": "Exécution de 12 tests avec 4 workers",
-            "4371cc9931": "pnpm playwright test",
-            "16877e038d": "scinde vers le bas",
-            "a2b114dad0": "scinde à droite ·",
-            "0bc9ad0cd1": "Même volet :",
-            "fc84f17fe7": "Session Codex démarrée"
           },
           "agent": {
             "capability": {
@@ -13735,13 +13588,6 @@
           },
           "feature": {
             "wall": {
-              "usage": {
-                "tracking": {
-                  "b94ec70eda": "Suivi non configuré",
-                  "cc39a87288": "Connecté · Par défaut du système",
-                  "00087eecb2": "Connecté · {{value0}}"
-                }
-              },
               "setup": {
                 "checklist": {
                   "localized": {
@@ -13768,63 +13614,6 @@
               }
             }
           },
-          "review": {
-            "animated": {
-              "visual": {
-                "shared": {
-                  "e7894927a2": "Codex",
-                  "9deecb021c": "Claude"
-                }
-              }
-            },
-            "notes": {
-              "diff": {
-                "rows": {
-                  "f621c734f8": "Note · ligne"
-                }
-              }
-            }
-          },
-          "agents": {
-            "orchestration": {
-              "OrchestrationPage": {
-                "30b509a467": "2 enfants",
-                "862605d066": "2 espaces de travail enfants",
-                "coordinatorName": "refonte du flux d'authentification",
-                "childPr1Name": "PR 1/2 : migration de users.sql",
-                "childPr2Name": "PR 2/2 : middleware withSession"
-              },
-              "StatusesPage": {
-                "2f549fc0ba": "src/auth/session.test.ts",
-                "139e3d7458": "Mis à jour",
-                "7b26349cb2": "pnpm migrate latest",
-                "78f0318ac1": "Souhaite exécuter",
-                "79971d1539": "refonte du flux d'authentification"
-              },
-              "UsageAccountsCard": {
-                "6986b36708": "Affichez les limites de débit et changez de compte directement.",
-                "d90d2e1f6d": "Suivez l'utilisation par session et par semaine.",
-                "8919321417": "Échec de la connexion Codex.",
-                "c7b90c140b": "Compte Codex ajouté.",
-                "9ddeb558f9": "Compte Claude ajouté.",
-                "29d0653961": "Se connecter",
-                "945865332e": "Connexion en cours",
-                "accountStatusUnknown": "Statut du compte inconnu",
-                "4e71d72912": "Échec de la connexion à Claude."
-              },
-              "UsagePage": {
-                "64265cb295": "29 % utilisés sur 5 h",
-                "be5a165875": "Basculer vers",
-                "277a9c65a9": "Compte Codex",
-                "4dce5ca3aa": "Réinitialisation dans 4 j 3 h",
-                "05ce4ecdd3": "38 % utilisés",
-                "0470aaed99": "Hebdomadaire",
-                "f421abf962": "Session",
-                "5e45fb1238": "Mis à jour il y a 1 min",
-                "6a4b1d3c38": "Codex"
-              }
-            }
-          },
           "FeatureWallBrowserAction": {
             "5022c43a88": "Impossible d'ouvrir le navigateur",
             "c9eb68b474": "Aucun groupe d'espaces de travail n'est encore disponible pour ce worktree.",
@@ -13834,29 +13623,6 @@
             "78e65f19d9": "Échec de la configuration du navigateur",
             "b7345c18db": "Une erreur inattendue s'est produite.",
             "5f97caf76b": "Installation…"
-          },
-          "ConnectIntegrationsList": {
-            "33b650af52": "Connectez l'outil où votre équipe suit son travail. Orca démarre les espaces de travail avec le titre de l'issue, le lien et le contexte déjà rattachés.",
-            "list_end": ", et ",
-            "list_pair": " et ",
-            "list_mid": ", ",
-            "code_host_tasks_caption": "Les issues de votre hébergeur de code servent aussi de tâches.",
-            "review_step_title": "Voyez le statut des PR pendant que les agents travaillent",
-            "review_step_description": "Connectez un fournisseur de revue pour qu'Orca affiche le statut des PR ou MR, les vérifications et les revues.",
-            "task_step_title": "Lancez des agents sur vos tâches sans quitter Orca",
-            "reviewConnectedSummary": "Connexion à <provider>{{provider}}</provider> active pour le statut des revues",
-            "tasksConnectedSummary": "Connexion à <sources/> active pour les tâches",
-            "githubTasksSummary": "Les issues de <provider>{{provider}}</provider> sont disponibles comme tâches · ajoutez Linear si votre équipe y planifie le travail"
-          },
-          "connect": {
-            "integration": {
-              "step": {
-                "0f47ff17c6": "Modifier",
-                "5538eb6743": "Terminé",
-                "open_step": "Ouvert",
-                "close_step": "Fermer"
-              }
-            }
           },
           "FullDiskAccessSetupPrompt": {
             "bbb3f1e404": "Vérification",
@@ -13868,11 +13634,6 @@
             "0d6efe9cf4": "Recommandé sur macOS quand les projets ou les worktrees se trouvent dans des dossiers protégés.",
             "dac08ec03e": "Ouverture...",
             "6e3d62b816": "Ouvrir l'accès complet au disque"
-          },
-          "FeatureWallTourSurface": {
-            "reopenHint": "Rouvrez-le à tout moment depuis Aide > Découvrir Orca.",
-            "done": "Terminé",
-            "continue": "Continuer"
           }
         },
         "tips": {
@@ -21451,109 +21212,6 @@
         "prHeadBranchMissing": "La PR #{{number}} n'a pas de branche source.",
         "forkHeadUnresolved": "Impossible de résoudre la tête de la PR #{{number}} issue d'un fork après récupération.",
         "headShaEmpty": "SHA vide lors de la résolution de la tête de la PR #{{number}}."
-      }
-    }
-  },
-  "featureWall": {
-    "workflows": {
-      "workspaces": {
-        "title": "Espaces de travail",
-        "lede": "Orca attribue à chaque tâche un espace de travail isolé pour que les agents puissent travailler en parallèle."
-      },
-      "tasks": {
-        "title": "Tâches",
-        "lede": "Commencez à travailler directement depuis GitHub ou Linear."
-      },
-      "agents": {
-        "title": "Agents",
-        "lede": "Exécutez plusieurs agents à la fois, suivez leur progression et laissez l’automatisation piloter Orca quand cela vous aide."
-      },
-      "workbench": {
-        "title": "Atelier",
-        "lede": "Retrouvez votre configuration de terminal dans Orca, puis divisez les volets pour faire tourner serveurs, tests, journaux et agents côte à côte."
-      },
-      "review": {
-        "title": "Revue de code",
-        "lede": "Examinez les modifications, laissez des commentaires ciblés et renvoyez-les à l’agent."
-      }
-    },
-    "steps": {
-      "statuses": {
-        "name": "Visibilité",
-        "subtitle": "Visibilité des agents",
-        "description": "Sachez quels agents travaillent, sont en attente, actifs ou bloqués."
-      },
-      "orchestration": {
-        "name": "Orchestration",
-        "description": "Permettez aux agents de gérer et de coordonner les espaces de travail Orca pour accomplir des tâches plus importantes."
-      },
-      "usage": {
-        "name": "Utilisation",
-        "description": "Surveillez l’utilisation et les limites de débit de tous vos comptes connectés pour savoir quand changer de compte."
-      },
-      "terminal": {
-        "name": "Terminal",
-        "description": "Gardez vos agents, tests et journaux de développement visibles en même temps."
-      },
-      "editor": {
-        "name": "Éditeur",
-        "description": "Utilisez notre éditeur Markdown de style Notion pour prendre des notes sans quitter Orca."
-      },
-      "browser": {
-        "name": "Navigateur",
-        "description": "Exécutez votre application dans le navigateur d’Orca, envoyez des éléments d’interface sélectionnés aux agents et laissez-les interagir avec votre page web."
-      },
-      "notes": {
-        "name": "Notes",
-        "subtitle": "Notes et diffs",
-        "description": "Envoyez des notes de revue ciblées à un agent."
-      },
-      "prView": {
-        "name": "Vérifications de PR",
-        "subtitle": "Vérifications et commentaires de PR",
-        "description": "Consultez le statut de la PR dans l’onglet Vérifications."
-      },
-      "ship": {
-        "name": "Livrer avec l’IA",
-        "description": "Laissez l’IA préparer vos brouillons de commits et de PR."
-      }
-    },
-    "tiles": {
-      "tile01": {
-        "title": "Orchestration d’espaces de travail en parallèle"
-      },
-      "tile02": {
-        "title": "Terminal de niveau Ghostty"
-      },
-      "tile03": {
-        "title": "GitHub et Linear, en natif"
-      },
-      "tile04": {
-        "title": "Agents CLI pris en charge"
-      },
-      "tile05": {
-        "title": "Navigateur intégré + Mode conception"
-      },
-      "tile06": {
-        "title": "Espaces de travail distants"
-      },
-      "tile07": {
-        "title": "Éditeur Monaco, glisser vers l’agent"
-      },
-      "tile08": {
-        "title": "Revue dans le code, retour à l’agent"
-      },
-      "tile09": {
-        "title": "Orca CLI"
-      },
-      "tile10": {
-        "title": "Pensé pour le clavier"
-      },
-      "tile11": {
-        "title": "Suivi de l’utilisation et des limites de débit"
-      },
-      "tile12": {
-        "title": "PDF, images, CSV, Markdown"
       }
     }
   },

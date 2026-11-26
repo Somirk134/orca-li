@@ -32,13 +32,58 @@ export function bootGraphForbiddenPayloads(root = process.cwd()) {
       label: '@xterm/addon-image',
       signature: 'invalid storageLimit, should be at least 0.5 MB and not exceed 1G'
     },
-    { label: 'i18n/locales/en.json', signature: prunedAwayEnglishSignature(root) }
+    { label: 'i18n/locales/en.json', signature: prunedAwayEnglishPropertyPattern(root) }
     // Exclude zod: other boot-path modules still need it. Keep emojibase-data static: async catalog loading can persist submitted :wink: literally.
   ]
 }
 
-// Derive full-catalog-only marker from longest English value pruned at runtime so copy edits cannot stale the guard.
+// Inline defaults share English values; only their catalog property serialization identifies an import.
+function prunedAwayEnglishPropertyPattern(root) {
+  const { key, value } = prunedAwayEnglishEntry(root)
+  const leafKey = key.slice(key.lastIndexOf('.') + 1)
+  const property = [stringLiteralPattern(leafKey, '"'), stringLiteralPattern(leafKey, "'")]
+  if (/^[A-Za-z_$][\w$]*$/.test(leafKey)) {
+    property.push(escapeRegExp(leafKey))
+  }
+  const literal = ['"', "'", '`'].map((quote) => stringLiteralPattern(value, quote))
+  return new RegExp(`(?:^|[,{])\\s*(?:${property.join('|')})\\s*:\\s*(?:${literal.join('|')})`)
+}
+
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+}
+
+function stringLiteralPattern(value, quote) {
+  const body = [...value]
+    .map((character) => {
+      const json = JSON.stringify(character).slice(1, -1)
+      const escaped = character === quote && json === character ? `\\${character}` : json
+      const forms = new Set([escaped])
+      if (character !== quote && character !== '\\' && character >= ' ') {
+        forms.add(character)
+      }
+      if (quote === '`' && character === '$') {
+        forms.add('\\$')
+      }
+      if (character.charCodeAt(0) > 0x7f) {
+        const hex = character
+          .split('')
+          .map((unit) => unit.charCodeAt(0).toString(16).padStart(4, '0'))
+        forms.add(hex.map((unit) => `\\u${unit}`).join(''))
+        forms.add(hex.map((unit) => `\\u${unit.toUpperCase()}`).join(''))
+      }
+      return `(?:${[...forms].map(escapeRegExp).join('|')})`
+    })
+    .join('')
+  return `${quote}${body}${quote}`
+}
+
 export function prunedAwayEnglishSignature(root = process.cwd()) {
+  return prunedAwayEnglishEntry(root).value
+}
+
+// Derive the marker from a pruned entry so copy edits cannot stale the guard.
+function prunedAwayEnglishEntry(root) {
   const flatten = (value, prefix = '', out = new Map()) => {
     if (typeof value === 'string') {
       out.set(prefix, value)
@@ -56,13 +101,13 @@ export function prunedAwayEnglishSignature(root = process.cwd()) {
     flatten(JSON.parse(fs.readFileSync(path.join(root, ...relative.split('/')), 'utf8')))
   const full = read('src/renderer/src/i18n/locales/en.json')
   const runtimeRequired = read('src/renderer/src/i18n/en-runtime-required.json')
-  let longest = ''
+  let longest = { key: '', value: '' }
   for (const [key, value] of full) {
-    if (!runtimeRequired.has(key) && value.length > longest.length) {
-      longest = value
+    if (!runtimeRequired.has(key) && value.length > longest.value.length) {
+      longest = { key, value }
     }
   }
-  if (longest.length < 40) {
+  if (longest.value.length < 40) {
     throw new Error(
       'No sufficiently distinctive pruned English value to probe the boot graph with.'
     )
@@ -86,7 +131,11 @@ function inspectBootChunks(chunks, payloads) {
       nodeOnlyChunks.push(name)
     }
     for (const payload of payloads) {
-      if (code.includes(payload.signature)) {
+      if (
+        typeof payload.signature === 'string'
+          ? code.includes(payload.signature)
+          : payload.signature.test(code)
+      ) {
         violations.push({ label: payload.label, chunk: name })
       }
     }

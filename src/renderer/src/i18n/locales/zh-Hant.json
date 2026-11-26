@@ -1148,7 +1148,6 @@
   "menu": {
     "checkForUpdates": "檢查更新...",
     "settings": "設定",
-    "exploreOrca": "探索 Orca",
     "gettingStarted": "Orca 入門",
     "reportCrash": "傳送當機報告...",
     "file": "檔案",
@@ -13420,64 +13419,9 @@
             "1f9468c5c9": "{{value0}} 不支援",
             "unsupportedAgent": "不支援 {{agent}}。請選擇 Claude、Codex 或「自訂」。"
           },
-          "BrowserAnimatedVisual": {
-            "46df009982": "開始免費試用",
-            "25f15c2219": "專業版",
-            "59ae327405": "入門版",
-            "9e0f530390": "定價",
-            "0ce7c24b4d": "處理中…",
-            "f2034c4930": ">",
-            "6e4616d039": "Claude",
-            "0f8481e1a7": "傳送給 Claude",
-            "3d2352f94b": "描述一下變化……",
-            "d8856b604a": "div.pricing-grid > div.card.starter:nth-of-type(1) > a.cta",
-            "7da6eed7bf": "localhost:3000",
-            "0a2bd01c02": "新瀏覽器分頁",
-            "04096318ab": "終端機 1",
-            "eb88125c6f": "✓ 已驗證 — 免費試用仍然有效。",
-            "051c97d15a": ".pp-card[data-card=\"starter\"] .pp-cta",
-            "4fa59ca545": "✓ 更新",
-            "1bec24acc1": "@keyframes browserFlash { 0% { opacity: 0; } 20% { opacity: 0.85; } 100% { opacity: 0; } } @keyframes browserTabIn { from { opacity: 0; transform: translateY(-2px); } to { opacity: 1; transform: none; } } @keyframes browserViewIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }",
-            "73bbb46073": "/pricing",
-            "f39be6ca14": "/signup"
-          },
           "BrowserUseSkillSetupCard": {
             "cbc45022d4": "使代理程式能夠在 Orca 瀏覽器中導覽和驗證頁面。",
             "d5bb1cd4ba": "瀏覽器使用技能"
-          },
-          "EditorAnimatedVisual": {
-            "7a763daf2f": "斜體",
-            "8521536429": "粗體 ·",
-            "8341391520": "以使用區塊 ·",
-            "3fe42a1da0": "輸入",
-            "8268b2376b": "程式碼區塊",
-            "37fa4948ce": "項目符號清單",
-            "f25687c588": "引用",
-            "abbdeea15d": "基本區塊",
-            "a26a68d30c": "標題 2",
-            "722170663a": "標題 1",
-            "1fb29ad710": "標題",
-            "4426aab46f": "新圖塊落地後更新文件索引。",
-            "95f0c3a46f": "在新機器上對安裝流程進行煙霧測試。",
-            "22ae7b4d9d": "給團隊的一句簡短說明——在發布前彙總剩餘工作。",
-            "5a55c00a81": "推出計畫",
-            "218503f9f3": "自動儲存",
-            "cda56c5915": "notes / launch-plan.md",
-            "e16479c1c5": "[data-slash-menu] [data-slash-row].slash-active { background: rgba(24,24,27,0.07); box-shadow: inset 0 0 0 1px rgba(24,24,27,0.06); } [data-md-active-line][data-role=\"active\"] { color: rgb(113 113 122); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; } [data-md-active-line][data-role=\"h1\"] { color: inherit; font-family: inherit; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; margin-top: 6px; } [data-md-caret] { display: inline-block; width: 1.5px; height: 1em; background: currentColor; vertical-align: -2px; margin-left: 1px; animation: md-caret-blink 1.05s steps(1) infinite; } @keyframes md-caret-blink { 0%, 50% { opacity: 1 } 51%, 100% { opacity: 0 } } @keyframes md-block-in { from { opacity: 0; transform: translateY(-2px); } to { opacity: 1; transform: none; } } @keyframes md-cursor-ripple { 0% { transform: scale(0.4); opacity: 0.9; } 100% { transform: scale(1.4); opacity: 0; } } [data-clicking=\"1\"] [data-cursor-ripple] { animation: md-cursor-ripple 460ms ease-out forwards; }"
-          },
-          "FeatureWallBody": {
-            "25ec5356d6": "設定"
-          },
-          "FeatureWallModal": {
-            "33dca8bbbe": "依工作流程逐一簡介 Orca。",
-            "3567e147c8": "瞭解 Orca"
-          },
-          "FeatureWallPreview": {
-            "a666384798": "此工作流程也包含"
-          },
-          "FeatureWallRail": {
-            "69ea857689": "已完成",
-            "7593d15f94": "工作流程"
           },
           "FeatureWallSetupChecklist": {
             "1a6a7d6c80": "設定",
@@ -13495,97 +13439,6 @@
             "f0bbf7da77": "嘗試一下",
             "522cce9e33": "新增專案",
             "addProjectFirst": "請先新增一個想要處理的專案。"
-          },
-          "FeatureWallTourPanel": {
-            "af7d622f6f": "可選"
-          },
-          "KeepAwakeCard": {
-            "209713d3c7": "可選"
-          },
-          "ReviewNotesAnimatedVisual": {
-            "5dbd27c4c2": "Codex",
-            "09094f25e2": "Claude Code",
-            "294aaff104": "傳送備註至",
-            "ea4e45b71b": "新增備註",
-            "271ea0cbf3": "取消",
-            "a7a89d8f94": "行",
-            "5cb213f967": "AI 備註",
-            "1eee3a397e": "src/server/migrate.ts（差異）"
-          },
-          "ReviewPRViewAnimatedVisual": {
-            "7c2808ecff": "截斷的情況，再進行合併。",
-            "c2062da7ec": "stderr",
-            "6f4c2d7cb7": "新增測試案例以涵蓋",
-            "71828fba75": "我們可以將失敗的命令包含在診斷酬載中嗎？",
-            "fb1a856b6d": "開啟",
-            "7a8b896e11": "評論",
-            "ca36f7b27c": "通過",
-            "25f6838e43": "lint",
-            "2ef0b97954": "型別檢查",
-            "8ed213397c": "執行中",
-            "d340c052fb": "驗證",
-            "9a097cae12": "1 項待處理",
-            "2f37142229": "壓縮合併",
-            "0aab7ab84a": "新增本機診斷錯誤追蹤",
-            "dfe313e0c9": "開啟",
-            "6e3f5223c5": "檔案總管",
-            "ab2901bce6": "檢查項",
-            "d7f80060ca": "原始碼控制",
-            "8e715588e4": "搜尋",
-            "a6c8b9e32f": "檢查已通過",
-            "f4d5e1a7b2": "3 個檢查"
-          },
-          "ReviewShipAnimatedVisual": {
-            "4d99496b8c": "建立 PR",
-            "62544e0852": "取消",
-            "bcd5cae3c4": "PR 描述",
-            "3774b80eae": "描述",
-            "07da9245cc": "PR 標題",
-            "54a093c52d": "標題",
-            "3b9b96d6a6": "main",
-            "ce7d5d3a18": "基礎分支",
-            "e4473d438f": "用 AI 產生",
-            "c30cd930ff": "建立 PR",
-            "ea0100dd15": "檢視全部",
-            "e725000cd7": "變更",
-            "a079083a6c": "提交",
-            "7347fa5839": "訊息",
-            "d1a7f15876": "使用 AI 產生提交訊息",
-            "cd8a3a39d7": "領先 3 個提交"
-          },
-          "TasksAnimatedVisual": {
-            "b68c92fbdc": "啟動工作區",
-            "4331c4d0f8": "開啟",
-            "b13375617e": "工作樹選擇器截斷名稱",
-            "fe47c9c9e8": "工作區準備就緒",
-            "61ffda7601": "建立工作區",
-            "readingIssue": "正在讀取議題 #{{number}}…"
-          },
-          "WorkbenchAnimatedVisual": {
-            "633a91e358": "思考中…",
-            "932c4b3a97": ">",
-            "ca2cfbf188": "向下分割終端機",
-            "e370fa8c2b": "向右分割終端機",
-            "b85eab49dd": "src/auth/session.ts",
-            "99f5224f1e": "編輯",
-            "0d93c298a7": "throw src/auth",
-            "17cfdc3344": "Grep",
-            "9923847785": "讀",
-            "c0eb94125e": "審查身分驗證的邊界情況",
-            "431ca9842a": "Claude Code 工作階段已啟動",
-            "000106adfe": "claude",
-            "7d9f1d5f7d": "（0.8 秒）",
-            "944199e54a": "› 購物車總額更新",
-            "623881d72e": "checkout.spec.ts",
-            "5c5cbd783f": "（1.2 秒）",
-            "3261c6853b": "› 可以登入",
-            "defe550fe2": "login.spec.ts",
-            "0b20782e0f": "使用 4 個工作行程執行 12 項測試",
-            "4371cc9931": "pnpm playwright test",
-            "16877e038d": "向下分割",
-            "a2b114dad0": "向右分割 ·",
-            "0bc9ad0cd1": "同一窗格：",
-            "fc84f17fe7": "Codex 工作階段已啟動"
           },
           "agent": {
             "capability": {
@@ -13628,70 +13481,6 @@
                     }
                   }
                 }
-              },
-              "usage": {
-                "tracking": {
-                  "b94ec70eda": "未設定追蹤",
-                  "cc39a87288": "已連線·系統預設",
-                  "00087eecb2": "已連線 · {{value0}}"
-                }
-              }
-            }
-          },
-          "review": {
-            "animated": {
-              "visual": {
-                "shared": {
-                  "e7894927a2": "Codex",
-                  "9deecb021c": "Claude"
-                }
-              }
-            },
-            "notes": {
-              "diff": {
-                "rows": {
-                  "f621c734f8": "備註 · 行"
-                }
-              }
-            }
-          },
-          "agents": {
-            "orchestration": {
-              "OrchestrationPage": {
-                "30b509a467": "2 個子工作區",
-                "862605d066": "2 個子工作區",
-                "coordinatorName": "重新設計身分驗證流程",
-                "childPr1Name": "PR 1/2: 遷移 users.sql",
-                "childPr2Name": "PR 2/2: withSession 中介軟體"
-              },
-              "StatusesPage": {
-                "2f549fc0ba": "src/auth/session.test.ts",
-                "139e3d7458": "已更新",
-                "7b26349cb2": "pnpm migrate latest",
-                "78f0318ac1": "想要執行",
-                "79971d1539": "重新設計身分驗證流程"
-              },
-              "UsageAccountsCard": {
-                "6986b36708": "顯示速率限制，並在同一介面切換帳戶。",
-                "d90d2e1f6d": "追蹤工作階段和每週用量。",
-                "8919321417": "Codex 登入失敗。",
-                "c7b90c140b": "新增了 Codex 帳戶。",
-                "9ddeb558f9": "已新增 Claude 帳戶。",
-                "29d0653961": "登入",
-                "945865332e": "登入中",
-                "accountStatusUnknown": "帳戶狀態未知",
-                "4e71d72912": "Claude 登入失敗。"
-              },
-              "UsagePage": {
-                "64265cb295": "5 小時內已用 29%",
-                "be5a165875": "切換到",
-                "277a9c65a9": "Codex 帳戶",
-                "4dce5ca3aa": "4 天 3 小時後重設",
-                "05ce4ecdd3": "已用 38%",
-                "0470aaed99": "每週",
-                "f421abf962": "工作階段",
-                "5e45fb1238": "更新於 1 分鐘前",
-                "6a4b1d3c38": "Codex"
               }
             }
           },
@@ -13705,29 +13494,6 @@
             "b7345c18db": "發生了意外錯誤。",
             "5f97caf76b": "正在安裝…"
           },
-          "ConnectIntegrationsList": {
-            "33b650af52": "連線至團隊用來追蹤工作的服務。Orca 會在啟動工作區時自動附上議題標題、連結和上下文。",
-            "list_end": "，以及",
-            "list_pair": " 和 ",
-            "list_mid": ", ",
-            "code_host_tasks_caption": "程式碼託管平台的議題也可以作為任務使用。",
-            "review_step_title": "在代理程式工作時檢視 PR 狀態",
-            "review_step_description": "連線至審查服務提供者，讓 Orca 顯示 PR 或 MR 狀態、檢查和審查。",
-            "task_step_title": "無需離開 Orca，即可讓代理程式處理任務",
-            "reviewConnectedSummary": "<provider>{{provider}}</provider> 已連線，可檢視審查狀態",
-            "tasksConnectedSummary": "<sources/> 已連線，可用於任務",
-            "githubTasksSummary": "<provider>{{provider}}</provider> 的議題可作為任務 · 若團隊在 Linear 規劃工作，請新增 Linear"
-          },
-          "connect": {
-            "integration": {
-              "step": {
-                "0f47ff17c6": "變更",
-                "5538eb6743": "完成",
-                "open_step": "開啟",
-                "close_step": "關閉"
-              }
-            }
-          },
           "FullDiskAccessSetupPrompt": {
             "bbb3f1e404": "檢查中",
             "48d87edcd2": "已授予",
@@ -13738,11 +13504,6 @@
             "0d6efe9cf4": "當專案或工作樹位於受保護資料夾時，建議在 macOS 上開啟。",
             "dac08ec03e": "正在開啟...",
             "6e3d62b816": "開啟完全磁碟存取權限"
-          },
-          "FeatureWallTourSurface": {
-            "reopenHint": "可隨時從「說明」>「探索 Orca」重新開啟。",
-            "done": "完成",
-            "continue": "繼續"
           }
         },
         "tips": {
@@ -20638,109 +20399,6 @@
         "prHeadBranchMissing": "PR #{{number}} 沒有來源分支。",
         "forkHeadUnresolved": "擷取後，無法解析來自 Fork 的 PR #{{number}} 的頂端參照。",
         "headShaEmpty": "解析 PR #{{number}} 的頂端參照時取得空白 SHA。"
-      }
-    }
-  },
-  "featureWall": {
-    "workflows": {
-      "workspaces": {
-        "title": "工作區",
-        "lede": "Orca 為每項任務分配獨立的工作區，讓代理程式能夠平行執行。"
-      },
-      "tasks": {
-        "title": "任務",
-        "lede": "直接從 GitHub 或 Linear 開始工作。"
-      },
-      "agents": {
-        "title": "代理程式",
-        "lede": "同時執行多個代理程式、追蹤進度，並在需要時透過自動化操控 Orca。"
-      },
-      "workbench": {
-        "title": "工作台",
-        "lede": "將慣用的終端機設定帶入 Orca，再分割窗格，讓伺服器、測試、記錄與代理程式並排執行。"
-      },
-      "review": {
-        "title": "程式碼審查",
-        "lede": "審查變更、留下具體的意見回饋，再傳回給代理程式。"
-      }
-    },
-    "steps": {
-      "statuses": {
-        "name": "可見性",
-        "subtitle": "代理程式可見性",
-        "description": "掌握哪些代理程式正在執行、等待中、作用中或受到阻擋。"
-      },
-      "orchestration": {
-        "name": "編排",
-        "description": "讓代理程式管理及協調 Orca 工作區，以執行更大規模的任務。"
-      },
-      "usage": {
-        "name": "用量",
-        "description": "查看所有已連線帳戶的用量與速率限制，掌握切換帳戶的時機。"
-      },
-      "terminal": {
-        "name": "終端機",
-        "description": "同時查看代理程式、測試與開發記錄。"
-      },
-      "editor": {
-        "name": "編輯器",
-        "description": "使用 Notion 風格的 Markdown 編輯器，不必離開 Orca 就能撰寫筆記。"
-      },
-      "browser": {
-        "name": "瀏覽器",
-        "description": "在 Orca 瀏覽器中執行應用程式、將選取的 UI 元素傳送給代理程式，並讓代理程式與您的網頁互動。"
-      },
-      "notes": {
-        "name": "筆記",
-        "subtitle": "筆記與差異",
-        "description": "將具體的審查筆記傳送給代理程式。"
-      },
-      "prView": {
-        "name": "PR 檢查項",
-        "subtitle": "PR 檢查項與留言",
-        "description": "在「檢查項」分頁中查看 PR 狀態。"
-      },
-      "ship": {
-        "name": "透過 AI 交付",
-        "description": "讓 AI 為您準備提交與 PR 草稿。"
-      }
-    },
-    "tiles": {
-      "tile01": {
-        "title": "平行工作區編排"
-      },
-      "tile02": {
-        "title": "Ghostty 等級的終端機"
-      },
-      "tile03": {
-        "title": "原生整合 GitHub 與 Linear"
-      },
-      "tile04": {
-        "title": "支援的 CLI 代理程式"
-      },
-      "tile05": {
-        "title": "內嵌瀏覽器 + 設計模式"
-      },
-      "tile06": {
-        "title": "遠端工作區"
-      },
-      "tile07": {
-        "title": "Monaco 編輯器，拖曳給代理程式"
-      },
-      "tile08": {
-        "title": "行內審查，回傳給代理程式"
-      },
-      "tile09": {
-        "title": "Orca CLI"
-      },
-      "tile10": {
-        "title": "以鍵盤操作為核心"
-      },
-      "tile11": {
-        "title": "掌握用量與速率限制"
-      },
-      "tile12": {
-        "title": "PDF、圖片、CSV、Markdown"
       }
     }
   },

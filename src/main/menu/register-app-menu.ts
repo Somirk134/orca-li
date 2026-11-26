@@ -27,7 +27,6 @@ type RegisterAppMenuOptions = AppMenuQuitHandlers & {
   onOpenSettings: () => void
   onOpenWorktreePalette: (window?: Electron.BaseWindow | null) => void
   onOpenSetupGuide: (window?: Electron.BaseWindow | null) => void
-  onOpenFeatureTour: (window?: Electron.BaseWindow | null) => void
   onOpenCrashReport: (window?: Electron.BaseWindow | null) => void
   onCheckForUpdates: (options: UpdateCheckOptions) => void
   onBeforeReload?: (options: { ignoreCache: boolean; webContentsId: number }) => void
@@ -49,7 +48,6 @@ function buildAndApplyMenu(options: RegisterAppMenuOptions): void {
     onOpenSettings,
     onOpenWorktreePalette,
     onOpenSetupGuide,
-    onOpenFeatureTour,
     onOpenCrashReport,
     onCheckForUpdates,
     onBeforeReload,
@@ -108,11 +106,6 @@ function buildAndApplyMenu(options: RegisterAppMenuOptions): void {
   const settingsItem: Electron.MenuItemConstructorOptions = {
     label: `${translateMain('menu.settings', 'Settings')}${settingsShortcut}`,
     click: () => onOpenSettings()
-  }
-
-  const featureTourItem: Electron.MenuItemConstructorOptions = {
-    label: translateMain('menu.exploreOrca', 'Explore Orca'),
-    click: (_menuItem, window) => onOpenFeatureTour(window)
   }
 
   const setupGuideItem: Electron.MenuItemConstructorOptions = {
@@ -275,7 +268,6 @@ function buildAndApplyMenu(options: RegisterAppMenuOptions): void {
     submenu: [
       crashReportItem,
       { type: 'separator' },
-      featureTourItem,
       setupGuideItem,
       ...(isMac
         ? []
