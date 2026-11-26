@@ -13,9 +13,7 @@ import {
   getClaudeCodeThemeSyncSearchEntry,
   getTerminalDarkThemeSearchEntries,
   getTerminalLightThemeSearchEntries,
-  getTerminalThemeTargetSearchEntries,
-  getTerminalWarpImportSearchEntries,
-  getTerminalYamlImportSearchEntries
+  getTerminalThemeTargetSearchEntries
 } from './themes/terminal-theme-search'
 import {
   getTerminalCursorSearchEntries,
@@ -57,8 +55,6 @@ const getTerminalAppearanceSearchEntriesWithImports = createLocalizedCatalog(
   (): SettingsSearchEntry[] => [
     ...getTerminalAppearanceSearchEntriesWithoutImports(),
     ...getTerminalConfigImportSearchEntries(),
-    ...getTerminalWarpImportSearchEntries(),
-    ...getTerminalYamlImportSearchEntries(),
     ...getClaudeCodeThemeSyncSearchEntry()
   ]
 )

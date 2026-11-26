@@ -1274,9 +1274,6 @@
 1 src/main/updater/update-install-exit-watchdog.ts
 3 src/main/updater/updater-events.ts
 6 src/main/usage/scan-worker/usage-scan-worker-spawn.ts
-1 src/main/warp-themes/auto-discovered-theme-files.ts
-6 src/main/warp-themes/discovery.ts
-1 src/main/warp-themes/index.ts
 8 src/main/window/attach-main-window-services.ts
 2 src/main/window/createMainWindow.ts # superseded-session unlink on a rare memory-only sign-in or rotation stays ordered with the sync saves, sign-out and quit flush (#44285)
 3 src/main/window/desktop-integration/app-icon.ts

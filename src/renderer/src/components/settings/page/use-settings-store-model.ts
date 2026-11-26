@@ -25,7 +25,6 @@ import {
   mergeFontSuggestions
 } from '../appearance/fonts/font-suggestions'
 import { useTerminalConfigImport } from '../terminal/configuration/useTerminalConfigImport'
-import { useWarpThemeImport } from '../terminal/themes/useWarpThemeImport'
 import { getInitialMountedSectionIds } from './settings-load-performance'
 import {
   buildRepoIdToHostSelection,
@@ -128,7 +127,6 @@ export function useSettingsStoreModel() {
   const [prevScrollbackRows, setPrevScrollbackRows] = useState(settings?.terminalScrollbackRows)
   // Keep import state above sections so remounts cannot close the modal.
   const terminalConfigImport = useTerminalConfigImport(updateSettings, settings)
-  const warpThemes = useWarpThemeImport(updateSettings, settings)
   const [installedFontSuggestions, setInstalledFontSuggestions] = useState<string[]>(
     mergeFontSuggestions([], getFallbackTerminalFonts())
   )
@@ -230,7 +228,6 @@ export function useSettingsStoreModel() {
     prevScrollbackRows,
     setPrevScrollbackRows,
     terminalConfigImport,
-    warpThemes,
     fontSuggestions,
     setFontSuggestions: setInstalledFontSuggestions,
     terminalFontSuggestions,

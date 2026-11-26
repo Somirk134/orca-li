@@ -3,10 +3,6 @@ import type {
   TerminalConfigImportPreview,
   TerminalConfigImportSource
 } from '../../../shared/terminal/appearance/terminal-config-import-preview'
-import type {
-  WarpThemeImportPreview,
-  WarpThemeImportSource
-} from '../../../shared/terminal-themes/terminal-custom-themes'
 import type { PreloadApi } from '../../api-types'
 
 export const settingsApi = {
@@ -31,9 +27,6 @@ export const settingsApi = {
 
   previewKittyImport: (source?: TerminalConfigImportSource): Promise<TerminalConfigImportPreview> =>
     ipcRenderer.invoke('settings:previewKittyImport', source),
-
-  previewWarpThemeImport: (source: WarpThemeImportSource): Promise<WarpThemeImportPreview> =>
-    ipcRenderer.invoke('settings:previewWarpThemeImport', source),
 
   onChanged: (callback: (updates: Record<string, unknown>) => void): (() => void) => {
     const listener = (_event: Electron.IpcRendererEvent, updates: Record<string, unknown>): void =>

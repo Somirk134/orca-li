@@ -7565,51 +7565,6 @@
           "1f744a72f4": "Конфигурация",
           "9759d2dfa2": "Применить изменения"
         },
-        "WarpThemeImportModal": {
-          "title": "Импорт из Warp",
-          "description": "Импортируйте темы Warp как темы терминала Orca.",
-          "yaml_title": "Импортировать YAML темы",
-          "yaml_description": "Импортировать YAML-файлы тем в формате Warp как темы терминала Orca.",
-          "yaml_no_themes_found": "В выбранных файлах темы не найдены.",
-          "loading": "Загрузка тем Warp…",
-          "found_theme_other": "Найдено тем: {{value0}}",
-          "found_in_source": " в {{value0}}",
-          "clear_all": "Очистить всё",
-          "select_all": "Выделить всё",
-          "colors_only": "Только цвета",
-          "no_themes_found": "Пользовательские темы Warp не найдены.",
-          "builtin_themes_hint": "Встроенные темы Warp входят в приложение Warp и недоступны для чтения с диска. В Orca уже есть большинство из них, включая Dracula, Gruvbox, Solarized и Tokyo Night.",
-          "custom_theme_yaml_hint": "Для автоматического импорта пользовательские темы и темы сообщества должны быть YAML-файлами в папке тем Warp. Если вы клонировали открытый репозиторий тем Warp, нажмите «Выбрать папку» для импорта из него.",
-          "choose_manually": "Выберите YAML-файл темы или папку для ручного импорта.",
-          "skipped_files": "Пропущенные файлы",
-          "more_skipped_files": "Ещё пропущено файлов: {{value0}}.",
-          "cancel": "Отмена",
-          "import_theme_other": "Импортировать темы: {{value0}}",
-          "found_theme_few": "Найдены {{value0}} темы",
-          "found_theme_many": "Найдено {{value0}} тем",
-          "found_theme_one": "Найдена {{value0}} тема",
-          "import_theme_few": "Импортировать {{value0}} темы",
-          "import_theme_many": "Импортировать {{value0}} тем",
-          "import_theme_one": "Импортировать {{value0}} тему",
-          "1bceb1553d": "Импортировать темы",
-          "00aaf588da": "Выбрать папку",
-          "77f3e3d390": "Выбрать файл"
-        },
-        "useWarpThemeImport": {
-          "unknown_error": "Неизвестная ошибка",
-          "imported_other": "Импортировано тем: {{value0}}",
-          "import_failed": "Не удалось импортировать темы",
-          "over_limit_other": "Импорт этих тем превысит лимит пользовательских тем терминала ({{value0}}). Снимите выбор с новых тем ({{value1}}) и повторите попытку.",
-          "imported_few": "Импортированы {{value0}} темы",
-          "imported_many": "Импортировано {{value0}} тем",
-          "imported_one": "Импортирована {{value0}} тема",
-          "over_limit_few": "Импорт этих тем превысит лимит пользовательских тем терминала ({{value0}}). Снимите выделение с {{value1}} новых тем и повторите попытку.",
-          "over_limit_many": "Импорт этих тем превысит лимит пользовательских тем терминала ({{value0}}). Снимите выделение с {{value1}} новых тем и повторите попытку.",
-          "over_limit_one": "Импорт этих тем превысит лимит пользовательских тем терминала ({{value0}}). Снимите выделение с {{value1}} новой темы и повторите попытку."
-        },
-        "YamlThemeImportButton": {
-          "label": "Импорт из YAML"
-        },
         "BranchPrefixFeedback": {
           "6c40c0908f": "Префикс не может содержать пробелы или специальные символы, например ~ ^ : ? * [ \\",
           "64d70b156a": "Ветки будут называться {{example}}",
@@ -10048,20 +10003,6 @@
             "fd752b3cac": "импорт",
             "73e9422f19": "Однократный импорт поддерживаемых настроек терминала Ghostty.",
             "a979df0083": "Импорт из Ghostty",
-            "warp_import": {
-              "title": "Импорт из Warp",
-              "description": "Импортируйте темы Warp как темы терминала Orca.",
-              "keyword_warp": "warp",
-              "keyword_themes": "темы",
-              "keyword_yaml": "yaml",
-              "keyword_legacy_title": "Импортировать темы из Warp"
-            },
-            "yaml_import": {
-              "title": "Импорт из YAML",
-              "description": "Импортировать YAML-файлы тем как темы терминала Orca.",
-              "keyword_yaml": "yaml",
-              "keyword_custom": "пользовательский"
-            },
             "4cec42dbf7": "международный",
             "b495dc6a9f": "jis",
             "d8d6f7a3c5": "macos",
@@ -20276,11 +20217,8 @@
       "dashboardTitle": "Панель агентов Orca",
       "images": "Изображения",
       "importCookies": "Импортировать файлы cookie",
-      "importWarpFolder": "Импортировать папку с темами Warp",
-      "importWarpTheme": "Импортировать тему Warp",
       "repoIconImages": "Изображения для значка репозитория",
-      "spaceTitle": "Orca Space Beta",
-      "warpThemeYaml": "YAML темы Warp"
+      "spaceTitle": "Orca Space Beta"
     }
   },
   "runtime": {

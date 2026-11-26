@@ -17,9 +17,7 @@ import {
 import {
   getTerminalDarkThemeSearchEntries,
   getTerminalLightThemeSearchEntries,
-  getTerminalThemeTargetSearchEntries,
-  getTerminalWarpImportSearchEntries,
-  getTerminalYamlImportSearchEntries
+  getTerminalThemeTargetSearchEntries
 } from '../themes/terminal-theme-search'
 import { getTerminalConfigImportSearchEntries } from '../configuration/terminal-config-import-search'
 import { getTerminalPaneAppearanceSearchEntries } from './terminal-pane-appearance-search'
@@ -39,8 +37,6 @@ import { TerminalPaneAppearanceSection } from './TerminalPaneAppearanceSection'
 import { SettingsGroupDisclosure } from '../../section-layout/SettingsGroupDisclosure'
 import { TerminalConfigImportModal } from '../configuration/TerminalConfigImportModal'
 import type { UseTerminalConfigImportReturn } from '../configuration/useTerminalConfigImport'
-import { WarpThemeImportModal } from '../themes/WarpThemeImportModal'
-import type { UseWarpThemeImportReturn } from '../themes/useWarpThemeImport'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import ghosttyIcon from '../../../../../../../resources/ghostty.svg'
 import { useTranslate } from '@/i18n/use-translate'
@@ -52,7 +48,6 @@ type TerminalAppearanceSectionProps = {
   terminalFontSuggestions: string[]
   onRequestFontSuggestions?: () => void
   terminalConfigImport: UseTerminalConfigImportReturn
-  warpThemes: UseWarpThemeImportReturn
   forceVisiblePrimary?: boolean
 }
 
@@ -81,7 +76,6 @@ export function TerminalAppearanceSection({
   terminalFontSuggestions,
   onRequestFontSuggestions,
   terminalConfigImport,
-  warpThemes,
   forceVisiblePrimary = false
 }: TerminalAppearanceSectionProps): React.JSX.Element {
   const t = useTranslate()
@@ -96,10 +90,7 @@ export function TerminalAppearanceSection({
   const themeCatalogSearchEntries = [
     ...getTerminalThemeTargetSearchEntries(),
     ...darkThemeSearchEntries,
-    ...lightThemeSearchEntries,
-    ...(showDesktopThemeImports
-      ? [...getTerminalWarpImportSearchEntries(), ...getTerminalYamlImportSearchEntries()]
-      : [])
+    ...lightThemeSearchEntries
   ]
   const darkThemeTargetScore = scoreThemeTargetIntent(searchQuery, darkThemeSearchEntries)
   const lightThemeTargetScore = scoreThemeTargetIntent(searchQuery, lightThemeSearchEntries)
@@ -266,9 +257,6 @@ export function TerminalAppearanceSection({
           systemPrefersDark={systemPrefersDark}
           updateSettings={updateSettings}
           previewFontFamily={previewFontFamily}
-          importedHighlightSignal={warpThemes.importSignal}
-          warpThemes={warpThemes}
-          showThemeImport={showDesktopThemeImports}
           preferredTarget={preferredThemeTarget}
           renderAdvancedContent={renderPreviewAdvancedContent}
         />
@@ -279,34 +267,18 @@ export function TerminalAppearanceSection({
       ) : null}
 
       {showDesktopThemeImports ? (
-        <>
-          <TerminalConfigImportModal
-            format={terminalConfigImport.format}
-            open={terminalConfigImport.open}
-            onOpenChange={terminalConfigImport.handleOpenChange}
-            preview={terminalConfigImport.preview}
-            loading={terminalConfigImport.loading}
-            choosingFile={terminalConfigImport.choosingFile}
-            onApply={terminalConfigImport.handleApply}
-            onChooseFile={terminalConfigImport.handleChooseFile}
-            applied={terminalConfigImport.applied}
-            applyError={terminalConfigImport.applyError}
-          />
-          <WarpThemeImportModal
-            open={warpThemes.open}
-            mode={warpThemes.mode}
-            preview={warpThemes.preview}
-            loading={warpThemes.loading}
-            desktopOnly={warpThemes.desktopOnly}
-            applyError={warpThemes.applyError}
-            selectedThemeIds={warpThemes.selectedThemeIds}
-            handlePreviewSource={warpThemes.handlePreviewSource}
-            handleToggleTheme={warpThemes.handleToggleTheme}
-            handleToggleAll={warpThemes.handleToggleAll}
-            handleApply={warpThemes.handleApply}
-            handleOpenChange={warpThemes.handleOpenChange}
-          />
-        </>
+        <TerminalConfigImportModal
+          format={terminalConfigImport.format}
+          open={terminalConfigImport.open}
+          onOpenChange={terminalConfigImport.handleOpenChange}
+          preview={terminalConfigImport.preview}
+          loading={terminalConfigImport.loading}
+          choosingFile={terminalConfigImport.choosingFile}
+          onApply={terminalConfigImport.handleApply}
+          onChooseFile={terminalConfigImport.handleChooseFile}
+          applied={terminalConfigImport.applied}
+          applyError={terminalConfigImport.applyError}
+        />
       ) : null}
     </>
   )

@@ -3938,20 +3938,6 @@
             "fd752b3cac": "importar",
             "73e9422f19": "Importação única das configurações de terminal do Ghostty suportadas.",
             "a979df0083": "Importar do Ghostty",
-            "warp_import": {
-              "title": "Importar do Warp",
-              "description": "Importa temas do Warp como temas de terminal do Orca.",
-              "keyword_warp": "warp",
-              "keyword_themes": "temas",
-              "keyword_yaml": "yaml",
-              "keyword_legacy_title": "Importar temas do Warp"
-            },
-            "yaml_import": {
-              "title": "Importar de YAML",
-              "description": "Importa arquivos YAML de tema como temas de terminal do Orca.",
-              "keyword_yaml": "yaml",
-              "keyword_custom": "personalizado"
-            },
             "4cec42dbf7": "intl",
             "b495dc6a9f": "jis",
             "d8d6f7a3c5": "macos",
@@ -6301,34 +6287,6 @@
           "c64463b5fc": "Sincronizar Agora",
           "1b00dcc746": "Manter o Fork Atualizado"
         },
-        "WarpThemeImportModal": {
-          "title": "Importar do Warp",
-          "description": "Importa temas do Warp como temas de terminal do Orca.",
-          "yaml_title": "Importar YAML de tema",
-          "yaml_description": "Importa arquivos YAML de tema (formato Warp) como temas de terminal do Orca.",
-          "yaml_no_themes_found": "Nenhum tema encontrado nos arquivos selecionados.",
-          "loading": "Carregando temas do Warp...",
-          "found_theme_one": "{{value0}} tema encontrado",
-          "found_theme_other": "{{value0}} temas encontrados",
-          "found_theme_many": "{{value0}} temas encontrados",
-          "found_in_source": " em {{value0}}",
-          "clear_all": "Limpar tudo",
-          "select_all": "Selecionar tudo",
-          "colors_only": "Somente cores",
-          "no_themes_found": "Nenhum tema personalizado do Warp encontrado.",
-          "builtin_themes_hint": "Os temas pré-carregados do Warp fazem parte do app Warp e não podem ser lidos do disco. O Orca já inclui a maioria deles, como Dracula, Gruvbox, Solarized e Tokyo Night.",
-          "custom_theme_yaml_hint": "Temas personalizados e da comunidade precisam existir como arquivos YAML em uma pasta de temas do Warp antes que a importação automática possa encontrá-los. Se você clonou o repositório público de temas do Warp, use Escolher Pasta para importar esse checkout.",
-          "choose_manually": "Escolha um arquivo YAML de tema ou pasta para importar manualmente.",
-          "skipped_files": "Arquivos ignorados",
-          "more_skipped_files": "mais {{value0}} arquivos ignorados.",
-          "cancel": "Cancelar",
-          "import_theme_one": "Importar {{value0}} Tema",
-          "import_theme_other": "Importar {{value0}} Temas",
-          "import_theme_many": "Importar {{value0}} Temas",
-          "1bceb1553d": "Importar Temas",
-          "00aaf588da": "Escolher Pasta",
-          "77f3e3d390": "Escolher Arquivo"
-        },
         "AutoRenameBranchFromWorkSetting": {
           "1626524572": "Nautilus",
           "0de9fda203": "Descartar",
@@ -7472,16 +7430,6 @@
         "RepositorySourceControlAiSection": {
           "112f3b934f": "IA de Controle de Versão"
         },
-        "useWarpThemeImport": {
-          "unknown_error": "Erro desconhecido",
-          "imported_one": "{{value0}} tema importado",
-          "imported_other": "{{value0}} temas importados",
-          "imported_many": "{{value0}} temas importados",
-          "import_failed": "Falha ao importar temas",
-          "over_limit_one": "Importar estes temas excederia o limite de {{value0}} temas de terminal personalizados. Desmarque {{value1}} tema novo e tente novamente.",
-          "over_limit_other": "Importar estes temas excederia o limite de {{value0}} temas de terminal personalizados. Desmarque {{value1}} temas novos e tente novamente.",
-          "over_limit_many": "Importar estes temas excederia o limite de {{value0}} temas de terminal personalizados. Desmarque {{value1}} temas novos e tente novamente."
-        },
         "ManageSessionKillDialog": {
           "6bf4627168": "Cancelar",
           "ad9832aa26": ". Qualquer trabalho não salvo nesse painel é perdido. Isso não pode ser desfeito.",
@@ -7715,9 +7663,6 @@
         },
         "BrowserUseEnableSwitch": {
           "ce4d6f80d8": "Ativar Uso do Navegador por Agente"
-        },
-        "YamlThemeImportButton": {
-          "label": "Importar de YAML"
         },
         "QuickCommandsList": {
           "noSearchMatches": "Nenhum comando corresponde a esta busca."
@@ -20458,9 +20403,6 @@
       "dashboardTitle": "Painel de agentes do Orca",
       "cookieFiles": "Arquivos de cookies",
       "allFiles": "Todos os arquivos",
-      "importWarpTheme": "Importar tema do Warp",
-      "warpThemeYaml": "YAML de tema do Warp",
-      "importWarpFolder": "Importar pasta de temas do Warp",
       "images": "Imagens",
       "repoIconImages": "Imagens de ícone do repositório",
       "audio": "Áudio",

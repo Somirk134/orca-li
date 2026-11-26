@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import type React from 'react'
 import { Trash2 } from 'lucide-react'
 import { ThemeColorSwatch } from '../../appearance/themes/ThemeColorSwatch'
@@ -14,8 +13,6 @@ type ThemePickerProps = {
   themeOptions: TerminalThemeOption[]
   onSelectTheme: (theme: string) => void
   onDeleteImportedTheme?: (theme: TerminalThemeOption) => void
-  /** After import, open the picker at the Imported group. */
-  importedHighlightSignal?: number
 }
 
 export function ThemePicker({
@@ -24,24 +21,13 @@ export function ThemePicker({
   selectedTheme,
   themeOptions,
   onSelectTheme,
-  onDeleteImportedTheme,
-  importedHighlightSignal
+  onDeleteImportedTheme
 }: ThemePickerProps): React.JSX.Element {
   const t = useTranslate()
-  const [open, setOpen] = useState(false)
-  const [query, setQuery] = useState('')
-  // Settings search unmounts this row; seed from the prop so a remount doesn't replay an old import.
-  const [handledImportSignal, setHandledImportSignal] = useState(importedHighlightSignal ?? 0)
   const importedLabel = t(
     'auto.components.settings.SettingsFormControls.imported_themes',
     'Imported'
   )
-
-  if (importedHighlightSignal && importedHighlightSignal !== handledImportSignal) {
-    setHandledImportSignal(importedHighlightSignal)
-    setQuery(importedLabel)
-    setOpen(true)
-  }
 
   const groups = [
     {
@@ -94,10 +80,6 @@ export function ThemePicker({
           groups={groups}
           onValueChange={onSelectTheme}
           allowReselect
-          open={open}
-          onOpenChange={setOpen}
-          query={query}
-          onQueryChange={setQuery}
           searchPlaceholder={t(
             'auto.components.settings.SettingsFormControls.search_terminal_themes',
             'Search terminal themes'

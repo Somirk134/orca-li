@@ -7278,43 +7278,6 @@
           "1f744a72f4": "Konfiguration",
           "9759d2dfa2": "Änderungen anwenden"
         },
-        "WarpThemeImportModal": {
-          "title": "Aus Warp importieren",
-          "description": "Warp-Designs als Orca-Terminal-Designs importieren.",
-          "yaml_title": "Design-YAML importieren",
-          "yaml_description": "Design-YAML-Dateien im Warp-Format als Orca-Terminal-Designs importieren.",
-          "yaml_no_themes_found": "In den ausgewählten Dateien wurden keine Designs gefunden.",
-          "loading": "Warp-Designs werden geladen…",
-          "found_theme_one": "{{value0}} Design gefunden",
-          "found_theme_other": "{{value0}} Designs gefunden",
-          "found_in_source": " in {{value0}}",
-          "clear_all": "Auswahl aufheben",
-          "select_all": "Alle auswählen",
-          "colors_only": "Nur Farben",
-          "no_themes_found": "Keine benutzerdefinierten Warp-Designs gefunden.",
-          "builtin_themes_hint": "Die vorinstallierten Designs von Warp sind Teil der Warp-App und können nicht vom Datenträger gelesen werden. Orca enthält bereits die meisten davon, etwa Dracula, Gruvbox, Solarized und Tokyo Night.",
-          "custom_theme_yaml_hint": "Benutzerdefinierte und Community-Designs müssen als YAML-Dateien in einem Warp-Designordner vorliegen, damit der automatische Import sie findet. Falls das öffentliche Design-Repo von Warp geklont wurde, lässt sich dieser Checkout über „Ordner auswählen“ importieren.",
-          "choose_manually": "Eine Design-YAML-Datei oder einen Ordner für den manuellen Import auswählen.",
-          "skipped_files": "Übersprungene Dateien",
-          "more_skipped_files": "{{value0}} weitere übersprungene Dateien.",
-          "cancel": "Abbrechen",
-          "import_theme_one": "{{value0}} Design importieren",
-          "import_theme_other": "{{value0}} Designs importieren",
-          "1bceb1553d": "Designs importieren",
-          "00aaf588da": "Ordner auswählen",
-          "77f3e3d390": "Datei auswählen"
-        },
-        "useWarpThemeImport": {
-          "unknown_error": "Unbekannter Fehler",
-          "imported_one": "{{value0}} Design importiert",
-          "imported_other": "{{value0}} Designs importiert",
-          "import_failed": "Designs konnten nicht importiert werden",
-          "over_limit_one": "Durch den Import dieser Designs würde die Obergrenze von {{value0}} benutzerdefinierten Terminal-Designs überschritten. {{value1}} neues Design abwählen und erneut versuchen.",
-          "over_limit_other": "Durch den Import dieser Designs würde die Obergrenze von {{value0}} benutzerdefinierten Terminal-Designs überschritten. {{value1}} neue Designs abwählen und erneut versuchen."
-        },
-        "YamlThemeImportButton": {
-          "label": "Aus YAML importieren"
-        },
         "BranchPrefixFeedback": {
           "6c40c0908f": "Das Präfix darf keine Leerzeichen oder Sonderzeichen enthalten, etwa ~ ^ : ? * [ \\",
           "64d70b156a": "Branches heißen dann {{example}}",
@@ -9749,20 +9712,6 @@
             "fd752b3cac": "Importieren",
             "73e9422f19": "Einmaliger Import unterstützter Ghostty-Terminal-Einstellungen.",
             "a979df0083": "Aus Ghostty importieren",
-            "warp_import": {
-              "title": "Aus Warp importieren",
-              "description": "Warp-Designs als Orca-Terminal-Designs importieren.",
-              "keyword_warp": "warp",
-              "keyword_themes": "Designs",
-              "keyword_yaml": "yaml",
-              "keyword_legacy_title": "Designs aus Warp importieren"
-            },
-            "yaml_import": {
-              "title": "Aus YAML importieren",
-              "description": "YAML-Designdateien als Orca-Terminal-Designs importieren.",
-              "keyword_yaml": "yaml",
-              "keyword_custom": "Benutzerdefiniert"
-            },
             "4cec42dbf7": "intl",
             "b495dc6a9f": "jis",
             "d8d6f7a3c5": "macos",
@@ -19696,11 +19645,8 @@
       "dashboardTitle": "Orca-Agenten-Dashboard",
       "images": "Bilder",
       "importCookies": "Cookies importieren",
-      "importWarpFolder": "Warp-Designordner importieren",
-      "importWarpTheme": "Warp-Design importieren",
       "repoIconImages": "Bilder für Repository-Symbole",
-      "spaceTitle": "Orca Space Beta",
-      "warpThemeYaml": "Warp-Design-YAML"
+      "spaceTitle": "Orca Space Beta"
     }
   },
   "runtime": {

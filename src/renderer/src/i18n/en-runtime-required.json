@@ -693,14 +693,6 @@
           "syncedServerPlural": "Synced {{count}} servers",
           "syncedServerSingular": "Synced {{count}} server"
         },
-        "WarpThemeImportModal": {
-          "found_theme": "Found {{value0}} themes",
-          "found_theme_one": "Found {{value0}} theme",
-          "found_theme_other": "Found {{value0}} themes",
-          "import_theme": "Import {{value0}} Themes",
-          "import_theme_one": "Import {{value0}} Theme",
-          "import_theme_other": "Import {{value0}} Themes"
-        },
         "agent-awake-copy": {
           "modeDescriptionDefault": "Choose On, Agent, or Off. Agent mode stays awake while agents are working. Orca also asks this device to stay awake when the lid is closed, subject to its power policy.",
           "modeDescriptionMac": "Choose On, Agent, or Off. Agent mode prevents idle sleep while agents work, so long runs finish with the lid open. Closing the lid still puts this Mac to sleep.",
@@ -801,12 +793,6 @@
           "olderTerminals": "{{count}} terminals started by an older version of Orca are still running on this host, and they don’t stop on their own. Close them in that version of Orca or end them on the host, then reconnect.",
           "olderTerminals_one": "{{count}} terminal started by an older version of Orca is still running on this host, and it doesn’t stop on its own. Close it in that version of Orca or end it on the host, then reconnect.",
           "olderTerminals_other": "{{count}} terminals started by an older version of Orca are still running on this host, and they don’t stop on their own. Close them in that version of Orca or end them on the host, then reconnect."
-        },
-        "useWarpThemeImport": {
-          "imported_one": "Imported {{value0}} theme",
-          "imported_other": "Imported {{value0}} themes",
-          "over_limit_one": "Importing these themes would exceed the {{value0}} custom terminal theme limit. Deselect {{value1}} new theme and try again.",
-          "over_limit_other": "Importing these themes would exceed the {{value0}} custom terminal theme limit. Deselect {{value1}} new themes and try again."
         }
       },
       "sidebar": {

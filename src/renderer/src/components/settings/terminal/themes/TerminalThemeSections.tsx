@@ -24,8 +24,6 @@ import { SearchableSetting } from '../../section-layout/SearchableSetting'
 import { SettingsGroupSubsection } from '../../section-layout/SettingsGroup'
 import { TERMINAL_THEME_MODE_SETTING_ID } from './terminal-theme-search'
 import { TerminalSettingsPreview } from '../appearance/TerminalSettingsPreview'
-import { WarpThemeImportButton } from './WarpThemeImportButton'
-import { YamlThemeImportButton } from './YamlThemeImportButton'
 import {
   getAvailableTerminalThemeOptions,
   resolveEffectiveTerminalAppearance
@@ -34,7 +32,6 @@ import type { TerminalThemeOption } from '@/lib/terminal/appearance/terminal-the
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import type { GlobalSettings } from '../../../../../../shared/settings/global-settings-types'
-import type { UseWarpThemeImportReturn } from './useWarpThemeImport'
 
 let lastEditedTerminalThemeTarget: TerminalThemeSlot | null = null
 
@@ -86,9 +83,6 @@ type TerminalThemeCatalogSectionProps = {
   systemPrefersDark: boolean
   updateSettings: (updates: Partial<GlobalSettings>) => void
   previewFontFamily: string | null
-  importedHighlightSignal: number
-  warpThemes: UseWarpThemeImportReturn
-  showThemeImport: boolean
   preferredTarget?: TerminalThemeSlot
   renderAdvancedContent?: (colorOverrideSlot: TerminalThemeSlot) => ReactNode
 }
@@ -98,9 +92,6 @@ export function TerminalThemeCatalogSection({
   systemPrefersDark,
   updateSettings,
   previewFontFamily,
-  importedHighlightSignal,
-  warpThemes,
-  showThemeImport,
   preferredTarget,
   renderAdvancedContent
 }: TerminalThemeCatalogSectionProps): React.JSX.Element {
@@ -173,14 +164,6 @@ export function TerminalThemeCatalogSection({
   return (
     <SettingsGroupSubsection
       title={t('auto.components.settings.TerminalThemeSections.a39d64fe4a', 'Terminal themes')}
-      action={
-        showThemeImport ? (
-          <div className="flex flex-wrap items-center justify-end gap-2">
-            <WarpThemeImportButton warpThemes={warpThemes} />
-            <YamlThemeImportButton warpThemes={warpThemes} />
-          </div>
-        ) : null
-      }
     >
       <SearchableSetting
         id={TERMINAL_THEME_MODE_SETTING_ID}
@@ -281,7 +264,6 @@ export function TerminalThemeCatalogSection({
                 })
               }}
               onDeleteImportedTheme={deleteImportedTheme}
-              importedHighlightSignal={showCustomControls ? importedHighlightSignal : undefined}
             />
           </SearchableSetting>
 

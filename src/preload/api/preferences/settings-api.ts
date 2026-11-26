@@ -1,8 +1,4 @@
 import type { KeybindingActionId, KeybindingFileSnapshot } from '../../../shared/keybindings/types'
-import type {
-  WarpThemeImportPreview,
-  WarpThemeImportSource
-} from '../../../shared/terminal-themes/terminal-custom-themes'
 import type { GlobalSettings } from '../../../shared/settings/global-settings-types'
 import type {
   TerminalConfigImportPreview,
@@ -23,7 +19,6 @@ export type SettingsApi = {
     source?: TerminalConfigImportSource
   ) => Promise<TerminalConfigImportPreview>
   previewKittyImport: (source?: TerminalConfigImportSource) => Promise<TerminalConfigImportPreview>
-  previewWarpThemeImport: (source: WarpThemeImportSource) => Promise<WarpThemeImportPreview>
   onChanged: (callback: (updates: Partial<GlobalSettings>) => void) => () => void
 }
 

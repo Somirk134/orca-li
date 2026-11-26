@@ -8073,45 +8073,6 @@
           "cleared": "Temizlendi",
           "80e9b42a86": "Yapılandırma dosyası seç"
         },
-        "WarpThemeImportModal": {
-          "title": "Warp'tan İçe Aktar",
-          "description": "Warp temalarını Orca terminal temaları olarak içe aktarın.",
-          "yaml_title": "Tema YAML'ını içe aktar",
-          "yaml_description": "Tema YAML dosyalarını (Warp biçimi) Orca terminal temaları olarak içe aktarın.",
-          "yaml_no_themes_found": "Seçilen dosyalarda tema bulunamadı.",
-          "loading": "Warp temaları yükleniyor...",
-          "found_theme_one": "{{value0}} tema bulundu",
-          "found_theme_other": "{{value0}} tema bulundu",
-          "found_in_source": " {{value0}} içinde",
-          "clear_all": "Tümünü temizle",
-          "select_all": "Tümünü seç",
-          "colors_only": "Yalnızca renkler",
-          "no_themes_found": "Özel Warp teması bulunamadı.",
-          "builtin_themes_hint": "Warp'ın önceden yüklenmiş temaları Warp uygulamasının bir parçasıdır ve diskten okunamaz. Orca, Dracula, Gruvbox, Solarized ve Tokyo Night gibi bunların çoğunu zaten içerir.",
-          "custom_theme_yaml_hint": "Otomatik içe aktarmanın bulabilmesi için özel ve topluluk temalarının bir Warp temaları klasöründe YAML dosyaları olarak bulunması gerekir. Warp'ın herkese açık tema reposunu klonladıysanız, bu checkout'u içe aktarmak için Klasör seç düğmesini kullanın.",
-          "choose_manually": "Manuel olarak içe aktarmak için bir tema YAML dosyası veya klasörü seçin.",
-          "skipped_files": "Atlanan dosyalar",
-          "more_skipped_files": "{{value0}} dosya daha atlandı.",
-          "cancel": "İptal",
-          "import_theme_one": "{{value0}} temayı içe aktar",
-          "import_theme_other": "{{value0}} temayı içe aktar",
-          "1bceb1553d": "Temaları İçe Aktar",
-          "00aaf588da": "Klasör Seç",
-          "77f3e3d390": "Dosya Seç",
-          "import_theme": "{{value0}} temayı içe aktar",
-          "found_theme": "{{value0}} tema bulundu"
-        },
-        "useWarpThemeImport": {
-          "unknown_error": "Bilinmeyen hata",
-          "imported_one": "{{value0}} tema içe aktarıldı",
-          "imported_other": "{{value0}} tema içe aktarıldı",
-          "import_failed": "Temalar içe aktarılamadı",
-          "over_limit_one": "Bu temaları içe aktarmak {{value0}} özel terminal teması sınırını aşar. {{value1}} yeni temanın seçimini kaldırıp tekrar deneyin.",
-          "over_limit_other": "Bu temaları içe aktarmak {{value0}} özel terminal teması sınırını aşar. {{value1}} yeni temanın seçimini kaldırıp tekrar deneyin."
-        },
-        "YamlThemeImportButton": {
-          "label": "YAML'dan İçe Aktar"
-        },
         "BranchPrefixFeedback": {
           "6c40c0908f": "Önek boşluk veya ~ ^ : ? * [ \\ gibi özel karakterler içeremez",
           "64d70b156a": "Branch'ler {{example}} olarak adlandırılacak",
@@ -10607,20 +10568,6 @@
             "fd752b3cac": "içe aktar",
             "73e9422f19": "Desteklenen Ghostty terminal ayarlarının tek seferlik içe aktarımı.",
             "a979df0083": "Ghostty'den İçe Aktar",
-            "warp_import": {
-              "title": "Warp'tan İçe Aktar",
-              "description": "Warp temalarını Orca terminal temaları olarak içe aktarın.",
-              "keyword_warp": "warp",
-              "keyword_themes": "temalar",
-              "keyword_yaml": "yaml",
-              "keyword_legacy_title": "Warp'tan temaları içe aktar"
-            },
-            "yaml_import": {
-              "title": "YAML'dan İçe Aktar",
-              "description": "Tema YAML dosyalarını Orca terminal temaları olarak içe aktarın.",
-              "keyword_yaml": "yaml",
-              "keyword_custom": "özel"
-            },
             "4cec42dbf7": "intl",
             "b495dc6a9f": "jis",
             "d8d6f7a3c5": "macos",
@@ -21353,11 +21300,8 @@
       "dashboardTitle": "Orca Ajan Panosu",
       "images": "Görseller",
       "importCookies": "Çerezleri İçe Aktar",
-      "importWarpFolder": "Warp Tema Klasörünü İçe Aktar",
-      "importWarpTheme": "Warp Temasını İçe Aktar",
       "repoIconImages": "Repo simgesi görselleri",
       "spaceTitle": "Orca Space Beta",
-      "warpThemeYaml": "Warp teması YAML dosyası",
       "importGhosttyConfig": "Ghostty yapılandırmasını içe aktar",
       "importKittyConfig": "Kitty yapılandırmasını içe aktar",
       "pickAppIcon": "Uygulama simgesini seç",

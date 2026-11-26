@@ -7126,47 +7126,6 @@
           "1f744a72f4": "Configuration",
           "9759d2dfa2": "Appliquer les modifications"
         },
-        "WarpThemeImportModal": {
-          "title": "Importer depuis Warp",
-          "description": "Importez des thèmes Warp comme thèmes de terminal Orca.",
-          "yaml_title": "Importer un thème YAML",
-          "yaml_description": "Importez des fichiers YAML de thèmes (format Warp) comme thèmes de terminal Orca.",
-          "yaml_no_themes_found": "Aucun thème trouvé dans les fichiers sélectionnés.",
-          "loading": "Chargement des thèmes Warp...",
-          "found_theme_one": "{{value0}} thème trouvé",
-          "found_theme_other": "{{value0}} thèmes trouvés",
-          "found_theme_many": "{{value0}} thèmes trouvés",
-          "found_in_source": " dans {{value0}}",
-          "clear_all": "Tout effacer",
-          "select_all": "Tout sélectionner",
-          "colors_only": "Couleurs uniquement",
-          "no_themes_found": "Aucun thème Warp personnalisé trouvé.",
-          "builtin_themes_hint": "Les thèmes préinstallés de Warp font partie de l'application Warp et ne peuvent pas être lus depuis le disque. Orca inclut déjà la plupart d'entre eux, comme Dracula, Gruvbox, Solarized et Tokyo Night.",
-          "custom_theme_yaml_hint": "Les thèmes personnalisés et communautaires doivent exister sous forme de fichiers YAML dans un dossier de thèmes Warp pour que l'import automatique puisse les détecter. Si vous avez cloné le dépôt public de thèmes de Warp, utilisez « Choisir un dossier » pour importer ce clone.",
-          "choose_manually": "Choisissez un fichier ou un dossier YAML de thèmes à importer manuellement.",
-          "skipped_files": "Fichiers ignorés",
-          "more_skipped_files": "{{value0}} autres fichiers ignorés.",
-          "cancel": "Annuler",
-          "import_theme_one": "Importer {{value0}} thème",
-          "import_theme_other": "Importer {{value0}} thèmes",
-          "import_theme_many": "Importer {{value0}} thèmes",
-          "1bceb1553d": "Importer des thèmes",
-          "00aaf588da": "Choisir un dossier",
-          "77f3e3d390": "Choisir un fichier"
-        },
-        "useWarpThemeImport": {
-          "unknown_error": "Erreur inconnue",
-          "imported_one": "{{value0}} thème importé",
-          "imported_other": "{{value0}} thèmes importés",
-          "imported_many": "{{value0}} thèmes importés",
-          "import_failed": "Échec de l'importation des thèmes",
-          "over_limit_one": "Importer ces thèmes dépasserait la limite de {{value0}} thèmes de terminal personnalisés. Désélectionnez {{value1}} nouveau thème et réessayez.",
-          "over_limit_other": "Importer ces thèmes dépasserait la limite de {{value0}} thèmes de terminal personnalisés. Désélectionnez {{value1}} nouveaux thèmes et réessayez.",
-          "over_limit_many": "Importer ces thèmes dépasserait la limite de {{value0}} thèmes de terminal personnalisés. Désélectionnez {{value1}} nouveaux thèmes et réessayez."
-        },
-        "YamlThemeImportButton": {
-          "label": "Importer depuis YAML"
-        },
         "BranchPrefixFeedback": {
           "6c40c0908f": "Le préfixe ne peut pas contenir d'espaces ni de caractères spéciaux comme ~ ^ : ? * [ \\",
           "64d70b156a": "Les branches seront nommées {{example}}",
@@ -9598,20 +9557,6 @@
             "fd752b3cac": "importer",
             "73e9422f19": "Import unique des paramètres de terminal Ghostty pris en charge.",
             "a979df0083": "Importer depuis Ghostty",
-            "warp_import": {
-              "title": "Importer depuis Warp",
-              "description": "Importez des thèmes Warp comme thèmes de terminal Orca.",
-              "keyword_warp": "warp",
-              "keyword_themes": "thèmes",
-              "keyword_yaml": "yaml",
-              "keyword_legacy_title": "Importer des thèmes depuis Warp"
-            },
-            "yaml_import": {
-              "title": "Importer depuis YAML",
-              "description": "Importez des fichiers YAML de thèmes comme thèmes de terminal Orca.",
-              "keyword_yaml": "yaml",
-              "keyword_custom": "custom"
-            },
             "4cec42dbf7": "intl",
             "b495dc6a9f": "jis",
             "d8d6f7a3c5": "macos",
@@ -20013,9 +19958,6 @@
       "dashboardTitle": "Tableau de bord des agents Orca",
       "cookieFiles": "Fichiers de cookies",
       "allFiles": "Tous les fichiers",
-      "importWarpTheme": "Importer un thème Warp",
-      "warpThemeYaml": "YAML de thème Warp",
-      "importWarpFolder": "Importer un dossier de thèmes Warp",
       "images": "Images",
       "repoIconImages": "Images d’icône du dépôt",
       "audio": "Audio"

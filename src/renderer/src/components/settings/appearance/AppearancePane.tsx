@@ -32,7 +32,6 @@ import { getReduceVisualEffectsEntries } from './appearance-reduce-visual-effect
 import { getTerminalAppearanceSearchEntries } from '../terminal/terminal-search'
 import { TerminalAppearanceSection } from '../terminal/appearance/TerminalAppearanceSection'
 import type { UseTerminalConfigImportReturn } from '../terminal/configuration/useTerminalConfigImport'
-import type { UseWarpThemeImportReturn } from '../terminal/themes/useWarpThemeImport'
 import { AppIconSelector } from './AppIconSelector'
 import { normalizeAppIconId } from '../../../../../shared/app-lifecycle/identity/app-icon'
 import { getRendererAppPlatform } from '@/app-shell/platform/renderer-app-platform'
@@ -49,7 +48,6 @@ type AppearancePaneProps = {
   onRequestFontSuggestions?: () => void
   systemPrefersDark: boolean
   terminalConfigImport: UseTerminalConfigImportReturn
-  warpThemes: UseWarpThemeImportReturn
 }
 
 export function AppearancePane({
@@ -60,8 +58,7 @@ export function AppearancePane({
   terminalFontSuggestions,
   onRequestFontSuggestions,
   systemPrefersDark,
-  terminalConfigImport,
-  warpThemes
+  terminalConfigImport
 }: AppearancePaneProps): React.JSX.Element {
   const t = useTranslate()
   const searchQuery = useAppStore((state) => state.settingsSearchQuery)
@@ -169,7 +166,6 @@ export function AppearancePane({
             terminalFontSuggestions={terminalFontSuggestions}
             onRequestFontSuggestions={onRequestFontSuggestions}
             terminalConfigImport={terminalConfigImport}
-            warpThemes={warpThemes}
             forceVisiblePrimary={terminalLabelMatches}
           />
         </SettingsGroup>

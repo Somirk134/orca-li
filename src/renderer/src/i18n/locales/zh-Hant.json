@@ -7122,43 +7122,6 @@
           "1f744a72f4": "設定檔",
           "9759d2dfa2": "套用變更"
         },
-        "WarpThemeImportModal": {
-          "title": "從 Warp 匯入",
-          "description": "將 Warp 主題匯入為 Orca 終端機主題。",
-          "yaml_title": "匯入主題 YAML",
-          "yaml_description": "將主題 YAML 檔案（Warp 格式）匯入為 Orca 終端機主題。",
-          "yaml_no_themes_found": "所選檔案中未找到主題。",
-          "loading": "正在載入 Warp 主題...",
-          "found_theme_one": "已找到 {{value0}} 個主題",
-          "found_theme_other": "找到 {{value0}} 個主題",
-          "found_in_source": " 位於 {{value0}}",
-          "clear_all": "全部清除",
-          "select_all": "全選",
-          "colors_only": "僅顏色",
-          "no_themes_found": "未找到自訂 Warp 主題。",
-          "builtin_themes_hint": "Warp 的預裝主題是 Warp 應用程式的一部分，無法從磁碟讀取。Orca 已包含其中大多數，如 Dracula、Gruvbox、Solarized 和 Tokyo Night。",
-          "custom_theme_yaml_hint": "自訂和社群主題必須以 YAML 檔案形式存在於 Warp 主題資料夾中，自動匯入才能找到它們。如果你已複製 Warp 的公開主題存放庫，請使用「選擇資料夾」匯入檢出的存放庫。",
-          "choose_manually": "選擇主題 YAML 檔案或資料夾以手動匯入。",
-          "skipped_files": "已跳過檔案",
-          "more_skipped_files": "還有 {{value0}} 個已跳過的檔案。",
-          "cancel": "取消",
-          "import_theme_one": "匯入 {{value0}} 個主題",
-          "import_theme_other": "匯入 {{value0}} 個主題",
-          "1bceb1553d": "匯入主題",
-          "00aaf588da": "選擇資料夾",
-          "77f3e3d390": "選擇檔案"
-        },
-        "useWarpThemeImport": {
-          "unknown_error": "未知錯誤",
-          "imported_one": "已匯入 {{value0}} 個主題",
-          "imported_other": "已匯入 {{value0}} 個主題",
-          "import_failed": "匯入主題失敗",
-          "over_limit_one": "匯入這些主題會超出 {{value0}} 個自訂終端機主題的上限。請取消選取 {{value1}} 個新主題後再試一次。",
-          "over_limit_other": "匯入這些主題會超出 {{value0}} 個自訂終端機主題的上限。請取消選取 {{value1}} 個新主題後再試一次。"
-        },
-        "YamlThemeImportButton": {
-          "label": "從 YAML 匯入"
-        },
         "BranchPrefixFeedback": {
           "6c40c0908f": "前綴不能包含空格或 ~ ^ : ? * [ \\ 等特殊字元",
           "64d70b156a": "分支將命名為 {{example}}",
@@ -9593,20 +9556,6 @@
             "fd752b3cac": "匯入",
             "73e9422f19": "一次性匯入受支援的 Ghostty 終端機設定。",
             "a979df0083": "從 Ghostty 匯入",
-            "warp_import": {
-              "title": "從 Warp 匯入",
-              "description": "將 Warp 主題匯入為 Orca 終端機主題。",
-              "keyword_warp": "warp",
-              "keyword_themes": "主題",
-              "keyword_yaml": "yaml",
-              "keyword_legacy_title": "從 Warp 匯入主題"
-            },
-            "yaml_import": {
-              "title": "從 YAML 匯入",
-              "description": "將主題 YAML 檔案匯入為 Orca 終端機主題。",
-              "keyword_yaml": "yaml",
-              "keyword_custom": "自訂"
-            },
             "4cec42dbf7": "國際",
             "b495dc6a9f": "JIS",
             "d8d6f7a3c5": "macOS",
@@ -19209,11 +19158,8 @@
       "dashboardTitle": "Orca 代理程式儀表板",
       "images": "圖片",
       "importCookies": "匯入 Cookie",
-      "importWarpFolder": "匯入 Warp 主題資料夾",
-      "importWarpTheme": "匯入 Warp 主題",
       "repoIconImages": "存放庫圖示圖片",
-      "spaceTitle": "Orca Space Beta",
-      "warpThemeYaml": "Warp 主題 YAML"
+      "spaceTitle": "Orca Space Beta"
     }
   },
   "runtime": {

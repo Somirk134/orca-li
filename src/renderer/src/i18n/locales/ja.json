@@ -7066,45 +7066,6 @@
           "80e9b42a86": "設定ファイルを選択",
           "9759d2dfa2": "変更を適用する"
         },
-        "WarpThemeImportModal": {
-          "title": "Warp からインポート",
-          "description": "Warp テーマを Orca のターミナルテーマとしてインポートします。",
-          "yaml_title": "テーマ YAML をインポート",
-          "yaml_description": "テーマ YAML ファイル（Warp 形式）を Orca のターミナルテーマとしてインポートします。",
-          "yaml_no_themes_found": "選択したファイルにテーマが見つかりませんでした。",
-          "loading": "Warp テーマを読み込み中…",
-          "found_theme_one": "{{value0}} 件のテーマが見つかりました",
-          "found_theme_other": "{{value0}} 件のテーマが見つかりました",
-          "found_in_source": "（{{value0}}）",
-          "clear_all": "すべてクリア",
-          "select_all": "すべて選択",
-          "colors_only": "カラーのみ",
-          "no_themes_found": "カスタム Warp テーマが見つかりませんでした。",
-          "builtin_themes_hint": "Warp のプリロードテーマは Warp アプリ本体に含まれており、ディスクから読み取ることはできません。Dracula、Gruvbox、Solarized、Tokyo Night など、その多くは Orca の組み込みテーマとして既に利用できます。",
-          "custom_theme_yaml_hint": "カスタムテーマやコミュニティテーマは、Warp の themes フォルダー内に YAML ファイルとして存在している必要があります。Warp の公開 themes リポジトリをクローンした場合は、「フォルダーを選択」でそのチェックアウトをインポートしてください。",
-          "choose_manually": "テーマ YAML ファイルまたはフォルダーを選択して手動でインポートします。",
-          "skipped_files": "スキップされたファイル",
-          "more_skipped_files": "他 {{value0}} 件のファイルがスキップされました。",
-          "cancel": "キャンセル",
-          "import_theme_one": "{{value0}} 件のテーマをインポート",
-          "import_theme_other": "{{value0}} 件のテーマをインポート",
-          "1bceb1553d": "テーマをインポート",
-          "00aaf588da": "フォルダーを選択",
-          "import_theme": "{{value0}} 件のテーマをインポート",
-          "77f3e3d390": "ファイルを選択",
-          "found_theme": "{{value0}} 件のテーマが見つかりました"
-        },
-        "useWarpThemeImport": {
-          "unknown_error": "不明なエラー",
-          "imported_one": "{{value0}} 件のテーマをインポートしました",
-          "imported_other": "{{value0}} 件のテーマをインポートしました",
-          "import_failed": "テーマのインポートに失敗しました",
-          "over_limit_one": "これらのテーマをインポートすると、カスタムターミナルテーマの上限（{{value0}} 件）を超えます。新規テーマを {{value1}} 件選択解除して、もう一度お試しください。",
-          "over_limit_other": "これらのテーマをインポートすると、カスタムターミナルテーマの上限（{{value0}} 件）を超えます。新規テーマを {{value1}} 件選択解除して、もう一度お試しください。"
-        },
-        "YamlThemeImportButton": {
-          "label": "YAML からインポート"
-        },
         "BranchPrefixFeedback": {
           "6c40c0908f": "プレフィックスにスペースや ~ ^ : ? * [ \\ などの特殊文字は使用できません",
           "64d70b156a": "ブランチ名は {{example}} になります",
@@ -9568,20 +9529,6 @@
             "fd752b3cac": "インポート",
             "73e9422f19": "サポートされている Ghostty ターミナル設定の 1 回限りのインポート。",
             "a979df0083": "Ghostty からインポート",
-            "warp_import": {
-              "title": "Warp からインポート",
-              "description": "Warp テーマを Orca のターミナルテーマとしてインポートします。",
-              "keyword_warp": "warp",
-              "keyword_themes": "テーマ",
-              "keyword_yaml": "yaml",
-              "keyword_legacy_title": "Warp からテーマをインポート"
-            },
-            "yaml_import": {
-              "title": "YAML からインポート",
-              "description": "テーマ YAML ファイルを Orca のターミナルテーマとしてインポートします。",
-              "keyword_yaml": "yaml",
-              "keyword_custom": "カスタム"
-            },
             "4cec42dbf7": "国際",
             "b495dc6a9f": "JIS",
             "d8d6f7a3c5": "マコス",
@@ -20441,9 +20388,6 @@
       "dashboardTitle": "Orca Agent ダッシュボード",
       "cookieFiles": "Cookie ファイル",
       "allFiles": "すべてのファイル",
-      "importWarpTheme": "Warp テーマをインポート",
-      "warpThemeYaml": "Warp テーマ YAML",
-      "importWarpFolder": "Warp テーマフォルダーをインポート",
       "images": "画像",
       "repoIconImages": "リポジトリアイコン画像",
       "audio": "音声",
