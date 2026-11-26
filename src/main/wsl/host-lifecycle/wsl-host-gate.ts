@@ -186,12 +186,12 @@ export function assertWslHostReachable(environment: {
   }
 }
 
-export function assertWslHostRunAllowed(
+export async function assertWslHostRunAllowed(
   gate: Parameters<typeof wslHostRunRefusal>[0],
   removing: ReadonlySet<string>,
   environmentId: string
-): void {
-  const refusal = wslHostRunRefusal(gate)
+): Promise<void> {
+  const refusal = await wslHostRunRefusal(gate)
   if (refusal || removing.has(environmentId)) {
     throw new Error(refusal?.message ?? WSL_HOST_REMOVING_MESSAGE)
   }

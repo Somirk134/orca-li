@@ -41,11 +41,24 @@ export const wslHostWindowPublishers = {
 }
 
 let stopCapabilityPush: (() => void) | null = null
+let capabilityPushGeneration = 0
 
 /** A block learned mid-run hides the offer and the add/move entry points without a relaunch. */
-export function pushWslHostCapabilityOnNewWorkChange(capability: () => WslHostCapability): void {
+export function pushWslHostCapabilityOnNewWorkChange(
+  capability: () => Promise<WslHostCapability>
+): void {
   stopCapabilityPush?.()
-  stopCapabilityPush = onWslHostsNewWorkChanged(() =>
-    broadcast(WSL_HOST_CAPABILITY_CHANNEL, capability())
-  )
+  capabilityPushGeneration += 1
+  stopCapabilityPush = onWslHostsNewWorkChanged(() => {
+    const generation = ++capabilityPushGeneration
+    void capability()
+      .then((status) => {
+        if (generation === capabilityPushGeneration) {
+          broadcast(WSL_HOST_CAPABILITY_CHANNEL, status)
+        }
+      })
+      .catch((error: unknown) =>
+        console.warn('[wsl-hosts] Could not publish host capability:', error)
+      )
+  })
 }

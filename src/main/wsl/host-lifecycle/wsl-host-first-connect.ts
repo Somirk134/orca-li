@@ -25,11 +25,16 @@ export async function abandonWslHostAdd(connector: AddConnector, distro: string)
 export async function connectForWslHostAdd(
   connector: AddConnector,
   distro: string,
-  lateRefusal: () => WslHostAddRefusal | null
+  lateRefusal: () => WslHostAddRefusal | null | Promise<WslHostAddRefusal | null>
 ): Promise<{ connection: WslOrcadConnection } | WslHostAddRefusal> {
-  let connection: WslOrcadConnection
   try {
-    connection = await connector.connect(distro)
+    const connection = await connector.connect(distro)
+    const refusal = await lateRefusal()
+    if (refusal) {
+      await abandonWslHostAdd(connector, distro)
+      return refusal
+    }
+    return { connection }
   } catch (error) {
     await abandonWslHostAdd(connector, distro)
     if (error instanceof WslOrcadLaunchDeferredError) {
@@ -47,12 +52,6 @@ export async function connectForWslHostAdd(
       message: wslUnsupportedDistroFixMessage(error) ?? errorMessage(error)
     }
   }
-  const refusal = lateRefusal()
-  if (refusal) {
-    await abandonWslHostAdd(connector, distro)
-    return refusal
-  }
-  return { connection }
 }
 
 /** A distro Orca can't run in reads apart from a connect that may work on retry. */

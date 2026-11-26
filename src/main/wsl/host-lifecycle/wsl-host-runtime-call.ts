@@ -57,7 +57,7 @@ export async function ensureWslHostForRuntimeCall(
   if (reachability === 'available') {
     return
   }
-  assertWslHostRunAllowed(deps, port.removing, environmentId)
+  await assertWslHostRunAllowed(deps, port.removing, environmentId)
   // A pending host never reconnects for a runtime call.
   await admitConnectToPendingHost(deps.userDataPath(), record, false)
   // A Start or New Terminal connected during preparation: its 'stopped' would mark live terminals exited.
@@ -94,7 +94,7 @@ async function wakeIdleStoppedHost(
     }
     return pending
   }
-  assertWslHostRunAllowed(port.deps, port.removing, environmentId)
+  await assertWslHostRunAllowed(port.deps, port.removing, environmentId)
   await admitConnectToPendingHost(port.deps.userDataPath(), record, false)
   port.parked.delete(environmentId)
   await wakeWslHostAfterIdleStop(environmentId, async () => {

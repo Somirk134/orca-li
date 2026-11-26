@@ -13,3 +13,13 @@ export function focusReachability(
     ? connector.reachability(record.distro, record.environmentId)
     : Promise.resolve('unreachable')
 }
+
+export async function wakeUnreachableWslHost(
+  connector: Pick<WslHostConnector, 'get' | 'reachability' | 'connect'>,
+  record: { distro: string; environmentId: string },
+  isCurrent: () => boolean
+): Promise<void> {
+  if ((await focusReachability(connector, record)) !== 'available' && isCurrent()) {
+    await connector.connect(record.distro)
+  }
+}

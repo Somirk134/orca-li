@@ -56,16 +56,17 @@ export class WslHostBackgroundGate {
       records(): readonly GateRecord[] | Promise<readonly GateRecord[]>
       connector: Pick<WslHostConnector, 'get' | 'reachability'>
       isEnabled: () => boolean
-      hasServerFiles: () => boolean
+      hasServerFiles: () => boolean | Promise<boolean>
     }
   ) {}
 
   /** A background reader's call: serve a host that already runs, never start its distro for it. */
   async requireRunningWithoutStart(environmentId: string): Promise<void> {
+    const refusal = await wslHostRunRefusal(this.host)
     const record = (await this.host.records()).find(
       (entry) => entry.environmentId === environmentId
     )
-    if (wslHostRunRefusal(this.host) || !record || record.pendingStop) {
+    if (refusal || !record || record.pendingStop) {
       this.confirmedStops.delete(environmentId)
       throw wslHostBackgroundRefusal('hidden', record?.distro ?? environmentId)
     }
@@ -97,8 +98,8 @@ export class WslHostBackgroundGate {
 
   /** Every host's reach from one records read, for a list poll. */
   async reachAll(): Promise<ReadonlyMap<string, WslHostBackgroundReach>> {
+    const mayRun = (await wslHostRunRefusal(this.host)) === null
     const records = await this.host.records()
-    const mayRun = wslHostRunRefusal(this.host) === null
     const statuses = new Map(this.host.statuses().map((status) => [status.environmentId, status]))
     const reaches = new Map<string, WslHostBackgroundReach>()
     for (const record of records) {

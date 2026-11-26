@@ -29,7 +29,7 @@ function wslHostChatFactsReader(
 ): (distro: string) => Promise<WslHostChatFacts | null> {
   return async (distro) => {
     const service = getWslHostService()
-    if (!service || !wslHostsAcceptNewWork() || !service.hasServerFiles()) {
+    if (!service || !(await service.hasServerFiles()) || !wslHostsAcceptNewWork()) {
       return null
     }
     return { settingOn: settingOn(), hostAdded: await service.isKnownDistro(distro) }

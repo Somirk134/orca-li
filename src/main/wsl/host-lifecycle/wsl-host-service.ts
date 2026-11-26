@@ -4,7 +4,7 @@
  * parked: polls and visible work keep it down until the user acts or the distro runs again.
  */
 import type { WslHostConnectRequest } from './wsl-host-connect-request'
-import { focusReachability } from './wsl-host-focus-reachability'
+import { wakeUnreachableWslHost } from './wsl-host-focus-reachability'
 import { ensureWslHostForRuntimeCall } from './wsl-host-runtime-call'
 import type { WslHostDeploymentRecord } from '../../../shared/remote-runtime/host-store/wsl-host-deployment-store'
 import type {
@@ -235,7 +235,8 @@ export class WslHostService {
    * stopped one is published stopped, so its panes show Start. Start and a new terminal boot it.
    */
   async focusHost(environmentId: string | null): Promise<void> {
-    const record = environmentId ? await this.recordForEnvironment(environmentId) : null
+    const record =
+      environmentId && (await this.canRun()) ? await this.recordForEnvironment(environmentId) : null
     if (!record || !this.mayWake(record)) {
       return
     }
@@ -249,29 +250,19 @@ export class WslHostService {
 
   /** E9: an enabled automation came due with the host off; boots the distro once, lifting a park. */
   async wakeForAutomation(environmentId: string): Promise<void> {
-    const record = await this.recordForEnvironment(environmentId)
-    if (record && this.mayWake(record)) {
-      await this.wake(record)
+    const record = (await this.canRun()) ? await this.recordForEnvironment(environmentId) : null
+    const connector = this.connector
+    if (record && connector && this.mayWake(record)) {
+      this.parked.delete(record.environmentId)
+      await wakeUnreachableWslHost(connector, record, () => this.connector === connector)
     }
   }
 
   /** A host whose Remove is pending is never woken, by focus or by a due automation. */
   private mayWake(record: WslHostDeploymentRecord): boolean {
     return (
-      !record.pendingStop &&
-      Boolean(this.connector) &&
-      this.canRun() &&
-      !this.removing.has(record.environmentId)
+      !record.pendingStop && Boolean(this.connector) && !this.removing.has(record.environmentId)
     )
-  }
-
-  /** A focus entry or a due automation: lifts a park and may boot the distro. */
-  private async wake(record: WslHostDeploymentRecord): Promise<void> {
-    this.parked.delete(record.environmentId)
-    // No bridge in this process yet means nothing answers; skip the WSL round trip (#33110).
-    if (this.connector && (await focusReachability(this.connector, record)) !== 'available') {
-      await this.connector.connect(record.distro)
-    }
   }
 
   /** Whether the host's server answers through this process now; never starts a stopped distro. */
@@ -303,12 +294,12 @@ export class WslHostService {
   }
 
   async hasUserVisibleWork(distro: string): Promise<boolean> {
+    if (!(await this.canRun())) {
+      return false
+    }
     const record = await this.recordForDistro(distro)
     // Liveness needs visible demand, an enabled gate and no removal in progress.
-    const id = record?.environmentId
-    return id && !record.pendingStop
-      ? this.canRun() && this.visible.has(id) && !this.removing.has(id)
-      : false
+    return Boolean(record && this.mayWake(record) && this.visible.has(record.environmentId))
   }
 
   /**
@@ -317,33 +308,40 @@ export class WslHostService {
    * hosts are off, would keep its distro running forever, so it is released.
    */
   async start(): Promise<void> {
-    if (!this.connector) {
+    const connector = this.connector
+    if (!connector) {
       return
     }
+    const keepHostHolders = await this.canRun()
     // An unfinished Remove shows as such from launch; nothing reconnects it.
     const pending = (await this.records()).filter((record) => record.pendingStop)
+    if (this.connector !== connector) {
+      return
+    }
     pending.forEach((record) => this.setStatus(record, { state: 'closed' }))
-    await this.connector.adoptHolders(
+    await connector.adoptHolders(
       wslHolderKeepPolicy({
         userDataPath: this.deps.userDataPath(),
-        keepHostHolders: this.canRun(),
+        keepHostHolders,
         isAdding: (distro) => this.adding.has(wslDistroHolderKey(distro))
       })
     )
   }
 
   /** What the UI shows before offering any WSL host action. */
-  hasServerFiles(): boolean {
+  async hasServerFiles(): Promise<boolean> {
     return this.deps.hasServerFiles()
   }
 
-  private canRun(): boolean {
-    return wslHostRunRefusal(this.deps) === null
+  private async canRun(): Promise<boolean> {
+    return (await wslHostRunRefusal(this.deps)) === null
   }
 
   async dispose(): Promise<void> {
+    const connector = this.connector
+    this.connector = null
     this.connectionChanges.clear()
-    await this.connector?.dispose()
+    await connector?.dispose()
   }
 
   private setStatus(

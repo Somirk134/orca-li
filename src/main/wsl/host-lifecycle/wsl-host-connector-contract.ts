@@ -43,8 +43,8 @@ export type WslHostConnector = {
 export type WslHostServiceDependencies = {
   userDataPath: () => string
   isEnabled: () => boolean
-  /** Whether this build ships the orcad template a WSL host deploys from. */
-  hasServerFiles: () => boolean
+  /** Whether a WSL deployment template or its pinned release descriptor is available now. */
+  hasServerFiles: () => boolean | Promise<boolean>
   publish: (status: WslHostStatus) => void
   /** Every connection change, for an Add dialog whose distro has no host status yet. */
   publishAddProgress?: (distro: string, status: WslOrcadConnectionStatus) => void

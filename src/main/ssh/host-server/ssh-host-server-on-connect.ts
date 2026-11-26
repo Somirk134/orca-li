@@ -70,7 +70,7 @@ export type HostServerOnConnectDeps = {
   ensureServing: (environmentId: string) => Promise<OrcadManagedServing>
   /** Finish retained-source bookkeeping after late commit replies without deleting source rows; resolves how many moved automations the server kept off. */
   retainCommittedSource: (target: SshTarget) => Promise<number>
-  hasTemplate: () => boolean
+  hasTemplate: () => boolean | Promise<boolean>
   recordedUnavailable: (target: SshTarget) => string | null
   recordUnavailable: (target: SshTarget, reason: string) => void
   isEmptyHost: (target: SshTarget) => boolean
@@ -148,7 +148,7 @@ export async function resolveHostServerOnConnect(
   if (recorded) {
     return { route: 'unserved', reason: 'orcad_unavailable', detail: recorded }
   }
-  if (!deps.hasTemplate()) {
+  if (!(await deps.hasTemplate())) {
     return { route: 'unserved', reason: 'orcad_unavailable', detail: 'artifacts_unavailable' }
   }
   if (deps.isEmptyHost(target)) {

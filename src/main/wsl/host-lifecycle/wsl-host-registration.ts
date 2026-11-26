@@ -37,11 +37,11 @@ export async function registerWslHost(
   context: WslHostRegistrationContext,
   args: { distro: string; startIfStopped?: boolean }
 ): Promise<WslHostAddResult> {
-  const refusal = wslHostNewWorkRefusal(context.deps)
-  if (refusal) {
-    return refusal
-  }
   const generation = context.disableGeneration()
+  const refusal = await wslHostNewWorkRefusal(context.deps)
+  if (refusal || generation !== context.disableGeneration()) {
+    return refusal ?? wslHostAddRefusal('disabled', 'turnedOff')
+  }
   const candidates = await context.wsl().listDistros()
   const registered = new Set(
     (
@@ -68,11 +68,12 @@ export async function registerWslHost(
     return sharing
   }
   const environmentId = defaultWslOrcadEnvironmentId(distro.name)
-  const connected = await connectForWslHostAdd(context.wsl(), distro.name, () =>
-    generation === context.disableGeneration()
-      ? wslHostNewWorkRefusal(context.deps)
+  const connected = await connectForWslHostAdd(context.wsl(), distro.name, async () => {
+    const lateRefusal = await wslHostNewWorkRefusal(context.deps)
+    return generation === context.disableGeneration()
+      ? lateRefusal
       : wslHostAddRefusal('disabled', 'turnedOff')
-  )
+  })
   if (!('connection' in connected)) {
     return connected
   }

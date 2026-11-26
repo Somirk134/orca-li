@@ -27,7 +27,7 @@ export async function connectWslHostForUser(
   }: WslHostConnectRequest & { withdrawPendingRemoval: boolean }
 ): Promise<void> {
   const { environmentId, distro } = record
-  assertWslHostRunAllowed(port.deps, port.removing, environmentId)
+  await assertWslHostRunAllowed(port.deps, port.removing, environmentId)
   await admitConnectToPendingHost(port.deps.userDataPath(), record, withdrawPendingRemoval)
   port.connector.forgetPairingFailures?.(environmentId)
   port.parked.delete(environmentId)

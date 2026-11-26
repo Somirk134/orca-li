@@ -139,7 +139,7 @@ async function startService(args: WslHostHandlerArgs): Promise<WslHostService | 
   if (
     process.platform === 'win32' &&
     !(import.meta.env.MODE === 'e2e' && readFakeWslHostsConfig()) &&
-    created.hasServerFiles()
+    (await created.hasServerFiles())
   ) {
     wireWslNodeRuntimePrefetch({ store: args.store, userDataPath: args.getUserDataPath() })
   }
@@ -255,8 +255,8 @@ export async function registerWslHostHandlers(args: WslHostHandlerArgs): Promise
       }
     ) => wsl.connect(request.environmentId, wslHostConnectOptions(request))
   )
-  const capability = (): WslHostCapability => ({
-    serverFiles: wsl.hasServerFiles(),
+  const capability = async (): Promise<WslHostCapability> => ({
+    serverFiles: await wsl.hasServerFiles(),
     acceptsNewWork: wslHostsAcceptNewWork()
   })
   handle('wslHosts:getCapability', capability)

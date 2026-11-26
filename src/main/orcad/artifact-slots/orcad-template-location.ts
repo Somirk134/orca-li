@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs'
+import { access } from 'node:fs/promises'
 import { join } from 'node:path'
 import { getAppEnvironment } from '../../../shared/app-lifecycle/app-environment'
 import type { NodeRuntimeTarget } from '../../../shared/node-runtime/node-runtime-pin'
@@ -20,10 +20,29 @@ export function getOrcadTemplateCandidates(): string[] {
   ]
 }
 
-export function hasOrcadTemplate(): boolean {
-  return [...getOrcadTemplateCandidates(), ...getOrcadResourceReleaseCandidates()].some(
-    (candidate) => existsSync(candidate)
+export async function hasOrcadTemplate(): Promise<boolean> {
+  return (
+    (await findExistingOrcadPath([
+      ...getOrcadTemplateCandidates(),
+      ...getOrcadResourceReleaseCandidates()
+    ])) !== undefined
   )
+}
+
+async function findExistingOrcadPath(
+  candidates: readonly string[],
+  ...segments: string[]
+): Promise<string | undefined> {
+  for (const candidate of candidates) {
+    const exists = await access(join(candidate, ...segments)).then(
+      () => true,
+      () => false
+    )
+    if (exists) {
+      return candidate
+    }
+  }
+  return undefined
 }
 
 function getOrcadResourceReleaseCandidates(): string[] {
@@ -45,13 +64,15 @@ export async function resolveOrcadTemplateDir(
   cacheRoot: string,
   options: PinnedRuntimeMaterializeOptions
 ): Promise<string> {
-  const found = getOrcadTemplateCandidates().find((candidate) =>
-    existsSync(join(candidate, ORCAD_TEMPLATE_TARGETS_DIR, target))
+  const found = await findExistingOrcadPath(
+    getOrcadTemplateCandidates(),
+    ORCAD_TEMPLATE_TARGETS_DIR,
+    target
   )
   if (found) {
     return found
   }
-  const releasePath = getOrcadResourceReleaseCandidates().find((candidate) => existsSync(candidate))
+  const releasePath = await findExistingOrcadPath(getOrcadResourceReleaseCandidates())
   if (releasePath) {
     return materializeOrcadResourceTemplate({
       releasePath,

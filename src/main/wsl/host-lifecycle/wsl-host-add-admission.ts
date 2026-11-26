@@ -56,21 +56,25 @@ export function wslHostRemovalPendingMessage(distro: string): string {
  * Why a saved host can't run now. The WSL hosts setting governs new work only (Stage 1): with it
  * off, saved hosts keep serving their projects, as in serve-only.
  */
-export function wslHostRunRefusal(gate: {
-  hasServerFiles: () => boolean
-}): WslHostAddRefusal | null {
+export async function wslHostRunRefusal(gate: {
+  hasServerFiles: () => boolean | Promise<boolean>
+}): Promise<WslHostAddRefusal | null> {
   // Reject missing packaged templates before C4 deploy emits an opaque deep failure.
-  return gate.hasServerFiles()
+  return (await gate.hasServerFiles())
     ? null
     : wslHostAddRefusal('server-files-missing', 'serverFilesMissing')
 }
 
 /** Why a new host can't be added now: the setting is off, or no saved host could run either. */
-export function wslHostNewWorkRefusal(gate: {
+export async function wslHostNewWorkRefusal(gate: {
   isEnabled: () => boolean
-  hasServerFiles: () => boolean
-}): WslHostAddRefusal | null {
-  return gate.isEnabled() ? wslHostRunRefusal(gate) : wslHostAddRefusal('disabled', 'turnedOff')
+  hasServerFiles: () => boolean | Promise<boolean>
+}): Promise<WslHostAddRefusal | null> {
+  if (!gate.isEnabled()) {
+    return wslHostAddRefusal('disabled', 'turnedOff')
+  }
+  const refusal = await wslHostRunRefusal(gate)
+  return gate.isEnabled() ? refusal : wslHostAddRefusal('disabled', 'turnedOff')
 }
 
 export function sameWslDistro(left: string, right: string): boolean {
