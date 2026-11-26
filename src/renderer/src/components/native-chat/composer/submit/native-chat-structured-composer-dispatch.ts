@@ -17,15 +17,13 @@ export async function dispatchNativeChatStructuredComposerText(
   skills: readonly AgentJournalSkillRef[] = [],
   intent: Pick<
     StructuredAgentSessionSendRequest,
-    'alternate' | 'prepareAttachments' | 'onSettled'
+    'alternate' | 'prepareAttachments' | 'onSettled' | 'translation'
   > = {},
   onPending?: () => void
 ): Promise<Omit<StructuredAgentSessionCommandOutcome, 'handled'> & { revealsTranscript: boolean }> {
   // Number image chips by their attachment order in this message.
-  const prompt = imageReferencesToPromptMarkers(
-    draftText,
-    attachments.map((attachment) => attachment.id)
-  )
+  const imageIds = attachments.map((attachment) => attachment.id)
+  const prompt = imageReferencesToPromptMarkers(draftText, imageIds)
   const pickedModeSkill =
     agentSessionInteractionCommand('codex', prompt) !== null &&
     skills.some((skill) => prompt.trimEnd() === `/${skill.name}`)
@@ -49,7 +47,18 @@ export async function dispatchNativeChatStructuredComposerText(
       revealsTranscript: false
     }
   }
-  const request = { ...(skills.length > 0 ? { skills } : {}), ...intent }
+  const request = {
+    ...(skills.length > 0 ? { skills } : {}),
+    ...intent,
+    ...(intent.translation
+      ? {
+          translation: {
+            originalText: imageReferencesToPromptMarkers(intent.translation.originalText, imageIds),
+            submittedText: prompt
+          }
+        }
+      : {})
+  }
   const admission =
     Object.keys(request).length > 0
       ? transport.send(prompt, attachments, request)

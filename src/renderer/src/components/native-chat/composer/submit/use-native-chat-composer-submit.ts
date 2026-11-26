@@ -5,6 +5,10 @@ import { useCallback, useMemo, useState, type RefObject } from 'react'
 import { translate } from '@/i18n/i18n'
 import type { NativeChatPickerItem } from '../../../../../../shared/native-chat/input/composer/native-chat-picker-items'
 import type { NativeChatComposerSendIntent } from './native-chat-composer-send-intent'
+import {
+  useNativeChatTranslationReview,
+  type NativeChatTranslationReview
+} from './use-native-chat-translation-review'
 import type { NativeChatStructuredComposerTransport } from './native-chat-structured-composer-transport'
 import type { NativeChatStructuredComposerSend } from './use-native-chat-structured-composer-send'
 import type { NativeChatComposerImageAttachment } from '../../attachments/chips/native-chat-image-attachment'
@@ -56,9 +60,10 @@ export function useNativeChatComposerSubmit(args: {
   textareaRef: RefObject<NativeChatComposerInput | null>
   imageAttachments: readonly NativeChatComposerImageAttachment[]
   disabled: boolean
+  presentationKey?: string
   /** An optional-prompt action still passes the shared paste and attachment admission. */
   submitEmpty?: () => void
-  sendPty: () => void
+  sendPty: (retry?: { text: string; imagePaths?: string[] }, reviewedText?: string) => boolean
   sendStructured: NativeChatStructuredComposerSend
   /** Commands Orca owns, like `/resume`; `consume` true means the draft never reaches the agent. */
   orcaCommands?: Pick<NativeChatResumeCommand, 'consume' | 'matchesDraft'>
@@ -68,6 +73,8 @@ export function useNativeChatComposerSubmit(args: {
   send: (intent?: NativeChatComposerSendIntent) => void
   goalMode: NativeChatComposerGoalMode
   messageDelivery: boolean
+  translationReview: NativeChatTranslationReview
+  sendReviewed: (review: NativeChatTranslationReview, translatedText: string) => Promise<boolean>
 } {
   const { caret, disabled, draft, draftScopeKey, imageAttachments, sendPty, sendStructured } = args
   const { agent, orcaCommands, setCaret, setDraft, structuredTransport, submitEmpty, textareaRef } =
@@ -265,5 +272,15 @@ export function useNativeChatComposerSubmit(args: {
         structuredTransport.mcpPanel !== undefined
       )
     )
-  return { send, goalMode, messageDelivery }
+  const { translationReview, sendReviewed } = useNativeChatTranslationReview({
+    draft,
+    draftScopeKey,
+    imageAttachments,
+    disabled: disabled || active || !messageDelivery,
+    presentationKey: args.presentationKey ?? draftScopeKey,
+    structuredTransport,
+    sendStructured,
+    sendPty
+  })
+  return { send, goalMode, messageDelivery, translationReview, sendReviewed }
 }

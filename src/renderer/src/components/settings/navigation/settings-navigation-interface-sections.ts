@@ -1,6 +1,7 @@
 import { getAppearancePaneSearchEntries } from '@/components/settings/appearance/appearance-search'
 import { getChatAppearanceSearchEntries } from '@/components/settings/appearance/chat/chat-appearance-search'
 import { getChatBehaviorSearchEntries } from '@/components/settings/chat/chat-behavior-search'
+import { getChatTranslationSearchEntry } from '@/components/settings/chat/chat-translation-search'
 import { getChatTurnActivitySearchEntries } from '@/components/settings/chat/chat-turn-activity-search'
 import { getChatNamingSearchEntry } from '@/components/settings/chat/chat-naming-search'
 import { getChatInlineVisualsSearchEntry } from '@/components/settings/chat/chat-inline-visuals-search'
@@ -59,7 +60,11 @@ export function buildInterfaceSettingsSections(
           (entry) => hostQueuesMessages || entry.targetSectionId !== 'chat-queue-follow-ups'
         ),
         ...(showDesktopOnlySettings
-          ? [getChatNamingSearchEntry(), getChatInlineVisualsSearchEntry()]
+          ? [
+              getChatNamingSearchEntry(),
+              getChatInlineVisualsSearchEntry(),
+              getChatTranslationSearchEntry(t)
+            ]
           : [])
       ],
       group: 'interface'

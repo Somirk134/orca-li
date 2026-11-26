@@ -253,6 +253,8 @@ export async function syncRuntimeBackedSettings(
         delete runtimeSettings.nativeChatAutoContinueAfterUsageLimit
         delete runtimeSettings.agentDefaultSurface
         delete runtimeSettings.nativeChatProviders
+        delete runtimeSettings.nativeChatTranslationEnabled
+        delete runtimeSettings.nativeChatTranslationTargetLanguage
         delete runtimeSettings.activeRuntimeEnvironmentId
         const updatedVisibilityDefaults = normalizeWorktreeVisibilityDefaults(
           runtimeSettings.worktreeVisibilityDefaults

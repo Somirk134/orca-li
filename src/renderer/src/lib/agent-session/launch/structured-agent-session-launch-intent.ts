@@ -41,6 +41,7 @@ export type StructuredAgentSessionLaunchIntent = {
   /** Client-only admission requirement; reacquired from the child after reload. */
   forkRequiresInheritedOriginal?: boolean
   sendSkillsSupport?: boolean
+  sendTranslationSupport?: boolean
   createMessageSupport?: boolean
   createPrepared?: true
   prepareCreate?: (hostTakesExplicitOptions: boolean) => void

@@ -18084,6 +18084,42 @@
         "unread": "Workers couldn’t load",
         "unreadDetail": "Workers will show here once they load",
         "chipLabel": "{{label}}, latest: {{title}}"
+      },
+      "translation": {
+        "errors": {
+          "invalidUrl": "Enter a valid translation endpoint URL.",
+          "secureUrl": "Use HTTPS for translation, or HTTP on localhost, without URL credentials.",
+          "readConfig": "The translation configuration could not be read.",
+          "secureStorage": "Secure storage is unavailable. Unlock the system keychain to save a key.",
+          "readKey": "The saved translation API key could not be decrypted. Enter it again.",
+          "invalidConfig": "The translation configuration is invalid.",
+          "keyOrigin": "Enter or clear the API key when changing translation servers.",
+          "saveConfig": "The translation configuration could not be saved.",
+          "tooLong": "Translation accepts up to 40,000 characters per message.",
+          "setup": "Configure a translation endpoint and model in Chat settings.",
+          "concurrency": "Too many translation requests. Wait for a translation to finish.",
+          "network": "The translation request failed. Check the endpoint and network connection.",
+          "authentication": "The translation service rejected the API key.",
+          "rateLimit": "The translation service is rate limited. Try again later.",
+          "service": "The translation service returned an error.",
+          "protectedText": "The translation was incomplete or changed protected code. Try again.",
+          "changedCode": "Translation changed protected content. Try again."
+        },
+        "translating": "Translating…",
+        "reviewEnglish": "Translate and review English",
+        "explicitNotice": "Only this message is sent to your translation service.",
+        "original": "Original",
+        "submittedPreview": "English to send",
+        "showTranslation": "Show translation",
+        "showOriginal": "Show original",
+        "sendTranslation": "Send translation",
+        "sendFailed": "Translation was not sent. Review the current draft and try again.",
+        "toChinese": "Translate to Chinese",
+        "toEnglish": "Translate to English",
+        "translatedText": "Translation",
+        "failed": "Translation failed. Check the translation service in Chat settings and try again.",
+        "showSubmitted": "Show submitted English",
+        "updateHost": "Update the remote host to send reviewed translations."
       }
     },
     "tab": {
@@ -18701,6 +18737,30 @@
       },
       "git": {
         "branchPrefixHostGitUsername": "Git username on {{host}}"
+      },
+      "chatTranslation": {
+        "enable": "Enable bilingual chat",
+        "targetLanguage": "Message translation language",
+        "chinese": "Chinese",
+        "english": "English",
+        "endpoint": "Completion URL",
+        "endpointDescription": "Full OpenAI-compatible chat completion URL, including /chat/completions.",
+        "model": "Model",
+        "apiKey": "API key",
+        "keySaved": "A key is saved. Leave this field empty to keep it.",
+        "keyOptional": "Optional for services that do not require authentication.",
+        "privacy": "Translation runs only when you choose it. The selected text is sent to this service. Review outgoing English before sending it to an agent.",
+        "failed": "Could not load or save the translation service. Check the URL and model, then try again.",
+        "saved": "Translation service saved.",
+        "removeKey": "Remove saved key",
+        "save": "Save translation service",
+        "title": "Bilingual chat",
+        "description": "Review English before sending and translate messages between Chinese and English on demand.",
+        "clientPreferences": "Bilingual chat and message language are saved for this client.",
+        "serviceTitle": "Translation service",
+        "hostService": "This browser uses the translation service on {{host}}. Changing it requires account administration permission on that host.",
+        "localService": "This desktop uses the translation service saved in this local profile.",
+        "pairHost": "Pair this browser with an Orca server to configure its translation service."
       }
     },
     "agentChildRow": {

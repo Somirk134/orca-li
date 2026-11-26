@@ -57,10 +57,10 @@ export function useNativeChatPtyComposerSend(args: {
   clearSkillOrigin: () => void
   clearImageAttachments: () => void
   setNotice: (notice: string | null) => void
-}): (retry?: { text: string; imagePaths?: string[] }) => boolean {
+}): (retry?: { text: string; imagePaths?: string[] }, reviewedText?: string) => boolean {
   return useCallback(
-    (retry) => {
-      let text = retry?.text ?? args.draft
+    (retry, reviewedText) => {
+      let text = retry?.text ?? reviewedText ?? args.draft
       const imagePaths =
         retry?.imagePaths ??
         (retry ? [] : args.imageAttachments.map((attachment) => attachment.path))

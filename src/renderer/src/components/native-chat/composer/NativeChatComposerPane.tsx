@@ -26,6 +26,8 @@ import { useNativeChatComposerAppMenuSelection } from './focus/use-native-chat-c
 import { useNativeChatComposerSubmit } from './submit/use-native-chat-composer-submit'
 import { useNativeChatComposerCommandPicker } from './pickers/use-native-chat-composer-command-picker'
 import type * as C from './native-chat-composer-types'
+import { useAppStore } from '@/store'
+import { NativeChatComposerTranslation } from '../translation/NativeChatComposerTranslation'
 
 type ComposerHandle = C.NativeChatComposerHandle
 
@@ -66,6 +68,9 @@ export const NativeChatComposerPane = forwardRef<ComposerHandle, C.NativeChatCom
   ): React.JSX.Element {
     // Own drafts and attachments by pane/conversation so reconnect PTY replacement and UI mode changes cannot discard unsent input.
     const imeEnterGesture = useImeEnterGestureOwnership()
+    const translationEnabled = useAppStore(
+      (state) => state.settings?.nativeChatTranslationEnabled === true
+    )
     const draftState = useNativeChatDraft(draftScopeKey, imeEnterGesture.isComposing)
     const { draft, setDraft, flushDraftAppends } = draftState
     const [caret, setCaret] = useState(draft.length)
@@ -157,6 +162,13 @@ export const NativeChatComposerPane = forwardRef<ComposerHandle, C.NativeChatCom
       setNotice
     })
 
+    const presentationKey = JSON.stringify([
+      paneKey,
+      targetPtyId,
+      structuredTransport?.sessionId,
+      structuredTransport?.worktreeId,
+      structuredTransport?.runtimeEnvironmentId
+    ])
     const localHandle = useRef<C.NativeChatComposerHandle>(null)
     const root = useRef<HTMLDivElement>(null)
     const handlePasteEvent = useNativeChatComposerHandle(localHandle, {
@@ -168,13 +180,7 @@ export const NativeChatComposerPane = forwardRef<ComposerHandle, C.NativeChatCom
       setDraft,
       setCaret,
       setActiveSuggestion,
-      targetKey: JSON.stringify([
-        paneKey,
-        targetPtyId,
-        structuredTransport?.sessionId,
-        structuredTransport?.worktreeId,
-        structuredTransport?.runtimeEnvironmentId
-      ]),
+      targetKey: presentationKey,
       agent,
       disabled,
       resolveAttachmentOwner: fileDrops.resolveAttachmentOwner,
@@ -252,6 +258,7 @@ export const NativeChatComposerPane = forwardRef<ComposerHandle, C.NativeChatCom
       caret,
       imageAttachments,
       disabled,
+      presentationKey,
       sendPty,
       sendStructured,
       submitEmpty: launchPrompt?.onEmptySubmit,
@@ -343,6 +350,23 @@ export const NativeChatComposerPane = forwardRef<ComposerHandle, C.NativeChatCom
     return (
       <div ref={root} data-native-chat-composer-scope={draftScopeKey}>
         <NativeChatComposerMentionsProvider agents={mentions.agents}>
+          {translationEnabled &&
+          !editSession &&
+          !launchPrompt &&
+          !pending &&
+          !goalMode.active &&
+          submission.messageDelivery &&
+          draft.trim() !== '' &&
+          !draft.trimStart().startsWith('/') ? (
+            <NativeChatComposerTranslation
+              text={submission.translationReview.text}
+              review={submission.translationReview}
+              disabled={disabled || sendHeld}
+              onSend={(_, translatedText) =>
+                submission.sendReviewed(submission.translationReview, translatedText)
+              }
+            />
+          ) : null}
           <NativeChatComposerField
             draftScopeKey={draftScopeKey}
             positionTarget={editSession ? undefined : terminalTabId}

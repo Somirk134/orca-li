@@ -13,7 +13,10 @@ import {
 import type { AgentSessionWriteNoticePart } from '../../../../../../../shared/agent-session/failures/agent-session-write-notice-copy'
 import { structuredAgentSessionMessageSendMutation } from '../../../../../../../shared/agent-session/requests/structured-agent-session-send-mutation'
 import { structuredAgentSessionBlocksTooLarge } from '../../../../../../../shared/rpc-contract/structured-agent-session/structured-agent-session-message-params'
-import { AGENT_SESSION_SEND_SKILLS_RUNTIME_CAPABILITY } from '../../../../../../../shared/agent-session/lifecycle/operations/agent-session-create-capabilities'
+import {
+  AGENT_SESSION_SEND_SKILLS_RUNTIME_CAPABILITY,
+  AGENT_SESSION_SEND_TRANSLATION_RUNTIME_CAPABILITY
+} from '../../../../../../../shared/agent-session/lifecycle/operations/agent-session-create-capabilities'
 import {
   structuredAgentSessionSendEvidence,
   type StructuredAgentSessionSendAnswer,
@@ -30,6 +33,7 @@ import {
 } from '../../../../../../../shared/agent-session/failures/agent-session-write-failure'
 import { callStructuredAgentSession } from '@/runtime/native-chat/requests/structured-agent-session-call'
 import { structuredAgentSessionHostSupports } from '@/runtime/native-chat/host-capabilities/structured-agent-session-host-support'
+import { translate } from '@/i18n/i18n'
 import type { StructuredAgentSessionPendingSend } from './structured-agent-session-pending-sends'
 // Only agentSession.send mutates; stops during earlier local/read-only work prove the request never went out.
 
@@ -116,6 +120,28 @@ export async function attemptStructuredAgentSessionSend(args: {
       await ensureRuntimeEnvironmentCompatible(target.environmentId)
     }
     fence = await knownFence(target, entry.sessionId)
+    if (
+      body.translation &&
+      !(await structuredAgentSessionHostSupports(
+        target,
+        AGENT_SESSION_SEND_TRANSLATION_RUNTIME_CAPABILITY
+      ))
+    ) {
+      return args.abandoned()
+        ? null
+        : {
+            kind: 'not-sent',
+            parts: [
+              {
+                text: translate(
+                  'components.native-chat.translation.updateHost',
+                  'Update the remote host to send reviewed translations.'
+                )
+              },
+              ...NOT_SENT
+            ]
+          }
+    }
     if (
       body.skills?.length &&
       !(await structuredAgentSessionHostSupports(

@@ -1,6 +1,7 @@
 import { useTranslate } from '@/i18n/use-translate'
 import { AppearanceChatSection } from '../appearance/chat/AppearanceChatSection'
 import { ChatBehaviorSetting } from './ChatBehaviorSetting'
+import { ChatTranslationSetting } from './ChatTranslationSetting'
 import { ChatNamingSetting } from './ChatNamingSetting'
 import { NativeChatInlineVisualsSetting } from './NativeChatInlineVisualsSetting'
 import { SettingsSection } from '../section-layout/SettingsSection'
@@ -120,6 +121,11 @@ export function ChatSettingsSection({
             updateSettings={updateSettings}
             hostScope={hostScope}
             forceVisible={showAllBehavior}
+          />
+          <ChatTranslationSetting
+            settings={settings}
+            updateSettings={updateSettings}
+            forceVisible={matchesSettingsSearch(query, [{ title }])}
           />
           {showDesktopOnlySettings ? (
             <ChatNamingSetting

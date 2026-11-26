@@ -7,7 +7,10 @@ import {
   type StructuredAgentSessionCreateSend,
   type StructuredAgentSessionReservedSend
 } from '@/components/native-chat/session/structured/delivery/structured-agent-session-message-sender'
-import { publishStructuredAgentSessionSends } from '@/components/native-chat/session/structured/delivery/structured-agent-session-pending-sends'
+import {
+  getStructuredAgentSessionPendingSends,
+  publishStructuredAgentSessionSends
+} from '@/components/native-chat/session/structured/delivery/structured-agent-session-pending-sends'
 import { agentSessionWriteNoticeText } from '@/components/native-chat/messages/notices/agent-session-write-notice-text'
 import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
 import type { StructuredAgentSessionSendInput } from '@/components/native-chat/session/structured/delivery/structured-agent-session-send-slot'
@@ -158,7 +161,8 @@ export function prepareLegacyStructuredLaunchPrompts(sessionId: string): void {
 export function prepareStructuredLaunchPromptForCreate(
   sessionId: string,
   target: RuntimeClientTarget,
-  takesSkills = false
+  takesSkills = false,
+  takesTranslation = false
 ): { firstMessage?: StructuredAgentSessionFirstMessage; deferred?: true } {
   const prompt = [...(staged.get(sessionId) ?? [])].find(
     (candidate) => !candidate.discarded && !candidate.delivery
@@ -166,7 +170,10 @@ export function prepareStructuredLaunchPromptForCreate(
   if (!prompt) {
     return {}
   }
-  if (prompt.prepare && target.kind === 'environment') {
+  const translation = getStructuredAgentSessionPendingSends(sessionId).find(
+    (entry) => entry.clientMessageId === prompt.slot?.clientMessageId
+  )?.body.translation
+  if ((prompt.prepare && target.kind === 'environment') || (translation && !takesTranslation)) {
     prompt.slot?.legacy()
     return { deferred: true }
   }

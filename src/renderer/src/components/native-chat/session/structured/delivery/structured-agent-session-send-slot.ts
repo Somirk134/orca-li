@@ -1,4 +1,5 @@
 import type { AgentJournalSkillRef } from '../../../../../../../shared/agent-session/journal/agent-session-journal-types'
+import type { ChatTranslationProvenance } from '../../../../../../../shared/chat-translation/chat-translation-types'
 import { createStructuredAgentSessionOperationId } from '../../../../../../../shared/agent-session/lifecycle/operations/structured-agent-session-mutation'
 import {
   structuredAgentSessionSendBody,
@@ -22,6 +23,7 @@ export type StructuredAgentSessionSendInput = {
   sessionId: string
   prepareAttachments?: StructuredAgentSessionAttachmentPreparation
   text: string
+  translation?: ChatTranslationProvenance
   attachments?: readonly StructuredAgentSessionAttachment[]
   /** Asks the host to hold it as a card while the agent works; decided once, at the send. */
   delivery?: 'queue-if-active'
@@ -46,6 +48,7 @@ export type StructuredAgentSessionSendRequest = Pick<
   | 'skills'
   | 'onCreated'
   | 'prepareAttachments'
+  | 'translation'
 > & {
   onSettled?: (outcome: StructuredAgentSessionSendOutcome) => void
   /** Do the other thing than the follow-up setting: Cmd/Ctrl+Enter, or the phone's hold menu. */
@@ -63,7 +66,7 @@ export function takeStructuredAgentSessionSendSlot(
   const entry: StructuredAgentSessionPendingSend = {
     clientMessageId: createStructuredAgentSessionOperationId(createBrowserUuid),
     sessionId: input.sessionId,
-    body: structuredAgentSessionSendBody(input.text, attachments, input.skills),
+    body: structuredAgentSessionSendBody(input.text, attachments, input.skills, input.translation),
     previewUris: attachments.map((attachment) => attachment.previewUri),
     queuedAt: input.now ?? Date.now(),
     ...(input.delivery ? { delivery: input.delivery } : {}),

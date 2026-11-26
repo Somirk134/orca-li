@@ -16990,6 +16990,42 @@
         "notSentTo": "未发送给",
         "asked": "已询问",
         "handedTo": "已交给"
+      },
+      "translation": {
+        "errors": {
+          "invalidUrl": "请输入有效的翻译接口地址。",
+          "secureUrl": "翻译接口需使用 HTTPS，本机地址可使用 HTTP，且地址中不能包含登录凭据。",
+          "readConfig": "无法读取翻译配置。",
+          "secureStorage": "安全存储不可用。请解锁系统钥匙串后保存密钥。",
+          "readKey": "无法解密已保存的翻译 API 密钥，请重新输入。",
+          "invalidConfig": "翻译配置无效。",
+          "keyOrigin": "更换翻译服务器时，请重新输入或清除 API 密钥。",
+          "saveConfig": "无法保存翻译配置。",
+          "tooLong": "每条消息最多可翻译 40,000 个字符。",
+          "setup": "请在聊天设置中配置翻译接口和模型。",
+          "concurrency": "翻译请求过多，请等待正在进行的翻译完成。",
+          "network": "翻译请求失败，请检查接口地址和网络连接。",
+          "authentication": "翻译服务拒绝了 API 密钥。",
+          "rateLimit": "翻译服务已限流，请稍后重试。",
+          "service": "翻译服务返回错误。",
+          "protectedText": "翻译不完整或修改了受保护的代码，请重试。",
+          "changedCode": "翻译修改了受保护的内容，请重试。"
+        },
+        "translating": "正在翻译…",
+        "reviewEnglish": "翻译并预览英文",
+        "explicitNotice": "仅此消息会发送至你配置的翻译服务。",
+        "original": "原文",
+        "submittedPreview": "待发送的英文",
+        "showTranslation": "显示译文",
+        "showOriginal": "显示原文",
+        "sendTranslation": "发送译文",
+        "sendFailed": "译文未发送，请检查当前草稿后重试。",
+        "toChinese": "翻译为中文",
+        "toEnglish": "翻译为英文",
+        "translatedText": "译文",
+        "failed": "翻译失败，请检查聊天设置中的翻译服务后重试。",
+        "showSubmitted": "显示已发送的英文",
+        "updateHost": "请更新远程主机后再发送预览过的译文。"
       }
     },
     "tab": {
@@ -17710,6 +17746,30 @@
       },
       "git": {
         "branchPrefixHostGitUsername": "{{host}} 上的 Git 用户名"
+      },
+      "chatTranslation": {
+        "enable": "启用双语聊天",
+        "targetLanguage": "消息翻译语言",
+        "chinese": "中文",
+        "english": "英文",
+        "endpoint": "补全接口地址",
+        "endpointDescription": "完整的 OpenAI 兼容聊天补全接口地址，需包含 /chat/completions。",
+        "model": "模型",
+        "apiKey": "API 密钥",
+        "keySaved": "已保存密钥，留空可继续使用。",
+        "keyOptional": "对于无需身份验证的服务，可以留空。",
+        "privacy": "仅在你选择翻译时调用服务，所选文本会发送至此服务。发送给代理前可先预览英文译文。",
+        "failed": "无法读取或保存翻译服务，请检查接口地址和模型后重试。",
+        "saved": "翻译服务已保存。",
+        "removeKey": "移除已保存的密钥",
+        "save": "保存翻译服务",
+        "title": "双语聊天",
+        "description": "发送前预览英文，按需在中文和英文之间翻译消息。",
+        "clientPreferences": "双语聊天和消息翻译语言保存在当前客户端。",
+        "serviceTitle": "翻译服务",
+        "hostService": "当前浏览器使用 {{host}} 上保存的翻译服务。更改配置需要该主机的账户管理权限。",
+        "localService": "桌面端使用当前本机配置文件中保存的翻译服务。",
+        "pairHost": "将当前浏览器与 Orca 服务器配对后，即可配置其翻译服务。"
       }
     },
     "agentChildRow": {

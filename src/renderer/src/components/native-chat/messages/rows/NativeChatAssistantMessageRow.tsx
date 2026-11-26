@@ -17,6 +17,7 @@ import { NativeChatForkAction } from '../actions/NativeChatForkAction'
 import type { useNativeChatWorkRun } from '../../tools/runs/use-native-chat-work-run'
 import { useTranslate } from '@/i18n/use-translate'
 import { NativeChatGalleryMessageContext } from '../../media/images/gallery/native-chat-image-gallery-context'
+import { NativeChatMessageTranslation } from '../../translation/NativeChatMessageTranslation'
 
 function messageIsStreaming(
   message: NativeChatMessage,
@@ -88,18 +89,24 @@ export function NativeChatAssistantMessageRow({
         enablePreview={runtimeContext !== undefined}
       />
       {shownWords ? (
-        <NativeChatPacedMarkdown
-          rowKey={message.id}
-          content={shownWords}
-          variant="document"
-          className="text-sm"
-          renderCodeBlock={isSystem ? NativeChatPlainCodeBlock : NativeChatCodeBlock}
-          linkifyFilePaths
-          {...(isSystem ? {} : NATIVE_CHAT_QUOTE_SOURCE_PROPS)}
-          visualMessageId={message.role === 'assistant' ? message.id : undefined}
-          // Only the live turn’s prose frontier can be mid-sentence; structured rows have no per-row streaming flag.
-          streaming={streaming}
-        />
+        <NativeChatMessageTranslation
+          text={!isSystem && !streaming && activeTurnIsWorking !== true ? shownWords : ''}
+        >
+          {(translation) => (
+            <NativeChatPacedMarkdown
+              rowKey={message.id}
+              content={translation || shownWords}
+              variant="document"
+              className="text-sm"
+              renderCodeBlock={isSystem ? NativeChatPlainCodeBlock : NativeChatCodeBlock}
+              linkifyFilePaths
+              {...(isSystem ? {} : NATIVE_CHAT_QUOTE_SOURCE_PROPS)}
+              visualMessageId={message.role === 'assistant' ? message.id : undefined}
+              // Only the live turn’s prose frontier can be mid-sentence; structured rows have no per-row streaming flag.
+              streaming={streaming}
+            />
+          )}
+        </NativeChatMessageTranslation>
       ) : null}
       {/* Tool runs rebuild and reorder their images as reads finish. */}
       {toolRun ? (

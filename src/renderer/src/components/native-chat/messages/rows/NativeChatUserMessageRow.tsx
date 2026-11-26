@@ -21,7 +21,10 @@ import { NativeChatAgentMessageCard } from './NativeChatAgentMessageCard'
 import { NativeChatTypedByTag } from '../../NativeChatTypedByTag'
 import { NativeChatDetailsDisclosure } from '../diagnostics/NativeChatProviderDetails'
 import { NativeChatImageAttachments } from '../../media/images/NativeChatImageAttachments'
-import type { deriveNativeChatRowContent } from '../../../../../../shared/native-chat/transcript/row-content/native-chat-row-content'
+import { deriveNativeChatRowContent } from '../../../../../../shared/native-chat/transcript/row-content/native-chat-row-content'
+import { withoutSentImagePromptMarkers } from '../../../../../../shared/native-chat/transcript/images/native-chat-sent-image-prompt-markers'
+import { useState } from 'react'
+import { NativeChatMessageTranslation } from '../../translation/NativeChatMessageTranslation'
 
 const USER_META_REVEAL =
   'transition-opacity can-hover:pointer-events-none can-hover:opacity-0 group-hover:pointer-events-auto group-hover:opacity-100 [.group:has(:focus-visible)_&]:pointer-events-auto [.group:has(:focus-visible)_&]:opacity-100'
@@ -87,9 +90,25 @@ export function NativeChatUserMessageRow({
   deliveryNotice?: NativeChatDeliveryNotice
 }): React.JSX.Element {
   const t = useTranslate()
+  const [showSubmitted, setShowSubmitted] = useState(false)
   // Agent-authored input belongs to the turn but uses a left-aligned sender row instead of the person’s bubble.
   const from = message.from
   const sending = deliveryNotice?.sending === true
+  const translation = message.translation
+  const visibleMarkdown = translation
+    ? deriveNativeChatRowContent(
+        withoutSentImagePromptMarkers({
+          role: message.role,
+          blocks: [
+            {
+              type: 'text',
+              text: showSubmitted ? translation.submittedText : translation.originalText
+            },
+            ...message.blocks.filter((block) => block.type === 'image-ref')
+          ]
+        })
+      ).markdown
+    : markdown
   // Client replies are shown on their request card.
   const folded = useFoldedIntoClientAsk(from)
   if (folded) {
@@ -115,46 +134,65 @@ export function NativeChatUserMessageRow({
           onRefolded={onRefolded}
         />
       ) : (
-        <NativeChatUserBubble>
-          {markdown ? (
-            <>
-              <NativeChatImageAttachments
-                blocks={prose}
-                runtimeContext={runtimeContext}
-                enablePreview={runtimeContext !== undefined}
-              />
-              <NativeChatUserMessageFold
-                messageId={message.id}
-                markdown={markdown}
-                onRefolded={onRefolded}
-                // List numbers hang into the bubble's padding; clipping at the text edge cut them off.
-                className="-mx-3.5 px-3.5"
-              >
-                <NativeChatTextAttachments
-                  content={markdown}
-                  structured={structuredAttachments}
-                  runtimeContext={runtimeContext}
-                  renderText={(text) => (
-                    <NativeChatMarkdown
-                      rowKey={message.id}
-                      content={text}
-                      variant="document"
-                      className="text-sm"
-                      renderCodeBlock={NativeChatCodeBlock}
+        <NativeChatMessageTranslation text={translation || sending ? '' : markdown}>
+          {(translatedText) => {
+            const shownMarkdown = translation ? visibleMarkdown : translatedText || markdown
+            return (
+              <NativeChatUserBubble>
+                {shownMarkdown ? (
+                  <>
+                    <NativeChatImageAttachments
+                      blocks={prose}
+                      runtimeContext={runtimeContext}
+                      enablePreview={runtimeContext !== undefined}
                     />
-                  )}
-                />
-              </NativeChatUserMessageFold>
-            </>
-          ) : (
-            <NativeChatImageAttachments
-              blocks={prose}
-              runtimeContext={runtimeContext}
-              enablePreview={runtimeContext !== undefined}
-            />
-          )}
-        </NativeChatUserBubble>
+                    <NativeChatUserMessageFold
+                      messageId={message.id}
+                      markdown={shownMarkdown}
+                      onRefolded={onRefolded}
+                      // List numbers hang into the bubble's padding; clipping at the text edge cut them off.
+                      className="-mx-3.5 px-3.5"
+                    >
+                      <NativeChatTextAttachments
+                        content={shownMarkdown}
+                        structured={structuredAttachments}
+                        runtimeContext={runtimeContext}
+                        renderText={(text) => (
+                          <NativeChatMarkdown
+                            rowKey={message.id}
+                            content={text}
+                            variant="document"
+                            className="text-sm"
+                            renderCodeBlock={NativeChatCodeBlock}
+                          />
+                        )}
+                      />
+                    </NativeChatUserMessageFold>
+                  </>
+                ) : (
+                  <NativeChatImageAttachments
+                    blocks={prose}
+                    runtimeContext={runtimeContext}
+                    enablePreview={runtimeContext !== undefined}
+                  />
+                )}
+              </NativeChatUserBubble>
+            )
+          }}
+        </NativeChatMessageTranslation>
       )}
+      {translation && !from ? (
+        <Button
+          type="button"
+          size="xs"
+          variant="ghost"
+          onClick={() => setShowSubmitted(!showSubmitted)}
+        >
+          {showSubmitted
+            ? t('components.native-chat.translation.showOriginal', 'Show original')
+            : t('components.native-chat.translation.showSubmitted', 'Show submitted English')}
+        </Button>
+      ) : null}
       {message.sentAs === 'goal' ? (
         <div className="flex items-center gap-1 text-xs text-chat-foreground-faint">
           <Goal className="size-3" aria-hidden />
@@ -163,7 +201,7 @@ export function NativeChatUserMessageRow({
       ) : null}
       {!from ? (
         <UserMessageMeta
-          markdown={markdown}
+          markdown={visibleMarkdown}
           timestamp={message.timestamp}
           sending={sending}
           {...(rewind ? { rewind: { itemId: message.id, surface: rewind } } : {})}
