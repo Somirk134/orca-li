@@ -144,6 +144,8 @@ export const SettingsUpdate = z
     nativeChatResumeWorkOnRestart: z.boolean().optional(),
     nativeChatPermissionMode: z.enum(AGENT_CHAT_PERMISSION_MODES).optional(),
     nativeChatQueueFollowUps: z.boolean().optional(),
+    nativeChatTranslationEnabled: z.boolean().optional(),
+    nativeChatTranslationTargetLanguage: z.enum(['en', 'zh']).optional(),
     nativeChatCiResultLines: z.boolean().optional(),
     nativeChatAutoName: z.boolean().optional(),
     /** This host's own notification switches; see HOST_NOTIFICATION_SETTINGS_RUNTIME_CAPABILITY. */

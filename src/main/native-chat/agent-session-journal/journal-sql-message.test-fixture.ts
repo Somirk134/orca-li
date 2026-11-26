@@ -104,12 +104,13 @@ export function messageFixture(db = new Database(':memory:')) {
       metadata.namedSubagentIds
     )
   }
-  const seedSend = () => {
-    const body: AgentJournalMessageItem = {
+  const seedSend = (
+    body: AgentJournalMessageItem = {
       kind: 'message',
       role: 'user',
       blocks: [{ type: 'text', text: 'original' }]
     }
+  ) => {
     const submission: AgentJournalSubmission = {
       clientMessageId: 'send',
       fence: 1,

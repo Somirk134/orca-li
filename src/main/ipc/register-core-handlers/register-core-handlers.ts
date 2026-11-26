@@ -26,6 +26,7 @@ import { registerRuntimeHostHandlers } from './runtime-host-handler-registration
 import { registerAiVaultHandlers } from '../ai-vault/ai-vault'
 import { registerAiVaultSearchHandlers } from '../ai-vault/ai-vault-search'
 import { registerNativeChatHandlers } from '../native-chat'
+import { registerChatTranslationHandlers } from '../chat-translation'
 import { registerNotificationHandlers } from '../notifications/notifications'
 import { registerOnboardingHandlers } from '../onboarding'
 import { registerWorkspaceSpaceWindowHandlers } from '../workspace-space/workspace-space-window'
@@ -226,6 +227,7 @@ export async function registerCoreHandlers(
       deleteRuntimeAiVaultSession(getRuntimeEnvironmentRegistryRoot(), environmentId, args)
     )
     registerNativeChatHandlers()
+    registerChatTranslationHandlers(store)
     registerClipboardHandlers((path) => resolveDesktopAuthorizedPath(path, store), {
       localChatAttachmentStore: async () => {
         await ensureStructuredAgentSessionHostUnlessRefused(() =>

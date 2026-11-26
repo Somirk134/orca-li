@@ -198,6 +198,10 @@ import {
 } from './browser/browser-screencast-params'
 import { BrowserOpenUrlParams, BrowserTabCreateParams } from './browser/browser-tab-create-params'
 import {
+  ChatTranslationConfigureParams,
+  ChatTranslationTranslateParams
+} from './chat-translation/chat-translation-params'
+import {
   ClientEventsSubscribeParams,
   ClientEventsUnsubscribeParams
 } from './client-ui/client-events-params'
@@ -1035,6 +1039,9 @@ export const RPC_PARAMS_BY_METHOD = {
   'browser.viewport': Viewport,
   'browser.wait': Wait,
   'browser.zoom': PageZoom,
+  'chatTranslation.configure': ChatTranslationConfigureParams,
+  'chatTranslation.getConfig': null,
+  'chatTranslation.translate': ChatTranslationTranslateParams,
   'clipboard.abortImageUpload': AbortImageUpload,
   'clipboard.appendImageUploadChunk': AppendImageUploadChunk,
   'clipboard.commitImageUpload': CommitImageUpload,

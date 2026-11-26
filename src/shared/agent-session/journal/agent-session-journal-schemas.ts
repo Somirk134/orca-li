@@ -21,6 +21,7 @@ import type {
   AgentJournalRenderItem
 } from './agent-session-journal-types'
 import { AGENT_JOURNAL_PROMPT_INTENTS } from './agent-session-journal-types'
+import { ChatTranslationProvenanceSchema } from '../../chat-translation/chat-translation-provenance'
 
 const ToolMetadata = {
   mcpIdentity: z.object({ server: z.string(), tool: z.string() }).optional(),
@@ -160,6 +161,7 @@ const MessageBody = z.object({
     .object({ name: z.string().min(1), instructions: z.string().min(1).optional() })
     .optional(),
   skills: z.array(z.object({ name: z.string().min(1), path: z.string().min(1) })).optional(),
+  translation: ChatTranslationProvenanceSchema.optional(),
   // Open like `sentAs`: a state a newer host writes reads as completed, never malformed.
   state: z.string().min(1).optional(),
   completedAt: z.number().finite().optional()

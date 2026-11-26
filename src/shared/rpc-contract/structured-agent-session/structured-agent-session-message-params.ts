@@ -1,6 +1,7 @@
 import * as z from 'zod'
 import { isAgentSessionOptions } from '../../agent-session/lifecycle/agent-session-record'
 import { measureUtf8ByteLength } from '../../text/utf8-byte-limits'
+import { ChatTranslationProvenanceSchema } from '../../chat-translation/chat-translation-provenance'
 
 export const AgentSessionOptions = z.record(z.string(), z.string()).refine(isAgentSessionOptions)
 
@@ -43,7 +44,8 @@ export const SendBodyStructure = z
     kind: z.literal('message'),
     role: z.literal('user'),
     blocks: z.array(SendBlock).min(1).max(MAX_BLOCKS),
-    skills: z.array(SendSkillRef).min(1).max(MAX_SKILL_REFS).optional()
+    skills: z.array(SendSkillRef).min(1).max(MAX_SKILL_REFS).optional(),
+    translation: ChatTranslationProvenanceSchema.optional()
   })
   .strict()
 
@@ -60,4 +62,10 @@ export function structuredAgentSessionBlocksTooLarge(blocks: readonly unknown[])
 export const SendBody = SendBodyStructure.refine(
   (value) => Buffer.byteLength(JSON.stringify(value.blocks), 'utf8') <= MAX_PROMPT_BYTES,
   'Message is too large'
+).refine(
+  (value) =>
+    !value.translation ||
+    value.translation.submittedText ===
+      value.blocks.flatMap((block) => (block.type === 'text' ? [block.text] : [])).join('\n'),
+  'Translation must describe the submitted message'
 )

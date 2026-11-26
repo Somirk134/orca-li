@@ -48,6 +48,7 @@ import { computerUsePermissionsApi } from './api/desktop-permissions/computer-us
 import { shellApi } from './api/terminal/shell-bridge'
 import { googleSetupApi } from './api/google-setup-bridge'
 import { avatarGenerationApi } from './api/avatar-generation-bridge'
+import { chatTranslationApi } from './api/chat-translation-bridge'
 import { skillsApi } from './api/skills/skills-bridge'
 import { appIconApi } from './api/window-ui/app-icon-bridge'
 import { browserPasswordsApi } from './api/browser/browser-passwords-bridge'
@@ -132,6 +133,7 @@ const api = {
   shell: shellApi,
   googleSetup: googleSetupApi,
   avatarGeneration: avatarGenerationApi,
+  chatTranslation: chatTranslationApi,
   skills: skillsApi,
   appIcon: appIconApi,
   browser: browserApi,

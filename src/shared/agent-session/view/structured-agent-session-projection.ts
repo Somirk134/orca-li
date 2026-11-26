@@ -111,6 +111,9 @@ export function projectStructuredItemToNativeChat(
         ...(sentAs !== undefined && isAgentJournalMessageSendMode(sentAs) ? { sentAs } : {}),
         ...lifecycle,
         ...(command ? { command } : {}),
+        ...(item.body.kind === 'message' && item.body.translation
+          ? { translation: item.body.translation }
+          : {}),
         ...nativeChatMessageSenderFields(item.body, projected.role),
         ...(projected.drawnMarkdown !== undefined
           ? { drawnMarkdown: projected.drawnMarkdown }

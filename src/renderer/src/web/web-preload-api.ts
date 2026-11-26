@@ -33,6 +33,7 @@ import { createMacosTccPromptsApi } from './preload-api/host-capabilities/web-ma
 import { createEmptyMemorySnapshot } from './preload-api/diagnostics/web-memory-api'
 import { createWebRuntimePairingApi } from './preload-api/host-capabilities/web-runtime-pairing-api'
 import { createWebNativeChatApi } from './preload-api/agents/web-native-chat-api'
+import { createWebChatTranslationApi } from './preload-api/agents/web-chat-translation-api'
 import { createNotificationsApi } from './preload-api/app/web-notifications-api'
 import { createWebOnboardingApi } from './preload-api/app/web-onboarding-api'
 import { createWebOrcaProfilesApi } from './preload-api/app/web-orca-profiles-api'
@@ -81,6 +82,7 @@ function createWebPreloadApi(): Omit<Partial<PreloadApi>, 'settings'> & {
     ...createWebGithubCacheApi(),
     runtime: createWebRuntimeApi(),
     nativeChat: createWebNativeChatApi(),
+    chatTranslation: createWebChatTranslationApi(),
     runtimeEnvironments: createRuntimeEnvironmentsApi(),
     repos: createReposApi(),
     worktrees: createWorktreesApi(),

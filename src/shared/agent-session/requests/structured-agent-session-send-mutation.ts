@@ -10,6 +10,7 @@ import {
   type SendBody
 } from '../../rpc-contract/structured-agent-session/structured-agent-session-message-params'
 import { structuredAgentSessionPayloadFingerprint } from '../lifecycle/operations/structured-agent-session-mutation'
+import type { ChatTranslationProvenance } from '../../chat-translation/chat-translation-types'
 
 /** Control fields affect the operation fingerprint, never the body hash used for provider echoes. */
 export type StructuredAgentSessionSendControl = {
@@ -40,7 +41,13 @@ export function agentSessionSendControlFields(
 export function agentSessionSendFields(
   send: StructuredAgentSessionSendControl & { body: AgentJournalMessageItem }
 ): StructuredAgentSessionSendControl & { body: AgentJournalMessageItem } {
-  return { body: agentSessionMessagePayload(send.body), ...agentSessionSendControlFields(send) }
+  return {
+    body: {
+      ...agentSessionMessagePayload(send.body),
+      ...(send.body.translation ? { translation: send.body.translation } : {})
+    },
+    ...agentSessionSendControlFields(send)
+  }
 }
 
 /** Exclude sender metadata because the provider never receives it; preserve body hashes for legacy messages and echo matching. */
@@ -59,6 +66,7 @@ export function agentSessionMessagePayload(body: AgentJournalMessageItem): Agent
     memorySource: _memorySource,
     triggeredBy: _triggeredBy,
     automationRun: _automationRun,
+    translation: _translation,
     ...payload
   } = body
   return payload
@@ -115,7 +123,8 @@ export class SkillRefLimitError extends Error {}
 export function structuredAgentSessionSendBody(
   text: string,
   attachments: readonly StructuredAgentSessionAttachment[],
-  skills: readonly AgentJournalSkillRef[] = []
+  skills: readonly AgentJournalSkillRef[] = [],
+  translation?: ChatTranslationProvenance
 ): z.infer<typeof SendBody> {
   const picked = pickedSkillsInText(text, skills)
   if (picked.length > MAX_SKILL_REFS) {
@@ -128,7 +137,10 @@ export function structuredAgentSessionSendBody(
       ...(text.trim().length > 0 ? [{ type: 'text' as const, text: text.trimEnd() }] : []),
       ...attachments.map((attachment) => ({ type: 'image-ref' as const, path: attachment.path }))
     ],
-    ...(picked.length > 0 ? { skills: picked } : {})
+    ...(picked.length > 0 ? { skills: picked } : {}),
+    ...(translation
+      ? { translation: { originalText: translation.originalText, submittedText: text.trimEnd() } }
+      : {})
   }
 }
 

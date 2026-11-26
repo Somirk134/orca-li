@@ -1,5 +1,7 @@
 import type { AgentJournalLegacyMessageFields } from './agent-journal-legacy-message-fields'
 import type { AgentJournalTypedBy } from './agent-journal-typed-by'
+import type { AgentJournalProducerLinkage } from './agent-journal-producer-linkage'
+import type { ChatTranslationProvenance } from '../../chat-translation/chat-translation-types'
 import type { AgentSessionForkedFromMark } from '../conversation-naming/agent-session-fork-name'
 import type {
   AgentJournalApprovalMatchedAskRule,
@@ -25,6 +27,10 @@ export type {
   AgentJournalAgentHandoffItem,
   AgentJournalAgentStartItem
 } from '../../agent-journal-orca-card-items'
+export type {
+  AgentJournalProducerKind,
+  AgentJournalProducerLinkage
+} from './agent-journal-producer-linkage'
 
 /** Bump only alongside a read-time upcaster in `journal-row-schema.ts`. */
 /** v3 introduced turn items; other rows stay v2. The first v3 row stops older hosts writing (read-only on released builds, failed load here) rather than allowing truncation. */
@@ -82,6 +88,7 @@ export type AgentJournalMessageItem = {
   /** The skills the user picked from the menu for this message, by the file the agent selects
    *  each by. The text still carries each `$name`; agents that select by name ignore this. */
   skills?: AgentJournalSkillRef[]
+  translation?: ChatTranslationProvenance
   /** Present on a message another agent sent through Orca; absent, the person's. Host-written,
    *  outside every fingerprint, never sent to the provider. */
   from?: AgentMessageSource
@@ -340,24 +347,6 @@ export type AgentJournalItemBody =
   | AgentJournalQuestionItem
   | AgentJournalStatusItem
   | AgentJournalTurnItem
-
-/** Agent work, versus a backgrounded shell or command task. Classified once by
- *  the producer, which holds the provider vocabulary, so no reader re-derives it. */
-export type AgentJournalProducerKind = 'agent' | 'background'
-
-/** Repeat producer identity on every row so backwards scans stopping at the turn need no start-row lookup. Absence positively identifies the session root, never unknown; subagents share its journal. */
-export type AgentJournalProducerLinkage = {
-  /** The producing subagent's canonical id. Absent ⇒ the session's own agent. */
-  agentId?: string
-  /** The producing agent's own parent. Absent ⇒ its parent is the session root. */
-  parentAgentId?: string
-  /** Provider tool-call parent reference, not agent identity: resumes announce a new call. Provenance only; producers read it to recover earlier resolved IDs, readers never join on it. */
-  providerParentRef?: string
-  producerKind?: AgentJournalProducerKind
-  /** Which run of the agent, when past the first. Identity answers "which agent";
-   *  this answers "which run of it", and is deliberately not part of the identity. */
-  attempt?: number
-}
 
 export const AGENT_JOURNAL_THREAD_SCOPE: AgentJournalTurnScope = { kind: 'thread' }
 

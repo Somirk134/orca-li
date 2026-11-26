@@ -24,6 +24,7 @@ import type { AgentJournalAutomationSavedItem } from '../agent-journal-orca-card
 import type { ClientAskCard } from '../orchestration/mailbox/client-ask-card'
 import type { AgentMessageSource } from '../agent-session/journal/agent-session-message-source'
 import type { OtherPersonTypist } from '../agent-session/journal/agent-journal-typed-by'
+import type { ChatTranslationProvenance } from '../chat-translation/chat-translation-types'
 
 export const NATIVE_CHAT_SOURCES = ['transcript', 'hook', 'scrape'] as const
 export type NativeChatSource = (typeof NATIVE_CHAT_SOURCES)[number]
@@ -241,6 +242,7 @@ export type NativeChatMessage = AgentJournalProducerLinkage & {
   parentId?: string
   /** How a user message was delivered when it was not an ordinary prompt. */
   sentAs?: AgentJournalMessageSendMode
+  translation?: ChatTranslationProvenance
   /** Its text was shortened to fit the copy sent to this client; the host keeps it whole. */
   shortened?: true
   /** The journal row's own lifecycle; absent means unknown, never live. */
