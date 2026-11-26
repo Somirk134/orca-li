@@ -209,7 +209,6 @@ async function performRuntimeLocalWorktreeCreate<T>(
       settings,
       created: git.created,
       remoteTrackingBase: base.remoteTrackingBase,
-      sparseDirectories: git.sparseDirectories,
       configuredPushTarget: git.configuredPushTarget,
       checkoutExistingBranch: candidate.checkoutExistingBranch,
       baseBranch: base.baseBranch,

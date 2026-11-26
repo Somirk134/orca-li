@@ -117,12 +117,6 @@ export function useComposerAsyncState(input: ComposerAsyncStateInput) {
   }, [])
   const clearSetupChoiceReveal = useCallback(() => setSetupChoiceRevealRequest(0), [])
 
-  const [sparseEnabled, setSparseEnabled] = useState(false)
-
-  const [sparseDirectories, setSparseDirectories] = useState('')
-
-  const [sparseSelectedPresetId, setSparseSelectedPresetId] = useState<string | null>(null)
-
   const [linkPopoverOpen, setLinkPopoverOpen] = useState(false)
 
   const [linkQuery, setLinkQuery] = useState('')
@@ -229,12 +223,6 @@ export function useComposerAsyncState(input: ComposerAsyncStateInput) {
     setupChoiceRevealRequest,
     revealSetupChoice,
     clearSetupChoiceReveal,
-    sparseEnabled,
-    setSparseEnabled,
-    sparseDirectories,
-    setSparseDirectories,
-    sparseSelectedPresetId,
-    setSparseSelectedPresetId,
     linkPopoverOpen,
     setLinkPopoverOpen,
     linkQuery,

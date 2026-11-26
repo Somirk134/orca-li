@@ -11,7 +11,6 @@ import type {
 import type { TuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent'
 import type { WorkspaceSource as WorkspaceCreateSource } from '../../../../../shared/workspace/creation/workspace-source'
 import type {
-  CreateSparseCheckoutRequest,
   CreateWorktreeArgs,
   SetupDecision,
   WorktreeCheckoutProgress
@@ -68,7 +67,6 @@ export type WorktreeCreationRequest = {
       artifactUrl: string | null
     }
   }
-  sparseCheckout?: CreateSparseCheckoutRequest
   creationSource?: WorkspaceCreateSource
   linkedIssue?: number
   linkedPR?: number

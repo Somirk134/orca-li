@@ -27,9 +27,6 @@ type TargetChangeActionsInput = Pick<
   | 'setReuseSelectedBranch'
   | 'setSelectedProjectHostSetupOverrideId'
   | 'setSelectedProjectHostSetupOverrideHostId'
-  | 'setSparseDirectories'
-  | 'setSparseEnabled'
-  | 'setSparseSelectedPresetId'
   | 'setStartFromResetHint'
   | 'smartSourceSelectionRef'
 >
@@ -77,9 +74,6 @@ export function useTargetChangeActions(input: TargetChangeActionsInput) {
     setReuseSelectedBranch,
     setSelectedProjectHostSetupOverrideId,
     setSelectedProjectHostSetupOverrideHostId,
-    setSparseDirectories,
-    setSparseEnabled,
-    setSparseSelectedPresetId,
     setStartFromResetHint,
     smartSourceSelectionRef
   } = input
@@ -141,9 +135,6 @@ export function useTargetChangeActions(input: TargetChangeActionsInput) {
           setLinkedTaskSourceContext(null)
         }
       }
-      setSparseEnabled(false)
-      setSparseDirectories('')
-      setSparseSelectedPresetId(null)
       // Clear repo-scoped checkout source to undefined so the new repo supplies its effective base.
       if (!options.preserveStartFrom) {
         setBaseBranch(undefined)
@@ -182,9 +173,6 @@ export function useTargetChangeActions(input: TargetChangeActionsInput) {
       setReuseSelectedBranch,
       setSelectedProjectHostSetupOverrideId,
       setSelectedProjectHostSetupOverrideHostId,
-      setSparseDirectories,
-      setSparseEnabled,
-      setSparseSelectedPresetId,
       setStartFromResetHint,
       smartSourceSelectionRef
     ]

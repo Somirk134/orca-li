@@ -4,7 +4,6 @@ import type {
   FolderWorkspaceCreateResult
 } from '../../../shared/folder-workspaces/folder-workspace-create'
 import type { WorkspaceMetadataSet } from '../../../shared/worktree/metadata/workspace-metadata-set'
-import type { SparsePresetFailure } from '../../../shared/worktree/creation/sparse-preset-failure'
 import type {
   ForgetRemovedWorktreesForExecutionHostArgs,
   ForgetRemovedWorktreesForExecutionHostResult,
@@ -43,8 +42,7 @@ import type {
   ForceDeleteWorktreeBranchResult,
   RemoveWorktreeResult,
   RunApprovedWorktreeSetupArgs,
-  RunApprovedWorktreeSetupResult,
-  SparsePreset
+  RunApprovedWorktreeSetupResult
 } from '../../../shared/worktree/create-types'
 import type { WorkspaceLineage, WorktreeLineage } from '../../../shared/worktree/lineage-types'
 import type { WorktreeMeta } from '../../../shared/worktree/meta-types'
@@ -207,16 +205,4 @@ export type FolderWorkspacesApi = {
     runHooks?: boolean
     allowFailedArchiveHook?: boolean
   }) => Promise<boolean>
-}
-
-export type SparsePresetsApi = {
-  list: (args: { repoId: string }) => Promise<SparsePreset[]>
-  save: (args: {
-    repoId: string
-    id?: string
-    name: string
-    directories: string[]
-  }) => Promise<SparsePreset | SparsePresetFailure>
-  remove: (args: { repoId: string; presetId: string }) => Promise<void>
-  onChanged: (callback: (data: { repoId: string }) => void) => () => void
 }

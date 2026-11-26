@@ -92,7 +92,6 @@ function sharedCreateFields(
     setupDecision: request.setupDecision,
     ...(options ? pickApprovedSetupHashes(options) : {}),
     ...(options?.setupOnly !== undefined ? { setupOnly: options.setupOnly } : {}),
-    sparseCheckout: request.sparseCheckout,
     ...(request.displayName ? { displayName: request.displayName } : {}),
     ...((request.displayNameKind ?? options?.displayNameKind)
       ? { displayNameKind: request.displayNameKind ?? options?.displayNameKind }

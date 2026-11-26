@@ -19,7 +19,6 @@ import { useShallow } from 'zustand/react/shallow'
 import { RepositoryHooksSection } from './hooks/RepositoryHooksSection'
 import { McpConfigSection } from './mcp/McpConfigSection'
 import { WorktreeSymlinksSection } from './worktrees/WorktreeSymlinksSection'
-import { SparsePresetSettingsSection } from './worktrees/SparsePresetSettingsSection'
 import { RepositorySourceControlAiSection } from './source-control/RepositorySourceControlAiSection'
 import { SearchableSetting } from '../section-layout/SearchableSetting'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
@@ -183,7 +182,6 @@ export function RepositoryPane({
 
   const {
     identity: identityEntries,
-    sparsePresets: sparsePresetEntries,
     hooks: hooksEntries,
     mcp: mcpEntries,
     sharedPaths: symlinkEntries,
@@ -375,10 +373,6 @@ export function RepositoryPane({
     !repo.connectionId &&
     (forceFullPaneForRepoMatch || matchesSettingsSearch(searchQuery, symlinkEntries)) ? (
       <WorktreeSymlinksSection key="symlinks" repo={repo} updateRepo={updateSelectedRepo} />
-    ) : null,
-    !isFolder &&
-    (forceFullPaneForRepoMatch || matchesSettingsSearch(searchQuery, sparsePresetEntries)) ? (
-      <SparsePresetSettingsSection key={`sparse-presets:${repo.id}`} repoId={repo.id} />
     ) : null,
     !isFolder && (forceFullPaneForRepoMatch || matchesSettingsSearch(searchQuery, mcpEntries)) ? (
       <McpConfigSection key={`mcp-configs:${selectedHostId}:${repo.id}`} repo={repo} />

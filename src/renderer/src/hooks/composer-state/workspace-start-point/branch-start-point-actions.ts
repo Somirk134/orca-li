@@ -22,15 +22,11 @@ type BranchStartPointActionsInput = Pick<
   | 'setPushTarget'
   | 'setReuseEligibleBranch'
   | 'setReuseSelectedBranch'
-  | 'setSparseDirectories'
-  | 'setSparseEnabled'
-  | 'setSparseSelectedPresetId'
   | 'setStartFromResetHint'
   | 'smartSourceSelectionRef'
 >
 
 import { useCallback } from 'react'
-import type { SparsePreset } from '../../../../../shared/worktree/create-types'
 import type { GitHubWorkItem } from '../../../../../shared/github/work-items/work-item-types'
 import type { GitPushTarget } from '../../../../../shared/worktree/types'
 import { resolveGitHubWorkItemIdentity } from '../../../../../shared/new-workspace/github-work-item-identity'
@@ -57,9 +53,6 @@ export function useBranchStartPointActions(input: BranchStartPointActionsInput) 
     setPushTarget,
     setReuseEligibleBranch,
     setReuseSelectedBranch,
-    setSparseDirectories,
-    setSparseEnabled,
-    setSparseSelectedPresetId,
     setStartFromResetHint,
     smartSourceSelectionRef
   } = input
@@ -72,21 +65,6 @@ export function useBranchStartPointActions(input: BranchStartPointActionsInput) 
         ?.focus()
     })
   }, [setProjectError])
-
-  const handleSparseSelectPreset = useCallback(
-    (preset: SparsePreset | null): void => {
-      if (preset) {
-        setSparseEnabled(true)
-        setSparseDirectories(preset.directories.join('\n'))
-        setSparseSelectedPresetId(preset.id)
-      } else {
-        setSparseEnabled(false)
-        setSparseDirectories('')
-        setSparseSelectedPresetId(null)
-      }
-    },
-    [setSparseDirectories, setSparseEnabled, setSparseSelectedPresetId]
-  )
 
   const handleBaseBranchChange = useCallback(
     (next: string | undefined): void => {
@@ -186,7 +164,6 @@ export function useBranchStartPointActions(input: BranchStartPointActionsInput) 
 
   return {
     showProjectRequiredError,
-    handleSparseSelectPreset,
     handleBaseBranchChange,
     handleBaseBranchPrSelect,
     selectAddedProjectRepo

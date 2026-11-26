@@ -64,7 +64,6 @@ export function buildComposerCardProps(state: ComposerModel) {
     handleSelectLinkedItem,
     handleSmartBranchSelect,
     handleSmartGitHubItemSelect,
-    handleSparseSelectPreset,
     isProjectGroupTarget,
     linkDirectLoading,
     linkItemsLoading,
@@ -93,7 +92,6 @@ export function buildComposerCardProps(state: ComposerModel) {
     selectedRepoIsGit,
     selectedRepoProjectId,
     selectedRepoRequiresConnection,
-    sparseError,
     selectedRepoSshStatus,
     setAdvancedOpen,
     setAgentPrompt,
@@ -108,8 +106,6 @@ export function buildComposerCardProps(state: ComposerModel) {
     workspaceSeedName,
     smartNameMode,
     smartNameSelection,
-    sparsePresets,
-    sparseSelectedPresetId,
     startFromResetHint,
     tuiAgent
   } = state
@@ -118,8 +114,7 @@ export function buildComposerCardProps(state: ComposerModel) {
     repoId,
     workspaceSeedName,
     creating,
-    selectedRepoRequiresConnection,
-    sparseError
+    selectedRepoRequiresConnection
   })
   const createDisabled = isProjectGroupTarget ? folderCreateDisabled : repoCreateDisabled
   const cardProps: ComposerCardSourceProps & ComposerCardActionProps = {
@@ -243,15 +238,8 @@ export function buildComposerCardProps(state: ComposerModel) {
     onNoteChange: setNote,
     ...composerSetupCardProps(state),
     createError,
-    canUseSparseCheckout: isProjectGroupTarget
-      ? false
-      : selectedRepoIsGit && !selectedRepo?.connectionId,
-    sparsePresets: isProjectGroupTarget ? [] : sparsePresets,
-    sparseSelectedPresetId: isProjectGroupTarget ? null : sparseSelectedPresetId,
-    onSparseSelectPreset: isProjectGroupTarget ? () => {} : handleSparseSelectPreset,
     branchesEnabled: !isProjectGroupTarget,
-    setupControlsEnabled: !isProjectGroupTarget || state.groupSetup.support === 'supported',
-    sparseControlsEnabled: !isProjectGroupTarget
+    setupControlsEnabled: !isProjectGroupTarget || state.groupSetup.support === 'supported'
   }
 
   return { cardProps, createDisabled }

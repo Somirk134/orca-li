@@ -32,8 +32,6 @@ import {
   RepoSearchRefs,
   RepoSetBaseRef,
   RepoSetHidden,
-  RepoSparsePresetRemove,
-  RepoSparsePresetSave,
   RepoUpdate
 } from '../../../../../shared/rpc-contract/projects/repo-params'
 import { RepoAddRemote } from '../../../../../shared/rpc-contract/ssh/ssh-params'
@@ -58,35 +56,6 @@ export const REPO_METHODS = [
   ...PROJECT_RUNTIME_METHODS,
   ...PROJECT_GROUP_METHODS,
   ...FOLDER_WORKSPACE_METHODS,
-  defineMethod({
-    name: 'repo.sparsePresets',
-    permission: 'workspace',
-    params: RepoSelector,
-    handler: async (params, { runtime }) => ({
-      presets: await runtime.listSparsePresets(params.repo)
-    })
-  }),
-  defineMethod({
-    name: 'repo.saveSparsePreset',
-    permission: 'workspace',
-    params: RepoSparsePresetSave,
-    handler: async (params, { runtime }) => ({
-      preset: await runtime.saveSparsePreset(params.repo, {
-        ...(params.id ? { id: params.id } : {}),
-        name: params.name,
-        directories: params.directories
-      })
-    })
-  }),
-  defineMethod({
-    name: 'repo.removeSparsePreset',
-    permission: 'workspace',
-    params: RepoSparsePresetRemove,
-    handler: async (params, { runtime }) => {
-      await runtime.removeSparsePreset(params.repo, params.presetId)
-      return { removed: true }
-    }
-  }),
   defineMethod({
     name: 'repo.add',
     permission: 'workspace',

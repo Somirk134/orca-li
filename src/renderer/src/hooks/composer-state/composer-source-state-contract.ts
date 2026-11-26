@@ -25,7 +25,6 @@ export type ComposerSourceState = {
   branchStartPointActions: Pick<
     ComposerModel,
     | 'showProjectRequiredError'
-    | 'handleSparseSelectPreset'
     | 'handleBaseBranchChange'
     | 'handleBaseBranchPrSelect'
     | 'selectAddedProjectRepo'

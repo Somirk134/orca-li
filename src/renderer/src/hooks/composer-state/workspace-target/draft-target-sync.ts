@@ -10,7 +10,6 @@ export type DraftTargetSyncInput = Pick<
   | 'baseBranchNamesWorkspace'
   | 'compareBaseRef'
   | 'eligibleRepos'
-  | 'fetchSparsePresets'
   | 'folderSourceRepos'
   | 'isProjectGroupTarget'
   | 'linkedIssue'
@@ -22,12 +21,9 @@ export type DraftTargetSyncInput = Pick<
   | 'pendingInitialWorkspaceTarget'
   | 'repoId'
   | 'selectedProjectGroup'
-  | 'selectedRepo'
-  | 'selectedRepoIsGit'
   | 'selectedWorkspaceTarget'
   | 'setNewWorkspaceDraft'
   | 'setRepoId'
-  | 'sparsePresetsByRepo'
   | 'taskSourceContext'
   | 'tuiAgent'
 >
@@ -40,7 +36,6 @@ export function useDraftTargetSync(state: DraftTargetSyncInput): void {
     baseBranchNamesWorkspace,
     compareBaseRef,
     eligibleRepos,
-    fetchSparsePresets,
     folderSourceRepos,
     isProjectGroupTarget,
     linkedIssue,
@@ -52,12 +47,9 @@ export function useDraftTargetSync(state: DraftTargetSyncInput): void {
     pendingInitialWorkspaceTarget,
     repoId,
     selectedProjectGroup,
-    selectedRepo,
-    selectedRepoIsGit,
     selectedWorkspaceTarget,
     setNewWorkspaceDraft,
     setRepoId,
-    sparsePresetsByRepo,
     taskSourceContext,
     tuiAgent
   } = state
@@ -139,21 +131,4 @@ export function useDraftTargetSync(state: DraftTargetSyncInput): void {
     }
     setRepoId(folderSourceRepos[0]?.id ?? '')
   }, [folderSourceRepos, repoId, selectedProjectGroup, setRepoId])
-
-  // Load presets before sparse mode: its Advanced dropdown is always visible.
-  useEffect(() => {
-    if (!repoId || !selectedRepoIsGit || selectedRepo?.connectionId) {
-      return
-    }
-    if (sparsePresetsByRepo[repoId] !== undefined) {
-      return
-    }
-    void fetchSparsePresets(repoId)
-  }, [
-    fetchSparsePresets,
-    repoId,
-    selectedRepo?.connectionId,
-    selectedRepoIsGit,
-    sparsePresetsByRepo
-  ])
 }

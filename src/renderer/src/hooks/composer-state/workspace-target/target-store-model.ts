@@ -14,7 +14,6 @@ import type { ExecutionHostRegistryEntry } from '../../../../../shared/execution
 import type { LinkedWorkItemSummary } from '@/lib/workspace/creation/new-workspace'
 import type { ComposerDecisions } from '../composer-decisions'
 import type { ComposerStoreActions } from './composer-store-actions'
-import type { SparsePreset } from '../../../../../shared/worktree/create-types'
 import type { Project, ProjectHostSetup } from '../../../../../shared/project/project-types'
 import type { PublicKnownRuntimeEnvironment } from '../../../../../shared/remote-runtime/host-catalog/runtime-environments'
 import type { RuntimeEnvironmentStatus } from '../../../../../shared/remote-runtime/host-status/runtime-host-status'
@@ -55,7 +54,6 @@ export type ComposerTargetStoreModel = {
   setActiveRuntimeEnvironmentPreference: ComposerStoreActions['setActiveRuntimeEnvironmentPreference']
   prefetchWorktreeCreateBase: ComposerStoreActions['prefetchWorktreeCreateBase']
   prefetchWorkItems: ComposerStoreActions['prefetchWorkItems']
-  fetchSparsePresets: ComposerStoreActions['fetchSparsePresets']
   repos: readonly Repo[]
   projects: readonly Project[]
   projectGroups: readonly ProjectGroup[]
@@ -64,7 +62,6 @@ export type ComposerTargetStoreModel = {
   settings: GlobalSettings | null
   newWorkspaceDraft: UISlice['newWorkspaceDraft']
   worktreesByRepo: Record<string, Worktree[]>
-  sparsePresetsByRepo: Record<string, SparsePreset[]>
   workspaceStatuses: readonly WorkspaceStatusDefinition[]
   sshConnectionStates: Map<string, SshConnectionState>
   sshTargetLabels: Map<string, string>

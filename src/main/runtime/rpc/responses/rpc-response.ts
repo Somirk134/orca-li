@@ -2,7 +2,6 @@ import { BranchSwitchCollisionError } from '../../../git/worktrees/checkout/bran
 
 import { AgentConversationRefusal } from '../../agent-conversations/agent-conversation-refusal'
 import { McpServersError } from '../../../mcp-servers/mcp-servers-error'
-import { SparsePresetValidationError } from '../../../../shared/worktree/creation/sparse-preset-failure'
 import { formatTerminalStartFailure } from '../../../../shared/terminal/pty/lifecycle/terminal-start-failure'
 // Centralize the runtimeId envelope and error-code contracts that clients use for decisions and display.
 import { AGENT_LAUNCH_SURFACE_UNAVAILABLE_CODE } from '../../../../shared/agent-launch/contracts/agent-launch-surface'
@@ -152,7 +151,6 @@ export function mapRuntimeError(id: string, meta: RpcEnvelopeMeta, error: unknow
   if (
     error instanceof BranchSwitchCollisionError ||
     error instanceof TerminalSplitOutcomeError ||
-    error instanceof SparsePresetValidationError ||
     error instanceof WslHostWindowsDriveRefusalError
   ) {
     // Keep the existing RPC code while preserving structured details.

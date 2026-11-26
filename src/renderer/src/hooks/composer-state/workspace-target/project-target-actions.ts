@@ -32,9 +32,6 @@ type ProjectTargetActionsInput = Pick<
   | 'setSelectedProjectGroupId'
   | 'setSelectedProjectHostSetupOverrideHostId'
   | 'setSelectedProjectHostSetupOverrideId'
-  | 'setSparseDirectories'
-  | 'setSparseEnabled'
-  | 'setSparseSelectedPresetId'
   | 'setStartFromResetHint'
   | 'smartSourceSelectionRef'
   | 'selectedWorkspaceTarget'
@@ -82,9 +79,6 @@ export function useProjectTargetActions(input: ProjectTargetActionsInput) {
     setSelectedProjectGroupId,
     setSelectedProjectHostSetupOverrideHostId,
     setSelectedProjectHostSetupOverrideId,
-    setSparseDirectories,
-    setSparseEnabled,
-    setSparseSelectedPresetId,
     setStartFromResetHint,
     smartSourceSelectionRef,
     selectedWorkspaceTarget,
@@ -108,9 +102,6 @@ export function useProjectTargetActions(input: ProjectTargetActionsInput) {
         setLinkedWorkItem(null)
         setLinkedTaskSourceContext(null)
       }
-      setSparseEnabled(false)
-      setSparseDirectories('')
-      setSparseSelectedPresetId(null)
       setBaseBranch(undefined)
       setPushTarget(undefined)
       setBranchNameOverride(undefined)
@@ -130,9 +121,6 @@ export function useProjectTargetActions(input: ProjectTargetActionsInput) {
       setLinkedPR,
       setLinkedWorkItem,
       setLinkedTaskSourceContext,
-      setSparseEnabled,
-      setSparseDirectories,
-      setSparseSelectedPresetId,
       setBaseBranch,
       setPushTarget,
       setBranchNameOverride,

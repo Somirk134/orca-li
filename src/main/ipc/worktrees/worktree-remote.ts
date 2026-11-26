@@ -30,7 +30,6 @@ import type {
 } from '../../../shared/worktree/types'
 import { getPRForBranch } from '../../github/client/lookup/get-pr-for-branch'
 import { addWorktree } from '../../git/worktrees/creation/worktree-add'
-import { addSparseWorktree } from '../../git/worktrees/creation/worktree-sparse-add'
 import type {
   AddWorktreeOptions,
   AddWorktreeResult
@@ -146,8 +145,6 @@ import {
 import { formatWorktreeIncludeCopyWarning } from './linked-paths/worktree-include-copy-budget'
 import { resolveWorktreeIncludePaths } from '../../git/worktrees/content-paths/worktree-include-file'
 import { resolveWorktreeSharedDirectories } from '../../git/worktrees/content-paths/worktree-shared-directories'
-import { normalizeSparseDirectories } from '../repos/sparse-checkout-directories'
-import { attributedSparsePresetId } from '../repos/sparse-preset-attribution'
 import {
   buildSetupRunnerCommand,
   getSetupRunnerCommandPlatformForPath
@@ -1185,19 +1182,6 @@ async function performLocalWorktreeCreate(
   if (primarySetupScript) {
     shouldRunSetupForCreate(repo, args.setupDecision)
   }
-  const sparseDirectories = args.sparseCheckout
-    ? normalizeSparseDirectories(args.sparseCheckout.directories)
-    : []
-  if (args.sparseCheckout && sparseDirectories.length === 0) {
-    throw new Error('Sparse checkout requires at least one repo-relative directory.')
-  }
-  const sparsePresetId = attributedSparsePresetId(
-    () => store.getSparsePresets(repo.id),
-    repo.id,
-    args.sparseCheckout?.presetId,
-    sparseDirectories
-  )
-
   let effectiveRequestedName = requestedName
   let effectiveSanitizedName = sanitizedName
   let branchName = ''
@@ -1558,12 +1542,7 @@ async function performLocalWorktreeCreate(
     addResult =
       (await timing.time('git_worktree_add', async () => {
         // Exact mode skips prepared checkouts so the final write is a non-forcing `worktree add -b`.
-        if (
-          sparseDirectories.length === 0 &&
-          !checkoutExistingBranch &&
-          args.branchIntent !== 'open-existing-v2' &&
-          !exactName
-        ) {
+        if (!checkoutExistingBranch && args.branchIntent !== 'open-existing-v2' && !exactName) {
           const prepared = await consumePreparedWorktreeCreate({
             repoPath: repo.path,
             workspaceRoot,
@@ -1585,32 +1564,9 @@ async function performLocalWorktreeCreate(
         } else {
           timing.recordPreparedCheckout({
             status: 'miss',
-            reason: sparseDirectories.length > 0 ? 'sparse_checkout' : 'checkout_existing_branch'
+            reason: 'checkout_existing_branch'
           })
         }
-        if (sparseDirectories.length > 0) {
-          if (checkoutExistingBranch) {
-            return addSparseWorktree(
-              repo.path,
-              worktreePath,
-              branchName,
-              sparseDirectories,
-              baseBranch,
-              settings.refreshLocalBaseRefOnWorktreeCreate,
-              addProjectGitOptions(existingBranchOption)
-            )
-          }
-          return addSparseWorktree(
-            repo.path,
-            worktreePath,
-            branchName,
-            sparseDirectories,
-            baseBranch,
-            settings.refreshLocalBaseRefOnWorktreeCreate,
-            newBranchOptions
-          )
-        }
-
         if (checkoutExistingBranch) {
           return addWorktree(
             repo.path,
@@ -1709,13 +1665,6 @@ async function performLocalWorktreeCreate(
       displayNameRequest.kind,
       { requestedName: effectiveRequestedName, sanitizedName: effectiveSanitizedName }
     ),
-    ...(sparseDirectories.length > 0
-      ? {
-          sparseDirectories,
-          sparseBaseRef: metadataBaseRef,
-          sparsePresetId
-        }
-      : {}),
     ...(isTuiAgent(args.createdWithAgent) ? { createdWithAgent: args.createdWithAgent } : {}),
     ...(args.pendingFirstAgentMessageRename === true && isTuiAgent(args.createdWithAgent)
       ? { pendingFirstAgentMessageRename: true }

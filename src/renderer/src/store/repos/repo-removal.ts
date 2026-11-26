@@ -7,7 +7,6 @@ import {
   getWorktreeIdFromVisitKey,
   getWorktreeVisitKey
 } from '@/lib/workspace/activation/worktree-visit-recency'
-import { omitSparsePresetsForRepos } from '../slices/worktrees/create/sparse-presets'
 import { repoMatchesHostIdentity, worktreeBelongsToHost } from './repo-host-identity'
 import { removeRepoOnOwner } from './repo-owner-removal'
 import { hasRuntimeRpcErrorCode } from '../../../../shared/remote-runtime/rpc/runtime-rpc-error-code'
@@ -264,12 +263,8 @@ export function createRepoRemovalActions(
               delete nextLastVisitedAtByWorktreeId[id]
             }
           }
-          const survivingRepoIds = new Set(nextRepos.map((r) => r.id))
-          const removedRepoIds = s.repos.filter((r) => !survivingRepoIds.has(r.id)).map((r) => r.id)
           return {
             repos: nextRepos,
-            // Why: drop removed repos' sparse-preset maps so they don't outlive the repo for the whole session.
-            ...omitSparsePresetsForRepos(s, removedRepoIds),
             ...mergeProjectCompatibilityForHostRepoChange({
               previous: { projects: s.projects, projectHostSetups: s.projectHostSetups },
               nextRepos,

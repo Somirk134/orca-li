@@ -38,7 +38,6 @@ type QuickSubmitActionInput = Pick<
   | 'setCreating'
   | 'setupDecision'
   | 'showProjectRequiredError'
-  | 'sparseError'
   | 'submitFolderTarget'
   | 'taskSourceContext'
   | 'creationSource'
@@ -67,7 +66,6 @@ export function useQuickSubmitAction(input: QuickSubmitActionInput) {
     setCreating,
     setupDecision,
     showProjectRequiredError,
-    sparseError,
     submitFolderTarget,
     taskSourceContext,
     creationSource
@@ -93,7 +91,7 @@ export function useQuickSubmitAction(input: QuickSubmitActionInput) {
         return
       }
 
-      if (!workspaceNameSeed || selectedRepoRequiresConnection || sparseError !== null) {
+      if (!workspaceNameSeed || selectedRepoRequiresConnection) {
         return
       }
 
@@ -220,7 +218,6 @@ export function useQuickSubmitAction(input: QuickSubmitActionInput) {
       setCreating,
       setupDecision,
       showProjectRequiredError,
-      sparseError,
       submitFolderTarget,
       taskSourceContext,
       creationSource

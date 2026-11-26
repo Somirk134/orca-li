@@ -75,13 +75,7 @@ export type WorktreeCreateTiming = {
   worktreeCount?: number
 }
 
-export type CreateSparseCheckoutRequest = {
-  directories: string[]
-  /** Retain preset identity only for an unedited saved directory list; persisted to WorktreeMeta for display. */
-  presetId?: string
-}
-
-/** A user-saved per-repo sparse directory list reused by the create composer. */
+/** Legacy saved presets retained for profile import and export compatibility. */
 export type SparsePreset = {
   id: string
   repoId: string
@@ -115,7 +109,6 @@ export type CreateWorktreeArgs = {
   approvedSetupHashes?: string[]
   /** Per-create choice; omitted callers use the execution host's saved default. */
   setupOnly?: boolean
-  sparseCheckout?: CreateSparseCheckoutRequest
   linkedIssue?: number
   linkedPR?: number
   linkedLinearIssue?: string

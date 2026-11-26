@@ -112,7 +112,6 @@ async function createWhileStillInFolder(
       name,
       undefined,
       'inherit',
-      undefined,
       'sidebar',
       undefined,
       undefined,

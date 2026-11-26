@@ -26,7 +26,6 @@ import type {
   WorktreeRemoteBranchConflictEvent
 } from '../../../../../shared/worktree/base-refs/base-ref-drift-types'
 import type {
-  CreateSparseCheckoutRequest,
   ForceDeleteWorktreeBranchResult,
   SetupDecision
 } from '../../../../../shared/worktree/create-types'
@@ -157,7 +156,6 @@ export type WorktreeSlice = {
     name: string,
     baseBranch?: string,
     setupDecision?: SetupDecision,
-    sparseCheckout?: CreateSparseCheckoutRequest,
     /** Optional activation-funnel source; existing callers default to unknown. */
     creationSource?: WorkspaceCreateSource,
     displayName?: string,

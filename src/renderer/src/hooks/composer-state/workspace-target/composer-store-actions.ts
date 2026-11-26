@@ -24,5 +24,4 @@ export type ComposerStoreActions = {
     query?: string,
     options?: { sourceContext?: TaskSourceContext | null }
   ) => void
-  fetchSparsePresets: (repoId: string) => Promise<void>
 }

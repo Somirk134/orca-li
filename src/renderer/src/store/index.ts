@@ -8,7 +8,6 @@ import { canOfferHttpLinkGroupAction } from '@/lib/browser/navigation/http-link-
 import { create, type StateCreator } from 'zustand'
 import type { AppState } from './types'
 import { createRepoSlice } from './repos/create-repo-slice'
-import { createSparsePresetsSlice } from './slices/worktrees/create/sparse-presets'
 import { createWorktreeSlice } from './slices/worktrees/create-worktree-slice'
 import { createTerminalSlice } from './terminals/create-terminal-slice'
 import { createTabsSlice } from './slices/tabs/create-tabs-slice'
@@ -108,7 +107,6 @@ export const useAppStore = create<AppState>()(
             installStoreListenerCensus(a[2])
             return {
               ...createRepoSlice(...a),
-              ...createSparsePresetsSlice(...a),
               ...createWorktreeSlice(...a),
               ...createTerminalSlice(...a),
               ...createTabsSlice(...a),

@@ -167,7 +167,6 @@ export async function launchWorkItemDirect(
       workspaceName,
       resolvedBaseBranch,
       confirmedSetup.setupDecision,
-      undefined,
       creationSource,
       workspaceIntentName?.displayName ?? item.title,
       itemType === 'issue' && itemNumber ? itemNumber : undefined,

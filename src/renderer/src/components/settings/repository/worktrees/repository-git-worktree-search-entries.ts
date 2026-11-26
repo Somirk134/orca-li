@@ -74,44 +74,6 @@ function getRepositoryGitWorktreeSearchParts(repo: Repo, t: Translate = translat
         )
       ]
     },
-    sparsePresets: {
-      title: t('auto.components.settings.repository.search.355868ac19', 'Sparse checkout presets'),
-      description: t(
-        'auto.components.settings.repository.search.90a331fd68',
-        'Saved directory sets for sparse worktree creation.'
-      ),
-      keywords: [
-        repo.displayName,
-        ...translateSearchKeyword(
-          'auto.components.settings.repository.search.4f3c0230c2',
-          'sparse'
-        ),
-        ...translateSearchKeyword(
-          'auto.components.settings.repository.search.aa42616e3d',
-          'checkout'
-        ),
-        ...translateSearchKeyword(
-          'auto.components.settings.repository.search.095fca94fe',
-          'preset'
-        ),
-        ...translateSearchKeyword(
-          'auto.components.settings.repository.search.9f5ae26ccd',
-          'presets'
-        ),
-        ...translateSearchKeyword(
-          'auto.components.settings.repository.search.1ff4f12c0c',
-          'directory'
-        ),
-        ...translateSearchKeyword(
-          'auto.components.settings.repository.search.4e2529722c',
-          'directories'
-        ),
-        ...translateSearchKeyword(
-          'auto.components.settings.repository.search.4b9a18a56d',
-          'monorepo'
-        )
-      ]
-    },
     sharedPaths: {
       title: t('auto.components.settings.repository.search.ea22e2187e', 'Worktree shared paths'),
       description: t(
@@ -156,20 +118,13 @@ export function getRepositoryGitWorktreeSearchEntries(
   t: Translate = translate
 ): SettingsSearchEntry[] {
   const entries = getRepositoryGitWorktreeSearchParts(repo, t)
-  return [
-    entries.externalWorktrees,
-    entries.base,
-    entries.location,
-    entries.sparsePresets,
-    entries.sharedPaths
-  ]
+  return [entries.externalWorktrees, entries.base, entries.location, entries.sharedPaths]
 }
 
 export function getRepositoryGitWorktreeSearchMetadata(repo: Repo, t: Translate = translate) {
   const entries = getRepositoryGitWorktreeSearchParts(repo, t)
   return {
     identity: [entries.externalWorktrees, entries.base, entries.location],
-    sparsePresets: [entries.sparsePresets],
     sharedPaths: [entries.sharedPaths]
   }
 }

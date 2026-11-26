@@ -74,8 +74,7 @@ export function useComposerTargetStore(options: ComposerStateInput, decisions: C
       openSettingsTarget: s.openSettingsTarget,
       setActiveRuntimeEnvironmentPreference: s.setActiveRuntimeEnvironmentPreference,
       prefetchWorktreeCreateBase: s.prefetchWorktreeCreateBase,
-      prefetchWorkItems: s.prefetchWorkItems,
-      fetchSparsePresets: s.fetchSparsePresets
+      prefetchWorkItems: s.prefetchWorkItems
     }))
   )
 
@@ -89,8 +88,7 @@ export function useComposerTargetStore(options: ComposerStateInput, decisions: C
     openSettingsTarget,
     setActiveRuntimeEnvironmentPreference,
     prefetchWorktreeCreateBase,
-    prefetchWorkItems,
-    fetchSparsePresets
+    prefetchWorkItems
   } = actions
 
   const repos = useAppStore((s) => s.repos)
@@ -108,8 +106,6 @@ export function useComposerTargetStore(options: ComposerStateInput, decisions: C
   const newWorkspaceDraft = useAppStore((s) => s.newWorkspaceDraft)
 
   const worktreesByRepo = useAppStore((s) => selectWorktreesByRepo(s))
-
-  const sparsePresetsByRepo = useAppStore((s) => s.sparsePresetsByRepo)
 
   // Every paired host's columns too, so a host-only lane's + keeps its status; submit scopes it to the target.
   const workspaceStatuses = useAppStore(useShallow(selectAllKnownWorkspaceStatuses))
@@ -192,7 +188,6 @@ export function useComposerTargetStore(options: ComposerStateInput, decisions: C
     setActiveRuntimeEnvironmentPreference,
     prefetchWorktreeCreateBase,
     prefetchWorkItems,
-    fetchSparsePresets,
     repos,
     projects,
     projectGroups,
@@ -201,7 +196,6 @@ export function useComposerTargetStore(options: ComposerStateInput, decisions: C
     settings,
     newWorkspaceDraft,
     worktreesByRepo,
-    sparsePresetsByRepo,
     workspaceStatuses,
     sshConnectionStates,
     sshTargetLabels,

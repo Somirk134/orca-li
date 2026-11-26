@@ -35,7 +35,6 @@ import { RuntimeNestedRepoImport } from '../repositories/runtime-nested-repo-imp
 import { RuntimeRepositoryRegistrationController } from '../repositories/runtime-repository-registration-controller'
 import { RuntimeRepositoryCloneController } from '../repositories/runtime-repository-clone-controller'
 import { RuntimeRepositorySettingsController } from '../repositories/runtime-repository-settings-controller'
-import { RuntimeRepositorySparsePresets } from '../repositories/runtime-repository-sparse-presets'
 import { RuntimeRepositoryRefQueries } from '../repositories/runtime-repository-ref-queries'
 import { RuntimeServerEnvironmentCommands } from '../files/server-browse/runtime-server-environment-commands'
 import { RuntimeRepositoryForkBackfill } from '../repositories/runtime-repository-fork-backfill'
@@ -325,11 +324,6 @@ export abstract class OrcaRuntimeWithPreservedBranchCleanup extends RuntimeAgent
     forgetTerminalTopology: (repoId) => this.terminalTopologyRevisionByRepoId.delete(repoId),
     stopProjectTerminals: (repo, options) => this.stopTerminalsForProject(repo, options),
     notifyWorktreesChanged: (repoId, options) => this.notifyWorktreesChanged(repoId, options)
-  })
-
-  protected readonly repositorySparsePresets = new RuntimeRepositorySparsePresets({
-    getStore: () => this.store,
-    resolveRepo: (selector) => this.resolveRepoSelector(selector)
   })
 
   protected readonly repositoryRefQueries = new RuntimeRepositoryRefQueries({

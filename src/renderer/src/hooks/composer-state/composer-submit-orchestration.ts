@@ -96,9 +96,7 @@ export function useComposerSubmitOrchestration(
   const quickCreationExecution = useQuickCreationExecution({
     clearNewWorkspaceDraft: target.composerTargetStore.clearNewWorkspaceDraft,
     createMultiple: target.asyncComposerState.createMultiple,
-    effectivePresetId: target.derivedComposerState.effectivePresetId,
     isSubmissionCancelled: target.composerTargetStore.isSubmissionCancelled,
-    normalizedSparseDirectories: target.derivedComposerState.normalizedSparseDirectories,
     onCreated: target.composerTargetStore.onCreated,
     parentWorktreeId: target.workspaceIdentityState.parentWorktreeId,
     persistDraft: target.composerTargetStore.persistDraft,
@@ -114,7 +112,6 @@ export function useComposerSubmitOrchestration(
     selectedRepoStartupShell: target.runtimeTargetSelection.selectedRepoStartupShell,
     selectedWorkspaceTarget: target.runtimeTargetSelection.selectedWorkspaceTarget,
     settings: target.composerTargetStore.settings,
-    sparseEnabled: target.asyncComposerState.sparseEnabled,
     taskSourceContext: target.sourceContextState.taskSourceContext,
     creationSource: target.composerTargetStore.creationSource
   })
@@ -141,7 +138,6 @@ export function useComposerSubmitOrchestration(
     setCreating: target.asyncComposerState.setCreating,
     setupDecision: target.asyncComposerState.setupDecision,
     showProjectRequiredError: source.branchStartPointActions.showProjectRequiredError,
-    sparseError: target.derivedComposerState.sparseError,
     submitFolderTarget: folderSubmitOrchestration.submitFolderTarget,
     taskSourceContext: target.sourceContextState.taskSourceContext,
     creationSource: target.composerTargetStore.creationSource

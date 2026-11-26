@@ -20,7 +20,6 @@ import { resolveWorktreeSharedDirectories } from '../../../git/worktrees/content
 import type { RuntimeManagedWorktreeCreateArgs } from './runtime-managed-worktree-create-types'
 import type { RemoteTrackingBase } from '../../repositories/runtime-remote-fetch-controller'
 import type { RuntimeStore } from '../../construction/runtime-store-contract'
-import { attributedSparsePresetId } from '../../../ipc/repos/sparse-preset-attribution'
 import type { WorktreeCreateTimingRecorder } from '../../../workspaces/creation/worktree-create-timing'
 import { hostWorktreeTargetForRepo } from '../../../persistence/host-qualified-worktree-meta'
 
@@ -31,7 +30,6 @@ export async function materializeRuntimeLocalWorktree<T>(args: {
   settings: Parameters<typeof getWorktreeCreationLayout>[1]
   created: GitWorktreeInfo
   remoteTrackingBase: RemoteTrackingBase | null
-  sparseDirectories: string[]
   configuredPushTarget?: GitPushTarget
   checkoutExistingBranch: boolean
   baseBranch: string
@@ -52,7 +50,6 @@ export async function materializeRuntimeLocalWorktree<T>(args: {
     settings,
     created,
     remoteTrackingBase,
-    sparseDirectories,
     configuredPushTarget,
     checkoutExistingBranch,
     baseBranch,
@@ -89,18 +86,6 @@ export async function materializeRuntimeLocalWorktree<T>(args: {
         ? { preserveBranchOnDelete: true }
         : {}),
       ...(configuredPushTarget ? { pushTarget: configuredPushTarget } : {}),
-      ...(sparseDirectories.length > 0
-        ? {
-            sparseDirectories,
-            sparseBaseRef: metadataBaseRef,
-            sparsePresetId: attributedSparsePresetId(
-              () => store.getSparsePresets?.(repo.id) ?? [],
-              repo.id,
-              request.sparseCheckout?.presetId,
-              sparseDirectories
-            )
-          }
-        : {}),
       ...(request.linkedIssue !== undefined ? { linkedIssue: request.linkedIssue } : {}),
       ...(request.linkedPR !== undefined ? { linkedPR: request.linkedPR } : {}),
       ...(request.linkedLinearIssue !== undefined

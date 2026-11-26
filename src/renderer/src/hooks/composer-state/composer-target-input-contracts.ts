@@ -43,10 +43,6 @@ export type DerivedComposerStateInput = Pick<
   | 'selectedRepoIsGit'
   | 'selectedRepoSlug'
   | 'setupDecision'
-  | 'sparseDirectories'
-  | 'sparseEnabled'
-  | 'sparsePresetsByRepo'
-  | 'sparseSelectedPresetId'
   | 'worktreesByRepo'
   | 'yamlHooks'
 >

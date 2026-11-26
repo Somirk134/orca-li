@@ -71,11 +71,7 @@ import type {
 } from './api/workspaces/workspace-port-api'
 import type { LinkPreviewApi } from './api/link-preview/link-preview-api'
 import type { WorkspaceSessionApi } from './api/workspaces/workspace-session-api'
-import type {
-  FolderWorkspacesApi,
-  SparsePresetsApi,
-  WorktreeApi
-} from './api/workspaces/worktree-api'
+import type { FolderWorkspacesApi, WorktreeApi } from './api/workspaces/worktree-api'
 
 // Flattens contracts that share one PreloadApi key: an intersection is not type-identical to the flat shape.
 
@@ -91,7 +87,6 @@ export type PreloadApi = {
   projects: ProjectsApi
   projectGroups: ProjectGroupsApi
   folderWorkspaces: FolderWorkspacesApi
-  sparsePresets: SparsePresetsApi
   worktrees: WorktreeApi
   workspaceCleanup: WorkspaceCleanupApi
   workspaceSpace: WorkspaceSpaceApi

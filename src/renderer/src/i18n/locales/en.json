@@ -1906,17 +1906,6 @@
           "87020f6605": "Row has no owner/repo/number — cannot patch underlying item",
           "d49ef4b944": "Failed to save issue-source preference"
         },
-        "sparse": {
-          "presets": {
-            "ef13e994e6": "Presets must load before saving.",
-            "6ed7d6010a": "Failed to remove preset",
-            "ee434d7941": "Preset removed",
-            "c96b770172": "Failed to save preset",
-            "811be06b57": "Failed to update preset",
-            "0696d13e56": "Preset saved",
-            "e10f097822": "Preset updated"
-          }
-        },
         "store": {
           "test": {
             "helpers": {
@@ -2243,14 +2232,6 @@
             "plan": {
               "dc480d5897": "Command input is empty."
             }
-          }
-        }
-      },
-      "sparse": {
-        "preset": {
-          "draft": {
-            "5915a0a1f6": "Use repo-relative directories, not root, absolute paths, or parent segments.",
-            "efc05d1820": "Add at least one directory."
           }
         }
       },
@@ -3047,8 +3028,6 @@
       "NewWorkspaceComposerCard": {
         "openExistingWorkspace": "Open existing workspace",
         "createMultiple": "Create more",
-        "cbb47ee0dc": "Only available for local Git projects.",
-        "d861de981b": "Sparse checkout",
         "090cfedeb4": "Write a note",
         "f8728aa4f9": "Note",
         "0ee17638fe": "Workspace name",
@@ -5553,13 +5532,6 @@
           "remoteCaption": "Stats and usage recorded on {{value0}}. Enable and Refresh act on {{value0}}.",
           "tooOldTitle": "{{value0}} can't report usage yet",
           "tooOldBody": "It runs an older version of Orca. Update Orca on {{value0}} to see its token usage here."
-        }
-      },
-      "sparse": {
-        "SparseCheckoutPresetSelect": {
-          "c4ac80151d": "New preset",
-          "16223dde6a": "Load presets",
-          "a683a4bc8e": "Retry loading presets"
         }
       },
       "source": {
@@ -8775,24 +8747,6 @@
           "db9bd75d10": "arguments",
           "926d58e87f": "agent"
         },
-        "SparsePresetSettingsSection": {
-          "6fa754d20f": "Delete",
-          "fe1f2c6572": "Edit {{value0}}",
-          "88bfbf1a9c": "No sparse presets saved for this repository.",
-          "17f8c4ce10": "Manage saved directory sets for sparse worktree creation.",
-          "8b64731aaf": "+{{value0}} more",
-          "755c6a1a0d": "Confirm",
-          "a7bcf206b1": "Deleting",
-          "ba9ad2d4cd": "Updated date unknown",
-          "568d7e1e49": "Updated {{value0}}",
-          "d7b3f0bdc3": "{{value0}} directories",
-          "9d3c087fc0": "1 directory",
-          "8deb7024ab": "Loading sparse presets...",
-          "92c08ccae3": "Sparse presets could not be loaded.",
-          "2ef2b2674b": "Delete {{value0}}",
-          "124ff6ea6c": "Sparse checkout presets",
-          "683e781027": "New preset"
-        },
         "SshDestructiveActionDialog": {
           "895b216267": "Cancel",
           "moreTargets": "+{{count}} more"
@@ -10268,14 +10222,7 @@
             "6469de5368": "project",
             "3067595d82": "delete",
             "c86478c3d8": "Remove this project from Orca.",
-            "4b9a18a56d": "monorepo",
-            "4e2529722c": "directories",
             "1ff4f12c0c": "directory",
-            "9f5ae26ccd": "presets",
-            "095fca94fe": "preset",
-            "aa42616e3d": "checkout",
-            "4f3c0230c2": "sparse",
-            "90a331fd68": "Saved directory sets for sparse worktree creation.",
             "4733ec2395": "../worktrees",
             "58d8bca414": "relative",
             "a325a89dff": "workspace path",
@@ -10326,7 +10273,6 @@
             "skillRuntime": "skill runtime",
             "0fe07b9e90": "Project icon",
             "810b9f4106": "Setup script",
-            "355868ac19": "Sparse checkout presets",
             "2e216fbad2": "Worktree location",
             "ea22e2187e": "Worktree shared paths",
             "aced2fc1be": "Custom GitHub issue command",
@@ -19790,42 +19736,6 @@
       "titleTrash": "Couldn't move '{{name}}' to the Trash. Delete it permanently?",
       "description": "This cannot be undone."
     }
-  },
-  "sparsePreset": {
-    "name": "Name",
-    "namePlaceholder": "Web app and shared UI",
-    "directories": "Directories",
-    "coneHelp": "Git also keeps files at the repository root and along the parent folders of these directories.",
-    "cancel": "Cancel",
-    "save": "Save preset",
-    "new": "New sparse preset",
-    "edit": "Edit sparse preset",
-    "saveFailed": "Could not save the preset. Try again.",
-    "updateServerToRemove": "Update Orca on this project’s server to remove its presets.",
-    "nameRequired": "Name is required.",
-    "nameTooLong": "Name must be 80 characters or fewer.",
-    "nameExists": "A preset named “{{name}}” already exists.",
-    "loading": "Loading presets...",
-    "details": "What gets checked out?",
-    "pathInstructions": "Pick folders from the repository, or type any repo-relative path.",
-    "retryLoad": "Retry loading presets",
-    "fullCheckout": "Full checkout",
-    "checkoutPreset": "Checkout preset",
-    "search": "Find a preset…",
-    "noMatches": "No matching presets.",
-    "allFiles": "All repository files",
-    "editNamed": "Edit {{name}}",
-    "addPath": "Add a folder",
-    "noPathMatches": "No folders found.",
-    "repositoryRoot": "Repository root",
-    "loadingPaths": "Reading folders…",
-    "pathsUnavailable": "Could not read this folder. Type the path instead.",
-    "pathAdded": "Added",
-    "openFolder": "Open {{name}}",
-    "findOrTypePath": "Find a folder, or type any path…",
-    "noDirectories": "No folders added yet.",
-    "removePath": "Remove {{name}}",
-    "addTypedPathCode": "Add <path/>"
   },
   "accounts": {
     "wslAccountNotApplied": {

@@ -93,11 +93,6 @@ function ComposerModalBody({
       <DialogContent
         ref={dialogRef}
         className="flex max-h-[calc(100vh-2rem)] flex-col overflow-hidden sm:max-w-lg"
-        onEscapeKeyDown={(event) => {
-          if (dialogRef.current?.querySelector('[data-sparse-preset-editor]')) {
-            event.preventDefault()
-          }
-        }}
         onOpenAutoFocus={(event) => {
           // Override Radix’s first-tabbable close button with the name/source field for immediate typing.
           event.preventDefault()
@@ -328,7 +323,7 @@ function QuickTabBody({
       if (!shouldAllowComposerEnterSubmitTarget(target, composerRef.current)) {
         return
       }
-      if (createDisabled || composerRef.current?.hasAttribute('data-sparse-preset-editing')) {
+      if (createDisabled) {
         return
       }
       event.preventDefault()

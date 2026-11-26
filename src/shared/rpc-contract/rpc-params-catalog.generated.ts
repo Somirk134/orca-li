@@ -533,8 +533,6 @@ import {
   RepoSearchRefs,
   RepoSetBaseRef,
   RepoSetHidden,
-  RepoSparsePresetRemove,
-  RepoSparsePresetSave,
   RepoUpdate
 } from './projects/repo-params'
 import { ReferenceFind, ReferenceList } from './references/reference-params'
@@ -1434,16 +1432,13 @@ export const RPC_PARAMS_BY_METHOD = {
   'repo.issueCommandRead': RepoIssueCommandRead,
   'repo.issueCommandWrite': RepoIssueCommandWrite,
   'repo.list': RepoList,
-  'repo.removeSparsePreset': RepoSparsePresetRemove,
   'repo.reorder': RepoReorder,
   'repo.rm': RepoSelector,
-  'repo.saveSparsePreset': RepoSparsePresetSave,
   'repo.searchRefs': RepoSearchRefs,
   'repo.setBaseRef': RepoSetBaseRef,
   'repo.setHidden': RepoSetHidden,
   'repo.setupScriptImports': RepoSelector,
   'repo.show': RepoShow,
-  'repo.sparsePresets': RepoSelector,
   'repo.update': RepoUpdate,
   'runtime.automaticWork.resume': null,
   'runtime.automaticWork.status': null,

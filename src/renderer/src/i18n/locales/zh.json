@@ -1244,17 +1244,6 @@
           "87020f6605": "此行缺少所有者/仓库/编号，无法更新对应的事项",
           "d49ef4b944": "无法保存议题源首选项"
         },
-        "sparse": {
-          "presets": {
-            "ef13e994e6": "保存之前必须加载预设",
-            "6ed7d6010a": "删除预设失败",
-            "ee434d7941": "预设已删除",
-            "c96b770172": "保存预设失败",
-            "811be06b57": "更新预设失败",
-            "0696d13e56": "预设已保存",
-            "e10f097822": "预设已更新"
-          }
-        },
         "store": {
           "test": {
             "helpers": {
@@ -1581,14 +1570,6 @@
             "plan": {
               "dc480d5897": "提示词输入为空"
             }
-          }
-        }
-      },
-      "sparse": {
-        "preset": {
-          "draft": {
-            "5915a0a1f6": "使用仓库相对目录，而不是根目录、绝对路径或父段",
-            "efc05d1820": "添加至少一个目录"
           }
         }
       },
@@ -2378,8 +2359,6 @@
       },
       "NewWorkspaceComposerCard": {
         "openExistingWorkspace": "打开现有工作区",
-        "cbb47ee0dc": "仅适用于本地 Git 项目",
-        "d861de981b": "部分检出",
         "090cfedeb4": "写备注",
         "f8728aa4f9": "备注",
         "0ee17638fe": "工作区名称",
@@ -4822,13 +4801,6 @@
           "remoteCaption": "统计和使用情况记录于 {{value0}}。“启用”和“刷新”将作用于 {{value0}}",
           "tooOldTitle": "{{value0}} 暂时无法报告用量",
           "tooOldBody": "它运行的是旧版 Orca。请在 {{value0}} 上更新 Orca，以便在此处查看其 Token 用量"
-        }
-      },
-      "sparse": {
-        "SparseCheckoutPresetSelect": {
-          "c4ac80151d": "新预设",
-          "16223dde6a": "加载预设",
-          "a683a4bc8e": "重试加载预设"
         }
       },
       "source": {
@@ -7970,24 +7942,6 @@
           "db9bd75d10": "论点",
           "926d58e87f": "代理"
         },
-        "SparsePresetSettingsSection": {
-          "6fa754d20f": "删除",
-          "fe1f2c6572": "编辑 {{value0}}",
-          "88bfbf1a9c": "没有为此存储库保存部分检出预设",
-          "17f8c4ce10": "管理保存的目录集以创建部分检出工作树",
-          "8b64731aaf": "还有 +{{value0}} 个",
-          "755c6a1a0d": "确认",
-          "a7bcf206b1": "正在删除",
-          "ba9ad2d4cd": "更新日期未知",
-          "568d7e1e49": "已更新 {{value0}}",
-          "d7b3f0bdc3": "{{value0}} 目录",
-          "9d3c087fc0": "1 个目录",
-          "8deb7024ab": "正在加载部分检出预设...",
-          "92c08ccae3": "无法加载部分检出预设",
-          "2ef2b2674b": "删除 {{value0}}",
-          "124ff6ea6c": "稀疏检出预设",
-          "683e781027": "新预设"
-        },
         "SshDestructiveActionDialog": {
           "895b216267": "取消",
           "moreTargets": "另外 {{count}} 个"
@@ -9456,14 +9410,7 @@
             "6469de5368": "项目",
             "3067595d82": "删除",
             "c86478c3d8": "从 Orca 中移除该项目",
-            "4b9a18a56d": "单一仓库",
-            "4e2529722c": "目录",
             "1ff4f12c0c": "目录",
-            "9f5ae26ccd": "预设",
-            "095fca94fe": "预设",
-            "aa42616e3d": "查看",
-            "4f3c0230c2": "疏",
-            "90a331fd68": "保存用于稀疏工作树创建的目录集",
             "4733ec2395": "../worktrees",
             "58d8bca414": "相对的",
             "a325a89dff": "工作区路径",
@@ -9517,7 +9464,6 @@
             "skillRuntime": "技能运行时",
             "0fe07b9e90": "项目图标",
             "810b9f4106": "设置脚本",
-            "355868ac19": "稀疏检出预设",
             "2e216fbad2": "工作树位置",
             "ea22e2187e": "工作树共享路径",
             "aced2fc1be": "自定义 GitHub 议题命令",
@@ -19207,42 +19153,6 @@
       "titleTrash": "无法将“{{name}}”移到废纸篓。是否永久删除？",
       "description": "此操作无法撤销"
     }
-  },
-  "sparsePreset": {
-    "nameRequired": "请输入名称",
-    "nameTooLong": "名称不能超过80个字符",
-    "nameExists": "名为“{{name}}”的预设已存在",
-    "name": "名称",
-    "namePlaceholder": "Web应用与共享UI",
-    "directories": "目录",
-    "coneHelp": "Git还会保留仓库根目录以及这些目录的父文件夹中的文件",
-    "cancel": "取消",
-    "save": "保存预设",
-    "new": "新建稀疏检出预设",
-    "edit": "编辑稀疏检出预设",
-    "saveFailed": "无法保存预设，请重试",
-    "updateServerToRemove": "请更新此项目服务器上的 Orca，以移除其预设",
-    "loading": "正在加载预设...",
-    "details": "会检出哪些文件？",
-    "pathInstructions": "每行输入一个文件夹，使用相对于仓库根目录的路径",
-    "retryLoad": "重试加载预设",
-    "fullCheckout": "完整检出",
-    "checkoutPreset": "检出预设",
-    "search": "查找预设…",
-    "noMatches": "没有匹配的预设",
-    "allFiles": "仓库中的所有文件",
-    "editNamed": "编辑 {{name}}",
-    "addPath": "添加文件夹",
-    "noPathMatches": "未找到文件夹",
-    "repositoryRoot": "仓库根目录",
-    "loadingPaths": "正在读取文件夹…",
-    "pathsUnavailable": "无法读取此文件夹，请改为输入路径",
-    "pathAdded": "Added",
-    "openFolder": "Open {{name}}",
-    "findOrTypePath": "查找文件夹，或输入任意路径…",
-    "noDirectories": "尚未添加文件夹",
-    "removePath": "Remove {{name}}",
-    "addTypedPathCode": "添加 <path/>"
   },
   "accounts": {
     "wslAccountNotApplied": {

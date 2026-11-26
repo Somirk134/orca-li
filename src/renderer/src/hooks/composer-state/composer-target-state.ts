@@ -154,10 +154,6 @@ export function useComposerTargetState(
     selectedRepoIsGit: runtimeTargetSelection.selectedRepoIsGit,
     selectedRepoSlug: asyncComposerState.selectedRepoSlug,
     setupDecision: asyncComposerState.setupDecision,
-    sparseDirectories: asyncComposerState.sparseDirectories,
-    sparseEnabled: asyncComposerState.sparseEnabled,
-    sparsePresetsByRepo: composerTargetStore.sparsePresetsByRepo,
-    sparseSelectedPresetId: asyncComposerState.sparseSelectedPresetId,
     worktreesByRepo: composerTargetStore.worktreesByRepo,
     yamlHooks: asyncComposerState.yamlHooks
   })
@@ -168,7 +164,6 @@ export function useComposerTargetState(
     baseBranchNamesWorkspace: workspaceIdentityState.baseBranchNamesWorkspace,
     compareBaseRef: workspaceIdentityState.compareBaseRef,
     eligibleRepos: composerTargetStore.eligibleRepos,
-    fetchSparsePresets: composerTargetStore.fetchSparsePresets,
     folderSourceRepos: runtimeTargetSelection.folderSourceRepos,
     isProjectGroupTarget: runtimeTargetSelection.isProjectGroupTarget,
     linkedIssue: workspaceIdentityState.linkedIssue,
@@ -180,12 +175,9 @@ export function useComposerTargetState(
     repoId: initialTargetState.repoId,
     pendingInitialWorkspaceTarget: initialTargetState.pendingInitialWorkspaceTarget,
     selectedProjectGroup: initialTargetState.selectedProjectGroup,
-    selectedRepo: runtimeTargetSelection.selectedRepo,
-    selectedRepoIsGit: runtimeTargetSelection.selectedRepoIsGit,
     selectedWorkspaceTarget: runtimeTargetSelection.selectedWorkspaceTarget,
     setNewWorkspaceDraft: composerTargetStore.setNewWorkspaceDraft,
     setRepoId: sourceContextState.setRepoId,
-    sparsePresetsByRepo: composerTargetStore.sparsePresetsByRepo,
     taskSourceContext: sourceContextState.taskSourceContext,
     tuiAgent: workspaceIdentityState.tuiAgent
   })

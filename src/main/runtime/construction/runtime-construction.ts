@@ -164,7 +164,6 @@ export abstract class OrcaRuntimeWithStateFields extends OrcaRuntimeWithReposito
       projectGroups: this.projectGroups,
       nestedRepoImport: this.nestedRepoImport,
       serverEnvironment: this.serverEnvironment,
-      repositorySparsePresets: this.repositorySparsePresets,
       repositoryRegistrations: this.repositoryRegistrations,
       repositoryClones: this.repositoryClones,
       repositorySettings: this.repositorySettings,

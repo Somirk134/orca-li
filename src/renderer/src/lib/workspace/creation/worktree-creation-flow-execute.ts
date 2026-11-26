@@ -60,7 +60,6 @@ export async function executeWorktreeCreation(
         preparedRequest.name,
         preparedRequest.baseBranch,
         preparedRequest.setupDecision,
-        preparedRequest.sparseCheckout,
         preparedRequest.creationSource,
         preparedRequest.displayName,
         preparedRequest.linkedIssue,

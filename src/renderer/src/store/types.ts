@@ -1,5 +1,4 @@
 import type { RepoSlice } from './repos/repo-state'
-import type { SparsePresetsSlice } from './slices/worktrees/create/sparse-presets'
 import type { WorktreeSlice } from './slices/worktrees/worktree-slice-contract'
 import type { TerminalSlice } from './terminals/terminal-state'
 import type { TabsSlice } from './slices/tabs/tabs-slice-contract'
@@ -50,7 +49,6 @@ import type { StructuredChatCompanionWritesSlice } from './slices/agent-status/s
 import type { WorkspaceAttentionSlice } from './slices/workspace-attention/workspace-attention-contract'
 
 export type AppState = RepoSlice &
-  SparsePresetsSlice &
   WorktreeSlice &
   TerminalSlice &
   TabsSlice &

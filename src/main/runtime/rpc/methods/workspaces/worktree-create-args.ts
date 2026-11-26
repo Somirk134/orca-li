@@ -70,7 +70,6 @@ export function buildManagedWorktreeCreateArgs(
     ...(params.localBaseRefSuggestionDismissed !== undefined
       ? { localBaseRefSuggestionDismissed: params.localBaseRefSuggestionDismissed }
       : {}),
-    sparseCheckout: params.sparseCheckout,
     pushTarget: params.pushTarget,
     runHooks: params.runHooks === true,
     activate: params.activate === true,

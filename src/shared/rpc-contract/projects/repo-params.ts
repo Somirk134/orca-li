@@ -147,13 +147,3 @@ export const RepoIssueCommandWrite = RepoSelector.extend({
   content: z.string(),
   wakeWslDistro: OptionalBoolean
 })
-
-export const RepoSparsePresetSave = RepoSelector.extend({
-  id: OptionalString,
-  name: requiredString('Missing preset name'),
-  directories: z.array(z.string())
-})
-
-export const RepoSparsePresetRemove = RepoSelector.extend({
-  presetId: requiredString('Missing preset id')
-})

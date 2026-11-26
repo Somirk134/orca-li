@@ -63,12 +63,8 @@ export const WorktreeCreate = z
     // Why: the client's Keep Local Main Up to Date choice; absent (older clients) keeps the host's.
     refreshLocalBaseRefOnWorktreeCreate: z.boolean().optional(),
     localBaseRefSuggestionDismissed: z.boolean().optional(),
-    sparseCheckout: z
-      .object({
-        directories: z.array(z.string()),
-        presetId: OptionalString
-      })
-      .optional(),
+    // Refuse legacy sparse-create requests before a full checkout can be created.
+    sparseCheckout: z.never().optional(),
     pushTarget: z
       .object({
         remoteName: z.string(),

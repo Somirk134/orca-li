@@ -3,9 +3,7 @@ import { runWorktreeChangeInvalidators } from '../../../ipc/worktrees/listing/wo
 import type { GitPushTarget, GitWorktreeInfo } from '../../../../shared/worktree/types'
 import type { Repo } from '../../../../shared/repository/repo-types'
 import { resolveCreatedWorktree } from '../../../ipc/worktrees/creation/created-worktree-reconciliation'
-import { normalizeSparseDirectories } from '../../../ipc/repos/sparse-checkout-directories'
 import { configureCreatedWorktreePushTarget } from '../../../ipc/worktrees/worktree-remote'
-import { addSparseWorktree } from '../../../git/worktrees/creation/worktree-sparse-add'
 import { addWorktree } from '../../../git/worktrees/creation/worktree-add'
 import type {
   AddWorktreeOptions,
@@ -99,19 +97,12 @@ export async function createRuntimeLocalGitWorktree(args: {
   rearm: PreparationRearmHolder
   timing: WorktreeCreateTimingRecorder
 }): Promise<{
-  sparseDirectories: string[]
   configuredPushTarget?: GitPushTarget
   created: GitWorktreeInfo
   addResult: AddWorktreeResult
 }> {
   const { baseBranch, remoteTrackingBase } = args.base
   await args.baseRefRefresh.finish()
-  const sparseDirectories = args.request.sparseCheckout
-    ? normalizeSparseDirectories(args.request.sparseCheckout.directories)
-    : []
-  if (args.request.sparseCheckout && sparseDirectories.length === 0) {
-    throw new Error('Sparse checkout requires at least one repo-relative directory.')
-  }
   // Defer fork remote add/fetch and redundant same-repo fetch until push/pull/fetch/fast-forward; persist metadata unchanged (#17828).
   const preparedPushTarget = args.request.pushTarget
   const suggestLocalBaseRefUpdate =
@@ -141,14 +132,13 @@ export async function createRuntimeLocalGitWorktree(args: {
     addResult = await args.timing.time('git_worktree_add', async () => {
       // Exact mode skips prepared checkouts so the final write is a non-forcing `worktree add -b`.
       if (
-        sparseDirectories.length > 0 ||
         args.checkoutExistingBranch ||
         args.request.branchIntent === 'open-existing-v2' ||
         exactName
       ) {
         args.timing.recordPreparedCheckout({
           status: 'miss',
-          reason: sparseDirectories.length > 0 ? 'sparse_checkout' : 'checkout_existing_branch'
+          reason: 'checkout_existing_branch'
         })
       } else {
         const preparedAttempt = await consumePreparedWorktreeCreate({
@@ -169,19 +159,6 @@ export async function createRuntimeLocalGitWorktree(args: {
         if (preparedAttempt.rearm) {
           args.rearm.fire = preparedAttempt.rearm
         }
-      }
-      if (sparseDirectories.length > 0) {
-        return (
-          (await addSparseWorktree(
-            args.repo.path,
-            args.worktreePath,
-            args.branchName,
-            sparseDirectories,
-            baseBranch,
-            args.settings.refreshLocalBaseRefOnWorktreeCreate,
-            addOptions
-          )) ?? {}
-        )
       }
       return (
         (await addWorktree(
@@ -246,7 +223,6 @@ export async function createRuntimeLocalGitWorktree(args: {
     args.timing.recordWorktreeCount(worktrees.length)
   }
   return {
-    sparseDirectories,
     ...(configuredPushTarget ? { configuredPushTarget } : {}),
     created,
     addResult

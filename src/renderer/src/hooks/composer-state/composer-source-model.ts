@@ -1,6 +1,5 @@
 import type { GitHubWorkItem } from '../../../../shared/github/work-items/work-item-types'
 import type { GitPushTarget } from '../../../../shared/worktree/types'
-import type { SparsePreset } from '../../../../shared/worktree/create-types'
 import type { PendingSmartGitHubSubmitResolution } from './linked-work-items/source-selection-decisions'
 import type { SmartWorkspaceNameSelection } from '@/components/new-workspace/name-field/smart-workspace-name-field-model'
 export type ComposerSourceModel = {
@@ -40,7 +39,6 @@ export type ComposerSourceModel = {
   handleSelectLinkedItem: (item: GitHubWorkItem) => void
   handleSmartBranchSelect: (refName: string, localBranchName: string) => void
   handleSmartGitHubItemSelect: (item: GitHubWorkItem) => void
-  handleSparseSelectPreset: (preset: SparsePreset | null) => void
   insertComposerFolderPaths: (folderPaths: string[]) => void
   onConnectSelectedProjectGroup: () => Promise<void>
   onConnectSelectedRepo: () => Promise<void>

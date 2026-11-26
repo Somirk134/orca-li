@@ -180,7 +180,6 @@ export async function startAgentSessionFork(fork: PreparedAgentSessionFork): Pro
       forkName,
       sourceBranch,
       'inherit',
-      undefined,
       'terminal_context_menu',
       `Fork of ${sourceWorktree.displayName || forkName}`,
       undefined,

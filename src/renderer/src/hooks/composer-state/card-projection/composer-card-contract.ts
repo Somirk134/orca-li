@@ -51,8 +51,6 @@ export type ComposerCardSourceProps = Pick<
   | 'shouldWaitForSetupCheck'
   | 'resolvedSetupDecision'
   | 'createError'
-  | 'sparsePresets'
-  | 'sparseSelectedPresetId'
 >
 
 export type ComposerCardActionProps = {
@@ -102,8 +100,5 @@ export type ComposerCardActionProps = {
   setupControlsEnabled?: boolean
   onSetupDecisionChange: ComposerModel['setSetupDecision']
   onSetupAgentStartupPolicyChange: ComposerModel['handleSetupAgentStartupPolicyChange']
-  canUseSparseCheckout: boolean
   selectedRepoPath: string | null
-  onSparseSelectPreset: ComposerModel['handleSparseSelectPreset']
-  sparseControlsEnabled?: boolean
 }

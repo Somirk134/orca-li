@@ -74,7 +74,6 @@ export function createWorktreesApi(): NonNullable<Partial<PreloadApi>['worktrees
         linkedLinearIssueWorkspaceId: args.linkedLinearIssueWorkspaceId,
         linkedLinearIssueOrganizationUrlKey: args.linkedLinearIssueOrganizationUrlKey,
         displayName: args.displayName,
-        sparseCheckout: args.sparseCheckout,
         pushTarget: args.pushTarget,
         setupDecision: args.setupDecision,
         ...pickApprovedSetupHashes(args),

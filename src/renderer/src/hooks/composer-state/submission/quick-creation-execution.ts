@@ -19,9 +19,7 @@ export function useQuickCreationExecution(input: QuickCreationExecutionInput) {
   const {
     clearNewWorkspaceDraft,
     createMultiple,
-    effectivePresetId,
     isSubmissionCancelled,
-    normalizedSparseDirectories,
     onCreated,
     parentWorktreeId,
     persistDraft,
@@ -36,7 +34,6 @@ export function useQuickCreationExecution(input: QuickCreationExecutionInput) {
     selectedRepoTarget,
     selectedRepoStartupShell,
     settings,
-    sparseEnabled,
     taskSourceContext,
     creationSource
   } = input
@@ -162,8 +159,6 @@ export function useQuickCreationExecution(input: QuickCreationExecutionInput) {
         baseBranch: submitBaseBranch,
         compareBaseRef: submitCompareBaseRef,
         setupDecision: effectiveSetupDecision,
-        sparseDirectories: selectedRepoIsGit && sparseEnabled ? normalizedSparseDirectories : null,
-        sparsePresetId: effectivePresetId,
         creationSource,
         linkedIssue: submitLinkedIssueNumber,
         linkedPR: submitLinkedPR,
@@ -234,9 +229,7 @@ export function useQuickCreationExecution(input: QuickCreationExecutionInput) {
     [
       clearNewWorkspaceDraft,
       createMultiple,
-      effectivePresetId,
       isSubmissionCancelled,
-      normalizedSparseDirectories,
       onCreated,
       parentWorktreeId,
       persistDraft,
@@ -251,7 +244,6 @@ export function useQuickCreationExecution(input: QuickCreationExecutionInput) {
       selectedRepoTarget,
       selectedRepoStartupShell,
       settings,
-      sparseEnabled,
       taskSourceContext,
       creationSource
     ]

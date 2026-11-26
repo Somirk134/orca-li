@@ -33,6 +33,9 @@ export function registerWorktreeCreateHandlers(context: WorktreeIpcContext): voi
   ipcMain.handle(
     'worktrees:create',
     async (_event, rawArgs: CreateWorktreeArgs): Promise<CreateWorktreeResult> => {
+      if ('sparseCheckout' in rawArgs && rawArgs.sparseCheckout !== undefined) {
+        throw new Error('Creating sparse-checkout workspaces is no longer supported.')
+      }
       const args = normalizeLinkedWorkItemFields(rawArgs)
       // Parent Git spans without recording user branch names or remote URLs.
       return withWorktreeSpan({ stage: 'create' }, async (span) => {

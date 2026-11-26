@@ -76,9 +76,6 @@ export function useComposerSourceState(
       target.initialTargetState.setSelectedProjectHostSetupOverrideId,
     setSelectedProjectHostSetupOverrideHostId:
       target.initialTargetState.setSelectedProjectHostSetupOverrideHostId,
-    setSparseDirectories: target.asyncComposerState.setSparseDirectories,
-    setSparseEnabled: target.asyncComposerState.setSparseEnabled,
-    setSparseSelectedPresetId: target.asyncComposerState.setSparseSelectedPresetId,
     setStartFromResetHint: target.workspaceIdentityState.setStartFromResetHint,
     smartSourceSelectionRef: target.asyncComposerState.smartSourceSelectionRef
   })
@@ -113,9 +110,6 @@ export function useComposerSourceState(
       target.initialTargetState.setSelectedProjectHostSetupOverrideHostId,
     setSelectedProjectHostSetupOverrideId:
       target.initialTargetState.setSelectedProjectHostSetupOverrideId,
-    setSparseDirectories: target.asyncComposerState.setSparseDirectories,
-    setSparseEnabled: target.asyncComposerState.setSparseEnabled,
-    setSparseSelectedPresetId: target.asyncComposerState.setSparseSelectedPresetId,
     setStartFromResetHint: target.workspaceIdentityState.setStartFromResetHint,
     smartSourceSelectionRef: target.asyncComposerState.smartSourceSelectionRef,
     selectedWorkspaceTarget: target.runtimeTargetSelection.selectedWorkspaceTarget,
@@ -143,9 +137,6 @@ export function useComposerSourceState(
     setPushTarget: target.workspaceIdentityState.setPushTarget,
     setReuseEligibleBranch: target.workspaceIdentityState.setReuseEligibleBranch,
     setReuseSelectedBranch: target.workspaceIdentityState.setReuseSelectedBranch,
-    setSparseDirectories: target.asyncComposerState.setSparseDirectories,
-    setSparseEnabled: target.asyncComposerState.setSparseEnabled,
-    setSparseSelectedPresetId: target.asyncComposerState.setSparseSelectedPresetId,
     setStartFromResetHint: target.workspaceIdentityState.setStartFromResetHint,
     smartSourceSelectionRef: target.asyncComposerState.smartSourceSelectionRef
   })

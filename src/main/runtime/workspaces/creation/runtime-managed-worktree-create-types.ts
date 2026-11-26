@@ -53,7 +53,6 @@ export type RuntimeManagedWorktreeCreateArgs = {
   nestWorkspaces?: boolean
   refreshLocalBaseRefOnWorktreeCreate?: boolean
   localBaseRefSuggestionDismissed?: boolean
-  sparseCheckout?: { directories: string[]; presetId?: string }
   pushTarget?: GitPushTarget
   runHooks?: boolean
   activate?: boolean

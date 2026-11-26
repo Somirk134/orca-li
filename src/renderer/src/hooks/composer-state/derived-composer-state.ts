@@ -4,10 +4,6 @@ import type { DerivedComposerStateInput } from './composer-target-input-contract
 
 import { useMemo } from 'react'
 import {
-  normalizeSparseDirectoryLines,
-  sparseDirectoriesMatch
-} from '../../../../shared/worktree/creation/sparse-directory-paths'
-import {
   parseGitHubIssueOrPRNumber,
   parseGitHubIssueOrPRLink
 } from '../../../../shared/github/repositories/links'
@@ -23,10 +19,8 @@ import {
 } from '@/lib/workspace/creation/new-workspace'
 import { getSetupConfig } from '../../../../shared/workspace-setup/hooks/orca-hook-setup-config'
 import { deriveWorkspaceSetupState } from '@/lib/workspace/creation/setup/workspace-setup-preparation'
-import type { SparsePreset } from '../../../../shared/worktree/create-types'
 import { useRetiredWorktreeNames } from '@/hooks/composer-state/workspace-identity/useRetiredWorktreeNames'
 import { getSuggestedCreatureName } from '@/components/sidebar/workspace-creation/naming/worktree-name-suggestions'
-const EMPTY_SPARSE_PRESETS: SparsePreset[] = []
 
 export function useDerivedComposerState(input: DerivedComposerStateInput) {
   const {
@@ -47,62 +41,13 @@ export function useDerivedComposerState(input: DerivedComposerStateInput) {
     repoId,
     selectedRepo,
     selectedRepoHookContextKey,
-    selectedRepoIsGit,
     selectedRepoSlug,
     setupDecision,
-    sparseDirectories,
-    sparseEnabled,
-    sparsePresetsByRepo,
-    sparseSelectedPresetId,
     worktreesByRepo,
     yamlHooks
   } = input
 
   const groupSetup = useProjectGroupSetup(isProjectGroupTarget ? selectedProjectGroup : null)
-
-  const sparsePresetsForRepo = sparsePresetsByRepo[repoId]
-
-  const sparsePresets = sparsePresetsForRepo ?? EMPTY_SPARSE_PRESETS
-
-  const normalizedSparseDirectories = useMemo(
-    () => normalizeSparseDirectoryLines(sparseDirectories),
-    [sparseDirectories]
-  )
-
-  // Edited directory selections become Custom; retain preset attribution only while paths still match.
-  const effectivePresetId = useMemo(() => {
-    if (!sparseSelectedPresetId) {
-      return null
-    }
-    const selected = sparsePresets.find((preset) => preset.id === sparseSelectedPresetId)
-    if (!selected) {
-      return null
-    }
-    return sparseDirectoriesMatch(selected.directories, normalizedSparseDirectories)
-      ? selected.id
-      : null
-  }, [normalizedSparseDirectories, sparsePresets, sparseSelectedPresetId])
-
-  const sparseError = useMemo(() => {
-    if (!sparseEnabled) {
-      return null
-    }
-    if (!selectedRepoIsGit) {
-      return null
-    }
-    if (selectedRepo?.connectionId) {
-      return 'Sparse checkout is only supported for local repos right now.'
-    }
-    if (normalizedSparseDirectories.length === 0) {
-      return 'Enter at least one repo-relative directory.'
-    }
-    if (
-      normalizedSparseDirectories.some((entry) => entry === '.' || entry.split('/').includes('..'))
-    ) {
-      return 'Use repo-relative directories, not root or parent paths.'
-    }
-    return null
-  }, [normalizedSparseDirectories, selectedRepo?.connectionId, selectedRepoIsGit, sparseEnabled])
 
   const parsedLinkedIssueNumber = useMemo(
     () => (linkedIssue.trim() ? parseGitHubIssueOrPRNumber(linkedIssue) : null),
@@ -246,11 +191,6 @@ export function useDerivedComposerState(input: DerivedComposerStateInput) {
 
   return {
     groupSetup,
-    sparsePresetsForRepo,
-    sparsePresets,
-    normalizedSparseDirectories,
-    effectivePresetId,
-    sparseError,
     parsedLinkedIssueNumber,
     effectiveLinkedPR,
     currentYamlHooks,

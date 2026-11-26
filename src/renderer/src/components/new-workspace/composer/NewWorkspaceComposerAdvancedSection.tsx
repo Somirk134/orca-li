@@ -6,7 +6,6 @@ import {
   getComposerSetupStartupLabel
 } from '../setup/workspace-setup-composer-copy'
 import { toast } from 'sonner'
-import SparseCheckoutPresetSelect from '@/components/sparse/SparseCheckoutPresetSelect'
 import { cn } from '@/lib/class-names'
 import { TEXT_CONTROL_PASTE_DIRECT_MAX_BYTES } from '@/lib/text-input/paste/text-control-paste-model'
 import {
@@ -48,15 +47,8 @@ type NewWorkspaceComposerAdvancedSectionProps = Pick<
   | 'onSetupAgentStartupPolicyChange'
   | 'setupDecision'
   | 'shouldWaitForSetupCheck'
-  | 'sparseControlsEnabled'
   | 'repoId'
-  | 'sparsePresets'
-  | 'sparseSelectedPresetId'
-  | 'onSparseSelectPreset'
-  | 'canUseSparseCheckout'
 > & {
-  sparseEditing?: boolean
-  onSparseEditingChange: (editing: boolean) => void
   branchNameInputId: string
   showSetupAgentStartupPolicy: boolean
 }
@@ -65,8 +57,6 @@ export function NewWorkspaceComposerAdvancedSection({
   advancedOpen,
   setupChoiceRevealRequest,
   onSetupChoiceRevealed,
-  sparseEditing,
-  onSparseEditingChange,
   smartNameSelection,
   name,
   onNameValueChange,
@@ -93,12 +83,7 @@ export function NewWorkspaceComposerAdvancedSection({
   onSetupAgentStartupPolicyChange,
   setupDecision,
   shouldWaitForSetupCheck,
-  sparseControlsEnabled = true,
-  repoId,
-  sparsePresets,
-  sparseSelectedPresetId,
-  onSparseSelectPreset,
-  canUseSparseCheckout
+  repoId
 }: NewWorkspaceComposerAdvancedSectionProps): React.JSX.Element {
   const t = useTranslate()
   const handleNotePaste = React.useCallback((event: React.ClipboardEvent<HTMLTextAreaElement>) => {
@@ -137,7 +122,7 @@ export function NewWorkspaceComposerAdvancedSection({
     <div
       className={cn(
         'grid transition-[grid-template-rows] duration-200 ease-out',
-        advancedOpen && sparseEditing ? 'overflow-visible' : 'overflow-hidden',
+        'overflow-hidden',
         !advancedOpen && '!mt-2',
         advancedOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
       )}
@@ -243,31 +228,6 @@ export function NewWorkspaceComposerAdvancedSection({
                   : undefined
               }
             />
-          ) : null}
-
-          {sparseControlsEnabled ? (
-            <div className="space-y-1.5">
-              <label className="text-xs font-medium text-muted-foreground">
-                {t('auto.components.NewWorkspaceComposerCard.d861de981b', 'Sparse checkout')}
-              </label>
-              <SparseCheckoutPresetSelect
-                key={repoId}
-                repoId={repoId}
-                onEditingChange={onSparseEditingChange}
-                presets={sparsePresets}
-                selectedPresetId={sparseSelectedPresetId}
-                onSelectPreset={onSparseSelectPreset}
-                disabled={!canUseSparseCheckout}
-              />
-              {!canUseSparseCheckout ? (
-                <p className="text-[11px] text-muted-foreground">
-                  {t(
-                    'auto.components.NewWorkspaceComposerCard.cbb47ee0dc',
-                    'Only available for local Git projects.'
-                  )}
-                </p>
-              ) : null}
-            </div>
           ) : null}
         </div>
       </div>

@@ -24,9 +24,7 @@ export type QuickCreationExecutionInput = Pick<
   ComposerModel,
   | 'clearNewWorkspaceDraft'
   | 'createMultiple'
-  | 'effectivePresetId'
   | 'isSubmissionCancelled'
-  | 'normalizedSparseDirectories'
   | 'onCreated'
   | 'parentWorktreeId'
   | 'persistDraft'
@@ -42,7 +40,6 @@ export type QuickCreationExecutionInput = Pick<
   | 'selectedRepoStartupShell'
   | 'selectedWorkspaceTarget'
   | 'settings'
-  | 'sparseEnabled'
   | 'taskSourceContext'
   | 'creationSource'
 >

@@ -10,7 +10,6 @@ import type { RuntimeRepositoryIssueCommand } from './runtime-repository-issue-c
 import type { RuntimeRepositoryRefQueries } from './runtime-repository-ref-queries'
 import type { RuntimeRepositoryRegistrationController } from './runtime-repository-registration-controller'
 import type { RuntimeRepositorySettingsController } from './runtime-repository-settings-controller'
-import type { RuntimeRepositorySparsePresets } from './runtime-repository-sparse-presets'
 import type { RuntimeServerEnvironmentCommands } from '../files/server-browse/runtime-server-environment-commands'
 
 type HostedReviewCommandName =
@@ -63,9 +62,6 @@ export type RuntimeRepositoryCommandSurface = {
   importNestedRepos: RuntimeNestedRepoImport['import']
   browseServerDir: RuntimeServerEnvironmentCommands['browseDirectory']
   isGitAvailable: RuntimeServerEnvironmentCommands['isGitAvailable']
-  listSparsePresets: RuntimeRepositorySparsePresets['list']
-  saveSparsePreset: RuntimeRepositorySparsePresets['save']
-  removeSparsePreset: RuntimeRepositorySparsePresets['remove']
   addRepo: RuntimeRepositoryRegistrationController['add']
   createRepo: RuntimeRepositoryRegistrationController['create']
   getDefaultCreateProjectParent: RuntimeRepositoryRegistrationController['defaultCreateParent']
@@ -91,7 +87,6 @@ type RuntimeRepositoryCommandOwners = {
   projectGroups: RuntimeProjectGroupController
   nestedRepoImport: RuntimeNestedRepoImport
   serverEnvironment: RuntimeServerEnvironmentCommands
-  repositorySparsePresets: RuntimeRepositorySparsePresets
   repositoryRegistrations: RuntimeRepositoryRegistrationController
   repositoryClones: RuntimeRepositoryCloneController
   repositorySettings: RuntimeRepositorySettingsController
@@ -112,7 +107,6 @@ export function installRuntimeRepositoryCommandSurface(
   const groups = owners.projectGroups
   const nested = owners.nestedRepoImport
   const server = owners.serverEnvironment
-  const sparse = owners.repositorySparsePresets
   const registrations = owners.repositoryRegistrations
   const clones = owners.repositoryClones
   const settings = owners.repositorySettings
@@ -149,9 +143,6 @@ export function installRuntimeRepositoryCommandSurface(
     importNestedRepos: nested.import.bind(nested),
     browseServerDir: server.browseDirectory.bind(server),
     isGitAvailable: server.isGitAvailable.bind(server),
-    listSparsePresets: sparse.list.bind(sparse),
-    saveSparsePreset: sparse.save.bind(sparse),
-    removeSparsePreset: sparse.remove.bind(sparse),
     addRepo: async (...args: Parameters<typeof registrations.add>) => {
       const repo = await registrations.add(...args)
       void target.repositoryForkBackfill.enqueue([repo])

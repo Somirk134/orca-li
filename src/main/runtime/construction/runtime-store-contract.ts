@@ -112,9 +112,6 @@ export type RuntimeStore = {
   updateAutomation?: Store['updateAutomation']
   updateAutomations?: Store['updateAutomations']
   deleteAutomation?: Store['deleteAutomation']
-  getSparsePresets?: Store['getSparsePresets']
-  saveSparsePreset?: Store['saveSparsePreset']
-  removeSparsePreset?: Store['removeSparsePreset']
   getMobileClientTabSelections?: Store['getMobileClientTabSelections']
   setMobileClientTabSelections?: Store['setMobileClientTabSelections']
   getSettings(): {

@@ -46,12 +46,6 @@ export type ComposerAsyncModel = {
   setupChoiceRevealRequest: number
   revealSetupChoice: () => void
   clearSetupChoiceReveal: () => void
-  sparseEnabled: boolean
-  setSparseEnabled: React.Dispatch<React.SetStateAction<boolean>>
-  sparseDirectories: string
-  setSparseDirectories: React.Dispatch<React.SetStateAction<string>>
-  sparseSelectedPresetId: string | null
-  setSparseSelectedPresetId: React.Dispatch<React.SetStateAction<string | null>>
   linkPopoverOpen: boolean
   setLinkPopoverOpen: React.Dispatch<React.SetStateAction<boolean>>
   linkQuery: string

@@ -14,7 +14,6 @@ import type { SmartNameMode } from '../../../../../shared/new-workspace/smart-wo
 import type { SmartWorkspaceNameSelection } from '@/components/new-workspace/name-field/smart-workspace-name-field-model'
 import type { GitHubWorkItem } from '../../../../../shared/github/work-items/work-item-types'
 import type { SetupAgentStartupPolicy } from '../../../../../shared/workspace-setup/orca-yaml-hook-types'
-import type { SparsePreset } from '../../../../../shared/worktree/create-types'
 import type { SshConnectionStatus } from '../../../../../shared/remote-runtime/ssh/ssh-types'
 import type { TaskSourceContext } from '../../../../../shared/work-items/task-source-context'
 import type { AddRepoDialogEntryRequest } from '@/components/sidebar/project-admission/dialog/add-repo-dialog-types'
@@ -122,11 +121,6 @@ export type NewWorkspaceComposerCardProps = {
   onConnectSelectedRepo: () => Promise<void>
   branchesEnabled?: boolean
   setupControlsEnabled?: boolean
-  canUseSparseCheckout: boolean
-  sparsePresets: SparsePreset[]
-  sparseSelectedPresetId: string | null
-  onSparseSelectPreset: (preset: SparsePreset | null) => void
-  sparseControlsEnabled?: boolean
   onAddProjectOverride?: () => void
   onAddProjectEntryRequest?: (request: AddRepoDialogEntryRequest) => void
   onNestedDialogOpenChange?: (open: boolean) => void
