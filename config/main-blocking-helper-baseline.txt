@@ -581,7 +581,6 @@
 1 src/main/ipc/repos/repo-update-handler.ts
 1 src/main/ipc/runtime-environments/catalog/runtime-environment-paired-server-source.ts
 2 src/main/ipc/runtime-environments/catalog/runtime-environment-preference.ts
-1 src/main/ipc/runtime-environments/managed-orcad/managed-orcad-actions.ts
 1 src/main/ipc/runtime-environments/managed-orcad/orcad-runtime-lifecycle-handlers.ts
 1 src/main/ipc/runtime-environments/runtime-environments.ts
 2 src/main/ipc/session.ts
@@ -590,7 +589,7 @@
 5 src/main/ipc/source-control/hosted-review.ts
 3 src/main/ipc/ssh/plain-ssh-terminal-handlers.ts
 2 src/main/ipc/ssh/ssh-connection-handlers.ts
-2 src/main/ipc/ssh/ssh-host-server-on-connect-wiring.ts
+1 src/main/ipc/ssh/ssh-host-server-on-connect-wiring.ts
 2 src/main/ipc/ssh/ssh-target-crud-handlers.ts
 1 src/main/ipc/ssh/ssh.ts
 1 src/main/ipc/workspace-cleanup/workspace-cleanup-git-evidence.ts
@@ -614,7 +613,7 @@
 1 src/main/ipc/wsl/wsl-drive-project-handlers.ts
 4 src/main/ipc/wsl/wsl-drive-unc-conversion-handlers.ts
 2 src/main/ipc/wsl/wsl-host-automation-wake-wiring.ts
-8 src/main/ipc/wsl/wsl-host-handlers.ts
+7 src/main/ipc/wsl/wsl-host-handlers.ts
 6 src/main/ipc/wsl/wsl-move-driver-wiring.ts
 3 src/main/ipc/wsl/wsl-move-orchestrator-wiring.ts
 1 src/main/ipc/wsl/wsl-move-release-here.ts
@@ -638,19 +637,19 @@
 1 src/main/managed-server/activation/orcad-installed-activation.ts
 1 src/main/managed-server/install/orcad-local-build-hash.ts
 1 src/main/managed-server/install/orcad-remote-decommission.ts
-6 src/main/managed-server/install/orcad-remote-deploy.ts
+5 src/main/managed-server/install/orcad-remote-deploy.ts
 4 src/main/managed-server/install/orcad-remote-install.ts
 1 src/main/managed-server/install/orcad-remote-rollback.ts
 1 src/main/managed-server/lifecycle/orcad-idle-restart-stop.ts # moved from orcad-managed-launch-session.ts with the idle-restart stop (withOrcadActivationLock), now shared with the WSL host relaunch
-4 src/main/managed-server/lifecycle/orcad-managed-auto-update.ts
+2 src/main/managed-server/lifecycle/orcad-managed-auto-update.ts
 1 src/main/managed-server/lifecycle/orcad-managed-runtime-context.ts
 1 src/main/managed-server/lifecycle/orcad-managed-stale-lock-reclaim.ts
 1 src/main/managed-server/lifecycle/orcad-managed-tunnel-transport.ts
 4 src/main/managed-server/lifecycle/orcad-managed-wake.ts
 1 src/main/managed-server/lifecycle/orcad-runtime-conversion.ts
 1 src/main/managed-server/lifecycle/orcad-runtime-decommission.ts
-3 src/main/managed-server/lifecycle/orcad-runtime-deployment.ts
-3 src/main/managed-server/lifecycle/orcad-runtime-maintenance.ts
+2 src/main/managed-server/lifecycle/orcad-runtime-deployment.ts
+1 src/main/managed-server/lifecycle/orcad-runtime-maintenance.ts
 1 src/main/managed-server/lifecycle/orcad-runtime-status.ts
 1 src/main/managed-server/migration/cutover/orcad-unreachable-setup-release.ts
 3 src/main/mcp-servers/mcp-host-list-sign-in.ts # the host MCP list reuses the server file and its synchronous credential store, read per user action
@@ -767,7 +766,6 @@
 2 src/main/orcad/account-launch/orcad-wsl-host-claude-profile-refresh.ts
 3 src/main/orcad/artifact-slots/orcad-artifact-cache-retention.ts
 1 src/main/orcad/artifact-slots/orcad-artifact-identity.ts
-1 src/main/orcad/artifact-slots/orcad-artifact-materializer.ts
 3 src/main/orcad/artifact-slots/orcad-daemon-slot-pins.ts
 2 src/main/orcad/browser-providers/electron/electron-serve-browser-process.ts
 1 src/main/orcad/browser-providers/electron/electron-sidecar-profile.ts
@@ -1340,7 +1338,7 @@
 1 src/main/wsl/host-lifecycle/wsl-orphan-holder-release.ts
 1 src/main/wsl/orcad/wsl-orcad-active-probe.ts
 2 src/main/wsl/orcad/wsl-orcad-connection.ts
-7 src/main/wsl/orcad/wsl-orcad-deploy.ts
+6 src/main/wsl/orcad/wsl-orcad-deploy.ts
 1 src/main/wsl/orcad/wsl-orcad-failed-install-removal.ts
 2 src/main/wsl/orcad/wsl-orcad-host-transport.ts
 5 src/main/wsl/orcad/wsl-orcad-instance-adoption.ts

@@ -1,5 +1,4 @@
 import { randomUUID } from 'node:crypto'
-import { existsSync } from 'node:fs'
 import { chmod, copyFile, mkdir, readFile, rename, rm, utimes, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { getAppEnvironment } from '../../../shared/app-lifecycle/app-environment'
@@ -35,10 +34,10 @@ import {
   type ExpectedSha256
 } from './orcad-artifact-source-verification'
 import { OrcadTemplateManifestSchema, type OrcadTemplateManifest } from './orcad-template-manifest'
-import {
-  OrcadArtifactsUnavailableError,
-  OrcadHostUnsupportedError
-} from '../diagnostics/orcad-host-unavailable'
+import { resolveOrcadTemplateDir } from './orcad-template-location'
+import { OrcadHostUnsupportedError } from '../diagnostics/orcad-host-unavailable'
+
+export { getOrcadTemplateCandidates, hasOrcadTemplate } from './orcad-template-location'
 
 type MaterializeOptions = PinnedRuntimeMaterializeOptions & {
   templateDir?: string
@@ -61,9 +60,10 @@ export async function materializeOrcadArtifact(
   options: MaterializeOptions = {}
 ): Promise<string> {
   options.signal?.throwIfAborted()
-  const templateDir = options.templateDir ?? resolveOrcadTemplateDir()
   const cacheRoot =
     options.cacheRoot ?? join(getAppEnvironment().getPath('userData'), 'orcad-artifacts')
+  const templateDir =
+    options.templateDir ?? (await resolveOrcadTemplateDir(target, cacheRoot, options))
   const trustVerificationRecord = options.trustVerificationRecord === true
   // SSH/local callers must not join fills that trust verification records.
   const key = `${templateDir}\0${cacheRoot}\0${target}\0${trustVerificationRecord}`
@@ -260,34 +260,6 @@ async function verifyTemplateMarkers(
   if (runtimeReference.trim() !== pinnedNodeRuntimeAsset(target).executableSha256) {
     throw new Error(`Packaged orcad template ${target} does not reference the pinned Node`)
   }
-}
-
-export function getOrcadTemplateCandidates(): string[] {
-  const candidates: string[] = []
-  if (process.env.ORCA_ORCAD_TEMPLATE_PATH) {
-    candidates.push(process.env.ORCA_ORCAD_TEMPLATE_PATH)
-  }
-  if (process.resourcesPath) {
-    candidates.push(join(process.resourcesPath, 'orcad-template'))
-  }
-  const appPath = getAppEnvironment().getAppPath()
-  candidates.push(
-    join(appPath, 'out', 'orcad-template'),
-    join(appPath, 'resources', 'orcad-template')
-  )
-  return [...new Set(candidates)]
-}
-
-export function hasOrcadTemplate(): boolean {
-  return getOrcadTemplateCandidates().some((candidate) => existsSync(candidate))
-}
-
-function resolveOrcadTemplateDir(): string {
-  const found = getOrcadTemplateCandidates().find((candidate) => existsSync(candidate))
-  if (!found) {
-    throw new OrcadArtifactsUnavailableError('The packaged orcad deployment template is missing')
-  }
-  return found
 }
 
 export function resetOrcadArtifactMaterializationsForTests(): void {

@@ -68,6 +68,9 @@ const {
   orcadTemplateMacSignIgnore
 } = require('./scripts/orcad-distribution/template/packaged-orcad-template.cjs')
 const {
+  verifyPackagedOrcadResources
+} = require('./scripts/orcad-distribution/template/verify-packaged-orcad-resources.cjs')
+const {
   verifySkillsCliRuntime
 } = require('./scripts/runtime-verification/skills-cli/verify-skills-cli-runtime.cjs')
 const { assertNotDarkBuild } = require('./dark-build-switches.cjs')
@@ -130,7 +133,13 @@ const skillFreshnessResources = {
 // The bundled agent-browser binary finds its version-matched catalog via the nearest skills/ above it (Resources/).
 const agentBrowserSkillResources = [
   { from: 'node_modules/agent-browser/skills/agent-browser', to: 'skills/agent-browser' },
-  { from: 'node_modules/agent-browser/skill-data', to: 'skill-data' }
+  { from: 'node_modules/agent-browser/skill-data', to: 'skill-data' },
+  { from: 'node_modules/agent-browser/LICENSE', to: 'licenses/agent-browser/LICENSE' },
+  {
+    from: 'node_modules/agent-browser/cli/src/native/a11y',
+    to: 'licenses/agent-browser',
+    filter: ['LICENSE-axe-core*.txt']
+  }
 ]
 // Native agents load plugins by path and cannot read inside app.asar.
 const nativeChatVisualsResource = {
@@ -274,6 +283,9 @@ module.exports = {
     '!**/.vscode/*',
     // Repo inputs already bundled/copied through extraResources would bloat app.asar.
     '!src{,/**/*}',
+    // The native driver and its catalogs are copied once to Resources.
+    '!node_modules/agent-browser{,/**/*}',
+    '!node_modules/@agent-browser{,/**/*}',
     '!out/orcad{,/**/*}',
     '!out/mobile-web{,/**/*}',
     // Never in app.asar: the template ships via orcadTemplateExtraResource; prebuilds are build inputs.
@@ -386,7 +398,7 @@ module.exports = {
       verifyStaticAppImagePackage(file, arch)
     }
   },
-  beforePack: (
+  beforePack: async (
     context,
     ensureWaylandClipboard = ensureBundledWaylandClipboard,
     orcadTemplateDir = join(__dirname, '..', orcadTemplateExtraResource.from),
@@ -398,6 +410,25 @@ module.exports = {
     assertBundledRipgrepInstalled()
     assertProcessHostOutputBuilt()
     assertOrcadTemplateBuilt()
+    if (process.env.ORCA_ORCAD_RESOURCE_RELEASE) {
+      const { preparePackagedOrcadResources } =
+        await import('./scripts/orcad-distribution/template/packaged-orcad-resources.mjs')
+      const { extraResource, targets } = await preparePackagedOrcadResources({
+        releasePath: process.env.ORCA_ORCAD_RESOURCE_RELEASE,
+        appVersion: context.packager.appInfo.version,
+        verificationDir: join(__dirname, '..', 'out', '.orcad-resource-verification'),
+        templateDir: orcadTemplateDir
+      })
+      const options = context.packager.platformSpecificBuildOptions
+      options.extraResources = options.extraResources.filter(
+        (resource) =>
+          resource.to !== orcadTemplateExtraResource.to &&
+          resource.to !== orcadTemplateNodeModulesExtraResource.to &&
+          resource.to !== extraResource.to
+      )
+      options.extraResources.push(extraResource)
+      console.log(`[orcad-resources] verified first-use downloads for ${targets.length} targets`)
+    }
     if (context.electronPlatformName === 'linux') {
       ensureWaylandClipboard(context.arch)
     }
@@ -540,11 +571,17 @@ module.exports = {
         )
       }
     }
-    await finalizePackagedOrcadTemplate(resourcesDir, {
-      platform: context.electronPlatformName,
-      signMacBinary: (path) =>
-        signMacStandaloneHelper(path, 'orcad template binary', context.packager)
-    })
+    if (process.env.ORCA_ORCAD_RESOURCE_RELEASE) {
+      verifyPackagedOrcadResources(resourcesDir, {
+        appVersion: context.packager.appInfo.version
+      })
+    } else {
+      await finalizePackagedOrcadTemplate(resourcesDir, {
+        platform: context.electronPlatformName,
+        signMacBinary: (path) =>
+          signMacStandaloneHelper(path, 'orcad template binary', context.packager)
+      })
+    }
     chmodUnixCliLaunchers(resourcesDir, context.electronPlatformName)
     if (context.electronPlatformName === 'darwin') {
       await signMacStandaloneHelper(

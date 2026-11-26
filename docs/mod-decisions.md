@@ -9,7 +9,16 @@ Decisions confirmed on November 25, 2026.
 - Defer automatic-update changes until product development is further along. Review upstream release URLs, update feeds, channel identity, and signing before publishing this fork.
 - Bilingual conversation translation and outbound network monitoring with blocking remain planned product work.
 - On November 26, remove Warp theme YAML import and automatic theme discovery. Retain already-imported custom themes, external-editor launch adaptations, and floating workspaces.
+- Keep English and Simplified Chinese interface catalogs. Map saved Traditional Chinese preferences and Chinese system locales to Simplified Chinese. Retired language preferences return to system detection with an English fallback.
+- Package one native browser driver in Resources, with its matching skills and data. Exclude duplicate npm driver payloads from app.asar.
+- Prepare SSH/WSL resource downloads for first use with pinned hashes, atomic caching, and offline cache reuse. Keep bundled remote resources until this fork publishes and verifies matching download assets.
+- Remove Ghostty and Kitty configuration/theme import. Retain previously imported custom themes, the Ghostty terminal runtime, and external-editor launch support.
+- Remove subsequent feature tours and new-feature teaching popups. Keep initial setup, Getting Started progress, functional help, and configuration/compatibility notices.
+- Defer custom notification-sound changes. Repository icon autodetection is awaiting a user decision.
+- Keep AI-generated conversation titles, branch names, commit messages, and pull request text.
 
 Further feature removals require a separate user decision.
 
-The current macOS arm64 planning estimate is 700–780 MB installed and 270–330 MB compressed. This estimate uses current package matchers and build artifacts. A clean release application and DMG have not been packaged or measured.
+The November 26 macOS arm64 planning estimate is 630–680 MB installed and 245–285 MB compressed. The current package-matcher inventory is approximately 632.9 MB, including a stale 57.8 MB single-target remote template. The range accounts for a fresh eight-target template with shared ripgrep, omitted duplicate browser drivers, native helpers, and packaging overhead. A qualified release application and DMG have not been packaged or measured.
+
+The conditional first-use-download inventory is approximately 575.1 MB before descriptor and final packaging overhead. That delivery mode requires published, signed, hash-verified resources for all eight standard targets and publisher-owned HTTPS hosting. It is not enabled for current releases. Electron and the terminal helper's dedicated Node runtime remain substantial package components.

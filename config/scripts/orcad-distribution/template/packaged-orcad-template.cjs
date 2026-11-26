@@ -16,6 +16,7 @@ const {
   ORCAD_TEMPLATE_TARGETS_DIR
 } = require('../../../../src/shared/remote-runtime/orcad-distribution/orcad-artifacts.ts')
 const { verifyPackagedOrcadTemplate } = require('./verify-packaged-orcad-template.cjs')
+const { verifyPackagedOrcadResources } = require('./verify-packaged-orcad-resources.cjs')
 const {
   compactPackagedOrcadRipgrep,
   resealSignedPackagedRipgrep
@@ -146,6 +147,11 @@ function resealSignedWindowsApp(appDir, signedListFile) {
     .map((line) => line.slice(prefix.length))
   const resourcesDir = join(appDir, 'resources')
   if (!existsSync(join(resourcesDir, ORCAD_TEMPLATE_RESOURCE_DIR))) {
+    if (process.env.ORCA_ORCAD_RESOURCE_RELEASE) {
+      verifyPackagedOrcadResources(resourcesDir)
+      console.log('[packaged-orcad-template] retained verified first-use resource descriptor')
+      return
+    }
     if (isOrcadTemplateRequired()) {
       throw new Error(`Signed app is missing the orcad deployment template under ${resourcesDir}`)
     }
