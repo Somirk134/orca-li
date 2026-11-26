@@ -7,7 +7,7 @@ Decisions confirmed on November 25, 2026.
 - Offer Claude Code, OpenCode, Codex, Pi, Antigravity, Cursor, and DSH as agent families. Keep historical session identities readable. Claude Teams remains an internal Claude capability.
 - Keep native computer control, browser extensions, browser passwords, external Cookie import, Google services, document viewers and editors, statistics, history search, scheduling, SSH, desktop pairing, and WSL.
 - Defer automatic-update changes until product development is further along. Review upstream release URLs, update feeds, channel identity, and signing before publishing this fork.
-- Outbound network monitoring with blocking remains planned product work.
+- Develop outbound network monitoring with domain blocking in stages, with coverage stated in its settings.
 - On November 26, remove Warp theme YAML import and automatic theme discovery. Retain already-imported custom themes, external-editor launch adaptations, and floating workspaces.
 - Keep English and Simplified Chinese interface catalogs. Map saved Traditional Chinese preferences and Chinese system locales to Simplified Chinese. Retired language preferences return to system detection with an English fallback.
 - Package one native browser driver in Resources, with its matching skills and data. Exclude duplicate npm driver payloads from app.asar.
@@ -32,6 +32,12 @@ Decisions confirmed on November 25, 2026.
 - Store translation configuration per profile. Seal optional API keys with protected system storage and refuse plaintext fallback. Changing endpoint origins requires key re-entry or removal. Headless hosts without protected secret storage can use keyless translation endpoints. Authenticated translation on those hosts remains unsupported.
 - Save the bilingual switch and reading language for each client. Desktop translation uses the local profile service. Browser translation uses its paired host service, with configuration requests pinned to the captured host and pairing revision. Switching hosts clears service form drafts. Service configuration follows the host's existing account-administration permission policy.
 - Finish feature development and verification before further packaging work, as requested on November 26.
+- Add profile-owned network monitoring, disabled by default, with exact-domain or domain-and-subdomain blocking. Canonicalize internationalized names and IP addresses, reject URL/port/path rules, and cap configuration at 200 rules. Persist configuration privately and atomically with revision conflict protection.
+- Enforce new requests through the active headless host's app HTTP client, the desktop default/updater and app-client partition sessions, and the embedded browser's existing request gate. Validate each headless HTTP redirect before sending it, preserve replayable request bodies, and strip credentials when a redirect crosses origins. Preserve browser extension decisions and proxy readiness checks.
+- Hold covered requests while the active profile's policy loads. A damaged policy blocks covered requests until explicitly repaired or reset. A new profile starts with monitoring disabled. Standalone CLI clients without an active host profile have no monitor policy.
+- Keep at most 1,000 destination activity records in memory, with manual refresh of the newest 200 and explicit clear. Record domain, port, protocol, request source, time and policy decision. Exclude URL paths, queries, headers and bodies. These records represent policy decisions on request attempts.
+- Pin network-monitor settings to the selected local or paired host and pairing revision. Clear form state when the host changes, reject stale configuration writes, and require confirmation before resetting an unreadable configuration.
+- Agent/terminal child processes, native sockets, existing streams, process attribution and transferred-byte accounting remain future network-enforcement work. Persistent terminal sessions need a proxy with the same host and lifecycle as their execution daemon. The initial request gates leave existing connections running.
 
 Further feature removals require a separate user decision.
 

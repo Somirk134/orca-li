@@ -78,8 +78,8 @@ export function buildRemoteSettingsSections(
       id: 'privacy',
       title: t('auto.hooks.useSettingsNavigationMetadata.3618579df6', 'Privacy & diagnostics'),
       description: t(
-        'auto.hooks.useSettingsNavigationMetadata.8400cfe1c1',
-        'Local diagnostics and support bundles.'
+        'settings.networkMonitor.privacyDescription',
+        'Network rules, local diagnostics and support bundles.'
       ),
       icon: Lock,
       searchEntries: getPrivacyPaneSearchEntries(),
