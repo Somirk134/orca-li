@@ -57,26 +57,29 @@ export function createNetworkMonitorService(options: {
   }
   const copyState = (): NetworkMonitorState => ({ ...state, rules: state.rules.map(copyRule) })
 
-  const ready = inCredentialFileOrder(configPath, async () => {
-    try {
-      const raw = await readNodeFileWithinLimit(configPath, 128 * 1024, { regularFileOnly: true })
-      const stored = StoredConfiguration.parse(JSON.parse(raw.buffer.toString('utf8')))
-      state = {
-        enabled: stored.enabled,
-        rules: normalizeNetworkMonitorRules(stored.rules),
-        revision: randomUUID(),
-        status: 'ready'
+  const reload = (): Promise<NetworkMonitorState> =>
+    inCredentialFileOrder(configPath, async () => {
+      try {
+        const raw = await readNodeFileWithinLimit(configPath, 128 * 1024, { regularFileOnly: true })
+        const stored = StoredConfiguration.parse(JSON.parse(raw.buffer.toString('utf8')))
+        state = {
+          enabled: stored.enabled,
+          rules: normalizeNetworkMonitorRules(stored.rules),
+          revision: randomUUID(),
+          status: 'ready'
+        }
+      } catch (error) {
+        state = {
+          enabled: false,
+          rules: [],
+          revision: randomUUID(),
+          status: errnoCodeOrUnknown(error) === 'ENOENT' ? 'ready' : 'unavailable'
+        }
       }
-    } catch (error) {
-      state = {
-        enabled: false,
-        rules: [],
-        revision: randomUUID(),
-        status: errnoCodeOrUnknown(error) === 'ENOENT' ? 'ready' : 'unavailable'
-      }
-    }
-    notify()
-  })
+      notify()
+      return copyState()
+    })
+  const ready = reload().then(() => {})
 
   const configure = async (input: NetworkMonitorConfigInput): Promise<NetworkMonitorState> => {
     const parsed = ConfigurationInput.safeParse(input)
@@ -111,13 +114,14 @@ export function createNetworkMonitorService(options: {
 
   return {
     ready,
+    reload,
     getState: async () => {
       await ready
       return copyState()
     },
     configure,
     shouldIntercept: () => state.status === 'unavailable' || state.enabled,
-    evaluate: (url, source) => {
+    evaluate: (url, source, context) => {
       if (state.status === 'ready' && !state.enabled) {
         return null
       }
@@ -133,18 +137,43 @@ export function createNetworkMonitorService(options: {
       const matchedRule = matchingNetworkMonitorRule(destination.domain, state.rules)
       const decision =
         state.status === 'unavailable' ? 'unavailable' : matchedRule ? 'blocked' : 'allowed'
+      const id = ++nextActivityId
       activity.push({
-        id: ++nextActivityId,
+        id,
         timestamp: Date.now(),
         ...destination,
         source,
         decision,
+        ...(context?.sessionId ? { sessionId: context.sessionId } : {}),
         ...(matchedRule ? { matchedRule: copyRule(matchedRule) } : {})
       })
       if (activity.length > 1000) {
         activity.shift()
       }
-      return { decision, ...(matchedRule ? { matchedRule: copyRule(matchedRule) } : {}) }
+      return {
+        decision,
+        ...(source === 'terminal' || source === 'agent' ? { activityId: id } : {}),
+        ...(matchedRule ? { matchedRule: copyRule(matchedRule) } : {})
+      }
+    },
+    recordTransfer: (activityId, transfer) => {
+      if (
+        !Number.isSafeInteger(transfer.bytesSent) ||
+        transfer.bytesSent < 0 ||
+        !Number.isSafeInteger(transfer.bytesReceived) ||
+        transfer.bytesReceived < 0
+      ) {
+        return
+      }
+      const entry = activity.find((candidate) => candidate.id === activityId)
+      if (!entry) {
+        return
+      }
+      entry.bytesSent = Math.max(entry.bytesSent ?? 0, transfer.bytesSent)
+      entry.bytesReceived = Math.max(entry.bytesReceived ?? 0, transfer.bytesReceived)
+      if (entry.connectionState !== 'closed') {
+        entry.connectionState = transfer.connectionState
+      }
     },
     listActivity: async (input = {}) => {
       const parsed = ActivityInput.safeParse(input)
@@ -165,7 +194,6 @@ export function createNetworkMonitorService(options: {
     clearActivity: async () => {
       activity = []
       epoch = randomUUID()
-      nextActivityId = 0
       return { epoch }
     },
     subscribe: (listener) => {

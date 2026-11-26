@@ -21,6 +21,9 @@ import {
   STRUCTURED_CHILD_ENV_TO_DELETE
 } from '../environment/structured-session-child-env'
 import { type LinkedSkills, NO_LINKED_SKILLS } from '../../../native-chat/native-chat-skill-roots'
+import { prepareProcessNetworkMonitorEnvironment } from '../../../network-monitor/process-network-monitor-environment'
+import { NETWORK_MONITOR_PROXY_ENV_NAMES } from '../../../daemon/protocol/daemon-network-monitor-protocol'
+import { releaseStructuredAgentNetworkRoute } from './structured-agent-network-route'
 
 /** Where a launch's shared inputs come from. */
 export type StructuredAgentLaunchSources = {
@@ -245,12 +248,26 @@ export function composeStructuredLaunch<L>(
       inheritedEnvToDelete,
       ...(cliRuntimeCommand ? { cliRuntimeCommand } : {})
     })
+    const monitoredEnv = await prepareProcessNetworkMonitorEnvironment({
+      environment: child.env,
+      source: 'agent',
+      sessionId: identity.sessionId
+    })
     return {
       ...launch,
       cwd,
-      env: child.env,
+      env: monitoredEnv,
       envToDelete: child.envToDelete,
-      commandEnv: { ...commandEnv, ...child.commandEnv }
+      commandEnv: {
+        ...commandEnv,
+        ...child.commandEnv,
+        ...Object.fromEntries(
+          NETWORK_MONITOR_PROXY_ENV_NAMES.flatMap((key) =>
+            monitoredEnv[key] === undefined ? [] : [[key, monitoredEnv[key]]]
+          )
+        )
+      },
+      release: releaseStructuredAgentNetworkRoute(launch, monitoredEnv)
     }
   }
 }
@@ -268,7 +285,18 @@ export function composeStructuredLaunchRead<L>(
       identity
     )
     admittedRecord(definition, sources.store, identity.sessionId)
-    return { ...launch, cwd, env, envToDelete: [...inheritedEnvToDelete] }
+    const monitoredEnv = await prepareProcessNetworkMonitorEnvironment({
+      environment: env,
+      source: 'agent',
+      sessionId: identity.sessionId
+    })
+    return {
+      ...launch,
+      cwd,
+      env: monitoredEnv,
+      envToDelete: [...inheritedEnvToDelete],
+      release: releaseStructuredAgentNetworkRoute(launch, monitoredEnv)
+    }
   }
 }
 

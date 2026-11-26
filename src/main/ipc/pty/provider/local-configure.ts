@@ -29,6 +29,10 @@ import { visibleRendererPtys } from '../delivery/visibility-state'
 import { ORCA_LAYOUT_OWNER_IS_MAIN } from '../../../../shared/workspace-layout/layout-owner-switch'
 import { awaitExplicitAgentPluginGuestReadiness } from '../../../agent-hooks/wsl-relay/wsl-agent-plugin-readiness'
 import { prepareAntigravityAccountForLaunch } from '../../../antigravity/native-account-launch'
+import {
+  prepareProcessNetworkMonitorEnvironment,
+  stampProcessNetworkMonitorProfile
+} from '../../../network-monitor/process-network-monitor-environment'
 
 export function configureLocalPtyProvider(args: {
   runtime?: OrcaRuntimeService
@@ -138,7 +142,15 @@ export function configureLocalPtyProvider(args: {
     if (ctx?.isWsl === true) {
       addOrcaWslInteropEnv(env)
     }
-    return env
+    stampProcessNetworkMonitorProfile(
+      env,
+      ctx?.isWsl ? undefined : runtime?.requireStore().getProfileStorageDirectory?.()
+    )
+    return prepareProcessNetworkMonitorEnvironment({
+      environment: env,
+      source: 'terminal',
+      sessionId: id
+    })
   }
   localProvider.configure({
     isHistoryEnabled: () => getSettings?.()?.terminalScopeHistoryByWorktree ?? true,

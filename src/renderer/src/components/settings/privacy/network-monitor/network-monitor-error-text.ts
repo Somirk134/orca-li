@@ -1,17 +1,26 @@
 import type { Translate } from '@/i18n/use-translate'
 
 const conflictMessage = 'Network monitoring settings changed. Reload them and try again.'
+const syncMessage =
+  'Network settings were saved, but the process proxy could not be synchronized. Reload settings and try again.'
 
 function matchesMessage(error: unknown, message: string): boolean {
   return error instanceof Error && error.message.endsWith(message)
 }
 
 export function isNetworkMonitorConflict(error: unknown): boolean {
-  return matchesMessage(error, conflictMessage)
+  return matchesMessage(error, conflictMessage) || matchesMessage(error, syncMessage)
 }
 
 export function networkMonitorErrorText(error: unknown, t: Translate): string {
   const messages = [
+    [
+      syncMessage,
+      t(
+        'settings.networkMonitor.errorProxySync',
+        'Network settings were saved, but the process proxy could not be synchronized. Reload settings and try again.'
+      )
+    ],
     [
       conflictMessage,
       t(

@@ -161,6 +161,7 @@ function parseDaemonEndpointIdentity(value: unknown): DaemonEndpointIdentity | n
     appVersion?: unknown
     spawnerExecPath?: unknown
     providerSpawn?: unknown
+    networkMonitor?: unknown
   }
   if (
     !Number.isSafeInteger(identity.pid) ||
@@ -175,6 +176,7 @@ function parseDaemonEndpointIdentity(value: unknown): DaemonEndpointIdentity | n
   }
   return {
     ...(identity.providerSpawn === true ? { providerSpawn: true as const } : {}),
+    ...(identity.networkMonitor === true ? { networkMonitor: true as const } : {}),
     pid: identity.pid as number,
     startedAtMs: identity.startedAtMs,
     launchNonce: identity.launchNonce,

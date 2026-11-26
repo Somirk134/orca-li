@@ -37,6 +37,7 @@ import { inheritOmpLaunchEnvironment } from './omp-launch-environment'
 import { promoteAgentTeamsShimPath } from './path'
 import type { GetSelectedCodexHomePath } from './types'
 import { clearProviderPtyState } from '../provider/state-cleanup'
+import { preparePersistentPtyNetworkMonitorEnvironment } from '../../../network-monitor/process-network-monitor-environment'
 
 export type PtySpawnCodexResumeDeps = {
   prepareCodexResumeHome: (args: PrepareCodexResumeHomeArgs) => PreparedCodexResumeHome | null
@@ -288,5 +289,12 @@ async function resolvePtySpawnHostEnvForAct(args: PtySpawnHostEnvArgs): Promise<
     }
     throw err
   }
-  return { ...hostEnv, env }
+  return {
+    ...hostEnv,
+    env: await preparePersistentPtyNetworkMonitorEnvironment({
+      environment: env,
+      profileDirectory: deps.runtime?.requireStore().getProfileStorageDirectory?.(),
+      isWsl
+    })
+  }
 }

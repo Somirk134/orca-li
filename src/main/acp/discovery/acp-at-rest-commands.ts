@@ -32,6 +32,8 @@ import {
   runAcpSessionDiscovery,
   type AcpDiscoveryConnection
 } from './acp-session-discovery'
+import { prepareProcessNetworkMonitorEnvironment } from '../../network-monitor/process-network-monitor-environment'
+import { takeProcessNetworkMonitorRelease } from '../../network-monitor/process-network-monitor-route-release'
 
 export type AcpAtRestCommandDeps = AcpLaunchInvocationDeps & {
   resolveWorkspacePath: (workspaceId: string) => Promise<string>
@@ -110,6 +112,7 @@ export class AcpAtRestCommandCatalog extends AtRestCommandCatalog {
           }
           let folder: Awaited<ReturnType<typeof acpRunFolder>> | undefined
           let owned: AcpDiscoveryConnection | undefined
+          let releaseNetwork = (): void => {}
           try {
             check()
             const invocation = await awaitAcpDiscovery(
@@ -178,9 +181,15 @@ export class AcpAtRestCommandCatalog extends AtRestCommandCatalog {
               folderArgs = listing.sessionFolderArgs(folder.path)
               check()
             }
+            const monitoredEnv = await prepareProcessNetworkMonitorEnvironment({
+              environment: { ...launch.env, ...skill?.env },
+              source: 'agent'
+            })
+            releaseNetwork = takeProcessNetworkMonitorRelease(monitoredEnv)
+            check()
             const connection = (deps.connect ?? createAcpAgentConnection)({
               ...launch,
-              env: { ...launch.env, ...skill?.env },
+              env: monitoredEnv,
               args: [
                 ...invocation.prefixArgs,
                 ...spec.args({ fullAccess: false, pluginDirs: skill?.pluginDirs ?? [] }),
@@ -189,6 +198,7 @@ export class AcpAtRestCommandCatalog extends AtRestCommandCatalog {
               ]
             })
             owned = connection
+            connection.onExit(releaseNetwork)
             unclosed.add(connection)
             const discovery = runAcpSessionDiscovery(connection, signal, (checkSession) =>
               readAcpSessionCommands({
@@ -235,6 +245,9 @@ export class AcpAtRestCommandCatalog extends AtRestCommandCatalog {
             await folder?.remove()
             folder = undefined
           } finally {
+            if (!owned || owned.rootVerdict === 'exited') {
+              releaseNetwork()
+            }
             if (!owned) {
               await folder?.remove()
             }

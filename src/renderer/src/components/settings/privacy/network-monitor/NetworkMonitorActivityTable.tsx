@@ -2,6 +2,7 @@ import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/class-names'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { uiDateTimeFormat } from '@/i18n/ui-intl-formatters'
+import { formatBytes } from '../../../../../../shared/text/format-bytes'
 import type {
   NetworkMonitorActivity,
   NetworkMonitorRule
@@ -25,7 +26,9 @@ export function NetworkMonitorActivityTable({
   const sourceLabels = {
     'app-http': t('settings.networkMonitor.sourceApp', 'App HTTP client'),
     desktop: t('settings.networkMonitor.sourceDesktop', 'Desktop'),
-    browser: t('settings.networkMonitor.sourceBrowser', 'Embedded browser')
+    browser: t('settings.networkMonitor.sourceBrowser', 'Embedded browser'),
+    terminal: t('settings.networkMonitor.sourceTerminal', 'Terminal proxy'),
+    agent: t('settings.networkMonitor.sourceAgent', 'Agent proxy')
   }
   const decisionLabels = {
     allowed: t('settings.networkMonitor.allowed', 'Allowed'),
@@ -83,6 +86,25 @@ export function NetworkMonitorActivityTable({
                 )}
               >
                 {decisionLabels[entry.decision]}
+                {entry.bytesSent !== undefined && entry.bytesReceived !== undefined ? (
+                  <p className="mt-0.5 whitespace-nowrap text-muted-foreground">
+                    {t(
+                      'settings.networkMonitor.transferred',
+                      'Sent {{sent}} · received {{received}}',
+                      {
+                        sent: formatBytes(entry.bytesSent),
+                        received: formatBytes(entry.bytesReceived)
+                      }
+                    )}
+                  </p>
+                ) : null}
+                {entry.connectionState ? (
+                  <p className="mt-0.5 text-muted-foreground">
+                    {entry.connectionState === 'open'
+                      ? t('settings.networkMonitor.connectionOpen', 'Connection open')
+                      : t('settings.networkMonitor.connectionClosed', 'Connection closed')}
+                  </p>
+                ) : null}
               </td>
               <td className="px-3 py-2 align-top">{sourceLabels[entry.source]}</td>
               <td className="px-3 py-2 whitespace-nowrap align-top">

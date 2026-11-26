@@ -29,6 +29,7 @@ import { destroyPtyProcess } from './local-pty-termination'
 import { updateHistoryEnvForFallback } from '../../pty/history/terminal-history'
 import type { PtySpawnOptions } from '../pty/provider-contract'
 import type { PtySpawnResult } from '../pty/spawn-result'
+import { takeProcessNetworkMonitorRelease } from '../../network-monitor/process-network-monitor-route-release'
 
 export async function spawnLocalPty(
   args: PtySpawnOptions,
@@ -89,92 +90,104 @@ export async function spawnLocalPty(
       plan
     })
     const finalEnv = envResult instanceof Promise ? await envResult : envResult
-    throwIfCanceled()
-    enforceLocalPtySpawnEnvironmentOverrides(args, finalEnv)
-    const historyResult = finalizeLocalPtySpawnEnvironment({
-      spawn: args,
-      getOptions,
-      plan,
-      env: finalEnv
-    })
-
-    const fallbackHistory = historyResult?.historyDir ? historyResult : undefined
-    const [spawn] = await Promise.all([loadLocalPtyRuntimeSpawn(), prepareMacosTccLoginShell()])
-    return reserveLocalPtySpawn(id, async () => {
-      const checkCanceled = (): void => {
-        throwIfCanceled()
-        if (args.signal?.aborted) {
-          throw new Error('client_disconnected')
-        }
-      }
-      checkCanceled()
-      // Preflight can yield to a same-id winner; attach before creating another shell.
-      const concurrentWinner = reattachId ? reattachLocalPty(id, args.cols, args.rows) : null
-      if (concurrentWinner) {
-        return concurrentWinner
-      }
-      const pendingSpawn = spawn({
-        shellPath: plan.shellPath,
-        shellArgs: plan.shellArgs,
-        cols: args.cols,
-        rows: args.rows,
-        cwd: plan.effectiveCwd,
-        env: finalEnv,
-        termName: finalEnv.TERM,
-        signal: args.signal ? AbortSignal.any([args.signal, cancellation]) : cancellation,
-        getShellReadyConfig: plan.getFallbackShellReadyConfig,
-        preLaunchEnv: plan.primaryPreLaunchEnv,
-        // Correct fallback HISTFILE before spawn; zsh_history cannot serve a bash fallback.
-        onBeforeFallbackSpawn: fallbackHistory
-          ? (env, fallbackShell) => updateHistoryEnvForFallback(env, fallbackShell, fallbackHistory)
-          : undefined,
-        windowsFallbackAttempts: plan.windowsFallbackAttempts
-      })
-      const spawnResult = pendingSpawn instanceof Promise ? await pendingSpawn : pendingSpawn
-      try {
-        checkCanceled()
-      } catch (error) {
-        try {
-          spawnResult.process.kill('SIGKILL')
-        } finally {
-          destroyPtyProcess(spawnResult.process)
-        }
-        throw error
-      }
-      args.onPtySpawnCommitted?.()
-      plan.shellPath = spawnResult.shellPath
-      // The winning Windows fallback may embed startup in argv; its flag prevents duplicate stdin delivery.
-      if (spawnResult.startupCommandDeliveredInShellArgs !== undefined) {
-        plan.startupCommandDeliveredInShellArgs = spawnResult.startupCommandDeliveredInShellArgs
-      }
-      if (args.command && plan.getFallbackShellReadyConfig) {
-        plan.shellReadyLaunch = plan.getFallbackShellReadyConfig(plan.shellPath)
-      }
-
-      if (process.platform !== 'win32') {
-        finalEnv.SHELL = plan.shellPath
-      }
-
-      const proc = spawnResult.process
-      const spawnedShellIsWsl =
-        process.platform === 'win32' &&
-        pathWin32.basename(plan.shellPath).toLowerCase() === 'wsl.exe'
-      const spawnedWslDistro = spawnedShellIsWsl
-        ? (plan.launchWslDistro ?? undefined)
-        : process.platform === 'win32'
-          ? null
-          : undefined
-      return activateLocalPtySession({
-        id,
-        incarnationId,
+    const releaseNetworkRoute = takeProcessNetworkMonitorRelease(finalEnv)
+    let routeTransferred = false
+    try {
+      throwIfCanceled()
+      enforceLocalPtySpawnEnvironmentOverrides(args, finalEnv)
+      const historyResult = finalizeLocalPtySpawnEnvironment({
         spawn: args,
         getOptions,
         plan,
-        env: finalEnv,
-        proc,
-        reportsChildExitStatus: spawnResult.reportsChildExitStatus !== false,
-        spawnedWslDistro
+        env: finalEnv
       })
-    })
+
+      const fallbackHistory = historyResult?.historyDir ? historyResult : undefined
+      const [spawn] = await Promise.all([loadLocalPtyRuntimeSpawn(), prepareMacosTccLoginShell()])
+      return await reserveLocalPtySpawn(id, async () => {
+        const checkCanceled = (): void => {
+          throwIfCanceled()
+          if (args.signal?.aborted) {
+            throw new Error('client_disconnected')
+          }
+        }
+        checkCanceled()
+        // Preflight can yield to a same-id winner; attach before creating another shell.
+        const concurrentWinner = reattachId ? reattachLocalPty(id, args.cols, args.rows) : null
+        if (concurrentWinner) {
+          return concurrentWinner
+        }
+        const pendingSpawn = spawn({
+          shellPath: plan.shellPath,
+          shellArgs: plan.shellArgs,
+          cols: args.cols,
+          rows: args.rows,
+          cwd: plan.effectiveCwd,
+          env: finalEnv,
+          termName: finalEnv.TERM,
+          signal: args.signal ? AbortSignal.any([args.signal, cancellation]) : cancellation,
+          getShellReadyConfig: plan.getFallbackShellReadyConfig,
+          preLaunchEnv: plan.primaryPreLaunchEnv,
+          // Correct fallback HISTFILE before spawn; zsh_history cannot serve a bash fallback.
+          onBeforeFallbackSpawn: fallbackHistory
+            ? (env, fallbackShell) =>
+                updateHistoryEnvForFallback(env, fallbackShell, fallbackHistory)
+            : undefined,
+          windowsFallbackAttempts: plan.windowsFallbackAttempts
+        })
+        const spawnResult = pendingSpawn instanceof Promise ? await pendingSpawn : pendingSpawn
+        try {
+          checkCanceled()
+        } catch (error) {
+          try {
+            spawnResult.process.kill('SIGKILL')
+          } finally {
+            destroyPtyProcess(spawnResult.process)
+          }
+          throw error
+        }
+        args.onPtySpawnCommitted?.()
+        plan.shellPath = spawnResult.shellPath
+        // The winning Windows fallback may embed startup in argv; its flag prevents duplicate stdin delivery.
+        if (spawnResult.startupCommandDeliveredInShellArgs !== undefined) {
+          plan.startupCommandDeliveredInShellArgs = spawnResult.startupCommandDeliveredInShellArgs
+        }
+        if (args.command && plan.getFallbackShellReadyConfig) {
+          plan.shellReadyLaunch = plan.getFallbackShellReadyConfig(plan.shellPath)
+        }
+
+        if (process.platform !== 'win32') {
+          finalEnv.SHELL = plan.shellPath
+        }
+
+        const proc = spawnResult.process
+        proc.onExit(releaseNetworkRoute)
+        const spawnedShellIsWsl =
+          process.platform === 'win32' &&
+          pathWin32.basename(plan.shellPath).toLowerCase() === 'wsl.exe'
+        const spawnedWslDistro = spawnedShellIsWsl
+          ? (plan.launchWslDistro ?? undefined)
+          : process.platform === 'win32'
+            ? null
+            : undefined
+        const activated = activateLocalPtySession({
+          id,
+          incarnationId,
+          spawn: args,
+          getOptions,
+          plan,
+          env: finalEnv,
+          proc,
+          reportsChildExitStatus: spawnResult.reportsChildExitStatus !== false,
+          spawnedWslDistro
+        })
+        routeTransferred = true
+        return activated
+      })
+    } finally {
+      if (!routeTransferred) {
+        releaseNetworkRoute()
+      }
+    }
   })
 }

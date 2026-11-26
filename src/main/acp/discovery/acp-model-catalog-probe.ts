@@ -6,7 +6,6 @@ import {
 } from '../../native-chat/agent-launch/structured-agent-command-resolution'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
-import type { AgentCliVersionReader } from '../../agent-launch/preflight/agent-cli-version-probe'
 import type {
   AgentModelCatalogProgress,
   AgentModelCatalogProbe,
@@ -17,14 +16,9 @@ import {
   runAgentModelCatalogListing,
   runAgentModelCatalogSession
 } from '../../native-chat/agent-model-catalog/agent-model-catalog-probe-runner'
-import type { ProviderProcessLaunch } from '../../provider-process/provider-process-launch'
-import type { ProviderAcquisitionConnection } from '../../provider-process/provider-acquisition-starts'
 import { enterAcpListingGate } from './acp-listing-launch-gate'
 import type { AgentSessionModelOption } from '../../../shared/agent-session/options/model-catalog/agent-session-model-option'
-import {
-  createAcpAgentConnection,
-  type AcpAgentConnectionOptions
-} from '../process/acp-agent-connection'
+import { createAcpAgentConnection } from '../process/acp-agent-connection'
 import { acpClientInfo } from '../launch/acp-client-info'
 import { acpRunFolder } from '../launch/acp-private-temp'
 import { acpListingDependsOnRelease, acpModelListingForRelease } from './acp-model-discovery-policy'
@@ -33,13 +27,9 @@ import { checkAcpLaunchVersion } from '../launch/acp-launch-version'
 import { prepareAcpListingAccount } from './acp-listing-account'
 import { acpLaunchSpecForAccount } from '../launch/acp-launch-command'
 import { agentSessionAccountHomePath } from '../../../shared/agent-session/lifecycle/accounts/agent-session-account-home'
-import {
-  resolveAcpLaunchInvocation,
-  type AcpLaunchInvocationDeps
-} from '../launch/acp-structured-launch-resolution'
+import { resolveAcpLaunchInvocation } from '../launch/acp-structured-launch-resolution'
 import {
   readSessionModels,
-  type AcpModelCatalogConnection,
   type AcpModelCatalogSessionConnection
 } from './acp-listing-session-models'
 import { AcpAgentExitedError } from '../transport/acp-errors'
@@ -47,19 +37,10 @@ import { signedOutAsUnavailable } from './acp-listing-signed-out'
 import { discardAcpListingSessions } from './acp-listing-session-discard'
 import { sealSharedToolProcessChild } from '../../runtime/agent-session/environment/structured-session-child-env'
 import { usesModelSpecificAcpEfforts } from '../../../shared/agent-session/options/model-catalog/agent-model-catalog-ownership'
-
-type AcpListingConnect<C> = (
-  launch: ProviderProcessLaunch,
-  options: AcpAgentConnectionOptions
-) => C & ProviderAcquisitionConnection
-
-export type AcpModelCatalogProbeDeps = AcpLaunchInvocationDeps & {
-  resolveSavedEnvironment?: () => Promise<Record<string, string>>
-  probeVersion?: AgentCliVersionReader
-  connect?: AcpListingConnect<AcpModelCatalogConnection>
-  connectSession?: AcpListingConnect<AcpModelCatalogSessionConnection>
-  runListing?: typeof runAgentModelCatalogListing
-}
+import { prepareProcessNetworkMonitorEnvironment } from '../../network-monitor/process-network-monitor-environment'
+import { takeProcessNetworkMonitorRelease } from '../../network-monitor/process-network-monitor-route-release'
+import type { AcpModelCatalogProbeDeps } from './acp-model-catalog-probe-types'
+export type { AcpModelCatalogProbeDeps } from './acp-model-catalog-probe-types'
 
 /** Uses the same binary, account and scrubbed environment as chats. */
 export function createAcpModelCatalogProbe(
@@ -132,8 +113,15 @@ export function createAcpModelCatalogProbe(
         const gate = enterAcpListingGate(spec.launchGate, options.signal)
         let models: AgentSessionModelOption[]
         let attemptedModels: string[] | undefined
+        let releaseNetwork = (): void => {}
         try {
-          await prepareAcpListingAccount(spec, env, antigravityChatAuth, () =>
+          const monitoredEnv = await prepareProcessNetworkMonitorEnvironment({
+            environment: env,
+            source: 'agent'
+          })
+          releaseNetwork = takeProcessNetworkMonitorRelease(monitoredEnv)
+          gate.signal?.throwIfAborted()
+          await prepareAcpListingAccount(spec, monitoredEnv, antigravityChatAuth, () =>
             assertStructuredAgentResolutionCurrent(operation)
           )
           const launch = {
@@ -142,8 +130,8 @@ export function createAcpModelCatalogProbe(
             cwd,
             // A shared tool process started by this listing keeps its environment for later chats.
             ...(spec.sharedToolProcess
-              ? sealSharedToolProcessChild(env, envToDelete)
-              : { env, envToDelete })
+              ? sealSharedToolProcessChild(monitoredEnv, envToDelete)
+              : { env: monitoredEnv, envToDelete })
           }
           // Chats send this identity, and some servers list models only to clients they allowlist.
           const connectionOptions = { clientInfo: acpClientInfo(spec, version ?? release.version) }
@@ -159,7 +147,7 @@ export function createAcpModelCatalogProbe(
                 command,
                 args: [...prefixArgs, ...listing.args],
                 cwd: workspace || cwd,
-                env,
+                env: monitoredEnv,
                 envToDelete
               },
               { site: `${spec.agent}-model-catalog-probe`, signal: gate.signal, timeoutMs: null }
@@ -276,6 +264,7 @@ export function createAcpModelCatalogProbe(
         } catch (error) {
           throw gate.stopped(error)
         } finally {
+          releaseNetwork()
           gate.leave()
         }
         if (models.length === 0) {

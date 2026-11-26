@@ -2,7 +2,7 @@ import {
   NetworkMonitorConfigureParams,
   NetworkMonitorListActivityParams
 } from '../../../../../shared/rpc-contract/network-monitor/network-monitor-params'
-import { getNetworkMonitorService } from '../../../../network-monitor/network-monitor-service'
+import { getNetworkMonitorHostApi } from '../../../../network-monitor/network-monitor-host-api'
 import type { RuntimeStore } from '../../../construction/runtime-store-contract'
 import { defineMethod } from '../../core'
 
@@ -11,7 +11,7 @@ function getRuntimeNetworkMonitorService(store: RuntimeStore) {
   if (!profileDirectory) {
     throw new Error('Network monitoring is not supported on this host.')
   }
-  return getNetworkMonitorService(profileDirectory)
+  return getNetworkMonitorHostApi(profileDirectory)
 }
 
 export const NETWORK_MONITOR_METHODS = [

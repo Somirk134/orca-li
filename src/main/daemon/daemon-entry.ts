@@ -179,6 +179,7 @@ async function main(): Promise<void> {
   daemon = await startDaemon({
     socketPath,
     tokenPath,
+    ...(process.env.ORCA_USER_DATA_PATH ? { userDataPath: process.env.ORCA_USER_DATA_PATH } : {}),
     providerSpawn:
       process.platform === 'darwin' &&
       process.ppid === 1 &&

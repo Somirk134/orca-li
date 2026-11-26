@@ -3,7 +3,7 @@ export type NetworkMonitorRule = {
   includeSubdomains: boolean
 }
 
-export type NetworkMonitorSource = 'app-http' | 'desktop' | 'browser'
+export type NetworkMonitorSource = 'app-http' | 'desktop' | 'browser' | 'terminal' | 'agent'
 export type NetworkMonitorProtocol = 'http' | 'https' | 'ws' | 'wss'
 export type NetworkMonitorDecision = 'allowed' | 'blocked' | 'unavailable'
 
@@ -12,6 +12,7 @@ export type NetworkMonitorState = {
   rules: NetworkMonitorRule[]
   revision: string
   status: 'ready' | 'unavailable'
+  processProxy?: 'ready' | 'not-started' | 'unsupported' | 'unavailable'
 }
 
 export type NetworkMonitorActivity = {
@@ -23,6 +24,10 @@ export type NetworkMonitorActivity = {
   source: NetworkMonitorSource
   decision: NetworkMonitorDecision
   matchedRule?: NetworkMonitorRule
+  sessionId?: string
+  bytesSent?: number
+  bytesReceived?: number
+  connectionState?: 'open' | 'closed'
 }
 
 export type NetworkMonitorActivityPage = {
@@ -39,6 +44,7 @@ export type NetworkMonitorConfigInput = {
 export type NetworkMonitorEvaluation = {
   decision: NetworkMonitorDecision
   matchedRule?: NetworkMonitorRule
+  activityId?: number
 }
 
 export type NetworkMonitorApi = {
@@ -50,7 +56,16 @@ export type NetworkMonitorApi = {
 
 export type NetworkMonitorService = NetworkMonitorApi & {
   ready: Promise<void>
-  evaluate(url: string, source: NetworkMonitorSource): NetworkMonitorEvaluation | null
+  reload(): Promise<NetworkMonitorState>
+  evaluate(
+    url: string,
+    source: NetworkMonitorSource,
+    context?: { sessionId?: string }
+  ): NetworkMonitorEvaluation | null
+  recordTransfer(
+    activityId: number,
+    transfer: { bytesSent: number; bytesReceived: number; connectionState: 'open' | 'closed' }
+  ): void
   shouldIntercept(): boolean
   subscribe(listener: () => void): () => void
 }

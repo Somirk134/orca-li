@@ -36,10 +36,12 @@ import {
 import type { DaemonRequest } from '../protocol/daemon-rpc-contract'
 import { sendDaemonTransientFact } from './daemon-transient-fact-delivery'
 import { answerDaemonControlRequest } from './daemon-control-request'
+import { DaemonNetworkMonitorRegistry } from '../network-monitor/daemon-network-monitor-registry'
+import { answerNetworkMonitorRequest } from '../network-monitor/daemon-network-monitor-requests'
+import { networkMonitoredPtySpawn } from '../network-monitor/daemon-network-monitor-spawn'
+import { daemonServerLifecycleDefaults, startDaemonServer } from './daemon-server-startup'
 
 export class DaemonServer {
-  private static readonly INITIAL_ADOPTION_TIMEOUT_MS = 2 * 60 * 1000
-
   private readonly log: DaemonFileLog
   readonly automaticWork: DaemonAutomaticWorkGuard
   readonly host: TerminalHost
@@ -57,9 +59,15 @@ export class DaemonServer {
   private stopStreamBacklogProbe: () => void = () => {}
   private readonly terminalPolicy: HostTerminalPolicy
   private terminalPolicyNonce = ''
+  private readonly networkMonitor: DaemonNetworkMonitorRegistry | undefined
 
   constructor(options: DaemonServerOptions) {
     this.log = options.log ?? createNoopDaemonFileLog()
+    this.networkMonitor = options.userDataPath
+      ? new DaemonNetworkMonitorRegistry(options.userDataPath, () =>
+          this.lifecycle.reevaluateIdleShutdown()
+        )
+      : undefined
     this.terminalPolicy = options.terminalLimitPolicy ?? new HostTerminalPolicy()
     this.automaticWork = new DaemonAutomaticWorkGuard({
       markerPath: options.automaticWorkMarkerPath,
@@ -71,7 +79,7 @@ export class DaemonServer {
       ownsEndpoint: () => !this.endpoint.lost
     })
     this.host = new TerminalHost({
-      spawnSubprocess: options.spawnSubprocess,
+      spawnSubprocess: networkMonitoredPtySpawn(options.spawnSubprocess, this.networkMonitor),
       spawnGate: this.automaticWork.gate,
       reportReadinessEvent: (event, details) => this.log.log(event, details),
       onSessionReaped: (sessionId) => {
@@ -132,7 +140,8 @@ export class DaemonServer {
         entryPath: options.entryPath ?? null,
         appVersion: options.appVersion ?? null,
         spawnerExecPath: options.spawnerExecPath ?? null,
-        ...(this.providerWork.providerSpawn ? { providerSpawn: true as const } : {})
+        ...(this.providerWork.providerSpawn ? { providerSpawn: true as const } : {}),
+        ...(this.networkMonitor ? { networkMonitor: true as const } : {})
       },
       log: this.log,
       streamDataBatcher: this.streamDataBatcher,
@@ -181,23 +190,13 @@ export class DaemonServer {
       isServing: () => this.lifecycle.isAcceptingWork(),
       onOwnershipLost: () => this.lifecycle.onEndpointOwnershipLost()
     })
-    const lifecycleClock = options.initialAdoptionTestConfig?.clock ?? {
-      setTimeout: (callback: () => void, delayMs: number) => setTimeout(callback, delayMs).unref(),
-      clearTimeout: (handle: unknown) => clearTimeout(handle as ReturnType<typeof setTimeout>),
-      now: () => Date.now()
-    }
     this.lifecycle = new DaemonServerLifecycle({
       protocolVersion,
-      initialAdoptionTimeoutMs:
-        options.initialAdoptionTestConfig?.timeoutMs ?? DaemonServer.INITIAL_ADOPTION_TIMEOUT_MS,
-      clock: lifecycleClock,
+      ...daemonServerLifecycleDefaults(options),
       endpoint: this.endpoint,
       log: this.log,
       isIdle: () => this.isIdle(),
-      disposeResources: () => this.disposeResources(),
-      onIdleShutdown: options.onIdleShutdown ?? (() => {}),
-      onRpcShutdown: options.onRpcShutdown ?? (() => {}),
-      onShutdownRequested: options.onShutdownRequested ?? (() => {})
+      disposeResources: () => this.disposeResources()
     })
     this.admission = new DaemonTerminalAdmission({
       host: this.host,
@@ -238,18 +237,13 @@ export class DaemonServer {
   }
 
   async start(): Promise<void> {
-    await this.terminalPolicy.start((event, details) => this.log.log(event, details))
-    if (!this.lifecycle.isAcceptingWork()) {
-      return
-    }
-    try {
-      await this.lifecycle.start((socket) => this.connections.accept(socket))
-    } catch (error) {
-      this.terminalPolicy.dispose()
-      throw error
-    }
-    // Only the endpoint winner may inspect or rewrite the automatic-work marker.
-    this.automaticWork.start()
+    return startDaemonServer(
+      this.terminalPolicy,
+      this.lifecycle,
+      this.automaticWork,
+      this.log,
+      (socket) => this.connections.accept(socket)
+    )
   }
 
   shutdown(): Promise<void> {
@@ -261,6 +255,7 @@ export class DaemonServer {
     return (
       this.admission.inFlight === 0 &&
       !this.host.hasLiveSessions() &&
+      !this.networkMonitor?.hasRoutes() &&
       (this.endpoint.lost || noClients)
     )
   }
@@ -279,6 +274,7 @@ export class DaemonServer {
       })
     }
     this.streamDataBatcher.clear()
+    await this.networkMonitor?.close()
     this.historySeedTransfers.dispose()
     // Clearing earlier could make a crash during PTY teardown look like orderly shutdown.
     this.automaticWork.stop()
@@ -287,11 +283,7 @@ export class DaemonServer {
     this.connections.dispose()
   }
 
-  private async handleRequest(
-    socket: Socket,
-    clientId: string,
-    request: DaemonRequest
-  ): Promise<void> {
+  private handleRequest(socket: Socket, clientId: string, request: DaemonRequest): Promise<void> {
     return answerDaemonControlRequest(
       socket,
       request,
@@ -303,6 +295,12 @@ export class DaemonServer {
           this.providerWork.acceptsProviderWork
         ) ??
         answerProviderRequest(request, this.connections.get(clientId), socket, this.providerWork) ??
+        answerNetworkMonitorRequest(
+          request,
+          this.connections.get(clientId),
+          socket,
+          this.networkMonitor
+        ) ??
         answerAutomaticWorkRequest(request, this.automaticWork, this.endpoint) ??
         this.requestRouter.route(clientId, request),
       () => this.lifecycle.startPendingShutdownReply(clientId, request.id)

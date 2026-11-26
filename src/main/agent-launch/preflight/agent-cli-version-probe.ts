@@ -9,6 +9,7 @@ import {
 import { runProcess } from '@orca/process-host'
 import { agentCliMinimumVersion } from './agent-cli-minimum-version'
 import type { ProcessSpec } from '@orca/process-host/process-spec'
+import { withProcessNetworkMonitorEnvironment } from '../../network-monitor/process-network-monitor-run'
 
 function warnRefused(program: string, why: string, output = ''): void {
   const said = output.trim().replace(/\s+/g, ' ').slice(0, 200)
@@ -61,24 +62,30 @@ export async function readAgentCliVersion(
   assertStructuredAgentResolutionCurrent(operation)
   let result
   try {
-    result = await runProcess({
-      ...launch,
-      args: [...prefixArgs, '--version'],
-      terminationBarrier: true,
-      signal: operation?.signal,
-      timeoutMs:
-        timeoutMs === null
-          ? null
-          : Math.max(
-              1,
-              Math.min(
-                timeoutMs,
-                operation?.deadline === undefined ? Infinity : operation.deadline - Date.now()
-              )
-            ),
-      maxOutputBytes: 4_096,
-      killOnOutputLimit: true
-    })
+    result = await withProcessNetworkMonitorEnvironment(
+      launch.env ?? process.env,
+      (env) =>
+        runProcess({
+          ...launch,
+          env,
+          args: [...prefixArgs, '--version'],
+          terminationBarrier: true,
+          signal: operation?.signal,
+          timeoutMs:
+            timeoutMs === null
+              ? null
+              : Math.max(
+                  1,
+                  Math.min(
+                    timeoutMs,
+                    operation?.deadline === undefined ? Infinity : operation.deadline - Date.now()
+                  )
+                ),
+          maxOutputBytes: 4_096,
+          killOnOutputLimit: true
+        }),
+      operation?.signal
+    )
   } catch (error) {
     assertStructuredAgentResolutionCurrent(operation)
     warnRefused(input.program, `did not start (${String(error)})`)

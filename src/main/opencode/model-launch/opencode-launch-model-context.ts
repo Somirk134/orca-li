@@ -14,6 +14,7 @@ import type { ProviderChild } from '../../provider-process/provider-child'
 import { createProviderSpawnSpec } from '../../provider-process/provider-process-supervisor'
 import { stopSupervisedChildProcess } from '../../provider-process/supervised-child-process-stop'
 import { spawnProviderProcess } from '../../provider-process/provider-process-spawn'
+import { withProcessNetworkMonitorEnvironment } from '../../network-monitor/process-network-monitor-run'
 
 const OPENCODE_PREFLIGHT_KILL_SITE = 'opencode-launch-model-preflight'
 const SUPERVISOR_PIPE_CLOSE_MS = 1_000
@@ -48,6 +49,19 @@ export function parseOpenCodeLaunchModelContext(options: {
 }
 
 export async function probeOpenCodeLaunchModelContext(options: {
+  executable: string
+  cwd: string
+  env: NodeJS.ProcessEnv
+  signal?: AbortSignal
+}): Promise<OpenCodeLaunchModelContext | null> {
+  return withProcessNetworkMonitorEnvironment(
+    options.env,
+    (env) => probeMonitoredOpenCodeContext({ ...options, env }),
+    options.signal
+  )
+}
+
+async function probeMonitoredOpenCodeContext(options: {
   executable: string
   cwd: string
   env: NodeJS.ProcessEnv

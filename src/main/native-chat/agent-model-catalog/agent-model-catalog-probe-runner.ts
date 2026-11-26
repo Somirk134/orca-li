@@ -12,6 +12,9 @@ import { providerLaunchFailed } from '../../provider-process/provider-executable
 import { withLostProviderOutcome } from '../../provider-process/provider-process-exit-status'
 import { agentSessionFailureFact } from '../../../shared/agent-session/failures/agent-session-failure'
 import { agentSessionFailureWords } from '../../../shared/agent-session/failures/agent-session-failure-words'
+import { resolveProviderChildEnv } from '../../provider-process/provider-process-launch'
+import { withProcessNetworkMonitorEnvironment } from '../../network-monitor/process-network-monitor-run'
+import { processEnvWithoutAgentSession } from '../../../shared/agent-launch/startup/parent-agent-session-env'
 
 // Allow cold network-backed listings; timed-out pickers retain their existing catalog.
 export const AGENT_MODEL_CATALOG_PROBE_TIMEOUT_MS = 15_000
@@ -68,6 +71,20 @@ export type AgentModelCatalogRunnerOptions = {
 
 /** Bound the listing and await child teardown before success, failure or cancellation settles. */
 export async function runAgentModelCatalogListing(
+  launch: AgentModelCatalogListingLaunch,
+  options: AgentModelCatalogRunnerOptions
+): Promise<string> {
+  return withProcessNetworkMonitorEnvironment(
+    resolveProviderChildEnv(
+      launch,
+      options.inheritedEnv ?? processEnvWithoutAgentSession(options.platform)
+    ),
+    (env) => runMonitoredListing({ ...launch, env: undefined }, { ...options, inheritedEnv: env }),
+    options.signal
+  )
+}
+
+async function runMonitoredListing(
   launch: AgentModelCatalogListingLaunch,
   options: AgentModelCatalogRunnerOptions
 ): Promise<string> {

@@ -16,6 +16,7 @@ export type DaemonStartOptions = {
   appVersion?: string
   spawnerExecPath?: string
   providerSpawn?: boolean
+  userDataPath?: string
   /** Direct-construction seam for versioned protocol fixtures; never CLI/env configured. */
   protocolVersion?: number
   spawnSubprocess: DaemonServerOptions['spawnSubprocess']
@@ -60,6 +61,7 @@ export async function startDaemon(opts: DaemonStartOptions): Promise<DaemonHandl
     ...(opts.spawnerExecPath ? { spawnerExecPath: opts.spawnerExecPath } : {}),
     ...(opts.protocolVersion !== undefined ? { protocolVersion: opts.protocolVersion } : {}),
     providerSpawn: opts.providerSpawn,
+    ...(opts.userDataPath ? { userDataPath: opts.userDataPath } : {}),
     spawnSubprocess: opts.spawnSubprocess,
     ...(opts.preparePtySpawn ? { preparePtySpawn: opts.preparePtySpawn } : {}),
     ...(opts.onPtySessionExit ? { onPtySessionExit: opts.onPtySessionExit } : {}),

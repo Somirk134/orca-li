@@ -36,6 +36,7 @@ type DaemonClientConnectionOptions = {
     appVersion: string | null
     spawnerExecPath: string | null
     providerSpawn?: true
+    networkMonitor?: true
   }
   log: DaemonFileLog
   streamDataBatcher: DaemonStreamDataBatcher
@@ -172,6 +173,7 @@ export class DaemonClientConnections {
           ? {
               daemonIdentity: {
                 ...(identity.providerSpawn ? { providerSpawn: true } : {}),
+                ...(identity.networkMonitor ? { networkMonitor: true } : {}),
                 pid: process.pid,
                 startedAtMs: identity.startedAtMs,
                 launchNonce: identity.launchNonce,

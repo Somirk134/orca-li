@@ -25,6 +25,7 @@ import {
   hostShellEnvironmentRevision
 } from '../environment/structured-agent-shell-environment'
 import { usageLimitAccountSources } from './usage-limit-account-usage'
+import { stampProcessNetworkMonitorProfile } from '../../../network-monitor/process-network-monitor-environment'
 
 export abstract class RuntimeStructuredAgentHost extends OrcaRuntimeWithStartTuiIdleVisibleReadProbe {
   /** Apply the host-owning desktop's account overlay to configured agent environment. */
@@ -32,7 +33,10 @@ export abstract class RuntimeStructuredAgentHost extends OrcaRuntimeWithStartTui
     agent: StructuredAgentId,
     settings: Partial<StructuredAgentLaunchEnvSettings>
   ) {
-    return structuredAgentLaunchEnv(agent, settings, this.accounts.hostLaunchEnvFor(agent))
+    return stampProcessNetworkMonitorProfile(
+      structuredAgentLaunchEnv(agent, settings, this.accounts.hostLaunchEnvFor(agent)),
+      this.requireStore().getProfileStorageDirectory?.()
+    )
   }
 
   protected structuredAgentCatalogDependencies(): StructuredAgentModelCatalogDeps {

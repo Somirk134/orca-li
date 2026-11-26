@@ -10,6 +10,7 @@ import {
   RUNTIME_SOURCE_INCARNATION_ENV,
   RUNTIME_SOURCE_PROFILE_PATH_ENV
 } from '../../../../shared/remote-runtime/host-catalog/runtime-source-env'
+import { NETWORK_MONITOR_PROXY_ENV_NAMES } from '../../../daemon/protocol/daemon-network-monitor-protocol'
 
 /** The names that route Orca's CLI, as the seal sets them; a shared process's tools need them too,
  *  and one the seal left unset must not keep the value of whoever started the shared process. */
@@ -20,7 +21,8 @@ const THIS_APP_CLI_ENV = [
   ...REMOTE_RUNTIME_SELECTOR_ENV_KEYS,
   RUNTIME_SOURCE_ID_ENV,
   RUNTIME_SOURCE_INCARNATION_ENV,
-  RUNTIME_SOURCE_PROFILE_PATH_ENV
+  RUNTIME_SOURCE_PROFILE_PATH_ENV,
+  ...NETWORK_MONITOR_PROXY_ENV_NAMES
 ]
 
 /** Every name `sharedToolProcessSessionEnv` gives a session's tools. */

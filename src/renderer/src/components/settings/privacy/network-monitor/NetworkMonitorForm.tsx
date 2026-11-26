@@ -15,8 +15,47 @@ import { NetworkMonitorRules } from './NetworkMonitorRules'
 import { NetworkMonitorResetDialog } from './NetworkMonitorResetDialog'
 import { isNetworkMonitorConflict, networkMonitorErrorText } from './network-monitor-error-text'
 
+async function runNetworkMonitorRequest(
+  request: () => Promise<void>,
+  isMounted: () => boolean,
+  onFailure: (error: unknown) => void,
+  onComplete: () => void
+): Promise<boolean> {
+  try {
+    await request()
+    return isMounted()
+  } catch (error) {
+    if (isMounted()) {
+      onFailure(error)
+    }
+    return false
+  } finally {
+    if (isMounted()) {
+      onComplete()
+    }
+  }
+}
+
 export function NetworkMonitorForm({ api }: { api: NetworkMonitorApi }): React.JSX.Element {
   const t = useTranslate()
+  const processProxyLabels = {
+    ready: t(
+      'settings.networkMonitor.proxyReady',
+      'The persistent process proxy is ready on this host.'
+    ),
+    'not-started': t(
+      'settings.networkMonitor.proxyNotStarted',
+      'The process proxy starts with a new supported terminal or agent.'
+    ),
+    unsupported: t(
+      'settings.networkMonitor.proxyUnsupported',
+      'This running terminal host predates process monitoring. Restart the terminal host when its sessions can be closed.'
+    ),
+    unavailable: t(
+      'settings.networkMonitor.proxyUnavailable',
+      'The process proxy is unavailable. Reload settings after restoring the terminal host connection.'
+    )
+  }
   const [config, setConfig] = useState<NetworkMonitorState | null>(null)
   const [activity, setActivity] = useState<NetworkMonitorActivityPage | null>(null)
   const [busy, setBusy] = useState(true)
@@ -50,30 +89,27 @@ export function NetworkMonitorForm({ api }: { api: NetworkMonitorApi }): React.J
       mounted.current = false
     }
   }, [api])
-  const run = async (request: () => Promise<void>): Promise<boolean> => {
+  const run = (request: () => Promise<void>): Promise<boolean> => {
     if (operation.current) {
-      return false
+      return Promise.resolve(false)
     }
     operation.current = true
     setBusy(true)
     setFailure(null)
-    try {
-      await request()
-      return mounted.current
-    } catch (error) {
-      if (mounted.current) {
+    return runNetworkMonitorRequest(
+      request,
+      () => mounted.current,
+      (error) => {
         setFailure(error)
         if (isNetworkMonitorConflict(error)) {
           setConflict(true)
         }
-      }
-      return false
-    } finally {
-      if (mounted.current) {
+      },
+      () => {
         operation.current = false
         setBusy(false)
       }
-    }
+    )
   }
   const reload = (): void => {
     void run(async () => {
@@ -122,13 +158,31 @@ export function NetworkMonitorForm({ api }: { api: NetworkMonitorApi }): React.J
         <p>
           {t(
             'settings.networkMonitor.limits',
-            'Existing connections, agent and terminal processes, and native sockets require separate enforcement.'
+            'New agents and terminals that honor proxy environment variables use a persistent host proxy. Matching proxy connections close when a blocking rule is added. Reopen terminals created before this feature.'
           )}
         </p>
         <p>
           {t(
+            'settings.networkMonitor.processLimits',
+            'Programs that ignore proxy variables, native sockets and Windows-launched WSL shells can bypass this proxy. SSH and WSL hosts need their own current host service.'
+          )}
+        </p>
+        {config?.processProxy ? (
+          <p data-process-proxy-status={config.processProxy}>
+            {processProxyLabels[config.processProxy]}
+          </p>
+        ) : config ? (
+          <p>
+            {t(
+              'settings.networkMonitor.proxyUnreported',
+              'This host has not reported process proxy support. Update its host service before relying on agent or terminal coverage.'
+            )}
+          </p>
+        ) : null}
+        <p>
+          {t(
             'settings.networkMonitor.logPrivacy',
-            'Activity records domains, ports, protocols, sources and decisions. Request paths, query strings, headers and payloads are excluded.'
+            'Activity records domains, ports, protocols, sources, decisions and proxy byte counts. Request paths, query strings, headers and payloads are excluded. HTTPS payloads remain encrypted.'
           )}
         </p>
       </div>
@@ -179,7 +233,7 @@ export function NetworkMonitorForm({ api }: { api: NetworkMonitorApi }): React.J
         title={t('settings.networkMonitor.activity', 'Recent network activity')}
         description={t(
           'settings.networkMonitor.activityDescription',
-          'This host keeps up to 1,000 requests in memory until it exits. Refresh to load the latest 200.'
+          'The app and terminal host each keep up to 1,000 records in memory until they exit. Refresh to load the latest 200 across both.'
         )}
       >
         <div className="flex flex-wrap gap-2 pb-3">

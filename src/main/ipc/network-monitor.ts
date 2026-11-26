@@ -3,7 +3,7 @@ import {
   NetworkMonitorConfigureParams,
   NetworkMonitorListActivityParams
 } from '../../shared/rpc-contract/network-monitor/network-monitor-params'
-import { getNetworkMonitorService } from '../network-monitor/network-monitor-service'
+import { getNetworkMonitorHostApi } from '../network-monitor/network-monitor-host-api'
 import type { Store } from '../persistence/loading-store/store'
 import { isTrustedUIRenderer } from './ui'
 
@@ -13,7 +13,7 @@ export function registerNetworkMonitorHandlers(store: Store): void {
     if (!profileDirectory) {
       throw new Error('Network monitoring is not supported on this host.')
     }
-    return getNetworkMonitorService(profileDirectory)
+    return getNetworkMonitorHostApi(profileDirectory)
   }
 
   ipcMain.handle('networkMonitor:getState', (event) => {

@@ -1,4 +1,5 @@
 import type { HostedProviderRequest } from './daemon-provider-process-protocol'
+import type { DaemonNetworkMonitorRequest } from './daemon-network-monitor-protocol'
 import type { TerminalStartFailure } from '../../../shared/terminal/pty/lifecycle/terminal-start-failure'
 import type {
   AsyncIoHealthRequest,
@@ -240,6 +241,7 @@ export type TakePendingOutputResult = {
 
 export type DaemonRequest =
   | HostedProviderRequest
+  | DaemonNetworkMonitorRequest
   | CreateOrAttachRequest
   | HistorySeedProtocol.TerminalHistorySeedTransferRequest
   | CancelCreateOrAttachRequest

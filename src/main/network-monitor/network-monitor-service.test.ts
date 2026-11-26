@@ -155,3 +155,36 @@ it('bounds sanitized activity, isolates snapshots and never persists request met
   service.evaluate('https://allowed.test/', 'browser')
   expect((await service.listActivity()).entries[0]?.decision).toBe('allowed')
 })
+
+it('reloads persisted rules fail-closed and keeps old transfer updates out of cleared activity', async () => {
+  const writer = createNetworkMonitorService({ configPath })
+  const initial = await writer.getState()
+  await writer.configure({ enabled: true, rules: [], expectedRevision: initial.revision })
+  const reader = createNetworkMonitorService({ configPath })
+  await reader.ready
+  const first = reader.evaluate('https://example.com/private', 'terminal', { sessionId: 'pane-1' })
+  expect(first?.activityId).toBe(1)
+  reader.recordTransfer(1, { bytesSent: 7, bytesReceived: 11, connectionState: 'closed' })
+  reader.recordTransfer(1, { bytesSent: 2, bytesReceived: 3, connectionState: 'open' })
+  expect((await reader.listActivity()).entries[0]).toMatchObject({
+    sessionId: 'pane-1',
+    bytesSent: 7,
+    bytesReceived: 11,
+    connectionState: 'closed'
+  })
+  await reader.clearActivity()
+  reader.evaluate('https://second.test/', 'agent')
+  reader.recordTransfer(1, { bytesSent: 100, bytesReceived: 100, connectionState: 'closed' })
+  expect((await reader.listActivity()).entries[0]).not.toHaveProperty('bytesSent')
+  const current = await writer.getState()
+  await writer.configure({
+    enabled: true,
+    rules: [{ domain: 'example.com', includeSubdomains: true }],
+    expectedRevision: current.revision
+  })
+  await reader.reload()
+  expect(reader.evaluate('https://child.example.com/', 'agent')?.decision).toBe('blocked')
+  await writeFile(configPath, '{broken')
+  expect((await reader.reload()).status).toBe('unavailable')
+  expect(reader.evaluate('https://second.test/', 'agent')?.decision).toBe('unavailable')
+})

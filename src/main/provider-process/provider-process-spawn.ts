@@ -12,6 +12,7 @@ import {
   type HostedCwdReporter,
   type ProviderHostRoute
 } from './hosted-provider-launch'
+import { takeProcessNetworkMonitorRelease } from '../network-monitor/process-network-monitor-route-release'
 
 export type ProviderProcessSpawner = (spec: ProcessSpec) => ChildProcess
 
@@ -31,7 +32,26 @@ export function spawnProviderProcess(
   spawnImpl: ProviderProcessSpawner = spawnProcess,
   allowHost = true
 ): ProviderChild {
-  const bootId = spec.supervised ? providerOwnershipBootId() : null
+  const release = takeProcessNetworkMonitorRelease(spec.env)
+  try {
+    const bootId = spec.supervised ? providerOwnershipBootId() : null
+    const child = spawnProviderChild(spec, spawnImpl, allowHost, bootId)
+    child.once('exit', release)
+    child.once('error', release)
+    child.once('close', release)
+    return child
+  } catch (error) {
+    release()
+    throw error
+  }
+}
+
+function spawnProviderChild(
+  spec: ProviderSpawnSpec,
+  spawnImpl: ProviderProcessSpawner,
+  allowHost: boolean,
+  bootId: string | null
+): ProviderChild {
   if (bootId !== null) {
     const spawnOwner = (): ChildProcess =>
       spawnImpl({

@@ -3,43 +3,13 @@ import { defineFixture } from '../../../../component-fixtures/component-fixture'
 import { useAppStore } from '@/store'
 import { Button } from '@/components/ui/button'
 import { RUNTIME_PROTOCOL_VERSION } from '../../../../../../shared/remote-runtime/protocol/protocol-version'
-import type {
-  NetworkMonitorActivity,
-  NetworkMonitorState
-} from '../../../../../../shared/network-monitor/network-monitor-types'
+import type { NetworkMonitorState } from '../../../../../../shared/network-monitor/network-monitor-types'
 import {
   LOCAL_SETTINGS_HOST_SCOPE,
   type SettingsHostScope
 } from '../../host-scope/settings-host-scope'
 import { NetworkMonitorSection } from './NetworkMonitorSection'
-
-const initialState: NetworkMonitorState = {
-  enabled: false,
-  rules: [{ domain: 'telemetry.example.com', includeSubdomains: true }],
-  revision: 'initial-revision',
-  status: 'ready'
-}
-const activity: NetworkMonitorActivity[] = [
-  {
-    id: 2,
-    timestamp: Date.UTC(2026, 10, 26, 4, 12, 30),
-    domain: 'telemetry.example.com',
-    port: 443,
-    protocol: 'https',
-    source: 'desktop',
-    decision: 'blocked',
-    matchedRule: { domain: 'telemetry.example.com', includeSubdomains: true }
-  },
-  {
-    id: 1,
-    timestamp: Date.UTC(2026, 10, 26, 4, 12, 28),
-    domain: 'api.example.com',
-    port: 443,
-    protocol: 'https',
-    source: 'app-http',
-    decision: 'allowed'
-  }
-]
+import { activity, initialState } from './network-monitor-fixture-data'
 
 function setup(): void {
   let state = { ...initialState, rules: [...initialState.rules] }
@@ -54,6 +24,7 @@ function setup(): void {
       }
       await new Promise((resolve) => setTimeout(resolve, 150))
       state = {
+        ...state,
         enabled: input.enabled,
         rules: input.rules,
         revision: `revision-${++generation}`,
@@ -211,6 +182,55 @@ export const unavailable = defineFixture({
     if (!frame.querySelector<HTMLButtonElement>('[role="switch"]')?.disabled) {
       throw new Error('Unavailable settings must not show an enabled control')
     }
+  }
+})
+
+export const processUnavailable = defineFixture({
+  width: 390,
+  setup: () => {
+    setup()
+    window.api.networkMonitor.getState = async () => ({
+      ...initialState,
+      processProxy: 'unavailable'
+    })
+  },
+  render: () => <Preview />,
+  interact: ready
+})
+
+export const legacyHost = defineFixture({
+  width: 390,
+  setup: () => {
+    setup()
+    window.api.networkMonitor.getState = async () => ({
+      ...initialState,
+      processProxy: undefined
+    })
+  },
+  render: () => <Preview />,
+  interact: ready
+})
+
+export const processSyncFailure = defineFixture({
+  width: 390,
+  setup: () => {
+    setup()
+    window.api.networkMonitor.configure = async () => {
+      throw new Error(
+        'Network settings were saved, but the process proxy could not be synchronized. Reload settings and try again.'
+      )
+    }
+  },
+  render: () => <Preview />,
+  interact: async (frame) => {
+    await ready(frame)
+    frame.querySelector<HTMLButtonElement>('[role="switch"]')?.click()
+    await waitFor(() => frame.querySelector('[role="alert"]') !== null)
+    if (!frame.querySelector<HTMLButtonElement>('[role="switch"]')?.disabled) {
+      throw new Error('An unsynchronized save must require a configuration reload')
+    }
+    button(frame, 'Reload settings').click()
+    await ready(frame)
   }
 })
 

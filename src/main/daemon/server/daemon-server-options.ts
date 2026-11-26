@@ -14,6 +14,7 @@ export type DaemonServerOptions = {
   appVersion?: string
   spawnerExecPath?: string
   providerSpawn?: boolean
+  userDataPath?: string
   protocolVersion?: number
   onIdleShutdown?: () => void
   onRpcShutdown?: () => void
