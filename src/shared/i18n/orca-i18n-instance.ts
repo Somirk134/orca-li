@@ -52,7 +52,6 @@ export function createOrcaI18n(options: {
   void i18n.init({
     fallbackLng: DEFAULT_UI_LOCALE,
     lng: DEFAULT_UI_LOCALE,
-    // Default 'all' expands zh-Hant to [zh-Hant, zh, en], so missing keys would render Simplified.
     load: 'currentOnly',
     // Serve eager English from resources while the backend lazily supplies other languages.
     partialBundledLanguages: true,

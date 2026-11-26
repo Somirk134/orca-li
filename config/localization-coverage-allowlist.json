@@ -2,55 +2,6 @@
   {
     "filePath": "src/renderer/src/components/settings/appearance/appearance-search.ts",
     "kind": "object-property:keywords",
-    "text": "Idioma",
-    "dynamic": false,
-    "count": 1
-  },
-  {
-    "filePath": "src/renderer/src/components/settings/appearance/appearance-search.ts",
-    "kind": "object-property:keywords",
-    "text": "Langue",
-    "dynamic": false,
-    "count": 1
-  },
-  {
-    "filePath": "src/renderer/src/components/settings/appearance/appearance-search.ts",
-    "kind": "object-property:keywords",
-    "text": "Dil",
-    "dynamic": false,
-    "count": 1
-  },
-  {
-    "filePath": "src/renderer/src/components/settings/appearance/appearance-search.ts",
-    "kind": "object-property:keywords",
-    "text": "Sprache",
-    "dynamic": false,
-    "count": 1
-  },
-  {
-    "filePath": "src/renderer/src/components/settings/appearance/appearance-search.ts",
-    "kind": "object-property:keywords",
-    "text": "언어",
-    "dynamic": false,
-    "count": 1
-  },
-  {
-    "filePath": "src/renderer/src/components/settings/appearance/appearance-search.ts",
-    "kind": "object-property:keywords",
-    "text": "言語",
-    "dynamic": false,
-    "count": 1
-  },
-  {
-    "filePath": "src/renderer/src/components/settings/appearance/appearance-search.ts",
-    "kind": "object-property:keywords",
-    "text": "語言",
-    "dynamic": false,
-    "count": 1
-  },
-  {
-    "filePath": "src/renderer/src/components/settings/appearance/appearance-search.ts",
-    "kind": "object-property:keywords",
     "text": "语言",
     "dynamic": false,
     "count": 1

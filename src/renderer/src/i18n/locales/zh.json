@@ -150,16 +150,7 @@
         "description": "选择 Orca 界面使用的语言",
         "system": "系统",
         "english": "English",
-        "chinese": "中文（简体）",
-        "chineseTraditional": "繁體中文（台灣）",
-        "korean": "한국어",
-        "japanese": "日本語",
-        "spanish": "Español",
-        "french": "Français",
-        "portuguese": "Português (Brasil)",
-        "russian": "Русский",
-        "turkish": "Türkçe",
-        "german": "Deutsch"
+        "chinese": "中文（简体）"
       },
       "statusBar": {
         "claudeToggleDescription": "显示当前工作区的 Claude Token 与费用消耗情况",
@@ -4326,20 +4317,9 @@
             "remaining": "剩余 {{value0}}%",
             "bare": "{{value0}}%"
           },
-          "StatusBarUsageChangeNotices": {
-            "compactTitle": "用量显示现已精简",
-            "compactBody": "每个服务提供商显示一个主要指标，在用量菜单中选择“<detailed>详细</detailed>”即可查看更多限额"
-          },
           "usageUnitLabel": {
             "used": "已用",
             "remaining": "剩余"
-          },
-          "UsagePercentageDisplayChangeNotice": {
-            "title": "用量现在显示已用百分比",
-            "body": "更喜欢剩余额度？请在设置中更改",
-            "dismiss": "关闭",
-            "openSettings": "打开设置",
-            "gotIt": "知道了"
           },
           "UsageRosterPanel": {
             "wslUsageNotShown": "WSL 使用量暂不显示",
@@ -5513,7 +5493,6 @@
           "c4f8e1b72a": "X"
         },
         "SidebarToolbar": {
-          "87d0064026": "工作区板已移到底部栏",
           "a30e34eb5c": "关闭工作区板",
           "49f62c5665": "工作区板"
         },
@@ -7238,23 +7217,6 @@
           "9d0ef6a2a6": "工作区目录",
           "3ae2a59ce9": "删除自动化之前询问"
         },
-        "GhosttyImportModal": {
-          "f96688b6bc": "取消",
-          "b7ddae600c": "完成",
-          "b58d4c9051": "不支持的按键",
-          "674b5ccd6b": "无需导入新设置 — 您当前设置已经匹配",
-          "a4c5dec640": "要更新的设置",
-          "4466f4cdaa": "导入完成",
-          "023a52c1f7": "正在加载预览...",
-          "2763b0c045": "查看将从 Ghostty 配置导入的设置",
-          "d2f33670a9": "从Ghostty导入",
-          "273e7e81fe": "配置",
-          "1f744a72f4": "配置",
-          "9759d2dfa2": "应用更改",
-          "not_found_choose_file": "此计算机上未找到 Ghostty 配置，请选择一个配置文件，从其他位置导入",
-          "cleared": "已清除",
-          "80e9b42a86": "选择配置文件"
-        },
         "BranchPrefixFeedback": {
           "6c40c0908f": "前缀不能包含空格或 ~ ^ : ? * [ \\ 等特殊字符",
           "64d70b156a": "分支将命名为 {{example}}",
@@ -8174,7 +8136,6 @@
           "400e950ca5": "自动 - 为\"{{value0}}\"启用",
           "04569feb07": "始终关闭，即使对于附带它们的字体也是如此",
           "7234abcd08": "始终开启，没有连字的字体只是按原样渲染",
-          "855a76343a": "从 Ghostty 导入",
           "4415beb958": "已禁用",
           "4e7d41a9f0": "已启用",
           "dimUnfocusedPanes": "调暗未聚焦的窗格",
@@ -8187,8 +8148,7 @@
           "d9c0df9673": "行高",
           "bb4ac88514": "字体粗细",
           "5ae74b7796": "终端排版",
-          "a157b95a08": "字体家族",
-          "kitty_import": "从 Kitty 导入"
+          "a157b95a08": "字体家族"
         },
         "TerminalFontSizeSetting": {
           "9b5252c85a": "像素",
@@ -9738,10 +9698,6 @@
             "f35400f7e8": "守护进程",
             "f72abc493c": "通过终止会话、清除保存的回滚缓冲区或重新启动守护进程，从冻结的终端中恢复",
             "10f9fb6fea": "设置",
-            "2ade3ea490": "配置",
-            "fd752b3cac": "导入",
-            "73e9422f19": "一次性导入受支持的 Ghostty 终端设置",
-            "a979df0083": "从 Ghostty 导入",
             "4cec42dbf7": "国际",
             "b495dc6a9f": "吉斯",
             "d8d6f7a3c5": "麦科斯",
@@ -9900,9 +9856,7 @@
             "3fdccf0277": "垂直内边距",
             "651c993c32": "字体家族",
             "64f6b4fdf6": "焦点跟随鼠标",
-            "18a9f63aff": "浅色模式分隔线颜色",
-            "kitty_import": "从 Kitty 导入",
-            "kitty_import_description": "一次性从 kitty.conf 导入支持的设置"
+            "18a9f63aff": "浅色模式分隔线颜色"
           },
           "windows": {
             "search": {
@@ -11058,11 +11012,6 @@
         },
         "FontAutocomplete": {
           "installedFontsUnavailable": "无法列出已安装的字体，输入任意已安装字体的名称即可使用"
-        },
-        "TerminalConfigImportModal": {
-          "kitty_title": "从 Kitty 导入",
-          "kitty_description": "查看将从 kitty.conf 及其包含的文件中导入的设置",
-          "kitty_not_found": "此计算机上未找到 kitty.conf，请选择一个配置文件，从其他位置导入"
         },
         "RepositoryRemoveProjectSection": {
           "filesNote": "文件会保留在磁盘上，你之后可以重新添加它",
@@ -12733,26 +12682,9 @@
           "e4726b2d50": "跳过入门引导？"
         },
         "ThemeStep": {
-          "a4b254779d": "macOS Option 键",
-          "6c51398942": "鼠标",
-          "8ca01945f2": "分隔线",
-          "b3a99a2d29": "窗口",
-          "86c0f1caa2": "内边距",
-          "06a24f4f2d": "颜色",
-          "c021e9dddd": "主题配色",
-          "ab2a583a97": "光标",
-          "cc1858e19e": "字体",
-          "248c812283": "导入",
-          "7ee9234e54": "已检测 Ghostty 配置",
-          "78b6386140": "已从 Ghostty 导入",
-          "2c3aa538f8": "正在查找 Ghostty 配置…",
           "ad192706e6": "浅色",
           "fa7b673ea9": "深色",
           "827ea7b4a2": "系统",
-          "699ddf83c2": "无法导入 Ghostty 设置",
-          "16a9f0446a": "找不到要导入的 Ghostty 设置",
-          "ad19e5c916": "导入中…",
-          "906c4373fe": "设置",
           "moreTerminalOptions": "更多终端选项（包括字体、光标和配色）位于 <settings>设置 → 终端</settings>"
         },
         "use": {
@@ -13037,65 +12969,6 @@
             "0d6efe9cf4": "当项目或工作树位于受保护文件夹时，建议在 macOS 上开启",
             "dac08ec03e": "正在打开...",
             "6e3d62b816": "打开完全磁盘访问权限"
-          }
-        },
-        "tips": {
-          "CliFeatureTipVisual": {
-            "badb4fc342": ">",
-            "22e62f3bab": "Claude Code 会话已开始"
-          },
-          "CmdJPaletteTipDialog": {
-            "rebindInSettings": "可随时在 <link>设置 → 快捷键</link> 中修改快捷键"
-          },
-          "FeatureTipActions": {
-            "eb04abece8": "也许稍后",
-            "installing": "正在安装…",
-            "turningOn": "正在启用…",
-            "working": "处理中..."
-          },
-          "FeatureTipsModal": {
-            "c169298e4d": "完成",
-            "3c6c478462": "X 完成后，把评审任务发给它，\"",
-            "298301b7a0": "工作树",
-            "864e2db28f": "当",
-            "4795ac2d4a": "尝试询问：",
-            "53905bd076": "开发预览：打开技能设置终端",
-            "1da82af45b": "Orca CLI 需要注意",
-            "ce13a742d0": "在 PATH 中注册了 `orca`",
-            "d1a86c7eb5": "打开\"设置\"以完成 CLI 设置",
-            "cliInstallFailed": "无法安装 Orca CLI",
-            "splitPrPrompt": "“将此 PR 拆分到两个<term>工作树</term>，并分别创建 PR。”"
-          },
-          "CmdJPaletteFeatureTipVisual": {
-            "ab94e16d44": "创建工作树\"{{value0}}\""
-          },
-          "CliSkillSetupPanel": {
-            "title": "技能设置",
-            "description": "为你的智能体安装 Orca CLI 和编排技能"
-          },
-          "CliSkillSetupTerminal": {
-            "6ff813fc1d": "复制技能命令失败",
-            "1953e90447": "按 Enter 为您的代理安装 Orca CLI 编排技能",
-            "84e9576dac": "技能设置",
-            "43b60ec5c3": "Orca CLI 和编排技能安装终端",
-            "5c3aee22c0": "复制命令",
-            "5eca672aac": "复制技能安装命令",
-            "b8ad063571": "复制技能安装命令"
-          },
-          "feature": {
-            "tip": {
-              "copy": {
-                "f98e9d1bad": "搜索所有智能体会话",
-                "990cc29865": "按对话内容查找任意过往会话，然后从智能体停止的位置继续",
-                "91e2719807": "启用会话搜索",
-                "3eacedec93": "用 Orca CLI 让智能体驱动 Orca",
-                "8d54d0ff53": "让智能体协调子工作树，并在工作树之间通信",
-                "0080bc86eb": "安装 CLI 与技能",
-                "9b58bc5d7a": "使用 <shortcut> 跳转到工作树",
-                "655fc3cb5a": "搜索工作树、切换标签、调整设置或新建工作树，全程不必离开键盘",
-                "eb5e9e90ec": "知道了"
-              }
-            }
           }
         }
       },
@@ -14007,151 +13880,6 @@
             "uiErrorNotesPlaceholder": "可选：出现此界面错误前你在做什么？",
             "renderErrorIn": "{{surface}} 中的 React 渲染错误",
             "renderError": "React 渲染错误"
-          }
-        }
-      },
-      "contextual": {
-        "tours": {
-          "ContextualTourControl": {
-            "186eecc34f": "根据第一条代理消息自动命名工作区",
-            "731c5573df": "根据第一条消息自动命名"
-          },
-          "ContextualTourOverlaySurface": {
-            "4a9568f773": "返回",
-            "4f86e2a10b": "跳过导览",
-            "d974f32a83": "关闭导览",
-            "complete": "完成"
-          },
-          "ContextualTourProgressDots": {
-            "dcd6e6b03e": "第 {{value0}} 步，共 {{value1}} 步",
-            "stepOfTotal": "{{current}} / {{total}}"
-          },
-          "contextual": {
-            "tour": {
-              "overlay": {
-                "measurement": {
-                  "38b3155418": "下一步",
-                  "automations": {
-                    "intro": {
-                      "title": "什么是自动化？",
-                      "body": "自动化会按计划运行代理任务，点击此按钮添加自动化"
-                    },
-                    "results": {
-                      "title": "查找结果",
-                      "body": "运行记录会显示自动化何时执行、发生了什么，以及可在何处查看其输出"
-                    }
-                  },
-                  "client": {
-                    "hosted": {
-                      "browser": {
-                        "intro": {
-                          "title": "此页面在你的桌面上渲染",
-                          "body": "远程浏览器标签页现在会在此设备上渲染，网络流量仍通过远程主机"
-                        }
-                      }
-                    }
-                  }
-                }
-              },
-              "step": {
-                "copy": {
-                  "workspace": {
-                    "board": {
-                      "plan": {
-                        "title": "在看板中规划工作",
-                        "body": "想按状态而不是按项目查看工作区时，请使用看板"
-                      },
-                      "lanes": {
-                        "title": "在泳道之间移动工作",
-                        "body": "状态变化时，把工作区拖到相应的泳道"
-                      }
-                    },
-                    "creation": {
-                      "project": {
-                        "title": "选择项目",
-                        "body": "Orca 会把每个任务隔离到基于基础分支创建的独立工作树中"
-                      },
-                      "name": {
-                        "title": "命名，或从已有工作开始",
-                        "body": "从关联的任务开始可获得简短的议题或 PR 名称。留空则会根据你的第一条智能体消息自动命名"
-                      },
-                      "agent": {
-                        "title": "选择由哪个智能体开始工作",
-                        "body": "选择创建此工作树时要打开的智能体"
-                      }
-                    }
-                  },
-                  "agent": {
-                    "sessions": {
-                      "split": {
-                        "title": "拆分终端窗格",
-                        "body": "使用 {terminal.splitRight} 打开第二个终端窗格，或右键点击窗格查看拆分选项",
-                        "action": "拆分终端"
-                      },
-                      "parallel": {
-                        "title": "并行开始另一个任务",
-                        "body": "每个工作树都有自己的分支，因此并行进行的工作互不干扰"
-                      }
-                    }
-                  },
-                  "browser": {
-                    "annotate": {
-                      "title": "就地标注设计反馈",
-                      "body": "为元素添加批注，并把这些备注发送给智能体"
-                    },
-                    "logins": {
-                      "title": "保持登录状态",
-                      "body": "把现有登录信息导入 Orca，立即保持登录状态"
-                    },
-                    "extensions": {
-                      "intro": {
-                        "title": "带上你的 Chrome 扩展程序",
-                        "everydayTitle": "你常用的浏览器工具，尽在 Orca",
-                        "body": "从 Chrome 应用商店安装扩展程序，并将其固定在地址栏旁。",
-                        "action": "打开应用商店",
-                        "secondaryAction": "知道了"
-                      }
-                    }
-                  },
-                  "tasks": {
-                    "source": {
-                      "title": "选择工作来源",
-                      "body": "无需切换页面即可在已连接的提供方和项目筛选之间切换"
-                    },
-                    "filter": {
-                      "title": "筛选出你需要的工作",
-                      "body": "使用预设和搜索来缩小议题、评审、合并请求或任务的范围"
-                    },
-                    "start": {
-                      "title": "从工作项开始",
-                      "body": "在任务、议题、评审或合并请求上点击开始或打开，即可把其上下文带入工作区"
-                    }
-                  },
-                  "floating": {
-                    "workspace": {
-                      "repos": {
-                        "title": "在所有仓库中运行智能体",
-                        "body": "这里的智能体可在你选择的任意文件夹中运行。把它指向服务所在目录的上一级，即可一次性处理所有仓库"
-                      },
-                      "scratchpad": {
-                        "title": "也可当作草稿区使用",
-                        "body": "打开智能体、临时终端、笔记和浏览器标签页，同时不会弄乱你正在专注的工作树"
-                      }
-                    }
-                  },
-                  "client": {
-                    "hosted": {
-                      "browser": {
-                        "intro": {
-                          "action": "知道了",
-                          "secondaryAction": "浏览器设置"
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
           }
         }
       },
@@ -15310,10 +15038,6 @@
           "copiedToast": "已复制标注 — 粘贴到你的代理({{value0}})",
           "copy": "复制标注",
           "drawButton": "在截图上绘制",
-          "drawHint": "在页面上绘制，然后复制标记并粘贴到你的代理",
-          "drawHintBadge": "新建",
-          "drawHintDismiss": "知道了",
-          "drawHintTry": "试一试",
           "errorAttach": "无法附加标注后的截图",
           "errorCapture": "无法捕获页面进行绘制",
           "errorUnavailable": "此页面无法使用截图标注",
@@ -18200,34 +17924,6 @@
         "terminal": "终端"
       }
     },
-    "contextualTours": {
-      "agentSessions": {
-        "splitChatPane": {
-          "title": "在聊天旁打开窗格",
-          "action": "拆分窗格"
-        },
-        "newTab": {
-          "title": "从这里启动新智能体",
-          "body": "点击 + 即可启动智能体、终端或浏览器标签页"
-        },
-        "splitChat": {
-          "body": "按 {terminal.splitRight}，或点击聊天顶部的拆分按钮，两侧各有独立的标签页",
-          "bodyWithoutShortcut": "点击聊天顶部的拆分按钮，两侧各有独立的标签页"
-        },
-        "split": {
-          "bodyWithoutShortcut": "右键点击窗格查看拆分选项"
-        }
-      },
-      "badgeNew": "新功能",
-      "projectsCollapseAll": {
-        "intro": {
-          "title": "一次性折叠所有项目",
-          "body": "按 {sidebar.projects.toggleCollapse}、点击此按钮，或按住 {{modifier}} 点击任意项目标题",
-          "bodyWithoutShortcut": "点击此按钮，或按住 {{modifier}} 点击任意项目标题",
-          "action": "知道了"
-        }
-      }
-    },
     "toastFallbacks": {
       "filesDropFailed": "拖放文件失败",
       "filesUploadFailed": "上传文件失败",
@@ -18623,8 +18319,7 @@
       "remove": "移除…",
       "empty": "此配置文件未启用任何扩展程序",
       "visitWebStore": "访问 Chrome 应用商店",
-      "manage": "管理扩展程序",
-      "openWebStoreFailed": "无法打开 Chrome 应用商店。"
+      "manage": "管理扩展程序"
     },
     "history": {
       "clear": "清除历史记录",
@@ -18815,33 +18510,9 @@
     }
   },
   "sidebar": {
-    "worktreeCardsIntroNotice": {
-      "title": "试试新卡片",
-      "dismiss": "暂不",
-      "body": "每张卡片都会显示智能体状态、未读圆点和子项摘要。",
-      "switchBack": "可随时在<path>工作区选项 › 卡片样式</path>中切换回来",
-      "switchLabel": "卡片样式",
-      "classic": "经典",
-      "new": "新样式",
-      "keep": "保留新样式",
-      "useClassic": "使用经典",
-      "laterToast": "可随时在 工作区选项 › 卡片样式 中试用新卡片",
-      "saveFailedToast": "无法保存卡片样式。请重试。",
-      "keptTitle": "已启用新卡片",
-      "keptBody": "可在这里的“卡片样式”中更改。"
-    },
     "projectsSection": {
       "collapse": "折叠 {{title}}",
       "expand": "展开 {{title}}"
-    },
-    "worktreeCardsUpdateNotice": {
-      "newLabel": "新功能",
-      "title": "工作树卡片",
-      "exampleChildren": "1 个子项",
-      "statusCaption": "标题会标出需要你的智能体",
-      "childrenCaption": "父工作树会汇总子工作树",
-      "unreadCaption": "<label>蓝点：</label>未读",
-      "dismiss": "关闭"
     },
     "revealFiltered": {
       "title": "显示隐藏的工作区？",
@@ -19069,73 +18740,7 @@
     }
   },
   "featureTips": {
-    "sessionSearch": {
-      "ageHours": "2小时",
-      "ageMinutes": "12分钟",
-      "ageYesterday": "1天",
-      "agentsInstruction": "您的代理也可以搜索，让它“找到我们修复登录超时的那次会话”",
-      "continueInBackground": "在后台继续",
-      "demoHit1Age": "3天",
-      "demoHit1Snippet": "将 [[登录超时]] 延长至 30 秒，并在令牌刷新时添加了重试",
-      "demoHit1Title": "修复不稳定的身份验证重定向",
-      "demoHit2Age": "1周",
-      "demoHit2Snippet": "为什么唤醒后 [[登录]] 页面在 [[超时]] 后卡住？",
-      "demoHit2Title": "睡眠后会话刷新",
-      "demoHit3Age": "2周",
-      "demoHit3Snippet": "添加了覆盖 [[登录超时]] 路径的端到端测试",
-      "demoHit3Title": "身份验证端到端加固",
-      "demoHit4Age": "5天",
-      "demoHit4Snippet": "[[回滚]] 会先删除新索引，再恢复旧列",
-      "demoHit4Title": "订单表迁移",
-      "demoHit5Age": "3周",
-      "demoHit5Snippet": "在重试之前，你能写一份 [[迁移]] [[回滚]] 计划吗？",
-      "demoHit5Title": "预发布部署失败",
-      "demoHit6Age": "1个月",
-      "demoHit6Snippet": "这里的每个 [[迁移]] 都是可逆的，除了枚举重命名",
-      "demoHit6Title": "表结构评审记录",
-      "demoQuery": "登录超时",
-      "demoQuery2": "迁移回滚",
-      "demoRoleAssistant": "助手",
-      "demoRoleUser": "用户",
-      "enableFailed": "无法开启会话搜索，请重试",
-      "indexingDescription": "Orca 正在读取您过去的代理会话记录，以便您可以搜索它们，这可能需要几分钟",
-      "indexingTitle": "正在索引您的代理会话",
-      "progressStarting": "正在查找您的会话…",
-      "readyDescription": "现在可以通过会话内容找到此电脑上的每个代理会话",
-      "readyTitle": "会话搜索已就绪",
-      "readyToast": "会话搜索已就绪",
-      "readyToastOpen": "打开",
-      "recent1Text": "将搜索入口移至“工作流程”下，并更新了测试",
-      "recent1Title": "整理设置侧边栏",
-      "recent2Text": "更新依赖项并确保构建仍然通过",
-      "recent2Title": "更新 lockfile",
-      "recent3Text": "这是按领域分组的记录初稿",
-      "recent3Title": "发布说明草稿",
-      "startSearching": "开始搜索",
-      "changeInSettings": "随时在<link>设置 → 智能体会话搜索</link>中更改或关闭",
-      "title": "搜索所有智能体会话",
-      "description": "根据对话内容找到任何历史会话，再从智能体上次停下的地方继续",
-      "cta": "启用会话搜索"
-    },
-    "eyebrowTip": "提示",
-    "orcaCli": {
-      "title": "让智能体通过 Orca CLI 操控 Orca",
-      "description": "让智能体协调子工作树，并在工作树之间通信",
-      "cta": "安装 CLI 与技能"
-    },
-    "cmdJPalette": {
-      "title": "使用 <shortcut> 跳转到工作树",
-      "description": "搜索工作树、切换标签页、调整设置或创建工作树，全程无需离开键盘"
-    },
-    "gotIt": "知道了",
     "chatUiHere": {
-      "title": "聊天界面来了",
-      "offIntro": "智能体现在可以以聊天方式打开，支持富文本消息、可视化内容和图片。",
-      "offTerminal": "更喜欢终端？终端将继续获得完整支持。在你选择聊天之前，智能体会继续在终端中打开。",
-      "onIntro": "聊天界面已结束实验阶段，正式成为 Orca 的一部分。你的智能体会继续以聊天方式打开，支持富文本消息、可视化内容和图片。",
-      "onTerminal": "终端同样会继续获得完整支持。你可以随时把任何智能体切换回终端。",
-      "stayInTerminal": "继续使用终端",
-      "cta": "使用聊天界面",
       "demoTabTitle": "解释登录流程",
       "demoPrompt": "梳理一下登录是怎么工作的",
       "demoReply": "登录从 {{file}} 开始：浏览器提交到 /login，服务器检查密码并创建会话，然后将你重定向到应用。流程如下：",
@@ -19143,16 +18748,7 @@
       "demoSession": "会话",
       "demoApp": "应用",
       "demoPassword": "密码",
-      "demoCookie": "Cookie",
-      "switchedNoteTitle": "新智能体将在聊天界面中打开",
-      "switchedNoteBody": "更喜欢终端？随时可以切换回来：在设置中搜索 <term>聊天界面</term>。",
-      "openSettings": "打开设置",
-      "changeInSettings": "随时可在<link>设置 → 聊天界面</link>中更改",
-      "switchToTerminal": "切换到终端",
-      "saveFailed": "无法开启聊天界面，请在设置 → 聊天界面中开启",
-      "terminalSaveFailed": "无法切换到终端，请在设置 → 聊天界面中关闭聊天界面",
-      "switched": "新智能体现在默认使用聊天界面，你可以随时在设置 → 聊天界面中切换回来",
-      "dismiss": "关闭"
+      "demoCookie": "Cookie"
     }
   },
   "quickOpen": {
@@ -20945,8 +20541,6 @@
       "images": "图片",
       "repoIconImages": "仓库图标图片",
       "audio": "音频",
-      "importGhosttyConfig": "导入 Ghostty 配置",
-      "importKittyConfig": "导入 Kitty 配置",
       "pickAppIcon": "选择应用程序图标",
       "appIconImage": "应用程序图标图片"
     }

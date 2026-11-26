@@ -1,136 +1,9 @@
-import { KO_PHRASE_FIXES_ROUND4 } from './locale-ko-phrase-fixes.mjs'
 import { ZH_PHRASE_FIXES_ROUND5 } from './locale-zh-phrase-fixes-round5.mjs'
-
-import { JA_PHRASE_FIXES } from './locale-ja-phrase-fixes.mjs'
 
 // Why: Orca names the Agent concept 智能体; 代理 stays for proxy and user-agent copy.
 const ZH_AGENT_SOURCE = /(?<!user[ -])(?:sub)?agents?\b/i
 
 export const LOCALE_PHRASE_FIXES = {
-  ko: [
-    { pattern: /해고하다/g, replacement: '닫기', whenEnIncludes: 'Dismiss' },
-    { pattern: /선택 과목/g, replacement: '선택 사항', whenEnIncludes: 'Optional' },
-    { pattern: /상담원/g, replacement: '에이전트', whenEnIncludes: 'agent' },
-    { pattern: /상담사/g, replacement: '에이전트', whenEnIncludes: 'agent' },
-    { pattern: /지점/g, replacement: '브랜치', whenEnIncludes: 'ranch' },
-    { pattern: /분기/g, replacement: '브랜치', whenEnIncludes: 'ranch' },
-    { pattern: /나뭇가지/g, replacement: '브랜치', whenEnIncludes: 'ranch' },
-    { pattern: /홍보/g, replacement: 'PR', whenEnIncludes: 'PR' },
-    { pattern: /선형/g, replacement: 'Linear', whenEnIncludes: 'Linear' },
-    { pattern: /관현악법/g, replacement: '오케스트레이션', whenEnIncludes: 'Orchestration' },
-    { pattern: /자치령 대표/g, replacement: '에이전트', whenEnIncludes: 'Agents' },
-    { pattern: /찾다\.\.\./g, replacement: '검색...', whenEnIncludes: 'Search' },
-    { pattern: /찾다/g, replacement: '검색', whenEnIncludes: 'Search' },
-    { pattern: /구하다/g, replacement: '저장', whenEnIncludes: 'Save' },
-    { pattern: /설치하다/g, replacement: '설치', whenEnIncludes: 'Install' },
-    { pattern: /장애가 있는/g, replacement: '비활성', whenEnIncludes: 'Disabled' },
-    { pattern: /준비가 된/g, replacement: '준비됨', whenEnIncludes: 'Ready' },
-    { pattern: /다시 놓기/g, replacement: '재설정', whenEnIncludes: 'Reset' },
-    { pattern: /새로 고치다/g, replacement: '새로고침', whenEnIncludes: 'Refresh' },
-    { pattern: /분명한/g, replacement: '지우기', whenEnIncludes: 'Clear' },
-    { pattern: /할 수 있게 하다/g, replacement: '활성화', whenEnIncludes: 'Enable' },
-    { pattern: /갈등/g, replacement: '충돌', whenEnIncludes: 'conflict' },
-    { pattern: /절약/g, replacement: '저장', whenEnIncludes: 'Saving' },
-    { pattern: /이동하는/g, replacement: '모바일', whenEnIncludes: 'Mobile' },
-    { pattern: /체크 무늬/g, replacement: '검사', whenEnIncludes: 'Checks' },
-    { pattern: /양수인/g, replacement: '담당자', whenEnIncludes: 'assignee' },
-    { pattern: /논평/g, replacement: '댓글', whenEnIncludes: 'Comment' },
-    {
-      pattern: /이력서 작업공간/g,
-      replacement: '워크스페이스',
-      whenEnIncludes: 'Resume workspace'
-    },
-    {
-      pattern: /이력서 워크스페이스/g,
-      replacement: '워크스페이스',
-      whenEnIncludes: 'Resume workspace'
-    },
-    {
-      pattern: /PR에 첨부된 이력서/g,
-      replacement: 'PR에 연결된',
-      whenEnIncludes: 'Resume workspace attached to PR'
-    },
-    { pattern: /부동/g, replacement: '플로팅', whenEnIncludes: 'Floating' },
-    { pattern: /합격/g, replacement: '통과', whenEnIncludes: 'passing' },
-    { pattern: /작업공간/g, replacement: '워크스페이스', whenEnIncludes: 'workspace' },
-    { pattern: /작업 공간/g, replacement: '워크스페이스', whenEnIncludes: 'workspace' },
-    { pattern: /보다/g, replacement: '보기', whenEnIncludes: 'View' },
-    { pattern: /다시 해 보다/g, replacement: '다시 시도', whenEnIncludes: 'Retry' },
-    { pattern: /버리다/g, replacement: '버리기', whenEnIncludes: 'Discard' },
-    { pattern: /일반적인/g, replacement: '일반', whenEnIncludes: 'General' },
-    { pattern: /모습/g, replacement: '외관', whenEnIncludes: 'Appearance' },
-    { pattern: /목소리/g, replacement: '음성', whenEnIncludes: 'Voice' },
-    { pattern: /원격 측정/g, replacement: '텔레메트리', whenEnIncludes: 'Telemetry' },
-    { pattern: /충돌 신고/g, replacement: '크래시 신고', whenEnIncludes: 'Crash' },
-    { pattern: /충돌 보고서/g, replacement: '크래시 보고서', whenEnIncludes: 'crash report' },
-    { pattern: /충돌 세부/g, replacement: '크래시 세부', whenEnIncludes: 'crash' },
-    { pattern: /워크스페이스이/g, replacement: '워크스페이스가', whenEnIncludes: 'workspace' },
-    { pattern: /워크스페이스을/g, replacement: '워크스페이스를', whenEnIncludes: 'workspace' },
-    { pattern: /워크스페이스은/g, replacement: '워크스페이스는', whenEnIncludes: 'workspace' },
-    { pattern: /워크스페이스으로/g, replacement: '워크스페이스로', whenEnIncludes: 'workspace' },
-    { pattern: /작업 영역/g, replacement: '워크스페이스', whenEnIncludes: 'workspace' },
-    { pattern: /새로 고치는 중/g, replacement: '새로고침 중', whenEnIncludes: 'refresh' },
-    { pattern: /새로 고치지/g, replacement: '새로고침하지', whenEnIncludes: 'refresh' },
-    { pattern: /새로 고치는/g, replacement: '새로고침', whenEnIncludes: 'Refreshing' },
-    { pattern: /새로 고치고/g, replacement: '새로고침하고', whenEnIncludes: 'refresh' },
-    { pattern: /GitHub 문제/g, replacement: 'GitHub 이슈', whenEnIncludes: 'issue' },
-    { pattern: /미리 보는/g, replacement: '미리보기', whenEnIncludes: 'Preview' },
-    { pattern: /미리 보고/g, replacement: '미리보기하고', whenEnIncludes: 'Preview' },
-    { pattern: /풀 리퀘스트/g, replacement: 'PR', whenEnIncludes: 'pull request' },
-    { pattern: /풀 요청/g, replacement: 'PR', whenEnIncludes: 'pull request' },
-    { pattern: /풀 요청/g, replacement: 'PR', whenEnIncludes: 'pull-request' },
-    { pattern: /하위 문제/g, replacement: '하위 이슈', whenEnIncludes: 'sub-issue' },
-    { pattern: /어린이들/g, replacement: '하위', whenEnIncludes: 'children' },
-    { pattern: /어린이/g, replacement: '하위', whenEnIncludes: 'child' },
-    { pattern: /배상/g, replacement: '전송 중', whenEnIncludes: 'sending' },
-    { pattern: /보내다/g, replacement: '보내기', whenEnIncludes: 'Send' },
-    { pattern: /파견/g, replacement: '디스패치', whenEnIncludes: 'dispatch' },
-    { pattern: /이 호를/g, replacement: '이 이슈를', whenEnIncludes: 'opened this issue' },
-    { pattern: /문제를 열/g, replacement: '이슈를 열', whenEnIncludes: 'opened this issue' },
-    { pattern: /전시/g, replacement: '표시 중', whenEnIncludes: 'Showing' },
-    { pattern: /현재의/g, replacement: '현재', whenEnIncludes: 'Current' },
-    { pattern: /강제삭제/g, replacement: '강제 삭제', whenEnIncludes: 'Force Delete' },
-    { pattern: /끈/g, replacement: '문자열', whenEnIncludes: 'string' },
-    { pattern: /나뉘다/g, replacement: '분할', whenEnIncludes: 'split' },
-    { pattern: /제1터미널/g, replacement: '터미널 1', whenEnIncludes: 'Terminal 1' },
-    { pattern: /알았어요/g, replacement: '확인', whenEnIncludes: 'Got it' },
-    { pattern: /선택 해제/g, replacement: '거부', whenEnIncludes: 'Opt out' },
-    { pattern: /사이드바 전환/g, replacement: '사이드바 표시/숨기기', whenEnIncludes: 'Toggle' },
-    { pattern: /Jira 문제/g, replacement: 'Jira 이슈', whenEnIncludes: 'issue' },
-    { pattern: /GitLab 문제/g, replacement: 'GitLab 이슈', whenEnIncludes: 'issue' },
-    { pattern: /문제 소스/g, replacement: '이슈 소스', whenEnIncludes: 'issue source' },
-    { pattern: /문제 #/g, replacement: '이슈 #', whenEnIncludes: 'issue' },
-    { pattern: /문제에서/g, replacement: '이슈에서', whenEnIncludes: 'from issue' },
-    { pattern: /프로젝트 문제/g, replacement: '프로젝트 이슈', whenEnIncludes: 'project issues' },
-    { pattern: /할당된 문제/g, replacement: '할당된 이슈', whenEnIncludes: 'assigned issue' },
-    { pattern: /문제 보기/g, replacement: '이슈 보기', whenEnIncludes: 'view issues' },
-    { pattern: /문제를 제기하다/g, replacement: '이슈 등록', whenEnIncludes: 'file an issue' },
-    { pattern: /읽기 문제 #/g, replacement: '이슈 # 읽는 중', whenEnIncludes: 'Reading issue' },
-    { pattern: /병합 요청/g, replacement: 'MR', whenEnIncludes: 'merge request' },
-    { pattern: /병합요청/g, replacement: 'MR', whenEnIncludes: 'MergeRequest' },
-    { pattern: /풀이/g, replacement: '제거 중', whenEnIncludes: 'Removing' },
-    { pattern: /풀 중/g, replacement: '가져오는 중', whenEnIncludes: 'pulling' },
-    { pattern: /보풀/g, replacement: 'lint', whenEnIncludes: 'lint' },
-    { pattern: /재방송/g, replacement: '재실행', whenEnIncludes: 'Rerun' },
-    {
-      pattern: /재방송 요청 확인/g,
-      replacement: '검사 재실행 요청됨',
-      whenEnIncludes: 'Check reruns'
-    },
-    { pattern: /요청 검토자/g, replacement: '리뷰어 요청', whenEnIncludes: 'Request reviewer' },
-    {
-      pattern: /요청 취소 검토자/g,
-      replacement: '리뷰 요청 취소',
-      whenEnIncludes: 'Unrequest reviewer'
-    },
-    { pattern: /검토가 요청됨/g, replacement: '리뷰 요청됨', whenEnIncludes: 'Review requested' },
-    { pattern: /문제 소스/g, replacement: '이슈 소스', whenEnIncludes: 'issue-source' },
-    { pattern: /PR, 문제/g, replacement: 'PR, 이슈', whenEnIncludes: 'issues' },
-    { pattern: /, 문제,/g, replacement: ', 이슈,', whenEnIncludes: 'issues' },
-    { pattern: /및 문제/g, replacement: '및 이슈', whenEnIncludes: 'issues' },
-    { pattern: /문제 자동화/g, replacement: '이슈 자동화', whenEnIncludes: 'issue-automation' },
-    ...KO_PHRASE_FIXES_ROUND4
-  ],
   zh: [
     { pattern: /客服人员/g, replacement: '智能体', whenEnMatches: ZH_AGENT_SOURCE },
     { pattern: /会议/g, replacement: '会话', whenEnIncludes: 'session' },
@@ -388,10 +261,5 @@ export const LOCALE_PHRASE_FIXES = {
     { pattern: /破坏性的/g, replacement: 'destructive', whenEnIncludes: 'destructive' },
     { pattern: /注解/g, replacement: '批注', whenEnIncludes: 'Annotation' },
     ...ZH_PHRASE_FIXES_ROUND5
-  ],
-  ja: JA_PHRASE_FIXES,
-  es: [
-    // Spanish public-relations repair requires real PR/PRs token; unlike CJK patterns, the translated phrase is also valid ordinary Spanish.
-    { pattern: /relaciones públicas/g, replacement: 'PR', whenEnMatches: /\bPRs?\b/ }
   ]
 }

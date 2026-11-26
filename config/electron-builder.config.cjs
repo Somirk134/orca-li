@@ -243,6 +243,23 @@ const ORCA_MAC_TEAM_ID = '6CX3WHS9HZ'
 module.exports = {
   appId,
   productName: 'Orca',
+  electronLanguages: [
+    'en',
+    'en-US',
+    'en-GB',
+    'en_GB',
+    'en_FEMININE',
+    'en_MASCULINE',
+    'en_NEUTER',
+    'en_GB_FEMININE',
+    'en_GB_MASCULINE',
+    'en_GB_NEUTER',
+    'zh-CN',
+    'zh_CN',
+    'zh_CN_FEMININE',
+    'zh_CN_MASCULINE',
+    'zh_CN_NEUTER'
+  ],
   protocols: [{ name: 'Orca', schemes: ['orca'] }],
   toolsets: { appimage: '1.0.3' },
   ...(devChannelBuildVersion

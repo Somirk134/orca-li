@@ -1,41 +1,23 @@
 // Translate ordinary UI vocabulary; pin product-name homonyms (Continue.dev/agent entries) by catalog-key prefixes, not words.
 
-// Valid translations must survive brand repair; nonsense homonyms (回购/端子/Comprometerse) remain in BRAND_MISTRANSLATIONS.
+// Valid translations must survive brand repair; nonsense homonyms (回购/端子) remain in BRAND_MISTRANSLATIONS.
 const GENERIC_TERM_FAMILIES = [
   {
     terms: ['Agent', 'Agents', 'agent', 'agents'],
     renderings: {
-      ko: ['에이전트'],
-      ja: ['エージェント'],
-      zh: ['代理', '智能体'],
-      es: ['Agente', 'agente', 'Agentes', 'agentes']
+      zh: ['代理', '智能体']
     }
   },
   {
     terms: ['Commit', 'Commits', 'commit', 'commits'],
     renderings: {
-      ko: ['커밋'],
-      ja: ['コミット'],
-      zh: ['提交'],
-      es: [
-        'Confirmación',
-        'confirmación',
-        'Confirmaciones',
-        'confirmaciones',
-        'Confirmar',
-        'confirmar'
-      ]
+      zh: ['提交']
     }
   },
   {
     terms: ['Continue'],
-    // Why: Continue is also a product name, so English "Continue" in translated copy can be right.
-    glossary: false,
     renderings: {
-      ko: ['계속하다', '계속'],
-      ja: ['続ける', '続行'],
-      zh: ['继续'],
-      es: ['Continuar', 'continuar']
+      zh: ['继续']
     }
   },
   {
@@ -50,48 +32,20 @@ const GENERIC_TERM_FAMILIES = [
       'repositories'
     ],
     renderings: {
-      ko: ['저장소', '레포'],
-      ja: ['リポジトリ', 'リポ'],
-      zh: ['存储库', '仓库'],
-      es: ['Repositorio', 'repositorio', 'Repositorios', 'repositorios']
-    },
-    variants: {
-      ko: ['리포지토리']
+      zh: ['存储库', '仓库']
     }
   },
   {
     terms: ['Source Control', 'source control'],
-    renderings: {
-      ko: ['소스 제어']
-    }
+    renderings: {}
   },
   {
     terms: ['Terminal', 'Terminals', 'terminal', 'terminals'],
     renderings: {
-      ko: ['터미널'],
-      ja: ['ターミナル'],
-      zh: ['终端'],
-      es: ['Terminales', 'terminales']
+      zh: ['终端']
     }
   }
 ]
-
-// Locales whose catalogs fail verification when copy keeps a glossary term in English; add one once its catalog is clean.
-const GLOSSARY_LOCALES = new Set(['ko'])
-
-// The first rendering is the settled one; `variants` are native spellings the glossary replaces with it.
-export function glossaryRules(locale) {
-  if (!GLOSSARY_LOCALES.has(locale)) {
-    return []
-  }
-  return GENERIC_TERM_FAMILIES.filter(
-    (family) => family.glossary !== false && family.renderings[locale]
-  ).map((family) => ({
-    terms: family.terms,
-    rendering: family.renderings[locale][0],
-    variants: family.variants?.[locale] ?? []
-  }))
-}
 
 export const LOCALIZABLE_GENERIC_TERMS = new Set(
   GENERIC_TERM_FAMILIES.flatMap((family) => family.terms)

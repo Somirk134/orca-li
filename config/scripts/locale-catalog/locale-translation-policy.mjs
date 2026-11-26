@@ -215,46 +215,7 @@ export const NEVER_TRANSLATE_VALUES = new Set([
 ])
 
 export const NATIVE_PICKER_LABELS = {
-  zh: {
-    chinese: '中文（简体）',
-    chineseTraditional: '繁體中文（台灣）',
-    korean: '한국어',
-    japanese: '日本語',
-    spanish: 'Español',
-    french: 'Français'
-  },
-  ko: {
-    chinese: '中文（简体）',
-    chineseTraditional: '繁體中文（台灣）',
-    korean: '한국어',
-    japanese: '日本語',
-    spanish: 'Español',
-    french: 'Français'
-  },
-  ja: {
-    chinese: '中文（简体）',
-    chineseTraditional: '繁體中文（台灣）',
-    korean: '한국어',
-    japanese: '日本語',
-    spanish: 'Español',
-    french: 'Français'
-  },
-  es: {
-    chinese: '中文（简体）',
-    chineseTraditional: '繁體中文（台灣）',
-    korean: '한국어',
-    japanese: '日本語',
-    spanish: 'Español',
-    french: 'Français'
-  },
-  fr: {
-    chinese: '中文（简体）',
-    chineseTraditional: '繁體中文（台灣）',
-    korean: '한국어',
-    japanese: '日本語',
-    spanish: 'Español',
-    french: 'Français'
-  }
+  zh: { chinese: '中文（简体）' }
 }
 
 const CJK_LATIN_SPACED_TERM_PATTERN = CJK_LATIN_SPACED_TERMS.join('|')
@@ -330,7 +291,7 @@ function applyBrandMistranslationFixes(enValue, localeValue, locale, key = '') {
       if (isCanonicalGenericRendering(brand, locale, wrong)) {
         continue
       }
-      // Why: "Copy identifier" legitimately uses 사본/复制 — only swap when English names the brand.
+      // Why: "Copy identifier" legitimately uses 复制 — only swap when English names the brand.
       if (brand === 'Codex' && /\bCopy\b/i.test(enValue)) {
         continue
       }
@@ -341,9 +302,9 @@ function applyBrandMistranslationFixes(enValue, localeValue, locale, key = '') {
   return result
 }
 
-function applyCjkLatinTermSpacing(localeValue, locale) {
+function applyCjkLatinTermSpacing(localeValue) {
   // Why: CJK UI copy should keep protected Latin workflow terms readable when MT glues them to native text.
-  let result = localeValue
+  const result = localeValue
     .replace(
       new RegExp(
         `(${CJK_LATIN_SPACED_TERM_PATTERN})([\\u3040-\\u30ff\\u3400-\\u9fff\\uac00-\\ud7af])`,
@@ -362,16 +323,6 @@ function applyCjkLatinTermSpacing(localeValue, locale) {
       new RegExp(`(${CJK_LATIN_SPACED_TERM_PATTERN})(${CJK_LATIN_SPACED_TERM_PATTERN})`, 'g'),
       '$1 $2'
     )
-  if (locale === 'ko') {
-    // Re-glue Korean particles only at whole-token boundaries (Orca 에/PR 을); keep content-word spaces (Jira 이슈/Orca 로고/agent 에뮬레이터).
-    result = result.replace(
-      new RegExp(
-        `(${CJK_LATIN_SPACED_TERM_PATTERN}) ((?:에서|에게|에는|에선|으로|로서|로써|부터|까지|보다|처럼|은|는|이|가|을|를|와|과|의|에|로|도|만)+)(?=$|[\\s.,!?…·:;)\\]}"'」』])`,
-        'g'
-      ),
-      '$1$2'
-    )
-  }
   return result
 }
 
@@ -403,8 +354,8 @@ export function repairTranslatedValue({ key, enValue, localeValue, locale }) {
     // Why: exact key overrides can still carry stale MT output, so glossary repairs remain the final gate.
     let result = applyBrandMistranslationFixes(enValue, keyOverride, locale, key)
     result = applyPhraseFixes(enValue, result, locale, key)
-    if (['zh', 'ja', 'ko'].includes(locale)) {
-      result = applyCjkLatinTermSpacing(result, locale)
+    if (locale === 'zh') {
+      result = applyCjkLatinTermSpacing(result)
     }
     return result
   }
@@ -413,8 +364,8 @@ export function repairTranslatedValue({ key, enValue, localeValue, locale }) {
   if (valueOverride) {
     let result = applyBrandMistranslationFixes(enValue, valueOverride, locale, key)
     result = applyPhraseFixes(enValue, result, locale, key)
-    if (['zh', 'ja', 'ko'].includes(locale)) {
-      result = applyCjkLatinTermSpacing(result, locale)
+    if (locale === 'zh') {
+      result = applyCjkLatinTermSpacing(result)
     }
     return result
   }
@@ -434,8 +385,8 @@ export function repairTranslatedValue({ key, enValue, localeValue, locale }) {
 
   result = applyBrandMistranslationFixes(enValue, result, locale, key)
   result = applyPhraseFixes(enValue, result, locale, key)
-  if (['zh', 'ja', 'ko'].includes(locale)) {
-    result = applyCjkLatinTermSpacing(result, locale)
+  if (locale === 'zh') {
+    result = applyCjkLatinTermSpacing(result)
   }
 
   if (enValue.includes('orca://')) {
@@ -443,14 +394,7 @@ export function repairTranslatedValue({ key, enValue, localeValue, locale }) {
   }
 
   if (enValue === 'Orca' || enValue.startsWith('Orca ')) {
-    result = result
-      .replaceAll('虎鲸', 'Orca')
-      .replaceAll('逆戟鲸', 'Orca')
-      .replaceAll('シャチ', 'Orca')
-  }
-
-  if (enValue.includes('orca://')) {
-    result = result.replace(/シャチ:\/\//g, 'orca://')
+    result = result.replaceAll('虎鲸', 'Orca').replaceAll('逆戟鲸', 'Orca')
   }
 
   return result
@@ -514,12 +458,6 @@ export function repairCatalog(enCatalog, localeCatalog, locale) {
     if (locale === 'zh') {
       if (localeCatalog.menu.gettingStarted !== 'Orca 入门') {
         localeCatalog.menu.gettingStarted = 'Orca 入门'
-        repaired += 1
-      }
-    }
-    if (locale === 'ko') {
-      if (localeCatalog.menu.gettingStarted !== 'Orca 시작하기') {
-        localeCatalog.menu.gettingStarted = 'Orca 시작하기'
         repaired += 1
       }
     }

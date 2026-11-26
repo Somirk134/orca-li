@@ -61,10 +61,7 @@ export function retireAppPluginSettings(
   Object.assign(current, normalizeAppearanceSettings(current))
   const savedLanguage: unknown = saved.uiLanguage
   if (typeof savedLanguage === 'string' && savedLanguage.startsWith('plugin:')) {
-    current.uiLanguage =
-      savedLanguage === 'plugin:stablyai.orca-portuguese/pt-BR'
-        ? 'pt'
-        : normalizeUiLanguage(saved.uiLanguageBeforePlugin)
+    current.uiLanguage = normalizeUiLanguage(saved.uiLanguageBeforePlugin)
   }
   const retiredTerminalTheme = [saved.terminalThemeDark, saved.terminalThemeLight].some(
     (selection) => typeof selection === 'string' && selection.startsWith('plugin:')

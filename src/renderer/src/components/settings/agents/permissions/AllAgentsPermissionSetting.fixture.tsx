@@ -61,12 +61,12 @@ export const settingsMenuTooltip = defineFixture({
   interact: (frame) => openMenu(frame, "Each agent's own settings")
 })
 
-export const settingsRussianTooltip = defineFixture({
+export const settingsChineseTooltip = defineFixture({
   width: 800,
   render: () => <Settings />,
   interact: async (frame) => {
-    await setRendererUiLanguage('ru')
-    await openMenu(frame, 'Собственные')
+    await setRendererUiLanguage('zh')
+    await openMenu(frame, '各智能体自己的设置')
   }
 })
 

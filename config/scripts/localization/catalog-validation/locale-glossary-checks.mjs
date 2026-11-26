@@ -1,78 +1,7 @@
-import {
-  canonicalGenericRenderings,
-  glossaryRules
-} from '../../locale-catalog/locale-generic-ui-terms.mjs'
-import {
-  ENGLISH_ONLY_KEY_PREFIXES,
-  NEVER_TRANSLATE_VALUES,
-  repairTranslatedValue
-} from '../../locale-catalog/locale-translation-policy.mjs'
+import { canonicalGenericRenderings } from '../../locale-catalog/locale-generic-ui-terms.mjs'
+import { repairTranslatedValue } from '../../locale-catalog/locale-translation-policy.mjs'
 
 const PLACEHOLDER_RE = /\{\{[^}]+\}\}/g
-
-// Why: placeholders, code, markup, URLs and CLI invocations (orca terminal, git commit) keep English on purpose;
-// subcommands are singular, so "git repository" or "gh repos" is prose.
-const EXEMPT_SPAN_RE =
-  /\{\{[^}]*\}\}|\{[^}]*\}|`[^`]*`|<code>[\s\S]*?<\/code>|<[^>]*>|https?:\/\/\S+|\b(?:orca|git|gh|glab) (?!repositor|(?:repo|commit|agent|terminal)s\b)[a-z][a-z-]*/g
-
-// Multi-word product names (Claude Agent Teams, Azure Repos) contain glossary terms but stay Latin.
-const PRODUCT_NAMES = [...NEVER_TRANSLATE_VALUES]
-  .filter((name) => name.includes(' '))
-  .sort((left, right) => right.length - left.length)
-
-function escapeRegExp(value) {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-}
-
-function compileRules(locale) {
-  return glossaryRules(locale).map((rule) => ({
-    ...rule,
-    // Why: agent-browser, .agents/, repo/path, @agent and repo:query are identifiers; "Terminal:" is copy.
-    termRe: new RegExp(
-      `(?<![\\w./@#:-])(?:${rule.terms.map(escapeRegExp).join('|')})(?![\\w/@#-]|\\.\\w|:(?!\\s|$))`
-    )
-  }))
-}
-
-function readableCopy(value) {
-  let copy = value.replace(EXEMPT_SPAN_RE, ' ')
-  for (const name of PRODUCT_NAMES) {
-    copy = copy.split(name).join(' ')
-  }
-  return copy
-}
-
-// Copy left in English (or in a rejected spelling) where the locale glossary settled a translation.
-export function collectGlossaryViolations(localeEntries, locale) {
-  const rules = compileRules(locale)
-  if (rules.length === 0) {
-    return []
-  }
-  const violations = []
-  for (const [key, value] of localeEntries) {
-    if (
-      typeof value !== 'string' ||
-      ENGLISH_ONLY_KEY_PREFIXES.some((prefix) => key.startsWith(prefix))
-    ) {
-      continue
-    }
-    const copy = readableCopy(value)
-    for (const rule of rules) {
-      const found =
-        copy.match(rule.termRe)?.[0] ?? rule.variants.find((variant) => copy.includes(variant))
-      if (found) {
-        violations.push({ key, found, rendering: rule.rendering, value })
-      }
-    }
-  }
-  return violations
-}
-
-function formatGlossaryViolations(violations) {
-  return violations
-    .map((entry) => `${entry.key}: ${entry.found} -> ${entry.rendering} (${entry.value})`)
-    .join('\n')
-}
 
 // Check repair policy too: parity passed while repair rewrote translated generic terms into English (#12113).
 export function collectGenericTermRegressions(enEntries, localeEntries, localeName) {
@@ -114,7 +43,7 @@ function formatGenericTermRegressions(regressions) {
     .join('\n')
 }
 
-export function reportGlossaryProblems(localeName, genericTermRegressions, glossaryViolations) {
+export function reportGenericTermRegressions(genericTermRegressions) {
   if (genericTermRegressions.length > 0) {
     console.error('')
     console.error(
@@ -125,17 +54,6 @@ export function reportGlossaryProblems(localeName, genericTermRegressions, gloss
     console.error(formatGenericTermRegressions(genericTermRegressions.slice(0, 20)))
     if (genericTermRegressions.length > 20) {
       console.error(`...and ${genericTermRegressions.length - 20} more generic term regressions`)
-    }
-  }
-  if (glossaryViolations.length > 0) {
-    console.error('')
-    console.error(
-      `These values keep a term the ${localeName} glossary settled (config/scripts/locale-catalog/locale-generic-ui-terms.mjs) in English or a replaced spelling.`,
-      'Use the glossary term, or add a real product name to NEVER_TRANSLATE_VALUES in locale-translation-policy.mjs.'
-    )
-    console.error(formatGlossaryViolations(glossaryViolations.slice(0, 20)))
-    if (glossaryViolations.length > 20) {
-      console.error(`...and ${glossaryViolations.length - 20} more glossary violations`)
     }
   }
 }

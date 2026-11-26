@@ -296,14 +296,14 @@ export const rosterFullNarrow300 = rosterFixture(PRESETS.full, 'used', 'compact'
 export const rosterDetailedNarrow300 = rosterFixture(PRESETS.low, 'used', 'verbose', 324)
 export const rosterFullCompact = rosterFixture(PRESETS.full, 'used', 'compact')
 
-export const rosterGerman = defineFixture({
+export const rosterChinese = defineFixture({
   ...rosterFixture(PRESETS.low, 'used'),
-  interact: () => setRendererUiLanguage('de')
+  interact: () => setRendererUiLanguage('zh')
 })
 
-export const cardGerman = defineFixture({
+export const cardChinese = defineFixture({
   ...cardFixture(PRESETS.full, 'used'),
-  interact: () => setRendererUiLanguage('de')
+  interact: () => setRendererUiLanguage('zh')
 })
 
 export const cardToggleFocused = defineFixture({

@@ -9,8 +9,7 @@ import ts from 'typescript-api'
 import { LOCALIZATION_SURFACES, readLocalizationSurface } from './localization-surfaces.mjs'
 import {
   collectGenericTermRegressions,
-  collectGlossaryViolations,
-  reportGlossaryProblems
+  reportGenericTermRegressions
 } from './locale-glossary-checks.mjs'
 import {
   interpolationVariablesMatch,
@@ -395,7 +394,6 @@ function verifyLocaleCatalog(enCatalog, localeName, localeCatalog) {
   const { enEntries, localeEntries, missingInLocale, extraInLocale, interpolationMismatches } =
     collectLocaleParityIssues(enCatalog, localeCatalog, localeName)
   const genericTermRegressions = collectGenericTermRegressions(enEntries, localeEntries, localeName)
-  const glossaryViolations = collectGlossaryViolations(localeEntries, localeName)
 
   // Feature PRs own English declarations; missing target translations use i18next fallback until localization supplies them.
   console.log(
@@ -405,8 +403,7 @@ function verifyLocaleCatalog(enCatalog, localeName, localeCatalog) {
   if (
     extraInLocale.length > 0 ||
     interpolationMismatches.length > 0 ||
-    genericTermRegressions.length > 0 ||
-    glossaryViolations.length > 0
+    genericTermRegressions.length > 0
   ) {
     console.error(`Locale catalog validation failed for ${localeName}.json.`)
     if (extraInLocale.length > 0) {
@@ -425,7 +422,7 @@ function verifyLocaleCatalog(enCatalog, localeName, localeCatalog) {
         console.error(`...and ${interpolationMismatches.length - 20} more interpolation mismatches`)
       }
     }
-    reportGlossaryProblems(localeName, genericTermRegressions, glossaryViolations)
+    reportGenericTermRegressions(genericTermRegressions)
     return 1
   }
 

@@ -10,7 +10,7 @@ import { AccountSwitchList } from './AccountSwitchList'
 import { AccountSwitchRowItem } from './AccountSwitchRowItem'
 import { InlineUsageBars } from '../usage/InlineProviderUsage'
 
-function accountRows(provider: 'codex' | 'claude', width = 520, language: 'en' | 'ru' = 'en') {
+function accountRows(provider: 'codex' | 'claude', width = 520, language: 'en' | 'zh' = 'en') {
   const limits: ProviderRateLimits = {
     provider,
     session: {
@@ -73,5 +73,5 @@ export const codex = accountRows('codex')
 export const claude = accountRows('claude')
 export const narrowCodex = accountRows('codex', 336)
 export const narrowClaude = accountRows('claude', 336)
-export const russianCodex = accountRows('codex', 390, 'ru')
-export const russianClaude = accountRows('claude', 390, 'ru')
+export const chineseCodex = accountRows('codex', 390, 'zh')
+export const chineseClaude = accountRows('claude', 390, 'zh')

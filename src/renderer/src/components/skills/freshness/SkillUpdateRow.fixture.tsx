@@ -158,21 +158,12 @@ export const formerNameCopy = rowFixture([
 
 // Long locales at the dialog's narrow width: the backup lines must wrap, not clip.
 const KEEP = [leave(SHARED, WITH_EXTRAS, { kind: 'keep', reason: undefined })]
-export const olderReleaseRemoteGerman = rowFixture(
+export const olderReleaseRemoteChinese = rowFixture(
   [leave(SHARED, WITH_EXTRAS, {})],
   false,
   400,
   REMOTE,
   undefined,
-  'de'
+  'zh'
 )
-export const olderReleaseRemoteRussian = rowFixture(
-  [leave(SHARED, WITH_EXTRAS, {})],
-  false,
-  400,
-  REMOTE,
-  undefined,
-  'ru'
-)
-export const replacedResultRemoteGerman = rowFixture(KEEP, false, 400, REMOTE, REPLACED, 'de')
-export const replacedResultRemoteRussian = rowFixture(KEEP, false, 400, REMOTE, REPLACED, 'ru')
+export const replacedResultRemoteChinese = rowFixture(KEEP, false, 400, REMOTE, REPLACED, 'zh')

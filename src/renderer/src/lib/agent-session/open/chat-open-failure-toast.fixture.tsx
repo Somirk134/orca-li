@@ -94,19 +94,7 @@ function chatOpenToast(language: UiLanguage, starting: boolean, expanded = false
   })
 }
 
-const LANGUAGES: UiLanguage[] = [
-  'en',
-  'de',
-  'es',
-  'fr',
-  'ja',
-  'ko',
-  'pt',
-  'ru',
-  'tr',
-  'zh',
-  'zh-Hant'
-]
+const LANGUAGES: UiLanguage[] = ['en', 'zh']
 
 /** Both titles fit one line in every built-in locale; shows the last one checked. */
 export const everyLocaleOneLine = defineFixture({
@@ -123,10 +111,8 @@ export const everyLocaleOneLine = defineFixture({
 })
 
 export const stillStartingEn = chatOpenToast('en', true)
-export const stillStartingDe = chatOpenToast('de', true)
-export const stillStartingRu = chatOpenToast('ru', true)
 export const openFailedEn = chatOpenToast('en', false)
-export const openFailedDe = chatOpenToast('de', false)
-export const openFailedRu = chatOpenToast('ru', false)
-export const openFailedDetailsDe = chatOpenToast('de', false, true)
-export const openFailedDetailsRu = chatOpenToast('ru', false, true)
+
+export const stillStartingZh = chatOpenToast('zh', true)
+export const openFailedZh = chatOpenToast('zh', false)
+export const openFailedDetailsZh = chatOpenToast('zh', false, true)

@@ -160,18 +160,7 @@ export const remoteServer = defineFixture({
   )
 })
 
-type FixtureLanguage =
-  | 'en'
-  | 'de'
-  | 'ru'
-  | 'es'
-  | 'fr'
-  | 'ja'
-  | 'ko'
-  | 'pt'
-  | 'tr'
-  | 'zh'
-  | 'zh-Hant'
+type FixtureLanguage = 'en' | 'zh'
 
 /** The toaster's narrowest width, min(26rem, 100vw - 2rem) = 328 px in a 360 px window, plus the frame's padding. */
 const NARROWEST = 360
@@ -198,14 +187,9 @@ function twelveOneNeedsYouIn(language: FixtureLanguage, width = NARROWEST) {
   })
 }
 
-export const twelveOneNeedsYouGerman = twelveOneNeedsYouIn('de')
-export const twelveOneNeedsYouRussian = twelveOneNeedsYouIn('ru')
-
 /** The frame pads 16 px a side, so this renders the toast at its real 26rem (416 px). */
 const TOAST_WIDTH = 448
 export const twelveOneNeedsYouEnglish416 = twelveOneNeedsYouIn('en', TOAST_WIDTH)
-export const twelveOneNeedsYouGerman416 = twelveOneNeedsYouIn('de', TOAST_WIDTH)
-export const twelveOneNeedsYouRussian416 = twelveOneNeedsYouIn('ru', TOAST_WIDTH)
 
 export const offerManualDetails416 = defineFixture({
   width: TOAST_WIDTH,
@@ -239,23 +223,6 @@ function offerManualDetailsIn(language: FixtureLanguage) {
   })
 }
 
-export const offerManualDetailsGerman416 = offerManualDetailsIn('de')
-export const offerManualDetailsRussian416 = offerManualDetailsIn('ru')
-
 // Every bundled locale at the real toast width, for fit and copy review.
-export const twelveOneNeedsYouSpanish416 = twelveOneNeedsYouIn('es', TOAST_WIDTH)
-export const twelveOneNeedsYouFrench416 = twelveOneNeedsYouIn('fr', TOAST_WIDTH)
-export const twelveOneNeedsYouJapanese416 = twelveOneNeedsYouIn('ja', TOAST_WIDTH)
-export const twelveOneNeedsYouKorean416 = twelveOneNeedsYouIn('ko', TOAST_WIDTH)
-export const twelveOneNeedsYouPortuguese416 = twelveOneNeedsYouIn('pt', TOAST_WIDTH)
-export const twelveOneNeedsYouTurkish416 = twelveOneNeedsYouIn('tr', TOAST_WIDTH)
 export const twelveOneNeedsYouChinese416 = twelveOneNeedsYouIn('zh', TOAST_WIDTH)
-export const twelveOneNeedsYouChineseTraditional416 = twelveOneNeedsYouIn('zh-Hant', TOAST_WIDTH)
-export const offerManualDetailsSpanish416 = offerManualDetailsIn('es')
-export const offerManualDetailsFrench416 = offerManualDetailsIn('fr')
-export const offerManualDetailsJapanese416 = offerManualDetailsIn('ja')
-export const offerManualDetailsKorean416 = offerManualDetailsIn('ko')
-export const offerManualDetailsPortuguese416 = offerManualDetailsIn('pt')
-export const offerManualDetailsTurkish416 = offerManualDetailsIn('tr')
 export const offerManualDetailsChinese416 = offerManualDetailsIn('zh')
-export const offerManualDetailsChineseTraditional416 = offerManualDetailsIn('zh-Hant')

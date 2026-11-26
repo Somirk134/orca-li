@@ -43,7 +43,7 @@ async function waitForToast(frame: HTMLElement): Promise<void> {
   await new Promise((resolve) => setTimeout(resolve, 400))
 }
 
-function hostErrorAt(language: 'en' | 'de') {
+function hostErrorAt(language: 'en' | 'zh') {
   return defineFixture({
     width: 400,
     render: () => <Stage />,
@@ -68,7 +68,7 @@ function hostErrorAt(language: 'en' | 'de') {
 }
 
 export const hostErrorWorstCase = hostErrorAt('en')
-export const hostErrorWorstCaseGerman = hostErrorAt('de')
+export const hostErrorWorstCaseChinese = hostErrorAt('zh')
 
 export const computerNotFound = defineFixture({
   width: 400,

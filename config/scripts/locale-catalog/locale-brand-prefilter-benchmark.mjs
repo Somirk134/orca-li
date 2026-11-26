@@ -153,7 +153,7 @@ console.log(
 const localesDir = path.resolve('src/renderer/src/i18n/locales')
 const en = JSON.parse(readFileSync(path.join(localesDir, 'en.json'), 'utf8'))
 const enEntries = new Map(modules[0].collectStringLeaves(en).map(({ key, value }) => [key, value]))
-for (const locale of ['zh', 'ja', 'ko', 'es', 'fr']) {
+for (const locale of ['zh']) {
   const catalog = JSON.parse(readFileSync(path.join(localesDir, `${locale}.json`), 'utf8'))
   const localeEntries = new Map(
     modules[0].collectStringLeaves(catalog).map(({ key, value }) => [key, value])
@@ -195,12 +195,12 @@ for (const locale of ['zh', 'ja', 'ko', 'es', 'fr']) {
 }
 
 for (const [name, enValue, localeValue] of [
-  ['absent brands', 'Choose an endpoint.', 'Elegir un destino.'],
-  ['matching brand', 'Use Gemini.', 'Usar Géminis.'],
-  ['embedded only', 'Use _Gemini_.', 'Usar Géminis.'],
+  ['absent brands', 'Choose an endpoint.', '选择端点。'],
+  ['matching brand', 'Use Gemini.', '使用双子座。'],
+  ['embedded only', 'Use _Gemini_.', '使用双子座。'],
   ['all brands', brands.join(' '), brands.join(' ')]
 ]) {
-  const input = { key: 'fixture.brand', enValue, localeValue, locale: 'es' }
+  const input = { key: 'fixture.brand', enValue, localeValue, locale: 'zh' }
   benchmark(`10k strings: ${name}`, (module) => () => {
     let result
     for (let i = 0; i < 10000; i++) {
@@ -211,14 +211,14 @@ for (const [name, enValue, localeValue] of [
 }
 
 const cache = new Map([
-  ['Use Gemini.', 'Usar Géminis.'],
-  ['Choose an endpoint.', 'Elegir un destino.'],
-  ['Use _Gemini_.', 'Usar Géminis.'],
-  ['Use GitHub Copilot.', 'Usar Copiloto de GitHub.']
+  ['Use Gemini.', '使用双子座。'],
+  ['Choose an endpoint.', '选择端点。'],
+  ['Use _Gemini_.', '使用双子座。'],
+  ['Use GitHub Copilot.', '使用 GitHub 副驾驶。']
 ])
 const caches = modules.map((module) => {
   const copy = new Map(cache)
-  return { count: module.repairCacheMap(copy, 'es'), entries: [...copy] }
+  return { count: module.repairCacheMap(copy, 'zh'), entries: [...copy] }
 })
 assert.deepEqual(caches[1], caches[0])
 console.log('Actual catalog outputs, regression reports, repair counts and cache mutation match')

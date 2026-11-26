@@ -8,10 +8,7 @@ import { repairCacheMap, repairCatalog } from './locale-translation-policy.mjs'
 const LOCALES_DIR = path.join('src', 'renderer', 'src', 'i18n', 'locales')
 
 const LOCALE_CACHE_FILES = {
-  ko: '.ko-catalog-cache.json',
-  zh: '.zh-catalog-cache.json',
-  ja: '.ja-catalog-cache.json',
-  es: '.es-catalog-cache.json'
+  zh: '.zh-catalog-cache.json'
 }
 
 function parseLocaleArg(argv) {
@@ -37,6 +34,9 @@ async function saveCache(cachePath, cache) {
 }
 
 export async function repairLocale(root, locale) {
+  if (!Object.hasOwn(LOCALE_CACHE_FILES, locale)) {
+    throw new Error(`Unsupported locale: ${locale}`)
+  }
   const enPath = path.join(root, LOCALES_DIR, 'en.json')
   const localePath = path.join(root, LOCALES_DIR, `${locale}.json`)
   const cachePath = path.join(root, LOCALES_DIR, LOCALE_CACHE_FILES[locale])
@@ -57,8 +57,8 @@ export async function repairLocale(root, locale) {
 }
 
 export async function main(root = process.cwd(), locale = parseLocaleArg(process.argv)) {
-  const locales = locale ? [locale] : ['ko', 'zh', 'ja', 'es']
-  const unsupported = locales.filter((code) => !LOCALE_CACHE_FILES[code])
+  const locales = locale ? [locale] : ['zh']
+  const unsupported = locales.filter((code) => !Object.hasOwn(LOCALE_CACHE_FILES, code))
   if (unsupported.length > 0) {
     console.error(`Unsupported locale(s): ${unsupported.join(', ')}`)
     return 1

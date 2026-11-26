@@ -19,26 +19,6 @@ const LOCALE_CONFIG = {
     targetLanguage: 'zh-CN',
     displayName: 'Simplified Chinese',
     cacheFile: '.zh-catalog-cache.json'
-  },
-  ko: {
-    targetLanguage: 'ko',
-    displayName: 'Korean',
-    cacheFile: '.ko-catalog-cache.json'
-  },
-  ja: {
-    targetLanguage: 'ja',
-    displayName: 'Japanese',
-    cacheFile: '.ja-catalog-cache.json'
-  },
-  es: {
-    targetLanguage: 'es',
-    displayName: 'Spanish',
-    cacheFile: '.es-catalog-cache.json'
-  },
-  fr: {
-    targetLanguage: 'fr',
-    displayName: 'French',
-    cacheFile: '.fr-catalog-cache.json'
   }
 }
 
@@ -131,30 +111,23 @@ function parseLocaleArg(argv) {
 }
 
 export async function main(root = process.cwd(), locale = parseLocaleArg(process.argv)) {
-  const config = LOCALE_CONFIG[locale]
-  if (!config) {
+  if (!Object.hasOwn(LOCALE_CONFIG, locale)) {
     console.error(
       `Unsupported locale "${locale}". Supported: ${Object.keys(LOCALE_CONFIG).join(', ')}`
     )
     return 1
   }
 
+  const config = LOCALE_CONFIG[locale]
   const enPath = path.join(root, LOCALES_DIR, 'en.json')
   const localePath = path.join(root, LOCALES_DIR, `${locale}.json`)
   const cachePath = path.join(root, LOCALES_DIR, config.cacheFile)
   const enCatalog = JSON.parse(await fs.readFile(enPath, 'utf8'))
   const localeCatalog = structuredClone(enCatalog)
   const leaves = collectStringLeaves(enCatalog)
-  const reviewed =
-    locale === 'ko'
-      ? await (await import('./locale-ko-bootstrap-reviewed.mjs')).reviewedKoreanLeaves(leaves)
-      : new Map()
   const uniqueValues = [...new Set(leaves.map((leaf) => leaf.value))]
-  const uncoveredValues = new Set(
-    leaves.filter((leaf) => !reviewed.has(leaf.key)).map((leaf) => leaf.value)
-  )
   const cache = await loadCache(cachePath)
-  const toTranslate = [...uncoveredValues].filter(
+  const toTranslate = uniqueValues.filter(
     (value) => !shouldSkipTranslation(value) && !cache.has(value)
   )
 
@@ -188,7 +161,7 @@ export async function main(root = process.cwd(), locale = parseLocaleArg(process
   await saveCache(cachePath, cache)
 
   for (const leaf of leaves) {
-    const cached = reviewed.get(leaf.key) ?? cache.get(leaf.value) ?? leaf.value
+    const cached = cache.get(leaf.value) ?? leaf.value
     setLeaf(
       localeCatalog,
       leaf.key,
@@ -202,12 +175,6 @@ export async function main(root = process.cwd(), locale = parseLocaleArg(process
   }
 
   repairCatalog(enCatalog, localeCatalog, locale)
-
-  for (const leaf of collectStringLeaves(localeCatalog)) {
-    if (reviewed.has(leaf.key) && reviewed.get(leaf.key) !== leaf.value) {
-      throw new Error(`${leaf.key}: Korean bootstrap value changed during catalog repair`)
-    }
-  }
 
   await fs.writeFile(localePath, `${JSON.stringify(localeCatalog, null, 2)}\n`, 'utf8')
   console.log(`Wrote ${localePath}`)
