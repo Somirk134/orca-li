@@ -38,7 +38,7 @@ export function buildInterfaceSettingsSections(
       ),
       icon: Palette,
       searchEntries: getAppearancePaneSearchEntries({
-        showDesktopThemeImports: showDesktopOnlySettings,
+        showClaudeCodeThemeSync: showDesktopOnlySettings,
         showSystemTray: showDesktopOnlySettings && isWindows,
         showMenuBarIcon: showDesktopOnlySettings && isMac,
         showTilingWindowMode: showDesktopOnlySettings && !isMac && !isWindows

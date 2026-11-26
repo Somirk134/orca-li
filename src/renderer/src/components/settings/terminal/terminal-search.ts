@@ -4,7 +4,6 @@ import {
   getTerminalMacOptionSearchEntries,
   getTerminalMacYenSearchEntries
 } from './platform/terminal-advanced-platform-search'
-import { getTerminalConfigImportSearchEntries } from './configuration/terminal-config-import-search'
 import {
   getTerminalPaneAppearanceSearchEntries,
   getTerminalPaneInteractionSearchEntries
@@ -34,10 +33,10 @@ import type { Translate } from '@/i18n/use-translate'
 import { translateSearchKeyword } from '../search/settings-search-keywords'
 
 type TerminalAppearanceSearchOptions = {
-  showDesktopThemeImports?: boolean
+  showClaudeCodeThemeSync?: boolean
 }
 
-const getTerminalAppearanceSearchEntriesWithoutImports = createLocalizedCatalog(
+const getTerminalAppearanceSearchEntriesWithoutClaudeSync = createLocalizedCatalog(
   (): SettingsSearchEntry[] => [
     ...getTerminalTypographySearchEntries(),
     ...getTerminalCursorSearchEntries(),
@@ -51,10 +50,9 @@ const getTerminalAppearanceSearchEntriesWithoutImports = createLocalizedCatalog(
 
 // Compose catalogs because translated titles cannot reliably identify desktop-only entries.
 // Claude Code theme sync writes this computer's Claude config, so web clients do not offer it.
-const getTerminalAppearanceSearchEntriesWithImports = createLocalizedCatalog(
+const getTerminalAppearanceSearchEntriesWithClaudeSync = createLocalizedCatalog(
   (): SettingsSearchEntry[] => [
-    ...getTerminalAppearanceSearchEntriesWithoutImports(),
-    ...getTerminalConfigImportSearchEntries(),
+    ...getTerminalAppearanceSearchEntriesWithoutClaudeSync(),
     ...getClaudeCodeThemeSyncSearchEntry()
   ]
 )
@@ -62,9 +60,9 @@ const getTerminalAppearanceSearchEntriesWithImports = createLocalizedCatalog(
 export function getTerminalAppearanceSearchEntries(
   options: TerminalAppearanceSearchOptions = {}
 ): SettingsSearchEntry[] {
-  return (options.showDesktopThemeImports ?? true)
-    ? getTerminalAppearanceSearchEntriesWithImports()
-    : getTerminalAppearanceSearchEntriesWithoutImports()
+  return (options.showClaudeCodeThemeSync ?? true)
+    ? getTerminalAppearanceSearchEntriesWithClaudeSync()
+    : getTerminalAppearanceSearchEntriesWithoutClaudeSync()
 }
 
 export function getTerminalPaneSearchEntries(

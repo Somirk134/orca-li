@@ -280,7 +280,7 @@ const getAppearanceSectionEntries = createLocalizedCatalog((): SettingsSearchEnt
 ])
 
 type AppearancePaneSearchOptions = {
-  showDesktopThemeImports?: boolean
+  showClaudeCodeThemeSync?: boolean
   showSystemTray?: boolean
   showMenuBarIcon?: boolean
   showTilingWindowMode?: boolean

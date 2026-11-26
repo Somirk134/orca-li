@@ -24,7 +24,6 @@ import {
   getFallbackTerminalFonts,
   mergeFontSuggestions
 } from '../appearance/fonts/font-suggestions'
-import { useTerminalConfigImport } from '../terminal/configuration/useTerminalConfigImport'
 import { getInitialMountedSectionIds } from './settings-load-performance'
 import {
   buildRepoIdToHostSelection,
@@ -125,8 +124,6 @@ export function useSettingsStoreModel() {
   const { plan: skillPlan } = useSkillFreshness(activeSkillRuntime.bundledSkillTarget)
   const [scrollbackMode, setScrollbackMode] = useState<'preset' | 'custom'>('preset')
   const [prevScrollbackRows, setPrevScrollbackRows] = useState(settings?.terminalScrollbackRows)
-  // Keep import state above sections so remounts cannot close the modal.
-  const terminalConfigImport = useTerminalConfigImport(updateSettings, settings)
   const [installedFontSuggestions, setInstalledFontSuggestions] = useState<string[]>(
     mergeFontSuggestions([], getFallbackTerminalFonts())
   )
@@ -227,7 +224,6 @@ export function useSettingsStoreModel() {
     setScrollbackMode,
     prevScrollbackRows,
     setPrevScrollbackRows,
-    terminalConfigImport,
     fontSuggestions,
     setFontSuggestions: setInstalledFontSuggestions,
     terminalFontSuggestions,

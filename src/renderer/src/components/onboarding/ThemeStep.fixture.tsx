@@ -10,7 +10,7 @@ function ThemeStepHarness({ initialTheme }: { initialTheme: GlobalSettings['them
     theme: initialTheme
   }))
   const [theme, setTheme] = useState(initialTheme)
-  const [baseline, setBaseline] = useState<GlobalSettings | null>(settings)
+  const [baseline] = useState<GlobalSettings | null>(settings)
   return (
     <div className="p-6">
       <ThemeStep
@@ -19,7 +19,6 @@ function ThemeStepHarness({ initialTheme }: { initialTheme: GlobalSettings['them
         settings={settings}
         updateSettings={async (updates) => setSettings((current) => ({ ...current, ...updates }))}
         lookBaseline={baseline}
-        onLookBaselineChange={setBaseline}
       />
     </div>
   )

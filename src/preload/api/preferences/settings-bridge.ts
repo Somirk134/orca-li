@@ -1,8 +1,4 @@
 import { ipcRenderer } from 'electron'
-import type {
-  TerminalConfigImportPreview,
-  TerminalConfigImportSource
-} from '../../../shared/terminal/appearance/terminal-config-import-preview'
 import type { PreloadApi } from '../../api-types'
 
 export const settingsApi = {
@@ -19,14 +15,6 @@ export const settingsApi = {
     ipcRenderer.invoke('settings:update-pr-bot-author-override', args),
 
   listFonts: (): Promise<string[]> => ipcRenderer.invoke('settings:listFonts'),
-
-  previewGhosttyImport: (
-    source?: TerminalConfigImportSource
-  ): Promise<TerminalConfigImportPreview> =>
-    ipcRenderer.invoke('settings:previewGhosttyImport', source),
-
-  previewKittyImport: (source?: TerminalConfigImportSource): Promise<TerminalConfigImportPreview> =>
-    ipcRenderer.invoke('settings:previewKittyImport', source),
 
   onChanged: (callback: (updates: Record<string, unknown>) => void): (() => void) => {
     const listener = (_event: Electron.IpcRendererEvent, updates: Record<string, unknown>): void =>

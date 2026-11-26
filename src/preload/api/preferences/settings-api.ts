@@ -1,9 +1,5 @@
 import type { KeybindingActionId, KeybindingFileSnapshot } from '../../../shared/keybindings/types'
 import type { GlobalSettings } from '../../../shared/settings/global-settings-types'
-import type {
-  TerminalConfigImportPreview,
-  TerminalConfigImportSource
-} from '../../../shared/terminal/appearance/terminal-config-import-preview'
 
 export type SettingsApi = {
   get: () => Promise<GlobalSettings>
@@ -15,10 +11,6 @@ export type SettingsApi = {
   }) => Promise<GlobalSettings>
   updatePRBotAuthorOverride: (args: { author: string; isBot: boolean }) => Promise<GlobalSettings>
   listFonts: () => Promise<string[]>
-  previewGhosttyImport: (
-    source?: TerminalConfigImportSource
-  ) => Promise<TerminalConfigImportPreview>
-  previewKittyImport: (source?: TerminalConfigImportSource) => Promise<TerminalConfigImportPreview>
   onChanged: (callback: (updates: Partial<GlobalSettings>) => void) => () => void
 }
 

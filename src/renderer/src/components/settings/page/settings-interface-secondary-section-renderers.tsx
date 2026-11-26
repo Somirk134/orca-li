@@ -36,7 +36,6 @@ export function renderAppearanceSettingsSection(
           terminalFontSuggestions={model.terminalFontSuggestions}
           onRequestFontSuggestions={interactions.requestFontSuggestions}
           systemPrefersDark={model.systemPrefersDark}
-          terminalConfigImport={model.terminalConfigImport}
         />
       ) : null}
     </SettingsSection>

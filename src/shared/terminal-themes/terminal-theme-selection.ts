@@ -150,21 +150,6 @@ export function terminalCustomThemeRemoval(
   }
 }
 
-/** An imported palette (Ghostty) merges into the slot painting the terminal once the import applies, so it shows. */
-export function withImportedTerminalColorOverrides(
-  settings: TerminalThemeSelectionSettings & TerminalColorOverrideSettings,
-  diff: Partial<GlobalSettings>,
-  systemPrefersDark: boolean
-): Partial<GlobalSettings> {
-  const { terminalColorOverrides: imported, ...rest } = diff
-  if (!imported) {
-    return diff
-  }
-  const { useLightVariant } = selectTerminalTheme({ ...settings, ...rest }, systemPrefersDark)
-  const setting = TERMINAL_COLOR_OVERRIDES_SETTING[useLightVariant ? 'light' : 'dark']
-  return { ...rest, [setting]: { ...settings[setting], ...imported } }
-}
-
 /** Answer OSC 10/11 from saved settings without a renderer; queries report opaque theme colors, ignoring opacity. */
 export function resolveConfiguredTerminalColors(
   settings: TerminalPaletteSettings,

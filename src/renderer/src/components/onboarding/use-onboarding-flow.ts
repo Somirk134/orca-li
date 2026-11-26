@@ -272,7 +272,6 @@ export function useOnboardingFlow(
     theme,
     setTheme: setThemeInteractive,
     themeLookBaseline,
-    setThemeLookBaseline,
     busyLabel,
     hasSelectedWorkspace: selectedWorkspaceId !== null,
     detectedSet,

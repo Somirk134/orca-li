@@ -227,7 +227,6 @@
 8 src/renderer/src/components/onboarding/OnboardingFlow.tsx
 1 src/renderer/src/components/onboarding/ThemeLookCarousel.tsx
 1 src/renderer/src/components/onboarding/ThemeLookGallery.tsx
-1 src/renderer/src/components/onboarding/ThemeStep.tsx
 2 src/renderer/src/components/onboarding/YoloPermissionsControl.tsx
 2 src/renderer/src/components/onboarding/use-onboarding-flow-actions.ts
 7 src/renderer/src/components/onboarding/use-onboarding-flow.ts
@@ -387,7 +386,6 @@
 1 src/renderer/src/components/settings/ssh/targets/use-ssh-config-sync.ts
 2 src/renderer/src/components/settings/ssh/targets/use-ssh-target-tests.ts
 3 src/renderer/src/components/settings/terminal/appearance/TerminalSettingsPreview.tsx
-2 src/renderer/src/components/settings/terminal/configuration/useTerminalConfigImport.ts
 3 src/renderer/src/components/settings/terminal/session-management/ManageSessionsSection.tsx
 2 src/renderer/src/components/settings/terminal/session-management/TerminalLimitSetting.tsx
 3 src/renderer/src/components/settings/updates/GeneralUpdateSettingsSection.tsx
