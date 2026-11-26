@@ -26,7 +26,7 @@ import { detectTerminalWaitBlockedReason } from './terminal-wait-detection'
 export type LaunchedAgentReadinessLane = 'composer-marker' | 'tui-idle'
 
 export function getLaunchedAgentReadinessLane(agent: TuiAgent): LaunchedAgentReadinessLane {
-  return TUI_AGENT_CONFIG[agent].composerReadyCaptures?.length ? 'composer-marker' : 'tui-idle'
+  return TUI_AGENT_CONFIG[agent]?.composerReadyCaptures?.length ? 'composer-marker' : 'tui-idle'
 }
 
 export type LaunchedAgentReadinessRuntime = Pick<
@@ -179,11 +179,11 @@ export async function waitForWorkerStartComposer(
  */
 export function workerStartReadsComposerMarker(agent: TuiAgent): boolean {
   const config = TUI_AGENT_CONFIG[agent]
-  const signal = config.draftPasteReadySignal
+  const signal = config?.draftPasteReadySignal
   return (
     signal !== undefined &&
     draftPasteReadySignalHasMarker(signal) &&
-    (config.workerStartReadsComposerMarker === true || !nameOnlyIdleNeedsCorroboration(agent))
+    (config?.workerStartReadsComposerMarker === true || !nameOnlyIdleNeedsCorroboration(agent))
   )
 }
 

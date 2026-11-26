@@ -1,7 +1,6 @@
 import { stat } from 'node:fs/promises'
 import { runProcess } from '@orca/process-host'
 import { stripAnsiEscapeSequences } from '../../../../shared/terminal/protocol/escape/ansi-escape-sequences'
-import { TUI_AGENT_CONFIG } from '../../../../shared/agent-launch/catalog/tui-agent-config'
 import type {
   ProviderRateLimits,
   UsageRateLimitFailureKind
@@ -92,7 +91,7 @@ export async function fetchMuseRateLimits(
   try {
     // Muse lives on the login-shell PATH, not Electron's.
     const env = { ...(await resolveEnvironment()), ...MUSE_PROBE_ENV }
-    const program = await resolve(TUI_AGENT_CONFIG.muse.detectCmd, {
+    const program = await resolve('muse', {
       platform: options.platform ?? process.platform,
       env
     })

@@ -41,17 +41,6 @@ export abstract class RateLimitServiceFetchQueue extends RateLimitServiceProvide
     )
   }
 
-  protected async fetchGrokOnly(options?: { force?: boolean }): Promise<void> {
-    if (this.isFetching) {
-      if (options?.force) {
-        this.grokOnlyFetchQueued = true
-        return this.waitForFetchIdle()
-      }
-      return
-    }
-    return this.runFetchQueue((signal) => this.runFetchGrokOnlyCycle(signal))
-  }
-
   private async runFetchQueue(first: FetchCycle): Promise<void> {
     this.isFetching = true
     try {
@@ -83,10 +72,6 @@ export abstract class RateLimitServiceFetchQueue extends RateLimitServiceProvide
     if (this.claudeOnlyFetchQueued) {
       this.claudeOnlyFetchQueued = false
       return (signal) => this.runFetchClaudeOnlyCycle(signal, { force: true })
-    }
-    if (this.grokOnlyFetchQueued) {
-      this.grokOnlyFetchQueued = false
-      return (signal) => this.runFetchGrokOnlyCycle(signal)
     }
     return null
   }

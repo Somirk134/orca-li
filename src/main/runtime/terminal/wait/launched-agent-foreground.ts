@@ -65,7 +65,7 @@ function isLaunchShell(processName: string): boolean {
 function isLaunchedAgent(processName: string, agent: TuiAgent): boolean {
   return (
     recognizeAgentProcess(processName)?.agent === agent ||
-    isExpectedAgentProcess(processName, TUI_AGENT_CONFIG[agent].expectedProcess)
+    isExpectedAgentProcess(processName, TUI_AGENT_CONFIG[agent]?.expectedProcess)
   )
 }
 
@@ -174,7 +174,7 @@ export async function readLaunchedAgentForeground(
     }
     if (
       isLaunchShell(foreground) &&
-      !isExpectedAgentProcess(foreground, TUI_AGENT_CONFIG[agent].expectedProcess)
+      !isExpectedAgentProcess(foreground, TUI_AGENT_CONFIG[agent]?.expectedProcess)
     ) {
       return 'shell'
     }

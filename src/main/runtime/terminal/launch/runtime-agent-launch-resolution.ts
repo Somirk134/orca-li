@@ -1,3 +1,4 @@
+import { requireTuiAgentConfig } from '../../../../shared/agent-launch/catalog/require-tui-agent-config'
 import { getRepoRoutingConnectionId } from '../../../../shared/execution-host/execution-host'
 import { createHash } from 'node:crypto'
 import type { Repo } from '../../../../shared/repository/repo-types'
@@ -77,9 +78,13 @@ export function resolveBareAgentLaunchCommand(args: {
       continue
     }
     const override = cmdOverrides[agent]?.trim()
-    const defaultLaunchCommand = getTuiAgentLaunchCommand(TUI_AGENT_CONFIG[agent], args.platform, {
-      isRemote: args.isRemote
-    })
+    const defaultLaunchCommand = getTuiAgentLaunchCommand(
+      requireTuiAgentConfig(agent),
+      args.platform,
+      {
+        isRemote: args.isRemote
+      }
+    )
     const launchCommands = override ? [defaultLaunchCommand, override] : [defaultLaunchCommand]
     if (
       launchCommands.some((candidate) => command === normalizeAgentLaunchCommandForMatch(candidate))

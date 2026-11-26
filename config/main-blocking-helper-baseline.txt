@@ -486,7 +486,6 @@
 1 src/main/hang-watchdog/main-thread-hang-watchdog.ts
 6 src/main/hang-watchdog/previous-hang-detection.ts
 4 src/main/hang-watchdog/renderer-hang-records.ts
-4 src/main/hermes/hermes-acp-launch-spec.ts
 4 src/main/hermes/hermes-default-home.ts
 15 src/main/hermes/hermes-home-filesystem.ts
 2 src/main/hermes/hermes-transcript-import.ts
@@ -984,12 +983,9 @@
 4 src/main/rate-limits/providers/zcode/zcode-usage-credentials.ts
 2 src/main/rate-limits/providers/zcode/zcode-usage-fetcher.ts
 1 src/main/rate-limits/service/service-fetch-targets.ts
-1 src/main/rate-limits/service/service-full-cycle-application.ts
-7 src/main/rate-limits/service/service-full-cycle-preparation.ts
+4 src/main/rate-limits/service/service-full-cycle-preparation.ts
 1 src/main/rate-limits/service/service-inactive-accounts.ts
-1 src/main/rate-limits/service/service-muse-usage-fetch.ts
-3 src/main/rate-limits/service/service-provider-cycles.ts
-1 src/main/rate-limits/service/service-state.ts
+1 src/main/rate-limits/service/service-provider-cycles.ts
 2 src/main/remote-policies/release-asset-policy-live-update.ts
 4 src/main/ripgrep/bundled-ripgrep-path.ts
 1 src/main/ripgrep/bundled-ripgrep-spawn.ts
@@ -1132,7 +1128,6 @@
 7 src/main/runtime/terminal/launch/claude-agent-teams-shim-env.ts
 1 src/main/runtime/terminal/launch/mobile-terminal-chat-fork.ts
 2 src/main/runtime/terminal/launch/mobile-terminal-startup.ts
-1 src/main/runtime/terminal/launch/qoder-terminal-command-resolution.ts
 1 src/main/runtime/terminal/launch/runtime-agent-terminal-startup.ts
 1 src/main/runtime/terminal/launch/terminal-create-team-allocation.ts
 1 src/main/runtime/terminal/launch/terminal-split-source-authority.ts

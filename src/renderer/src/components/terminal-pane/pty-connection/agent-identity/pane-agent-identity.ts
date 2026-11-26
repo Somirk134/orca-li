@@ -250,7 +250,7 @@ export function installPaneAgentIdentity(session: ConnectPanePtySession): void {
       !foreground?.agent ||
       !isTuiAgent(foreground.agent) ||
       foreground.routingTrusted !== true ||
-      TUI_AGENT_CONFIG[foreground.agent].windowsShiftEnterEncoding !== 'csi-u'
+      TUI_AGENT_CONFIG[foreground.agent]?.windowsShiftEnterEncoding !== 'csi-u'
     ) {
       return
     }

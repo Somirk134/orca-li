@@ -15,7 +15,7 @@ export const AGENT_PROMPT_POST_PASTE_SUBMIT_DELAY_MS = 50
 
 /** Unknown agents retain Claude's lead; known non-Claude TUIs need it separately because Codex drops typed text sharing the paste write (STA-8200). */
 export function agentPromptTakesLeadLine(agent: TerminalAgent | null | undefined): boolean {
-  return !isTuiAgent(agent) || TUI_AGENT_CONFIG[agent].pasteNeedsTypedRequest === true
+  return !isTuiAgent(agent) || TUI_AGENT_CONFIG[agent]?.pasteNeedsTypedRequest === true
 }
 
 /** OMP recognizes a submitted bracketed paste only when Enter shares its PTY write. */
@@ -68,7 +68,7 @@ export function getWindowsInputRecordPasteBurstMs(
 ): number {
   return platform === 'win32' &&
     isTuiAgent(agent) &&
-    TUI_AGENT_CONFIG[agent].windowsInputRecordPasteNewline
+    TUI_AGENT_CONFIG[agent]?.windowsInputRecordPasteNewline
     ? text.length * WINDOWS_INPUT_RECORD_PASTE_MS_PER_CHAR
     : 0
 }
@@ -83,7 +83,7 @@ export function getAgentPromptHeldSubmitBudgetMs(
     return 0
   }
   const config = TUI_AGENT_CONFIG[agent]
-  const startupMs = config.submitRetryBudgetMs ?? 0
+  const startupMs = config?.submitRetryBudgetMs ?? 0
   const pasteBurstMs = getWindowsInputRecordPasteBurstMs(platform, agent, pastePayload)
   // Why the cap: with the render gate (<= 8 s + ingest), ingest itself and this wait plus one
   // recheck, delivery stays <= 40 s, inside worker-start's 50 s grace once observation is shortened.

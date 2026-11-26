@@ -1,5 +1,5 @@
+import { requireTuiAgentConfig } from '../catalog/require-tui-agent-config'
 import { agentArgTerminatorIndex } from '../../agent-session/options/launch/agent-session-option-agent-args'
-import { TUI_AGENT_CONFIG } from '../catalog/tui-agent-config'
 import type { TuiAgent } from '../catalog/tui-agent'
 import { findClaudeExecutableIndex } from './agent-resume-launch-command'
 import {
@@ -36,7 +36,7 @@ export function argvPromptSeparator(
   agentArgs: string | null | undefined,
   shell: AgentStartupShell
 ): string {
-  const separator = TUI_AGENT_CONFIG[agent].argvPromptSeparator
+  const separator = requireTuiAgentConfig(agent).argvPromptSeparator
   if (!separator) {
     return ''
   }

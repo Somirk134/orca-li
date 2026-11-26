@@ -2,10 +2,8 @@ import type {
   ProviderRateLimits,
   UsageReadingAccount
 } from '../../../shared/agent-usage/rate-limits/rate-limit-types'
-import type { ZcodePlanSite } from '../../../shared/agent-accounts/usage-credentials/zcode-plan-sites'
 import type { ClaudeRuntimeAuthPreparation } from '../../claude-accounts/runtime-auth/runtime-auth-types'
 import type { ClaudeAccountSelectionTarget } from '../../claude-accounts/selection/runtime-selection'
-import type { KimiHomeResolution } from '../../kimi/kimi-runtime-home'
 import type { CodexAccountSelectionTarget } from '../../../shared/agent-accounts/codex/codex-selection-lane'
 import type { CodexRateLimitHomeResolution } from '../../codex-accounts/runtime-home/runtime-home-service-types'
 
@@ -22,7 +20,6 @@ export type InactiveCodexAccountInfo = {
 export type CodexHomePathResolver = (
   target?: CodexAccountSelectionTarget
 ) => CodexRateLimitHomeResolution | Promise<CodexRateLimitHomeResolution>
-export type KimiHomeResolver = () => Promise<KimiHomeResolution>
 export type ClaudeAuthPreparationResolver = (
   target?: ClaudeAccountSelectionTarget
 ) => Promise<ClaudeRuntimeAuthPreparation>
@@ -41,32 +38,8 @@ export type OpenCodeGoResolvedConfig = OpenCodeGoRateLimitConfig & {
   apiKeyReadSkipped: boolean
 }
 
-export type MiniMaxRateLimitConfig = {
-  sessionCookie: string
-  groupId: string
-  models: string
-  endpoint: 'overseas' | 'cn'
-  apiKey: string
-}
-
-export type MiniMaxResolvedConfig = {
-  config: MiniMaxRateLimitConfig
-  error: string | null
-}
-
-export type ZcodePlanRateLimitConfig = {
-  site: ZcodePlanSite
-  apiKey: string
-}
-
-export type ZcodePlanResolvedConfig = {
-  config: ZcodePlanRateLimitConfig
-  error: string | null
-}
-
 export type AntigravityUsageEnabledResolver = () => boolean
 export type ClaudeOAuthUsageEnabledResolver = () => boolean
-export type MuseUsageEnabledResolver = () => boolean
 export type ActiveRateLimitProvider = ProviderRateLimits['provider']
 export type ActiveProviderState = {
   provider: ActiveRateLimitProvider
@@ -89,8 +62,7 @@ export const MAX_ACTIVE_FAILURE_STREAK = 8
 // Dedicated cycles retry only the failing provider; other providers need fetchAll.
 export const INDIVIDUALLY_REFRESHABLE_PROVIDERS: ReadonlySet<ActiveRateLimitProvider> = new Set([
   'claude',
-  'codex',
-  'grok'
+  'codex'
 ])
 export const STALE_THRESHOLD_MS = 30 * 60 * 1000
 // 429 Retry-After and an idle Claude login's lapsed token outlast generic expiry; keep informational quota visible.

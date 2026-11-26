@@ -43,7 +43,7 @@ export async function pasteDraftWhenAgentReady(args: {
   const { tabId, content, agent, submit, forcePaste, timeoutMs, onTimeout, onUnconfirmedDelivery } =
     args
 
-  const agentConfig = agent ? TUI_AGENT_CONFIG[agent] : null
+  const agentConfig = (agent ? TUI_AGENT_CONFIG[agent] : null) ?? null
 
   // Native-prefill agents already received the draft; skip redundant paste unless explicitly forced.
   if (agentDeliversDraftViaNativePrefill(agent, forcePaste)) {
@@ -115,7 +115,7 @@ export async function pasteDraftToAgentPtyWhenReady(args: {
 }): Promise<boolean> {
   const { ptyId, content, agent, submit, forcePaste, timeoutMs, onTimeout, onUnconfirmedDelivery } =
     args
-  const agentConfig = agent ? TUI_AGENT_CONFIG[agent] : null
+  const agentConfig = (agent ? TUI_AGENT_CONFIG[agent] : null) ?? null
 
   if (agentDeliversDraftViaNativePrefill(agent, forcePaste)) {
     return false

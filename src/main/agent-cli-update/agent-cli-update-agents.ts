@@ -30,11 +30,6 @@ const selfUpdate = (...args: string[]): (() => AgentCliUpdatePlan) => {
 
 // `codex update` arrived in 0.126.0; older builds are updated by hand.
 const CODEX_UPDATE_COMMAND_SINCE = '0.126.0'
-// Earlier releases read `qwen update` as a prompt and run it.
-const QWEN_UPDATE_COMMAND_SINCE = '0.20.0'
-// Below 2.0.0 is the archived Python CLI, which Kimi Code replaces rather than updates.
-const KIMI_CODE_SINCE = '2.0.0'
-
 // Only the agent's own keg counts: a mise or Volta shim on PATH resolves into that manager's keg.
 function homebrewUpgradeCommand(keg: string, realPath: string): string | null {
   const owner = /\/(Caskroom|Cellar)\/([^/]+)\//.exec(realPath.replaceAll('\\', '/'))
@@ -81,84 +76,17 @@ const AGENT_CLI_UPDATE_DEFINITIONS: Record<AgentCliUpdateAgent, AgentCliUpdateDe
         ? { runnable: true, args: ['update'] }
         : { runnable: false, command: manualCodexUpdateCommand(realPath) }
   },
-  // `grok update` follows the stable channel, which npm's latest tag carries.
-  grok: { latest: () => npm('@xai-official/grok'), plan: selfUpdate('update') },
-  // `opencode upgrade` stays on the installed major: 1.x ships as opencode-ai, 2.x as @opencode/cli.
   opencode: {
     latest: (installed) =>
       npm(compareAppVersions(installed, '2.0.0') >= 0 ? '@opencode/cli' : 'opencode-ai'),
     plan: selfUpdate('upgrade')
-  },
-  opencode2: { latest: () => npm('@opencode/cli'), plan: selfUpdate('upgrade') },
-  omp: { latest: () => npm('@oh-my-pi/pi-coding-agent'), plan: selfUpdate('update') },
-  // An npm install's loader runs the newest copy in Copilot's package cache.
-  copilot: {
-    updatesOutsideLauncher: true,
-    latest: () => npm('@github/copilot'),
-    plan: selfUpdate('update')
-  },
-  kimi: {
-    latest: () => npm('@moonshot-ai/kimi-code'),
-    plan: (installed, realPath) =>
-      packageManagerPlan(homebrewUpgradeCommand('kimi-code', realPath)) ??
-      (compareAppVersions(installed, KIMI_CODE_SINCE) >= 0
-        ? { runnable: true, args: ['update', '--yes'] }
-        : {
-            runnable: false,
-            command:
-              agentSessionInstallCommand('kimi', process.platform) ??
-              'https://moonshotai.github.io/kimi-code/'
-          })
   },
   cursor: {
     // The build hash would read as a prerelease of the date it was built on.
     parseVersion: (output) => parseCliVersion(output)?.split('-')[0] ?? null,
     latest: () => ({ kind: 'acp-registry', id: 'cursor' }),
     plan: selfUpdate('update')
-  },
-  // `hermes update` restarts the profile's gateways, which serve its open chats, so the user runs it.
-  // It updates the checkout the launcher execs and leaves the launcher itself untouched.
-  hermes: {
-    updatesOutsideLauncher: true,
-    latest: () => ({ kind: 'github', repo: 'NousResearch/hermes-agent', tagPrefix: 'v' }),
-    plan: () => ({ runnable: false, command: 'hermes update' })
-  },
-  // `goose update` replaces its own binary with the stable release's.
-  goose: {
-    latest: () => ({ kind: 'github', repo: 'aaif-goose/goose', tagPrefix: 'v' }),
-    plan: selfUpdate('update')
-  },
-  // `auggie upgrade` installs its prerelease channel, so the user installs npm's stable release.
-  aug: {
-    latest: () => npm('@augmentcode/auggie'),
-    plan: () => ({ runnable: false, command: 'npm install -g @augmentcode/auggie@latest' })
-  },
-  // Both upgrade the way they were installed, as OpenCode 1.x does.
-  kilo: { latest: () => npm('@kilocode/cli'), plan: selfUpdate('upgrade') },
-  'mimo-code': { latest: () => npm('@mimo-ai/cli'), plan: selfUpdate('upgrade') },
-  // On an npm build `qwen update` prints the command to run, which the failed update shows.
-  // The standalone launcher runs the newest copy in its own folder.
-  'qwen-code': {
-    updatesOutsideLauncher: true,
-    latest: () => npm('@qwen-code/qwen-code'),
-    plan: (installed, realPath) =>
-      packageManagerPlan(homebrewUpgradeCommand('qwen-code', realPath)) ??
-      (compareAppVersions(installed, QWEN_UPDATE_COMMAND_SINCE) >= 0
-        ? { runnable: true, args: ['update'] }
-        : {
-            runnable: false,
-            command:
-              agentSessionInstallCommand('qwen-code', process.platform) ??
-              'npm install -g @qwen-code/qwen-code@latest'
-          })
-  },
-  // `devin update` needs a terminal: without one it exits 130 before checking.
-  devin: {
-    latest: () => ({ kind: 'acp-registry', id: 'devin' }),
-    plan: () => ({ runnable: false, command: 'devin update' })
-  },
-  // `codebuddy update` follows how it was installed (npm, Homebrew or its native installer).
-  codebuddy: { latest: () => npm('@tencent-ai/codebuddy-code'), plan: selfUpdate('update') }
+  }
 }
 
 export function agentCliUpdateDefinition(agent: AgentCliUpdateAgent): AgentCliUpdateDefinition {

@@ -12,6 +12,7 @@ import {
 import { LOCAL_EXECUTION_HOST_ID } from '../../execution-host/execution-host'
 import { managedDataAccountResumeEnv } from '../../agent-launch/environment/managed-data-account-resume'
 import type { AgentStartupShell } from '../../agent-launch/startup/tui-agent-startup-shell'
+import { isSupportedTuiAgent } from '../../agent-launch/catalog/tui-agent-config'
 
 /** A remote session resumes on its own host's platform; a local one on the target workspace's.
  *  Local shell settings cannot describe remote Windows hosts, so those keep PowerShell-default quoting. */
@@ -53,11 +54,11 @@ export function buildAiVaultRemoteResumeStartup(
   commandOverride: string | null | undefined
 ): AiVaultResumeStartup | null {
   if (
+    !isSupportedTuiAgent(session.agent) ||
     !session.executionHostId ||
     session.executionHostId === LOCAL_EXECUTION_HOST_ID ||
     !session.resumeCommand ||
     isAntigravityReferenceSession(session) ||
-    session.agent === 'omp' ||
     (session.agent === 'codex' && session.codexHome === null) ||
     commandOverride?.trim()
   ) {

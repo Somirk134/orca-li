@@ -13,7 +13,7 @@ import {
 } from './terminal-retention/run-terminal-retention'
 import {
   getTuiAgentDetectCommands,
-  isTuiAgent,
+  isSupportedTuiAgent,
   TUI_AGENT_CONFIG
 } from '../../shared/agent-launch/catalog/tui-agent-config'
 import { launchAutomationTerminalAgent, runOwnHandle } from './launch/automation-terminal-launch'
@@ -297,7 +297,7 @@ function createRuntimeRunTerminalRetention(
 }
 
 function automationAgentCommands(agentId: string | undefined): string[] {
-  if (!isTuiAgent(agentId)) {
+  if (!isSupportedTuiAgent(agentId)) {
     return []
   }
   const config = TUI_AGENT_CONFIG[agentId]

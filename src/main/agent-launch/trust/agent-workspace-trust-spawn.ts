@@ -70,7 +70,7 @@ export function applyAgentWorkspaceTrustToSpawn(
     return null
   }
   const preset = isTuiAgent(args.launchAgent)
-    ? TUI_AGENT_CONFIG[args.launchAgent].preflightTrust
+    ? TUI_AGENT_CONFIG[args.launchAgent]?.preflightTrust
     : undefined
   if (!preset) {
     return null

@@ -1,9 +1,9 @@
+import { requireTuiAgentConfig } from '../catalog/require-tui-agent-config'
 /** Choose prompt delivery from the built, quoted line: control bytes edit/submit, MAX_CANON truncates (1024 on macOS),
  * and cmd caps at 8191. Paste fallback requires launched-agent-foreground proof or it could reach an exited agent’s shell.
  * startup-line-typed-length.live-shell.test.ts measures real shells through the ready barrier, including config beyond its 1.5s cap;
  * only zsh preserved multiline input in both timings, with short individual lines. Long zsh lines still failed. */
 
-import { TUI_AGENT_CONFIG } from '../catalog/tui-agent-config'
 import { buildAgentStartupPlan, type AgentStartupPlan } from './tui-agent-startup'
 import type { TuiAgent } from '../catalog/tui-agent'
 
@@ -37,7 +37,7 @@ export function startupLineCarriesPrompt(args: {
     return true
   }
   // Hermes reads prompt env, so line length stays fixed; its env budget already rejected oversized input above.
-  if (TUI_AGENT_CONFIG[args.agent].promptInjectionMode === 'hermes-query') {
+  if (requireTuiAgentConfig(args.agent).promptInjectionMode === 'hermes-query') {
     return true
   }
   const line = withPrompt.launchCommand

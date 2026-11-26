@@ -51,9 +51,6 @@ describe('argv prompt separator (#48072)', () => {
   })
 
   it('ignores a `--` inside a wrapper command override', () => {
-    expect(promptLaunch('', 'posix', 'grok', 'mise exec -- grok')).toBe(
-      "mise exec -- grok '--' 'Reply OK'"
-    )
     expect(promptLaunch('--disallowedTools Agent', 'posix', 'claude', 'mise exec -- claude')).toBe(
       "mise exec -- claude '--disallowedTools' 'Agent' '--' 'Reply OK'"
     )

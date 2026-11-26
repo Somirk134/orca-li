@@ -69,23 +69,15 @@ export abstract class RateLimitServicePolling extends RateLimitServiceFetchQueue
   }
 
   protected getActiveProviderState(): ActiveProviderState[] {
-    // Exhaustive provider keys prevent new providers from silently missing startup-error recovery.
-    const byProvider: Record<ActiveRateLimitProvider, ProviderRateLimits | null> = {
+    // Retired provider snapshots never schedule a refresh.
+    const byProvider: Partial<Record<ActiveRateLimitProvider, ProviderRateLimits | null>> = {
       claude: this.state.claude,
       codex: this.state.codex,
       'opencode-go': this.state.opencodeGo,
-      kimi: this.state.kimi,
-      minimax: this.state.minimax,
-      grok: this.state.grok,
       antigravity: this.state.antigravity,
-      cursor: this.state.cursor,
-      zcode: this.state.zcode,
-      muse: this.state.muse
+      cursor: this.state.cursor
     }
-    // A hidden Muse meter keeps an idle snapshot, which must not force a full refresh on every focus.
-    const museEnabled = this.museUsageEnabledResolver?.() ?? true
     return Object.entries(byProvider)
-      .filter(([provider]) => provider !== 'muse' || museEnabled)
       .filter(([provider]) => provider !== 'claude' || this.isClaudeOAuthUsageEnabled())
       .map(([provider, limits]) => ({
         provider: provider as ActiveRateLimitProvider,
@@ -189,9 +181,6 @@ export abstract class RateLimitServicePolling extends RateLimitServiceFetchQueue
     }
     if (plan.providers.includes('codex')) {
       await this.fetchCodexOnly()
-    }
-    if (plan.providers.includes('grok')) {
-      await this.fetchGrokOnly()
     }
   }
 

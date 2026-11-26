@@ -1,6 +1,6 @@
+import { requireTuiAgentConfig } from '../../../../../../shared/agent-launch/catalog/require-tui-agent-config'
 import { resolveHostAgentStartupShell } from '../../../../../../shared/shell/launch/windows-terminal-shell'
 import type { AgentStartupShell } from '../../../../../../shared/agent-launch/startup/tui-agent-startup-shell'
-import { TUI_AGENT_CONFIG } from '../../../../../../shared/agent-launch/catalog/tui-agent-config'
 import type { TuiAgent } from '../../../../../../shared/agent-launch/catalog/tui-agent'
 import {
   buildAgentDraftLaunchPlan,
@@ -113,7 +113,7 @@ export function planHostedAgentPrompt(
     prompt,
     promptDelivery,
     submitFollowup: facts.submitFollowup,
-    isFollowupPath: TUI_AGENT_CONFIG[agent].promptInjectionMode === 'stdin-after-start'
+    isFollowupPath: requireTuiAgentConfig(agent).promptInjectionMode === 'stdin-after-start'
   })
 }
 

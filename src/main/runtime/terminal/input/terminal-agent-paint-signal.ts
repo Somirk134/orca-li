@@ -14,9 +14,9 @@ import { draftPasteReadySignalHasMarker } from '../../../../shared/agent-launch/
  * agent process exists, and a cold-starting agent can print a banner long before its composer
  * (STA-2380). Null for agents whose name-only idle keeps any post-marker paint as corroboration.
  */
-function paintSignalOf(config: TuiAgentConfig): DraftPasteMarkerSignal | null {
-  const signal = config.draftPasteReadySignal
-  return config.workerStartReadsComposerMarker === true &&
+function paintSignalOf(config: TuiAgentConfig | undefined): DraftPasteMarkerSignal | null {
+  const signal = config?.draftPasteReadySignal
+  return config?.workerStartReadsComposerMarker === true &&
     signal !== undefined &&
     draftPasteReadySignalHasMarker(signal)
     ? signal

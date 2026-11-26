@@ -1,3 +1,4 @@
+import { requireTuiAgentConfig } from '../catalog/require-tui-agent-config'
 import { analyzeAgentChoiceArgs } from '../choices/agent-choice-args'
 import {
   removeOverriddenAgentSessionArgs,
@@ -14,7 +15,7 @@ import type { AgentLaunchProfileSettings } from '../choices/tui-agent-launch-def
 import { readLaunchPermissionChoice } from '../permissions/tui-agent-permission-choice'
 import type { SessionOptionValue } from '../../native-chat/input/native-chat-session-options'
 import { agentArgTerminatorIndex } from '../../agent-session/options/launch/agent-session-option-agent-args'
-import { getTuiAgentLaunchCommand, TUI_AGENT_CONFIG } from '../catalog/tui-agent-config'
+import { getTuiAgentLaunchCommand } from '../catalog/tui-agent-config'
 import {
   quoteStartupArg,
   tokenizeStartupCommand,
@@ -107,7 +108,7 @@ export function resolveAgentLaunchCommand(args: {
   const override = args.cmdOverrides[args.agent]
   const command =
     override ||
-    getTuiAgentLaunchCommand(TUI_AGENT_CONFIG[args.agent], args.platform, {
+    getTuiAgentLaunchCommand(requireTuiAgentConfig(args.agent), args.platform, {
       isRemote: args.isRemote
     })
   const suppressionArgs = args.suppressStartupUpdatePrompt

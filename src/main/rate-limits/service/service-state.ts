@@ -12,21 +12,16 @@ import {
   type InactiveCodexAccountInfo,
   type InternalRateLimitState,
   type CodexHomePathResolver,
-  type KimiHomeResolver,
   type ClaudeAuthPreparationResolver,
   type OpenCodeGoRateLimitConfig,
-  type MiniMaxRateLimitConfig,
   type AntigravityUsageEnabledResolver,
   type ClaudeOAuthUsageEnabledResolver,
-  type MuseUsageEnabledResolver,
-  type ZcodePlanRateLimitConfig,
   DEFAULT_POLL_MS
 } from './service-types'
 import type { NormalizedCodexAccountSelectionTarget } from '../../../shared/agent-accounts/codex/codex-selection-lane'
 import type { NormalizedClaudeAccountSelectionTarget } from '../../claude-accounts/selection/runtime-selection'
 import type { InactiveClaudeAccount } from '../providers/claude/claude-managed-account-usage'
 import type { NetworkProxySettings } from '../../../shared/network/network-proxy'
-import { readGrokAuthSession } from '../providers/grok/grok-auth'
 
 export abstract class RateLimitServiceState {
   protected state: InternalRateLimitState = {
@@ -41,7 +36,6 @@ export abstract class RateLimitServiceState {
     zcode: null,
     muse: null
   }
-  protected grokAuthConfigured = readGrokAuthSession().status === 'ok'
   // Async Keychain/desktop DB probing belongs in fetch cycles, never synchronous construction.
   protected cursorAuthConfigured = false
   protected openCodeGoApiKeyConfigured = false
@@ -82,7 +76,6 @@ export abstract class RateLimitServiceState {
   protected fullFetchQueued: { force: boolean } | null = null
   protected codexOnlyFetchQueued = false
   protected claudeOnlyFetchQueued = false
-  protected grokOnlyFetchQueued = false
   protected activeFetchAbortControllers = new Set<AbortController>()
   protected fetchIdleResolvers: (() => void)[] = []
   protected codexFetchGeneration = 0
@@ -102,19 +95,14 @@ export abstract class RateLimitServiceState {
     Record<'claude' | 'codex', { home: string; provenance: string }>
   > = {}
   protected opencodeFetchGeneration = 0
-  protected minimaxFetchGeneration = 0
-  protected zcodeFetchGeneration = 0
   protected antigravityFetchGeneration = 0
   protected lastOpencodeConfigHash = ''
-  protected lastMiniMaxConfigHash = ''
-  protected lastZcodeConfigHash = ''
   protected codexHomePathResolver: CodexHomePathResolver | null = null
   protected codexFetchTarget: NormalizedCodexAccountSelectionTarget = {
     runtime: 'host',
     wslDistro: null
   }
   // Runtime policy may change between cycles.
-  protected kimiHomeResolver: KimiHomeResolver | null = null
   protected claudeAuthPreparationResolver: ClaudeAuthPreparationResolver | null = null
   protected claudeFetchTarget: NormalizedClaudeAccountSelectionTarget = {
     runtime: 'host',
@@ -122,18 +110,11 @@ export abstract class RateLimitServiceState {
   }
   protected openCodeGoConfigResolver: (() => OpenCodeGoRateLimitConfig) | null = null
   protected openCodeGoApiKeyResolver: (() => string | null | Promise<string | null>) | null = null
-  protected miniMaxConfigResolver:
-    | (() => MiniMaxRateLimitConfig | Promise<MiniMaxRateLimitConfig>)
-    | null = null
-  protected zcodePlanConfigResolver:
-    | (() => ZcodePlanRateLimitConfig | Promise<ZcodePlanRateLimitConfig>)
-    | null = null
   protected claudeOAuthUsageEnabledResolver: ClaudeOAuthUsageEnabledResolver | null = null
   protected antigravityUsageEnabledResolver: AntigravityUsageEnabledResolver | null = null
   protected antigravityFetchTarget: LocalAccountRuntimeTarget = { runtime: 'host', wslDistro: null }
   protected antigravityAccountUsageRecorder: AntigravityAccountUsageRecorder | null = null
   protected antigravityAccounts: AntigravityAccountUsage[] = []
-  protected museUsageEnabledResolver: MuseUsageEnabledResolver | null = null
   protected inactiveClaudeAccountsResolver: (() => InactiveClaudeAccount[]) | null = null
   protected inactiveCodexAccountsResolver: (() => InactiveCodexAccountInfo[]) | null = null
   protected networkProxySettingsResolver: (() => NetworkProxySettings) | null = null

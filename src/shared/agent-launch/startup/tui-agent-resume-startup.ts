@@ -1,3 +1,5 @@
+import { requireTuiAgentConfig } from '../catalog/require-tui-agent-config'
+import { isSupportedTuiAgent } from '../catalog/tui-agent-config'
 import { getAgentForkArgv, getAgentResumeArgv } from './agent-resume-argv'
 import type {
   AgentProviderSessionMetadata,
@@ -8,7 +10,6 @@ import { buildSleepingAgentLaunchConfig } from '../../agent-session/lifecycle/re
 import { resolveAgentLaunchCommand, withAgentTerminalInputArgs } from './tui-agent-launch-command'
 import type { AgentStartupPlan } from './tui-agent-startup'
 import { resolveStartupShell, type AgentStartupShell } from './tui-agent-startup-shell'
-import { TUI_AGENT_CONFIG } from '../catalog/tui-agent-config'
 import type { TuiAgent } from '../catalog/tui-agent'
 import { buildAgentResumeLaunchCommand } from './agent-resume-launch-command'
 import { buildAiVaultResumeShellCommand } from '../../ai-vault/resume/ai-vault-resume-command'
@@ -38,6 +39,9 @@ export function buildAgentResumeStartupPlan(args: {
   /** OS that runs the agent when `platform` only picks quoting; null when unreported. */
   agentHostPlatform?: NodeJS.Platform | null
 }): AgentStartupPlan | null {
+  if (!isSupportedTuiAgent(args.agent)) {
+    return null
+  }
   const resumeArgv = args.fork
     ? getAgentForkArgv(args.agent, args.providerSession)
     : getAgentResumeArgv(args.agent, args.providerSession, args.ompResumeFilePath)
@@ -103,7 +107,7 @@ export function buildAgentResumeStartupPlan(args: {
   return {
     agent: args.agent,
     launchCommand,
-    expectedProcess: TUI_AGENT_CONFIG[args.agent].expectedProcess,
+    expectedProcess: requireTuiAgentConfig(args.agent).expectedProcess,
     followupPrompt: null,
     launchConfig,
     ...(args.agent === 'codex' ? { startupCommandDelivery: 'shell-ready' as const } : {}),

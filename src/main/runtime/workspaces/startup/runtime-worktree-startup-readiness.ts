@@ -140,7 +140,7 @@ export function waitForWorktreeStartupDraft(
   if (!ptyId || options.signal?.aborted) {
     return Promise.resolve(null)
   }
-  const signal = resolvePasteReadySignal(TUI_AGENT_CONFIG[agent], options.submit === true)
+  const signal = resolvePasteReadySignal(TUI_AGENT_CONFIG[agent] ?? null, options.submit === true)
   const isShellInFront = options.isShellInFront
   return new Promise((resolve) => {
     let settled = false

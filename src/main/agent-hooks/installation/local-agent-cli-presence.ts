@@ -1,3 +1,4 @@
+import { requireTuiAgentConfig } from '../../../shared/agent-launch/catalog/require-tui-agent-config'
 import { constants } from 'node:fs'
 import { access, stat } from 'node:fs/promises'
 import { homedir } from 'node:os'
@@ -11,10 +12,7 @@ import {
 import type { ManagedAgentHookTarget } from '../../../shared/agent-hook-listener/configuration/managed-agent-hook-targets'
 import type { GlobalSettings } from '../../../shared/settings/global-settings-types'
 import type { TuiAgent } from '../../../shared/agent-launch/catalog/tui-agent'
-import {
-  getTuiAgentDetectCommands,
-  TUI_AGENT_CONFIG
-} from '../../../shared/agent-launch/catalog/tui-agent-config'
+import { getTuiAgentDetectCommands } from '../../../shared/agent-launch/catalog/tui-agent-config'
 import { mapWithConcurrency } from '../../../shared/concurrency/map-with-concurrency'
 import { normalizePathEntry } from '../../../shared/shell/command-resolution/node-cli-command-resolution'
 import {
@@ -277,7 +275,7 @@ export function detectLocalTuiAgentCliPresence<K extends TuiAgent>(
     agents.map((agent) => ({
       agent,
       tuiAgent: agent,
-      executableCandidates: getTuiAgentDetectCommands(TUI_AGENT_CONFIG[agent])
+      executableCandidates: getTuiAgentDetectCommands(requireTuiAgentConfig(agent))
     })),
     settings,
     options

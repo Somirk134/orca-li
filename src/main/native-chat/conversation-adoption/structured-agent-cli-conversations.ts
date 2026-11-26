@@ -106,7 +106,7 @@ export type StructuredAgentCliConversations = {
 /** Match binary basenames case-insensitively, with or without .exe. */
 export function sessionHistoryBinaryNames(history: StructuredAgentSessionHistory): string[] {
   return history.rowAgents.flatMap((agent) => {
-    const binary = TUI_AGENT_CONFIG[agent].expectedProcess.toLowerCase()
+    const binary = (TUI_AGENT_CONFIG[agent]?.expectedProcess ?? agent).toLowerCase()
     return [binary, `${binary}.exe`]
   })
 }

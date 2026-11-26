@@ -1,3 +1,4 @@
+import { requireTuiAgentConfig } from '../../agent-launch/catalog/require-tui-agent-config'
 // Share desktop/mobile saved-conversation startups using host platform, actual shell and launch settings.
 
 import { isAntigravityReferenceSession } from '../../agent-session/lifecycle/provider-handles/antigravity-session-origin'
@@ -26,7 +27,7 @@ import {
 } from '../../agent-launch/startup/tui-agent-startup-shell'
 import {
   getTuiAgentLaunchCommand,
-  TUI_AGENT_CONFIG
+  isSupportedTuiAgent
 } from '../../agent-launch/catalog/tui-agent-config'
 import { assertOpenCodeCopyUsesLocalStore } from '../../agent-launch/startup/opencode-launch-command'
 import { CLI_CONVERSATION_ADOPTING_AGENTS } from '../../agent-session/view/structured-agent-cli-conversation-adoption'
@@ -114,6 +115,9 @@ export function buildAiVaultLocalResumeStartup(
     clearEnvNames?: readonly string[]
   }
 ): AiVaultResumeStartup {
+  if (!isSupportedTuiAgent(args.session.agent)) {
+    return { command: '' }
+  }
   const { session, settings, embedCwd, clearEnvNames } = args
   const { platform, codexHome, liveShell } = args.host
   const resumeFilePath = normalizeAiVaultResumeFilePath(session.filePath, platform)
@@ -157,32 +161,18 @@ export function buildAiVaultLocalResumeStartup(
         ...resolveTuiAgentLaunchEnv(session.agent, settings, platform),
         ...managedDataAccountResumeEnv(session)
       },
-      resumeInLaunchCwd: true,
-      ...(session.agent === 'omp' && resumeFilePath ? { ompResumeFilePath: resumeFilePath } : {})
+      resumeInLaunchCwd: true
     })
     if (startupPlan) {
       return {
-        command:
-          session.agent === 'omp'
-            ? buildAiVaultResumeCommand({
-                agent: session.agent,
-                sessionId: session.sessionId,
-                resumeFilePath,
-                cwd,
-                platform,
-                commandOverride: startupPlan.launchConfig.agentCommand,
-                codexHome,
-                shell: liveShell,
-                clearEnvNames
-              })
-            : buildAiVaultResumeShellCommand({
-                resumeCommand: startupPlan.launchCommand,
-                cwd,
-                platform,
-                codexHome,
-                shell: liveShell,
-                clearEnvNames
-              }),
+        command: buildAiVaultResumeShellCommand({
+          resumeCommand: startupPlan.launchCommand,
+          cwd,
+          platform,
+          codexHome,
+          shell: liveShell,
+          clearEnvNames
+        }),
         ...(startupPlan.env ? { env: startupPlan.env } : {}),
         ...realHomeCodexResumeEnvDeletion(session),
         ...startupCwd,
@@ -196,7 +186,6 @@ export function buildAiVaultLocalResumeStartup(
     command: buildAiVaultResumeCommand({
       agent: session.agent,
       sessionId: session.sessionId,
-      // Forward OMP transcript paths during local rebuilds so custom/WSL stores cannot fall back to default-store ID lookup.
       resumeFilePath,
       cwd,
       platform,
@@ -215,6 +204,9 @@ export function buildAiVaultLocalResumeStartup(
 export function buildAiVaultForkStartup(
   args: AiVaultResumeStartupArgs
 ): AiVaultResumeStartup | null {
+  if (!isSupportedTuiAgent(args.session.agent)) {
+    return null
+  }
   const { session, settings } = args
   const { platform, codexHome, liveShell } = args.host
   const providerSession = getAiVaultAgentProviderSession({
@@ -267,10 +259,13 @@ export function assertAiVaultCopiedSessionStoreAllowed(args: AiVaultResumeStartu
   }
   const { platform, liveShell } = args.host
   for (const agent of CLI_CONVERSATION_ADOPTING_AGENTS[row]) {
+    if (!isSupportedTuiAgent(agent)) {
+      continue
+    }
     const command =
       (agent === row ? args.commandOverride?.trim() : undefined) ||
       args.settings?.agentCmdOverrides?.[agent] ||
-      getTuiAgentLaunchCommand(TUI_AGENT_CONFIG[agent], platform)
+      getTuiAgentLaunchCommand(requireTuiAgentConfig(agent), platform)
     const parsed = tokenizeStartupCommand(
       `${command} ${resolveTuiAgentLaunchRawArgs(agent, args.settings, undefined, resolveStartupShell(platform, liveShell))}`,
       resolveStartupShell(platform, liveShell)

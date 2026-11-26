@@ -1,4 +1,5 @@
 import { getAiVaultResumeWorkspaceWslDistro } from '@/lib/agent-session/resume/history/ai-vault-resume-shell'
+import { isSupportedTuiAgent } from '../../../../../../shared/agent-launch/catalog/tui-agent-config'
 import type { Repo } from '../../../../../../shared/repository/repo-types'
 import type { Worktree } from '../../../../../../shared/worktree/types'
 import { canResumeAiVaultSessionOnTarget } from '../../../../../../shared/ai-vault/resume/ai-vault-resume-target'
@@ -242,10 +243,11 @@ function resolveAiVaultResumeTargetState(args: {
 
 // Require real turns; blocked CLI sessions may still copy commands, but native-owned sessions must reopen natively.
 export function aiVaultSessionRowResumeGating(
-  session: Pick<AiVaultSession, 'messageCount' | 'previewMessages' | 'structuredSession'>,
+  session: Pick<AiVaultSession, 'agent' | 'messageCount' | 'previewMessages' | 'structuredSession'>,
   state: Pick<AiVaultSessionResumeState, 'blocked'> | null
 ): { resumeDisabled: boolean; canCopyResumeCommand: boolean } {
-  const hasResumableContent = isAiVaultSessionResumableContent(session)
+  const hasResumableContent =
+    isSupportedTuiAgent(session.agent) && isAiVaultSessionResumableContent(session)
   return {
     resumeDisabled: (state?.blocked ?? true) || !hasResumableContent,
     canCopyResumeCommand: hasResumableContent && !session.structuredSession

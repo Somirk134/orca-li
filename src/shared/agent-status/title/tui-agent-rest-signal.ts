@@ -25,7 +25,7 @@ export function getTuiAgentRestSignal(agent: TuiAgent): TuiAgentRestSignal {
     return 'synthetic-title'
   }
   // Why the process name: the title tables match an agent by the name it runs as.
-  if (detectAgentStatusFromTitle(TUI_AGENT_CONFIG[agent].expectedProcess) !== null) {
+  if (detectAgentStatusFromTitle(TUI_AGENT_CONFIG[agent]?.expectedProcess ?? '') !== null) {
     return 'title'
   }
   return 'none'

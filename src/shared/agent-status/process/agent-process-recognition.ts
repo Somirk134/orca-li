@@ -180,7 +180,7 @@ function isHermesInlineBootstrap(tokens: readonly string[], firstNormalized: str
 // Muse's versioned binary needs a scoped prefix match; generic suffix matching would misclassify names such as ante-obsidian.
 export function isExpectedAgentProcess(
   processName: string | null | undefined,
-  expectedProcess: string
+  expectedProcess: string | undefined
 ): boolean {
   const normalizedProcess = normalizeProcessName(processName)
   const normalizedExpected = normalizeProcessName(expectedProcess)
@@ -213,7 +213,7 @@ export function isAgentForegroundProcess(
   agent: TuiAgent
 ): boolean {
   return (
-    isExpectedAgentProcess(processName, TUI_AGENT_CONFIG[agent].expectedProcess) ||
+    isExpectedAgentProcess(processName, TUI_AGENT_CONFIG[agent]?.expectedProcess) ||
     (!GENERIC_PROCESS_NAME_AGENTS.has(agent) && recognizeAgentProcess(processName)?.agent === agent)
   )
 }

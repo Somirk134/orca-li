@@ -58,7 +58,7 @@ export function resolveProtectedMultilinePasteOptionsForAgentEvidence({
       : null
   // No OSC 133 leaves shellForeground stale; done/TTL also excludes idle live agents. False negatives submit drafts, while false positives only change paste encoding.
   const windowsInputRecordPasteNewline = agent
-    ? TUI_AGENT_CONFIG[agent].windowsInputRecordPasteNewline
+    ? TUI_AGENT_CONFIG[agent]?.windowsInputRecordPasteNewline
     : undefined
   if (hostPlatform === 'win32' && windowsInputRecordPasteNewline) {
     return {

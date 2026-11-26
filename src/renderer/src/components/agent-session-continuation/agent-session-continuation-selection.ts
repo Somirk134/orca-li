@@ -13,7 +13,7 @@ export function isContinuationAgentAllowed(
   return (
     !avoidSourceAgent ||
     !sourceAgent ||
-    TUI_AGENT_CONFIG[agent].expectedProcess !== TUI_AGENT_CONFIG[sourceAgent].expectedProcess
+    TUI_AGENT_CONFIG[agent]?.expectedProcess !== TUI_AGENT_CONFIG[sourceAgent]?.expectedProcess
   )
 }
 

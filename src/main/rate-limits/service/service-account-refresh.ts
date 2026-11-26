@@ -24,7 +24,7 @@ export abstract class RateLimitServiceAccountRefresh extends RateLimitServiceIna
   }
 
   async refreshIfStale(): Promise<RateLimitState> {
-    // Reconnecting mobile needs fresh data, but subscription replay must not force redundant fetches.
+    // Reconnecting clients need fresh data without forcing redundant reads on subscription replay.
     const plan = this.getActiveWindowRefreshPlan(Date.now())
     await this.runActiveWindowRefreshPlan(plan)
     return this.getState()
@@ -89,7 +89,6 @@ export abstract class RateLimitServiceAccountRefresh extends RateLimitServiceIna
   }
 
   async refreshGrok(): Promise<RateLimitState> {
-    await this.fetchGrokOnly({ force: true })
     return this.getState()
   }
 
@@ -115,20 +114,16 @@ export abstract class RateLimitServiceAccountRefresh extends RateLimitServiceIna
   }
 
   invalidateMiniMaxCredentialState(): void {
-    this.minimaxFetchGeneration += 1
-    // Clear before an old-cookie fetch can return.
     this.updateState({
       ...this.state,
-      minimax: this.withFetchingStatus(null, 'minimax')
+      minimax: null
     })
   }
 
   invalidateZcodeCredentialState(): void {
-    this.zcodeFetchGeneration += 1
-    // Clear before an old-key fetch can return.
     this.updateState({
       ...this.state,
-      zcode: this.withFetchingStatus(null, 'zcode')
+      zcode: null
     })
   }
 

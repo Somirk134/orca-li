@@ -58,12 +58,8 @@ function recordStatusBarToggleInteraction(
     id === 'claude' ||
     id === 'codex' ||
     id === 'opencode-go' ||
-    id === 'kimi' ||
     id === 'antigravity' ||
-    id === 'minimax' ||
-    id === 'grok' ||
-    id === 'cursor' ||
-    id === 'muse'
+    id === 'cursor'
   ) {
     recordFeatureInteraction('usage-tracking')
   }

@@ -132,7 +132,7 @@ export function installAgentPreReadyTypedDraft(session: ConnectPanePtySession): 
     void waitForAgentDraftInputReady(
       ptyId,
       resolveDraftPasteReadyTimeoutMs(draftAgent),
-      TUI_AGENT_CONFIG[draftAgent].draftPasteReadySignal ?? 'render-quiet-after-bracketed-paste'
+      TUI_AGENT_CONFIG[draftAgent]?.draftPasteReadySignal ?? 'render-quiet-after-bracketed-paste'
     ).then((ready) => (ready ? pasteDraft(ptyId, draftAgent) : dropDraft(draftAgent)))
   }
 

@@ -1,3 +1,4 @@
+import { requireTuiAgentConfig } from '../catalog/require-tui-agent-config'
 import { withFreshOmpLaunch, isFreshOmpLaunchCommand } from './omp-fresh-launch'
 import { withOmpDraftCleanup } from './omp-draft-launch'
 import '../../agent-status/process/shell-process-detection'
@@ -9,7 +10,6 @@ import {
   resolveStartupShell,
   type AgentStartupShell
 } from './tui-agent-startup-shell'
-import { TUI_AGENT_CONFIG } from '../catalog/tui-agent-config'
 import type { StartupCommandDelivery } from './codex-startup-delivery'
 import { buildSleepingAgentLaunchConfig } from '../../agent-session/lifecycle/resume/sleeping-agent-launch-config'
 import { planHermesStartupQuery } from './hermes-startup-query'
@@ -53,7 +53,7 @@ export function buildAgentStartupPlan(args: {
   const { agent, prompt, cmdOverrides, platform, allowEmptyPromptLaunch = false } = args
   const shell = resolveStartupShell(platform, args.shell)
   const trimmedPrompt = prompt.trim()
-  const config = TUI_AGENT_CONFIG[agent]
+  const config = requireTuiAgentConfig(agent)
   const usesQuery = config.promptInjectionMode === 'hermes-query' && Boolean(trimmedPrompt)
   const baseCommand = resolveAgentLaunchCommand({
     agent,
@@ -201,7 +201,7 @@ export function buildAgentStartupPlan(args: {
 /** Predict the builder’s null-followupPrompt verdict before choosing a launch surface; derive from the same injection table.
  * All modes except stdin-after-start carry the prompt through the launch command; Hermes may reference an env carrier instead of literal prompt argv. */
 export function agentPromptRidesLaunchCommand(agent: TuiAgent): boolean {
-  return TUI_AGENT_CONFIG[agent].promptInjectionMode !== 'stdin-after-start'
+  return requireTuiAgentConfig(agent).promptInjectionMode !== 'stdin-after-start'
 }
 
 export type AgentDraftLaunchPlan = {
@@ -228,7 +228,7 @@ export function buildAgentDraftLaunchPlan(args: {
 }): AgentDraftLaunchPlan | null {
   const { agent, draft, cmdOverrides, platform } = args
   const shell = resolveStartupShell(platform, args.shell)
-  const config = TUI_AGENT_CONFIG[agent]
+  const config = requireTuiAgentConfig(agent)
   const trimmed = draft.trim()
   if (!trimmed) {
     return null

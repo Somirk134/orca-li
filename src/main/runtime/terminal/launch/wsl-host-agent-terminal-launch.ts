@@ -1,3 +1,4 @@
+import { requireTuiAgentConfig } from '../../../../shared/agent-launch/catalog/require-tui-agent-config'
 import { isWslHostOrcadProcess } from '../../../wsl/filesystem/wsl-guest-windows-drive-path'
 import { resolveGuestNativeAgentCommand } from '../../../codex-cli/command'
 import {
@@ -7,8 +8,7 @@ import {
 import type { AgentStartupPlanInputs } from '../../../../shared/agent-launch/startup/agent-startup-plan-inputs'
 import {
   getTuiAgentDetectCommands,
-  getTuiAgentLaunchCommand,
-  TUI_AGENT_CONFIG
+  getTuiAgentLaunchCommand
 } from '../../../../shared/agent-launch/catalog/tui-agent-config'
 import { getOrcaCliCommandNameForPlatform } from '../../../../shared/cli/orca-cli-command-name'
 import { hasExplicitTuiLaunchCommand } from '../../../../shared/agent-launch/startup/tui-agent-launch-command-override'
@@ -60,7 +60,7 @@ export function resolveWslHostAgentCmdOverrides(
     return args.cmdOverrides
   }
   const { agent, platform } = args
-  const [, ...rest] = getTuiAgentLaunchCommand(TUI_AGENT_CONFIG[agent], platform).split(' ')
+  const [, ...rest] = getTuiAgentLaunchCommand(requireTuiAgentConfig(agent), platform).split(' ')
   const head = resolveWslHostStockProgram(agent, platform, args.shell, pathEnv, probe)
   return head ? { ...args.cmdOverrides, [agent]: [head, ...rest].join(' ') } : args.cmdOverrides
 }
@@ -78,7 +78,7 @@ export function resolveWslHostAgentResumeInputs<
   // Absolute or custom recorded commands are the user's (or already pinned); leave them.
   if (
     !appliesOnWslHost(args, probe) ||
-    !getTuiAgentDetectCommands(TUI_AGENT_CONFIG[args.agent]).includes(program)
+    !getTuiAgentDetectCommands(requireTuiAgentConfig(args.agent)).includes(program)
   ) {
     return args
   }
@@ -102,7 +102,7 @@ function resolveWslHostStockProgram(
   pathEnv: string | undefined,
   probe: WslHostAgentProbe
 ): string | null {
-  const config = TUI_AGENT_CONFIG[agent]
+  const config = requireTuiAgentConfig(agent)
   const [program] = getTuiAgentLaunchCommand(config, platform).split(' ')
   const options = { pathEnv, platform, ...(probe.homePath ? { homePath: probe.homePath } : {}) }
   // A CLI the agent runs under its own command (Agent Teams' claude, dsh's dsh) can't be Windows-only either.

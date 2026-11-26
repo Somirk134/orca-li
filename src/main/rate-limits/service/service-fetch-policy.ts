@@ -43,31 +43,6 @@ export abstract class RateLimitServiceFetchPolicy extends RateLimitServiceFetchT
     return live?.session || live?.weekly ? live : claudeOAuthUsageDisabledResult()
   }
 
-  protected getMiniMaxCredentialError(message: string): ProviderRateLimits {
-    return {
-      provider: 'minimax',
-      session: null,
-      weekly: null,
-      updatedAt: Date.now(),
-      error: message,
-      status: 'error',
-      usageMetadata: { failureKind: 'keychain-unavailable', source: 'web' }
-    }
-  }
-
-  protected getZcodePlanCredentialError(message: string): ProviderRateLimits {
-    return {
-      provider: 'zcode',
-      session: null,
-      weekly: null,
-      monthly: null,
-      updatedAt: Date.now(),
-      error: message,
-      status: 'error',
-      usageMetadata: { failureKind: 'keychain-unavailable', source: 'web' }
-    }
-  }
-
   protected claudeStateAtCycleStart(limits: ProviderRateLimits | null): ProviderRateLimits {
     return this.isClaudeOAuthUsageEnabled()
       ? this.withFetchingStatus(limits, 'claude')

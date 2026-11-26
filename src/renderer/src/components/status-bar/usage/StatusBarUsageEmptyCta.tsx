@@ -110,7 +110,7 @@ export function StatusBarUsageEmptyCta({
                 <OpenAIIcon size={13} />
                 <AgentIcon agent="antigravity" size={13} />
                 <OpenCodeGoIcon size={13} />
-                <AgentIcon agent="kimi" size={13} />
+                <AgentIcon agent="cursor" size={13} />
               </div>
             </>
           )}

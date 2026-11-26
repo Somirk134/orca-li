@@ -1,5 +1,5 @@
+import { requireTuiAgentConfig } from '../../../../../shared/agent-launch/catalog/require-tui-agent-config'
 import { planLaunchAgentStartupPrompt } from '@/lib/agent-session/launch/prompt/launch-agent-startup-prompt-plan'
-import { TUI_AGENT_CONFIG } from '../../../../../shared/agent-launch/catalog/tui-agent-config'
 import { parseExecutionHostId } from '../../../../../shared/execution-host/execution-host'
 import { readCachedRuntimeEnvironmentCapability } from '@/runtime/rpc/compatibility/runtime-compatibility-cache'
 import { WORKTREE_CREATE_AGENT_OPTIONS_RUNTIME_CAPABILITY } from '../../../../../shared/remote-runtime/protocol/worktree-runtime-capabilities'
@@ -65,7 +65,8 @@ export function buildQuickComposerStartup(input: QuickComposerStartupInput): Qui
         prompt: draftPrompt ?? prompt,
         promptDelivery: draftPrompt ? 'draft' : 'auto-submit',
         submitFollowup: true,
-        isFollowupPath: TUI_AGENT_CONFIG[inputs.agent].promptInjectionMode === 'stdin-after-start'
+        isFollowupPath:
+          requireTuiAgentConfig(inputs.agent).promptInjectionMode === 'stdin-after-start'
       })
     : undefined
   const startupPlan = promptPlan?.startupPlan ?? null

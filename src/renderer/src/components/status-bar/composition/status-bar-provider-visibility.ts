@@ -61,11 +61,7 @@ export function hasUsageProviderSettings(
     Boolean(settings?.opencodeSessionCookie?.trim()) ||
     settings?.opencodeGoApiKeyConfigured === true ||
     settings?.antigravityUsageConfigured === true ||
-    settings?.minimaxCookieConfigured === true ||
-    settings?.minimaxApiKeyConfigured === true ||
-    settings?.grokAuthConfigured === true ||
-    settings?.cursorAuthConfigured === true ||
-    settings?.zcodePlanApiKeyConfigured === true
+    settings?.cursorAuthConfigured === true
   )
 }
 
@@ -92,17 +88,8 @@ export function hasUsageProviderSettingsForProvider(
     // The agy probe needs only the PATH-gated checked item.
     return settings.antigravityUsageConfigured === true
   }
-  if (providerId === 'minimax') {
-    return settings.minimaxCookieConfigured === true || settings.minimaxApiKeyConfigured === true
-  }
-  if (providerId === 'grok') {
-    return settings.grokAuthConfigured === true
-  }
   if (providerId === 'cursor') {
     return settings.cursorAuthConfigured === true
-  }
-  if (providerId === 'zcode') {
-    return settings.zcodePlanApiKeyConfigured === true
   }
   return false
 }
@@ -151,13 +138,8 @@ export function isUsageEmptyState(
     isProviderSnapshotPending(providers.claude) ||
     isProviderSnapshotPending(providers.codex) ||
     isProviderSnapshotPending(providers.opencodeGo) ||
-    isProviderSnapshotPending(providers.kimi) ||
     antigravitySnapshotPending ||
-    isProviderSnapshotPending(providers.minimax) ||
-    isProviderSnapshotPending(providers.grok) ||
-    isProviderSnapshotPending(providers.cursor) ||
-    (providers.zcode !== undefined && isProviderSnapshotPending(providers.zcode)) ||
-    (providers.muse !== undefined && isProviderSnapshotPending(providers.muse))
+    isProviderSnapshotPending(providers.cursor)
   ) {
     return false
   }
@@ -166,12 +148,7 @@ export function isUsageEmptyState(
     !isProviderConfigured(providers.claude) &&
     !isProviderConfigured(providers.codex) &&
     !isProviderConfigured(providers.opencodeGo) &&
-    !isProviderConfigured(providers.kimi) &&
     !isProviderConfigured(providers.antigravity) &&
-    !isProviderConfigured(providers.minimax) &&
-    !isProviderConfigured(providers.grok) &&
-    !isProviderConfigured(providers.cursor) &&
-    !isProviderConfigured(providers.zcode) &&
-    !isProviderConfigured(providers.muse)
+    !isProviderConfigured(providers.cursor)
   )
 }

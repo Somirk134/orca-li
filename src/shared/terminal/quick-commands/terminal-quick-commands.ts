@@ -67,7 +67,7 @@ export function isTerminalAgentQuickCommand(
 export function supportsTerminalAgentQuickCommand(
   agent: unknown
 ): agent is TerminalAgentQuickCommand['agent'] {
-  return isTuiAgent(agent) && TUI_AGENT_CONFIG[agent].promptInjectionMode !== 'stdin-after-start'
+  return isTuiAgent(agent) && TUI_AGENT_CONFIG[agent]?.promptInjectionMode !== 'stdin-after-start'
 }
 
 export function getTerminalQuickCommandBody(command: TerminalQuickCommand): string {

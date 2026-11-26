@@ -1,7 +1,8 @@
 import { AGENT_HOOK_TARGETS, type AgentHookTarget } from './agent-hook-types'
 import {
   getTuiAgentDetectCommands,
-  TUI_AGENT_CONFIG
+  TUI_AGENT_CONFIG,
+  isSupportedTuiAgent
 } from '../../agent-launch/catalog/tui-agent-config'
 import type { TuiAgent } from '../../agent-launch/catalog/tui-agent'
 
@@ -12,6 +13,9 @@ export type ManagedAgentHookTarget = {
 }
 
 function target(agent: AgentHookTarget): ManagedAgentHookTarget {
+  if (!isSupportedTuiAgent(agent)) {
+    throw new Error(`Unsupported hook agent: ${agent}`)
+  }
   return {
     agent,
     tuiAgent: agent,
@@ -20,7 +24,7 @@ function target(agent: AgentHookTarget): ManagedAgentHookTarget {
 }
 
 export const MANAGED_AGENT_HOOK_TARGETS: readonly ManagedAgentHookTarget[] =
-  AGENT_HOOK_TARGETS.map(target)
+  AGENT_HOOK_TARGETS.filter(isSupportedTuiAgent).map(target)
 
 export function getManagedAgentHookTarget(
   agent: AgentHookTarget

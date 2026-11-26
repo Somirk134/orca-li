@@ -1,3 +1,4 @@
+import { requireTuiAgentConfig } from '../../../../../../shared/agent-launch/catalog/require-tui-agent-config'
 import type { LaunchAgentInNewTabArgs } from './launch-agent-in-new-tab-args'
 import { readHostAgentStartupSettings } from '@/runtime/agent-launch-settings/agent-launch-settings-transport'
 import { lastVerifiedRuntimeStatus } from '../../../../../../shared/remote-runtime/host-status/runtime-host-status'
@@ -25,7 +26,6 @@ import {
   hostedAgentPromptDelivery,
   hostedAgentPromptRequest
 } from '../prompt/launch-agent-startup-prompt-plan'
-import { TUI_AGENT_CONFIG } from '../../../../../../shared/agent-launch/catalog/tui-agent-config'
 import type { LaunchAgentStartupPromptPlan } from '../prompt/launch-agent-startup-prompt-plan'
 import type { Tab } from '../../../../../../shared/workspace-layout/tab-groups/tab-types'
 import type { AgentStartupShell } from '../../../../../../shared/agent-launch/startup/tui-agent-startup-shell'
@@ -198,7 +198,8 @@ export async function launchAgentInWebHostTab(args: {
               prompt,
               promptDelivery,
               submitFollowup: args.submitFollowup,
-              isFollowupPath: TUI_AGENT_CONFIG[agent].promptInjectionMode === 'stdin-after-start'
+              isFollowupPath:
+                requireTuiAgentConfig(agent).promptInjectionMode === 'stdin-after-start'
             })
           } else {
             // Why: this desktop's launch settings must never build a command the paired host runs (#38866).

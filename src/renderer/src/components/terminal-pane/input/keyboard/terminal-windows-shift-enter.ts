@@ -33,7 +33,7 @@ export function resolveWindowsShiftEnterEncoding(
       ? signals.foreground.agent
       : null
   return isTuiAgent(agent)
-    ? (TUI_AGENT_CONFIG[agent].windowsShiftEnterEncoding ?? 'alt-enter')
+    ? (TUI_AGENT_CONFIG[agent]?.windowsShiftEnterEncoding ?? 'alt-enter')
     : 'alt-enter'
 }
 
@@ -68,6 +68,6 @@ export function resolveWindowsShiftEnterEncodingForPane(
     return encoding
   }
   return isTuiAgent(titleAgent)
-    ? (TUI_AGENT_CONFIG[titleAgent].windowsShiftEnterEncoding ?? 'alt-enter')
+    ? (TUI_AGENT_CONFIG[titleAgent]?.windowsShiftEnterEncoding ?? 'alt-enter')
     : 'alt-enter'
 }

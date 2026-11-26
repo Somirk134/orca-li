@@ -2,6 +2,7 @@ import type { AgentDotState } from '@/components/agent/status/AgentStateDot'
 import { memo } from 'react'
 import { shallow } from 'zustand/shallow'
 import { isAntigravityReferenceSession } from '../../../../../../shared/agent-session/lifecycle/provider-handles/antigravity-session-origin'
+import { isSupportedTuiAgent } from '../../../../../../shared/agent-launch/catalog/tui-agent-config'
 import type {
   AiVaultScope,
   AiVaultSession
@@ -187,18 +188,20 @@ export const AiVaultVirtualRow = memo(function AiVaultVirtualRow({
   // File viewing needs a conversation resource; Reveal/CWD retain their own path semantics.
   const canOpenLogInOrca = row.type === 'session' && canOpenAiVaultSessionLogInOrca(row.session)
   const searchResumeAllowed = searchHit ? canResumeAiVaultSearchHit(searchHit) : true
+  const agentResumeAllowed = row.type === 'session' && isSupportedTuiAgent(row.session.agent)
   const searchPathAllowed = searchHit ? hasAiVaultSearchHitPath(searchHit) : true
   const usesLegacyResumeCommand = row.type === 'session' && !row.session.structuredSession
   const canBuildResumeStartup =
     row.type === 'session' &&
     searchResumeAllowed &&
+    agentResumeAllowed &&
     usesLegacyResumeCommand &&
     (!isAntigravityReferenceSession(row.session) || !resumeGating.resumeDisabled)
   const resumeStartup = canBuildResumeStartup
     ? buildResumeStartup(row.session, resumeState?.worktreeId)
     : { command: '' }
   const visibleResumeActions =
-    searchResumeAllowed && resumeActions
+    searchResumeAllowed && agentResumeAllowed && resumeActions
       ? resumeActions
       : {
           worktree: { worktreeId: null, disabled: true },

@@ -79,7 +79,6 @@ export const KO_VALUE_OVERRIDES = {
   skill: '스킬',
   Gitea: 'Gitea',
   gh: 'gh',
-  oauth: 'OAuth',
   github: 'GitHub',
   integrations: '연동',
   integration: '연동',

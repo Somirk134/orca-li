@@ -1,56 +1,11 @@
 import type { TuiAgent } from './tui-agent'
 import type { GlobalSettings } from '../../settings/global-settings-types'
-import { isTuiAgent } from './tui-agent-config'
+import { isTuiAgent, isSupportedTuiAgent, SUPPORTED_TUI_AGENTS } from './tui-agent-config'
 
 // Match desktop catalog order: this determines fallback priority without a selected default.
-export const TUI_AGENT_AUTO_PICK_ORDER = [
-  'claude',
-  'claude-agent-teams',
-  'openclaude',
-  'codex',
-  'grok',
-  'copilot',
-  'opencode2',
-  'opencode',
-  'mimo-code',
-  'ante',
-  'trae',
-  'muse',
-  'dsh',
-  'qoder',
-  'qoder-cn',
-  'zcode',
-  'pi',
-  'omp',
-  'prime-agent',
-  'antigravity',
-  'aider',
-  'goose',
-  'amp',
-  'kilo',
-  'kiro',
-  'crush',
-  'aug',
-  'autohand',
-  'cline',
-  'codebuff',
-  'freebuff',
-  'command-code',
-  'continue',
-  'cursor',
-  'droid',
-  'kimi',
-  'mistral-vibe',
-  'qwen-code',
-  'rovo',
-  'hermes',
-  'devin',
-  'openclaw',
-  'codebuddy',
-  'jcode'
-] as const satisfies readonly TuiAgent[]
+export const TUI_AGENT_AUTO_PICK_ORDER = SUPPORTED_TUI_AGENTS
 
-// Fresh installs show Agent Teams; the migration separately preserves legacy hidden defaults.
+// Saved disabled identities remain valid across builds.
 export const DEFAULT_DISABLED_TUI_AGENTS = [] as const satisfies readonly TuiAgent[]
 
 export function pickTuiAgent(
@@ -66,7 +21,7 @@ export function pickTuiAgent(
   const detectedSet = detected instanceof Set ? detected : new Set(detected)
   // An older host can still name a removed agent (Gemini CLI) as its default.
   if (
-    isTuiAgent(preferred) &&
+    isSupportedTuiAgent(preferred) &&
     (detectedSet.has(preferred) || chosenUsable?.(preferred)) &&
     !disabledSet.has(preferred)
   ) {
@@ -82,7 +37,7 @@ export function pickTuiAgent(
 
 /** A saved default naming a removed agent (Gemini CLI) falls back to automatic selection. */
 export function normalizeDefaultTuiAgent(value: unknown): TuiAgent | 'blank' | null {
-  return value === 'blank' || isTuiAgent(value) ? value : null
+  return value === 'blank' || isSupportedTuiAgent(value) ? value : null
 }
 
 export function normalizeDisabledTuiAgents(value: unknown): TuiAgent[] {
@@ -105,7 +60,7 @@ export function haveSameDisabledTuiAgents(left: unknown, right: unknown): boolea
 }
 
 export function isTuiAgentEnabled(agent: TuiAgent, disabled?: Iterable<unknown> | null): boolean {
-  return !normalizeDisabledTuiAgents(disabled).includes(agent)
+  return isSupportedTuiAgent(agent) && !normalizeDisabledTuiAgents(disabled).includes(agent)
 }
 
 export function buildAgentAvailabilitySettingsUpdate(
@@ -131,5 +86,5 @@ export function filterEnabledTuiAgents<T extends TuiAgent>(
   disabled?: Iterable<unknown> | null
 ): T[] {
   const disabledSet = new Set(normalizeDisabledTuiAgents(disabled))
-  return [...agents].filter((agent) => !disabledSet.has(agent))
+  return [...agents].filter((agent) => isSupportedTuiAgent(agent) && !disabledSet.has(agent))
 }

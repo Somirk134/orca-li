@@ -1,5 +1,4 @@
 import { isFreshOmpLaunchCommand } from '../startup/omp-fresh-launch'
-import { TUI_AGENT_CONFIG } from './tui-agent-config'
 import {
   getCommandTokenPathBasename,
   getFirstCommandToken
@@ -35,9 +34,9 @@ function getLaunchBinary(command: string): string {
     .replace(/\.(?:cmd|exe|sh)$/, '')
 }
 
-const PI_LAUNCH_BINARY = getLaunchBinary(TUI_AGENT_CONFIG.pi.launchCmd)
-const OMP_LAUNCH_BINARY = getLaunchBinary(TUI_AGENT_CONFIG.omp.launchCmd)
-const PRIME_AGENT_LAUNCH_BINARY = getLaunchBinary(TUI_AGENT_CONFIG['prime-agent'].launchCmd)
+const PI_LAUNCH_BINARY = 'pi'
+const OMP_LAUNCH_BINARY = 'omp'
+const PRIME_AGENT_LAUNCH_BINARY = 'prime-agent'
 
 export function detectExplicitPiAgentKindFromCommand(
   command: string | undefined
