@@ -165,22 +165,23 @@ function ChatTranslationServiceForm({
     setSaving(true)
     setFailure(null)
     setSaved(false)
-    try {
-      const value = await api.configure({
-        endpoint: endpoint.trim(),
-        model: model.trim(),
-        ...(clearKey ? { apiKey: '' } : apiKey ? { apiKey } : {})
+    await Promise.resolve()
+      .then(() =>
+        api.configure({
+          endpoint: endpoint.trim(),
+          model: model.trim(),
+          ...(clearKey ? { apiKey: '' } : apiKey ? { apiKey } : {})
+        })
+      )
+      .then((value) => {
+        setConfig(value)
+        setEndpoint(value.endpoint)
+        setModel(value.model)
+        setApiKey('')
+        setSaved(true)
       })
-      setConfig(value)
-      setEndpoint(value.endpoint)
-      setModel(value.model)
-      setApiKey('')
-      setSaved(true)
-    } catch (error) {
-      setFailure(error)
-    } finally {
-      setSaving(false)
-    }
+      .catch((error: unknown) => setFailure(error))
+      .finally(() => setSaving(false))
   }
   const edit = (): void => {
     setSaved(false)

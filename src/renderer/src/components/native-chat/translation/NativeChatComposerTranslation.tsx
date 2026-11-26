@@ -30,18 +30,18 @@ export function NativeChatComposerTranslation({
     }
     setSending(true)
     setSendFailed(false)
-    try {
-      const accepted = await onSend(text, translation.text)
-      if (accepted) {
-        clear()
-      } else {
-        setSendFailed(true)
-      }
-    } catch {
-      setSendFailed(true)
-    } finally {
-      setSending(false)
-    }
+    const translatedText = translation.text
+    await Promise.resolve()
+      .then(() => onSend(text, translatedText))
+      .then((accepted) => {
+        if (accepted) {
+          clear()
+        } else {
+          setSendFailed(true)
+        }
+      })
+      .catch(() => setSendFailed(true))
+      .finally(() => setSending(false))
   }
   return (
     <div
