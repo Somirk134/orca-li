@@ -124,7 +124,6 @@
 1 src/renderer/src/components/editor/rich-markdown/review/useRichMarkdownReviewData.ts
 1 src/renderer/src/components/editor/rich-markdown/review/useRichMarkdownReviewRailController.ts
 12 src/renderer/src/components/editor/rich-markdown/tables/RichMarkdownTableControls.tsx
-1 src/renderer/src/components/feature-tips/FeatureTipsModal.tsx
 3 src/renderer/src/components/feature-wall/commit-pr-settings/useAiCommitPrSettings.ts
 2 src/renderer/src/components/feature-wall/setup/FeatureWallSetupChecklist.tsx
 1 src/renderer/src/components/feature-wall/setup/FullDiskAccessSetupPrompt.tsx

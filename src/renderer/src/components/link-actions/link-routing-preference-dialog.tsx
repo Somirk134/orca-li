@@ -9,7 +9,6 @@ import {
   DialogHeader,
   DialogTitle
 } from '@/components/ui/dialog'
-import { useAppStore } from '@/store'
 import { useTranslate } from '@/i18n/use-translate'
 import {
   LinkRoutingPreferenceDialogContext,
@@ -36,9 +35,6 @@ export function LinkRoutingPreferenceDialogProvider({
   const [queue, setQueue] = useState<LinkRoutingPreferenceDialogRequest[]>([])
   const activeRequest = queue[0] ?? null
   const activeRequestRef = useRef<LinkRoutingPreferenceDialogRequest | null>(activeRequest)
-  const setContextualToursBlockingSurfaceVisible = useAppStore(
-    (s) => s.setContextualToursBlockingSurfaceVisible
-  )
   const lastDisplayedRequestRef = useRef<LinkRoutingPreferenceDialogRequest | null>(activeRequest)
   activeRequestRef.current = activeRequest
   if (activeRequest) {
@@ -49,11 +45,6 @@ export function LinkRoutingPreferenceDialogProvider({
   const openLinksInAppDefault = displayedRequest?.options.openLinksInAppDefault === true
   const isMac = navigator.userAgent.includes('Mac')
   const systemBrowserShortcut = isMac ? '⇧⌘' : 'Shift+Ctrl'
-
-  useEffect(() => {
-    setContextualToursBlockingSurfaceVisible(activeRequest !== null)
-    return () => setContextualToursBlockingSurfaceVisible(false)
-  }, [activeRequest, setContextualToursBlockingSurfaceVisible])
 
   const requestPreference = useCallback<LinkRoutingPreferenceDialogContextValue>((options = {}) => {
     return new Promise((resolve) => {

@@ -6,11 +6,6 @@ import { NotificationCardStack } from '../../components/notifications/Notificati
 import { WorkspaceCleanupRunCard } from '../../components/workspace-cleanup/removal/run/WorkspaceCleanupRunCard'
 import { OverlayBoundary } from './app-root-surface-boundaries'
 
-const ChatUiHereCornerCard = lazy(() =>
-  import('../../components/feature-tips/ChatUiHereCornerCard').then((module) => ({
-    default: module.ChatUiHereCornerCard
-  }))
-)
 const UpdateCard = lazy(() =>
   import('../../components/maintenance/update-card/UpdateCard').then((module) => ({
     default: module.UpdateCard
@@ -20,24 +15,13 @@ const UpdateCard = lazy(() =>
 /** The bottom-right notification stack and every card that shares it. */
 export function AppNotificationCards({
   activeView,
-  shouldMountUpdateCard,
-  chatUiHereCornerCardOpen,
-  onChatUiHereCornerCardClose
+  shouldMountUpdateCard
 }: {
   activeView: TopLevelView
   shouldMountUpdateCard: boolean
-  chatUiHereCornerCardOpen: boolean
-  onChatUiHereCornerCardClose: () => void
 }): JSX.Element {
   return (
     <NotificationCardStack>
-      {chatUiHereCornerCardOpen ? (
-        <Suspense fallback={null}>
-          <OverlayBoundary boundaryId="overlay.chat-ui-here-corner-card" resetKey={activeView}>
-            <ChatUiHereCornerCard onClose={onChatUiHereCornerCardClose} />
-          </OverlayBoundary>
-        </Suspense>
-      ) : null}
       {shouldMountUpdateCard ? (
         <Suspense fallback={null}>
           <OverlayBoundary boundaryId="overlay.update-card" resetKey={activeView}>

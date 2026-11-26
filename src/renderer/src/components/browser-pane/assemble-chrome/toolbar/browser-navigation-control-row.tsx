@@ -24,7 +24,6 @@ export function BrowserNavigationControlRow({
   reloadControl,
   reloadLabel,
   reloadShowsStop = false,
-  showTourAnchors = true,
   rowRef,
   children
 }: {
@@ -37,7 +36,6 @@ export function BrowserNavigationControlRow({
   /** Only when the default button's click stops the load, matching its Stop label. */
   reloadShowsStop?: boolean
   /** Off for surfaces the browsing tour does not cover — a second anchor would steal its steps. */
-  showTourAnchors?: boolean
   rowRef?: React.Ref<HTMLDivElement>
   children?: React.ReactNode
 }): React.JSX.Element {
@@ -46,7 +44,6 @@ export function BrowserNavigationControlRow({
     <div
       ref={rowRef}
       className="relative z-10 flex shrink-0 items-center gap-1 border-b border-border/70 bg-background/95 px-2 py-1"
-      {...(showTourAnchors ? { 'data-contextual-tour-target': 'browser-toolbar' } : {})}
     >
       <Button
         size="icon-xs"

@@ -88,9 +88,6 @@ import { agentStatusApi } from './api/agent-status/agent-status-bridge'
 
 installBrowserFindListener()
 
-const browserExtensionsAssignBannerApi: PreloadApi['browserExtensionsAssignBanner'] = () =>
-  ipcRenderer.invoke('browserExtensions:assignBanner')
-
 const api = {
   app: appApi,
   orcaProfiles: orcaProfilesApi,
@@ -117,7 +114,6 @@ const api = {
   export: exportApi,
   gh: ghApi,
   hostedReview: hostedReviewApi,
-  browserExtensionsAssignBanner: browserExtensionsAssignBannerApi,
   diagnostics: diagnosticsApi,
   settings: settingsApi,
   agentAwake: agentAwakeApi,

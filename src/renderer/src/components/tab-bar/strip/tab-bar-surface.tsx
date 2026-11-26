@@ -28,7 +28,6 @@ import { TabBarStaticCreateMenu } from '../create-menu/tab-bar-static-create-men
 import { NewTabMenuContent } from '../menu-fit/NewTabMenuContent'
 import ClientHostedBrowserTabRows from '../browser-tabs/ClientHostedBrowserTabRows'
 import type { ClientHostedBrowserRow } from '../../../../../shared/browser/client-hosting/client-hosted-browser-rows'
-import { advanceAgentSessionsTourPastNewTab } from '@/components/contextual-tours/agent-sessions-tour-new-tab'
 import { activateTabStripEntry } from './tab-strip-entry-activation'
 import type { TabStripCondense } from './use-tab-strip-condense'
 import { TabStripDensityContext } from './tab-strip-density-context'
@@ -277,7 +276,6 @@ export function renderTabBarSurface(
                 style={{ WebkitAppRegion: 'no-drag' } as React.CSSProperties}
                 title={t('auto.components.tab.bar.TabBar.b1a132357f', 'New tab')}
                 aria-label={t('auto.components.tab.bar.TabBar.b1a132357f', 'New tab')}
-                data-contextual-tour-target="tab-create-menu"
               >
                 <Plus className="w-3.5 h-3.5" />
               </button>
@@ -290,7 +288,6 @@ export function renderTabBarSurface(
                 // Why: Radix restores focus to the "+" trigger on close, stealing it from the freshly-mounted terminal.
                 event.preventDefault()
                 runPendingNewTabMenuFocusAfterClose()
-                advanceAgentSessionsTourPastNewTab()
               }}
             >
               {!terminalOnly && onOpenEntry ? (

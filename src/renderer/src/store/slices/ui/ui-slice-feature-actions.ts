@@ -1,58 +1,21 @@
-import type { UISlice, UISliceGet, UISliceSet } from './ui-slice-contract'
+import type { UISlice, UISliceSet } from './ui-slice-contract'
 import type { FeatureInteractionState } from '../../../../../shared/feature-education/interactions/feature-interactions'
+import { mergeFeatureInteractionState } from './ui-slice-hydration-values'
 
-import {
-  mergeFeatureInteractionState,
-  mergeContextualTourSeenIds
-} from './ui-slice-hydration-values'
-import { getContextualTourProgressionForFeatureInteraction } from './ui-slice-contextual-tour-progression'
-import { getContextualTourStepIndex } from '../../../../../shared/feature-education/contextual-tours/contextual-tours'
-
-import { getFeatureTipSeenId } from '../../../../../shared/feature-education/feature-tips'
-
-export function createUiFeatureActions(set: UISliceSet, get: UISliceGet): Partial<UISlice> {
+export function createUiFeatureActions(set: UISliceSet): Partial<UISlice> {
   return {
-    featureTipsSeenIds: [],
-    markFeatureTipsSeen: (ids) =>
-      set((s) => {
-        if (ids.length === 0) {
-          return s
-        }
-        const current = new Set(s.featureTipsSeenIds)
-        let changed = false
-        for (const id of ids) {
-          for (const seenId of [id, getFeatureTipSeenId(id, s.settings?.featureEducation)]) {
-            if (!current.has(seenId)) {
-              current.add(seenId)
-              changed = true
-            }
-          }
-        }
-        if (!changed) {
-          return s
-        }
-        const next = [...current]
-        window.api.ui.set({ featureTipsSeenIds: next }).catch(console.error)
-        return { featureTipsSeenIds: next }
-      }),
-    chatUiLaunchTipVariant: null,
-    setChatUiLaunchTipVariant: (variant) => set({ chatUiLaunchTipVariant: variant }),
     featureInteractions: {},
     workspaceBoardUsedBeforeLaunch: null,
     recordFeatureInteraction: (id) => {
-      let tourProgression: ReturnType<typeof getContextualTourProgressionForFeatureInteraction> =
-        null
       let persistPromise = Promise.resolve()
-      set((s) => {
-        if (!s.persistedUIReady) {
-          return s
+      set((state) => {
+        if (!state.persistedUIReady) {
+          return state
         }
-        tourProgression = getContextualTourProgressionForFeatureInteraction(s, id)
-        const existing = s.featureInteractions[id]
         const next: FeatureInteractionState = {
-          ...s.featureInteractions,
+          ...state.featureInteractions,
           [id]: {
-            firstInteractedAt: existing?.firstInteractedAt ?? Date.now()
+            firstInteractedAt: state.featureInteractions[id]?.firstInteractedAt ?? Date.now()
           }
         }
         if (typeof window !== 'undefined') {
@@ -63,43 +26,14 @@ export function createUiFeatureActions(set: UISliceSet, get: UISliceGet): Partia
                   featureInteractions: mergeFeatureInteractionState(
                     current.featureInteractions,
                     ui.featureInteractions
-                  ),
-                  contextualToursSeenIds: mergeContextualTourSeenIds(
-                    current.contextualToursSeenIds,
-                    ui.contextualToursSeenIds
                   )
                 }))
               })
             : window.api.ui.set({ featureInteractions: next })
           persistPromise = persist.catch(console.error)
         }
-        if (tourProgression === 'reveal-sidebar-and-advance') {
-          // Why: split can fire from keyboard/menu with the sidebar closed, but the next tour target lives in the sidebar.
-          return {
-            featureInteractions: next,
-            sidebarOpen: true,
-            activeContextualTourStepIndex: getContextualTourStepIndex(
-              'workspace-agent-sessions',
-              'agent-sessions-parallel'
-            )
-          }
-        }
-        if (tourProgression === 'reveal-sidebar') {
-          return { featureInteractions: next, sidebarOpen: true }
-        }
-        if (tourProgression === 'advance-to-next-step') {
-          return {
-            featureInteractions: next,
-            activeContextualTourStepIndex: s.activeContextualTourStepIndex + 1
-          }
-        }
         return { featureInteractions: next }
       })
-      if (tourProgression === 'complete') {
-        get().completeContextualTour()
-      } else if (tourProgression === 'advance') {
-        get().advanceContextualTour()
-      }
       return persistPromise
     }
   }

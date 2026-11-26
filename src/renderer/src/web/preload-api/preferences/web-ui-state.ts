@@ -3,10 +3,6 @@ import {
   normalizeWorktreeCardProperties,
   getWorktreeCardModeProperties
 } from '../../../../../shared/worktree/row-display/card-properties'
-import {
-  normalizeContextualTourIds,
-  type ContextualTourId
-} from '../../../../../shared/feature-education/contextual-tours/contextual-tours'
 
 import {
   normalizeFeatureInteractions,
@@ -30,13 +26,22 @@ export function mergeWebUIState(
   base: PersistedUIState,
   updates: Partial<PersistedUIState>
 ): PersistedUIState {
-  const { featureInteractionTelemetryBuckets: _reserved, ...safeUpdates } =
-    updates as Partial<PersistedUIState> & {
-      featureInteractionTelemetryBuckets?: unknown
-    }
-  void _reserved
+  const safeUpdates = { ...base, ...updates }
+  const retired: typeof safeUpdates & Record<string, unknown> = safeUpdates
+  for (const key of [
+    'featureInteractionTelemetryBuckets',
+    'featureTipsSeenIds',
+    'contextualToursSeenIds',
+    'contextualToursAutoEligible',
+    'worktreeCardsIntroNoticeSeen',
+    'worktreeCardsUpdateNoticeSeen',
+    'statusBarCompactChangeNoticeDismissed',
+    'usagePercentageDisplayChangeNoticeDismissed',
+    'projectOrderManualDefaultNoticeDismissed'
+  ]) {
+    delete retired[key]
+  }
   return {
-    ...base,
     ...safeUpdates,
     workspaceCleanup: mergeWorkspaceCleanupUIState(
       base.workspaceCleanup,
@@ -94,9 +99,7 @@ export function mergeHostWebUIState(
   } satisfies Record<PairingLocalUiField, unknown> & Partial<PersistedUIState>
   return {
     ...mergeWebUIState(local, incoming),
-    ...pinned,
-    // Old hosts omit this field; a cached arm must not make their strict ui.set reject mode changes.
-    statusBarCompactChangeNoticeDismissed: incoming.statusBarCompactChangeNoticeDismissed !== false
+    ...pinned
   }
 }
 
@@ -120,17 +123,6 @@ export function mergeFeatureInteractionState(
       : incomingRecord
   }
   return merged
-}
-
-export function mergeContextualTourSeenIds(
-  current: PersistedUIState['contextualToursSeenIds'],
-  incoming: PersistedUIState['contextualToursSeenIds']
-): ContextualTourId[] {
-  const merged = new Set<ContextualTourId>(normalizeContextualTourIds(current))
-  for (const id of normalizeContextualTourIds(incoming)) {
-    merged.add(id)
-  }
-  return [...merged]
 }
 
 export function mergeOsc52ClipboardNoticePending(

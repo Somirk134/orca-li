@@ -25,7 +25,6 @@ import { SeveredTerminalDaemonBanner } from '../maintenance/terminal-daemon/Seve
 import { StalledTerminalDaemonBanner } from '../maintenance/terminal-daemon/StalledTerminalDaemonBanner'
 import { SidebarContentViewport } from './SidebarContentViewport'
 import { StartupWorktreeRefreshStatus } from './worktree-list/listing/StartupWorktreeRefreshStatus'
-import { WorktreeCardsIntroNotice } from './workspace-card/template/WorktreeCardsIntroNotice'
 import {
   selectRailPageHidesWorkspaceList,
   selectWorkspaceListOpen,
@@ -33,7 +32,6 @@ import {
 } from '@/components/app-rail/app-rail-layout'
 import { useRailPageListFocusRelease } from '@/components/app-rail/rail-page-list-focus-loss'
 import { setWorkspaceListRegionPresent } from '@/components/app-rail/workspace-list-region-presence'
-import { WorktreeCardsUpdateNotice } from './workspace-card/template/WorktreeCardsUpdateNotice'
 
 // Load the shared Activity badge/list pipeline after the sidebar shell.
 const SidebarAgentsList = lazyWithRetry(() => import('../activity/sidebar/SidebarAgentsList'))
@@ -227,8 +225,6 @@ function Sidebar({
             <>
               <LocalGitToolchainScanBanner />
               <StartupWorktreeRefreshStatus />
-              <WorktreeCardsUpdateNotice />
-              <WorktreeCardsIntroNotice />
             </>
           )}
           <div className="min-h-0 flex-1 overflow-hidden">

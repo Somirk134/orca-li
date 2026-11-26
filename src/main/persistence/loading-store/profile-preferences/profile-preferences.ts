@@ -1,4 +1,3 @@
-import { normalizeFeatureTipIds } from '../../../../shared/feature-education/feature-tips'
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
 import { retireAtRestCommandSettings } from '../../../native-chat/agent-session-wire/options/at-rest-command-context'
 import { createAgentModelCatalogSettingsExpiry } from '../../../native-chat/agent-model-catalog/agent-model-catalog-account-expiry'
@@ -7,11 +6,6 @@ import type { OnboardingChecklistState } from '../../../../shared/onboarding/onb
 import type { PersistedState } from '../../../../shared/orca-profiles/persisted-state-types'
 import { getDefaultOnboardingState } from '../../../../shared/onboarding/onboarding-defaults'
 import type { FeatureInteractionId } from '../../../../shared/feature-education/interactions/feature-interaction-catalog'
-import {
-  chatUiLaunchTipVariant,
-  parseChatUiLaunchTipAudience,
-  type ChatUiLaunchTipVariant
-} from '../../../../shared/feature-education/chat-ui-launch-tip-audience'
 import {
   updateSettings as updateSettingsOperation,
   type SettingsMutationOperations
@@ -147,12 +141,6 @@ export class ProfilePreferences {
     return this.getSettings()
   }
 
-  getFeatureTipsSeenIds(): string[] {
-    return normalizeFeatureTipIds(
-      this[profilePreferencesContext].runtime.state.ui?.featureTipsSeenIds
-    )
-  }
-
   getUI(): PersistedState['ui'] {
     return getPersistedUI(
       this[profilePreferencesContext].runtime.state,
@@ -196,14 +184,6 @@ export class ProfilePreferences {
     }
     scheduleSave(this[profilePreferencesContext].scheduling, ['onboarding'])
     return this.getOnboarding()
-  }
-
-  getChatUiLaunchTipVariant(): ChatUiLaunchTipVariant {
-    return chatUiLaunchTipVariant(
-      parseChatUiLaunchTipAudience(
-        this[profilePreferencesContext].runtime.state.chatUiLaunchTipAudience
-      )
-    )
   }
 
   getGitHubCache(): PersistedState['githubCache'] {

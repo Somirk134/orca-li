@@ -66,7 +66,6 @@ function createWebPreloadApi(): Omit<Partial<PreloadApi>, 'settings'> & {
   settings: Partial<PreloadApi['settings']>
 } {
   return {
-    browserExtensionsAssignBanner: () => Promise.resolve({ status: 'not_enrolled' as const }),
     ...createWebAppApi(),
     ...createWebPlatformApi(),
     ...createWebWorkspacePortsApi(),

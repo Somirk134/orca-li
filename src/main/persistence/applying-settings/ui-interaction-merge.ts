@@ -1,8 +1,6 @@
 import type { PersistedState } from '../../../shared/orca-profiles/persisted-state-types'
 import type { WorkspaceLineage } from '../../../shared/worktree/lineage-types'
 import { normalizeFeatureInteractions } from '../../../shared/feature-education/interactions/feature-interactions'
-import { normalizeContextualTourIds } from '../../../shared/feature-education/contextual-tours/contextual-tours'
-import { normalizeFeatureTipIds } from '../../../shared/feature-education/feature-tips'
 import {
   type WorkspaceKey,
   isWorkspaceKey
@@ -29,24 +27,6 @@ export function mergeFeatureInteractions(
   return merged
 }
 
-export function mergeContextualTourSeenIds(
-  current: PersistedState['ui']['contextualToursSeenIds'],
-  incoming: PersistedState['ui']['contextualToursSeenIds']
-): PersistedState['ui']['contextualToursSeenIds'] {
-  const merged = new Set(normalizeContextualTourIds(current))
-  for (const id of normalizeContextualTourIds(incoming)) {
-    merged.add(id)
-  }
-  return [...merged]
-}
-
-export function mergeFeatureTipSeenIds(
-  current: PersistedState['ui']['featureTipsSeenIds'],
-  incoming: PersistedState['ui']['featureTipsSeenIds']
-): PersistedState['ui']['featureTipsSeenIds'] {
-  return [...new Set([...normalizeFeatureTipIds(current), ...normalizeFeatureTipIds(incoming)])]
-}
-
 export function stripRetiredInteractionStateFromUI(
   value: Partial<PersistedState['ui']> | undefined
 ): Partial<PersistedState['ui']> {
@@ -54,6 +34,14 @@ export function stripRetiredInteractionStateFromUI(
     return {}
   }
   const legacyUI: Partial<PersistedState['ui']> & {
+    worktreeCardsIntroNoticeSeen?: unknown
+    worktreeCardsUpdateNoticeSeen?: unknown
+    projectOrderManualDefaultNoticeDismissed?: unknown
+    usagePercentageDisplayChangeNoticeDismissed?: unknown
+    statusBarCompactChangeNoticeDismissed?: unknown
+    featureTipsSeenIds?: unknown
+    contextualToursSeenIds?: unknown
+    contextualToursAutoEligible?: unknown
     featureInteractionTelemetryBuckets?: unknown
     mobileEmulatorTabIntroDismissed?: unknown
     mobileEmulatorAgentSetupDismissed?: unknown
@@ -71,6 +59,15 @@ export function stripRetiredInteractionStateFromUI(
     botChatFolds: _retiredbotChatFolds,
     sidebarBotsHeight: _retiredsidebarBotsHeight,
     pluginsAlphaNoticeDismissed: _retiredPluginNotice,
+    worktreeCardsIntroNoticeSeen: _retiredworktreeCardsIntroNoticeSeen,
+    worktreeCardsUpdateNoticeSeen: _retiredworktreeCardsUpdateNoticeSeen,
+    projectOrderManualDefaultNoticeDismissed: _retiredprojectOrderManualDefaultNoticeDismissed,
+    usagePercentageDisplayChangeNoticeDismissed:
+      _retiredusagePercentageDisplayChangeNoticeDismissed,
+    statusBarCompactChangeNoticeDismissed: _retiredstatusBarCompactChangeNoticeDismissed,
+    featureTipsSeenIds: _retiredfeatureTipsSeenIds,
+    contextualToursSeenIds: _retiredcontextualToursSeenIds,
+    contextualToursAutoEligible: _retiredcontextualToursAutoEligible,
     featureInteractionTelemetryBuckets: _reserved,
     mobileEmulatorTabIntroDismissed: _retiredEmulatorIntro,
     mobileEmulatorAgentSetupDismissed: _retiredEmulatorSetup,
@@ -82,6 +79,14 @@ export function stripRetiredInteractionStateFromUI(
   void _retiredbotChatFolds
   void _retiredsidebarBotsHeight
   void _retiredPluginNotice
+  void _retiredworktreeCardsIntroNoticeSeen
+  void _retiredworktreeCardsUpdateNoticeSeen
+  void _retiredprojectOrderManualDefaultNoticeDismissed
+  void _retiredusagePercentageDisplayChangeNoticeDismissed
+  void _retiredstatusBarCompactChangeNoticeDismissed
+  void _retiredfeatureTipsSeenIds
+  void _retiredcontextualToursSeenIds
+  void _retiredcontextualToursAutoEligible
   void _reserved
   void _retiredEmulatorIntro
   void _retiredEmulatorSetup

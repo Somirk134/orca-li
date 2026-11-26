@@ -12,12 +12,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
-import { cn } from '@/lib/class-names'
 import type { GrabIntent } from '../../../../../../shared/browser/element-grab/browser-grab-types'
-import {
-  MarkupDrawHintPopover,
-  useMarkupDrawHintState
-} from '../../annotate/markup-tools/markup-draw-hint-popover'
 
 /** The in-guest element picker, driving both Grab (copy) and Annotate (comment). */
 export type BrowserChromeElementTools = {
@@ -35,8 +30,6 @@ export type BrowserChromeMarkupTool = {
   active: boolean
   disabled: boolean
   onToggle: () => void
-  /** Only the owning visible browser pane may consume the discovery hint; hidden panes misplace it and previews would spend it prematurely. */
-  canShowDiscoveryHint: boolean
 }
 
 export type BrowserChromeNoteActions = {
@@ -79,13 +72,11 @@ function MenuToolRow({
 /** Grab and Draw rows, shared by the annotate icon's right-click menu and each surface's ⋯ menu. */
 export function BrowserAnnotateToolMenuItems({
   tools,
-  markup,
-  onDraw
+  markup
 }: {
   /** Null where the page can't run the element picker; only Draw is offered. */
   tools: BrowserChromeElementTools | null
   markup: BrowserChromeMarkupTool
-  onDraw?: () => void
 }): React.JSX.Element {
   const t = useTranslate()
   return (
@@ -105,7 +96,7 @@ export function BrowserAnnotateToolMenuItems({
         label={t('auto.components.browser-pane.markup.drawButton', 'Draw on screenshot')}
         checked={markup.active}
         disabled={markup.disabled}
-        onSelect={onDraw ?? markup.onToggle}
+        onSelect={markup.onToggle}
       />
     </>
   )
@@ -115,20 +106,14 @@ export function BrowserAnnotateToolMenuItems({
 export function BrowserAnnotateToolButton({
   tools,
   markup,
-  notes,
-  showTourAnchors
+  notes
 }: {
   tools: BrowserChromeElementTools
   markup: BrowserChromeMarkupTool
   notes?: BrowserChromeNoteActions | null
-  showTourAnchors: boolean
 }): React.JSX.Element {
   const t = useTranslate()
   const [menuOpen, setMenuOpen] = useState(false)
-  const { showHint, dismissHint } = useMarkupDrawHintState(
-    markup.canShowDiscoveryHint,
-    !markup.disabled && !markup.active
-  )
   const annotateLabel = t(
     'auto.components.browser.pane.BrowserPane.fc9be38f6f',
     'Annotate page element'
@@ -152,10 +137,6 @@ export function BrowserAnnotateToolButton({
       tools.onStartIntent('annotate')
     }
   }
-  const startDraw = (): void => {
-    dismissHint()
-    markup.onToggle()
-  }
   const hasNotes = Boolean(notes) && tools.annotationCount > 0
   const primaryTooltip = active
     ? mode.label
@@ -168,87 +149,77 @@ export function BrowserAnnotateToolButton({
       : annotateLabel
 
   return (
-    <MarkupDrawHintPopover open={showHint} onDismiss={dismissHint} onStart={startDraw}>
-      <span
-        className={cn(
-          'flex shrink-0 rounded-md',
-          showHint && 'ring-2 ring-ring/45 ring-offset-1 ring-offset-background'
-        )}
-        {...(showTourAnchors
-          ? { 'data-contextual-tour-target': 'browser-annotation-control' }
-          : {})}
-      >
-        <DropdownMenu modal={false} open={menuOpen} onOpenChange={setMenuOpen}>
-          {/* Why: suppress the tooltip while the menu is open — both anchor below the button and would overlap. */}
-          <Tooltip open={menuOpen ? false : undefined}>
-            <TooltipTrigger asChild>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  variant={active ? 'default' : 'muted-field-icon'}
-                  size="icon-xs"
-                  className="relative"
-                  disabled={!active && tools.disabled}
-                  aria-label={annotateLabel}
-                  aria-pressed={active}
-                  // Same gestures as Reload: left click runs the tool, right click opens the menu.
-                  onPointerDown={(event) => {
-                    if (event.button === 0) {
-                      event.preventDefault()
-                    }
-                  }}
-                  onKeyDown={(event) => {
-                    if (event.key === 'Enter' || event.key === ' ') {
-                      event.preventDefault()
-                      onPrimary()
-                    }
-                  }}
-                  onClick={onPrimary}
-                  onContextMenu={(event) => {
+    <span className="flex shrink-0 rounded-md">
+      <DropdownMenu modal={false} open={menuOpen} onOpenChange={setMenuOpen}>
+        {/* Why: suppress the tooltip while the menu is open — both anchor below the button and would overlap. */}
+        <Tooltip open={menuOpen ? false : undefined}>
+          <TooltipTrigger asChild>
+            <DropdownMenuTrigger asChild>
+              <Button
+                variant={active ? 'default' : 'muted-field-icon'}
+                size="icon-xs"
+                className="relative"
+                disabled={!active && tools.disabled}
+                aria-label={annotateLabel}
+                aria-pressed={active}
+                // Same gestures as Reload: left click runs the tool, right click opens the menu.
+                onPointerDown={(event) => {
+                  if (event.button === 0) {
                     event.preventDefault()
-                    setMenuOpen(true)
-                  }}
-                >
-                  <ModeIcon className="size-3.5" />
-                  {tools.annotationCount > 0 ? (
-                    <span className="pointer-events-none absolute -top-1 -right-1 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-primary px-0.5 text-3xs leading-none font-semibold text-primary-foreground ring-2 ring-background">
-                      {tools.annotationCount}
-                    </span>
-                  ) : null}
-                </Button>
-              </DropdownMenuTrigger>
-            </TooltipTrigger>
-            <TooltipContent side="bottom" sideOffset={4}>
-              {primaryTooltip}
-            </TooltipContent>
-          </Tooltip>
-          <DropdownMenuContent align="end" className="w-64">
-            <MenuToolRow
-              icon={SquareMousePointer}
-              label={annotateLabel}
-              shortcut={tools.annotateShortcutLabel}
-              checked={tools.activeIntent === 'annotate'}
-              disabled={tools.disabled}
-              onSelect={() => tools.onStartIntent('annotate')}
-            />
-            <BrowserAnnotateToolMenuItems tools={tools} markup={markup} onDraw={startDraw} />
-            {notes && hasNotes ? (
-              <>
-                <DropdownMenuSeparator />
-                <MenuToolRow
-                  icon={Copy}
-                  label={t('browser.toolbar.copyAllNotes', 'Copy all notes')}
-                  onSelect={notes.onCopyAll}
-                />
-                <MenuToolRow
-                  icon={Trash2}
-                  label={t('browser.toolbar.clearNotes', 'Clear notes')}
-                  onSelect={notes.onClear}
-                />
-              </>
-            ) : null}
-          </DropdownMenuContent>
-        </DropdownMenu>
-      </span>
-    </MarkupDrawHintPopover>
+                  }
+                }}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault()
+                    onPrimary()
+                  }
+                }}
+                onClick={onPrimary}
+                onContextMenu={(event) => {
+                  event.preventDefault()
+                  setMenuOpen(true)
+                }}
+              >
+                <ModeIcon className="size-3.5" />
+                {tools.annotationCount > 0 ? (
+                  <span className="pointer-events-none absolute -top-1 -right-1 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-primary px-0.5 text-3xs leading-none font-semibold text-primary-foreground ring-2 ring-background">
+                    {tools.annotationCount}
+                  </span>
+                ) : null}
+              </Button>
+            </DropdownMenuTrigger>
+          </TooltipTrigger>
+          <TooltipContent side="bottom" sideOffset={4}>
+            {primaryTooltip}
+          </TooltipContent>
+        </Tooltip>
+        <DropdownMenuContent align="end" className="w-64">
+          <MenuToolRow
+            icon={SquareMousePointer}
+            label={annotateLabel}
+            shortcut={tools.annotateShortcutLabel}
+            checked={tools.activeIntent === 'annotate'}
+            disabled={tools.disabled}
+            onSelect={() => tools.onStartIntent('annotate')}
+          />
+          <BrowserAnnotateToolMenuItems tools={tools} markup={markup} />
+          {notes && hasNotes ? (
+            <>
+              <DropdownMenuSeparator />
+              <MenuToolRow
+                icon={Copy}
+                label={t('browser.toolbar.copyAllNotes', 'Copy all notes')}
+                onSelect={notes.onCopyAll}
+              />
+              <MenuToolRow
+                icon={Trash2}
+                label={t('browser.toolbar.clearNotes', 'Clear notes')}
+                onSelect={notes.onClear}
+              />
+            </>
+          ) : null}
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </span>
   )
 }

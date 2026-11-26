@@ -1,8 +1,4 @@
 import type { PersistedState } from '../../../../shared/orca-profiles/persisted-state-types'
-import {
-  parseChatUiLaunchTipAudience,
-  type ChatUiLaunchTipAudience
-} from '../../../../shared/feature-education/chat-ui-launch-tip-audience'
 import { carriedChatUiLaunchSettings } from '../../../../shared/native-chat/settings/native-chat-providers'
 import { savedChatUiWithTerminalDefaultView } from '../../applying-settings/terminal-settings-migrations'
 
@@ -50,49 +46,25 @@ export class LoadedCohortMigrationOperations {
     return state
   }
 
-  /** Reads the retired Chat UI switch from the raw profile, before load strips it. */
-  captureChatUiLaunchTipAudience(savedProfile: unknown): ChatUiLaunchTipAudience {
-    const saved = isRecord(savedProfile) ? savedProfile.chatUiLaunchTipAudience : undefined
-    const kept = saved === undefined ? null : parseChatUiLaunchTipAudience(saved)
-    if (kept) {
-      return kept
-    }
-    // Persist this decision before later settings changes can alter the apparent audience.
-    this.runtime.loadNeedsSave = true
-    if (!isRecord(savedProfile)) {
-      return { version: 1, membership: 'excluded', basis: 'new-profile' }
-    }
-    if (saved !== undefined) {
-      // Never rederive a damaged audience record from current settings.
-      return { version: 1, membership: 'excluded', basis: 'unreadable-record' }
-    }
-    const settings = isRecord(savedProfile.settings) ? savedProfile.settings : undefined
-    // Opt-ins saved with new tabs opening in the terminal were kept on the terminal, so they count as off.
-    const chatUiOn =
-      settings?.experimentalNativeChat === true && !savedChatUiWithTerminalDefaultView(settings)
-    return { version: 1, membership: 'eligible', basis: chatUiOn ? 'chat-ui-on' : 'chat-ui-off' }
-  }
-
-  /** Runs with the audience capture that first records the profile, so it applies once and in the same save. */
-  carryChatUiChoices(
-    state: PersistedState,
-    savedProfile: unknown,
-    audience: ChatUiLaunchTipAudience
-  ): PersistedState {
-    if (
-      !isRecord(savedProfile) ||
-      savedProfile.chatUiLaunchTipAudience !== undefined ||
-      (audience.basis !== 'chat-ui-on' && audience.basis !== 'chat-ui-off')
-    ) {
+  migrateChatUiLaunchChoices(state: PersistedState, savedProfile: unknown): PersistedState {
+    if (state.nativeChatLaunchChoicesMigrated === true) {
       return state
     }
-    const saved = isRecord(savedProfile.settings) ? savedProfile.settings : undefined
-    const launchSettings = carriedChatUiLaunchSettings(
-      saved?.nativeChatProviders,
-      audience.basis === 'chat-ui-on'
-    )
     this.runtime.loadNeedsSave = true
-    return { ...state, settings: { ...state.settings, ...launchSettings } }
+    const migrated = { ...state, nativeChatLaunchChoicesMigrated: true }
+    if (!isRecord(savedProfile) || savedProfile.chatUiLaunchTipAudience !== undefined) {
+      return migrated
+    }
+    const saved = isRecord(savedProfile.settings) ? savedProfile.settings : undefined
+    const chatUiOn =
+      saved?.experimentalNativeChat === true && !savedChatUiWithTerminalDefaultView(saved)
+    return {
+      ...migrated,
+      settings: {
+        ...migrated.settings,
+        ...carriedChatUiLaunchSettings(saved?.nativeChatProviders, chatUiOn)
+      }
+    }
   }
 
   /** Resume on restart defaults on for new profiles; profiles saved before without a choice keep it off. */
@@ -114,12 +86,7 @@ export class LoadedCohortMigrationOperations {
   /** New cards are the default for new profiles; profiles saved before without a choice keep Classic. */
   seedWorktreeCardStyle(state: PersistedState, savedProfile: unknown): PersistedState {
     if (!isRecord(savedProfile) || isUninitializedProfile(savedProfile)) {
-      // Why: a new profile starts on the new cards, so there is nothing to try or announce.
-      this.runtime.loadNeedsSave = true
-      return {
-        ...state,
-        ui: { ...state.ui, worktreeCardsIntroNoticeSeen: true, worktreeCardsUpdateNoticeSeen: true }
-      }
+      return state
     }
     const saved = isRecord(savedProfile.settings) ? savedProfile.settings : undefined
     if (typeof saved?.experimentalNewWorktreeCardStyle === 'boolean') {

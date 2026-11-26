@@ -9,7 +9,6 @@ import {
   type TestInfo
 } from '@stablyai/playwright-test'
 
-import type { ContextualTourId } from '../../../../../src/shared/feature-education/contextual-tours/contextual-tours'
 import { getE2ECompletedOnboardingProfile } from '../../../desktop/electron-fixtures/e2e-completed-onboarding-profile'
 import { getOrcaElectronLaunchArgs } from '../../../desktop/electron-fixtures/electron-launch-args'
 import {
@@ -155,8 +154,6 @@ export async function launchPairedElectronClient(
   options: {
     extraEnv?: Record<string, string>
     reuseUserDataDir?: string
-    // One-time tours that would otherwise overlay the controls a spec drives.
-    seenContextualTourIds?: readonly ContextualTourId[]
   } = {}
 ): Promise<PairedElectronClient> {
   const reusedProfile = options.reuseUserDataDir !== undefined
@@ -164,15 +161,7 @@ export async function launchPairedElectronClient(
     options.reuseUserDataDir ?? mkdtempSync(path.join(os.tmpdir(), 'orca-e2e-paired-desktop-'))
   const directSshProbePath = path.join(userDataDir, 'forbidden-local-ssh-connects.jsonl')
   if (!reusedProfile) {
-    const completed = getE2ECompletedOnboardingProfile()
-    const seenContextualTourIds: readonly ContextualTourId[] = [
-      ...completed.ui.contextualToursSeenIds,
-      ...(options.seenContextualTourIds ?? [])
-    ]
-    const profile = {
-      ...completed,
-      ui: { ...completed.ui, contextualToursSeenIds: seenContextualTourIds }
-    }
+    const profile = getE2ECompletedOnboardingProfile()
     writeFileSync(path.join(userDataDir, 'orca-data.json'), `${JSON.stringify(profile, null, 2)}\n`)
   }
   const { ELECTRON_RUN_AS_NODE: _unused, ...cleanEnv } = process.env

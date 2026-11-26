@@ -8,7 +8,6 @@ import type {
 import { issueBrowserGuestNavigation } from '../../host-guest/metadata/browser-guest-metadata-cache'
 import type { useBrowserPageReloadActions } from '../../navigate/use-browser-page-reload-actions'
 import { toDisplayUrl } from '../../describe-page/browser-page-url-display'
-import { isBlankBrowserUrl } from '@/lib/browser/palette/browser-palette-search'
 import { useServerPageOpenExternal } from '../../describe-page/use-server-page-open-external'
 import '@/lib/browser/documents/file-preview'
 import { convertBrowserPageToWorkspaceDoc } from '@/lib/browser/documents/file-preview-page-conversion'
@@ -89,7 +88,6 @@ export function ClientHostedBrowserPageToolbar({
   return (
     <BrowserChromeToolbar
       closeTabOwner={{ worktreeId, browserPageId }}
-      showTourAnchors
       controls={{
         canGoBack: browserTab.canGoBack,
         canGoForward: browserTab.canGoForward,
@@ -171,8 +169,6 @@ export function ClientHostedBrowserPageToolbar({
           viewportPresetId={viewportPresetId}
           onApplyViewportPreset={applyViewportPreset}
           siteDisplaySource={siteDisplaySource}
-          isActive={isActive}
-          isBlankTab={isBlankBrowserUrl(browserTab.url)}
           pageActions={{
             onFind: onOpenFind,
             onHardReload: () => reload.runReloadTrigger('hard-reload'),

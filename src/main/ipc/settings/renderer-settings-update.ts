@@ -17,16 +17,6 @@ export function sanitizeRendererSettingsUpdate(
   void _legacyScrollbackBytes
   // Account configuration must stop old writers and commit through the host account operation.
   delete sanitizedArgs.antigravityChatAuth
-  // Only main can assign the browser extension banner variant.
-  if (
-    sanitizedArgs.featureEducation &&
-    'browserExtensionsBanner' in sanitizedArgs.featureEducation
-  ) {
-    const { browserExtensionsBanner: _mainOwned, ...featureEducation } =
-      sanitizedArgs.featureEducation
-    void _mainOwned
-    sanitizedArgs.featureEducation = featureEducation
-  }
   if (
     'browserPasswordsFillRequiresReauth' in sanitizedArgs &&
     typeof sanitizedArgs.browserPasswordsFillRequiresReauth !== 'boolean'

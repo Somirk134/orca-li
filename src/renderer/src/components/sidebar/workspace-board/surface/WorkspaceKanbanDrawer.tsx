@@ -14,7 +14,7 @@ import { useWorkspaceKanbanOutsideDismiss } from './use-workspace-kanban-outside
 import { useWorkspaceKanbanStatusActions } from './use-workspace-kanban-status-actions'
 import { useWorkspaceKanbanWorktreeActions } from './use-workspace-kanban-worktree-actions'
 import type { Worktree } from '../../../../../../shared/worktree/types'
-import { useContextualTour } from '@/components/contextual-tours/use-contextual-tour'
+import { useFeatureInteraction } from '@/hooks/use-feature-interaction'
 import { getWorktreeHostIdentity } from '../../../../../../shared/worktree/host-qualified-identity'
 import WorkspaceKanbanDrawerView from './WorkspaceKanbanDrawerView'
 import { useWorkspaceKanbanBoardProjection } from '../projection/use-workspace-kanban-board-projection'
@@ -224,7 +224,7 @@ function WorkspaceKanbanDrawerContent({
 
   useWorkspaceKanbanShiftWheelScroll(boardRef, laneScrollerRef, open, isPointerDragActiveRef)
   useWorkspaceKanbanOutsideDismiss({ open, boardRef, preserveOpenForMenu, onOpenChange })
-  useContextualTour('workspace-board', open && !dragPreview, 'workspace_board_visible')
+  useFeatureInteraction('workspace-board', open && !dragPreview)
 
   return (
     <WorkspaceKanbanDrawerView

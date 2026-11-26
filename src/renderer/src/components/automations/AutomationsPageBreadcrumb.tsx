@@ -115,7 +115,6 @@ export function AutomationsPageTabs({
         aria-current={current === 'runs' ? 'page' : undefined}
         className={tabClass(current === 'runs')}
         onClick={onShowRuns}
-        data-contextual-tour-target="automations-runs"
       >
         {t('auto.components.automations.AutomationListToolbar.runs', 'Runs')}
       </button>

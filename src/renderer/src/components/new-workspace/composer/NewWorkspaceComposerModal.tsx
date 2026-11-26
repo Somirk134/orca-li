@@ -357,7 +357,6 @@ function QuickTabBody({
         </DialogDescription>
       </DialogHeader>
       <NewWorkspaceComposerCard
-        contextualTourSource={modalData.contextualTourSource}
         // Keep focus rings and the Advanced hover highlight inside the scroll padding.
         containerClassName="px-2"
         contentClassName="-mx-2 flex-1 overflow-y-auto px-2 pb-1 scrollbar-sleek"

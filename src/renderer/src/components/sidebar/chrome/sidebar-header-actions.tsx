@@ -5,7 +5,6 @@ import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { formatOptionalPrimaryShortcutLabel } from '@/lib/keyboard/useShortcutLabel'
 import { useTranslate } from '@/i18n/use-translate'
-import { openWorkspaceCreationComposerWithTourHandoff } from '../../contextual-tours/workspace-creation-tour-handoff'
 import type { AddRepoDialogEntryRequest } from '../project-admission/dialog/add-repo-dialog-types'
 import { AddProjectMenu } from '../project-admission/menu/AddProjectMenu'
 import SidebarWorkspaceOptionsMenu from '../worktree-list/controls/SidebarWorkspaceOptionsMenu'
@@ -62,9 +61,10 @@ function NewWorkspaceButton({
   const shortcutLabel = formatOptionalPrimaryShortcutLabel('workspace.create', keybindings)
   const label = t('auto.components.sidebar.SidebarHeader.92154beb7e', 'New workspace')
 
+  const openModal = useAppStore((state) => state.openModal)
   const handleCreateWorkspace = useCallback(() => {
-    openWorkspaceCreationComposerWithTourHandoff()
-  }, [])
+    openModal('new-workspace-composer', { creationSource: 'sidebar' })
+  }, [openModal])
 
   return (
     <Tooltip>
@@ -76,7 +76,7 @@ function NewWorkspaceButton({
           className="text-muted-foreground"
           aria-label={label}
           data-workspace-board-preserve-open={preserveWorkspaceBoardOpen ? '' : undefined}
-          data-contextual-tour-target="workspace-create-control"
+
           onClick={handleCreateWorkspace}
         >
           <Plus className="size-3.5" strokeWidth={2.25} />

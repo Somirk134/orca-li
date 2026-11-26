@@ -2,7 +2,6 @@ import { defineFixture } from '../../../component-fixtures/component-fixture'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import SidebarToolbar from './SidebarToolbar'
 
-const HINT_SEEN_KEY = 'orca.workspaceBoardMovedHintSeen.v1'
 const ELIGIBLE_STORE = {
   persistedUIReady: true,
   featureInteractions: { 'workspace-board': { firstInteractedAt: 1 } },
@@ -35,28 +34,21 @@ function SidebarFooter({
   )
 }
 
-function clearHintSeen(): void {
-  window.localStorage.removeItem(HINT_SEEN_KEY)
-}
-
-export const movedHint = defineFixture({
+export const defaultState = defineFixture({
   width: 520,
   store: ELIGIBLE_STORE,
-  setup: clearHintSeen,
   render: () => <SidebarFooter width={280} />
 })
 
-export const movedHintNarrow = defineFixture({
+export const narrow = defineFixture({
   width: 520,
   store: ELIGIBLE_STORE,
-  setup: clearHintSeen,
   render: () => <SidebarFooter width={220} />
 })
 
-/** A window narrower than the bubble: it wraps and never crosses the sidebar's left edge. */
-export const movedHintNarrowWindow = defineFixture({
+/** Match the narrow sidebar width with ordinary controls. */
+export const narrowWindow = defineFixture({
   width: 240,
   store: ELIGIBLE_STORE,
-  setup: clearHintSeen,
   render: () => <SidebarFooter width={220} inset={20} />
 })

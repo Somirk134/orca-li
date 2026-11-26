@@ -196,12 +196,7 @@ export function renderFloatingTerminalPanelSurface(
               />
             </div>
 
-            <div
-              className="relative min-h-0 flex-1 overflow-hidden bg-background"
-              data-contextual-tour-target={
-                hasVisibleFloatingTabs ? 'floating-workspace-surface' : undefined
-              }
-            >
+            <div className="relative min-h-0 flex-1 overflow-hidden bg-background">
               {/* Unresolvable stale tabs need the empty-state actions instead of a blank body. */}
               {surface.kind === 'workspace' && hasVisibleFloatingTabs ? (
                 // The tree needs a flex host owning its rect; reserve a 4px east resize lane when unmaximized so xterm's scrollbar stays uncovered.

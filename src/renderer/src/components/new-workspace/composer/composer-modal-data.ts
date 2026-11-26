@@ -35,6 +35,4 @@ export type ComposerModalData = {
   enableIssueAutomation?: boolean
   /** The onboarding composer selects its own agent launch context. */
   creationSource?: WorkspaceCreateSource
-  contextualTourSource?: string
-  setupGuideTourRequestId?: string
 }

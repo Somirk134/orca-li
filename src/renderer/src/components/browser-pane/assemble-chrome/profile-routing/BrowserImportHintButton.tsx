@@ -174,12 +174,7 @@ export function BrowserImportHintButton({
   return (
     <Popover modal={false} open={open} onOpenChange={handleOpenChange}>
       <PopoverTrigger asChild>
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          data-contextual-tour-target="browser-import-hint"
-        >
+        <Button type="button" variant="outline" size="sm">
           <Import />
           {t(
             'auto.components.browser.pane.BrowserImportHintButton.4f5ffaa6a1',

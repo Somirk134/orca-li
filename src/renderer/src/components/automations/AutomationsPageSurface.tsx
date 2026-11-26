@@ -353,7 +353,6 @@ export function AutomationsPageSurface({
             size="sm"
             onClick={() => editorActions.openCreateDialog()}
             disabled={!destination.canCreateAutomation}
-            data-contextual-tour-target="automations-create"
           >
             <Plus className="size-4" />
             {t('auto.components.automations.AutomationsPage.newAutomation', 'New Automation')}

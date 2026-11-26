@@ -38,7 +38,7 @@ export function initializeNewOrcaProfileState(
       expectedLegacyJson: undefined,
       serializedState: JSON.stringify({
         ...initialState,
-        chatUiLaunchTipAudience: cohorts.captureChatUiLaunchTipAudience(undefined)
+        nativeChatLaunchChoicesMigrated: true
       })
     })
     migrated.authority.close()

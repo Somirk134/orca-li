@@ -106,8 +106,7 @@ export function useClientHostedBrowserAnnotate(
       markup: {
         active: markup.isActive,
         disabled: disabled || annotate.grab.state !== 'idle',
-        onToggle: () => (markup.isActive ? markup.cancel() : void markup.start()),
-        canShowDiscoveryHint: isActive
+        onToggle: () => (markup.isActive ? markup.cancel() : void markup.start())
       },
       notes: annotate.notes
     },

@@ -119,10 +119,7 @@ export function TaskPageGitHubFilters({
   )
   return (
     // Join filter chrome and table as one surface.
-    <div
-      className="flex min-w-0 flex-col gap-2.5 rounded-md rounded-b-none border border-border/50 bg-muted/35 px-3 py-2.5"
-      data-contextual-tour-target="tasks-search-presets"
-    >
+    <div className="flex min-w-0 flex-col gap-2.5 rounded-md rounded-b-none border border-border/50 bg-muted/35 px-3 py-2.5">
       {activeGithubTaskKind === 'prs' ? (
         // Why: each group wraps as one unit so the divider always separates state from who.
         <div className="flex flex-wrap items-center gap-1.5">
@@ -223,10 +220,7 @@ export function TaskPageGitHubFilters({
             </button>
           ) : null}
         </div>
-        <div
-          className="flex shrink-0 items-center gap-2"
-          data-contextual-tour-target="tasks-actions"
-        >
+        <div className="flex shrink-0 items-center gap-2">
           <Tooltip>
             <TooltipTrigger asChild>
               <Button

@@ -4,9 +4,7 @@ import type {
   TaskViewPresetId
 } from '../../../../../shared/ui-chrome/ui-chrome-types'
 import type { FeatureInteractionState } from '../../../../../shared/feature-education/interactions/feature-interactions'
-import type { ContextualTourId } from '../../../../../shared/feature-education/contextual-tours/contextual-tours'
 import { normalizeFeatureInteractions } from '../../../../../shared/feature-education/interactions/feature-interactions'
-import { normalizeContextualTourIds } from '../../../../../shared/feature-education/contextual-tours/contextual-tours'
 import type { UISlice } from './ui-slice-contract'
 import { sanitizePaneKeyTimestampRecord } from './ui-slice-hydration-sanitizers'
 
@@ -78,17 +76,6 @@ export function mergeFeatureInteractionState(
   return merged
 }
 
-export function mergeContextualTourSeenIds(
-  current: readonly ContextualTourId[],
-  incoming: PersistedUIState['contextualToursSeenIds']
-): ContextualTourId[] {
-  const merged = new Set<ContextualTourId>(normalizeContextualTourIds(current))
-  for (const id of normalizeContextualTourIds(incoming)) {
-    merged.add(id)
-  }
-  return [...merged]
-}
-
 /** One-shot notices: only an explicit true counts as seen or dismissed. */
 export function hydrateOneShotNoticesSeen(
   ui: PersistedUIState
@@ -97,8 +84,6 @@ export function hydrateOneShotNoticesSeen(
   | 'usageEmptyStateDismissed'
   | 'codexTerminalServerIsolationNoticeSeen'
   | 'codexSharedSettingsNoticeSeen'
-  | 'worktreeCardsUpdateNoticeSeen'
-  | 'worktreeCardsIntroNoticeSeen'
   | 'claudeDiffPanelNoticeSeen'
 > {
   return {
@@ -106,8 +91,6 @@ export function hydrateOneShotNoticesSeen(
     usageEmptyStateDismissed: ui.usageEmptyStateDismissed === true,
     codexTerminalServerIsolationNoticeSeen: ui.codexTerminalServerIsolationNoticeSeen === true,
     codexSharedSettingsNoticeSeen: ui.codexSharedSettingsNoticeSeen === true,
-    worktreeCardsUpdateNoticeSeen: ui.worktreeCardsUpdateNoticeSeen === true,
-    worktreeCardsIntroNoticeSeen: ui.worktreeCardsIntroNoticeSeen === true,
     claudeDiffPanelNoticeSeen: ui.claudeDiffPanelNoticeSeen === true
   }
 }

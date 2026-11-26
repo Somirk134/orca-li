@@ -61,10 +61,7 @@ const SidebarNav = React.memo(function SidebarNav() {
   }, [updateSettings])
 
   return (
-    <div
-      className="flex flex-col gap-0.5 px-2 pt-2 pb-1"
-      data-contextual-tour-target="sidebar-navigation"
-    >
+    <div className="flex flex-col gap-0.5 px-2 pt-2 pb-1">
       <button
         type="button"
         onClick={() => openModal('worktree-palette')}

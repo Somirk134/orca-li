@@ -100,17 +100,7 @@ export function createCompletedOnboardingProfile(userDataDir) {
       lastCompletedStep: 5
     },
     ui: {
-      contextualToursAutoEligible: false,
-      contextualToursSeenIds: [
-        'workspace-board',
-        'browser',
-        'tasks',
-        'automations',
-        'workspace-creation'
-      ],
-      featureTipsSeenIds: [],
-      featureInteractions: {},
-      projectOrderManualDefaultNoticeDismissed: true
+      featureInteractions: {}
     }
   }
   writeFileSync(path.join(userDataDir, 'orca-data.json'), `${JSON.stringify(profile, null, 2)}\n`)

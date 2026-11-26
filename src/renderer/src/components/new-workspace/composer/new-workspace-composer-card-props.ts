@@ -27,7 +27,6 @@ export const EMPTY_PROJECT_OPTIONS: NewWorkspaceProjectOption[] = []
 export const EMPTY_PROJECT_HOST_SETUP_OPTIONS: ProjectHostSetupOption[] = []
 
 export type NewWorkspaceComposerCardProps = {
-  contextualTourSource?: string
   containerClassName?: string
   contentClassName?: string
   selectedRepoPath?: string | null

@@ -46,7 +46,7 @@ function Toolbar({
         annotateShortcutLabel: '⇧⌘C',
         annotationCount
       }}
-      markup={{ active: drawing, disabled: false, onToggle: noop, canShowDiscoveryHint: false }}
+      markup={{ active: drawing, disabled: false, onToggle: noop }}
       notes={{ onCopyAll: noop, onClear: noop }}
       overflowMenu={(overflow) => (
         <DocPreviewOverflowMenu

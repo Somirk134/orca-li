@@ -13,7 +13,6 @@ import {
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { translateBrowserSessionProfileLabel } from '@/lib/browser/profiles/browser-session-profile-label'
-import { useAppStore } from '@/store'
 import type { BrowserExtensionInstallPromptRequest } from '../../../../../shared/browser/extensions/browser-extension-webstore'
 import {
   describeBrowserExtensionAccess,
@@ -85,9 +84,6 @@ export function BrowserExtensionInstallDialog(): React.JSX.Element {
   const [respondingRequestId, setRespondingRequestId] = useState<string | null>(null)
   const requestsRef = useRef(requests)
   const confirmRef = useRef<HTMLButtonElement | null>(null)
-  const setContextualToursBlockingSurfaceVisible = useAppStore(
-    (state) => state.setContextualToursBlockingSurfaceVisible
-  )
   const activeRequest = requests[0] ?? null
   const lastRequestRef = useRef(activeRequest)
   // Why: keep the last request on screen while the dialog animates closed.
@@ -122,11 +118,6 @@ export function BrowserExtensionInstallDialog(): React.JSX.Element {
       }
     }
   }, [removeRequest])
-
-  useEffect(() => {
-    setContextualToursBlockingSurfaceVisible(activeRequest !== null)
-    return () => setContextualToursBlockingSurfaceVisible(false)
-  }, [activeRequest, setContextualToursBlockingSurfaceVisible])
 
   const respond = useCallback(
     (accepted: boolean) => {

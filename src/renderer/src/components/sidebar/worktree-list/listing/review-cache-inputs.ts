@@ -6,7 +6,7 @@ import { selectDrawsNewWorktreeCards } from '@/store/appearance/worktree-card-st
 
 export type WorktreeListReviewCacheState = Pick<
   AppState,
-  'folderWorkspaces' | 'hostedReviewCache' | 'prCache' | 'settings' | 'worktreeCardsIntroChoice'
+  'folderWorkspaces' | 'hostedReviewCache' | 'prCache' | 'settings'
 >
 
 export type WorktreeListReviewCacheInputs = {

@@ -91,7 +91,7 @@ export function NewWorkspaceComposerNameSection({
       smartNameSelectionKind: smartNameSelection?.kind ?? null
     })
   return (
-    <div className="min-w-0 space-y-1" data-contextual-tour-target="workspace-creation-name">
+    <div className="min-w-0 space-y-1">
       <div className="flex items-center justify-between gap-2">
         <label className="min-w-0 truncate text-xs font-medium text-muted-foreground">
           {selectedRepoIsGit

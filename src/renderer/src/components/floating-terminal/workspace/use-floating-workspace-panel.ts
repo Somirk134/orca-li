@@ -10,7 +10,6 @@ import {
   TOGGLE_FLOATING_TERMINAL_EVENT,
   requestFloatingTerminalOpenMaximized
 } from '@/components/floating-terminal/workspace/floating-workspace-open-intent'
-import { createFloatingWorkspaceTourInteractionSnapshot } from '@/components/floating-terminal/workspace/floating-workspace-tour-interaction-snapshot'
 import { persistFloatingTerminalPanelOpen } from '../state/floating-terminal-panel-view-state'
 import { useAppStore } from '../../../store/index'
 import { selectFloatingVisibleTabCount } from '../../../store/workspaces/floating/floating-workspace-panel-selector'
@@ -21,11 +20,6 @@ export type FloatingWorkspacePanelState = ReturnType<typeof useFloatingWorkspace
 export function useFloatingWorkspacePanel() {
   const open = useAppStore((s) => s.floatingWorkspacePanelOpen)
   const setOpen = useAppStore((s) => s.setFloatingWorkspacePanelOpen)
-  const tourInteractionSnapshotRef = useRef<{
-    wasPreviouslyInteracted?: boolean
-    persisted?: Promise<void>
-    recordFeatureInteractionForTour: boolean
-  } | null>(null)
 
   const enabled = useAppStore((s) => s.settings?.floatingTerminalEnabled === true)
   // Unhydrated null settings are not a user disable; wait for the atomic settings replacement.
@@ -84,9 +78,6 @@ export function useFloatingWorkspacePanel() {
       const resolvedOpen = typeof nextOpen === 'function' ? nextOpen(open) : nextOpen
 
       if (resolvedOpen && !open) {
-        tourInteractionSnapshotRef.current = createFloatingWorkspaceTourInteractionSnapshot(
-          useAppStore.getState()
-        )
         rememberReturnFocus()
       } else if (!resolvedOpen && open) {
         restoreReturnFocus()
@@ -136,7 +127,6 @@ export function useFloatingWorkspacePanel() {
       // Retain panes’ local state while closed once the floating workspace owns tabs.
       shouldMountPanel,
       showToggleButton,
-      tourInteractionSnapshotRef,
       visibleTabCount
     }),
     [

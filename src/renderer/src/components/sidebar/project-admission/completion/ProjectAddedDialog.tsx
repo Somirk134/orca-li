@@ -20,7 +20,7 @@ export default function ProjectAddedDialog(): null {
   const handoffRunRef = useRef(0)
   const pendingRepoHydrationRef = useRef<string | null>(null)
 
-  // Accept legacy projectId so old onboarding modals cannot block contextual tours.
+  // Accept projectId from older onboarding modal payloads.
   const repoId =
     typeof modalData?.repoId === 'string'
       ? modalData.repoId

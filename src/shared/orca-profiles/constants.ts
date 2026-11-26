@@ -176,14 +176,9 @@ export function getDefaultUIState(): PersistedUIState {
     // Why: fresh profiles start on the new default, so nothing was overridden to report.
     osc52ClipboardDefaultOnNoticePending: false,
     // Why: only upgraded profiles saw the old ordering, so only they get the one-time notice.
-    projectOrderManualDefaultNoticeDismissed: true,
     // Why: only upgraded profiles saw the old default, so only they get the one-time change notice.
-    usagePercentageDisplayChangeNoticeDismissed: true,
-    statusBarCompactChangeNoticeDismissed: true,
     workspaceCleanup: { dismissals: {} },
-    featureTipsSeenIds: [],
     featureInteractions: {},
-    contextualToursSeenIds: [],
     browserDefaultZoomLevel: DEFAULT_BROWSER_PAGE_ZOOM_LEVEL
   }
 }

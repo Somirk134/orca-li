@@ -1,5 +1,5 @@
 import type { FloatingWorkspacePanelState } from '../components/floating-terminal/workspace/use-floating-workspace-panel'
-import type { OnboardingGate } from './startup/use-onboarding-and-feature-tips'
+import type { OnboardingGate } from './startup/use-onboarding'
 import { useTranslation } from 'react-i18next'
 import { ModalBoundary, OverlayBoundary } from './root-surfaces/app-root-surface-boundaries'
 import { OnboardingLanguageLoading } from '../components/onboarding/OnboardingLanguageLoading'
@@ -38,7 +38,6 @@ const StatusBar = lazy(() =>
   import('../components/status-bar/StatusBar').then((module) => ({ default: module.StatusBar }))
 )
 const SetupGuideModal = lazy(() => import('../components/setup-guide/SetupGuideModal'))
-const FeatureTipsModal = lazy(() => import('../components/feature-tips/FeatureTipsModal'))
 const AddRepoDialog = lazy(
   () => import('../components/sidebar/project-admission/dialog/AddRepoDialog')
 )
@@ -72,11 +71,6 @@ const SshPassphraseDialog = lazy(() =>
 const RemoteServerUpdateDialog = lazy(
   () => import('../components/settings/runtime-environments/updates/RemoteServerUpdateDialog')
 )
-const ContextualTourOverlay = lazy(() =>
-  import('../components/contextual-tours/ContextualTourOverlay').then((module) => ({
-    default: module.ContextualTourOverlay
-  }))
-)
 const SetupGuideProgressObserver = lazy(() =>
   import('../components/setup-guide/SetupGuideProgressObserver').then((module) => ({
     default: module.SetupGuideProgressObserver
@@ -108,7 +102,6 @@ export const AppRootSurfaces = memo(function AppRootSurfaces(props: {
   const statusBarVisible = useAppStore((s) => s.statusBarVisible)
   const persistedUIReady = useAppStore((s) => s.persistedUIReady)
   const updateStatus = useAppStore((s) => s.updateStatus)
-  const activeContextualTourId = useAppStore((s) => s.activeContextualTourId)
   const hasSshCredentialRequest = useAppStore((s) => s.sshCredentialQueue.length > 0)
 
   const shouldMountSetupGuideProgressObserver = persistedUIReady
@@ -130,7 +123,6 @@ export const AppRootSurfaces = memo(function AppRootSurfaces(props: {
             <FloatingTerminalPanel
               open={floatingWorkspace.open}
               onOpenChange={floatingWorkspace.setOpenWithFocus}
-              tourInteractionSnapshot={floatingWorkspace.tourInteractionSnapshotRef.current}
             />
           </OverlayBoundary>
         </Suspense>
@@ -236,29 +228,14 @@ export const AppRootSurfaces = memo(function AppRootSurfaces(props: {
             <SetupGuideModal />
           </ModalBoundary>
         ) : null}
-        {mountedLazyModalIds.has('feature-tips') ? (
-          <ModalBoundary boundaryId="modal.feature-tips" resetKey={activeModal === 'feature-tips'}>
-            <FeatureTipsModal />
-          </ModalBoundary>
-        ) : null}
       </Suspense>
       {shouldMountSetupGuideProgressObserver ? (
         <Suspense fallback={null}>
           <SetupGuideProgressObserver />
         </Suspense>
       ) : null}
-      {activeContextualTourId !== null ? (
-        <Suspense fallback={null}>
-          <ContextualTourOverlay />
-        </Suspense>
-      ) : null}
       <MacosUpdateRequirementHost />
-      <AppNotificationCards
-        activeView={activeView}
-        shouldMountUpdateCard={shouldMountUpdateCard}
-        chatUiHereCornerCardOpen={onboardingGate.chatUiHereCornerCardOpen}
-        onChatUiHereCornerCardClose={() => onboardingGate.setChatUiHereCornerCardOpen(false)}
-      />
+      <AppNotificationCards activeView={activeView} shouldMountUpdateCard={shouldMountUpdateCard} />
       <OverlayBoundary boundaryId="overlay.native-chat-resume-on-restart" resetKey={activeView}>
         <NativeChatResumeToasts />
       </OverlayBoundary>

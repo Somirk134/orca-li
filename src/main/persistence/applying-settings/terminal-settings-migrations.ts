@@ -1,5 +1,4 @@
 import { retireAppPluginSettings } from '../../../shared/settings/retired-app-plugin-settings'
-import { featureEducationSettingsSchema } from '../../../shared/feature-education/feature-education-settings'
 import { homedir } from 'node:os'
 import type { GlobalSettings } from '../../../shared/settings/global-settings-types'
 import type { OrcaWorkspaceLayout } from '../../../shared/worktree/paths/orca-workspace-layout'
@@ -104,6 +103,7 @@ type RetiredGlobalSettings = {
   mobileEmulatorOpeningMode?: unknown
   mobileEmulatorRecentDevices?: unknown
   androidSdkPath?: unknown
+  featureEducation?: unknown
   telemetry?: unknown
   voice?: unknown
   voiceDictationModeDefaultedToAuto?: unknown
@@ -173,17 +173,8 @@ export function stripRetiredGlobalSettings(
     featureEducation: rawEducation,
     ...rest
   } = retired
-  const legacyEducation = featureEducationSettingsSchema.safeParse(retiredTelemetry)
-  const savedEducation = featureEducationSettingsSchema.safeParse(rawEducation)
-  if (legacyEducation.success || savedEducation.success) {
-    return {
-      ...rest,
-      featureEducation: {
-        ...(legacyEducation.success ? legacyEducation.data : {}),
-        ...(savedEducation.success ? savedEducation.data : {})
-      }
-    }
-  }
+  void retiredTelemetry
+  void rawEducation
   return rest
 }
 

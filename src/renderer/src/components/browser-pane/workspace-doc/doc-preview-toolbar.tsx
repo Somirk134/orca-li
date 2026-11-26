@@ -82,9 +82,7 @@ export function DocPreviewToolbar({
       markup={{
         active: markupActive,
         disabled: markupDisabled,
-        onToggle: onToggleMarkup,
-        // Reserve the once-per-install draw hint for browsing panes.
-        canShowDiscoveryHint: false
+        onToggle: onToggleMarkup
       }}
       overflowMenu={(overflow) => (
         <DocPreviewOverflowMenu

@@ -11,7 +11,6 @@ import { cn } from '@/lib/class-names'
 import { UsageRosterPanel } from './usage/UsageRosterPanel'
 import { STATUS_BAR_CONTEXT_MENU_EXEMPT_PROPS } from './composition/status-bar-context-menu-policy'
 import { StatusBarUsageEmptyCta } from './usage/StatusBarUsageEmptyCta'
-import { StatusBarUsageChangeNotices } from './usage/StatusBarUsageChangeNotices'
 import { ClaudeSwitcherMenu } from './accounts/ClaudeSwitcherMenu'
 import { CodexSwitcherMenu } from './accounts/CodexSwitcherMenu'
 import { ProviderDetailsMenu } from './usage/ProviderDetailsMenu'
@@ -103,117 +102,111 @@ export function StatusBarUsageArea({
             <StatusBarUsageEmptyCta remoteOwner={remoteOwner} />
           ) : null
         ) : hasVisibleUsageMeters ? (
-          <StatusBarUsageChangeNotices hasVisibleUsageMeters={hasVisibleUsageMeters}>
-            <DropdownMenu
-              open={usageMenuOpen}
-              onOpenChange={handleUsageMenuOpenChange}
-              modal={false}
-            >
-              <DropdownMenuTrigger asChild>
-                <button
-                  type="button"
-                  data-usage-trigger=""
-                  className="inline-flex items-center gap-3 rounded px-1 py-0.5 hover:bg-accent/70"
-                  aria-label={t('auto.components.status.bar.UsageRosterPanel.title', 'Usage')}
-                  title={remoteOwner?.label}
-                >
-                  {showUnitLabel ? <UsageUnitLabel display={usagePercentageDisplay} /> : null}
-                  {shownProviders.map((p) => (
-                    <ClippedRowProviderSegment
-                      key={p.provider}
-                      p={p}
-                      compact={usageCompact}
-                      display={usagePercentageDisplay}
-                      mode={usageMode}
-                    />
-                  ))}
-                  {hiddenProviders.length > 0 ? (
-                    <UsageOverflowChip
-                      hidden={hiddenProviders}
-                      providerCount={rosterProviders.length}
-                      display={usagePercentageDisplay}
-                    />
-                  ) : null}
-                </button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent
-                {...STATUS_BAR_CONTEXT_MENU_EXEMPT_PROPS}
-                side="top"
-                align="start"
-                sideOffset={8}
-                // Reserve footer height so the popover and drill-in submenus stay above the status bar.
-                collisionPadding={{ top: 8, bottom: 32, left: 8, right: 8 }}
-                variant="picker"
-                className="w-[440px] max-w-[calc(100vw-1rem)]"
-                onPointerDownOutside={usageMenuFocusHandoff.onPointerDownOutside}
-                onCloseAutoFocus={usageMenuFocusHandoff.onCloseAutoFocus}
+          <DropdownMenu open={usageMenuOpen} onOpenChange={handleUsageMenuOpenChange} modal={false}>
+            <DropdownMenuTrigger asChild>
+              <button
+                type="button"
+                data-usage-trigger=""
+                className="inline-flex items-center gap-3 rounded px-1 py-0.5 hover:bg-accent/70"
+                aria-label={t('auto.components.status.bar.UsageRosterPanel.title', 'Usage')}
+                title={remoteOwner?.label}
               >
-                <UsageRosterPanel
-                  actionsAvailable={remoteOwner === null || remoteOwner.environmentId !== null}
-                  unavailableReason={remoteOwner?.unavailableReason}
-                  providers={rosterProviders}
-                  display={usagePercentageDisplay}
-                  statusBarUsageMode={statusBarUsageMode}
-                  onStatusBarUsageModeChange={setStatusBarUsageMode}
-                  isRefreshing={isRefreshing || anyFetching}
-                  onRefresh={handleRefresh}
-                  onOpenProvider={handleOpenProviderAccounts}
-                  onSignIn={handleOpenProviderAccounts}
-                  canSignIn={canSignInFromUsageRow}
-                  onManageAccounts={handleManageAccounts}
-                  onUsageDetails={handleUsageDetails}
-                  renderRow={(p, rowNode) => {
-                    // Why: a placeholder has nothing to drill into; its row opens the host's accounts.
-                    if (isOwnerNotSetUpPlaceholder(p)) {
-                      return null
-                    }
-                    // Claude/Codex detail panels also expose account switching and runtime controls.
-                    if (p.provider === 'claude') {
-                      return (
-                        <ClaudeSwitcherMenu
-                          claude={p}
-                          ownerUsage={ownerUsage}
-                          asSubmenu
-                          triggerContent={rowNode}
-                        />
-                      )
-                    }
-                    if (p.provider === 'antigravity') {
-                      return (
-                        <AntigravityUsageMenu
-                          antigravity={p}
-                          accounts={antigravityAccounts}
-                          triggerContent={rowNode}
-                          onManageAccounts={() => handleOpenProviderAccounts('antigravity')}
-                        />
-                      )
-                    }
-                    if (p.provider === 'codex') {
-                      return (
-                        <CodexSwitcherMenu
-                          codex={p}
-                          ownerUsage={ownerUsage}
-                          asSubmenu
-                          triggerContent={rowNode}
-                        />
-                      )
-                    }
+                {showUnitLabel ? <UsageUnitLabel display={usagePercentageDisplay} /> : null}
+                {shownProviders.map((p) => (
+                  <ClippedRowProviderSegment
+                    key={p.provider}
+                    p={p}
+                    compact={usageCompact}
+                    display={usagePercentageDisplay}
+                    mode={usageMode}
+                  />
+                ))}
+                {hiddenProviders.length > 0 ? (
+                  <UsageOverflowChip
+                    hidden={hiddenProviders}
+                    providerCount={rosterProviders.length}
+                    display={usagePercentageDisplay}
+                  />
+                ) : null}
+              </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent
+              {...STATUS_BAR_CONTEXT_MENU_EXEMPT_PROPS}
+              side="top"
+              align="start"
+              sideOffset={8}
+              // Reserve footer height so the popover and drill-in submenus stay above the status bar.
+              collisionPadding={{ top: 8, bottom: 32, left: 8, right: 8 }}
+              variant="picker"
+              className="w-[440px] max-w-[calc(100vw-1rem)]"
+              onPointerDownOutside={usageMenuFocusHandoff.onPointerDownOutside}
+              onCloseAutoFocus={usageMenuFocusHandoff.onCloseAutoFocus}
+            >
+              <UsageRosterPanel
+                actionsAvailable={remoteOwner === null || remoteOwner.environmentId !== null}
+                unavailableReason={remoteOwner?.unavailableReason}
+                providers={rosterProviders}
+                display={usagePercentageDisplay}
+                statusBarUsageMode={statusBarUsageMode}
+                onStatusBarUsageModeChange={setStatusBarUsageMode}
+                isRefreshing={isRefreshing || anyFetching}
+                onRefresh={handleRefresh}
+                onOpenProvider={handleOpenProviderAccounts}
+                onSignIn={handleOpenProviderAccounts}
+                canSignIn={canSignInFromUsageRow}
+                onManageAccounts={handleManageAccounts}
+                onUsageDetails={handleUsageDetails}
+                renderRow={(p, rowNode) => {
+                  // Why: a placeholder has nothing to drill into; its row opens the host's accounts.
+                  if (isOwnerNotSetUpPlaceholder(p)) {
+                    return null
+                  }
+                  // Claude/Codex detail panels also expose account switching and runtime controls.
+                  if (p.provider === 'claude') {
                     return (
-                      <ProviderDetailsMenu
-                        provider={p}
+                      <ClaudeSwitcherMenu
+                        claude={p}
+                        ownerUsage={ownerUsage}
                         asSubmenu
                         triggerContent={rowNode}
-                        ariaLabel={t(
-                          'auto.components.status.bar.UsageRosterPanel.openDetails',
-                          'Open usage details'
-                        )}
                       />
                     )
-                  }}
-                />
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </StatusBarUsageChangeNotices>
+                  }
+                  if (p.provider === 'antigravity') {
+                    return (
+                      <AntigravityUsageMenu
+                        antigravity={p}
+                        accounts={antigravityAccounts}
+                        triggerContent={rowNode}
+                        onManageAccounts={() => handleOpenProviderAccounts('antigravity')}
+                      />
+                    )
+                  }
+                  if (p.provider === 'codex') {
+                    return (
+                      <CodexSwitcherMenu
+                        codex={p}
+                        ownerUsage={ownerUsage}
+                        asSubmenu
+                        triggerContent={rowNode}
+                      />
+                    )
+                  }
+                  return (
+                    <ProviderDetailsMenu
+                      provider={p}
+                      asSubmenu
+                      triggerContent={rowNode}
+                      ariaLabel={t(
+                        'auto.components.status.bar.UsageRosterPanel.openDetails',
+                        'Open usage details'
+                      )}
+                    />
+                  )
+                }}
+              />
+            </DropdownMenuContent>
+          </DropdownMenu>
         ) : null}
         {anyVisible && !isEmptyUsageState && (
           <Tooltip>

@@ -13,8 +13,6 @@ import {
   normalizeVisibleExecutionHostIds
 } from '../../../../../shared/execution-host/execution-host'
 import { hydrateFeatureInteractions } from './ui-slice-feature-interactions-hydration'
-import { normalizeContextualTourIds } from '../../../../../shared/feature-education/contextual-tours/contextual-tours'
-import { normalizeFeatureTipIds } from '../../../../../shared/feature-education/feature-tips'
 import { DEFAULT_HIDE_SLEEPING_WORKSPACES } from '../../../../../shared/workspace-view/sleeping-workspace-visibility'
 import { normalizeAgentActivityDisplayMode } from '../../../../../shared/agent-status/presentation/agent-activity-display-mode'
 import { normalizeWorktreeCardProperties } from '../../../../../shared/worktree/row-display/card-properties'
@@ -202,13 +200,7 @@ export function createUiHydrationActions(set: UISliceSet, _get: UISliceGet): Par
           browserKagiSessionLink: normalizeKagiSessionLink(ui.browserKagiSessionLink ?? ''),
           ...hydrateBrowserPaneLayout(ui),
           taskResumeState: sanitizeTaskResumeState(ui.taskResumeState),
-          featureTipsSeenIds: normalizeFeatureTipIds(ui.featureTipsSeenIds),
           ...hydrateFeatureInteractions(s.workspaceBoardUsedBeforeLaunch, ui),
-          contextualToursSeenIds: normalizeContextualTourIds(ui.contextualToursSeenIds),
-          contextualToursAutoEligible:
-            typeof ui.contextualToursAutoEligible === 'boolean'
-              ? ui.contextualToursAutoEligible
-              : null,
           trustedOrcaHooks: hydrateTrustedOrcaHooks(ui.trustedOrcaHooks, validRepoIds),
           setupScriptPromptDismissedRepoIds:
             validRepoHostIdentities.size === 0
@@ -226,12 +218,7 @@ export function createUiHydrationActions(set: UISliceSet, _get: UISliceGet): Par
           setupGuideBrowserMilestoneLegacyComplete:
             ui.setupGuideBrowserMilestoneLegacyComplete === true,
           browserImportHintHidden: ui.browserImportHintHidden === true,
-          projectOrderManualDefaultNoticeDismissed:
-            ui.projectOrderManualDefaultNoticeDismissed === true,
           // Why: treat only explicit true as dismissed so a false from migration still surfaces.
-          usagePercentageDisplayChangeNoticeDismissed:
-            ui.usagePercentageDisplayChangeNoticeDismissed === true,
-          statusBarCompactChangeNoticeDismissed: ui.statusBarCompactChangeNoticeDismissed !== false,
           ...hydrateOneShotNoticesSeen(ui),
           ...hydrateWslMovedSection(ui),
           ...hydrateAgentReadState(ui),

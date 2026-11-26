@@ -1,12 +1,8 @@
 import { useMemo } from 'react'
 import type { CSSProperties, JSX, ReactNode } from 'react'
 import { ArrowUp, ChevronDown, Eye, Hand, Plus, X } from 'lucide-react'
-import { FlowDiagram } from '@/components/feature-tips/ChatUiHereFeatureTipVisual'
-import {
-  CHAT_DEMO_FILE,
-  CHAT_DEMO_MODEL,
-  getChatDemoCopy
-} from '@/components/feature-tips/chat-ui-here-feature-tip-demo'
+import { FlowDiagram } from './ChatSurfaceFlowDiagram'
+import { CHAT_DEMO_FILE, CHAT_DEMO_MODEL, getChatDemoCopy } from './agent-surface-preview-copy'
 import { nativeChatPermissionModeLabel } from '@/components/native-chat/session/options/controls/native-chat-permission-mode-labels'
 import { nativeChatToolRowVerb } from '@/components/native-chat/tools/lines/native-chat-tool-line-label'
 import {
@@ -22,7 +18,7 @@ import { resolveEffectiveTerminalAppearance } from '@/lib/terminal/appearance/te
 import { cn } from '@/lib/class-names'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 
-// The tip's chat miniature, finished and denser so it fits a tile; nothing here animates.
+// Keep the static chat miniature dense enough for the settings tile.
 const CHAT_SCALE: CSSProperties & { '--chat-font-size': string } = { '--chat-font-size': '10px' }
 
 /** One tab in the real tab bar's active style, then its "+" button. */

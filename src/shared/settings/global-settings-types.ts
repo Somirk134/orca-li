@@ -1,5 +1,4 @@
 import type { AgentLaunchChoices } from '../agent-launch/choices/agent-launch-choices'
-import type { FeatureEducationSettings } from '../feature-education/feature-education-settings'
 import type { BrowserProfileScope } from '../browser/profiles/browser-profile-scope'
 import type { GlobalSettingsBase } from './global-settings-base'
 import type { ExecutionHostId } from '../execution-host/execution-host'
@@ -459,8 +458,6 @@ export type GlobalSettings = GlobalSettingsBase & {
   sourceControlAi?: SourceControlAiSettings
   /** GitLab project preferences (pinned + recent paths). Optional for pre-GitLab profiles; persistence merge fills the default. */
   gitlabProjects?: GitLabProjectSettings
-  /** Saved onboarding and feature-tip presentation choices. */
-  featureEducation?: FeatureEducationSettings
   /** Transcript full-text search consent + retention. Absent means off; nothing indexes until the user opts in. */
   aiVaultSearch?: AiVaultSearchSettings
 }

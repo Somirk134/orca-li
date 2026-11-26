@@ -201,17 +201,7 @@ function makeCompletedOnboardingProfile() {
       outcome: 'completed',
       lastCompletedStep: ONBOARDING_FINAL_STEP
     },
-    ui: {
-      contextualToursSeenIds: [
-        'workspace-board',
-        'browser',
-        'tasks',
-        'automations',
-        'workspace-creation'
-      ],
-      contextualToursAutoEligible: false,
-      projectOrderManualDefaultNoticeDismissed: true
-    }
+    ui: {}
   }
 }
 

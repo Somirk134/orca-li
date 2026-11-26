@@ -2,7 +2,7 @@ import { issueBrowserGuestNavigation } from '../host-guest/metadata/browser-gues
 import { useLocalBrowserPageSiteDisplaySource } from './toolbar/browser-page-site-display-source'
 import { applyBrowserViewportPreset } from './viewport/browser-viewport-preset-apply'
 import type { Dispatch, RefObject, SetStateAction } from 'react'
-import { useAppStore } from '@/store/index'
+import { useAppStore } from '@/store'
 import type { BrowserReloadTrigger } from '../navigate/browser-reload-action'
 import BrowserAddressBar from './address-bar/BrowserAddressBar'
 import { BrowserChromeToolbar } from './toolbar/browser-chrome-toolbar'
@@ -18,7 +18,6 @@ import {
   BrowserPageStateChips
 } from './address-bar/browser-address-chips'
 import { useBrowserExtensionToolbar } from './extensions/use-browser-extension-toolbar'
-import { useBrowserExtensionsTour } from './extensions/use-browser-extensions-tour'
 import { SshEgressIndicator } from './feedback/browser-egress-indicator'
 import { getBrowserHtmlFilePath } from '../describe-page/browser-file-url'
 import {
@@ -135,16 +134,10 @@ export function BrowserPageToolbar({
     isActive,
     `${currentBrowserUrl}\n${loading}`
   )
-  const extensionDiscoveryTarget = useAppStore(
-    (state) =>
-      isActive && state.activeTabType === 'browser' && state.activeBrowserTabId === workspaceId
-  )
-  useBrowserExtensionsTour(extensionDiscoveryTarget, extensionToolbar !== null)
 
   return (
     <BrowserChromeToolbar
       closeTabOwner={{ worktreeId, browserPageId }}
-      showTourAnchors
       controls={{
         canGoBack: canGoBack || Boolean(convertedFrom),
         canGoForward: canGoForward || Boolean(convertedTo),
@@ -230,13 +223,11 @@ export function BrowserPageToolbar({
       markup={{
         active: markupIsActive,
         disabled: isBlankTab || !grabIdle,
-        onToggle: () => (markupIsActive ? markupCancel() : void markupStart()),
-        canShowDiscoveryHint: isActive
+        onToggle: () => (markupIsActive ? markupCancel() : void markupStart())
       }}
       notes={notes}
       overflowMenu={(overflow) => (
         <BrowserToolbarMenu
-          extensionDiscoveryTarget={extensionDiscoveryTarget}
           currentProfileId={sessionProfileId}
           workspaceId={workspaceId}
           worktreeId={worktreeId}
@@ -244,8 +235,6 @@ export function BrowserPageToolbar({
           viewportPresetId={viewportPresetId}
           onApplyViewportPreset={applyViewportPreset}
           siteDisplaySource={siteDisplaySource}
-          isActive={isActive}
-          isBlankTab={isBlankTab}
           pageActions={{
             onFind: onOpenFind,
             onHardReload: () => runReloadTrigger('hard-reload'),

@@ -1,4 +1,3 @@
-import type { BrowserExtensionsBannerAssignmentReply } from '../shared/browser/extensions/browser-extensions-banner'
 import type {
   ClaudeAccountsApi,
   CodexAccountsApi,
@@ -105,7 +104,6 @@ export type PreloadApi = {
   gh: Merged<GithubPullRequestApi & GithubWorkItemApi & GithubAccountApi>
   hostedReview: HostedReviewApi
   diagnostics: DiagnosticsApi
-  browserExtensionsAssignBanner: () => Promise<BrowserExtensionsBannerAssignmentReply>
   settings: SettingsApi
   agentAwake: AgentAwakeApi
   localhostWorktreeLabels: LocalhostWorktreeLabelsApi

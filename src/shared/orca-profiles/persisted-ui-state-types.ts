@@ -4,8 +4,6 @@ import type { BrowserDevToolsDockLayout } from '../browser/devtools/browser-devt
 import type { JiraSavedFilterState } from '../jira/jira-saved-filters'
 import type { ReleaseChannel } from '../updater/release-channel'
 import type { WorkspaceCleanupUIState } from '../workspace-cleanup/workspace-cleanup'
-import type { FeatureTipSeenId } from '../feature-education/feature-tips'
-import type { ContextualTourId } from '../feature-education/contextual-tours/contextual-tours'
 import type { FeatureInteractionState } from '../feature-education/interactions/feature-interactions'
 import type { UsagePercentageDisplay } from '../agent-usage/display/usage-percentage-display'
 import type { StatusBarUsageMode } from '../status-bar/status-bar-usage-mode'
@@ -195,11 +193,8 @@ export type PersistedUIState = {
   /** Set by the OSC 52 default-on migration when it overrode a persisted `false`; the renderer shows one notice and clears it. */
   osc52ClipboardDefaultOnNoticePending?: boolean
   /** One-shot rollout notice for manual project ordering default; absent or true keeps the sidebar callout hidden. */
-  projectOrderManualDefaultNoticeDismissed?: boolean
   /** One-shot notice that usage meters show percent used, not remaining; absent resolves on load (new profiles dismissed, upgraded see it once). */
-  usagePercentageDisplayChangeNoticeDismissed?: boolean
   /** One-time Compact notice; load decides eligibility before filling missing preferences. */
-  statusBarCompactChangeNoticeDismissed?: boolean
   /** User-hidden empty-state usage CTA; permanently hides the "Connect AI accounts" prompt even if providers are later disconnected. */
   usageEmptyStateDismissed?: boolean
   /** One-shot toast announcing per-terminal Codex servers; set when shown, so absent means not yet seen. */
@@ -207,9 +202,7 @@ export type PersistedUIState = {
   /** Windows one-shot toast for Codex moving onto ~/.codex; set when shown, so absent means not yet seen. */
   codexSharedSettingsNoticeSeen?: boolean
   /** One-shot sidebar note announcing the reworked experimental worktree cards; set on first evaluation, so absent means not yet decided. */
-  worktreeCardsUpdateNoticeSeen?: boolean
   /** One-shot sidebar note inviting Classic users to preview the experimental worktree cards; set when shown. */
-  worktreeCardsIntroNoticeSeen?: boolean
   /** One-shot pane banner explaining Claude Code's own diff panel; set when the user closes it. */
   claudeDiffPanelNoticeSeen?: boolean
   /** Retired one-shot Claude sign-in toast; kept because a paired client from that build still sends it. */
@@ -254,12 +247,6 @@ export type PersistedUIState = {
   /** Page-position state for Tasks: only transient tabs/searches (source/repo/team/project selections use their own settings paths). */
   taskResumeState?: TaskResumeState
   workspaceCleanup?: WorkspaceCleanupUIState
-  /** Feature tips already surfaced; startup opens the tips modal only when a current tip id is missing here. */
-  featureTipsSeenIds?: FeatureTipSeenId[]
-  /** Feature ids the user has actually used; education surfaces skip teaching already-discovered features. */
+  /** Feature ids already used for setup checklist milestones and workspace launch behavior. */
   featureInteractions?: FeatureInteractionState
-  /** Contextual tours already surfaced; unknown ids ignored on hydration for downgrade/upgrade forward-compat. */
-  contextualToursSeenIds?: ContextualTourId[]
-  /** Whether this profile may receive automatic contextual tours; missing = renderer hasn't classified the profile yet. */
-  contextualToursAutoEligible?: boolean
 }

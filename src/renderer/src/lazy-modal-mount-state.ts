@@ -2,8 +2,7 @@ const LAZY_MODAL_IDS = [
   'quick-open',
   'worktree-palette',
   'workspace-cleanup',
-  'setup-guide',
-  'feature-tips'
+  'setup-guide'
 ] as const
 
 export type LazyModalId = (typeof LAZY_MODAL_IDS)[number]

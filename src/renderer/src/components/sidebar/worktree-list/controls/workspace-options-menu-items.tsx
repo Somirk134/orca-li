@@ -94,13 +94,7 @@ function CardStyleOption({ preserveWorkspaceBoardOpen }: OptionItemProps): JSX.E
           value={experimental ? 'experimental' : 'classic'}
           onValueChange={(value) => {
             const next = value === 'experimental'
-            void updateSettings({ experimentalNewWorktreeCardStyle: next }).then(() => {
-              const state = useAppStore.getState()
-              if ((state.settings?.experimentalNewWorktreeCardStyle === true) !== next) {
-                return
-              }
-              state.setWorktreeCardsIntroChoice(null)
-            })
+            void updateSettings({ experimentalNewWorktreeCardStyle: next })
           }}
         >
           <DropdownMenuRadioItem value="classic">{classicLabel}</DropdownMenuRadioItem>

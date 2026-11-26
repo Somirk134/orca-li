@@ -82,36 +82,6 @@ export function createUiTrustActions(set: UISliceSet, _get: UISliceGet): Partial
         window.api.ui.set({ browserImportHintHidden: hidden }).catch(console.error)
         return { browserImportHintHidden: hidden }
       }),
-    projectOrderManualDefaultNoticeDismissed: true,
-    dismissProjectOrderManualDefaultNotice: () =>
-      set((s) => {
-        if (s.projectOrderManualDefaultNoticeDismissed) {
-          return s
-        }
-        window.api.ui.set({ projectOrderManualDefaultNoticeDismissed: true }).catch(console.error)
-        return { projectOrderManualDefaultNoticeDismissed: true }
-      }),
-    // Why: default true so pre-hydration / new sessions never flash the change notice before persistence resolves.
-    usagePercentageDisplayChangeNoticeDismissed: true,
-    dismissUsagePercentageDisplayChangeNotice: () =>
-      set((s) => {
-        if (s.usagePercentageDisplayChangeNoticeDismissed) {
-          return s
-        }
-        window.api.ui
-          .set({ usagePercentageDisplayChangeNoticeDismissed: true })
-          .catch(console.error)
-        return { usagePercentageDisplayChangeNoticeDismissed: true }
-      }),
-    statusBarCompactChangeNoticeDismissed: true,
-    dismissStatusBarCompactChangeNotice: () =>
-      set((s) => {
-        if (s.statusBarCompactChangeNoticeDismissed) {
-          return s
-        }
-        window.api.ui.set({ statusBarCompactChangeNoticeDismissed: true }).catch(console.error)
-        return { statusBarCompactChangeNoticeDismissed: true }
-      }),
     usageEmptyStateDismissed: false,
     dismissUsageEmptyState: () =>
       set((s) => {
@@ -140,28 +110,6 @@ export function createUiTrustActions(set: UISliceSet, _get: UISliceGet): Partial
         window.api.ui.set({ codexSharedSettingsNoticeSeen: true }).catch(console.error)
         return { codexSharedSettingsNoticeSeen: true }
       }),
-    worktreeCardsUpdateNoticeSeen: true,
-    markWorktreeCardsUpdateNoticeSeen: () =>
-      set((s) => {
-        if (s.worktreeCardsUpdateNoticeSeen) {
-          return s
-        }
-        window.api.ui.set({ worktreeCardsUpdateNoticeSeen: true }).catch(console.error)
-        return { worktreeCardsUpdateNoticeSeen: true }
-      }),
-    worktreeCardsIntroNoticeSeen: true,
-    markWorktreeCardsIntroNoticeSeen: () =>
-      set((s) => {
-        if (s.worktreeCardsIntroNoticeSeen) {
-          return s
-        }
-        window.api.ui.set({ worktreeCardsIntroNoticeSeen: true }).catch(console.error)
-        return { worktreeCardsIntroNoticeSeen: true }
-      }),
-    worktreeCardsIntroChoice: null,
-    setWorktreeCardsIntroChoice: (choice) => set({ worktreeCardsIntroChoice: choice }),
-    worktreeCardsIntroKeptHintOpen: false,
-    setWorktreeCardsIntroKeptHintOpen: (open) => set({ worktreeCardsIntroKeptHintOpen: open }),
     claudeDiffPanelNoticeSeen: true,
     markClaudeDiffPanelNoticeSeen: () =>
       set((s) => {

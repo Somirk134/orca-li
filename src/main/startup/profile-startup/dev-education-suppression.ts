@@ -2,10 +2,8 @@ import {
   ONBOARDING_FINAL_STEP,
   ONBOARDING_FLOW_VERSION
 } from '../../../shared/onboarding/onboarding-defaults'
-import { CONTEXTUAL_TOUR_IDS } from '../../../shared/feature-education/contextual-tours/contextual-tours'
 import { FEATURE_INTERACTION_IDS } from '../../../shared/feature-education/interactions/feature-interaction-catalog'
 import type { FeatureInteractionState } from '../../../shared/feature-education/interactions/feature-interactions'
-import { FEATURE_TIP_SEEN_IDS } from '../../../shared/feature-education/feature-tips'
 import type { PersistedUIState } from '../../../shared/orca-profiles/persisted-ui-state-types'
 import type { Store } from '../../persistence/loading-store/store'
 
@@ -38,20 +36,9 @@ export function suppressDevEducationForStore(store: DevEducationStore, now = Dat
   }
 
   const ui = store.getUI()
-  const nextFeatureTipsSeenIds = mergeUnique(ui.featureTipsSeenIds, FEATURE_TIP_SEEN_IDS)
-  const nextContextualToursSeenIds = mergeUnique(ui.contextualToursSeenIds, CONTEXTUAL_TOUR_IDS)
   const nextFeatureInteractions = fillFeatureInteractions(ui.featureInteractions, now)
 
   const updates: Partial<PersistedUIState> = {}
-  if (!sameArray(ui.featureTipsSeenIds, nextFeatureTipsSeenIds)) {
-    updates.featureTipsSeenIds = nextFeatureTipsSeenIds
-  }
-  if (!sameArray(ui.contextualToursSeenIds, nextContextualToursSeenIds)) {
-    updates.contextualToursSeenIds = nextContextualToursSeenIds
-  }
-  if (ui.contextualToursAutoEligible !== false) {
-    updates.contextualToursAutoEligible = false
-  }
   if (
     Object.keys(nextFeatureInteractions).length !== Object.keys(ui.featureInteractions ?? {}).length
   ) {
@@ -61,13 +48,6 @@ export function suppressDevEducationForStore(store: DevEducationStore, now = Dat
   if (Object.keys(updates).length > 0) {
     store.updateUI(updates)
   }
-}
-
-function mergeUnique<const T extends string>(
-  current: readonly T[] | undefined,
-  additions: readonly T[]
-): T[] {
-  return [...new Set([...(current ?? []), ...additions])]
 }
 
 function fillFeatureInteractions(
@@ -81,8 +61,4 @@ function fillFeatureInteractions(
     }
   }
   return next
-}
-
-function sameArray<T>(a: readonly T[] | undefined, b: readonly T[]): boolean {
-  return (a ?? []).length === b.length && (a ?? []).every((value, index) => value === b[index])
 }

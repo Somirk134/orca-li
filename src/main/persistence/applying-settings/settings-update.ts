@@ -204,11 +204,6 @@ export function updateSettings(
   if (historyWithPreviousLayout) {
     sanitizedUpdates.workspaceDirHistory = historyWithPreviousLayout
   }
-  // Partial feature-tip updates preserve other saved presentation choices.
-  const mergedFeatureEducation =
-    sanitizedUpdates.featureEducation !== undefined
-      ? { ...operations.state.settings.featureEducation, ...sanitizedUpdates.featureEducation }
-      : operations.state.settings.featureEducation
   if ('sourceControlAi' in sanitizedUpdates) {
     sanitizedUpdates.sourceControlAi = retireLegacyInstructionsForClearedTextActionRecipes(
       sanitizedUpdates.sourceControlAi,
@@ -236,8 +231,7 @@ export function updateSettings(
     notifications: normalizeNotificationSettings({
       ...operations.state.settings.notifications,
       ...sanitizedUpdates.notifications
-    }),
-    ...(mergedFeatureEducation !== undefined ? { featureEducation: mergedFeatureEducation } : {})
+    })
   }
   publishSettingsUpdate(operations, updates, sanitizedUpdates, previousSettings, options)
   return operations.state.settings

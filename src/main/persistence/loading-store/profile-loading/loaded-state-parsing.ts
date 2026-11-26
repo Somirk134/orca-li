@@ -2,7 +2,6 @@ import { homedir } from 'node:os'
 import { normalizeProxyUrl } from '../../../../shared/network/network-proxy'
 import { normalizeKagiSessionLink } from '../../../../shared/browser/navigation/browser-url'
 import type { PersistedState } from '../../../../shared/orca-profiles/persisted-state-types'
-import type { ChatUiLaunchTipAudience } from '../../../../shared/feature-education/chat-ui-launch-tip-audience'
 import type { SshPtyConsumerRecovery } from '../../../../shared/remote-runtime/ssh/ssh-types'
 import { getDefaultPersistedState } from '../../../../shared/orca-profiles/constants'
 import { pruneLocalTerminalScrollbackBuffers } from '../../../../shared/workspace-session/workspace-session-terminal-buffers'
@@ -87,7 +86,6 @@ export class LoadedStateParsingOperations {
     let result: PersistedState | null = null
     let parsed: LoadedProfileState | undefined
     let rawSavedProfile: unknown
-    let chatUiLaunchTipAudience: ChatUiLaunchTipAudience | null = null
     try {
       if (fileExistedOnLoad) {
         const readStartedAt = performance.now()
@@ -108,12 +106,14 @@ export class LoadedStateParsingOperations {
           throw new Error('Profile state startup snapshot is missing')
         }
         rawSavedProfile = parsed
-        if (parsed.settings && Object.hasOwn(parsed.settings, 'telemetry')) {
+        if (
+          parsed.settings &&
+          (Object.hasOwn(parsed.settings, 'telemetry') ||
+            Object.hasOwn(parsed.settings, 'featureEducation'))
+        ) {
           this.runtime.loadNeedsSave = true
         }
         parsed = this.cohorts.migrateCohortSeeds(parsed, true)
-        // Freeze audience before defaults or migrations alter the saved Chat UI state.
-        chatUiLaunchTipAudience = this.cohorts.captureChatUiLaunchTipAudience(parsed)
         this.runtime.originalExperimentalNativeChat =
           parsed.settings && Object.hasOwn(parsed.settings, 'experimentalNativeChat')
             ? { experimentalNativeChat: parsed.settings.experimentalNativeChat }
@@ -247,27 +247,28 @@ export class LoadedStateParsingOperations {
     }
 
     // The retired upgrade tip's audience record is dropped from saved state.
-    const loaded: PersistedState & { nativeChatUpgradeTipAudience?: unknown } = result
-    const { nativeChatUpgradeTipAudience: retiredUpgradeTipAudience, ...current } = loaded
-    if (retiredUpgradeTipAudience !== undefined) {
+    const loaded: PersistedState & {
+      nativeChatUpgradeTipAudience?: unknown
+      chatUiLaunchTipAudience?: unknown
+    } = result
+    const {
+      nativeChatUpgradeTipAudience: retiredUpgradeTipAudience,
+      chatUiLaunchTipAudience: retiredLaunchTipAudience,
+      ...current
+    } = loaded
+    if (retiredUpgradeTipAudience !== undefined || retiredLaunchTipAudience !== undefined) {
       this.runtime.loadNeedsSave = true
     }
-    const audience =
-      chatUiLaunchTipAudience ?? this.cohorts.captureChatUiLaunchTipAudience(undefined)
-    const migrated = {
-      ...this.cohorts.carryChatUiChoices(
-        this.cohorts.keepAppRailOffForExistingProfiles(
-          this.cohorts.seedWorktreeCardStyle(
-            this.cohorts.keepResumeOnRestartOffForExistingProfiles(current, parsed),
-            parsed
-          ),
-          rawSavedProfile
+    const migrated = this.cohorts.migrateChatUiLaunchChoices(
+      this.cohorts.keepAppRailOffForExistingProfiles(
+        this.cohorts.seedWorktreeCardStyle(
+          this.cohorts.keepResumeOnRestartOffForExistingProfiles(current, parsed),
+          parsed
         ),
-        parsed,
-        audience
+        rawSavedProfile
       ),
-      chatUiLaunchTipAudience: audience
-    }
+      rawSavedProfile
+    )
 
     // Cache precedence, resolved once: an inline legacy cache, else an older build's sidecar,
     // else the saved rows. Whatever wins is saved as rows, which retires any sidecar it supersedes.

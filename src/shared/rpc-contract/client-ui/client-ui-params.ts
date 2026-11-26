@@ -1,7 +1,6 @@
 import { GitHistoryRefName } from '../source-control/git-params'
 import * as z from 'zod'
 import { StatusBarItems } from './client-ui-status-bar-params'
-import { isFeatureTipSeenId } from '../../feature-education/feature-tips'
 import {
   WORKTREE_CARD_PROPERTIES,
   normalizeWorktreeCardProperties
@@ -23,10 +22,6 @@ import { omitUndefinedValues, tolerateUnknownValues } from './ui-update-value-to
 export const NullableString = z.string().nullable()
 
 export const StringArray = z.array(z.string())
-
-export const FeatureTipIds = z.array(
-  z.custom(isFeatureTipSeenId, { message: 'Unknown feature tip id' })
-)
 
 // Derive from the shared union; drift previously omitted cli and rejected whole client payloads.
 export const WorktreeCardPropertyParam = z.enum(WORKTREE_CARD_PROPERTIES)
@@ -238,22 +233,14 @@ export const UiUpdateFields = z
     setupGuideBrowserMilestoneMigrated: z.boolean().optional(),
     setupGuideBrowserMilestoneLegacyComplete: z.boolean().optional(),
     browserImportHintHidden: z.boolean().optional(),
-    projectOrderManualDefaultNoticeDismissed: z.boolean().optional(),
-    usagePercentageDisplayChangeNoticeDismissed: z.boolean().optional(),
-    statusBarCompactChangeNoticeDismissed: z.boolean().optional(),
     usageEmptyStateDismissed: z.boolean().optional(),
     codexTerminalServerIsolationNoticeSeen: z.boolean().optional(),
     codexSharedSettingsNoticeSeen: z.boolean().optional(),
-    worktreeCardsUpdateNoticeSeen: z.boolean().optional(),
-    worktreeCardsIntroNoticeSeen: z.boolean().optional(),
     claudeDiffPanelNoticeSeen: z.boolean().optional(),
     claudeAccountSignInNoticeSeen: z.boolean().optional(),
     taskResumeState: TaskResumeState.optional(),
     workspaceCleanup: WorkspaceCleanup.optional(),
-    featureTipsSeenIds: FeatureTipIds.optional(),
-    featureInteractions: FeatureInteractions.optional(),
-    contextualToursSeenIds: StringArray.optional(),
-    contextualToursAutoEligible: z.boolean().optional()
+    featureInteractions: FeatureInteractions.optional()
   })
   .strict()
 

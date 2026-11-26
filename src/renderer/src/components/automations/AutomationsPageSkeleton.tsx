@@ -40,7 +40,6 @@ export function AutomationsPageSkeleton(): React.JSX.Element {
       </div>
       <div
         className={cn('scrollbar-sleek min-h-0 flex-1 overflow-auto', LIST_TABLE_CONTAINER_CLASS)}
-        data-contextual-fix-target="automations-list"
       >
         <div className="min-w-full w-fit">
           <div className={cn(grid, LIST_TABLE_HEADER_CLASS)}>

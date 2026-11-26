@@ -113,8 +113,7 @@ export function useComposerTargetState(
     selectedRepo: runtimeTargetSelection.selectedRepo,
     selectedRepoConnectionId: runtimeTargetSelection.selectedRepoConnectionId,
     selectedRepoHookContextKey: runtimeTargetSelection.selectedRepoHookContextKey,
-    selectedRepoIsGit: runtimeTargetSelection.selectedRepoIsGit,
-    setName: sourceContextState.setName
+    selectedRepoIsGit: runtimeTargetSelection.selectedRepoIsGit
   })
   const providerRuntimeSync = useComposerProviderRuntimeSync({
     promptCaretFrameRef: asyncComposerState.promptCaretFrameRef,

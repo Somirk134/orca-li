@@ -76,9 +76,6 @@ const dialogContentVariants = cva('', {
     },
     surface: {
       default: '',
-      /** The tinted, edge-to-edge panel of the two-column feature tip dialogs. */
-      'feature-tip':
-        'gap-0 bg-[color-mix(in_srgb,var(--foreground)_8%,var(--background))] p-0 dark:bg-[color-mix(in_srgb,var(--foreground)_16%,var(--background))]',
       /** Edge to edge, for an embedded panel that brings its own header and padding. */
       panel: 'gap-0 p-0',
       /** `panel`, opaque: content scrolling under sticky headings (`bg-popover`) must not show through. */
@@ -343,8 +340,7 @@ function DialogTitle({
   size = 'default',
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Title> & {
-  /** `display` is the large headline of the two-column feature tip dialogs; `compact` is a short
-   *  confirmation's title. */
+  /** `display` is a large headline; `compact` is a short confirmation's title. */
   size?: 'default' | 'display' | 'compact'
 }) {
   const { unified } = useDialogLayout()

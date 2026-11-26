@@ -300,10 +300,7 @@ export function AutomationsListPanel(props: AutomationsListPanelProps): React.JS
   }
 
   return (
-    <section
-      className="flex min-h-0 flex-1 flex-col overflow-hidden pt-4"
-      data-contextual-tour-target="automations-list"
-    >
+    <section className="flex min-h-0 flex-1 flex-col overflow-hidden pt-4">
       <AutomationListToolbar
         toolbarRef={toolbarRef}
         listSearchQuery={listSearchQuery}

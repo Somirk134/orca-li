@@ -100,7 +100,7 @@ export function SetupGuideSidebarEntry(): React.JSX.Element | null {
         >
           <button
             type="button"
-            data-contextual-tour-target="setup-guide-entry"
+
             onClick={() =>
               openModal('setup-guide', {
                 setupStepId: firstUnfinishedSetupStepId,

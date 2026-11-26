@@ -52,7 +52,7 @@ export function BrowserToolbarImportCookiesItem({
         browserSessionImportState?.profileId === effectiveProfileId &&
         browserSessionImportState.status === 'importing'
       }
-      data-contextual-tour-target="browser-import-cookies-control"
+
       onSelect={() => {
         // Defer macOS app-data profile probes until the user opens Import.
         onFetchDetectedBrowsers()

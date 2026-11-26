@@ -19,7 +19,6 @@ type ComposerAsyncStateInput = Pick<
   | 'selectedRepoConnectionId'
   | 'selectedRepoHookContextKey'
   | 'selectedRepoIsGit'
-  | 'setName'
 >
 
 import { useState, useRef, useEffect, useCallback } from 'react'
@@ -30,7 +29,6 @@ import type {
 import type { IssueCommandReadResult } from '@/runtime/repo-hooks/runtime-hooks-client'
 import type { WorkspaceCreateErrorDisplay } from '@/lib/workspace/creation/workspace-create-error-format'
 import type { GitHubWorkItem } from '../../../../shared/github/work-items/work-item-types'
-import { CONTEXTUAL_TOUR_ENABLE_AUTO_WORKSPACE_NAME_EVENT } from '@/components/contextual-tours/contextual-tour-composer-events'
 import type { GitHubRepositoryIdentity } from '../../../../shared/github/repositories/repository-identity'
 import { getRepoSetupAgentStartupPolicy } from '../../../../shared/workspace-setup/repo-hook-settings-defaults'
 import type {
@@ -56,8 +54,7 @@ export function useComposerAsyncState(input: ComposerAsyncStateInput) {
     selectedRepo,
     selectedRepoConnectionId,
     selectedRepoHookContextKey,
-    selectedRepoIsGit,
-    setName
+    selectedRepoIsGit
   } = input
   const { getInitialAutoManagedWorkspaceName, getInitialGitHubPrStartPointSelection } = decisions
 
@@ -175,24 +172,6 @@ export function useComposerAsyncState(input: ComposerAsyncStateInput) {
   const smartSourceSelectionRef = useRef<SmartSourceSelection | null>(
     initialSmartGitHubPrStartPointSelection
   )
-
-  useEffect(() => {
-    const clearAutoManagedName = (): void => {
-      if (nameRef.current === lastAutoNameRef.current) {
-        setName('')
-        lastAutoNameRef.current = ''
-        setCreateError(null)
-      }
-    }
-
-    window.addEventListener(CONTEXTUAL_TOUR_ENABLE_AUTO_WORKSPACE_NAME_EVENT, clearAutoManagedName)
-    return () => {
-      window.removeEventListener(
-        CONTEXTUAL_TOUR_ENABLE_AUTO_WORKSPACE_NAME_EVENT,
-        clearAutoManagedName
-      )
-    }
-  }, [setName])
 
   const composerRef = useRef<HTMLDivElement | null>(null)
 

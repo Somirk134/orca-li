@@ -261,18 +261,7 @@ export function ExperimentalPane({
                 }
                 onChange={(style) => {
                   const experimental = style === 'experimental'
-                  void Promise.resolve(
-                    updateSettings({ experimentalNewWorktreeCardStyle: experimental })
-                  ).then(() => {
-                    const state = useAppStore.getState()
-                    if (
-                      (state.settings?.experimentalNewWorktreeCardStyle === true) !==
-                      experimental
-                    ) {
-                      return
-                    }
-                    state.setWorktreeCardsIntroChoice(null)
-                  })
+                  void updateSettings({ experimentalNewWorktreeCardStyle: experimental })
                 }}
                 ariaLabel={t(
                   'auto.components.settings.ExperimentalPane.worktreeCardStyle.ariaLabel',

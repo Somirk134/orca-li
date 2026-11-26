@@ -153,11 +153,10 @@ function Toolbar({
           annotateShortcutLabel: '⇧⌘C',
           annotationCount: 0
         }}
-        markup={{ active: false, disabled: false, onToggle: noop, canShowDiscoveryHint: false }}
+        markup={{ active: false, disabled: false, onToggle: noop }}
         notes={{ onCopyAll: noop, onClear: noop }}
         overflowMenu={(overflow) => (
           <BrowserToolbarMenuDropdown
-            extensionDiscoveryTarget={false}
             browserPageId="fixture-page"
             menuOpen={open}
             onMenuOpenChange={setOpen}
@@ -257,10 +256,13 @@ async function openSub(frame: HTMLElement, label: string): Promise<void> {
 
 async function openImportPicker(frame: HTMLElement): Promise<void> {
   await openMenu(frame)
-  const row = frame.ownerDocument.querySelector<HTMLElement>(
-    '[data-contextual-tour-target="browser-import-cookies-control"]'
+  const row = [...frame.ownerDocument.querySelectorAll<HTMLElement>('[role="menuitem"]')].find(
+    (item) => item.textContent?.toLowerCase().includes('import cookies')
   )
-  row?.click()
+  if (!row) {
+    throw new Error('Cookie import menu item not found')
+  }
+  row.click()
   await settle()
 }
 

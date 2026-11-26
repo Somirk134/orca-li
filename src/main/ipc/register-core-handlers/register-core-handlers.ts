@@ -39,7 +39,6 @@ import { setTrustedBrowserRendererWebContentsId } from '../browser/browser-rende
 import { registerSessionHandlers } from '../session'
 import { registerSettingsHandlers } from '../settings/settings'
 import { registerDiagnosticsHandlers } from '../diagnostics'
-import { registerBrowserExtensionsBannerHandlers } from '../browser/browser-extensions-banner'
 import { registerSkillsHandlers } from '../skills/skills'
 import { registerSkillDeleteIpcHandlers } from '../skill-delete/handlers'
 import { registerWorkspaceSpaceHandlers } from '../workspace-space/workspace-space'
@@ -158,7 +157,6 @@ export async function registerCoreHandlers(
     registerTerminalPreviewHandlers(runtime)
     registerDeveloperPermissionHandlers()
     registerDiagnosticsHandlers()
-    registerBrowserExtensionsBannerHandlers(store)
     registerTerminalRenderDesyncEvidenceHandler()
     registerComputerUsePermissionHandlers()
     registerSettingsHandlers(store, agentAwakeService)

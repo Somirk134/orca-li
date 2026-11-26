@@ -117,8 +117,7 @@ export async function createValidationLayout(options = {}) {
 async function seedCompletedProfile(layout) {
   // Suppress first-run education so account controls remain testable.
   const profile = {
-    onboarding: { flowVersion: 2, closedAt: 1, outcome: 'completed', lastCompletedStep: 3 },
-    ui: { contextualToursAutoEligible: false, projectOrderManualDefaultNoticeDismissed: true }
+    onboarding: { flowVersion: 2, closedAt: 1, outcome: 'completed', lastCompletedStep: 3 }
   }
   await writeFile(
     path.join(layout.userDataDir, 'orca-data.json'),

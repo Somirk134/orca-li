@@ -58,6 +58,6 @@ export const WSL_DRIVE_UNC_STATE_DISPOSITIONS = {
   orcadMigrationStagedCatalogs: 'keep',
   onboarding: 'keep',
   codexResetCreditAttemptLedger: 'keep',
-  chatUiLaunchTipAudience: 'keep',
+  nativeChatLaunchChoicesMigrated: 'keep',
   retiredBackgroundBotState: 'keep'
 } as const satisfies Record<keyof PersistedState, Disposition>

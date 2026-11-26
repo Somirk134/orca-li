@@ -3,7 +3,6 @@ import { toast } from 'sonner'
 import { emitBrowserCookieImportToast } from '@/lib/browser/cookies/browser-cookie-import-toast'
 import { useAppStore } from '@/store/index'
 import { useMountedRef } from '@/hooks/useMountedRef'
-import { shouldShowBrowserImportHint } from '../profile-routing/browser-import-hint-visibility'
 import type {
   BrowserSessionProfile,
   BrowserViewportPresetId
@@ -51,10 +50,6 @@ type BrowserToolbarMenuProps = {
   onApplyViewportPreset: ((nextId: BrowserViewportPresetId | null) => void) | null
   /** Null hides Zoom and Appearance where the page's host can't report its site settings. */
   siteDisplaySource: BrowserPageSiteDisplaySource | null
-  isActive: boolean
-  extensionDiscoveryTarget?: boolean
-  /** A blank tab shows the import hint on its new tab page, so the tour points there instead. */
-  isBlankTab: boolean
   pageActions: BrowserToolbarPageActions
   /** The Extensions › submenu, built by the toolbar that owns the pinned buttons. */
   extensionsSub: React.ReactNode
@@ -73,9 +68,6 @@ export function BrowserToolbarMenu({
   viewportPresetId,
   onApplyViewportPreset,
   siteDisplaySource,
-  isActive,
-  extensionDiscoveryTarget = false,
-  isBlankTab,
   pageActions,
   extensionsSub,
   clientHostEnvironmentId = null,
@@ -102,23 +94,7 @@ export function BrowserToolbarMenu({
   const importCookiesFromBrowser = useAppStore((s) => s.importCookiesFromBrowser)
   const importCookiesToProfile = useAppStore((s) => s.importCookiesToProfile)
   const browserSessionImportState = useAppStore((s) => s.browserSessionImportState)
-  const browserCookieTourStepActive = useAppStore(
-    (s) => s.activeContextualTourId === 'browser' && s.activeContextualTourStepIndex === 1
-  )
-  const browserImportHintHidden = useAppStore((s) => s.browserImportHintHidden)
-  const persistedUIReady = useAppStore((s) => s.persistedUIReady)
-  // Force the menu open for the tour unless a new tab page is already showing the Import hint.
-  const importHintOnPage =
-    isBlankTab && shouldShowBrowserImportHint({ persistedUIReady, browserImportHintHidden })
-  // The picker replaces the menu it opened from, so the tour stops holding the menu while it shows.
   const [importPickerOpen, setImportPickerOpen] = useState(false)
-  const shouldForceMenuOpen =
-    showsCookieImport &&
-    browserCookieTourStepActive &&
-    isActive &&
-    !importHintOnPage &&
-    !importPickerOpen
-
   const [newProfileDialogOpen, setNewProfileDialogOpen] = useState(false)
   const [newProfileName, setNewProfileName] = useState('')
   const [isCreatingProfile, setIsCreatingProfile] = useState(false)
@@ -137,13 +113,7 @@ export function BrowserToolbarMenu({
   const [pendingSwitchProfileId, setPendingSwitchProfileId] = useState<string | null | undefined>(
     undefined
   )
-  // The tour's fallback step points at the top Import Cookies row, so it holds the menu open.
-  const [menuOpen, setMenuOpen] = useState(shouldForceMenuOpen)
-  const [prevShouldForceMenuOpen, setPrevShouldForceMenuOpen] = useState(shouldForceMenuOpen)
-  if (prevShouldForceMenuOpen !== shouldForceMenuOpen) {
-    setPrevShouldForceMenuOpen(shouldForceMenuOpen)
-    setMenuOpen(shouldForceMenuOpen)
-  }
+  const [menuOpen, setMenuOpen] = useState(false)
   const [siteDisplay, setSiteDisplay] = useState<BrowserPageSiteDisplay | null>(null)
   const mountedRef = useMountedRef()
 
@@ -181,9 +151,6 @@ export function BrowserToolbarMenu({
   }, [browserPageId, menuOpen, mountedRef])
 
   const handleMenuOpenChange = (open: boolean): void => {
-    if (shouldForceMenuOpen && !open) {
-      return
-    }
     if (open && siteDisplaySource) {
       // Why on open: the site changes with every navigation and keyboard zoom, so a cached value goes stale.
       showSiteDisplay(siteDisplaySource.read())
@@ -369,7 +336,6 @@ export function BrowserToolbarMenu({
   return (
     <>
       <BrowserToolbarMenuDropdown
-        extensionDiscoveryTarget={extensionDiscoveryTarget}
         browserPageId={browserPageId}
         menuOpen={menuOpen}
         onMenuOpenChange={handleMenuOpenChange}

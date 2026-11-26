@@ -7,7 +7,7 @@ import { replacePersistentWebview } from '../host-guest/browser-webview-disposal
 import { useBrowserAutomationVisiblePageIds } from '../host-guest/retention/browser-automation-visibility'
 import { getBrowserPagesForWorkspace } from './browser-pane-page-selection'
 import { useBrowserRemotelyViewedPageIds } from '@/runtime/browser/ownership/browser-remote-viewer-state'
-import { useContextualTour } from '@/components/contextual-tours/use-contextual-tour'
+import { useFeatureInteraction } from '@/hooks/use-feature-interaction'
 import { getBrowserPageRuntimeEnvironmentId } from '../../../../../shared/browser/browser-page-runtime-owner'
 import type { BrowserChromeShortcutScope } from '../describe-page/browser-page-types'
 import { RemoteBrowserPagePane } from '../stream-remote/remote-browser-page-pane'
@@ -85,7 +85,7 @@ export default function BrowserPane({
 
   const localBrowserPageVisible =
     isActive && activeBrowserPage !== null && !runtimeEnvironmentActive
-  useContextualTour('browser', localBrowserPageVisible, 'browser_visible')
+  useFeatureInteraction('browser', localBrowserPageVisible)
 
   if (activeBrowserRuntimeEnvironmentId) {
     const environmentHandle =

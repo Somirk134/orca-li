@@ -45,8 +45,7 @@ export function BrowserChromeToolbar({
   markup,
   notes,
   overflowMenu,
-  closeTabOwner,
-  showTourAnchors = false
+  closeTabOwner
 }: {
   controls: BrowserNavigationControls
   addressSlot: React.ReactNode
@@ -67,8 +66,6 @@ export function BrowserChromeToolbar({
   overflowMenu: (props: BrowserChromeOverflowMenuProps) => React.ReactNode
   /** The page whose tab the toolbar X closes in a floating split, where the panel's one tab row may be showing another split. */
   closeTabOwner: { worktreeId: string; browserPageId: string }
-  /** Only the browsing pane anchors the contextual tour; a second anchor would steal its steps. */
-  showTourAnchors?: boolean
 }): React.JSX.Element {
   const closeTab = useFloatingSplitBrowserClose(
     closeTabOwner.worktreeId,
@@ -99,21 +96,14 @@ export function BrowserChromeToolbar({
       addressSlot={addressSlot}
       reloadControl={reloadControl}
       reloadLabel={reloadLabel}
-      showTourAnchors={showTourAnchors}
     >
       {elementTools ? (
-        <BrowserAnnotateToolButton
-          tools={elementTools}
-          markup={markup}
-          notes={notes}
-          showTourAnchors={showTourAnchors}
-        />
+        <BrowserAnnotateToolButton tools={elementTools} markup={markup} notes={notes} />
       ) : (
         <MarkupDrawButton
           onClick={markup.onToggle}
           disabled={markup.disabled}
           active={markup.active}
-          surfaceActive={markup.canShowDiscoveryHint}
         />
       )}
       <span className="flex shrink-0 items-center">

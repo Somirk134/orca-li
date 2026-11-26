@@ -98,8 +98,7 @@ export function useRemoteBrowserPageAnnotate({
     markup: {
       active: markup.isActive,
       disabled: !frameUrl || annotate.grab.state !== 'idle',
-      onToggle: () => (markup.isActive ? markup.cancel() : void markup.start()),
-      canShowDiscoveryHint: isActive
+      onToggle: () => (markup.isActive ? markup.cancel() : void markup.start())
     },
     notes: annotate.notes
   }

@@ -28,9 +28,7 @@ const noop = (): void => {}
 const settle = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 250))
 
 async function openMenuAndSearch(frame: HTMLElement, query: string): Promise<void> {
-  const trigger = frame.querySelector<HTMLButtonElement>(
-    '[data-contextual-tour-target="tab-create-menu"]'
-  )
+  const trigger = frame.querySelector<HTMLButtonElement>('button[aria-label="New tab"]')
   trigger?.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0 }))
   trigger?.click()
   await settle()
