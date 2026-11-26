@@ -19,8 +19,11 @@ Decisions confirmed on November 25, 2026.
 - Keep AI-generated conversation titles, branch names, commit messages, and pull request text.
 
 - On November 26, make rich link previews explicit. Hovering or focusing links does not fetch cards. Keep the preview setting, existing URL safety checks, and ordinary link navigation.
+- Keep automatic port scanning at its current default.
 - Remove the independent agent dashboard window and its renderer/build entry. Keep the main-window agent board, keyboard access, and terminal previews.
 - Remove sparse-checkout presets and new sparse-workspace creation from UI, IPC, and RPC. Preserve legacy profile data and the low-level restore path for existing archived sparse workspaces. Reject obsolete sparse creation requests before creating a full checkout.
+- Keep terminal inline images and font ligatures for coding output compatibility.
+- Save a monochrome orca-fin and terminal-chevron application-icon concept in `docs/branding/app-icon-concept-v1.png`. Product naming and activation of the final application icon remain pending.
 
 Further feature removals require a separate user decision.
 
