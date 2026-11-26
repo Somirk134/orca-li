@@ -160,7 +160,6 @@ export const UI_STATE_GLOBAL_FIELDS = [
   'windowBounds',
   'windowMaximized',
   'windowFullScreen',
-  'dashboardPopoutBounds',
   'featureInteractions',
   'osc52ClipboardDefaultOnNoticePending',
   '_antigravityStatusBarDefaultAdded',

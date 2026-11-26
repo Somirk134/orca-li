@@ -13,9 +13,6 @@ import { StructuredAgentSessionAttentionBridge } from '../components/native-chat
 import { StructuredAgentSessionStatusBridge } from '../components/native-chat/session/status/StructuredAgentSessionStatusBridge'
 import { NativeChatVisualGuestThemePublisher } from '../components/native-chat/media/visuals/NativeChatVisualGuestThemePublisher'
 
-const DashboardPopoutBridge = lazy(
-  () => import('../components/dashboard/popout-bridge/DashboardPopoutBridge')
-)
 const AgentListVerdictPublisher = lazy(
   () => import('../components/activity/paired-clients/agent-list-verdict-publisher')
 )
@@ -23,9 +20,6 @@ const AgentListVerdictPublisher = lazy(
 /** Isolate high-churn subscriptions from App rendering; services outlive their consuming surfaces. */
 export function AppBackgroundServices(): React.JSX.Element {
   const workspaceSessionReady = useAppStore((s) => s.workspaceSessionReady)
-  const dashboardPopoutEnabled = useAppStore(
-    (s) => s.settings?.experimentalAgentDashboardPopout === true
-  )
   const canPublishAgentList = Boolean(window.api.agentStatus?.publishListVerdicts)
 
   return (
@@ -40,11 +34,6 @@ export function AppBackgroundServices(): React.JSX.Element {
       <AiVaultTabTitleSyncGate />
       <TerminalSessionNameSyncGate />
       <SavedHostScopeWidenGate />
-      {dashboardPopoutEnabled ? (
-        <Suspense fallback={null}>
-          <DashboardPopoutBridge />
-        </Suspense>
-      ) : null}
       <AgentHibernationGate />
       {canPublishAgentList ? (
         <Suspense fallback={null}>

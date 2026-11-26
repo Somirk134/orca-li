@@ -9,7 +9,7 @@ export const BACKEND_UTILITY_PROCESS_NAME = 'Orca backend'
 
 export type BackendConnectionPurpose = 'demand' | 'recovery'
 /** Main reports the renderer page a port serves; the document never names itself. */
-export const BackendDocumentRoleSchema = z.enum(['main', 'space', 'popout'])
+export const BackendDocumentRoleSchema = z.enum(['main', 'space'])
 export type BackendDocumentRole = z.infer<typeof BackendDocumentRoleSchema>
 /** Main's private admission of one document port, bound to the backend incarnation it was minted for. */
 export const BackendDocumentAdmissionSchema = z

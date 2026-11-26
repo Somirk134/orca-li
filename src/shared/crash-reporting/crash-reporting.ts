@@ -70,7 +70,6 @@ export type ReactErrorBoundarySurface =
   | 'overlay'
   | 'rich-markdown-editor'
   | 'code-editor'
-  | 'dashboard-popout'
 
 export type ReactErrorBoundaryReportArgs = {
   boundaryId: string

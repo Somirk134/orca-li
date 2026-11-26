@@ -13,7 +13,7 @@ export type PreviewTerminalLinkHandlers =
   | PreviewTerminalLinkHandler
   | ((defaults: PreviewTerminalLinkHandler) => PreviewTerminalLinkHandler)
 
-/** Use pane-style Mod+click but open externally because pop-outs have no workspace-scoped browser pane. */
+/** Use pane-style Mod+click with an external destination unless the host supplies routing. */
 export function installPreviewTerminalLinks(
   terminal: Terminal,
   handlers?: PreviewTerminalLinkHandlers

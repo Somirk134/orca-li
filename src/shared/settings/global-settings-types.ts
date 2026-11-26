@@ -29,7 +29,6 @@ import type { TerminalQuickCommand } from '../terminal/quick-commands/terminal-q
 import type { TuiAgent } from '../agent-launch/catalog/tui-agent'
 import type { ZcodePlanSite } from '../agent-accounts/usage-credentials/zcode-plan-sites'
 import type {
-  AgentDashboardMode,
   BranchPrefixStrategy,
   FloatingTerminalTriggerLocation,
   JiraIssueKeyCasing,
@@ -416,7 +415,7 @@ export type GlobalSettings = GlobalSettingsBase & {
   machineName: string
   /** Experimental: left-sidebar Agents view — threaded feed of agent completions, blocking/unread state, worktree creation. */
   experimentalActivity: boolean
-  /** Experimental: pop-out Kanban dashboard for monitoring and opening agent terminals across worktrees. */
+  /** Enables the Agent Dashboard in the main window; retains the original storage key. */
   experimentalAgentDashboardPopout?: boolean
   /** Experimental: panel beside chats and terminals listing the agents each agent works with; off mounts nothing. */
   experimentalOrchestrationPanel?: boolean
@@ -426,8 +425,6 @@ export type GlobalSettings = GlobalSettingsBase & {
   agentsSidebarIntroShown?: boolean
   /** True when the profile previously opted into the legacy Agents view. */
   agentsSidebarMigratedFromExperimental?: boolean
-  /** How the Agent Dashboard opens: an in-window companion board or a separate pop-out window. Defaults to in-window. */
-  experimentalAgentDashboardMode?: AgentDashboardMode
   /** Includes stale quiet agents as a fourth Agent Dashboard column. */
   experimentalAgentDashboardShowIdle?: boolean
   /** One-shot migration guard for defaulting the Agents view off; later explicit opt-ins persist normally. */

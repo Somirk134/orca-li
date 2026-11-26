@@ -28,7 +28,6 @@ import { registerAiVaultSearchHandlers } from '../ai-vault/ai-vault-search'
 import { registerNativeChatHandlers } from '../native-chat'
 import { registerNotificationHandlers } from '../notifications/notifications'
 import { registerOnboardingHandlers } from '../onboarding'
-import { registerDashboardPopoutHandlers } from '../dashboard/dashboard-popout'
 import { registerWorkspaceSpaceWindowHandlers } from '../workspace-space/workspace-space-window'
 import { registerTerminalPreviewHandlers } from '../terminal-views/terminal-preview'
 import { registerDeveloperPermissionHandlers } from '../developer-permissions/developer-permissions'
@@ -64,7 +63,6 @@ import { registerCursorAccountHandlers } from '../accounts/cursor-accounts'
 import { registerUpdaterHandlers } from '../../updater/lifecycle/main-window-updater'
 import { registerClipboardHandlers } from '../../window/clipboard/clipboard-ipc-handlers'
 import { setTrustedClipboardRendererWebContentsId } from '../../window/clipboard/clipboard-ipc-sender-trust'
-import { isDashboardPopoutRenderer } from '../../window/dashboard-popout-window'
 import type { RateLimitService } from '../../rate-limits/service/rate-limit-service'
 import type { CodexAccountService } from '../../codex-accounts/service'
 import type { ClaudeAccountService } from '../../claude-accounts/service'
@@ -152,7 +150,6 @@ export async function registerCoreHandlers(
     registerMemoryHandlers(store)
     registerNotificationHandlers(store, runtime)
     registerOnboardingHandlers(store)
-    registerDashboardPopoutHandlers(store, keybindings)
     registerWorkspaceSpaceWindowHandlers(store)
     registerTerminalPreviewHandlers(runtime)
     registerDeveloperPermissionHandlers()
@@ -175,7 +172,7 @@ export async function registerCoreHandlers(
     registerBrowserServerDownloadCopyHandlers()
     registerShellHandlers(store)
     registerSessionHandlers(store, runtime)
-    registerUIHandlers(store, { isDashboardPopoutRenderer })
+    registerUIHandlers(store)
     registerWorkspaceSpaceHandlers(store)
     registerWorkspacePortHandlers(store)
     registerLinkPreviewHandlers()

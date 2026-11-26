@@ -20,7 +20,6 @@ type AgentTerminalDialogProps = {
   /** The agent shown in the dialog; null renders the dialog closed. */
   card: DashboardCard | null
   onOpenChange: (open: boolean) => void
-  /** Pop-outs reveal through IPC; in-window hosts activate the pane locally. */
   onReveal: (args: AgentRevealArgs) => void
   onBrowserForeground?: () => void
 }

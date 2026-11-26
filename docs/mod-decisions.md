@@ -19,6 +19,7 @@ Decisions confirmed on November 25, 2026.
 - Keep AI-generated conversation titles, branch names, commit messages, and pull request text.
 
 - On November 26, make rich link previews explicit. Hovering or focusing links does not fetch cards. Keep the preview setting, existing URL safety checks, and ordinary link navigation.
+- Remove the independent agent dashboard window and its renderer/build entry. Keep the main-window agent board, keyboard access, and terminal previews.
 
 Further feature removals require a separate user decision.
 

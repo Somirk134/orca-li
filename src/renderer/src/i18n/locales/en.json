@@ -7873,14 +7873,9 @@
           },
           "agentDashboard": {
             "title": "Agent Dashboard",
-            "description": "Kanban board for monitoring agents across worktrees, in-window or as a pop-out.",
+            "description": "Kanban board for monitoring agents across worktrees.",
             "copy": "Adds an Agent Dashboard entry to the left sidebar. Monitor agents that need you, are working, or are done, with optional idle agents.",
-            "toggleLabel": "Toggle Agent Dashboard",
-            "modeLabel": "Open as",
-            "modeCopy": "Show the dashboard as an in-window board beside the sidebar or a separate pop-out window.",
-            "modeAriaLabel": "Agent Dashboard open mode",
-            "modeInWindow": "In-window",
-            "modePopout": "Pop-out"
+            "toggleLabel": "Toggle Agent Dashboard"
           },
           "worktreeCardStyle": {
             "title": "Card style",
@@ -9804,11 +9799,10 @@
               "worktrees": "worktrees"
             },
             "agentDashboard": {
-              "description": "Kanban board for monitoring agents across worktrees, in-window or as a pop-out.",
+              "description": "Kanban board for monitoring agents across worktrees.",
               "dashboard": "dashboard",
               "agent": "agent",
               "kanban": "kanban",
-              "popout": "pop-out",
               "board": "board",
               "inWindow": "in-window",
               "worktrees": "worktrees",
@@ -16325,13 +16319,6 @@
           "paste": "Paste",
           "pasteAsPlainText": "Paste as plain text",
           "addToDictionary": "Add to dictionary"
-        },
-        "dashboard": {
-          "popout": {
-            "window": {
-              "title": "Orca Agent Dashboard"
-            }
-          }
         }
       },
       "ipc": {
@@ -19043,10 +19030,6 @@
     }
   },
   "dashboardPopout": {
-    "recoverableError": {
-      "title": "Orca dashboard hit an error.",
-      "description": "The dashboard could not finish rendering. Retry to remount it, or reopen it."
-    },
     "bucket": {
       "attention": "Needs You",
       "working": "Working",
@@ -21178,7 +21161,6 @@
     },
     "dialog": {
       "spaceTitle": "Orca Space Beta",
-      "dashboardTitle": "Orca Agent Dashboard",
       "importCookies": "Import Cookies",
       "cookieFiles": "Cookie Files",
       "allFiles": "All Files",

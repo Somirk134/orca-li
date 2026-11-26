@@ -268,8 +268,7 @@ export abstract class OrcaRuntimeWithNotifyRemoteTerminalViewPresenceChanged ext
     return this.serializeTerminalBufferFromAvailableState(ptyId, opts)
   }
 
-  /** Raw keystroke pass-through for the pop-out dashboard's terminal preview.
-   *  Honors the mobile-presence lock like the main window's pty:write path. */
+  /** Terminal previews honor the same input-presence lock as regular panes. */
   async writeTerminalPreviewInput(ptyId: string, data: string): Promise<boolean> {
     if (data.length === 0) {
       return false

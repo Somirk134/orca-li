@@ -24,7 +24,7 @@ import type { BrowserApi } from './api/browser/browser-api'
 import type { CliApi } from './api/cli-install/cli-install-api'
 import type { OrcaUninstallApi } from './api/orca-uninstall/orca-uninstall-api'
 import type { CrashReportsApi, FeedbackApi } from './api/diagnostics/crash-report-api'
-import type { DashboardApi, TerminalPreviewApi } from './api/window-ui/dashboard-api'
+import type { TerminalPreviewApi } from './api/window-ui/dashboard-api'
 import type { DocPreviewApi } from './api/document-preview/doc-preview-api'
 import type { ExportApi, FilesystemApi } from './api/filesystem/filesystem-api'
 import type { GitInspectionApi } from './api/source-control/git-inspection-api'
@@ -116,7 +116,6 @@ export type PreloadApi = {
   preflight: PreflightApi
   notifications: NotificationsApi
   onboarding: OnboardingApi
-  dashboard: DashboardApi
   terminalPreview: TerminalPreviewApi
   macosTccPrompts: MacosTccPromptsApi
   developerPermissions: DeveloperPermissionsApi

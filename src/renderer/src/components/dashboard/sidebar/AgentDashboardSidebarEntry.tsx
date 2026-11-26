@@ -8,7 +8,6 @@ import {
   type DashboardBucket
 } from '../../../../../shared/agent-status/presentation/dashboard-snapshot'
 import { useAgentBucketCounts } from '@/components/dashboard/bucket-counts/useAgentBucketCounts'
-import { resolveAgentDashboardMode } from '@/components/dashboard/settings/agent-dashboard-open-mode'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 
@@ -69,7 +68,6 @@ export default function AgentDashboardSidebarEntry(): React.JSX.Element {
   const t = useTranslate()
   const dashboardBucketCounts = useAgentBucketCounts()
   const showIdle = useAppStore((s) => s.settings?.experimentalAgentDashboardShowIdle === true)
-  const openAsPopout = useAppStore((s) => resolveAgentDashboardMode(s.settings) === 'popout')
   const drawerOpen = useAppStore((s) => s.agentDashboardDrawerOpen)
   const setAgentDashboardDrawerOpen = useAppStore((s) => s.setAgentDashboardDrawerOpen)
 
@@ -78,11 +76,7 @@ export default function AgentDashboardSidebarEntry(): React.JSX.Element {
       type="button"
 
       onClick={() => {
-        if (openAsPopout) {
-          void window.api.dashboard.openPopout()
-        } else {
-          setAgentDashboardDrawerOpen(!drawerOpen)
-        }
+        setAgentDashboardDrawerOpen(!drawerOpen)
       }}
       className={cn(
         'flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-[13px] font-medium tracking-tight transition-colors',

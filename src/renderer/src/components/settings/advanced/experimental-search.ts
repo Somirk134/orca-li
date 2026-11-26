@@ -23,7 +23,7 @@ export const getExperimentalSearchEntry = createLocalizedCatalog(
         ),
         description: translate(
           'auto.components.settings.experimental.search.agentDashboard.description',
-          'Kanban board for monitoring agents across worktrees, in-window or as a pop-out.'
+          'Kanban board for monitoring agents across worktrees.'
         ),
         keywords: [
           ...translateSearchKeyword(
@@ -41,10 +41,6 @@ export const getExperimentalSearchEntry = createLocalizedCatalog(
           ...translateSearchKeyword(
             'auto.components.settings.experimental.search.agentDashboard.kanban',
             'kanban'
-          ),
-          ...translateSearchKeyword(
-            'auto.components.settings.experimental.search.agentDashboard.popout',
-            'pop-out'
           ),
           ...translateSearchKeyword(
             'auto.components.settings.experimental.search.agentDashboard.board',

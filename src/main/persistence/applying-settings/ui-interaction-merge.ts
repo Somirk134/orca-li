@@ -34,6 +34,7 @@ export function stripRetiredInteractionStateFromUI(
     return {}
   }
   const legacyUI: Partial<PersistedState['ui']> & {
+    dashboardPopoutBounds?: unknown
     worktreeCardsIntroNoticeSeen?: unknown
     worktreeCardsUpdateNoticeSeen?: unknown
     projectOrderManualDefaultNoticeDismissed?: unknown
@@ -53,6 +54,7 @@ export function stripRetiredInteractionStateFromUI(
     pluginsAlphaNoticeDismissed?: unknown
   } = value
   const {
+    dashboardPopoutBounds: _retiredDashboardBounds,
     activityBarBotOrder: _retiredactivityBarBotOrder,
     hideBotCreatedWorkspaces: _retiredhideBotCreatedWorkspaces,
     botSidebarView: _retiredbotSidebarView,
@@ -73,6 +75,7 @@ export function stripRetiredInteractionStateFromUI(
     mobileEmulatorAgentSetupDismissed: _retiredEmulatorSetup,
     ...ui
   } = legacyUI
+  void _retiredDashboardBounds
   void _retiredactivityBarBotOrder
   void _retiredhideBotCreatedWorkspaces
   void _retiredbotSidebarView

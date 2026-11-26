@@ -93,6 +93,7 @@ export function readLegacyTerminalScrollbackSettings(
 }
 
 type RetiredGlobalSettings = {
+  experimentalAgentDashboardMode?: unknown
   botsEnabled?: unknown
   skipNewHomeChatConfirm?: unknown
   avatarGenerationAgent?: unknown
@@ -138,6 +139,7 @@ export function stripRetiredGlobalSettings(
 ): Partial<GlobalSettings> {
   const retired: Partial<GlobalSettings> & RetiredGlobalSettings = retireAppPluginSettings(settings)
   const {
+    experimentalAgentDashboardMode: _retiredDashboardMode,
     botsEnabled: _retiredBotsEnabled,
     skipNewHomeChatConfirm: _retiredBotHomeConfirm,
     avatarGenerationAgent: _retiredAvatarAgent,

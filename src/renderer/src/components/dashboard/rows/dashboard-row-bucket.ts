@@ -11,7 +11,7 @@ import {
   type AgentAttentionTurnRecords
 } from '@/attention/agent-attention-acknowledgement'
 
-/** Publish unverifiable as idle for fixed main validators and older pop-outs; unknown dot states would drop the card. */
+/** Treat unverifiable agents as idle in the dashboard. */
 export function dashboardCardDotState(state: AgentRowState): DashboardCardDotState {
   return state === 'unverifiable' ? 'idle' : state
 }

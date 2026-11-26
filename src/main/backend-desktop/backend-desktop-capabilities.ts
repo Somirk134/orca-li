@@ -35,14 +35,17 @@ export function backendDocumentRole(contents: WebContents): BackendDocumentRole 
   const layout = currentWorkerEntryLayout(__dirname)
   const roots = process.env.ELECTRON_RENDERER_URL
     ? [process.env.ELECTRON_RENDERER_URL]
-    : ['index.html', 'space.html', 'popout.html'].map(
+    : ['index.html', 'space.html'].map(
         (name) => pathToFileURL(join(layout.moduleDir, '../renderer', name)).href
       )
   if (!roots.some((root) => isRendererDocumentNavigation(root, url))) {
     return null
   }
   const page = new URL(url).pathname.split('/').at(-1)
-  return page === 'space.html' ? 'space' : page === 'popout.html' ? 'popout' : 'main'
+  if (page !== '' && page !== 'index.html' && page !== 'space.html') {
+    return null
+  }
+  return page === 'space.html' ? 'space' : 'main'
 }
 
 export function createBackendDesktopCapabilities(

@@ -49,6 +49,7 @@ export function normalizeLoadedProfileState(
   const { defaults, migratedExternalVisibility, osc52ClipboardNoticePending } = terminal
   if (
     [
+      'experimentalAgentDashboardMode',
       'experimentalEphemeralVms',
       'mobileEmulatorEnabled',
       'mobileEmulatorDefaultDeviceUdid',

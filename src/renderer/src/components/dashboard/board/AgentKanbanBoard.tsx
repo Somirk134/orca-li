@@ -22,16 +22,6 @@ import type { AgentSubjectReadIntent } from '@/attention/agent-subject-read-acti
 import { createDashboardBoardProjection, type DashboardLane } from './agent-board-projection'
 import { dashboardCardIndex } from '../snapshot/dashboard-card-changes'
 
-/** Relay acknowledgments to the main renderer; optional calls tolerate dev-HMR preload skew until restart. */
-function ackAgentViaPopoutRelay(paneKey: string, intent: AgentSubjectReadIntent): void {
-  void window.api.dashboard.ackAgent?.(paneKey, intent)
-}
-
-/** Reveal via main-window IPC; optional calls tolerate the same dev-HMR preload skew as acknowledgments. */
-function revealAgentViaPopoutRelay(args: AgentRevealArgs): void {
-  void window.api.dashboard.revealAgent?.(args)
-}
-
 function bucketLabel(bucket: DashboardBucket, t: Translate = translate): string {
   switch (bucket) {
     case 'attention':
@@ -107,25 +97,21 @@ function KanbanColumn({
 
 type AgentKanbanBoardProps = {
   snapshot: DashboardSnapshot
-  /** Fill the pop-out window or the in-window drawer’s host. */
+  /** Fill the dashboard host. */
   containerClassName?: string
-  /** Default to the pop-out IPC relay; in-window hosts acknowledge directly in the store. */
-  onAckAgent?: (paneKey: string, intent: AgentSubjectReadIntent) => void
-  /** Default to the pop-out IPC relay; in-window hosts activate locally and close their overlay. */
-  onRevealAgent?: (args: AgentRevealArgs) => void
-  /** In-window hosts provide a close control; pop-outs use native window controls. */
+  onAckAgent: (paneKey: string, intent: AgentSubjectReadIntent) => void
+  onRevealAgent: (args: AgentRevealArgs) => void
   onClose?: () => void
   onBrowserForeground?: () => void
-  /** In-window settings controls; the pop-out renderer has no store to drive them. */
   headerActions?: React.ReactNode
 }
 
-/** Share snapshot-fed status columns across pop-out and in-window hosts with injected routing and sizing. */
+/** Render snapshot-fed status columns with workspace navigation and terminal previews. */
 export function AgentKanbanBoard({
   snapshot,
   containerClassName = 'h-screen w-screen',
-  onAckAgent = ackAgentViaPopoutRelay,
-  onRevealAgent = revealAgentViaPopoutRelay,
+  onAckAgent,
+  onRevealAgent,
   onClose,
   onBrowserForeground,
   headerActions
@@ -224,7 +210,6 @@ export function AgentKanbanBoard({
   }, [dialogCard?.paneKey, dialogCard?.unseen, dialogCard?.stateChangedAt, onAckAgent])
 
   return (
-    // Pop-outs have no app provider; supply the card tooltip provider in either host.
     <TooltipProvider>
       <div
         className={cn('relative flex flex-col bg-background text-foreground', containerClassName)}

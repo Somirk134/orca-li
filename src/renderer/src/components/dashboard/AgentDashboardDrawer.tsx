@@ -47,7 +47,6 @@ function AgentDashboardDrawerBody({
 }): React.JSX.Element {
   const snapshot = useLiveDashboardSnapshot()
 
-  // Pop-out IPC rejects this renderer; in-window reads/reveals must use the store directly.
   const handleAckAgent = useCallback((paneKey: string, intent: AgentSubjectReadIntent) => {
     useAppStore.getState().acknowledgeAgents([paneKey], undefined, intent)
   }, [])
@@ -62,12 +61,6 @@ function AgentDashboardDrawerBody({
     [onClose, onFocusHandoff]
   )
 
-  // Hand off to pop-out mode instead of retaining a drawer inconsistent with the setting.
-  const handleSwitchToPopout = useCallback(() => {
-    onFocusHandoff()
-    void window.api.dashboard.openPopout?.()
-  }, [onFocusHandoff])
-
   return (
     <AgentKanbanBoard
       snapshot={snapshot}
@@ -77,12 +70,7 @@ function AgentDashboardDrawerBody({
       onRevealAgent={handleRevealAgent}
       onBrowserForeground={onFocusHandoff}
       onClose={onClose}
-      headerActions={
-        <AgentDashboardSettingsMenu
-          onSwitchToPopout={handleSwitchToPopout}
-          onOpenChange={onMenuOpenChange}
-        />
-      }
+      headerActions={<AgentDashboardSettingsMenu onOpenChange={onMenuOpenChange} />}
     />
   )
 }
@@ -92,7 +80,7 @@ type AgentDashboardDrawerProps = {
   statusBarVisible: boolean
 }
 
-/** Share the pop-out board in a non-modal sidebar companion sheet, leaving the rest of the app interactive. */
+/** Keep the rest of the app interactive while the companion board is open. */
 export function AgentDashboardDrawer({
   leftSidebarStyle,
   statusBarVisible
@@ -135,7 +123,7 @@ export function AgentDashboardDrawer({
     setMenuOpen(false)
     setOpen(false)
   }, [setOpen])
-  // Outside dismissal, agent reveal and pop-out move focus themselves.
+  // Outside dismissal and agent reveal move focus themselves.
   const closeForFocusHandoff = useCallback(() => {
     focusReturnRef.current.handoff = true
     close()

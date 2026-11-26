@@ -19,7 +19,6 @@
     "src/main/agent-hooks/installation/managed-agent-hook-controls.ts",
     "src/main/claude-accounts/runtime-auth/keychain.ts",
     "src/renderer/src/main.tsx",
-    "src/renderer/src/popout.tsx",
     "src/renderer/src/web/main.tsx",
     "src/renderer/src/component-fixtures/component-fixture-explorer.tsx",
     "src/renderer/src/**/*.fixture.tsx",

@@ -27,7 +27,6 @@ import {
 } from '../../window/activation/focus-existing-window'
 import { mainProcessState as state } from '../main-process-state'
 import { quitTeardownStartGate } from '../quit/quit-teardown-start-gate'
-import { getDashboardPopoutWindow } from '../../window/dashboard-popout-window'
 import { getWorkspaceSpaceWindow } from '../../window/workspace-space-window'
 import { markUserQuitWindowClose } from '../../window/main-window/user-quit-window-close'
 import { loadMainWindow } from '../../window/createMainWindow'
@@ -112,13 +111,10 @@ export function openSettingsFromSystemMenu(): void {
 export function quitFromUserCommand(): void {
   if (state.isServeMode) {
     // Offscreen automation windows belong to the runtime and must survive desktop-window close.
-    for (const window of [state.mainWindow, getDashboardPopoutWindow()]) {
-      if (window && !window.isDestroyed()) {
-        if (window === state.mainWindow) {
-          markUserQuitWindowClose(window)
-        }
-        window.close()
-      }
+    const window = state.mainWindow
+    if (window && !window.isDestroyed()) {
+      markUserQuitWindowClose(window)
+      window.close()
     }
     return
   }
@@ -278,9 +274,7 @@ export function createSystemTrayDeferred(
 
 function resolveMenuTargetRenderer(targetWindow?: BrowserWindow | null): WebContents | undefined {
   const invokingWindow = targetWindow && !targetWindow.isDestroyed() ? targetWindow : undefined
-  const isCompanion =
-    invokingWindow &&
-    (invokingWindow === getDashboardPopoutWindow() || invokingWindow === getWorkspaceSpaceWindow())
+  const isCompanion = invokingWindow === getWorkspaceSpaceWindow()
   if (invokingWindow && !isCompanion && !isNativeBrowserPopupWindow(invokingWindow)) {
     return invokingWindow.webContents
   }

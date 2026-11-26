@@ -4,12 +4,10 @@ import type { ExecutionHostId } from '../../execution-host/execution-host'
 import type { RepoIcon } from '../../repository/appearance/repo-icon'
 import type { TuiAgent } from '../../agent-launch/catalog/tui-agent'
 
-/** Main renderer owns live state and relays structured-clone-safe snapshots through main to the presentation-only pop-out; no functions/class instances. */
-
 /** Agent lifecycle columns; idle is optional while completed agents remain visible. */
 export type DashboardBucket = 'attention' | 'working' | 'done' | 'idle'
 
-/** Column order shared by producer and pop-out so they never drift. */
+/** Stable column order for dashboard projections. */
 export const DASHBOARD_BUCKET_ORDER: readonly DashboardBucket[] = [
   'attention',
   'working',
@@ -17,13 +15,13 @@ export const DASHBOARD_BUCKET_ORDER: readonly DashboardBucket[] = [
   'idle'
 ]
 
-/** Producer truncation must match validation so oversized names/OSC titles cannot drop cards from the board. */
+/** Bounds names and OSC titles in board cards. */
 export const DASHBOARD_MAX_LABEL_LENGTH = 1_024
 
-/** Builder caps launch choices; exceeding validator limits would drop the entire fleet snapshot. */
+/** Bounds per-workspace launch choices. */
 export const DASHBOARD_MAX_LAUNCH_WORKTREES = 500
 
-/** Keeps optional map-only workspace metadata bounded across the renderer bridge. */
+/** Bounds map-only workspace metadata. */
 export const DASHBOARD_MAX_MAP_WORKSPACES = 2_000
 
 /** Kept distinct from `bucket` so attention cards retain their precise dot state. */
@@ -91,7 +89,6 @@ export type DashboardCard = {
   agentType: AgentType
   bucket: DashboardBucket
   dotState: DashboardCardDotState
-  /** Additive discriminator; older pop-outs render this as ordinary working. */
   workingMode?: AgentWorkingMode
   verdict?: DashboardCardVerdict
   task: string
@@ -127,7 +124,7 @@ export type DashboardCard = {
   finishedAt: number | null
   /** Bucket-entry time sorts newest first; zero means unknown. */
   stateChangedAt: number
-  /** Optional on mixed-version snapshots; pop-out requests one refresh when live status becomes stale. */
+  /** Last status observation used to resolve freshness. */
   statusUpdatedAt?: number
   /** Derive from the app-wide acknowledgment map so sidebar/tab visits and dashboard dialogs mute unseen state together. */
   unseen: boolean
@@ -135,7 +132,7 @@ export type DashboardCard = {
   askSummary?: string
   /** Resolve conversation names like sidebar rows; omit unusable status-only titles. */
   conversationName?: string
-  /** Carry main-renderer-owned host input facts to the pop-out; null when no live PTY exists. */
+  /** Host input capabilities for a live terminal preview. */
   terminalInput?: DashboardCardTerminalInput
 }
 
@@ -180,7 +177,7 @@ export type DashboardSnapshot = {
   filterOptions?: DashboardFilterOptions
   /** Launch choices resolved on each workspace's execution host. */
   launchableAgentsByWorktreeId?: Record<string, TuiAgent[]>
-  /** Share repo icons by ID: repeated per-card 400KB data URLs would bloat several snapshots per second. Optional for older pop-outs. */
+  /** Share repo icons by ID to avoid copying large image URLs into each card. */
   repoIconsByRepoId?: Record<string, RepoIcon | null>
 }
 

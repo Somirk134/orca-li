@@ -7076,14 +7076,9 @@
           },
           "agentDashboard": {
             "title": "代理仪表盘",
-            "description": "用于监控跨工作树的代理的看板，支持窗口内或弹出窗口显示",
+            "description": "用于监控各工作树中代理的看板。",
             "copy": "在左侧边栏添加代理仪表盘入口，监控需要你处理、正在工作或已完成的代理，并可选择显示空闲代理",
-            "toggleLabel": "切换代理仪表盘",
-            "modeLabel": "打开方式",
-            "modeCopy": "将仪表盘显示为侧边栏旁的窗口内看板，或单独的弹出窗口",
-            "modeAriaLabel": "代理仪表盘打开模式",
-            "modeInWindow": "窗口内",
-            "modePopout": "弹出窗口"
+            "toggleLabel": "切换代理仪表盘"
           },
           "worktreeCardStyle": {
             "title": "卡片样式",
@@ -8995,11 +8990,10 @@
               "worktrees": "工作树"
             },
             "agentDashboard": {
-              "description": "用于监控跨工作树的代理的看板，支持窗口内或弹出窗口显示",
+              "description": "用于监控各工作树中代理的看板。",
               "dashboard": "仪表盘",
               "agent": "代理",
               "kanban": "看板",
-              "popout": "弹出窗口",
               "board": "看板",
               "inWindow": "窗口内",
               "worktrees": "工作树",
@@ -15441,13 +15435,6 @@
           "paste": "粘贴",
           "pasteAsPlainText": "粘贴为纯文本",
           "addToDictionary": "添加到词典"
-        },
-        "dashboard": {
-          "popout": {
-            "window": {
-              "title": "Orca 智能体仪表板"
-            }
-          }
         }
       },
       "ipc": {
@@ -18050,10 +18037,6 @@
     }
   },
   "dashboardPopout": {
-    "recoverableError": {
-      "title": "Orca 看板遇到错误",
-      "description": "看板未能完成渲染，请重试以重新挂载，或重新打开"
-    },
     "bucket": {
       "attention": "需要你",
       "working": "工作中",
@@ -20536,7 +20519,6 @@
     "dialog": {
       "importCookies": "导入 Cookie",
       "spaceTitle": "Orca 空间测试版",
-      "dashboardTitle": "Orca 智能体仪表盘",
       "cookieFiles": "Cookie 文件",
       "allFiles": "所有文件",
       "images": "图片",

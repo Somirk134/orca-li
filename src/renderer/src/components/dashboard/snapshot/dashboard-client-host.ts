@@ -14,7 +14,7 @@ export function readDashboardClientHost(): DashboardClientHost {
         ? 'win32'
         : 'linux',
     userAgent,
-    // Why: absent in the pop-out renderer and in tests, where no preload rides along.
+    // Tests and paired web clients may not have desktop platform metadata.
     osRelease: readClientOsRelease()
   }
 }

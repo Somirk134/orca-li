@@ -11,7 +11,7 @@ import {
   selectWorktreesByRepo
 } from '@/store/workspaces/catalog/workspace-record-fields'
 
-/** Build in-window snapshots from the store; pop-out windows instead receive the bridge’s serialized version of the same builder. */
+/** Build dashboard snapshots from the live workspace store. */
 export function useLiveDashboardSnapshot(): DashboardSnapshot {
   const repos = useAppStore((s) => s.repos)
   const worktreesByRepo = useAppStore((s) => selectWorktreesByRepo(s))
@@ -32,7 +32,7 @@ export function useLiveDashboardSnapshot(): DashboardSnapshot {
   // Why: controls idle visibility and gates generated conversation names.
   const settings = useAppStore((s) => s.settings)
   const workspaceStatuses = useAppStore((s) => s.workspaceStatuses)
-  // Watch every host-profile input like the pop-out bridge; an idle board has no later status event to repair stale byte routing.
+  // Watch every host-profile input so an idle board cannot retain stale byte routing.
   const detectedWorktreesByRepo = useAppStore((s) => selectDetectedWorktreesByRepo(s))
   // Folder workspace host resolution uses these slices instead of git-worktree rows.
   const folderWorkspaces = useAppStore((s) => selectFolderWorkspaces(s))

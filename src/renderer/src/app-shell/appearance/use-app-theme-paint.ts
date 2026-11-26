@@ -5,19 +5,9 @@ import { MATCH_TERMINAL_APP_THEME } from '../../../../shared/settings/appearance
 import { useAppStore } from '../../store'
 import { useDocumentDarkTheme, useSettingsDarkTheme } from '@/hooks/theme/use-document-dark-theme'
 import { useSystemPrefersDark } from '@/hooks/theme/use-system-prefers-dark'
-import {
-  applyCachedAppTheme,
-  applyDocumentTheme,
-  applyAppTheme,
-  readCachedAppTheme,
-  resolveDocumentTheme
-} from './document-theme'
+import { applyDocumentTheme, applyAppTheme } from './document-theme'
 import { browserColorProbe } from './app-theme-tokens'
-import {
-  resolvePaintedTheme,
-  synthesizeTerminalAppTheme,
-  type TerminalAppTheme
-} from './terminal-app-theme'
+import { synthesizeTerminalAppTheme, type TerminalAppTheme } from './terminal-app-theme'
 
 /** The Match Terminal app theme while the requested mode's slot selects it, else null. */
 function useTerminalAppTheme(selected: boolean): TerminalAppTheme | null {
@@ -55,8 +45,7 @@ export type AppThemePaintState = {
   appPainted: RefObject<Readonly<Record<string, string>>>
 }
 
-/** Paints the selected app appearance and color mode.
- *  Every Orca window runs this, so pop-outs follow the main window's theme. */
+/** Paints the selected app appearance and color mode. */
 export function useAppThemePaint(): AppThemePaintState {
   const theme = useAppStore((s) => s.settings?.theme)
   const requestedDark = useSettingsDarkTheme()
@@ -91,24 +80,5 @@ export function useAppThemePaint(): AppThemePaintState {
     appTheme,
     ready,
     appPainted
-  }
-}
-
-/** First paint of a pop-out window: its mode, and its last app theme while settings still pick it.
- *  The cache lives in the window's own in-memory partition, so a first open shows built-ins until
- *  settings load. */
-export function applyStartupAppTheme(settings: GlobalSettings | null): void {
-  const painted = resolvePaintedTheme(settings)
-  applyDocumentTheme(painted, { disableTransitions: false })
-  const cached = readCachedAppTheme()
-  const requestedDark = resolveDocumentTheme(settings?.theme ?? 'system')
-  const selected = requestedDark ? settings?.appThemeDark : settings?.appThemeLight
-  if (
-    cached &&
-    selected === MATCH_TERMINAL_APP_THEME &&
-    cached.id === selected &&
-    (cached.base === 'dark') === resolveDocumentTheme(painted)
-  ) {
-    applyCachedAppTheme(cached)
   }
 }
