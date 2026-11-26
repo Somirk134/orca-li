@@ -1,3 +1,4 @@
+import { createPtyTranslationStore } from '../../../native-chat/translation/pty-translation-store'
 import { clearSuccessor } from './agent-session-sender-identity-revision'
 import type * as usageLimitContinue from '../../../../shared/agent-session/lifecycle/stopping/agent-session-usage-limit-continue'
 import type { createAgentSessionOwnerProof } from '../ownership/agent-session-owner-proof'
@@ -117,6 +118,8 @@ export class AgentSessionRecordStore extends AgentSessionRecordForgets {
       args.deletedChats ?? []
     )
   }
+
+  ptyTranslation = createPtyTranslationStore(this.journalDatabase, () => this.readOnly)
 
   private get state(): AgentSessionStoreState {
     return this.transactions.state

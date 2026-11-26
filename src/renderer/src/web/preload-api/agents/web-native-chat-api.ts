@@ -1,3 +1,5 @@
+import type { NativeChatPtyTranslationTicket } from '../../../../../shared/native-chat/translation/native-chat-pty-translation'
+import { unwrapRuntimeRpcResult } from '../../../runtime/rpc/calls/runtime-rpc-result'
 import type {
   NativeChatApi,
   NativeChatAppendedMessages
@@ -8,14 +10,85 @@ import {
   parseRuntimeNativeChatTurnLifecycle
 } from '@/components/native-chat/session/terminal/read/native-chat-runtime-contract'
 import { translate } from '@/i18n/i18n'
-import { callRuntimeResult } from '../../runtime/client/web-runtime-calls'
+import { callEnvironmentEnvelope, callRuntimeResult } from '../../runtime/client/web-runtime-calls'
 import {
   getClientForEnvironment,
-  requireActiveEnvironmentOrNull
+  requireActiveEnvironmentOrNull,
+  requireActiveEnvironment
 } from '../../runtime/client/web-runtime-session'
 
 export function createWebNativeChatApi(): NativeChatApi {
+  const tickets = new Map<string, { id: string; revision: number; runtimeId: string }>()
   return {
+    preparePtyTranslation: async (input) => {
+      const environment = requireActiveEnvironment()
+      const revision = environment.pairingRevision ?? environment.createdAt
+      const status = await callEnvironmentEnvelope(
+        environment.id,
+        'status.get',
+        undefined,
+        15_000,
+        revision
+      )
+      unwrapRuntimeRpcResult(status)
+      const runtimeId = status._meta?.runtimeId
+      if (!runtimeId) {
+        throw new Error('This host cannot verify reviewed sends. Your draft has been kept.')
+      }
+      const ticket = unwrapRuntimeRpcResult(
+        await callEnvironmentEnvelope<NativeChatPtyTranslationTicket>(
+          environment.id,
+          'nativeChat.preparePtyTranslation',
+          input,
+          15_000,
+          revision,
+          runtimeId
+        )
+      )
+      if (tickets.size >= 256) {
+        tickets.delete(tickets.keys().next().value!)
+      }
+      tickets.set(ticket.token, { id: environment.id, revision, runtimeId })
+      return ticket
+    },
+    writePtyTranslation: async (input) => {
+      const owner = tickets.get(input.token)
+      const active = requireActiveEnvironmentOrNull()
+      if (
+        !owner ||
+        active?.id !== owner.id ||
+        (active.pairingRevision ?? active.createdAt) !== owner.revision
+      ) {
+        throw new Error('The execution host changed. Review the draft again.')
+      }
+      return unwrapRuntimeRpcResult(
+        await callEnvironmentEnvelope<boolean>(
+          owner.id,
+          'nativeChat.writePtyTranslation',
+          input,
+          15_000,
+          owner.revision,
+          owner.runtimeId
+        )
+      )
+    },
+    settlePtyTranslation: async (input) => {
+      const owner = tickets.get(input.token)
+      if (!owner) {
+        throw new Error('The reviewed send is unavailable.')
+      }
+      tickets.delete(input.token)
+      unwrapRuntimeRpcResult(
+        await callEnvironmentEnvelope(
+          owner.id,
+          'nativeChat.settlePtyTranslation',
+          input,
+          15_000,
+          owner.revision,
+          owner.runtimeId
+        )
+      )
+    },
     // The full output stays on the host that ran the agent; the web client shows the message.
     getConversationNameFailureOutput: async () => null,
     readSession: async (agent, sessionId, limit, transcriptPath, options) =>

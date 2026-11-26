@@ -7,6 +7,8 @@ import { readNativeChatInputLine } from './native-chat-paste-landed'
 export const NATIVE_CHAT_CLEAR_CONFIRM_MS = 140
 
 export type NativeChatSendOptions = {
+  write?: (data: string) => Promise<boolean>
+  stopOnUnconfirmed?: boolean
   /** The host refused a write; nothing after it was sent. */
   onWriteRejected?: () => void
   /** A write's acknowledgment was lost; it may or may not have landed. */
@@ -22,6 +24,10 @@ export type NativeChatSendOptions = {
 /** Clear a cancelled send's own body; the pre-send clear is sized for the old line, not the body. */
 export function clearUnsubmittedAgentInput(ptyId: string, options?: NativeChatSendOptions): void {
   if (options?.clearInput === '' || options?.clearInput === null) {
+    return
+  }
+  if (options?.write) {
+    void options.write(AGENT_TUI_CLEAR_INPUT_MAX).catch(() => {})
     return
   }
   sendRuntimePtyInput(ptyId, AGENT_TUI_CLEAR_INPUT_MAX, 'driving')
@@ -52,10 +58,20 @@ export function clearThenWrite(
   }
   // Time the gap from the host's acknowledgment so transport latency cannot rejoin clear and body.
   const clearAlone = (bytes: string, then: () => void): void => {
-    void sendRuntimePtyInputVerified(ptyId, bytes, 'driving').then(
+    const write =
+      options?.write ?? ((data: string) => sendRuntimePtyInputVerified(ptyId, data, 'driving'))
+    void write(bytes).then(
       // Through delay so a send cancelled meanwhile stays silent.
       (accepted) => delay(accepted ? NATIVE_CHAT_CLEAR_CONFIRM_MS : 0, accepted ? then : refuse),
-      () => delay(NATIVE_CHAT_CLEAR_CONFIRM_MS, then)
+      () => {
+        if (options?.write) {
+          options.onWriteUnconfirmed?.()
+          options.onDeliverySettled?.(false)
+          rejectClear()
+        } else {
+          delay(NATIVE_CHAT_CLEAR_CONFIRM_MS, then)
+        }
+      }
     )
   }
   clearAlone(options?.clearInput ?? AGENT_TUI_CLEAR_INPUT_MAX, () => {

@@ -47,7 +47,7 @@ export function sendNativeChatMessage(
   text: string,
   options?: NativeChatSendOptions
 ): NativeChatSendHandle {
-  if (options?.onWriteRejected || options?.onDeliverySettled) {
+  if (options?.write || options?.onWriteRejected || options?.onDeliverySettled) {
     return sendNativeChatObservedWrites(
       ptyId,
       [

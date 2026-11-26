@@ -1,3 +1,4 @@
+import type { ChatTranslationProvenance } from '../../../../../shared/chat-translation/chat-translation-types'
 import type { AgentType } from '../../../../../shared/agent-status/contracts/agent-status-types'
 import type { NativeChatAfterStopSend } from './submit/native-chat-composer-target'
 import type { NativeChatOptimisticSendOutcome } from '../session/terminal/delivery/native-chat-optimistic-send-outcome'
@@ -43,7 +44,12 @@ export type NativeChatComposerProps = {
   /** False while only the Stop button may interrupt the turn. */
   escapeStops?: boolean
   /** Render an optimistic echo until the real transcript turn lands. */
-  onOptimisticSend?: (text: string, imagePaths?: string[]) => string | undefined
+  onOptimisticSend?: (
+    text: string,
+    imagePaths?: string[],
+    recovery?: boolean,
+    translation?: ChatTranslationProvenance
+  ) => string | undefined
   /** Settle an optimistic echo whose write was refused or never acknowledged. */
   optimisticSendOutcome?: NativeChatOptimisticSendOutcome
   /** Remove an optimistic echo when its delayed submit is canceled. */

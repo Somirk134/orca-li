@@ -67,7 +67,8 @@ function Preview({ pty = false }: { pty?: boolean }): React.JSX.Element {
     setDraft,
     setCaret
   })
-  const sendPty = useNativeChatPtyComposerSend({
+  const { sendReviewedPty } = useNativeChatPtyComposerSend({
+    paneKey: 'bilingual-fixture-pane',
     agent: 'codex',
     draft,
     draftScopeKey: scope,
@@ -95,7 +96,7 @@ function Preview({ pty = false }: { pty?: boolean }): React.JSX.Element {
     presentationKey: 'fixture',
     structuredTransport: pty ? undefined : transport,
     sendStructured,
-    sendPty
+    sendReviewedPty
   })
   return (
     <div className="native-chat-appearance space-y-3 p-4 text-sm text-chat-foreground">
@@ -134,9 +135,26 @@ function setup(): void {
   writes = []
   structuredSends = 0
   openNativeChatEditDraft(scope, { text: original, images: [] })
-  window.api.pty.write = (_id, data) => {
-    writes.push(data)
+  window.api.pty.write = () => {
+    throw new Error('Reviewed sends must use a durable ticket')
   }
+  window.api.nativeChat.preparePtyTranslation = async (input) => {
+    if (
+      input.translation.originalText !== original ||
+      input.translation.submittedText !== translated
+    ) {
+      throw new Error('Missing durable original')
+    }
+    return { token: 'fixture-ticket' }
+  }
+  window.api.nativeChat.writePtyTranslation = async ({ token, data }) => {
+    if (token !== 'fixture-ticket') {
+      throw new Error('Missing write ticket')
+    }
+    writes.push(data)
+    return true
+  }
+  window.api.nativeChat.settlePtyTranslation = async () => {}
 }
 async function send(frame: HTMLElement): Promise<void> {
   Array.from(frame.querySelectorAll('button'))
@@ -183,6 +201,28 @@ export const staleDraft = defineFixture({
     await new Promise(requestAnimationFrame)
     if (structuredSends !== 0 || !frame.textContent?.includes('Stale review refused')) {
       throw new Error('Stale review was not refused')
+    }
+  }
+})
+
+export const ptyUnavailable = defineFixture({
+  width: 390,
+  setup: () => {
+    setup()
+    window.api.nativeChat.preparePtyTranslation = undefined
+  },
+  render: () => <Preview pty />,
+  interact: async (frame) => {
+    Array.from(frame.querySelectorAll('button'))
+      .find((button) => button.textContent === 'Send reviewed')
+      ?.click()
+    await new Promise(requestAnimationFrame)
+    if (
+      writes.length ||
+      !frame.querySelector('[data-fixture-draft]')?.textContent?.includes(original) ||
+      frame.querySelector('[role="status"]')?.textContent !== 'Refused'
+    ) {
+      throw new Error('Unavailable host consumed the draft')
     }
   }
 })

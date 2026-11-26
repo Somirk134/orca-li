@@ -2,6 +2,8 @@ import { sessionCrewChanges } from '../../orchestration/crew/crew-changes'
 // Launch admission opens the single-writer store before chat-host installation; both must reuse this instance.
 
 import { existsSync } from 'node:fs'
+import { access } from 'node:fs/promises'
+import { isDefinitiveAbsence } from '../../../../shared/errors/definitive-filesystem-absence'
 import {
   journalDatabasePath,
   journalDomainDatabasePath
@@ -32,6 +34,11 @@ export type OpenedAgentSessionRecordStore = {
   store: AgentSessionRecordStore
 }
 
+export type CapturedAgentSessionRecordStore = {
+  opened: Promise<OpenedAgentSessionRecordStore | null>
+  release: () => void
+}
+
 type RecordStoreSlot = {
   stateDirectory: string
   opened: Promise<OpenedAgentSessionRecordStore>
@@ -40,9 +47,11 @@ type RecordStoreSlot = {
   database?: JournalSqlDatabase
   retire?: (opened: OpenedAgentSessionRecordStore | null) => Promise<void>
   retiring?: Promise<void>
+  captures: Set<Promise<void>>
 }
 
 let opening: RecordStoreSlot | null = null
+let retirementGeneration = 0
 const pendingDatabaseClose = new Set<JournalSqlDatabase>()
 
 /** Keep failed standalone/open-failure closes owned until a later stop or open retries them. */
@@ -73,6 +82,7 @@ export function openAgentSessionRecordStoreOnce(
   }
   const slot: RecordStoreSlot = {
     stateDirectory: location.stateDirectory,
+    captures: new Set(),
     opened: openRecordStore(location).then(
       (opened) => {
         if (opened.journalDatabase.readOnly) {
@@ -117,6 +127,61 @@ export function peekOpenedAgentSessionRecordStore(): AgentSessionRecordStore | n
   return opening?.store ?? null
 }
 
+/** Pin this profile until destructive work settles; absent journals need no writer. */
+export function captureAgentSessionRecordStore(
+  location: AgentSessionRecordStoreLocation
+): CapturedAgentSessionRecordStore {
+  const generation = retirementGeneration
+  let released = false
+  let releaseCapture = () => {}
+  const retain = (): Promise<OpenedAgentSessionRecordStore> => {
+    if (released || generation !== retirementGeneration || opening?.retire) {
+      return Promise.reject(new Error('agent_session_record_store_retiring'))
+    }
+    if (opening && opening.stateDirectory !== location.stateDirectory) {
+      return Promise.reject(new Error('agent_session_record_store_location_changed'))
+    }
+    const opened = openAgentSessionRecordStoreOnce(location)
+    const slot = opening
+    if (!slot) {
+      return Promise.reject(new Error('agent_session_record_store_unavailable'))
+    }
+    const capture = Promise.withResolvers<void>()
+    slot.captures.add(capture.promise)
+    releaseCapture = () => {
+      slot.captures.delete(capture.promise)
+      capture.resolve()
+    }
+    return opened
+  }
+  const opened = opening
+    ? retain()
+    : (async () => {
+        for (const path of [
+          journalDomainDatabasePath(location.stateDirectory),
+          journalDatabasePath(location.stateDirectory)
+        ]) {
+          try {
+            await access(path)
+          } catch (error) {
+            if (isDefinitiveAbsence(error)) {
+              continue
+            }
+            throw error
+          }
+          return retain()
+        }
+        return opening || generation !== retirementGeneration ? retain() : null
+      })()
+  return {
+    opened,
+    release: () => {
+      released = true
+      releaseCapture()
+    }
+  }
+}
+
 // The Resource Manager names a chat's row from its record, read only for chats with a live process.
 setAgentProcessChatReader((agentSessionId) => {
   const record = peekOpenedAgentSessionRecordStore()?.getRecord(agentSessionId)
@@ -158,6 +223,7 @@ async function openRecordStore(
 export function retireAgentSessionRecordStore(
   retire: (opened: OpenedAgentSessionRecordStore | null) => Promise<void>
 ): Promise<void> {
+  retirementGeneration += 1
   const slot = opening
   if (!slot) {
     return retire(null)
@@ -176,7 +242,10 @@ function finishRetirement(slot: RecordStoreSlot): Promise<void> {
     const retire = slot.retire!
     slot.retiring = slot.opened
       .catch(() => null)
-      .then(retire)
+      .then(async (opened) => {
+        await Promise.all(slot.captures)
+        await retire(opened)
+      })
       .then(() => {
         if (opening === slot) {
           opening = null

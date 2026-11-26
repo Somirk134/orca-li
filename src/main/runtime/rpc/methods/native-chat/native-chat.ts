@@ -1,3 +1,15 @@
+import {
+  preparePtyTranslation,
+  writePtyTranslation,
+  settlePtyTranslation,
+  enrichPtyTranslationMessages,
+  subscribePtyTranslationHistory
+} from '../../../../native-chat/translation/pty-translation-service'
+import {
+  NativeChatPtyTranslationPrepareParams,
+  NativeChatPtyTranslationWriteParams,
+  NativeChatPtyTranslationSettleParams
+} from '../../../../../shared/rpc-contract/native-chat/native-chat-params'
 import type { NativeChatMessage } from '../../../../../shared/native-chat/native-chat-types'
 
 import type {
@@ -5,7 +17,6 @@ import type {
   NativeChatTranscriptPage
 } from '../../../../../shared/native-chat/transcript/streaming/native-chat-transcript-frames'
 import { resolveNativeChatTranscriptAgent } from '../../../../../shared/native-chat/native-chat-agent-support'
-import { subscribeNativeChatTranscript } from '../../../../native-chat/transcript-watch'
 import { readNativeChatTranscriptTail } from '../../../../native-chat/transcript-tail-reader'
 import type {
   NativeChatTranscriptSubscription,
@@ -91,20 +102,39 @@ function resumeIndex(
 
 export const NATIVE_CHAT_METHODS = [
   defineMethod({
+    name: 'nativeChat.preparePtyTranslation',
+    permission: 'workspace',
+    params: NativeChatPtyTranslationPrepareParams,
+    handler: (input, { runtime }) => preparePtyTranslation(runtime, input)
+  }),
+  defineMethod({
+    name: 'nativeChat.writePtyTranslation',
+    permission: 'workspace',
+    params: NativeChatPtyTranslationWriteParams,
+    handler: (input, { runtime }) => writePtyTranslation(runtime, input)
+  }),
+  defineMethod({
+    name: 'nativeChat.settlePtyTranslation',
+    permission: 'workspace',
+    params: NativeChatPtyTranslationSettleParams,
+    handler: (input, { runtime }) => settlePtyTranslation(runtime, input)
+  }),
+  defineMethod({
     name: 'nativeChat.readSession',
     permission: 'workspace',
     params: NativeChatSession,
     handler: async (params, { runtime, clientKind, signal }) => {
       const limit = params.limit ?? MOBILE_NATIVE_CHAT_DEFAULT_WINDOW
+      const transcriptPath = nativeChatTranscriptPathOnExecutionHost(
+        runtime.getAgentProviderSessionRows(),
+        params.sessionId,
+        params.transcriptPath
+      )
       const result = await readNativeChatTranscriptTail(
         {
           agent: params.agent,
           sessionId: params.sessionId,
-          transcriptPath: nativeChatTranscriptPathOnExecutionHost(
-            runtime.getAgentProviderSessionRows(),
-            params.sessionId,
-            params.transcriptPath
-          ),
+          transcriptPath,
           limit,
           beforeOffset: params.beforeOffset,
           sourceOrder: params.capabilities?.transcriptSourceOrder === 1
@@ -114,7 +144,11 @@ export const NATIVE_CHAT_METHODS = [
       return 'messages' in result
         ? {
             ...pageForClient(
-              result.messages,
+              await enrichPtyTranslationMessages(
+                runtime,
+                { ...params, transcriptPath },
+                result.messages
+              ),
               result.hasMore,
               result.beforeOffset,
               clientKind,
@@ -235,7 +269,11 @@ export const NATIVE_CHAT_METHODS = [
       }
       let subscription: NativeChatTranscriptSubscription
       try {
-        subscription = await subscribeNativeChatTranscript(subscribeArgs, setupController.signal)
+        subscription = await subscribePtyTranslationHistory(
+          runtime,
+          subscribeArgs,
+          setupController.signal
+        )
       } catch (error) {
         if (closed || setupController.signal.aborted) {
           return

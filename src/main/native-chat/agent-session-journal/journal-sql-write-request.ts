@@ -88,7 +88,13 @@ export function journalSqlWriteDurability(
     return 'retirement'
   }
   return requests.some(
-    (request) => request.command.type === 'write' && request.command.command.forkInstall
+    (request) =>
+      (request.command.type === 'write' && request.command.command.forkInstall) ||
+      (request.command.type === 'maintenance' &&
+        request.command.operation.kind === 'pty-translation' &&
+        (request.command.operation.operation.action === 'prepare' ||
+          request.command.operation.operation.action === 'claim' ||
+          request.command.operation.operation.action === 'delete'))
   )
     ? 'full'
     : 'normal'

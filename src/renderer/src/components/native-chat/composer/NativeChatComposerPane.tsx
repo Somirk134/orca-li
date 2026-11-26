@@ -237,7 +237,8 @@ export const NativeChatComposerPane = forwardRef<ComposerHandle, C.NativeChatCom
       clearImageAttachments,
       setNotice
     }
-    const sendPty = useNativeChatPtyComposerSend({
+    const { sendPty, sendReviewedPty } = useNativeChatPtyComposerSend({
+      paneKey,
       draftScopeKey,
       ...ptyCommandRouting,
       draft,
@@ -260,6 +261,7 @@ export const NativeChatComposerPane = forwardRef<ComposerHandle, C.NativeChatCom
       disabled,
       presentationKey,
       sendPty,
+      sendReviewedPty,
       sendStructured,
       submitEmpty: launchPrompt?.onEmptySubmit,
       orcaCommands: pending || launchPrompt ? undefined : orcaCommands,

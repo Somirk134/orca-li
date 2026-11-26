@@ -1,3 +1,4 @@
+import { ChatTranslationProvenanceSchema } from '../../chat-translation/chat-translation-provenance'
 import { z } from 'zod'
 import type { AgentType } from '../../agent-status/contracts/agent-status-types'
 
@@ -50,3 +51,42 @@ export const NativeChatUnsubscribe = z.object({
 })
 
 export const MOBILE_NATIVE_CHAT_MAX_WINDOW = 2000
+
+const PtyTranslationToken = z.string().uuid()
+export const NativeChatPtyTranslationPrepareParams = z
+  .object({
+    paneKey: z.string().min(1).max(1024),
+    agent: z.string().min(1).max(80),
+    ptyId: z.string().min(1).max(1024).optional(),
+    terminal: z.string().min(1).max(1024).optional(),
+    translation: ChatTranslationProvenanceSchema,
+    imagePaths: z.array(z.string().min(1).max(32768)).max(32)
+  })
+  .strict()
+  .refine((value) => Boolean(value.ptyId) !== Boolean(value.terminal), {
+    message: 'An exact execution owner is required.'
+  })
+  .refine(
+    (value) =>
+      value.translation.submittedText.trim().length > 0 &&
+      !value.translation.submittedText.trimStart().startsWith('/'),
+    {
+      message: 'A translated message is required.'
+    }
+  )
+export const NativeChatPtyTranslationWriteParams = z
+  .object({
+    token: PtyTranslationToken,
+    sequence: z.number().int().min(0).max(128),
+    data: z
+      .string()
+      .min(1)
+      .max(1024 * 1024)
+  })
+  .strict()
+export const NativeChatPtyTranslationSettleParams = z
+  .object({
+    token: PtyTranslationToken,
+    outcome: z.enum(['submitted', 'uncertain', 'not-submitted'])
+  })
+  .strict()

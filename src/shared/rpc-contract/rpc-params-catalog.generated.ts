@@ -429,7 +429,13 @@ import {
   McpServerUpdate,
   McpServersList
 } from './mcp-servers-params'
-import { NativeChatSession, NativeChatUnsubscribe } from './native-chat/native-chat-params'
+import {
+  NativeChatPtyTranslationPrepareParams,
+  NativeChatPtyTranslationSettleParams,
+  NativeChatPtyTranslationWriteParams,
+  NativeChatSession,
+  NativeChatUnsubscribe
+} from './native-chat/native-chat-params'
 import {
   NetworkMonitorConfigureParams,
   NetworkMonitorListActivityParams
@@ -1320,9 +1326,12 @@ export const RPC_PARAMS_BY_METHOD = {
   'mcpServers.signIn.wait': McpServerSignInWait,
   'mcpServers.signOut': McpServerTarget,
   'mcpServers.update': McpServerUpdate,
+  'nativeChat.preparePtyTranslation': NativeChatPtyTranslationPrepareParams,
   'nativeChat.readSession': NativeChatSession,
+  'nativeChat.settlePtyTranslation': NativeChatPtyTranslationSettleParams,
   'nativeChat.subscribe': NativeChatSession,
   'nativeChat.unsubscribe': NativeChatUnsubscribe,
+  'nativeChat.writePtyTranslation': NativeChatPtyTranslationWriteParams,
   'network.browserTunnel': BrowserNetworkTunnelAttachParams,
   'network.portForward': NetworkPortForwardAttachParams,
   'networkMonitor.clearActivity': null,

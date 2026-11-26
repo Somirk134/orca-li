@@ -1,3 +1,4 @@
+import type { ChatTranslationProvenance } from '../../../../../../../shared/chat-translation/chat-translation-types'
 import type { NativeChatComposerHandle } from '../../../composer/native-chat-composer-types'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { returnMessageToComposer } from '../../structured/delivery/structured-agent-session-message-hand-back'
@@ -72,12 +73,18 @@ export function useNativeChatPendingDelivery(args: {
     save((entries) => prunePendingSends(releaseEmptyTranscriptClaims(entries, sessionId), messages))
   }, [messages, save, sessionId])
   const record = useCallback(
-    (text: string, imagePaths?: string[], recovery = false) => {
+    (
+      text: string,
+      imagePaths?: string[],
+      recovery = false,
+      translation?: ChatTranslationProvenance
+    ) => {
       const sentAt = Date.now()
       const boundary = messages.at(-1)
       const entry: NativeChatPendingSend = {
         id: nextNativeChatPendingSendId(sentAt),
         text,
+        ...(translation ? { translation } : {}),
         ...(recovery ? { recovery: true } : {}),
         sentAt,
         ...(workingEpoch !== undefined ? { queuedDuringWorkingEpoch: workingEpoch } : {}),
@@ -184,7 +191,7 @@ export function useNativeChatPendingDelivery(args: {
       }
       result.set(`pending:${entry.id}`, {
         text: t('components.native-chat.messageNotSent', 'Message not sent'),
-        ...(composerRef
+        ...(composerRef && !entry.translation
           ? {
               onSend: () => {
                 if (composerRef.current?.resend?.(entry.text, entry.imagePaths)) {
@@ -196,7 +203,7 @@ export function useNativeChatPendingDelivery(args: {
         onEdit: () => {
           if (
             returnMessageToComposer(paneKey, `pending-${entry.id}`, [
-              { type: 'text', text: entry.text },
+              { type: 'text', text: entry.translation?.originalText ?? entry.text },
               ...(entry.imagePaths ?? []).map((path) => ({ type: 'image-ref' as const, path }))
             ])
           ) {

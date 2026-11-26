@@ -65,7 +65,10 @@ export function sendNativeChatObservedWrites(
             return
           }
           markWriteStarted()
-          void sendRuntimePtyInputVerified(ptyId, write.data, 'driving', writeOptions)
+          const writeBytes =
+            options.write ??
+            ((data: string) => sendRuntimePtyInputVerified(ptyId, data, 'driving', writeOptions))
+          void writeBytes(write.data)
             .then((accepted) => {
               if (isCancelled()) {
                 return

@@ -228,7 +228,7 @@ export async function registerCoreHandlers(
     configureRuntimeAiVaultSessionDelete((environmentId, args) =>
       deleteRuntimeAiVaultSession(getRuntimeEnvironmentRegistryRoot(), environmentId, args)
     )
-    registerNativeChatHandlers()
+    registerNativeChatHandlers(runtime)
     registerChatTranslationHandlers(store)
     registerClipboardHandlers((path) => resolveDesktopAuthorizedPath(path, store), {
       localChatAttachmentStore: async () => {

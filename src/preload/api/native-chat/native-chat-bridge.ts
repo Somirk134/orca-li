@@ -1,3 +1,8 @@
+import type {
+  NativeChatPtyTranslationPrepare,
+  NativeChatPtyTranslationWrite,
+  NativeChatPtyTranslationSettle
+} from '../../../shared/native-chat/translation/native-chat-pty-translation'
 import { ipcRenderer } from 'electron'
 import type {
   NativeChatAppendedPayload,
@@ -13,6 +18,12 @@ import {
 } from '../../../shared/native-chat/visuals/native-chat-visual-shell'
 
 export const nativeChatApi = {
+  preparePtyTranslation: (input: NativeChatPtyTranslationPrepare) =>
+    ipcRenderer.invoke('nativeChat:preparePtyTranslation', input),
+  writePtyTranslation: (input: NativeChatPtyTranslationWrite) =>
+    ipcRenderer.invoke('nativeChat:writePtyTranslation', input),
+  settlePtyTranslation: (input: NativeChatPtyTranslationSettle) =>
+    ipcRenderer.invoke('nativeChat:settlePtyTranslation', input),
   // Acknowledge the in-memory snapshot before guest creation can start its preload.
   publishVisualGuestTheme: (theme: NativeChatVisualTheme): void => {
     ipcRenderer.sendSync(NATIVE_CHAT_VISUAL_GUEST_THEME_PUBLISH, theme)

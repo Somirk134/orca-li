@@ -1,3 +1,4 @@
+import type { NativeChatPtyTranslationApi } from '../../../shared/native-chat/translation/native-chat-pty-translation'
 import type { AgentType } from '../../../shared/agent-status/contracts/agent-status-types'
 import type { NativeChatVisualTheme } from '../../../shared/native-chat/visuals/native-chat-visual-shell'
 import type {
@@ -64,7 +65,7 @@ export type NativeChatReadSessionOptions = {
   beforeOffset?: number
 }
 
-export type NativeChatApi = {
+export type NativeChatApi = NativeChatPtyTranslationApi & {
   /** Desktop-only appearance snapshot for ordinary chat-created HTML file guests. */
   publishVisualGuestTheme?: (theme: NativeChatVisualTheme) => void
   /** Reads the latest limit turns; the hook-reported transcriptPath takes precedence over ID globbing. */

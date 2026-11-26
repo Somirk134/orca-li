@@ -1,3 +1,6 @@
+import type { ChatTranslationProvenance } from '../../../../../../shared/chat-translation/chat-translation-types'
+import { useLatestHandler } from '@/lib/use-latest-handler'
+import { prepareReviewedPtySend } from '@/runtime/native-chat/translation/pty-translation-transport'
 import type { Dispatch, SetStateAction } from 'react'
 import type { AgentType } from '../../../../../../shared/agent-status/contracts/agent-status-types'
 import type { NativeChatLaunchDraft } from '@/components/native-chat/drafts/native-chat-launch-prompt'
@@ -16,7 +19,7 @@ import {
 } from '../../paste/native-chat-composer-pasted-text-references'
 import { useCallback } from 'react'
 
-import { translate } from '@/i18n/i18n'
+import { useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '../../../../store/index'
 
 import {
@@ -31,7 +34,19 @@ import { isSlashCommandDraft } from '../../../../../../shared/native-chat/input/
 
 import { answerNativeChatCommandInComposer } from '../../session/options/terminal/use-native-chat-local-command-answer'
 
+export type NativeChatReviewedPtySend = (
+  translation: ChatTranslationProvenance,
+  isCurrent: () => boolean
+) => Promise<boolean>
+
+type ReviewedSend = {
+  translation: ChatTranslationProvenance
+  write: (data: string) => Promise<boolean>
+  onHandle: (handle: NativeChatSendHandle) => void
+}
+
 export function useNativeChatPtyComposerSend(args: {
+  paneKey: string
   agent: AgentType
   draft: string
   draftScopeKey: string
@@ -43,7 +58,12 @@ export function useNativeChatPtyComposerSend(args: {
   readTerminalDraft?: () => string | null
   resolveTarget: () => NativeChatResolvedTarget | null
   classifySend: NativeChatPickerState['classifySend']
-  onOptimisticSend?: (text: string, imagePaths?: string[], recovery?: boolean) => string | undefined
+  onOptimisticSend?: (
+    text: string,
+    imagePaths?: string[],
+    recovery?: boolean,
+    translation?: ChatTranslationProvenance
+  ) => string | undefined
   optimisticSendOutcome?: NativeChatOptimisticSendOutcome
   onSlashCommand?: (command: string, output?: string) => void
   onCommandSent?: (command: string, delivery: NativeChatSendHandle) => void
@@ -57,10 +77,12 @@ export function useNativeChatPtyComposerSend(args: {
   clearSkillOrigin: () => void
   clearImageAttachments: () => void
   setNotice: (notice: string | null) => void
-}): (retry?: { text: string; imagePaths?: string[] }, reviewedText?: string) => boolean {
-  return useCallback(
-    (retry, reviewedText) => {
-      let text = retry?.text ?? reviewedText ?? args.draft
+}) {
+  const t = useTranslate()
+  const readCurrent = useLatestHandler(() => args)
+  const sendPty = useCallback(
+    (retry?: { text: string; imagePaths?: string[] }, reviewed?: ReviewedSend) => {
+      let text = retry?.text ?? reviewed?.translation.submittedText ?? args.draft
       const imagePaths =
         retry?.imagePaths ??
         (retry ? [] : args.imageAttachments.map((attachment) => attachment.path))
@@ -75,7 +97,7 @@ export function useNativeChatPtyComposerSend(args: {
       if (!target) {
         return false
       }
-      const classification = retry ? 'chat' : args.classifySend(text)
+      const classification = retry || reviewed ? 'chat' : args.classifySend(text)
       if (classification === 'command' && answerNativeChatCommandInComposer(args)) {
         return false
       }
@@ -83,9 +105,11 @@ export function useNativeChatPtyComposerSend(args: {
         return false
       }
       const submitted = readNativeChatComposerDraft(args.draftScopeKey)
-      text = retry
-        ? resolveNativeChatPastedText(args.draftScopeKey, text)
-        : serializeNativeChatAgentReferences(text, submitted.document, submitted.pastedTextFiles)
+      text = reviewed
+        ? text
+        : retry
+          ? resolveNativeChatPastedText(args.draftScopeKey, text)
+          : serializeNativeChatAgentReferences(text, submitted.document, submitted.pastedTextFiles)
       const { sendOptions: launchSendOptions } = resolveNativeChatLaunchDraftSend({
         launchDraft: args.launchDraft,
         launchDraftResolved: args.launchDraftResolved,
@@ -93,14 +117,15 @@ export function useNativeChatPtyComposerSend(args: {
         readInputLine: () => args.readTerminalDraft?.()
       })
       if (launchSendOptions.clearInput === null) {
-        args.setNotice(translate('components.native-chat.messageNotSent', 'Message not sent'))
+        args.setNotice(t('components.native-chat.messageNotSent', 'Message not sent'))
         return false
       }
       let pendingId: string | undefined
       const sendOptions =
-        args.agent === 'claude' && classification === 'chat'
+        (reviewed || args.agent === 'claude') && classification === 'chat'
           ? {
               ...launchSendOptions,
+              ...(reviewed ? { write: reviewed.write, stopOnUnconfirmed: true } : {}),
               onWriteRejected: () => {
                 if (pendingId) {
                   args.optimisticSendOutcome?.reject(pendingId)
@@ -145,10 +170,15 @@ export function useNativeChatPtyComposerSend(args: {
           }
         }
       } else {
-        pendingId = args.onOptimisticSend?.(text, imagePaths, retry !== undefined)
+        pendingId = args.onOptimisticSend?.(
+          text,
+          imagePaths,
+          retry !== undefined,
+          reviewed?.translation
+        )
         if (pendingHandle) {
           args.trackPendingSend(pendingHandle, pendingId)
-          if (retry && pendingId) {
+          if ((retry || reviewed) && pendingId) {
             const id = pendingId
             void pendingHandle.outcome?.then((outcome) => {
               if (outcome === 'not-submitted') {
@@ -161,6 +191,9 @@ export function useNativeChatPtyComposerSend(args: {
         }
       }
 
+      if (reviewed && pendingHandle) {
+        reviewed.onHandle(pendingHandle)
+      }
       args.onSubmitted?.()
       if (!retry) {
         args.setDraft('')
@@ -172,6 +205,60 @@ export function useNativeChatPtyComposerSend(args: {
       }
       return true
     },
-    [args]
+    [args, t]
   )
+  const sendReviewedPty: NativeChatReviewedPtySend = (translation, isCurrent) => {
+    const target = args.resolveTarget()
+    const savedDraft = readNativeChatComposerDraft(args.draftScopeKey)
+    const imagePaths = args.imageAttachments.map((attachment) => attachment.path)
+    if (!target || args.disabled || args.isDispatchingSessionOption || !isCurrent()) {
+      return Promise.resolve(false)
+    }
+    return prepareReviewedPtySend(target.ptyId, {
+      paneKey: args.paneKey,
+      agent: args.agent,
+      translation,
+      imagePaths
+    })
+      .then(async (prepared) => {
+        const current = readCurrent()
+        if (
+          !isCurrent() ||
+          current.disabled ||
+          current.isDispatchingSessionOption ||
+          current.agent !== args.agent ||
+          current.paneKey !== args.paneKey ||
+          current.draft !== args.draft ||
+          current.draftScopeKey !== args.draftScopeKey ||
+          readNativeChatComposerDraft(args.draftScopeKey) !== savedDraft ||
+          current.resolveTarget()?.ptyId !== target.ptyId ||
+          JSON.stringify(current.imageAttachments.map((attachment) => attachment.path)) !==
+            JSON.stringify(imagePaths)
+        ) {
+          await prepared.settle('not-submitted')
+          return false
+        }
+        const accepted = sendPty(undefined, {
+          translation,
+          write: prepared.write,
+          onHandle: (handle) => {
+            void handle.outcome?.then((outcome) => prepared.settle(outcome)).catch(() => {})
+          }
+        })
+        if (!accepted) {
+          await prepared.settle('not-submitted')
+        }
+        return accepted
+      })
+      .catch(() => {
+        readCurrent().setNotice(
+          t(
+            'components.native-chat.translation.ptyOwnerUnavailable',
+            'The execution owner or provider session could not be verified. Your draft has been kept.'
+          )
+        )
+        return false
+      })
+  }
+  return { sendPty, sendReviewedPty }
 }

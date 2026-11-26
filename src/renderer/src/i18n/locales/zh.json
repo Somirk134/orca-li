@@ -17064,6 +17064,7 @@
         "handedTo": "已交给"
       },
       "translation": {
+        "ptyOwnerUnavailable": "无法验证执行主机或提供方会话，草稿已保留。",
         "errors": {
           "invalidUrl": "请输入有效的翻译接口地址。",
           "secureUrl": "翻译接口需使用 HTTPS，本机地址可使用 HTTP，且地址中不能包含登录凭据。",

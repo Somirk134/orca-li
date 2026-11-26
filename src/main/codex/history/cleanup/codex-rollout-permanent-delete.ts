@@ -1,4 +1,5 @@
-import { rm, unlink } from 'node:fs/promises'
+import { captureLocalAgentSessionRecordStore } from '../../../runtime/agent-session/records/local-agent-session-record-store-startup-open'
+import { realpath, rm, unlink } from 'node:fs/promises'
 import { join } from 'node:path'
 import type { AiVaultAgent } from '../../../../shared/ai-vault/contracts/ai-vault-types'
 import { invalidateDeletedAiVaultSessionPaths } from '../../../ai-vault/deletion/host-session-delete'
@@ -28,14 +29,20 @@ type DeleteResult = { deleted: number; failed: number; freedBytes: number }
 
 async function removeName(
   path: string,
-  protectedRoots: readonly ProtectedRoot[]
+  protectedRoots: readonly ProtectedRoot[],
+  translationPaths: string[]
 ): Promise<boolean> {
   try {
     if (!(await isOutsideProtectedRoots(path, protectedRoots))) {
       return false
     }
     // Unlink only ever removes the name: never a folder, never a link's target.
+    const canonical = await realpath(path).catch(() => null)
     await unlink(path)
+    translationPaths.push(path)
+    if (canonical) {
+      translationPaths.push(canonical)
+    }
     return true
   } catch (error) {
     if (isDefinitiveAbsence(error)) {
@@ -64,6 +71,7 @@ async function deleteRollout(
   references: CodexRolloutHistoryReferences,
   result: DeleteResult,
   deletedPaths: string[],
+  translationPaths: string[],
   released: string[]
 ): Promise<DeleteOutcome> {
   const release = await holdCodexRolloutForDeletion(target.filePath)
@@ -160,7 +168,7 @@ async function deleteRollout(
           return 'done'
         }
         // A name reached into the import folder stays: the user's copy survives there anyway.
-        if (await removeName(state.path, protectedRoots)) {
+        if (await removeName(state.path, protectedRoots, translationPaths)) {
           removed.push(state)
           deletedPaths.push(state.path)
         }
@@ -214,62 +222,80 @@ export async function deleteCodexRolloutsPermanently(
   // The cheap part of `shouldDelete`, asked once more right before the unlink.
   stillAllowed: () => Promise<boolean> = async () => true
 ): Promise<DeleteResult> {
-  const result: DeleteResult = { deleted: 0, failed: 0, freedBytes: 0 }
-  const deletedPaths: string[] = []
-  const references =
-    sweepReferences ?? createCodexRolloutHistoryReferences(codexRolloutHistoryCachePath())
+  const capture = captureLocalAgentSessionRecordStore()
   try {
-    // The first full read happens here, before any rollout is held from a resume, and only when
-    // some target isn't open in Codex: those are skipped before anything else is read.
-    await listHomes()
-      .then(async ({ homes }) => {
-        for (const target of targets) {
-          const stem = rolloutStem(homes, target.filePath)
-          if (stem && !(await isOpenInCodex(homes, stem))) {
-            await references.prepare(homes)
-            return
+    const translationRecords = (await capture.opened)?.store ?? null
+    const result: DeleteResult = { deleted: 0, failed: 0, freedBytes: 0 }
+    const deletedPaths: string[] = []
+    const translationPaths: string[] = []
+    const references =
+      sweepReferences ?? createCodexRolloutHistoryReferences(codexRolloutHistoryCachePath())
+    try {
+      // The first full read happens here, before any rollout is held from a resume, and only when
+      // some target isn't open in Codex: those are skipped before anything else is read.
+      await listHomes()
+        .then(async ({ homes }) => {
+          for (const target of targets) {
+            const stem = rolloutStem(homes, target.filePath)
+            if (stem && !(await isOpenInCodex(homes, stem))) {
+              await references.prepare(homes)
+              return
+            }
+          }
+        })
+        .catch((error: unknown) => {
+          if (error instanceof Error && error.name === 'AbortError') {
+            throw error
+          }
+        })
+      let pending = [...targets]
+      const waiting = new Map<string, RolloutTarget[]>()
+      // A parent is retried once its last fork went, so a chain takes one attempt per link.
+      while (pending.length > 0) {
+        const released: string[] = []
+        for (const target of pending) {
+          const outcome = await deleteRollout(
+            target,
+            listHomes,
+            shouldDelete,
+            stillAllowed,
+            references,
+            result,
+            deletedPaths,
+            translationPaths,
+            released
+          )
+          if (outcome !== 'done') {
+            waiting.set(outcome.referencedId, [
+              ...(waiting.get(outcome.referencedId) ?? []),
+              target
+            ])
           }
         }
-      })
-      .catch((error: unknown) => {
-        if (error instanceof Error && error.name === 'AbortError') {
-          throw error
+        pending = released.flatMap((rolloutId) => {
+          const ready = waiting.get(rolloutId) ?? []
+          waiting.delete(rolloutId)
+          return ready
+        })
+      }
+    } finally {
+      try {
+        if (!sweepReferences) {
+          await references.save()
         }
-      })
-    let pending = [...targets]
-    const waiting = new Map<string, RolloutTarget[]>()
-    // A parent is retried once its last fork went, so a chain takes one attempt per link.
-    while (pending.length > 0) {
-      const released: string[] = []
-      for (const target of pending) {
-        const outcome = await deleteRollout(
-          target,
-          listHomes,
-          shouldDelete,
-          stillAllowed,
-          references,
-          result,
+      } finally {
+        await invalidateDeletedAiVaultSessionPaths(
           deletedPaths,
-          released
+          translationRecords,
+          translationPaths
         )
-        if (outcome !== 'done') {
-          waiting.set(outcome.referencedId, [...(waiting.get(outcome.referencedId) ?? []), target])
+        if (deletedPaths.length > 0) {
+          forgetCodexHistoryDiskUsage()
         }
       }
-      pending = released.flatMap((rolloutId) => {
-        const ready = waiting.get(rolloutId) ?? []
-        waiting.delete(rolloutId)
-        return ready
-      })
     }
+    return result
   } finally {
-    if (!sweepReferences) {
-      await references.save()
-    }
-    await invalidateDeletedAiVaultSessionPaths(deletedPaths)
-    if (deletedPaths.length > 0) {
-      forgetCodexHistoryDiskUsage()
-    }
+    capture.release()
   }
-  return result
 }

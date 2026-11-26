@@ -7,9 +7,16 @@ import {
 } from '../../../native-chat/agent-session-wire/host/structured-agent-session-logger'
 import {
   hasPersistedStructuredAgentSessionStore,
+  captureAgentSessionRecordStore,
   openAgentSessionRecordStoreOnce,
   type AgentSessionRecordStoreLocation
 } from './agent-session-record-store-slot'
+
+export function captureLocalAgentSessionRecordStore(): ReturnType<
+  typeof captureAgentSessionRecordStore
+> {
+  return captureAgentSessionRecordStore(localAgentSessionRecordStoreLocation([]))
+}
 
 /** One startup's saved-chat probe and open attempt; startup restoration consumes it once. */
 export type AgentSessionRecordStoreStartupOpen = {

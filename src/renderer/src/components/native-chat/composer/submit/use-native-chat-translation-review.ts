@@ -1,3 +1,5 @@
+import { useLatestHandler } from '@/lib/use-latest-handler'
+import type { NativeChatReviewedPtySend } from './use-native-chat-pty-composer-send'
 import { useMemo } from 'react'
 import { readNativeChatComposerDraft } from '../../drafts/native-chat-composer-draft-store'
 import { serializeNativeChatAgentReferences } from '../pickers/native-chat-agent-reference-send'
@@ -23,7 +25,7 @@ export function useNativeChatTranslationReview({
   presentationKey,
   structuredTransport,
   sendStructured,
-  sendPty
+  sendReviewedPty
 }: {
   draft: string
   draftScopeKey: string
@@ -32,11 +34,17 @@ export function useNativeChatTranslationReview({
   presentationKey: string
   structuredTransport?: NativeChatStructuredComposerTransport
   sendStructured: NativeChatStructuredComposerSend
-  sendPty: (retry?: { text: string; imagePaths?: string[] }, reviewedText?: string) => boolean
+  sendReviewedPty: NativeChatReviewedPtySend
 }) {
   const savedDraft = readNativeChatComposerDraft(draftScopeKey)
   const images = JSON.stringify(imageAttachments)
   const capturePresentation = structuredTransport?.capturePresentation
+  const readPresentation = useLatestHandler(() => ({
+    presentationKey,
+    savedDraft,
+    images,
+    disabled
+  }))
   const translationReview = useMemo<NativeChatTranslationReview>(
     () => ({
       text: serializeNativeChatAgentReferences(
@@ -47,9 +55,19 @@ export function useNativeChatTranslationReview({
       draft: savedDraft,
       images,
       presentationKey,
-      isCurrent: capturePresentation?.() ?? (() => true)
+      isCurrent:
+        capturePresentation?.() ??
+        (() => {
+          const current = readPresentation()
+          return (
+            !current.disabled &&
+            current.presentationKey === presentationKey &&
+            current.savedDraft === savedDraft &&
+            current.images === images
+          )
+        })
     }),
-    [draft, savedDraft, images, presentationKey, capturePresentation]
+    [draft, savedDraft, images, presentationKey, capturePresentation, readPresentation]
   )
   const sendReviewed = async (
     review: NativeChatTranslationReview,
@@ -71,7 +89,10 @@ export function useNativeChatTranslationReview({
       return false
     }
     if (!structuredTransport) {
-      return sendPty(undefined, translatedText)
+      return sendReviewedPty(
+        { originalText: review.text, submittedText: translatedText },
+        review.isCurrent
+      )
     }
     return sendStructured(translatedText, imageAttachments, {
       translation: { originalText: review.text, submittedText: translatedText }

@@ -18158,6 +18158,7 @@
         "chipLabel": "{{label}}, latest: {{title}}"
       },
       "translation": {
+        "ptyOwnerUnavailable": "The execution owner or provider session could not be verified. Your draft has been kept.",
         "errors": {
           "invalidUrl": "Enter a valid translation endpoint URL.",
           "secureUrl": "Use HTTPS for translation, or HTTP on localhost, without URL credentials.",

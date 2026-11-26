@@ -1,3 +1,7 @@
+import { readSession, type NativeChatReadSessionArgs } from './native-chat-read-session'
+import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import { subscribePtyTranslationHistory } from '../native-chat/translation/pty-translation-history'
+import { registerNativeChatPtyTranslationHandlers } from './native-chat-pty-translation'
 import { DESKTOP_READ_WINDOW } from '../native-chat/transcript-watching/transcript-watch-contract'
 import { ipcMain, type IpcMainEvent, type WebContents } from 'electron'
 import type { AgentType } from '../../shared/agent-status/contracts/agent-status-types'
@@ -6,8 +10,6 @@ import type {
   NativeChatTurnLifecycle
 } from '../../shared/native-chat/native-chat-types'
 
-import { subscribeNativeChatTranscript } from '../native-chat/transcript-watch'
-import { readNativeChatTranscriptTail } from '../native-chat/transcript-tail-reader'
 import type {
   NativeChatTranscriptSubscription,
   SubscribeNativeChatTranscriptArgs
@@ -15,38 +17,6 @@ import type {
 import { abortWhenRendererGone } from './renderer-requests/renderer-lifetime-abort'
 import { getStructuredAgentSessionHost } from '../native-chat/agent-session-wire/host/structured-agent-session-registry'
 import { openNativeChatTranscript } from '../native-chat/transcript-discovery/native-chat-open-wake'
-
-export type NativeChatReadSessionArgs = {
-  agent: AgentType
-  sessionId: string
-  /** Recent-turn window; increase it to page backward. */
-  limit?: number
-  /** Hook-authoritative path when session IDs no longer identify transcript filenames. */
-  transcriptPath?: string
-  /** The user opened or paged this chat: may start its stopped WSL distro (E9). Absent never does. */
-  wakeWslDistro?: boolean
-  /** Provider row cursor for an older page; absent reads the newest window. */
-  beforeOffset?: number
-}
-
-const isTranscriptCursor = (value: unknown): value is number =>
-  typeof value === 'number' && Number.isSafeInteger(value) && value >= 0
-
-async function readSession(args: NativeChatReadSessionArgs) {
-  const { agent, sessionId } = args
-  const limit = args.limit && args.limit > 0 ? Math.floor(args.limit) : DESKTOP_READ_WINDOW
-  const wake = args.wakeWslDistro === true
-  const { transcriptPath, waking } = openNativeChatTranscript(sessionId, args.transcriptPath, wake)
-  await waking
-  return readNativeChatTranscriptTail({
-    agent,
-    sessionId,
-    transcriptPath,
-    limit,
-    beforeOffset: isTranscriptCursor(args.beforeOffset) ? args.beforeOffset : undefined,
-    sourceOrder: true
-  })
-}
 
 export type NativeChatSubscribeArgs = {
   /** Renderer ID unique within WebContents, echoed on updates to route each viewer. */
@@ -179,7 +149,11 @@ function takePendingSubscription(
   return true
 }
 
-async function handleSubscribe(event: IpcMainEvent, args: NativeChatSubscribeArgs): Promise<void> {
+async function handleSubscribe(
+  runtime: OrcaRuntimeService,
+  event: IpcMainEvent,
+  args: NativeChatSubscribeArgs
+): Promise<void> {
   const sender = event.sender
   if (sender.isDestroyed()) {
     return
@@ -261,7 +235,11 @@ async function handleSubscribe(event: IpcMainEvent, args: NativeChatSubscribeArg
     if (opened.waking) {
       await opened.waking
     }
-    subscription = await subscribeNativeChatTranscript(subscribeArgs, pending.controller.signal)
+    subscription = await subscribePtyTranslationHistory(
+      runtime,
+      subscribeArgs,
+      pending.controller.signal
+    )
   } catch {
     takePendingSubscription(sender.id, subscriptionId, pending)
     return
@@ -307,12 +285,13 @@ export function clearNativeChatSubscriptions(): void {
   pendingSubscriptions.clear()
 }
 
-export function registerNativeChatHandlers(): void {
+export function registerNativeChatHandlers(runtime: OrcaRuntimeService): void {
+  registerNativeChatPtyTranslationHandlers(runtime)
   ipcMain.handle('nativeChat:readSession', (_event, args: NativeChatReadSessionArgs) =>
-    readSession(args)
+    readSession(runtime, args)
   )
   ipcMain.on('nativeChat:subscribe', (event, args: NativeChatSubscribeArgs) => {
-    void handleSubscribe(event, args)
+    void handleSubscribe(runtime, event, args)
   })
   ipcMain.on('nativeChat:unsubscribe', (event, args: { subscriptionId: string }) => {
     teardownSubscription(event.sender.id, args.subscriptionId)

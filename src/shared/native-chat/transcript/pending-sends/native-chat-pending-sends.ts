@@ -1,3 +1,4 @@
+import type { ChatTranslationProvenance } from '../../../chat-translation/chat-translation-types'
 import { nativeChatContinuationSendText } from './native-chat-continuation-send'
 import { isImageRefBlock, type NativeChatMessage } from '../../native-chat-types'
 import { normalizedNativeChatUserMessageText } from '../images/native-chat-image-transcript-markers'
@@ -28,6 +29,7 @@ export type NativeChatPendingSend = {
   writeUnconfirmedAt?: number
   text: string
   imagePaths?: string[]
+  translation?: ChatTranslationProvenance
   /** Client clock at send time; display placement never compares it with the host clock. */
   sentAt: number
   /** Host working epoch observed at send time; absent for an idle send, null for an unknown epoch. */
@@ -297,6 +299,7 @@ export function pendingSendsAsMessages(
       ...(entry.imagePaths ?? []).map((path) => ({ type: 'image-ref' as const, path })),
       ...(entry.text.trim().length > 0 ? [{ type: 'text' as const, text: entry.text }] : [])
     ],
+    ...(entry.translation ? { translation: entry.translation } : {}),
     timestamp: entry.sentAt,
     pendingSend: nativeChatPendingSendPlacement(entry, workingEpoch),
     source: 'scrape' as const

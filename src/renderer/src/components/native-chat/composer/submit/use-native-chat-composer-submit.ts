@@ -1,3 +1,4 @@
+import type { NativeChatReviewedPtySend } from './use-native-chat-pty-composer-send'
 import type { AgentType } from '../../../../../../shared/agent-status/contracts/agent-status-types'
 import { serializeNativeChatAgentReferences } from '../pickers/native-chat-agent-reference-send'
 import { mayHoldAgentReferences } from '../../../../../../shared/orchestration/mailbox/orchestration-agent-reference'
@@ -63,7 +64,8 @@ export function useNativeChatComposerSubmit(args: {
   presentationKey?: string
   /** An optional-prompt action still passes the shared paste and attachment admission. */
   submitEmpty?: () => void
-  sendPty: (retry?: { text: string; imagePaths?: string[] }, reviewedText?: string) => boolean
+  sendPty: (retry?: { text: string; imagePaths?: string[] }) => boolean
+  sendReviewedPty: NativeChatReviewedPtySend
   sendStructured: NativeChatStructuredComposerSend
   /** Commands Orca owns, like `/resume`; `consume` true means the draft never reaches the agent. */
   orcaCommands?: Pick<NativeChatResumeCommand, 'consume' | 'matchesDraft'>
@@ -280,7 +282,7 @@ export function useNativeChatComposerSubmit(args: {
     presentationKey: args.presentationKey ?? draftScopeKey,
     structuredTransport,
     sendStructured,
-    sendPty
+    sendReviewedPty: args.sendReviewedPty
   })
   return { send, goalMode, messageDelivery, translationReview, sendReviewed }
 }

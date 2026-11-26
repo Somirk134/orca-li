@@ -1,3 +1,8 @@
+import { applyPtyTranslationOperation } from '../translation/pty-translation-storage'
+import type {
+  PtyTranslationOperation,
+  PtyTranslationResult
+} from '../translation/pty-translation-evidence'
 import { prepareJournalLegacyClaimsInsert } from './database/journal-legacy-claims'
 import { createHash } from 'node:crypto'
 import type { LegacyDestinationIdentity } from './journal-legacy-retirement-files'
@@ -51,6 +56,7 @@ export type JournalPagedMaintenanceKind =
   | 'stored-output-compaction'
 
 export type JournalSqlMaintenance =
+  | { kind: 'pty-translation'; operation: PtyTranslationOperation }
   | { kind: 'legacy-retirement-state' }
   | { kind: 'legacy-claims-absorb'; claims: readonly LegacyClaim[] }
   | {
@@ -85,6 +91,7 @@ export type JournalSqlMaintenance =
 export type JournalSqlProjectionState = JournalDomainImportState
 
 export type JournalSqlMaintenanceResult =
+  | PtyTranslationResult
   | ({ kind: 'legacy-retirement-state' } & JournalLegacyRetirementState)
   | { kind: 'records'; records: JournalSqlStoredRecords }
   | JournalForkStageResult
@@ -102,6 +109,8 @@ export function applyJournalSqlMaintenance(
   operation: JournalSqlMaintenance
 ): JournalSqlMaintenanceResult {
   switch (operation.kind) {
+    case 'pty-translation':
+      return applyPtyTranslationOperation(db, operation.operation)
     case 'legacy-retirement-state': {
       const value = (key: string) =>
         db
