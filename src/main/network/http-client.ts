@@ -1,4 +1,5 @@
 import type { Session } from 'electron'
+import { fetchWithNetworkMonitor } from '../network-monitor/network-monitor-fetch'
 
 /** Desktop uses Chromium session/proxy state and user agent; headless hosts use Node/environment defaults.
  * Callers must consume or cancel response bodies: unread undici bodies can crash the process. */
@@ -10,7 +11,7 @@ export type MainHttpClient = {
 }
 
 const nodeHttpClient: MainHttpClient = {
-  fetch: (url, init) => globalThis.fetch(url, init),
+  fetch: fetchWithNetworkMonitor,
   proxySession: () => null
 }
 

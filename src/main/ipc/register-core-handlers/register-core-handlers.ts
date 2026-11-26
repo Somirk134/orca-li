@@ -27,6 +27,7 @@ import { registerAiVaultHandlers } from '../ai-vault/ai-vault'
 import { registerAiVaultSearchHandlers } from '../ai-vault/ai-vault-search'
 import { registerNativeChatHandlers } from '../native-chat'
 import { registerChatTranslationHandlers } from '../chat-translation'
+import { registerNetworkMonitorHandlers } from '../network-monitor'
 import { registerNotificationHandlers } from '../notifications/notifications'
 import { registerOnboardingHandlers } from '../onboarding'
 import { registerWorkspaceSpaceWindowHandlers } from '../workspace-space/workspace-space-window'
@@ -158,6 +159,7 @@ export async function registerCoreHandlers(
     registerTerminalRenderDesyncEvidenceHandler()
     registerComputerUsePermissionHandlers()
     registerSettingsHandlers(store, agentAwakeService)
+    registerNetworkMonitorHandlers(store)
     registerSkillsHandlers(store, runtime)
     registerSkillDeleteIpcHandlers(store, runtime)
     if (automations) {

@@ -1,4 +1,8 @@
 import type { Session } from 'electron'
+import {
+  onNetworkMonitorChanged,
+  shouldMonitorNetworkRequests
+} from '../../../network-monitor/network-monitor-active'
 
 import {
   getProxySessionApplicationReadiness,
@@ -26,6 +30,12 @@ onProxySessionReadinessChanged((proxySession) => {
   }
 })
 
+onNetworkMonitorChanged(() => {
+  for (const { session } of gatedSessions.values()) {
+    refresh(session)
+  }
+})
+
 /**
  * Any session listener makes every page request wait on main (Electron's per-request loader
  * gate), so the gate listens only while it can change an outcome: until the session's newest
@@ -39,6 +49,7 @@ function refresh(session: Session): void {
   }
   const needed =
     gateHoldsBySession.has(session) ||
+    shouldMonitorNetworkRequests() ||
     !isProxySessionApplicationReady(session) ||
     (session.extensions?.getAllExtensions().length ?? 0) > 0
   if (needed && !gated.release) {
@@ -72,14 +83,18 @@ export function installBrowserSessionRequestGate(session: Session): void {
     return
   }
   const onExtensionsChanged = (): void => refresh(session)
+  const onExtensionUnloaded = (): void => {
+    // Electron emits before removing the extension from its session list.
+    setImmediate(() => refresh(session))
+  }
   session.extensions?.on('extension-loaded', onExtensionsChanged)
-  session.extensions?.on('extension-unloaded', onExtensionsChanged)
+  session.extensions?.on('extension-unloaded', onExtensionUnloaded)
   gatedSessions.set(session, {
     session,
     release: null,
     stop: () => {
       session.extensions?.off('extension-loaded', onExtensionsChanged)
-      session.extensions?.off('extension-unloaded', onExtensionsChanged)
+      session.extensions?.off('extension-unloaded', onExtensionUnloaded)
     }
   })
   refresh(session)

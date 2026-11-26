@@ -3,6 +3,7 @@ import {
   type ObservedWebRequestDetails
 } from './browser-session-web-request-observer'
 import { holdBrowserSessionWebRequest } from './browser-session-web-request-owner'
+import { evaluateNetworkRequest } from '../../../network-monitor/network-monitor-active'
 
 /**
  * Electron allows one session.webRequest listener per event, so request decisions owned by other
@@ -95,8 +96,10 @@ export function answerBrowserSessionBeforeRequest(
   callback: (response: Electron.CallbackResponse) => void
 ): void {
   const answer = (response: Electron.CallbackResponse): void => {
-    noteBlockedMainFrame(details, response)
-    callback(response)
+    const evaluation = evaluateNetworkRequest(details.url, 'browser')
+    const result = evaluation && evaluation.decision !== 'allowed' ? { cancel: true } : response
+    noteBlockedMainFrame(details, result)
+    callback(result)
   }
   let decision: ReturnType<BrowserSessionRequestDecider['beforeRequest']> = null
   try {
@@ -105,11 +108,11 @@ export function answerBrowserSessionBeforeRequest(
     warn('onBeforeRequest', error)
   }
   if (decision === null) {
-    callback({})
+    answer({})
   } else if ('then' in decision) {
     decision.then(answer, (error: unknown) => {
       warn('onBeforeRequest', error)
-      callback({})
+      answer({})
     })
   } else {
     answer(decision)

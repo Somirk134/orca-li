@@ -58,6 +58,7 @@ import type { ShellApi } from './api/terminal/shell-api'
 import type { GoogleSetupApi } from './api/google-setup-api'
 import type { AvatarGenerationApi } from '../shared/avatar-generation/avatar-generation-contract'
 import type { ChatTranslationApi } from '../shared/chat-translation/chat-translation-types'
+import type { NetworkMonitorApi } from '../shared/network-monitor/network-monitor-types'
 import type { SshApi } from './api/ssh/ssh-api'
 import type { PlainSshTerminalApi } from './api/terminal/plain-ssh-terminal-bridge'
 import type { LegacyRelayBridgeApi } from './api/mobile/legacy-relay-bridge-api'
@@ -120,6 +121,7 @@ export type PreloadApi = {
   googleSetup: GoogleSetupApi
   avatarGeneration: AvatarGenerationApi
   chatTranslation: ChatTranslationApi
+  networkMonitor: NetworkMonitorApi
   skills: SkillsApi
   appIcon: AppIconApi
   browser: BrowserApi

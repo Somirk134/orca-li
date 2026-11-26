@@ -4,6 +4,7 @@ import { hasElectronProxyCredentialsForSession } from '../network/electron-proxy
 import { getProxySessionApplicationReadiness } from '../network/proxy-settings'
 import { waitForPromiseWithSignal } from '../../shared/concurrency/abort-signal-reason'
 import { fetchWithProxyLogin } from './electron-proxy-login-fetch'
+import { installElectronProxyRequestGuard } from '../network/electron-proxy-request-guard'
 
 function isHttpUrl(url: string): boolean {
   try {
@@ -41,5 +42,9 @@ async function fetchFromDefaultSession(url: string, init?: RequestInit): Promise
 export const electronHttpClient: MainHttpClient = {
   fetch: fetchFromDefaultSession,
   proxySession: () => session.defaultSession,
-  partitionSession: (partition) => session.fromPartition(partition)
+  partitionSession: (partition) => {
+    const selected = session.fromPartition(partition)
+    installElectronProxyRequestGuard(selected)
+    return selected
+  }
 }

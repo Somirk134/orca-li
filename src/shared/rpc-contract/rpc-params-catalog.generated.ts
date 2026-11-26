@@ -431,6 +431,10 @@ import {
 } from './mcp-servers-params'
 import { NativeChatSession, NativeChatUnsubscribe } from './native-chat/native-chat-params'
 import {
+  NetworkMonitorConfigureParams,
+  NetworkMonitorListActivityParams
+} from './network-monitor/network-monitor-params'
+import {
   NotificationGetMissedSinceParams,
   NotificationReportDesktopPresenceParams,
   NotificationUnsubscribeParams,
@@ -1321,6 +1325,10 @@ export const RPC_PARAMS_BY_METHOD = {
   'nativeChat.unsubscribe': NativeChatUnsubscribe,
   'network.browserTunnel': BrowserNetworkTunnelAttachParams,
   'network.portForward': NetworkPortForwardAttachParams,
+  'networkMonitor.clearActivity': null,
+  'networkMonitor.configure': NetworkMonitorConfigureParams,
+  'networkMonitor.getState': null,
+  'networkMonitor.listActivity': NetworkMonitorListActivityParams,
   'notifications.getMissedSince': NotificationGetMissedSinceParams,
   'notifications.reportDesktopPresence': NotificationReportDesktopPresenceParams,
   'notifications.subscribe': NotificationsSubscribeParams,
