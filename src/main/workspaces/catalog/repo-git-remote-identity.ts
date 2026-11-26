@@ -2,7 +2,7 @@ import {
   LOCAL_EXECUTION_HOST_ID,
   type ExecutionHostId
 } from '../../../shared/execution-host/execution-host'
-import type { Repo } from '../../../shared/repository/repo-types'
+import type { Repo, RepoKind } from '../../../shared/repository/repo-types'
 import {
   deriveGitRemoteIdentity,
   type GitRemoteIdentity
@@ -77,6 +77,22 @@ export async function detectGitRemoteIdentity(
 ): Promise<GitRemoteIdentity | null> {
   const probe = await probeGitRemoteIdentity(repoPath, executionHostId, options)
   return probe.status === 'resolved' ? probe.identity : null
+}
+
+export async function detectRepoGitMetadata({
+  repoPath,
+  kind,
+  executionHostId
+}: {
+  repoPath: string
+  kind: RepoKind
+  executionHostId: ExecutionHostId
+}): Promise<Pick<Repo, 'gitRemoteIdentity'>> {
+  const gitRemoteIdentity =
+    kind === 'git'
+      ? await detectGitRemoteIdentity(repoPath, executionHostId, { hostGit: true })
+      : null
+  return gitRemoteIdentity ? { gitRemoteIdentity } : {}
 }
 
 export async function readCurrentGitRemoteIdentity(

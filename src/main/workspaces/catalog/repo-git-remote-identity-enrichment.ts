@@ -6,9 +6,6 @@ import {
 } from '../../../shared/execution-host/execution-host'
 import type { Repo } from '../../../shared/repository/repo-types'
 import type { RepoHostTarget } from '../../../shared/repository/repo-host-identity'
-import { githubAvatarIcon, type RepoIcon } from '../../../shared/repository/appearance/repo-icon'
-import { isUnresolvedSshHostAlias } from '../../../shared/git/remotes/git-remote-host-alias'
-import { getProjectProviderIdentity } from '../../../shared/project/host-setup/project-host-setup-projection'
 import { getStoredRepoExecutionHostId } from '../execution-host/repo-execution-host'
 import { probeGitRemoteIdentity } from './repo-git-remote-identity'
 import { getProjectRuntimeReadGitOptions } from '../execution-host/project-runtime-git-options'
@@ -28,10 +25,7 @@ const MAX_IDENTITY_REFRESHES_PER_SWEEP = 4
 type RepoIdentityStore = ProjectRuntimeResolutionStore & {
   getRepos(): Repo[]
   getRepo?(id: string, hostId?: ExecutionHostId): Repo | undefined
-  updateRepo(
-    target: RepoHostTarget,
-    updates: Pick<Partial<Repo>, 'gitRemoteIdentity' | 'repoIcon'>
-  ): Repo | null
+  updateRepo(target: RepoHostTarget, updates: Pick<Partial<Repo>, 'gitRemoteIdentity'>): Repo | null
 }
 
 type EnrichmentOptions = {
@@ -89,33 +83,6 @@ function shouldWriteProbedIdentity(current: Repo, probed: Repo['gitRemoteIdentit
   return !!probed && probed.canonicalKey !== existing.canonicalKey
 }
 
-function getAutomaticGitHubIconRefresh(
-  current: Repo,
-  probed: NonNullable<Repo['gitRemoteIdentity']>
-): RepoIcon | undefined {
-  if (
-    (current.upstream?.owner && current.upstream.repo) ||
-    current.repoIcon?.type !== 'image' ||
-    current.repoIcon.source !== 'github'
-  ) {
-    return undefined
-  }
-  const identity = getProjectProviderIdentity({
-    upstream: null,
-    repoIcon: undefined,
-    gitRemoteIdentity: probed
-  })
-  if (!identity || (identity.host && isUnresolvedSshHostAlias(identity.host))) {
-    return undefined
-  }
-  const icon = githubAvatarIcon(identity)
-  return icon.type === 'image' &&
-    current.repoIcon.src === icon.src &&
-    current.repoIcon.label === icon.label
-    ? undefined
-    : icon
-}
-
 function writeIdentity(
   store: RepoIdentityStore,
   snapshot: Repo,
@@ -128,18 +95,11 @@ function writeIdentity(
   if (!isSameProbedRepo(snapshot, current)) {
     return false
   }
-  const writeRemote = shouldWriteProbedIdentity(current, gitRemoteIdentity)
-  const icon = gitRemoteIdentity
-    ? getAutomaticGitHubIconRefresh(current, gitRemoteIdentity)
-    : undefined
   // Store writes match the row's stamp even when its files are probed locally.
-  const update = (updates: Pick<Partial<Repo>, 'gitRemoteIdentity' | 'repoIcon'>): Repo | null => {
-    return store.updateRepo(snapshot, updates)
-  }
-  if (icon) {
-    return !!update({ ...(writeRemote ? { gitRemoteIdentity } : {}), repoIcon: icon })
-  }
-  return writeRemote && !!update({ gitRemoteIdentity })
+  return (
+    shouldWriteProbedIdentity(current, gitRemoteIdentity) &&
+    !!store.updateRepo(snapshot, { gitRemoteIdentity })
+  )
 }
 
 async function enrichRepoGitRemoteIdentity(store: RepoIdentityStore, repo: Repo): Promise<boolean> {

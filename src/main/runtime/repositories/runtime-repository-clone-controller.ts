@@ -26,7 +26,7 @@ import type {
 } from '../../../shared/git/clone/clone-target-check'
 import { runWithGitReadCacheInvalidation } from '../../git/source-control/git-read-cache-invalidation'
 import { invalidateAuthorizedRootsCache } from '../../ipc/worktrees/removal/registered-worktree-roots-cache'
-import { detectRepoLocalMetadata } from '../../repository-icons/repo-icon-autodetect'
+import { detectRepoGitMetadata } from '../../workspaces/catalog/repo-git-remote-identity'
 import { getRepoName } from '../../git/repositories/repository-name'
 import { inspectGitRepoForRegistrationAsync } from '../../git/repositories/discovery/repo-detection'
 import { prepareLocalWorktreeRootForRepo } from '../../workspaces/creation/worktree-root-preparation'
@@ -219,7 +219,7 @@ export class RuntimeRepositoryCloneController {
     // cloneRepo validated and cloned locally; runtime row stamps do not change where files live.
     // Register Git's checkout path so the clone stays its own selected checkout.
     const repoPath = (await inspectGitRepoForRegistrationAsync(clonePath)).rootPath
-    const detected = await detectRepoLocalMetadata({
+    const detected = await detectRepoGitMetadata({
       repoPath,
       kind: 'git',
       executionHostId: LOCAL_EXECUTION_HOST_ID

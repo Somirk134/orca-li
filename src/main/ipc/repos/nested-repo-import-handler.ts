@@ -20,7 +20,7 @@ import {
   getRepoExecutionHostId,
   LOCAL_EXECUTION_HOST_ID
 } from '../../../shared/execution-host/execution-host'
-import { detectRepoLocalMetadata } from '../../repository-icons/repo-icon-autodetect'
+import { detectRepoGitMetadata } from '../../workspaces/catalog/repo-git-remote-identity'
 import { prepareLocalWorktreeRootForRepo } from '../../workspaces/creation/worktree-root-preparation'
 import { invalidateAuthorizedRootsCache } from '../worktrees/removal/registered-worktree-roots-cache'
 
@@ -139,7 +139,7 @@ export function registerNestedRepoImportHandler(
             results.push({ path: repoPath, projectId: existing.id, status: 'already-known' })
             continue
           }
-          const detected = await detectRepoLocalMetadata({
+          const detected = await detectRepoGitMetadata({
             repoPath: importRepoPath,
             kind: 'git',
             executionHostId: LOCAL_EXECUTION_HOST_ID

@@ -3,7 +3,6 @@ import {
   getRepoSshConnectionId
 } from '../../../shared/execution-host/execution-host'
 import type { Repo } from '../../../shared/repository/repo-types'
-import { githubAvatarIcon, githubAvatarSlug } from '../../../shared/repository/appearance/repo-icon'
 import { probeRepoUpstream } from '../../github/client/fetch/repo-slug-upstream'
 import { GhExecutableAbsenceBatch } from '../../git/command-runner/hosted-cli/gh-executable-absence-batch'
 import type { RuntimeStore } from '../construction/runtime-store-contract'
@@ -125,7 +124,7 @@ export class RuntimeRepositoryForkBackfill {
   private admit(repo: Repo): MetadataJob | undefined {
     const store = this.getStore()
     const current = this.current(store, repo)
-    if (!store || !current || (current.upstream !== undefined && current.repoIcon !== undefined)) {
+    if (!store || !current || current.upstream !== undefined) {
       return undefined
     }
     let jobs = this.jobs.get(store)
@@ -223,22 +222,6 @@ export class RuntimeRepositoryForkBackfill {
     const updates: Partial<Repo> = {}
     if (current.upstream === undefined && result.upstream !== undefined) {
       updates.upstream = result.upstream
-    }
-    if (
-      current.repoIcon === undefined ||
-      (current.repoIcon?.type === 'image' &&
-        current.repoIcon.source === 'github' &&
-        repo.repoIcon?.type === 'image' &&
-        repo.repoIcon.source === 'github' &&
-        JSON.stringify(current.repoIcon) === JSON.stringify(repo.repoIcon))
-    ) {
-      // Defined null is an explicit origin choice or a proved negative, never the late parent.
-      const upstream = current.upstream === undefined ? result.upstream : current.upstream
-      const slug = githubAvatarSlug(result.origin, upstream)
-      const icon = slug ? githubAvatarIcon(slug) : undefined
-      if (icon && JSON.stringify(icon) !== JSON.stringify(current.repoIcon)) {
-        updates.repoIcon = icon
-      }
     }
     return Object.keys(updates).length > 0 && !!store.updateRepo(current, updates)
   }

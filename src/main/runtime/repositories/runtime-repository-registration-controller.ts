@@ -20,7 +20,7 @@ import { invalidateAuthorizedRootsCache } from '../../ipc/worktrees/removal/regi
 import { isENOENT } from '../../filesystem/local-file-io/filesystem-path-containment'
 import { findProjectAtSameRealPath } from '../../workspaces/catalog/project-realpath-identity'
 import { matchLinkedWorktreeMainCheckout } from '../../workspaces/catalog/linked-worktree-main-checkout'
-import { detectRepoLocalMetadata } from '../../repository-icons/repo-icon-autodetect'
+import { detectRepoGitMetadata } from '../../workspaces/catalog/repo-git-remote-identity'
 import { prepareLocalWorktreeRootForRepo } from '../../workspaces/creation/worktree-root-preparation'
 import type { RuntimeStore } from '../construction/runtime-store-contract'
 import { runtimePathsEqual } from '../workspaces/catalog/runtime-worktree-path-identity'
@@ -108,7 +108,7 @@ export class RuntimeRepositoryRegistrationController {
       return this.reuseExisting(store, existing, executionHostId)
     }
     // This controller validated/read the path locally; runtime: is the paired-client address, not another machine.
-    const detected = await detectRepoLocalMetadata({
+    const detected = await detectRepoGitMetadata({
       repoPath,
       kind,
       executionHostId: LOCAL_EXECUTION_HOST_ID
@@ -241,7 +241,7 @@ export class RuntimeRepositoryRegistrationController {
       repoKind === 'git'
         ? (await inspectGitRepoForRegistrationAsync(targetPath)).rootPath
         : targetPath
-    const detected = await detectRepoLocalMetadata({
+    const detected = await detectRepoGitMetadata({
       repoPath,
       kind: repoKind,
       executionHostId: LOCAL_EXECUTION_HOST_ID

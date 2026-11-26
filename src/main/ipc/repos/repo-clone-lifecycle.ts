@@ -27,7 +27,7 @@ import {
   getRepoExecutionHostId,
   LOCAL_EXECUTION_HOST_ID
 } from '../../../shared/execution-host/execution-host'
-import { detectRepoLocalMetadata } from '../../repository-icons/repo-icon-autodetect'
+import { detectRepoGitMetadata } from '../../workspaces/catalog/repo-git-remote-identity'
 import { prepareLocalWorktreeRootForRepo } from '../../workspaces/creation/worktree-root-preparation'
 import { invalidateAuthorizedRootsCache } from '../worktrees/removal/registered-worktree-roots-cache'
 
@@ -297,7 +297,7 @@ export function registerRepoCloneHandlers(
 
         // Register Git's checkout path so the clone stays its own selected checkout.
         const repoPath = (await inspectGitRepoForRegistrationAsync(clonePath)).rootPath
-        const detected = await detectRepoLocalMetadata({
+        const detected = await detectRepoGitMetadata({
           repoPath,
           kind: 'git',
           executionHostId: LOCAL_EXECUTION_HOST_ID

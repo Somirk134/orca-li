@@ -14,7 +14,8 @@ Decisions confirmed on November 25, 2026.
 - Prepare SSH/WSL resource downloads for first use with pinned hashes, atomic caching, and offline cache reuse. Keep bundled remote resources until this fork publishes and verifies matching download assets.
 - Remove Ghostty and Kitty configuration/theme import. Retain previously imported custom themes, the Ghostty terminal runtime, and external-editor launch support.
 - Remove subsequent feature tours and new-feature teaching popups. Keep initial setup, Getting Started progress, functional help, and configuration/compatibility notices.
-- Defer custom notification-sound changes. Repository icon autodetection is awaiting a user decision.
+- Defer custom notification-sound changes.
+- On November 26, simplify repository icons by removing automatic file, homepage, and GitHub-avatar discovery and background avatar rewriting. New projects use name initials. Keep built-in icon choices, explicit user customization, and saved icon compatibility.
 - Keep AI-generated conversation titles, branch names, commit messages, and pull request text.
 
 Further feature removals require a separate user decision.

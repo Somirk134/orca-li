@@ -17,7 +17,7 @@ import {
   getClonePathComparisonKey,
   getSavedProjectPathKeys
 } from '../../git/repositories/cloning/repo-clone-path'
-import { detectRepoLocalMetadata } from '../../repository-icons/repo-icon-autodetect'
+import { detectRepoGitMetadata } from '../../workspaces/catalog/repo-git-remote-identity'
 import { prepareLocalWorktreeRootForRepo } from '../../workspaces/creation/worktree-root-preparation'
 import { invalidateAuthorizedRootsCache } from '../worktrees/removal/registered-worktree-roots-cache'
 import {
@@ -216,7 +216,7 @@ export function registerRepoCreationHandlers(
         repoKind === 'git'
           ? (await inspectGitRepoForRegistrationAsync(targetPath)).rootPath
           : targetPath
-      const detected = await detectRepoLocalMetadata({
+      const detected = await detectRepoGitMetadata({
         repoPath,
         kind: repoKind,
         executionHostId: LOCAL_EXECUTION_HOST_ID
