@@ -2,7 +2,6 @@
 // Why: keep locale-value-overrides.mjs under max-lines while preserving exact-match repairs.
 export const KO_VALUE_OVERRIDES = {
   issue: '이슈',
-  issues: '이슈',
   Issues: '이슈',
   'view issues': '이슈 보기',
   'project issues': '프로젝트 이슈',
@@ -20,31 +19,21 @@ export const KO_VALUE_OVERRIDES = {
   'Review requested': '리뷰 요청됨',
   'merge request': 'MR',
   MergeRequest: 'MR',
-  partial: '부분 연결',
   'Assign issue': '이슈 할당',
   'Edit issue': '이슈 편집',
   'Copy issue identifier': '이슈 식별자 복사',
-  'Issue description formatting': '이슈 설명 형식',
   'More issue workspace actions': '추가 이슈 워크스페이스 작업',
   'updated the issue ·': '이슈를 업데이트했습니다 ·',
   'Showing issues from': '다음에서 이슈 표시',
-  'No fetched issues match the selected teams': '선택한 팀과 일치하는 가져온 이슈가 없습니다.',
   'Failed to save issue-source preference': '이슈 소스 환경설정을 저장하지 못했습니다.',
-  'No issues match this Linear context.': '이 Linear 컨텍스트와 일치하는 이슈가 없습니다.',
   'Failed to create issue.': '이슈를 생성하지 못했습니다.',
   'This repo has no Issue Types.': '이 저장소에는 이슈 유형이 없습니다.',
   'scoped issues': '범위가 지정된 이슈',
-  'Open {{value0}} issues': '{{value0}} 이슈 열기',
   'Linked issue #{{value0}}': '연결된 이슈 #{{value0}}',
   'Issue # or GitHub URL': '이슈 # 또는 GitHub URL',
   'Paste an issue URL, or enter a number. Leave blank to remove the link.':
     '이슈 URL을 붙여넣거나 숫자를 입력하세요. 링크를 제거하려면 비워두세요.',
-  'Connect Linear in Settings to search issues.': '이슈를 검색하려면 설정에서 Linear를 연결하세요.',
-  'Add Linear access to browse and link issues.':
-    '이슈를 탐색하고 연결하려면 Linear 액세스를 추가하세요.',
   "Couldn't load issues from": '다음에서 이슈를 로드할 수 없습니다.',
-  'Select a team from the project workspace before filing this issue.':
-    '이 이슈를 제출하기 전에 프로젝트 워크스페이스에서 팀을 선택하세요.',
   'Issue has no repo slug.': '이슈에 저장소 슬러그가 없습니다.',
   'Install the GitHub CLI to enable pull requests, issues, and checks.':
     'PR, 이슈 및 검사를 활성화하려면 GitHub CLI를 설치하세요.',
@@ -146,8 +135,6 @@ export const KO_VALUE_OVERRIDES = {
     '실패한 호스팅 PR 체크에서 에이전트를 시작합니다.',
   'Start an agent for local or hosted-review merge conflicts.':
     '로컬 또는 호스팅 PR 병합 충돌에 대한 에이전트를 시작합니다.',
-  'Review the workspace error below, then refresh.':
-    '아래 워크스페이스 오류를 확인한 후 새로고침하세요.',
   'Review inactive workspaces before deleting their local files and Orca state.':
     '로컬 파일과 Orca 상태를 삭제하기 전에 비활성 워크스페이스를 확인하세요.',
   'Clean up workspaces': '워크스페이스 정리',
@@ -223,11 +210,9 @@ export const KO_VALUE_OVERRIDES = {
   Paste: '붙여넣기',
   'Next match': '다음 일치 항목',
   'Previous match': '이전 일치 항목',
-  Key: '키',
   Prompt: '프롬프트',
   Label: '레이블',
   Action: '작업',
-  Views: '뷰',
   'Jira JQL, e.g. project = ABC AND statusCategory != Done':
     'Jira JQL, 예: project = ABC AND statusCategory != Done',
   'npm run dev': 'npm run dev',

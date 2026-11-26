@@ -1,7 +1,7 @@
 import { WorkspaceHookSettingsSchema } from '../../../shared/workspace-setup/hooks/workspace-hook-settings-schema'
 import { z } from 'zod'
 import { isTuiAgent } from '../../../shared/agent-launch/catalog/tui-agent-config'
-import { TaskSourceContextSchema } from '../../../shared/work-items/task-source-context-schema'
+import { StoredTaskSourceContextSchema } from '../../../shared/work-items/task-source-context-schema'
 import { WorkspaceLinkedItemSchema } from '../../../shared/workspace-attachments/workspace-linked-item-schema'
 import { WorkspaceAttachmentsSchema } from '../../../shared/workspace-attachments/workspace-attachment-schema'
 import { isWorkspaceLinkedItemSourceContextMatch } from '../../../shared/workspace-attachments/workspace-linked-item-source-context'
@@ -134,7 +134,7 @@ const FolderWorkspaceLinkedTaskArgs = WorkspaceLinkedItemSchema.nullable()
 function assertFolderWorkspaceLinkedSourceContextMatch(
   value: {
     linkedTask?: z.infer<typeof FolderWorkspaceLinkedTaskArgs>
-    linkedTaskSourceContext?: z.infer<typeof TaskSourceContextSchema> | null
+    linkedTaskSourceContext?: z.infer<typeof StoredTaskSourceContextSchema> | null
   },
   ctx: z.RefinementCtx
 ): void {
@@ -160,7 +160,7 @@ export const FolderWorkspaceCreateArgs = z
     linkedTask: FolderWorkspaceLinkedTaskArgs.optional(),
     linkedItems: WorkspaceAttachmentsSchema.optional(),
 
-    linkedTaskSourceContext: TaskSourceContextSchema.nullable().optional(),
+    linkedTaskSourceContext: StoredTaskSourceContextSchema.nullable().optional(),
     createdWithAgent: z.string().refine(isTuiAgent).optional(),
     pendingFirstAgentMessageRename: z.boolean().optional()
   })
@@ -177,7 +177,7 @@ export const FolderWorkspaceUpdateArgs = z.object({
       linkedItems: WorkspaceAttachmentsSchema.optional(),
       linkedItemsBase: WorkspaceAttachmentsSchema.optional(),
       linkedItemsSelectionChanged: z.boolean().optional(),
-      linkedTaskSourceContext: TaskSourceContextSchema.nullable().optional(),
+      linkedTaskSourceContext: StoredTaskSourceContextSchema.nullable().optional(),
       comment: z.string().optional(),
       isArchived: z.boolean().optional(),
       isUnread: z.boolean().optional(),

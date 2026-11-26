@@ -1,6 +1,3 @@
-import type { LinearIssue } from '../../../../../../shared/linear/issue-types'
-import '@/store/slices/linear/linear-issue-read'
-import { consumeLinearIssueRead } from '@/store/slices/linear/linear-issue-read-lifecycle'
 import { useAppStore } from '@/store'
 import type { AppState } from '@/store/types'
 import { PrioritySemaphore } from '../../../../../../shared/concurrency/priority-semaphore'
@@ -12,7 +9,6 @@ import { canReadWorkspaceReferenceReview } from './workspace-reference-review-so
 import { isWorkspaceRepositoryAttachment } from '../metadata/worktree-attachment-editing'
 import {
   matchesWorkspaceReferenceUrl,
-  getWorkspaceReferenceLinearWorkspaceId,
   matchWorkspaceReferenceReview,
   type WorkspaceReferenceDetails,
   type WorkspaceReferenceRequest
@@ -21,7 +17,7 @@ import {
 type Entry<T> = { data: T | null; fetchedAt: number; stale?: boolean }
 const reads = new PrioritySemaphore(3)
 
-type ReferenceCache = 'hostedReviewCache' | 'linearIssueCache' | 'issueCache'
+type ReferenceCache = 'hostedReviewCache' | 'issueCache'
 
 // Keep long-lived readers out of the read closures' store-snapshot scope.
 function cacheEntryReader<K extends ReferenceCache>(cache: K, key: string) {
@@ -74,41 +70,6 @@ export function getWorkspaceReferenceLookup(request: WorkspaceReferenceRequest, 
     return null
   }
   const scope = getTaskSourceCacheScope(sourceContext)
-  const identifier = item.identifier ?? item.linearIdentifier
-  if (item.provider === 'linear' && identifier && sourceContext.provider === 'linear') {
-    const workspaceId = getWorkspaceReferenceLinearWorkspaceId(
-      item.linearWorkspaceId,
-      sourceContext
-    )
-    const cacheKey = `${scope}::${workspaceId}::${identifier}`
-    return lookup(
-      state,
-      cacheEntryReader('linearIssueCache', cacheKey),
-      async (signal) => {
-        let issue: LinearIssue | null = null
-        await consumeLinearIssueRead(
-          state.fetchLinearIssue(identifier, workspaceId, { sourceContext }),
-          () => !signal?.aborted,
-          (data) => {
-            issue = data
-          },
-          signal
-        )
-        return issue
-      },
-      (issue) =>
-        issue.identifier.toLowerCase() === identifier.toLowerCase() &&
-        matchesWorkspaceReferenceUrl(item, issue.url) &&
-        (workspaceId === 'all' || issue.workspaceId === workspaceId)
-          ? {
-              title: issue.title,
-              url: issue.url,
-              stateName: issue.state.name,
-              stateType: issue.state.type
-            }
-          : null
-    )
-  }
   if (
     item.provider === 'github' &&
     repo &&

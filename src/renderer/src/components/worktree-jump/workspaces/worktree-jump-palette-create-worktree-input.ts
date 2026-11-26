@@ -24,9 +24,5 @@ export type WorktreeJumpPaletteCreateWorktreeInput = Pick<
   Pick<WorktreeJumpPaletteSelectionLifecycle, 'focusFallbackSurface'> &
   Pick<
     WorktreeJumpPaletteTaskUrl,
-    | 'currentGitHubWorkItemPreview'
-    | 'githubLookupRef'
-    | 'linearIssueUrlIntent'
-    | 'linearLookupRef'
-    | 'taskUrlCreatePreview'
+    'currentGitHubWorkItemPreview' | 'githubLookupRef' | 'taskUrlCreatePreview'
   >

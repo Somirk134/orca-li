@@ -1,12 +1,7 @@
-import { useState } from 'react'
-import { getLinearReadScope, scopedLinearCacheKey } from '@/store/slices/linear/linear-slice-scope'
-import { getWorkspaceAttachmentSourceContext } from '../review/workspace-attachment-source-result'
-import { getWorkspaceReferenceLinearWorkspaceId } from '../review/workspace-reference-details'
 import { getWorktreeGitIdentityDisplay } from '../../../../../../shared/worktree/row-display/git-identity-display'
 import { useAppStore } from '@/store'
 import { issueCacheKey as getIssueCacheKey } from '@/store/github/cache/cache-identity'
 import { isFolderRepo } from '../../../../../../shared/repository/repo-kind'
-import { areTaskSourceContextsEqual } from '../../../../../../shared/work-items/task-source-context'
 import { parseWorkspaceKey } from '../../../../../../shared/workspace/identity/workspace-scope'
 import { getWorktreeGitHubIssueRepository } from '../../../../../../shared/worktree/github-issue-repository'
 import {
@@ -65,39 +60,12 @@ export function useWorktreeCardReviewDetails({
           getWorktreeGitHubIssueRepository(worktree)
         )
       : ''
-  // Saved workspace bindings keep equal Linear identifiers separate.
-  const nextLinearSourceContext = getWorkspaceAttachmentSourceContext('linear', repo, worktree)
-  // Preserve equal source-context identity so metadata writes do not retrigger Linear fetches.
-  const [linearSourceContext, setLinearSourceContext] = useState(nextLinearSourceContext)
-  if (!areTaskSourceContextsEqual(linearSourceContext, nextLinearSourceContext)) {
-    setLinearSourceContext(nextLinearSourceContext)
-  }
-  const linearWorkspaceId = getWorkspaceReferenceLinearWorkspaceId(
-    worktree.linkedLinearIssueWorkspaceId,
-    linearSourceContext
-  )
-  const linearIssueCacheKey = worktree.linkedLinearIssue
-    ? scopedLinearCacheKey(
-        getLinearReadScope(settings, linearSourceContext),
-        `${linearWorkspaceId}::${worktree.linkedLinearIssue}`
-      )
-    : ''
-
   // Subscribe to ONLY the specific cache entry, not entire review/issue caches.
   const hostedReviewEntry = useAppStore((s) =>
     hostedReviewCacheKey ? s.hostedReviewCache[hostedReviewCacheKey] : undefined
   )
   const prCacheEntry = useAppStore((s) => (prCacheKey ? s.prCache?.[prCacheKey] : undefined))
   const issueEntry = useAppStore((s) => (issueCacheKey ? s.issueCache[issueCacheKey] : undefined))
-  const linearIssueEntry = useAppStore((s) =>
-    linearIssueCacheKey ? s.linearIssueCache[linearIssueCacheKey] : undefined
-  )
-  const linearIssueFallbackEntry = useAppStore((s) =>
-    !linearSourceContext && worktree.linkedLinearIssue
-      ? s.linearIssueCache[worktree.linkedLinearIssue]
-      : undefined
-  )
-
   const { linkedGitHubPR, cachedBranchFallbackGitHubPRNumber, prDisplay } =
     resolveWorktreeCardReview(worktree, hostedReviewEntry, prCacheEntry, t)
 
@@ -114,10 +82,6 @@ export function useWorktreeCardReviewDetails({
     hostedReviewCacheKey,
     issueCacheKey,
     issueEntry,
-    linearIssueEntry,
-    linearIssueFallbackEntry,
-    linearSourceContext,
-    linearWorkspaceId,
     linkedGitHubPR,
     cachedBranchFallbackGitHubPRNumber,
     prDisplay

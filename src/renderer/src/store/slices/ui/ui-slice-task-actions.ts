@@ -3,14 +3,11 @@ import { findPrevLiveNonTaskStackHistoryIndex } from './workspace-navigation-his
 import { hasFeatureInteraction } from '../../../../../shared/feature-education/interactions/feature-interactions'
 import {
   normalizeVisibleTaskProviders,
-  restoreAvailableDefaultTaskProvider,
   resolveVisibleTaskProvider
 } from '../../../../../shared/work-items/task-providers'
 import { PER_REPO_FETCH_LIMIT } from '../../../../../shared/work-items/work-item-pagination'
 import { isGitRepoKind } from '../../../../../shared/repository/repo-kind'
 import { presetToQuery } from './ui-slice-hydration-sanitizers'
-
-const LINEAR_TASK_PREFETCH_LIMIT = 36
 
 export function createUiTaskActions(set: UISliceSet, get: UISliceGet): Partial<UISlice> {
   return {
@@ -44,9 +41,6 @@ export function createUiTaskActions(set: UISliceSet, get: UISliceGet): Partial<U
       if (data.openGitHubWorkItem) {
         get().recordFeatureInteraction?.('github-tasks')
       }
-      if (data.openLinearIssue) {
-        get().recordFeatureInteraction?.('linear-tasks')
-      }
       // Why: record a Tasks visit in shared back/forward history; all task-source variants collapse to one deduped 'tasks' entry.
       const detailEntry = data.openGitHubWorkItem
         ? ({
@@ -56,14 +50,7 @@ export function createUiTaskActions(set: UISliceSet, get: UISliceGet): Partial<U
             sourceContext: data.openGitHubSourceContext,
             initialTab: data.openGitHubInitialTab
           } as const)
-        : data.openLinearIssue
-          ? ({
-              kind: 'task-detail',
-              source: 'linear',
-              issue: data.openLinearIssue,
-              sourceContext: data.openLinearSourceContext
-            } as const)
-          : null
+        : null
       const currentEntry = get().worktreeNavHistory[get().worktreeNavHistoryIndex]
       const currentIsTaskStack =
         currentEntry === 'tasks' ||
@@ -85,13 +72,7 @@ export function createUiTaskActions(set: UISliceSet, get: UISliceGet): Partial<U
       const preferredVisibleTaskProviders = normalizeVisibleTaskProviders(
         state.settings?.visibleTaskProviders
       )
-      const visibleTaskProviders = restoreAvailableDefaultTaskProvider(
-        preferredVisibleTaskProviders,
-        {
-          linearConnected: state.linearStatus?.connected === true
-        },
-        state.settings?.defaultTaskSource
-      )
+      const visibleTaskProviders = preferredVisibleTaskProviders
       const resolvedSource = resolveVisibleTaskProvider(
         data.taskSource ?? state.settings?.defaultTaskSource,
         visibleTaskProviders
@@ -130,28 +111,6 @@ export function createUiTaskActions(set: UISliceSet, get: UISliceGet): Partial<U
                 ? data.openGitHubSourceContext
                 : null
           })
-        }
-      }
-      if (resolvedSource === 'linear' && typeof state.prefetchLinearIssues === 'function') {
-        const resume = state.taskResumeState
-        const query = (resume?.linearQuery ?? '').trim()
-        const sourceContext =
-          data.openLinearSourceContext?.provider === 'linear' ? data.openLinearSourceContext : null
-        if (query) {
-          state.prefetchLinearIssues(
-            { kind: 'search', query, limit: LINEAR_TASK_PREFETCH_LIMIT },
-            { sourceContext }
-          )
-        } else {
-          // Why: TaskPage no longer exposes Linear preset filters; keep prefetch aligned with the default unsearched issue list.
-          state.prefetchLinearIssues(
-            {
-              kind: 'list',
-              filter: 'all',
-              limit: LINEAR_TASK_PREFETCH_LIMIT
-            },
-            { sourceContext }
-          )
         }
       }
     },

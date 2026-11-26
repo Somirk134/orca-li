@@ -1119,13 +1119,6 @@
       "scopedTo": "范围：",
       "ariaActiveCount_other": "筛选：已启用 {{count}} 个"
     },
-    "linearIssue": {
-      "createLabel": "从 Linear 议题 {{value0}} 创建工作树：{{value1}}",
-      "pendingLabel": "从 Linear 议题 {{value0}} 创建工作树",
-      "loadingLabel": "加载 Linear 议题{{value0}}",
-      "createHint": "从 Linear 议题创建工作树",
-      "loadingHint": "正在加载 Linear 议题..."
-    },
     "renderCapOverflow": "还有 {{value0}} 项 — 滚动或继续输入以缩小范围",
     "seeMore": "查看更多",
     "taskUrl": {
@@ -1743,34 +1736,6 @@
           }
         }
       },
-      "linear": {
-        "usage": {
-          "examples": {
-            "readTicket": "阅读关联的议题",
-            "postUpdate": "发布进度更新",
-            "moveState": "推进议题",
-            "attachPr": "附加评审链接",
-            "triageFollowups": "分类处理并创建跟进项",
-            "readTicketSummary": "开始工作前，获取关联 Linear 议题的完整上下文",
-            "readTicketPrompt": "使用 {{value0}} 读取此工作树关联的 Linear 议题，然后在开始前总结目标和验收标准",
-            "postUpdateSummary": "将进度或完成情况总结评论回 Linear 议题",
-            "postUpdatePrompt": "使用 {{value0}} 在关联的 Linear 议题上发布完成更新，说明变更内容及验证方式",
-            "moveStateSummary": "随着工作进展推进 Linear 工作流状态",
-            "moveStatePrompt": "变更准备就绪后，使用 {{value0}} 将关联的 Linear 议题移至“评审中”状态",
-            "attachPrSummary": "创建拉取或合并请求时，将其关联到 Linear 议题",
-            "attachPrPrompt": "使用 {{value0}} 将此拉取或合并请求附加到关联的 Linear 议题",
-            "triageFollowupsSummary": "设置负责人、优先级或预估工时，并创建带父级关联的后续议题",
-            "triageFollowupsPrompt": "使用 {{value0}} 对关联的 Linear 议题进行分类处理 — 设置优先级和预估工时 — 并为延后清理创建带父级关联的后续议题"
-          }
-        },
-        "issue": {
-          "workspace": {
-            "open": {
-              "4f2c1d8a3b": "无法打开关联到此议题的工作区"
-            }
-          }
-        }
-      },
       "codex": {
         "session": {
           "restart": {
@@ -2157,7 +2122,7 @@
         "85f4fd7710": "任务来源",
         "ab4b21b58e": "分支命名、基础引用和 Git AI Author",
         "09607cb0fe": "Git 和源代码控制",
-        "33a5e1d597": "连接 GitHub 和 Linear",
+        "33a5e1d597": "连接 GitHub",
         "2b043783ef": "集成",
         "2cd4ea75da": "工作区默认值、应用设置与维护",
         "13241992bd": "通用",
@@ -2186,9 +2151,7 @@
         "devSearchKeywordError": "error",
         "devSearchKeywordNotification": "notification",
         "projectHostsSummary": "{{value0}} 个主机",
-        "linearTitle": "Linear",
-        "linearDescription": "Linear 在 Orca 中的用法、设置清单、技能与提示示例",
-        "tasksDescription": "连接提供商、安装 Linear 技能，并选择任务中显示的内容",
+        "tasksDescription": "连接 GitHub，并选择任务中显示的内容",
         "automationsTitle": "自动化",
         "automationsDescription": "安排代理工作，并控制侧边栏是否显示自动化",
         "floatingWorkspaceWebDescription": "全局终端和 Markdown 选项卡"
@@ -2462,112 +2425,6 @@
         "installGitHubCli": "安装 GitHub CLI",
         "learnMore": "了解更多"
       },
-      "LinearIssueMarkdownDescriptionEditor": {
-        "d9c47069ef": "Markdown",
-        "a7301a11f3": "保存",
-        "632096eb1c": "关联",
-        "340160f4e8": "删除链接",
-        "9eaf02ac01": "引用",
-        "e2a0267c8c": "清单",
-        "d6b2f3d35b": "编号列表",
-        "c82917e06e": "项目符号列表",
-        "ad1869bd54": "内联代码",
-        "28fd951b83": "删除线",
-        "5666b4493d": "斜体",
-        "caa88f50d0": "粗体",
-        "dddaa7a0a6": "标题 2",
-        "e3f741d258": "标题 1",
-        "68a41d5665": "正文",
-        "7c52151156": "议题描述格式",
-        "5c16ec8f14": "链接网址",
-        "4f2fddc2b7": "没有提供描述"
-      },
-      "LinearIssueTextEditor": {
-        "947ba2d6f4": "保存",
-        "04d73b72dc": "议题标题",
-        "1e08a1ec80": "标题为必填项"
-      },
-      "LinearIssueWorkspace": {
-        "ad5dec37b7": "预览、编辑并从选定的议题开始工作",
-        "c23e79e5c0": "操作",
-        "b0eac92d85": "重试",
-        "543970c87a": "活动",
-        "df4c86ed12": "关闭",
-        "7a4997d8bb": "关闭 Linear 议题预览",
-        "e1e0a9bca9": "启动工作区",
-        "30a7f56c0a": "从议题开始工作区",
-        "30c1242f3a": "复制标识符",
-        "9a9a884236": "复制网址",
-        "97c19a84f1": "复制 Linear URL",
-        "f63ef94ea8": "议题",
-        "f6c6381593": "复制提示",
-        "5d670ec8dc": "复制建议的分支名称",
-        "937ba6ad9a": "加载项目",
-        "db3f269d98": "搜索项目",
-        "b51276c8d6": "项目",
-        "8b5b593053": "项目更新失败",
-        "f9d4ef9807": "项目已更新",
-        "38b80780c2": "无法加载项目",
-        "42589845bc": "创建",
-        "c182e02de5": "子议题标题",
-        "8c55d6696a": "添加子议题",
-        "b25e453c9d": "创建子议题失败",
-        "aeed19d003": "创建 {{value0}}",
-        "9a1317cdd3": "无法加载子议题",
-        "61f424f8ca": "Linear 议题",
-        "ca8778c124": "未知",
-        "65239a714b": "Linear",
-        "76ffd3c937": "搜索要添加的项目",
-        "c11b4e3cc2": "没有找到项目",
-        "519c3587f3": "添加到项目",
-        "openAttachedWorkspace": "打开关联到议题的工作区",
-        "openWorkspace": "打开工作区",
-        "openOnLinear": "在 Linear 中打开",
-        "moreWorkspaceActions": "更多议题工作区操作",
-        "startNewWorkspace": "启动新工作区",
-        "workspaceSection": "工作区",
-        "noWorkspaceYet": "暂无",
-        "issueDescriptionLabel": "议题描述",
-        "namedUserUpdatedIssue": "{{name}} 更新了议题 · {{time}}",
-        "someoneUpdatedIssue": "有人更新了议题 · {{time}}"
-      },
-      "LinearItemDrawer": {
-        "04008e6c46": "启动工作区",
-        "a4fcc57522": "还没有评论",
-        "fde849b2b6": "评论",
-        "9dc54172db": "关闭 · Esc",
-        "0190b760c1": "在 Linear 中打开",
-        "04a442f796": "预览并编辑选定的 Linear 议题",
-        "d369841269": "发送评论",
-        "2fcff829a8": "添加评论...",
-        "2820f0f0f0": "发表评论...",
-        "6ab35eafd5": "添加评论失败",
-        "367f828482": "没有找到标签",
-        "cddd9b04a7": "加载标签",
-        "23886c7eec": "添加标签",
-        "7f7b89b631": "标签： {{value0}}",
-        "b2376d0179": "正在加载成员",
-        "b5675b0694": "保存",
-        "ceeb8c6153": "清除",
-        "fbb90300e2": "定制估价",
-        "780ea6ed89": "未找到任何州",
-        "59b6cd3706": "加载状态",
-        "64bfffc4dd": "标签",
-        "dd304de85a": "特性",
-        "0be31fef8e": "估计值必须是非负整数",
-        "48e17e8cbd": "未知",
-        "858d0630da": "关闭预览",
-        "39883467f4": "Linear 议题",
-        "fda549766e": "{{value0}} 发表评论",
-        "d71cd3003e": "+ 负责人",
-        "commentTooLarge": "评论过长，无法安全提交",
-        "openAttachedWorkspace": "打开关联到议题的工作区",
-        "openWorkspace": "打开工作区",
-        "moreWorkspaceActions": "更多议题工作区操作",
-        "startNewWorkspace": "启动新工作区",
-        "setEstimate": "设置估计值",
-        "estimateValue": "估计值 {{estimate}}"
-      },
       "NewWorkspaceComposerCard": {
         "openExistingWorkspace": "打开现有工作区",
         "cbb47ee0dc": "仅适用于本地 Git 项目",
@@ -2835,69 +2692,16 @@
         "16cba35bee": "标题",
         "00022ec0ba": "项目",
         "d0ca4aa1d0": "标签",
-        "1742eafc14": "没有项目",
-        "69591944e7": "低的",
-        "7fd59c18d8": "中等的",
-        "345b169f1f": "高的",
-        "f373ab1a4f": "紧迫的",
-        "713179dfdc": "无优先权",
-        "c8d5bec5f7": "优先事项",
         "42a9160321": "未分配",
-        "d2a876ca53": "负责人",
         "154b0fa623": "状态",
-        "9bc8aea407": "添加描述...",
-        "d9151fd4e9": "议题标题",
-        "4f3cb99f41": "切换团队",
-        "c11105dac5": "新一期",
-        "1b59a07674": "创建中...",
-        "cf72580c04": "撰写描述、项目简介或收集想法...",
-        "2ea1c701b6": "目标日期",
-        "7da41c9225": "目标",
-        "09623359b9": "开始日期",
         "7d08e8be0f": "开始",
-        "af9e877f30": "无标签",
-        "d6cda23ef1": "成员",
-        "cfaadb6b22": "无负责人",
-        "34da8ac06c": "负责人",
-        "579f98afcd": "添加简短摘要...",
-        "ecbcc83140": "项目名称",
-        "b6795e65fd": "关闭",
-        "a98cbe7664": "团队",
-        "02f67c0d09": "新项目",
-        "bdebffcbfe": "为所选团队创建 Linear 项目",
-        "1361275ec3": "新建 Linear 项目",
         "7f3f7b4c18": "描述(可选，markdown)",
         "d3d0998b7d": "新的 GitHub 议题",
-        "6244a02f46": "在 Linear 中打开",
         "606a85c774": "开放",
-        "592a55611b": "尝试选择更多的团队或者刷新，团队筛选条件适用于当前获取的议题集",
-        "618107fab3": "没有获取到与所选团队匹配的议题",
-        "903c7af49f": "未找到 Linear 议题",
-        "5ed38a49e5": "查看下面的工作区错误，然后刷新",
-        "cc8795e07c": "无法加载 Linear 议题",
         "f362667d55": "已更新",
         "b1eaa18ace": "议题",
-        "37e7ee311e": "标识",
-        "a26a48252e": "显示属性",
-        "5d2d835467": "排序",
-        "5659da12fc": "分组",
         "9c57663908": "查看",
-        "af377b13b1": "{{value0}} 视图",
-        "d47248df4d": "Linear 视图模式",
-        "f397d513e3": "返回",
-        "8675cd6188": "Linear",
-        "733b8f2421": "Linear/视图",
-        "bc06ed0fb0": "返回视图",
-        "b4e10f096e": "所有者",
-        "a04fe7ba73": "可见性",
-        "0aa8525950": "模型",
         "dfc0c79bd8": "议题",
-        "8a07f21e76": "健康",
-        "851017590d": "添加 Linear 访问",
-        "228b25028f": "直接从这里浏览并开始处理分配给您的 Linear 议题",
-        "6d56559467": "连接您的 Linear 账户",
-        "linearLoginUnreadableTitle": "重新连接 Linear",
-        "linearLoginUnreadableBody": "无法读取已保存的 Linear 登录信息，请在设置中重新连接",
         "eb10c32872": "ID",
         "c1d1600362": "在浏览器中打开",
         "b6329379ca": "启动新工作区",
@@ -2911,32 +2715,17 @@
         "5eccb3c841": "标题/上下文",
         "dfd72673e7": "无法保存项目选择",
         "b797bdd7c3": "清除搜索",
-        "0b65d3fb2c": "搜索 Linear 项目...",
-        "eec0c5c079": "搜索 Linear 议题...",
-        "8964184a8b": "刷新 Linear",
-        "3feb524d42": "新建 Linear 议题",
-        "0cbf7e5cf3": "Linear 任务模式",
         "ff53631e6f": "刷新 GitHub 工作",
         "6ffa6be99f": "刷新 GitHub 工作",
         "b15ceb409d": "搜索 GitHub 议题...",
         "eee4df4c66": "搜索 GitHub PR...",
-        "8029e2bd4d": "选择一个 Linear 团队以在 Linear 中打开",
         "609532fae7": "无法保存默认任务源",
         "4826fd1ad8": "关闭 · Esc",
         "1a06219d5c": "关闭任务",
-        "3f594861a5": "无法保存团队选择",
-        "d0d570b306": "无法切换 Linear 工作区",
-        "cb98f0350c": "创建 {{value0}}",
-        "1e1b2ad8f2": "在提交此议题之前，请从项目工作区选择一个团队",
-        "3ca9b424a3": "创建项目失败",
         "3f9604efc7": "已打开议题 #{{value0}}",
         "585dba2989": "无法打开此议题所附的工作区",
         "534a9c6017": "无法打开附加到此拉取请求的工作区",
         "fe380f306c": "无法保存默认任务视图",
-        "6775c05483": "无法更新 Linear 状态",
-        "745ae567d4": "\"{{value0}}\"不适用于 {{value1}}",
-        "669e419d65": "Linear 视图缺少工作区上下文",
-        "cba2a2b7fb": "Linear 项目缺少工作区上下文",
         "f4374519ae": "您的首选议题源(upstream)已不再为 {{value0}} 配置，将使用 origin",
         "e9139db03f": "无法隐藏 {{value0}}",
         "b73717af92": "下一步",
@@ -2978,14 +2767,6 @@
         "5ebff3a0aa": "没有任何",
         "d09bf34db7": "已关闭",
         "1c893195ac": "更新状态失败",
-        "afc68824ff": "未找到任何州",
-        "cc13109b5d": "加载状态",
-        "d45a910c4a": "将 Linear 状态从 {{value0}} 更改为",
-        "d8a517ad89": "标识符",
-        "50387522d7": "没有分组",
-        "d747aed72f": "看板",
-        "a6f7e93d7f": "列表",
-        "e78ec261ed": "视图",
         "727069bee5": "项目",
         "137e2a8a01": "PR",
         "acef77f7ca": "GitHub",
@@ -2994,12 +2775,6 @@
         "c2268a9982": "全部",
         "37a82eaaf8": "合并",
         "e15ba2d2eb": "创建议题",
-        "d7f16d0e32": "选择团队",
-        "5301ca0f20": "创建项目",
-        "5af6f0ae5b": "选择团队",
-        "2bdefbcac3": "尝试不同的搜索查询",
-        "25ff84769a": "没有议题与此 Linear 上下文匹配",
-        "60f68a2ef4": "Linear 议题",
         "66ae7330f6": "更多操作",
         "e104fa3d3d": "从议题开始工作区",
         "2193a99ec1": "打开议题所附的工作区",
@@ -3012,11 +2787,8 @@
         "31f81cc334": "正在刷新 GitHub 工作...",
         "bc46d8204e": "选择一个项目在 GitHub 中打开",
         "d1132848f8": "选择一个 GitHub 项目在 GitHub 中打开",
-        "2af3ab5c58": "选择一个团队在 Linear 中打开",
         "7437e340b4": "无法创建议题",
         "9e03c17847": "打开 PR 详情以查看当前评审人",
-        "246bd64aed": "在 Linear 中打开 {{value0}}",
-        "ff90d0abc7": "从 {{value0}} 开始工作区",
         "8d1e17a3ef": "在 GitHub 中打开 {{value0}}",
         "closeAsCompleted": "关闭为已完成",
         "closeAsNotPlanned": "关闭为不计划处理",
@@ -3031,17 +2803,6 @@
         "useIssueNumber": "使用议题 #{{value0}}",
         "noMatchingIssuesLoaded": "没有加载到匹配的议题",
         "editReviewersWithCurrent": "编辑评审人：{{value0}}",
-        "linearEmptyAttributeFilter": "没有匹配所选筛选条件的问题，请清除筛选条件或尝试其他条件",
-        "linearEmptyUnfilteredScope": "此工作区范围内没有问题，请尝试搜索或调整团队",
-        "linearFetchMore": "加载更多",
-        "linearHasWorktreeLoadFailed": "无法加载关联到 Orca 工作区的 Linear 议题",
-        "linearHasWorktreePartialLoadFailed": "部分关联到 Orca 工作区的 Linear 议题无法加载，请刷新后重试",
-        "linearHasWorktreeSearchPlaceholder": "筛选关联到 Orca 工作区的议题...",
-        "linearModeHasWorktree": "有工作区",
-        "linearModeHasWorktreeTooltip": "已关联 Orca 工作区的 Linear 工单",
-        "linearEmptyHasWorktree": "还没有关联到 Orca 工作区的 Linear 工单，从 Linear 议题开始工作后会显示在这里",
-        "linearOpenAttachedWorkspace": "打开关联到 {{value0}} 的工作区",
-        "linearWorktreesColumn": "工作区",
         "75a38d7df8": "GitHub 数据暂时不可用，其 API 可能已宕机、被限流或无法访问，请稍后重试",
         "noGithubSourceDetected": "未检测到 GitHub 来源：",
         "noGithubSourceDetectedHint": "它可能没有 GitHub 远程仓库，或来源无法解析",
@@ -3061,20 +2822,7 @@
         "loadGitHubWorkFailed": "加载 GitHub 工作项失败",
         "gitlabInvolvementEveryone": "所有人",
         "gitlabInvolvementReviewing": "审阅中",
-        "shownCount_other": "已显示 {{count}} 项",
-        "linearProjectPlaceholder": "项目",
-        "labelCount_other": "{{count}} 个标签",
-        "memberCount_other": "{{count}} 位成员",
-        "groupUnassigned": "未分配",
-        "linearProjectContext": "项目：{{name}}",
-        "linearViewContext": "视图：{{name}}",
-        "changedFileCount_other": "{{count}} 个文件",
-        "resumeRestoration": {
-          "linearProjectNotFound": "未找到已保存的 Linear 项目",
-          "linearProjectRestoreFailed": "恢复已保存的 Linear 项目失败",
-          "linearViewNotFound": "未找到已保存的 Linear 视图",
-          "linearViewRestoreFailed": "恢复已保存的 Linear 视图失败"
-        }
+        "changedFileCount_other": "{{count}} 个文件"
       },
       "Terminal": {
         "73768427cf": "关闭",
@@ -3527,89 +3275,6 @@
         "IssueSourceIndicator": {
           "issueFromRepo": "来自 <repo/> 的议题",
           "issuesFromRepo": "来自 <repo/> 的议题"
-        }
-      },
-      "linear": {
-        "api": {
-          "key": {
-            "dialog": {
-              "834a52c084": "正在验证...",
-              "f8f704a019": "取消",
-              "e603ee9156": "工作区 API 设置",
-              "dc7ccb0f7c": "个人 API 密钥",
-              "e3100b36b9": "如果成员 API 密钥被阻止，请请求工作区管理员允许他们通过工作区 API 设置",
-              "d56d3629f4": "当 Orca 应显示该账户可以在该工作区中访问的每个团队时，首选完全访问权限，受限密钥仅公开允许的团队，而私有团队需要密钥所有者才能访问",
-              "af52a6227f": "从账户 > 安全和访问创建个人 API 密钥",
-              "edec49dfae": "lin_api_...",
-              "7d498f653c": "个人API密钥",
-              "c9889a09f8": "在创建密钥之前，使用 Linear 选择所需的工作区"
-            }
-          }
-        },
-        "project": {
-          "view": {
-            "surfaces": {
-              "8bbecb2510": "没有任何",
-              "e1fa97d21d": "选择一个项目以查看其概述",
-              "1748d3b9af": "标签",
-              "65bda65159": "成员",
-              "c5f79616c3": "团队",
-              "25a2196732": "目标",
-              "3fb6473111": "开始",
-              "111bef9aa8": "负责人",
-              "3be47aed6f": "优先事项",
-              "f5ef24cf46": "健康",
-              "9ddb58edbd": "状态",
-              "0a6a5a7dd6": "最新更新",
-              "c8db98b73b": "资源",
-              "bb1405eff8": "里程碑",
-              "5d99315fb8": "规划",
-              "563501f191": "进度",
-              "bb5664d456": "无项目描述",
-              "7b147907dc": "Linear",
-              "a9785c7158": "刷新",
-              "ee3d2caabd": "议题",
-              "5f79bc76b0": "返回项目",
-              "aac9a4afc6": "在 Linear 中打开",
-              "7616c986c6": "打开 {{value0}} 议题",
-              "openInLinear": "在 Linear 中打开 {{value0}}",
-              "93e1f6bfca": "加载中",
-              "linearLoginUnreadable": "无法读取已保存的 Linear 登录信息，请在设置中重新连接",
-              "f2cc1e0ff6": "Linear/项目",
-              "906b5e4cb8": "Linear/项目/{{value0}}",
-              "85607ff793": "项目",
-              "20b9d09b7d": "未知",
-              "f059181bd9": "私人的",
-              "27d91cb1a6": "共享",
-              "9f0f51fd9e": "在 Linear 中创建或保存视图，然后刷新",
-              "f4c79cff5f": "查看下面的工作区错误，然后刷新",
-              "ef90b21366": "未找到任何视图",
-              "c0a50f96a4": "无法加载视图",
-              "30402d2c6e": "尝试搜索或刷新",
-              "a2f31c4cd6": "未找到 Linear 项目",
-              "c9b6e9f90d": "无法加载 Linear 项目",
-              "scopedIssueCount_other": "范围内有 {{count}} 个议题",
-              "backlog": "待办"
-            }
-          }
-        },
-        "scope": {
-          "selector": {
-            "91c8871dad": "添加团队访问权限",
-            "7783361266": "所有团队",
-            "e1ae6bebb0": "团队",
-            "a14ce4df2b": "所有工作区",
-            "05baa5ae90": "工作区",
-            "89f6580dbf": "搜索团队...",
-            "b3488fad3c": "没有提取任何团队，访问权限可能取决于密钥范围、私有团队成员资格、存档团队、权限或获取失败",
-            "405b33c378": "没有提取的团队与您的搜索相匹配",
-            "teamCount_other": "{{count}} 个团队"
-          }
-        },
-        "priority": {
-          "icon": {
-            "priorityValue": "优先级：{{label}}"
-          }
         }
       },
       "notification": {
@@ -5858,7 +5523,6 @@
           "80611a8b10": "搜索",
           "0c3395fd32": "搜索工作树和浏览器标签页",
           "f323383e9a": "自动化",
-          "c39ab10000": "打开 Linear 任务",
           "0ccba862b8": "打开 GitHub 任务",
           "fee535205b": "任务",
           "d599269755": "从侧边栏隐藏",
@@ -5988,9 +5652,7 @@
           "8ce44af9a8": "重命名 {{value0}}",
           "395e541d5d": "状态",
           "34f03eb0de": "看板设置",
-          "26cbc92150": "工作区板设置",
-          "87d24a0c2f": "同步看板和议题状态",
-          "4c2eaa78cc": "移动已关联的工作区时，如果存在匹配的工作流状态，将更新其 Linear 议题状态"
+          "26cbc92150": "工作区板设置"
         },
         "WorkspaceKanbanStatusLane": {
           "8ad104642b": "空的",
@@ -6475,31 +6137,6 @@
             }
           }
         },
-        "LinearAgentSkillSetupPrompt": {
-          "modalTitle": "启用 Linear 议题访问",
-          "modalPrompt": "允许智能体读取和编辑已附加的 Linear 议题",
-          "dontShowAgain": "不再显示",
-          "missingSkill": "缺少 Linear 代理技能",
-          "title": "设置 Linear 代理技能",
-          "remoteCopy": "这会安装主机设置，远程代理环境可能需要单独设置",
-          "hostCopy": "为已链接 Linear 工作的主机代理交接安装此项",
-          "dismiss": "关闭 Linear 代理技能设置",
-          "setup": "设置",
-          "recheck": "重新检查",
-          "successTitle": "Linear 议题访问已就绪",
-          "successDescription": "代理现在可以从此工作区读取和更新已链接的 Linear 议题",
-          "successDescriptionWsl": "WSL 代理现在可以从此工作区使用已链接的 Linear 议题",
-          "successDescriptionRemote": "主机代理现在可以使用已链接的 Linear 议题，远程代理环境可能仍需要单独设置",
-          "successStatus": "Linear 议题访问已就绪",
-          "done": "完成",
-          "wslCopy": "为已链接 Linear 工作的 WSL 代理交接安装此项",
-          "wslLabel": "WSL",
-          "toastMissingSkill": "缺少 Linear 技能",
-          "toastInstallSkillDescription": "安装 Linear 技能，让代理可以通过 Orca CLI 读取并编辑 Linear 任务",
-          "toastRemoteDescription": "{{value0}} 远程代理环境可能仍需要自己的设置",
-          "toastWslDescription": "{{value0}} 此设置会在所选 WSL 代理运行时中执行",
-          "modalInstallDescription": "为你的智能体安装 Linear 技能"
-        },
         "FolderWorkspaceComposerDialog": {
           "title": "创建文件夹工作区",
           "create": "创建工作区"
@@ -6562,20 +6199,6 @@
           "3c4d5e6f7a": "管理主机…",
           "6e7f8a9b0c": "删除主机...",
           "repair": "Re-pair…"
-        },
-        "WorkspaceKanbanDrawer": {
-          "1975a4e480": "任务状态同步失败",
-          "e02b0d92ff": "任务状态同步已跳过",
-          "c1d2e3f4a5": "无法读取 Linear 议题 {{value0}}",
-          "d2e3f4a5b6": "没有与 {{value0}} 匹配的 Linear 工作流状态",
-          "e3f4a5b6c7": "有多个 Linear 工作流状态与 {{value0}} 匹配",
-          "f4a5b6c7d8": "无法更新 Linear 议题 {{value0}}",
-          "a5b6c7d8e9": "无法同步 Linear 议题 {{value0}}",
-          "b6c7d8e9f0": "无法完成任务状态同步",
-          "f0a1b2c3d4": "已跳过 Linear 问题 {{value0}}：此工作区位于多个主机上",
-          "c7d8e9f0a1": "已更新 {{value0}} 个",
-          "d8e9f0a1b2": "已跳过 {{value0}} 个",
-          "e9f0a1b2c3": "失败 {{value0}} 个"
         },
         "WorktreeParentPickerPopover": {
           "failedSetParent": "无法设置父工作树",
@@ -6864,9 +6487,7 @@
         },
         "useWorktreeCardLinkedDetails": {
           "issueUnavailable": "议题详情不可用",
-          "linearIssueUnavailable": "Linear 议题详情不可用",
-          "loadingIssue": "正在加载议题…",
-          "loadingLinearIssue": "正在加载 Linear 议题…"
+          "loadingIssue": "正在加载议题…"
         },
         "useWorktreeCardWorkspaceActions": {
           "markRead": "标为已读",
@@ -7784,8 +7405,6 @@
           "dc26974909": "单击鼠标中键从所选内容粘贴"
         },
         "IntegrationsPane": {
-          "3ba07f933b": "连接 Orca 可用于浏览任务并启动带链接上下文工作区的议题追踪器",
-          "70e885705b": "任务提供商",
           "1683acbac4": "连接 Orca 可用于拉取请求、合并请求、检查和评审状态的源代码主机",
           "298c65ecac": "评审提供商"
         },
@@ -8364,7 +7983,7 @@
           "b79b5b31e9": "Shell、渲染器、会话和终端行为",
           "3de4bbb841": "终端",
           "cfa34f4465": "分支命名、基础引用和 Git AI Author",
-          "b07041697f": "连接 GitHub 和 Linear",
+          "b07041697f": "连接 GitHub",
           "c9ca101a3b": "集成",
           "f9b77539fd": "工作区默认值、应用设置与维护",
           "7807c11c4d": "通用",
@@ -8388,9 +8007,7 @@
           "23c6874fdf": "AI 能力",
           "65358016ea": "放弃",
           "devDescription": "仅用于调试 UI 状态",
-          "linearTitle": "Linear",
-          "linearDescription": "Linear 在 Orca 中的用法、设置清单、技能与提示示例",
-          "tasksDescription": "连接提供商、安装 Linear 技能，并选择任务中显示的内容",
+          "tasksDescription": "连接 GitHub，并选择任务中显示的内容",
           "remoteServersDescription": "在另一台机器上运行 Orca，并在这里使用它",
           "noSettingsFoundForQuery": "找不到“{{value0}}”的设置",
           "045db77e21": "SSH 远程主机",
@@ -8615,7 +8232,6 @@
           "92ea40234c": "保存更改"
         },
         "TasksPane": {
-          "09ae2d7c51": "Linear",
           "e14063e727": "GitHub",
           "connectProviderTitle": "连接 {{provider}}",
           "connectCodeHostDescription": "在集成中安装并验证 CLI，以便 Orca 加载议题",
@@ -8624,16 +8240,13 @@
           "openIntegrations": "集成",
           "connectInIntegrations": "打开集成",
           "githubDescription": "浏览 GitHub 议题并从中启动工作区",
-          "linearDescription": "连接 Linear、安装代理技能并将其显示在任务中",
           "setupTitle": "任务管理设置",
-          "setupDescription": "集中完成提供商连接与显示设置，Linear 还需代理技能，请至少保留一个可见提供商",
+          "setupDescription": "连接 GitHub，并管理它在任务中的显示",
           "incompleteBannerTitle": "部分可见提供商仍需设置",
           "incompleteBannerBody": "隐藏不用的提供商，或展开卡片完成其中的步骤",
-          "providersDescription": "每张卡片会引导你完成连接与任务显示，Linear 还包括技能设置",
+          "providersDescription": "连接 GitHub，并选择是否在任务中显示",
           "integrationsHint": "各提供商的凭据也可在",
           "integrationsLink": "集成",
-          "skillHint": " 中管理，连接 Linear 后，可到设置 → Linear 查看使用示例",
-          "incompleteBannerBodyWithLinear": "隐藏不用的提供商，或展开卡片完成其中的步骤，Linear 需要 API 访问权限、代理技能，并在任务中显示",
           "30255b39dc": "任务提供者"
         },
         "TerminalAppearanceSection": {
@@ -9110,7 +8723,6 @@
             "58f4e22fa2": "自动化",
             "b186f3cefb": "自动化",
             "ae13a0d340": "在左侧边栏顶部显示\"自动化\"按钮",
-            "6b846424cc": "Linear",
             "2ee4810f38": "GitHub",
             "0d5a74b606": "任务",
             "9a248333c7": "在左侧边栏顶部显示\"任务\"按钮",
@@ -9839,17 +9451,11 @@
         },
         "integrations": {
           "search": {
-            "a626990bd2": "断开",
-            "3c3d3d8ffa": "连接",
-            "faa0b5a0d9": "API密钥",
             "c450244ad7": "集成",
-            "7319e3015b": "Linear",
-            "16a486a49d": "连接 Linear 以浏览和链接议题",
             "41ccade05c": "gh",
             "b79c21bd42": "GitHub",
             "7166b9090c": "通过 gh CLI 进行 GitHub 身份验证",
-            "a17a94d0b0": "GitHub 集成",
-            "d905b3ecee": "Linear 集成"
+            "a17a94d0b0": "GitHub 集成"
           }
         },
         "machine": {
@@ -10189,12 +9795,11 @@
           "search": {
             "58cda6f9c0": "隐藏",
             "44083ae418": "显示",
-            "412ec3c702": "Linear",
             "c10ac2125e": "GitHub",
             "3d81c26d78": "来源",
             "cf0e3e0c2f": "提供者",
             "2ec54bee51": "任务",
-            "providersDescription": "连接任务提供商、安装 Linear 代理技能并选择要在任务中显示的内容",
+            "providersDescription": "连接 GitHub，并选择任务中显示的内容",
             "setup": "设置",
             "apiKey": "API 密钥",
             "skill": "技能",
@@ -10627,31 +10232,6 @@
             }
           }
         },
-        "task": {
-          "tracker": {
-            "integration": {
-              "cards": {
-                "c90f2ef419": "重新检查",
-                "dd3529015d": "断开 {{value0}}",
-                "c24e56c532": "测试",
-                "3e7c10d286": "测试中...",
-                "a2c0015fb8": "已验证",
-                "cef18762a2": "用 Linear 设置里的个人 API 密钥添加访问权限，完全访问密钥可看到密钥所有者能访问的所有团队",
-                "6224fe9d34": "每个已连接的 Linear 工作区都有一个由活动运行时存储的密钥，全权限密钥可覆盖密钥所有者可访问的所有团队，受限密钥可随时更换",
-                "1a12e33fe5": "添加 Linear 访问",
-                "622c224082": "添加工作区访问权限",
-                "eae4a9f16b": "添加 Linear 访问以浏览和链接议题",
-                "fe9231215b": "在显示设置操作前正在检查 Linear 访问权限",
-                "account_scope_prefix": "账户范围",
-                "statusConnected": "已连接",
-                "statusNotConnected": "未连接",
-                "linearTokenName": "您的 Linear API 令牌",
-                "connectedWorkspaceSingular": "已连接 {{count}} 个工作区",
-                "connectedWorkspacePlural": "已连接 {{count}} 个工作区"
-              }
-            }
-          }
-        },
         "computerUseSummary": {
           "permissionsRequired_one": "在智能体可操作应用窗口前需要 {{value0}} 项权限",
           "permissionsRequired_other": "在代理可操作应用窗口前需要 {{value0}} 项权限",
@@ -10855,35 +10435,6 @@
           "tooltipTitle": "仓库覆盖",
           "surface": "聊天或 CLI"
         },
-        "linear": {
-          "agent": {
-            "skill": {
-              "install": {
-                "cta": {
-                  "skillLabel": "代理技能：",
-                  "checking": "检查中...",
-                  "installed": "已安装",
-                  "notInstalled": "未安装",
-                  "recheck": "重新检查",
-                  "description": "让代理读取和编辑 Linear 任务，完整引导设置(连接 + 技能 + 可见性)位于设置 → 任务来源",
-                  "copyFailed": "复制命令失败",
-                  "copyCommand": "复制命令",
-                  "installedDescription": "代理技能已安装，要更新，请运行：",
-                  "copiedCommand": "命令已复制"
-                }
-              },
-              "search": {
-                "title": "Linear",
-                "description": "Linear 技能状态、使用示例和任务来源设置链接",
-                "linear": "Linear",
-                "tickets": "工单",
-                "issues": "议题",
-                "skill": "技能",
-                "orcaLinear": "Orca-线性"
-              }
-            }
-          }
-        },
         "GrokAccountsSection": {
           "a1b2c3d4e5": "Grok (xAI)",
           "f6e5d4c3b2": "显示来自 Grok CLI 登录的每周额度使用量(会话文件 ~/.grok/auth.json)",
@@ -10923,15 +10474,6 @@
           "copyExampleAria": "复制 {{value0}} 示例提示",
           "done": "完成",
           "copyPrompt": "复制提示"
-        },
-        "LinearAgentSkillPane": {
-          "title": "Linear",
-          "description": "在 Orca 中浏览 Linear 议题、启动工作区，并用 /orca-linear 更新议题",
-          "skillTitle": "Linear 技能",
-          "howToUse": "提示词示例",
-          "howToUseDescription": "点击卡片即可复制提示词，安装技能后，请在关联 Linear 的工作区中使用",
-          "manageConnectionHint": "可在此查看已连接的 Linear 工作区和 API 密钥：",
-          "manageConnectionLink": "集成"
         },
         "EditorFontFamilySetting": {
           "description": "文件编辑器和差异视图使用的字体，留空则跟随终端字体",
@@ -11000,52 +10542,10 @@
           "title": "在后台打开链接",
           "description": "终端、聊天和 Markdown 中的链接会在浏览器中打开，焦点仍停留在你点击的位置"
         },
-        "LinearAgentSkillGuide": {
-          "setupConnectTitle": "1. 连接 Linear",
-          "setupConnectBody": "用于让 Orca 列出议题并打开关联工作区的个人 API 密钥",
-          "manageKeys": "管理密钥",
-          "addAccess": "添加访问权限",
-          "setupSkillTitle": "2. 安装代理技能",
-          "setupSkillBody": "让代理使用 /orca-linear 读取、更新、分类议题并附加拉取或合并请求",
-          "setupVisibleTitle": "3. 在任务中显示 Linear",
-          "setupVisibleBody": "在任务来源选择器和侧边栏快捷键中保留 Linear",
-          "setupTitle": "设置清单",
-          "setupBody": "完整的任务与代理流程需要完成全部三个步骤，首次设置也可在任务来源中进行",
-          "setupReady": "全部就绪",
-          "setupProgress": "已完成 {{done}}/{{total}}",
-          "notesTitle": "使用须知",
-          "notesIntro": "连接 Linear 并安装技能后的一些快速提示",
-          "noteLinkedTitle": "从 Linear 议题开始",
-          "noteLinkedBody": "从任务创建的工作区会将议题保留为关联上下文，因此议题操作最顺畅",
-          "noteSlashTitle": "提及 /orca-linear",
-          "noteSlashBody": "在聊天中使用 /orca-linear(或用自然语言提出请求)，代理会在该轮加载此技能",
-          "noteKeysTitle": "密钥按运行环境保存",
-          "noteKeysBody": "API 密钥和工作区存储在当前运行环境中",
-          "noteVisibilityTitle": "隐藏不等于断开连接",
-          "noteVisibilityBody": "在任务来源中隐藏 Linear 只会将其从选择器中移除，不会删除密钥或技能",
-          "setupChecking": "检查中…",
-          "setupUnverified": "无法验证",
-          "c5cd02806b": "任务来源"
-        },
-        "TaskSourceLinearSetup": {
-          "connectTitle": "连接 Linear",
-          "connectDescription": "添加个人 API 密钥，让 Orca 能够浏览议题并使用议题上下文打开工作区",
-          "manageAccess": "管理密钥",
-          "addAccess": "添加 Linear 访问",
-          "connectedHint": "工作区和密钥存储在当前运行环境中，你可以随时添加更多访问权限",
-          "recheck": "重新检查连接",
-          "skillTitle": "安装 Linear 代理技能",
-          "skillDescription": "让代理使用 /orca-linear 读取议题、发布更新、更改状态并附加拉取或合并请求",
-          "skillBlocked": "请先连接 Linear，然后为代理安装技能",
-          "skillPanelTitle": "Linear 技能",
-          "showDescription": "在任务来源选择器和侧边栏快捷键中显示 Linear"
-        },
         "TaskSourceProviderCard": {
           "statusChecking": "检查中…",
           "statusReady": "就绪",
           "statusConnectRequired": "需要连接",
-          "statusSkillRequired": "需要技能",
-          "statusUnverified": "无法验证",
           "statusUnavailable": "状态不可用",
           "statusIncomplete": "需要设置",
           "collapseSetup": "收起 {{provider}} 设置步骤",
@@ -13460,13 +12960,8 @@
           "showMoreAgents": "显示另外 {{value0}} 个代理→"
         },
         "IntegrationsStep": {
-          "277f30eb34": "Linear 可在“设置”>“集成”中使用",
-          "3a3e360289": "更多任务来源",
           "80e3ce0bc9": "重新检查",
-          "04ef416712": "添加 Linear 访问",
-          "dd9c186a8b": "添加工作区访问权限",
           "c91a5782f1": "已连接",
-          "27743304b1": "Linear",
           "af69f42372": "按 Enter 运行 GitHub CLI 身份验证，浏览器或设备流程完成后重新检查 GitHub",
           "f9d2e12d17": "GitHub 登录命令",
           "6d469169f2": "GitHub 设置",
@@ -13476,11 +12971,8 @@
           "8405043962": "需要登录",
           "5c115cb713": "CLI 未安装",
           "217beb0658": "GitHub",
-          "4983ae7433": "使用个人 API 密钥添加 Linear 访问权限，完全访问密钥可显示密钥所有者可访问的全部团队",
           "d6e5dba05a": "登录",
-          "0b4a7d23ab": "登录",
-          "linearWorkspacesLinkedSingular": "已关联 {{count}} 个工作区。可随时添加其他工作区或更换受限密钥",
-          "linearWorkspacesLinkedPlural": "已关联 {{count}} 个工作区。可随时添加其他工作区或更换受限密钥"
+          "0b4a7d23ab": "登录"
         },
         "NotificationStep": {
           "3bede04483": "发送测试通知",
@@ -13609,24 +13101,17 @@
             "2c69728c2a": "在浏览器中打开链接",
             "6f07a18604": "名称",
             "2e4c7c95fe": "分支",
-            "7a47af0565": "Linear",
             "0a180280bd": "GitHub",
             "b3c60c2b7c": "智能",
             "fda67f0b61": "当前项目",
-            "3e8bb1176a": "在设置中连接 Linear 以搜索议题",
             "switchTaskSourceTitle": "切换任务来源？",
             "currentTaskSource": "当前任务来源",
-            "placeholderNameOrLinearUrl": "输入名称或 Linear URL",
             "placeholderWorkspaceName": "输入工作区名称",
             "unavailable": "不可用",
             "searchGitHub": "搜索 GitHub PR 和议题",
             "searchBranches": "搜索分支",
-            "searchLinear": "搜索 Linear 议题",
             "workspaceName": "工作区名称",
             "emoji": "表情符号",
-            "loadingLinearIssue": "正在加载 Linear 议题...",
-            "linearLoginUnreadableTitle": "重新连接 Linear",
-            "linearLoginUnreadableBody": "无法读取已保存的 Linear 登录信息，请在设置中重新连接",
             "keepRepo": "保留 {{name}}",
             "switchToRepo": "切换到 {{name}}",
             "crossRepoDifferentTaskSource": "GitHub URL 指向 {{repo}}，与所选任务来源不同",
@@ -13634,9 +13119,7 @@
             "useAsWorkspaceName": "使用 <name>“{{name}}”</name> 作为工作区名称",
             "createNewBranchNamed": "创建新分支 <name>{{name}}</name>",
             "placeholderSmartGitHub": "输入名称、#1234 或 GitHub URL",
-            "placeholderSmartGitHubLinear": "输入名称、#1234、GitHub 或 Linear URL",
-            "placeholderSmartWithBranchGitHub": "输入名称、#1234、分支或 GitHub URL",
-            "placeholderSmartWithBranchGitHubLinear": "输入名称、#1234、分支、GitHub 或 Linear URL"
+            "placeholderSmartWithBranchGitHub": "输入名称、#1234、分支或 GitHub URL"
           },
           "ProjectCombobox": {
             "empty": "没有匹配搜索的项目",
@@ -13672,8 +13155,7 @@
                 "hint": {
                   "42997fb707": "开始输入以创建名称或查找来源",
                   "b2bc38e7d7": "开始输入以搜索 GitHub PR 和议题",
-                  "80e7791c93": "没有匹配的分支",
-                  "b4e65d98a6": "开始输入以搜索 Linear 议题"
+                  "80e7791c93": "没有匹配的分支"
                 }
               }
             }
@@ -16106,30 +15588,6 @@
           "copy": "复制"
         }
       },
-      "linear-issue-attribute-filter-dropdowns": {
-        "removeFilter": "移除 {{value0}} 筛选器",
-        "teamRequired": "选择一个团队以加载此工作区的状态、负责人和标签",
-        "filters": "筛选器",
-        "allWorkspacesTitle": "选择一个工作区",
-        "allWorkspacesBody": "状态、负责人和标签筛选器使用单个 Linear 工作区的 ID，请选择一个工作区以按这些属性进行筛选",
-        "clearAll": "清除所有筛选器",
-        "partialCoverage": "部分覆盖",
-        "partialCoverageTitle": "此筛选条件可能会遗漏部分团队，请打开“筛选条件”查看详情"
-      },
-      "linear-issue-attribute-filter-sections": {
-        "status": "状态",
-        "priority": "优先级",
-        "assignee": "负责人",
-        "labels": "标签",
-        "countSelected": "已选择 {{count}} 个",
-        "selected": "已选择",
-        "searchPriority": "筛选优先级…",
-        "searchStatus": "筛选状态…",
-        "searchLabels": "筛选标签…",
-        "searchAssignee": "筛选负责人…",
-        "back": "返回",
-        "partialCoverageMarker": "· 部分覆盖"
-      },
       "browser-pane": {
         "markup": {
           "cancel": "取消",
@@ -16205,12 +15663,6 @@
         "expandNode": "展开 {{value0}}",
         "activitySubagentCount_other": "{{count}} 个子智能体正在运行",
         "activityMonitorCount_other": "正在监控 {{count}} 个后台任务"
-      },
-      "linear-issue-attribute-filter-coverage-notice": {
-        "statusPartialTeamCoverage": "正在筛选 {{value1}} 个团队状态中的 {{value0}} 个——其余团队的议题不会包含在内",
-        "labelsPartialTeamCoverage": "正在筛选 {{value1}} 个团队标签中的 {{value0}} 个——其余团队的议题不会包含在内",
-        "statusAtIdLimit": "筛选已达到此处可承载的上限：{{value0}} 个团队状态，超出上限后选择的行将被排除",
-        "labelsAtIdLimit": "筛选已达到此处可承载的上限：{{value0}} 个团队标签，超出上限后选择的行将被排除"
       },
       "WorktreeBaseFallbackDialog": {
         "title": "工作区已从本地基创建",
@@ -16361,9 +15813,6 @@
         "unverifiable": "无近期更新",
         "unconfirmed": "无法确认",
         "permission": "需要关注"
-      },
-      "issueComments": {
-        "you": "你"
       },
       "ZoomOverlay": {
         "uiZoom": "界面缩放",
@@ -19000,13 +18449,6 @@
       "stepUnpack": "解压",
       "stepCheck": "检查"
     },
-    "linearWorkspacePicker": {
-      "search": "搜索 Linear 工作区",
-      "empty": "未找到工作区。",
-      "label": "Linear 工作区",
-      "all": "所有 Linear 工作区",
-      "unavailable": "不可用的 Linear 工作区"
-    },
     "orchestration": {
       "workerAutoClose": {
         "keepOpen": "保持打开",
@@ -21100,8 +20542,7 @@
       "commentHelp": "支持 Markdown，按 Enter 或 {{shortcut}} 保存 · Shift+Enter 换行",
       "kind": {
         "github_pr": "GitHub PR",
-        "github_issue": "GitHub 议题",
-        "linear_task": "Linear 任务"
+        "github_issue": "GitHub 议题"
       },
       "mrReference": "MR !{{number}}",
       "prReference": "PR #{{number}}",
@@ -21125,11 +20566,6 @@
       "seenIn": "出现在 {{label}}",
       "unavailableTab": "标签页不可用",
       "sessions": "会话与终端",
-      "linearModeRequired": "选择\"智能\"或 Linear 以加载此议题",
-      "loadingLinear": "正在加载 Linear 议题…",
-      "linearConnectRequired": "在设置中连接 Linear 以关联此议题",
-      "linearReadFailed": "无法加载此 Linear 议题，请检查 URL 和已连接的工作区",
-      "retrySource": "重试",
       "lastKnownStatus": "最后已知状态",
       "reviewTarget": "目标：{{branch}}",
       "reviewUrlRequired": "粘贴评审 URL 以验证其仓库和提供方",
@@ -21805,34 +21241,7 @@
   },
   "taskProviders": {
     "linear": {
-      "updateAccess": "更新访问权限",
-      "addAccess": "添加 Linear 访问",
-      "fetchMore": "加载更多",
-      "connectionFailed": "连接失败",
-      "listLabel": "Linear 列表",
-      "projectNotFound": "未找到项目",
-      "issuesLoadFailed": "无法加载 Linear 议题",
-      "apiKeyHint": "粘贴你希望 Orca 使用的 Linear 工作区的个人 API 密钥。如果该工作区已连接，Orca 会替换其已存储的密钥",
-      "remoteKeyStorage": "此密钥由当前远程运行时存储",
-      "localKeyStorage": "本地运行时的密钥存储在此设备上，并在可用时使用 Electron 加密存储",
-      "commentsLoadFailed": "无法加载评论",
-      "updateWorkspaceAccess": "更新 {{workspace}} 的 Linear 访问权限",
-      "workspaceApiKeyHint": "粘贴 {{workspace}} 的个人 API 密钥。如果此工作区已连接，Orca 会替换其已存储的密钥",
-      "connect": "连接",
-      "descriptionUpdateFailed": "无法更新描述",
-      "titleUpdateFailed": "无法更新标题",
-      "truncated": {
-        "issues_one": "仅显示前 {{count}} 个议题。请搜索或打开 Linear 查看完整列表",
-        "issues_other": "仅显示前 {{count}} 个议题。请搜索或打开 Linear 查看完整列表",
-        "projectIssues_one": "仅显示项目中的前 {{count}} 个议题。请搜索或打开 Linear 查看完整列表",
-        "projectIssues_other": "仅显示项目中的前 {{count}} 个议题。请搜索或打开 Linear 查看完整列表",
-        "projects_one": "仅显示前 {{count}} 个项目。请搜索或打开 Linear 查看完整列表",
-        "projects_other": "仅显示前 {{count}} 个项目。请搜索或打开 Linear 查看完整列表",
-        "viewIssues_one": "仅显示视图中的前 {{count}} 个议题。请搜索或打开 Linear 查看完整列表",
-        "viewIssues_other": "仅显示视图中的前 {{count}} 个议题。请搜索或打开 Linear 查看完整列表",
-        "views_one": "仅显示前 {{count}} 个视图。请搜索或打开 Linear 查看完整列表",
-        "views_other": "仅显示前 {{count}} 个视图。请搜索或打开 Linear 查看完整列表"
-      }
+      "issuesLoadFailed": "无法加载 Linear 议题"
     },
     "errors": {
       "linear": {

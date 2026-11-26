@@ -24,8 +24,6 @@ export function renderSmartWorkspaceNameField(
     resolvedCommandValue,
     isQueryStale,
     setCommandValue,
-    linearStatusId,
-    unresolvedLinearUrlIntent,
     emojiMenuOpen,
     resolvedEmojiCommandValue,
     emojiSuggestions,
@@ -66,14 +64,6 @@ export function renderSmartWorkspaceNameField(
           {renderSmartWorkspaceSourceResults(controller)}
         </Command>
       </Popover>
-      {unresolvedLinearUrlIntent ? (
-        <div id={linearStatusId} role="status" aria-live="polite" className="sr-only">
-          {t(
-            'auto.components.new.workspace.SmartWorkspaceNameField.loadingLinearIssue',
-            'Loading Linear issue…'
-          )}
-        </div>
-      ) : null}
       <WorkspaceEmojiSuggestionPopover
         anchorRef={localInputRef}
         open={emojiMenuOpen}

@@ -18,11 +18,6 @@ export function translateSmartWorkspaceEmptyHint(mode: SmartNameMode): string {
         'auto.components.new.workspace.smart.workspace.empty.hint.80e7791c93',
         'No matching branches.'
       )
-    case 'linear':
-      return translate(
-        'auto.components.new.workspace.smart.workspace.empty.hint.b4e65d98a6',
-        'Start typing to search Linear issues.'
-      )
     case 'text':
       return ''
   }

@@ -7,7 +7,6 @@ keywords:
   - orca-cli skill
   - orchestration skill
   - Orca Computer Use skill
-  - orca-linear skill
 ---
 
 Orca ships **skills** that agents install into their skill directories. Public install packages are **hybrid discovery stubs**: short `SKILL.md` files that tell the agent _when_ to engage Orca and how to load the full guide from the running CLI. Command flags live in the binary so they cannot drift from the app version.
@@ -21,7 +20,6 @@ Use `npx skills add` with the public Orca repo and the skill name. Default agent
 | [`orca-cli`](#orca-cli)                   | `npx skills add https://github.com/stablyai/orca --skill orca-cli --global`          | Worktrees, terminals, files, automations, embedded browser.   |
 | [`orchestration`](#orchestration)         | `npx skills add https://github.com/stablyai/orca --skill orchestration --global`     | Multi-agent Runs, tasks, supervised workers, messages, gates. |
 | [`orca-computer-use`](#orca-computer-use) | `npx skills add https://github.com/stablyai/orca --skill orca-computer-use --global` | Desktop apps via accessibility trees and safe UI actions.     |
-| [`orca-linear`](#orca-linear)             | `npx skills add https://github.com/stablyai/orca --skill orca-linear --global`       | Linear ticket read/write through `orca linear`.               |
 
 ## Hybrid stubs vs the live guide
 
@@ -38,7 +36,6 @@ orca skills get orca-cli
 orca skills get orchestration --references
 orca skills get orchestration --reference recovery-and-cleanup
 orca skills get orchestration --full
-orca skills get orca-linear --json
 ```
 
 A guide's action gates name conditional references. `--reference <name>` prints one of them alone, so an agent pays for the kernel plus that document instead of the whole package; `--references` lists the names. The name may be bare (`recovery-and-cleanup`) or spelled as the guide writes it (`references/recovery-and-cleanup.md`). `--full` still prints the kernel plus every reference.
@@ -108,14 +105,6 @@ npx skills add https://github.com/stablyai/orca --skill orca-computer-use --glob
 ```
 
 Use this when an agent needs to inspect and operate local desktop app windows. See [Computer use](/docs/cli/computer-use).
-
-## orca-linear
-
-```bash
-npx skills add https://github.com/stablyai/orca --skill orca-linear --global
-```
-
-Agents should load `orca skills get orca-linear` before mutating tickets. Covers `issue --full`, `save-issue`, `list-issues`, relations, completion attach+comment flow, and untrusted-ticket rules. Existing `linear-tickets` installs still resolve. See [CLI reference → Linear](/docs/cli/reference#linear).
 
 ## Discovery sources
 

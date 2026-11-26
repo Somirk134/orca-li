@@ -1,30 +1,4 @@
-import { buildLinearWorkspaceSource } from '../../../../shared/new-workspace/workspace-source'
-import type { LinkedWorkItemSummary } from '@/lib/workspace/creation/new-workspace'
-import { getLinearIssueWorkspaceName } from '../../../../shared/workspace/naming/workspace-name'
 import type { AppState } from '../../store/types'
-
-type NewWorkspaceShortcutModalData = {
-  creationSource: 'shortcut'
-  prefilledName?: string
-  linkedWorkItem?: LinkedWorkItemSummary
-}
-
-export function buildNewWorkspaceShortcutModalData(
-  state: Pick<AppState, 'activeView' | 'taskPageData'>
-): NewWorkspaceShortcutModalData {
-  const linearIssue =
-    state.activeView === 'tasks' ? (state.taskPageData.openLinearIssue ?? null) : null
-  if (!linearIssue) {
-    return { creationSource: 'shortcut' }
-  }
-
-  return {
-    creationSource: 'shortcut',
-    prefilledName: getLinearIssueWorkspaceName(linearIssue),
-    // Cmd+N from a Linear issue mirrors its Start-workspace action with source context.
-    linkedWorkItem: buildLinearWorkspaceSource(linearIssue)
-  }
-}
 
 export function openNewWorkspaceFromShortcut(
   state: Pick<AppState, 'activeModal' | 'activeView' | 'taskPageData' | 'openModal'>
@@ -32,5 +6,5 @@ export function openNewWorkspaceFromShortcut(
   if (state.activeModal === 'new-workspace-composer') {
     return
   }
-  state.openModal('new-workspace-composer', buildNewWorkspaceShortcutModalData(state))
+  state.openModal('new-workspace-composer', { creationSource: 'shortcut' })
 }

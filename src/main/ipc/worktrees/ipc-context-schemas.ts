@@ -8,7 +8,7 @@ import type { NestedWorktreeRemovalApproval } from '../../../shared/worktree/rem
 import type { ListDetectedWorktreesArgs } from '../../../shared/worktree/catalog/detected-worktree-provider-contract'
 import { WorkspaceLinkedItemSchema } from '../../../shared/workspace-attachments/workspace-linked-item-schema'
 import { WorkspaceAttachmentsSchema } from '../../../shared/workspace-attachments/workspace-attachment-schema'
-import { TaskSourceContextSchema } from '../../../shared/work-items/task-source-context-schema'
+import { StoredTaskSourceContextSchema } from '../../../shared/work-items/task-source-context-schema'
 import { isWorkspaceLinkedItemSourceContextMatch } from '../../../shared/workspace-attachments/workspace-linked-item-source-context'
 
 export type CreateWorktreeArgsWithSystemProvenance = CreateWorktreeArgs & {
@@ -33,7 +33,7 @@ export type RemoveWorktreeArgs = {
 export type DetectedWorktreeRequestArgs = { repoId: string } | ListDetectedWorktreesArgs
 
 export const NullableWorkspaceLinkedItemSchema = WorkspaceLinkedItemSchema.nullable()
-export const NullableTaskSourceContextSchema = TaskSourceContextSchema.nullable()
+export const NullableTaskSourceContextSchema = StoredTaskSourceContextSchema.nullable()
 
 export function normalizeLinkedWorkItemFields<
   T extends {

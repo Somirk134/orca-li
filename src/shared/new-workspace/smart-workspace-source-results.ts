@@ -1,6 +1,4 @@
 import type { GitHubWorkItem } from '../github/work-items/work-item-types'
-import type { LinearIssue } from '../linear/issue-types'
-import type { LinearCollectionResult } from '../linear/workspace-types'
 import type { BaseRefSearchResult } from '../repository/repo-types'
 import { branchRefLabel, branchRefLabels } from '../git/refs/branch-ref-label'
 import type { GitHubIssueOrPRLink } from '../github/repositories/links'
@@ -12,22 +10,18 @@ export {
   isSmartWorkspaceSourceQueryWithinLimit
 } from './smart-workspace-source-query'
 
-export type SmartNameMode = 'smart' | 'github' | 'branches' | 'linear' | 'text'
+export type SmartNameMode = 'smart' | 'github' | 'branches' | 'text'
 
 export type SmartWorkspaceSourceRow =
   | { kind: 'use-name'; value: string; name: string }
   | { kind: 'create-branch'; value: string; name: string }
   | { kind: 'github'; value: string; item: GitHubWorkItem }
   | { kind: 'branch'; value: string; refName: string; localBranchName: string; label?: string }
-  | { kind: 'linear'; value: string; issue: LinearIssue }
-
-type LinearIssueSourceInput = LinearIssue[] | LinearCollectionResult<LinearIssue> | null | undefined
 
 const EMPTY_HINT_BY_MODE: Record<SmartNameMode, string> = {
   smart: 'Start typing to create a name or find a source.',
   github: 'Start typing to search GitHub PRs and issues.',
   branches: 'No matching branches.',
-  linear: 'Start typing to search Linear issues.',
   text: ''
 }
 
@@ -168,9 +162,6 @@ export function buildSmartWorkspaceSourceRows({
   branches,
   githubItems,
   githubUrlIntent,
-  linearAvailable,
-  linearIssues,
-  linearUrlIntentOwnsResults = false,
   mode,
   resultLimit,
   value
@@ -178,9 +169,6 @@ export function buildSmartWorkspaceSourceRows({
   branches: BaseRefSearchResult[]
   githubItems: GitHubWorkItem[]
   githubUrlIntent?: GitHubIssueOrPRLink | null
-  linearAvailable: boolean
-  linearIssues: LinearIssueSourceInput
-  linearUrlIntentOwnsResults?: boolean
   mode: SmartNameMode
   resultLimit: number
   value: string
@@ -188,18 +176,10 @@ export function buildSmartWorkspaceSourceRows({
   if (!isSmartWorkspaceSourceQueryWithinLimit(value)) {
     return []
   }
-  const resolvedLinearIssues = Array.isArray(linearIssues)
-    ? linearIssues
-    : Array.isArray(linearIssues?.items)
-      ? linearIssues.items
-      : []
   // Why: a full task URL is unambiguous, so unrelated held rows must never remain selectable.
   const urlSourceRows = buildSmartWorkspaceUrlSourceRows({
     githubItems,
     githubUrlIntent,
-    linearAvailable,
-    linearIssues: resolvedLinearIssues,
-    linearUrlIntentOwnsResults,
     mode,
     resultLimit,
     value
@@ -237,16 +217,6 @@ export function buildSmartWorkspaceSourceRows({
           ? { label: labels.get(branch.refName) }
           : {}),
         localBranchName: branch.localBranchName
-      }))
-    )
-  }
-  if (linearAvailable && (mode === 'smart' || mode === 'linear')) {
-    // Recover from mixed-version responses briefly returning paginated collections in this array render path.
-    nextRows.push(
-      ...resolvedLinearIssues.map((issue) => ({
-        kind: 'linear' as const,
-        value: `linear-${issue.id}`,
-        issue
       }))
     )
   }

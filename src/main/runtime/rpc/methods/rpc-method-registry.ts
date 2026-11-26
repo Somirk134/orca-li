@@ -46,8 +46,6 @@ import { FILE_METHODS } from './files/files'
 import { GIT_METHODS } from './source-control/git/git'
 import { GITHUB_METHODS } from './source-control/github/github'
 import { HOSTED_REVIEW_METHODS } from './source-control/reviews/hosted-review'
-import { LINEAR_METHODS } from './integrations/linear/linear'
-import { LINEAR_AGENT_ACCESS_METHODS } from './integrations/linear/linear-agent-access'
 import { SSH_METHODS } from './ssh/ssh'
 import { MANAGED_SERVER_METHODS } from './host-management/managed-server'
 import { CLIENT_UI_METHODS } from './client-state/client-ui'
@@ -148,8 +146,6 @@ const SERVICE_RPC_METHODS = [
   ...GIT_METHODS,
   ...GITHUB_METHODS,
   ...HOSTED_REVIEW_METHODS,
-  ...LINEAR_METHODS,
-  ...LINEAR_AGENT_ACCESS_METHODS,
   ...SSH_METHODS,
   ...MANAGED_SERVER_METHODS,
   ...WORKSPACE_PORT_METHODS,

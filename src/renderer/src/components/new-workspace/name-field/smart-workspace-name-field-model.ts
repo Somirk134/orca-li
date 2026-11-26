@@ -2,7 +2,6 @@ import type React from 'react'
 import type { useAppStore } from '@/store'
 import type { parseGitHubIssueOrPRLink } from '../../../../../shared/github/repositories/links'
 import type { GitHubWorkItem } from '../../../../../shared/github/work-items/work-item-types'
-import type { LinearIssue } from '../../../../../shared/linear/issue-types'
 import type { BaseRefSearchResult } from '../../../../../shared/repository/repo-types'
 import type { TaskSourceContext } from '../../../../../shared/work-items/task-source-context'
 import type {
@@ -21,10 +20,8 @@ export type SmartWorkspaceNameFieldProps = {
   onValueChange: (value: string) => void
   onGitHubItemSelect: (item: GitHubWorkItem) => void
   onBranchSelect: (refName: string, localBranchName: string) => void
-  onLinearIssueSelect: (issue: LinearIssue) => void
   selectedSource: SmartWorkspaceNameSelection | null
   onClearSelectedSource: () => void
-  linearSourceContext?: TaskSourceContext | null
   githubSourceContext?: TaskSourceContext | null
   inputRef?: React.RefObject<HTMLInputElement | null>
   onPlainEnter?: () => void
@@ -40,7 +37,7 @@ export type SmartWorkspaceNameFieldProps = {
 }
 
 export type SmartWorkspaceNameSelection = {
-  kind: 'github-pr' | 'github-issue' | 'branch' | 'linear'
+  kind: 'github-pr' | 'github-issue' | 'branch'
   label: string
   url?: string
 }
@@ -67,7 +64,6 @@ export type SmartWorkspaceNameFieldSearchState = {
   githubItems: GitHubWorkItem[]
   branches: BaseRefSearchResult[]
   branchResultsSource: { repoId: string; query: string } | null
-  linearIssues: LinearIssue[]
 }
 
 export const EMPTY_REPO_SEARCH_REPOS: readonly RepoOption[] = []
@@ -87,10 +83,8 @@ export type WorkItemSourceSearchProps = Pick<
   | 'repoBackedSearchRepos'
   | 'crossRepoSwitchTarget'
   | 'githubSourceContext'
-  | 'linearSourceContext'
 > & {
   typedTextEnabled?: boolean
-  defaultLinearWorkspaceId?: string
 }
 export type NormalizedWorkItemSourceSearchProps = WorkItemSourceSearchProps & {
   disabled: boolean

@@ -21,7 +21,6 @@ import { COMPUTER_ERROR_CODES } from '../../../../shared/computer/computer-use-r
 import { TerminalSplitOutcomeError } from '../../../../shared/workspace-layout/terminal-topology/terminal-split-outcome'
 import { WslHostWindowsDriveRefusalError } from '../../../../shared/remote-runtime/wsl-hosts/wsl-host-windows-drive-refusal'
 import { wslDistroHoldRpcFailure } from '../../../../shared/remote-runtime/wsl-hosts/wsl-distro-stopped-hold'
-import { LINEAR_ERROR_CODES } from '../../../../shared/linear/agent-access'
 import {
   SKILL_INSTALL_RPC_ERROR_CODE,
   classifySkillInstallFailureCode
@@ -60,7 +59,6 @@ export function errorResponse(
 }
 
 const COMPUTER_PASSTHROUGH_CODES: ReadonlySet<string> = new Set(Object.values(COMPUTER_ERROR_CODES))
-const LINEAR_PASSTHROUGH_CODES: ReadonlySet<string> = new Set(LINEAR_ERROR_CODES)
 const STRUCTURED_RUNTIME_PASSTHROUGH_CODES: ReadonlySet<string> = new Set([
   'runtime_manually_disconnected',
   WORKTREE_CREATE_COLLISION_CODE,
@@ -187,8 +185,7 @@ export function mapRuntimeError(id: string, meta: RpcEnvelopeMeta, error: unknow
     error instanceof Error &&
     'code' in error &&
     typeof (error as { code: unknown }).code === 'string' &&
-    (LINEAR_PASSTHROUGH_CODES.has((error as { code: string }).code) ||
-      STRUCTURED_RUNTIME_PASSTHROUGH_CODES.has((error as { code: string }).code))
+    STRUCTURED_RUNTIME_PASSTHROUGH_CODES.has((error as { code: string }).code)
   ) {
     return errorResponse(
       id,

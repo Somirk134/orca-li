@@ -346,8 +346,6 @@ export type GlobalSettings = GlobalSettingsBase & {
   visibleTaskProvidersDefaultedForJira: boolean
   /** Repo selection: null includes all present/future repos; arrays freeze a subset, dropping ineligible ids on load and treating empty as null. */
   defaultRepoSelection: string[] | null
-  /** Linear team selection: null includes all; arrays freeze selected team IDs, matching defaultRepoSelection. */
-  defaultLinearTeamSelection: string[] | null
   /** Session cookie for OpenCode Go rate-limit fetching. Stored encrypted. */
   opencodeSessionCookie: string
   /** Optional OpenCode Go workspace ID override; when set, skips the workspaces lookup and fetches usage directly. */

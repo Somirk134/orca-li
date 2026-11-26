@@ -1,7 +1,5 @@
-import { getLinearOrganizationUrlKeyFromIssueUrl } from '../linear/links'
 import { branchRefLabel } from '../git/refs/branch-ref-label'
 import type { WorkspaceLinkedItem as FolderWorkspaceLinkedTask } from '../worktree/types'
-import type { LinearIssue } from '../linear/issue-types'
 import {
   getLinkedWorkItemSuggestedName,
   getLinkedWorkItemWorkspaceName,
@@ -22,16 +20,11 @@ export type GitHubWorkspaceSource = WorkspaceSourceLinkedItem & {
   type: 'issue' | 'pr'
 }
 
-export type LinearWorkspaceSource = WorkspaceSourceLinkedItem & {
-  provider: 'linear'
-  type: 'issue'
-}
-
 export type WorkspaceSourceItemLike = Omit<WorkspaceSourceLinkedItem, 'provider'> & {
   provider?: WorkspaceSourceProvider
 }
 
-export type WorkspaceSourceSelectionKind = 'github-pr' | 'github-issue' | 'branch' | 'linear'
+export type WorkspaceSourceSelectionKind = 'github-pr' | 'github-issue' | 'branch'
 
 export type WorkspaceSourceSelection = {
   kind: WorkspaceSourceSelectionKind
@@ -90,32 +83,6 @@ export function buildGitHubWorkspaceSource(item: {
   return { provider: 'github', ...item }
 }
 
-export function getUsableLinearBranchName(
-  branchName: string | null | undefined
-): string | undefined {
-  // Only nonblank values enter exact Git-ref overrides; missing names retain generated fallback.
-  return branchName?.trim() || undefined
-}
-
-export function buildLinearWorkspaceSource(
-  issue: Pick<LinearIssue, 'identifier' | 'title' | 'url' | 'workspaceId' | 'branchName'>
-): LinearWorkspaceSource {
-  const organizationUrlKey = getLinearOrganizationUrlKeyFromIssueUrl(issue.url)
-  const branchName = getUsableLinearBranchName(issue.branchName)
-  return {
-    provider: 'linear',
-    type: 'issue',
-    // Why: Linear uses a string identifier; numeric issue metadata must stay empty.
-    number: 0,
-    title: issue.title,
-    url: issue.url,
-    linearIdentifier: issue.identifier,
-    ...(issue.workspaceId ? { linearWorkspaceId: issue.workspaceId } : {}),
-    ...(organizationUrlKey ? { linearOrganizationUrlKey: organizationUrlKey } : {}),
-    ...(branchName ? { linearBranchName: branchName } : {})
-  }
-}
-
 export function shouldApplyWorkspaceSourceAutoName(args: {
   currentName: string
   lastAutoName: string
@@ -154,15 +121,15 @@ export function buildWorkspaceSourceSelection(args: {
     return baseBranch ? { kind: 'branch', label: branchRefLabel(baseBranch) } : null
   }
   const provider = getWorkspaceSourceProvider(linkedWorkItem)
-  if (provider !== 'github' && provider !== 'linear') {
+  if (provider !== 'github') {
     return null
   }
   const kind: WorkspaceSourceSelectionKind =
-    provider === 'linear' ? 'linear' : linkedWorkItem.type === 'pr' ? 'github-pr' : 'github-issue'
+    linkedWorkItem.type === 'pr' ? 'github-pr' : 'github-issue'
   return {
     kind,
     label:
-      provider === 'linear' || linkedWorkItem.number === 0
+      linkedWorkItem.number === 0
         ? linkedWorkItem.title
         : `#${linkedWorkItem.number} ${linkedWorkItem.title}`,
     url: linkedWorkItem.url

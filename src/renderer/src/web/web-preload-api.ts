@@ -90,7 +90,6 @@ function createWebPreloadApi(): Omit<Partial<PreloadApi>, 'settings'> & {
     browser: createBrowserApi(),
     gh: createGitHubApi(),
     hostedReview: createRuntimeNamespaceApi('hostedReview'),
-    linear: createRuntimeNamespaceApi('linear'),
     hooks: createHooksApi(),
     stats: {
       getSummary: async () =>

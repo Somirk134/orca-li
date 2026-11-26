@@ -1,5 +1,4 @@
 import React from 'react'
-import { LinearAgentSkillSetupPrompt } from '../../../skills/setup/LinearAgentSkillSetupPrompt'
 import type { WorktreeCardController } from '../controller/use-worktree-card-controller'
 import WorktreeCardAgents from '../activity/WorktreeCardAgents'
 import { WorktreeCardLineAgents } from '../activity/worktree-card-line-agents'
@@ -78,14 +77,6 @@ export const CARD_ACTIVITY_PARTS = {
   DeleteFailed: part([], (_props, _children, { worktree }) =>
     worktree.removalError ? <WorktreeCardDeleteFailed error={worktree.removalError} /> : null
   ),
-  LinearSetupPrompt: part([], (_props, _children, { repo, settings }) => (
-    <LinearAgentSkillSetupPrompt
-      linked
-      remote={Boolean(repo?.connectionId || settings?.activeRuntimeEnvironmentId?.trim())}
-      surface="modal"
-      settings={settings}
-    />
-  )),
   ChildToggle: part([], (_props, _children, card) => (
     <WorktreeLineageToggle
       childWorktreeIds={card.lineageChildWorktreeIds}

@@ -7,10 +7,7 @@ import {
   COMPUTER_USE_SKILL_NAME,
   ORCHESTRATION_SKILL_NAME
 } from '@/lib/skills/installation/agent-feature-skill-names'
-import {
-  getAgentSkillNavInstallStatus,
-  getLinearAgentSkillNavInstallStatus
-} from '@/components/settings/navigation/agent-skill-nav-install-status'
+import { getAgentSkillNavInstallStatus } from '@/components/settings/navigation/agent-skill-nav-install-status'
 import { getProjectHostSetupProjectionFromState } from '../../../store/projects/project-host-setup-selector'
 import { getSettingsSectionSearchEntries, rankSettingsSearchItems } from '../search/settings-search'
 import { deriveNeededSectionIds } from '../page/settings-load-performance'
@@ -53,11 +50,6 @@ export function useSettingsNavigationModel(
   const baseNavSections = useSettingsNavigationMetadata()
   const { installed: orchestrationSkillInstalled, loading: orchestrationSkillLoading } =
     model.orchestrationSkill
-  const {
-    installed: linearSkillInstalled,
-    loading: linearSkillLoading,
-    skills: linearSkills
-  } = model.linearSkill
   const { installed: computerUseSkillInstalled, loading: computerUseSkillLoading } =
     model.computerUseSkill
   const capabilityInstallStatusBySectionId = useMemo(() => {
@@ -73,17 +65,6 @@ export function useSettingsNavigationModel(
         })
       ]
     ])
-    if (model.linearConnected) {
-      next.set(
-        'linear',
-        getLinearAgentSkillNavInstallStatus({
-          skills: linearSkills,
-          installed: linearSkillInstalled,
-          loading: linearSkillLoading,
-          plan: applicableSkillPlan
-        })
-      )
-    }
     if (model.showDesktopOnlySettings) {
       next.set(
         'computer-use',
@@ -99,11 +80,6 @@ export function useSettingsNavigationModel(
   }, [
     computerUseSkillInstalled,
     computerUseSkillLoading,
-    linearSkillInstalled,
-    linearSkillLoading,
-    linearSkills,
-    model.linearConnected,
-    model.settings,
     model.showDesktopOnlySettings,
     model.skillFreshnessApplies,
     model.skillPlan,

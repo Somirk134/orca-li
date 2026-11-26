@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { WorkspaceLinkedItemSchema } from '../../workspace-attachments/workspace-linked-item-schema'
 import { WorkspaceAttachmentsSchema } from '../../workspace-attachments/workspace-attachment-schema'
-import { TaskSourceContextSchema } from '../../work-items/task-source-context-schema'
+import { StoredTaskSourceContextSchema } from '../../work-items/task-source-context-schema'
 import { isWorkspaceLinkedItemSourceContextMatch } from '../../workspace-attachments/workspace-linked-item-source-context'
 import { isTuiAgent } from '../../agent-launch/catalog/tui-agent-config'
 import { OptionalFiniteNumber, OptionalString, requiredString } from '../rpc-param-primitives'
@@ -43,7 +43,7 @@ export const FolderWorkspaceLinkedTask = WorkspaceLinkedItemSchema.nullable()
 export function assertLinkedTaskSourceContextMatch(
   value: {
     linkedTask?: z.infer<typeof FolderWorkspaceLinkedTask>
-    linkedTaskSourceContext?: z.infer<typeof TaskSourceContextSchema> | null
+    linkedTaskSourceContext?: z.infer<typeof StoredTaskSourceContextSchema> | null
   },
   ctx: z.RefinementCtx
 ): void {
@@ -69,7 +69,7 @@ export const FolderWorkspaceCreate = z
     linkedTask: FolderWorkspaceLinkedTask.optional(),
     linkedItems: WorkspaceAttachmentsSchema.optional(),
 
-    linkedTaskSourceContext: TaskSourceContextSchema.nullable().optional(),
+    linkedTaskSourceContext: StoredTaskSourceContextSchema.nullable().optional(),
     createdWithAgent: z.string().refine(isTuiAgent).optional(),
     pendingFirstAgentMessageRename: z.boolean().optional()
   })
@@ -90,7 +90,7 @@ export const FolderWorkspaceUpdate = z.object({
       linkedItems: WorkspaceAttachmentsSchema.optional(),
       linkedItemsBase: WorkspaceAttachmentsSchema.optional(),
       linkedItemsSelectionChanged: z.boolean().optional(),
-      linkedTaskSourceContext: TaskSourceContextSchema.nullable().optional(),
+      linkedTaskSourceContext: StoredTaskSourceContextSchema.nullable().optional(),
       comment: z.string().optional(),
       isArchived: z.boolean().optional(),
       isUnread: z.boolean().optional(),

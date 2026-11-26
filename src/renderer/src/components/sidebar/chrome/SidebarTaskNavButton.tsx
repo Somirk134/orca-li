@@ -1,6 +1,5 @@
 import React from 'react'
 import { EyeOff, Github, List } from 'lucide-react'
-import { LinearIcon } from '@/components/icons/LinearIcon'
 import {
   ContextMenu,
   ContextMenuContent,
@@ -17,7 +16,6 @@ import { isGitRepoKind } from '../../../../../shared/repository/repo-kind'
 import { getTaskPresetQuery } from '../../../../../shared/work-items/task-preset-query'
 import {
   normalizeVisibleTaskProviders,
-  restoreAvailableDefaultTaskProvider,
   resolveVisibleTaskProvider
 } from '../../../../../shared/work-items/task-providers'
 
@@ -64,37 +62,17 @@ export function SidebarTaskNavButton(): React.JSX.Element | null {
   const showTasksButton = useAppStore((s) => s.settings?.showTasksButton !== false)
   const rawVisibleTaskProviders = useAppStore((s) => s.settings?.visibleTaskProviders)
   const defaultTaskSource = useAppStore((s) => s.settings?.defaultTaskSource ?? 'github')
-  const linearStatus = useAppStore((s) => s.linearStatus)
-  const linearStatusChecked = useAppStore((s) => s.linearStatusChecked)
-  const checkLinearConnection = useAppStore((s) => s.checkLinearConnection)
   const prefetchWorkItems = useAppStore((s) => s.prefetchWorkItems)
   const activeRepoId = useAppStore((s) => s.activeRepoId)
   const defaultTaskViewPreset = useAppStore((s) => s.settings?.defaultTaskViewPreset ?? 'all')
-  const preferredVisibleTaskProviders = React.useMemo(
+  const visibleTaskProviders = React.useMemo(
     () => normalizeVisibleTaskProviders(rawVisibleTaskProviders),
     [rawVisibleTaskProviders]
-  )
-  const visibleTaskProviders = React.useMemo(
-    () =>
-      restoreAvailableDefaultTaskProvider(
-        preferredVisibleTaskProviders,
-        {
-          linearConnected: linearStatus.connected === true
-        },
-        defaultTaskSource
-      ),
-    [defaultTaskSource, linearStatus.connected, preferredVisibleTaskProviders]
   )
   const resolvedDefaultTaskSource = React.useMemo(
     () => resolveVisibleTaskProvider(defaultTaskSource, visibleTaskProviders),
     [defaultTaskSource, visibleTaskProviders]
   )
-
-  React.useEffect(() => {
-    if (!linearStatusChecked) {
-      void checkLinearConnection()
-    }
-  }, [checkLinearConnection, linearStatusChecked])
 
   const handlePrefetch = React.useCallback(() => {
     if (resolvedDefaultTaskSource !== 'github') {
@@ -164,14 +142,6 @@ export function SidebarTaskNavButton(): React.JSX.Element | null {
                 onOpen={() => openTaskPage({ taskSource: 'github' })}
               >
                 <Github className="size-3.5" aria-hidden />
-              </TaskProviderShortcut>
-            ) : null}
-            {visibleTaskProviders.includes('linear') ? (
-              <TaskProviderShortcut
-                label={t('auto.components.sidebar.SidebarNav.c39ab10000', 'Open Linear tasks')}
-                onOpen={() => openTaskPage({ taskSource: 'linear' })}
-              >
-                <LinearIcon className="size-3.5" />
               </TaskProviderShortcut>
             ) : null}
           </span>

@@ -16,7 +16,7 @@ import type {
   CrossStoreInferredSource,
   CrossStoreParentRef
 } from '../../../../shared/worktree/lineage-types'
-import type { TaskSourceContext } from '../../../../shared/work-items/task-source-context'
+import type { StoredTaskSourceContext } from '../../../../shared/work-items/task-source-context'
 import type { WorktreeStartupDraftPaste } from '../startup/runtime-worktree-agent-startup'
 import type { RuntimeNavigationTarget } from '../../../../shared/remote-runtime/session-graph/runtime-navigation'
 import type { RuntimeRepoSelector } from '../catalog/runtime-repo-selector'
@@ -44,7 +44,7 @@ export type RuntimeManagedWorktreeCreateArgs = {
   linkedGiteaPR?: number | null
   linkedWorkItem?: WorkspaceLinkedItem | null
   linkedItems?: WorkspaceAttachment[]
-  linkedTaskSourceContext?: TaskSourceContext | null
+  linkedTaskSourceContext?: StoredTaskSourceContext | null
   comment?: string
   displayName?: string
   displayNameKind?: CreateWorktreeArgs['displayNameKind']

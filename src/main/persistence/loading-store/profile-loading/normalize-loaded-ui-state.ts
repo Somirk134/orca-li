@@ -123,10 +123,6 @@ export function normalizeLoadedUiState(
         return candidate
       }
       const next = [...candidate]
-      // Preserve cards formerly coupled to issue visibility or always shown.
-      if (candidate.includes('issue') && !candidate.includes('linear-issue')) {
-        next.push('linear-issue' as const)
-      }
       if (!candidate.includes('ports')) {
         next.push('ports' as const)
       }

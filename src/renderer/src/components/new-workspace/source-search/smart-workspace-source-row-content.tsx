@@ -1,6 +1,5 @@
 import React from 'react'
 import { CaseSensitive, CircleDot, GitBranch, GitBranchPlus, GitPullRequest } from 'lucide-react'
-import { LinearIcon } from '@/components/icons/LinearIcon'
 import { Trans } from 'react-i18next'
 import { i18n } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
@@ -24,10 +23,7 @@ export function RowIcon({ row }: { row: RowEntry }): React.JSX.Element {
       <CircleDot className="size-3.5 shrink-0 text-muted-foreground" />
     )
   }
-  if (row.kind === 'branch') {
-    return <GitBranch className="size-3.5 shrink-0 text-muted-foreground" />
-  }
-  return <LinearIcon className="size-3.5 shrink-0 text-muted-foreground" />
+  return <GitBranch className="size-3.5 shrink-0 text-muted-foreground" />
 }
 
 export function SelectionIcon({
@@ -41,10 +37,7 @@ export function SelectionIcon({
   if (kind === 'github-issue') {
     return <CircleDot className="size-3.5 shrink-0 text-muted-foreground" />
   }
-  if (kind === 'branch') {
-    return <GitBranch className="size-3.5 shrink-0 text-muted-foreground" />
-  }
-  return <LinearIcon className="size-3.5 shrink-0 text-muted-foreground" />
+  return <GitBranch className="size-3.5 shrink-0 text-muted-foreground" />
 }
 
 export function RowLabel({ row }: { row: RowEntry }): React.JSX.Element {
@@ -88,16 +81,9 @@ export function RowLabel({ row }: { row: RowEntry }): React.JSX.Element {
       </span>
     )
   }
-  if (row.kind === 'branch') {
-    return (
-      <span className="min-w-0 truncate font-mono text-2xs">
-        {row.label ?? branchRefLabel(row.refName)}
-      </span>
-    )
-  }
   return (
-    <span className="min-w-0 truncate">
-      <span className="font-medium text-foreground">{row.issue.identifier}</span> {row.issue.title}
+    <span className="min-w-0 truncate font-mono text-2xs">
+      {row.label ?? branchRefLabel(row.refName)}
     </span>
   )
 }

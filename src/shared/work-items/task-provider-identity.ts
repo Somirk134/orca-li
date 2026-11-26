@@ -6,7 +6,9 @@ export type GitHubTaskProviderIdentity = ProjectProviderIdentity & {
   provider: 'github'
 }
 
-export type LinearTaskProviderIdentity = {
+export type TaskProviderIdentity = GitHubTaskProviderIdentity
+
+export type LegacyLinearTaskProviderIdentity = {
   provider: 'linear'
   workspaceId?: string | null
   workspaceName?: string | null
@@ -14,7 +16,7 @@ export type LinearTaskProviderIdentity = {
   teamKey?: string | null
 }
 
-export type TaskProviderIdentity = GitHubTaskProviderIdentity | LinearTaskProviderIdentity
+export type StoredTaskProviderIdentity = TaskProviderIdentity | LegacyLinearTaskProviderIdentity
 
 export function normalizeTaskProviderIdentity(
   provider: TaskProvider,
@@ -37,18 +39,36 @@ export function normalizeTaskProviderIdentity(
       const host = normalizeNonEmptyString(raw.host)
       return { provider, owner, repo, ...(host ? { host } : {}) }
     }
-    case 'linear':
-      return {
-        provider,
-        workspaceId: normalizeNonEmptyString(raw.workspaceId),
-        workspaceName: normalizeNonEmptyString(raw.workspaceName),
-        teamId: normalizeNonEmptyString(raw.teamId),
-        teamKey: normalizeNonEmptyString(raw.teamKey)
-      }
   }
 }
 
-export function isStoredTaskProviderIdentity(provider: TaskProvider, identity: unknown): boolean {
+export function normalizeStoredTaskProviderIdentity(
+  provider: TaskProvider | 'linear',
+  identity: unknown
+): StoredTaskProviderIdentity | null {
+  if (provider !== 'linear') {
+    return normalizeTaskProviderIdentity(provider, identity)
+  }
+  if (!identity || typeof identity !== 'object') {
+    return null
+  }
+  const raw = identity as Record<string, unknown>
+  if (raw.provider !== provider) {
+    return null
+  }
+  return {
+    provider,
+    workspaceId: normalizeNonEmptyString(raw.workspaceId),
+    workspaceName: normalizeNonEmptyString(raw.workspaceName),
+    teamId: normalizeNonEmptyString(raw.teamId),
+    teamKey: normalizeNonEmptyString(raw.teamKey)
+  }
+}
+
+export function isStoredTaskProviderIdentity(
+  provider: TaskProvider | 'linear',
+  identity: unknown
+): boolean {
   if (identity === undefined || identity === null) {
     return true
   }
@@ -60,6 +80,13 @@ export function isStoredTaskProviderIdentity(provider: TaskProvider, identity: u
     return false
   }
   switch (provider) {
+    case 'linear':
+      return (
+        isNullableOptionalString(raw.workspaceId) &&
+        isNullableOptionalString(raw.workspaceName) &&
+        isNullableOptionalString(raw.teamId) &&
+        isNullableOptionalString(raw.teamKey)
+      )
     case 'github':
       return (
         typeof raw.owner === 'string' &&
@@ -68,21 +95,20 @@ export function isStoredTaskProviderIdentity(provider: TaskProvider, identity: u
         raw.repo.trim().length > 0 &&
         isNullableOptionalString(raw.host)
       )
-    case 'linear':
-      return ['workspaceId', 'workspaceName', 'teamId', 'teamKey'].every((key) =>
-        isNullableOptionalString(raw[key])
-      )
   }
 }
 
-const TASK_PROVIDER_IDENTITY_FIELDS: Record<TaskProvider, readonly string[]> = {
-  github: ['owner', 'repo', 'host'],
-  linear: ['workspaceId', 'workspaceName', 'teamId', 'teamKey']
+const TASK_PROVIDER_IDENTITY_FIELDS: Record<
+  StoredTaskProviderIdentity['provider'],
+  readonly string[]
+> = {
+  linear: ['workspaceId', 'workspaceName', 'teamId', 'teamKey'],
+  github: ['owner', 'repo', 'host']
 }
 
 export function areTaskProviderIdentitiesEqual(
-  a: TaskProviderIdentity | null | undefined,
-  b: TaskProviderIdentity | null | undefined
+  a: StoredTaskProviderIdentity | null | undefined,
+  b: StoredTaskProviderIdentity | null | undefined
 ): boolean {
   if (a === b) {
     return true
@@ -101,16 +127,16 @@ export function areTaskProviderIdentitiesEqual(
 }
 
 export function taskProviderIdentityCachePart(
-  identity: TaskProviderIdentity | null | undefined
+  identity: StoredTaskProviderIdentity | null | undefined
 ): string {
   if (!identity) {
     return ''
   }
   switch (identity.provider) {
-    case 'github':
-      return githubRepoIdentityKey(identity)
     case 'linear':
       return [identity.workspaceId, identity.teamId ?? identity.teamKey].filter(Boolean).join('/')
+    case 'github':
+      return githubRepoIdentityKey(identity)
   }
 }
 

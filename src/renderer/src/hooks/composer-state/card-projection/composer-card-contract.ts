@@ -71,7 +71,6 @@ export type ComposerCardActionProps = {
   onSmartGitHubItemSelect: ComposerModel['handleSmartGitHubItemSelect']
   onSmartBranchSelect: ComposerModel['handleSmartBranchSelect']
   onSmartNameModeChange?: ComposerModel['setSmartNameMode']
-  onSmartLinearIssueSelect: ComposerModel['handleSmartLinearIssueSelect']
   smartNameGitHubSourceContext?: ComposerModel['selectedRepoGitHubSourceContext']
   onClearSmartNameSelection: ComposerModel['handleClearSmartNameSelection']
   reuseEligibleBranch?: ComposerModel['reuseEligibleBranch']

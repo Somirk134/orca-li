@@ -1,6 +1,9 @@
 import type { TuiAgent } from '../agent-launch/catalog/tui-agent'
 import type { SetupDecision } from '../worktree/create-types'
-import type { TaskSourceContext, WorkspaceRunContext } from '../work-items/task-source-context'
+import type {
+  StoredTaskSourceContext,
+  WorkspaceRunContext
+} from '../work-items/task-source-context'
 import type {
   AutomationLaunchSetup,
   AutomationLaunchSetupPatch,
@@ -54,7 +57,7 @@ export type Automation = {
    *  getAutomationRunRepoId(). */
   runContext?: WorkspaceRunContext | null
   /** Task/provider host/account may differ from the workspace run target; persist independently. */
-  sourceContext?: TaskSourceContext | null
+  sourceContext?: StoredTaskSourceContext | null
   /** @deprecated Legacy repo-id compatibility field. New code should persist
    *  runContext and use getAutomationRunRepoId() for fallback reads. */
   projectId: string
@@ -99,7 +102,7 @@ export type AutomationCreateInput = {
   /** Empty or whitespace means no extras. */
   extraAgentArgs?: string
   runContext?: WorkspaceRunContext | null
-  sourceContext?: TaskSourceContext | null
+  sourceContext?: StoredTaskSourceContext | null
   /** @deprecated Legacy repo-id compatibility field required for older stored
    *  automations and clients. Pair it with runContext for new writes. */
   projectId: string

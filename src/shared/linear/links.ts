@@ -111,6 +111,14 @@ export function parseLinearIssueInput(input: string): ParsedLinearIssueInput | n
   }
 }
 
+export function normalizeLinearIdentifier(value: string | null | undefined): string | null {
+  const trimmed = value?.trim()
+  if (!trimmed) {
+    return null
+  }
+  return (parseLinearIssueInput(trimmed)?.identifier ?? trimmed).toUpperCase()
+}
+
 export function parseLinearIssueUrlIntent(input: string): LinearIssueUrlIntent | null {
   const trimmed = input.trim()
   try {

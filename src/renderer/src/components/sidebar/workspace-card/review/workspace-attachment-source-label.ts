@@ -41,11 +41,7 @@ export function getWorkspaceAttachmentSourceLabel(item: WorkspaceAttachment): st
     const organization =
       item.linearOrganizationUrlKey ??
       (item.url ? parseLinearIssueInput(item.url)?.organizationUrlKey : null)
-    return joinSourceParts(
-      identity?.provider === 'linear' ? identity.workspaceName : null,
-      organization,
-      source?.accountLabel
-    )
+    return joinSourceParts(organization, source?.accountLabel)
   }
   if (item.provider === 'github') {
     const repo =

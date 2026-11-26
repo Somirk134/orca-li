@@ -1,5 +1,5 @@
 // Seal legacy integration credentials after key loading; gh owns its tokens separately.
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import type { SecretStore } from '../../../shared/secure-storage/secret-store'
@@ -9,11 +9,6 @@ import {
   writeSecureFile
 } from '../../../shared/secure-storage/secure-file'
 import { writeCredentialFileAtomic } from '../../credentials/integration-credential-file'
-import {
-  getWorkspaceTokenDir,
-  getWorkspaceTokenPath,
-  LEGACY_WORKSPACE_ID
-} from '../../linear/accounts/linear-credential-paths'
 import {
   API_KEY_ENVELOPE_PREFIX,
   getZcodePlanApiKeyPath
@@ -31,16 +26,6 @@ type PlaintextCredentialTarget = {
 
 type PlaintextCredentialMigrationResult = { sealed: number; failed: number }
 
-function encFilesIn(dir: string): string[] {
-  try {
-    return readdirSync(dir)
-      .filter((name) => name.endsWith('.enc'))
-      .map((name) => join(dir, name))
-  } catch {
-    return []
-  }
-}
-
 /** Keep credentials outside disposable ORCA_USER_DATA roots. */
 export function orcadCredentialRoot(): string {
   return join(homedir(), '.orca')
@@ -48,8 +33,6 @@ export function orcadCredentialRoot(): string {
 
 function listPlaintextCredentialTargets(): PlaintextCredentialTarget[] {
   return [
-    { path: getWorkspaceTokenPath(LEGACY_WORKSPACE_ID), raw: true },
-    ...encFilesIn(getWorkspaceTokenDir()).map((path) => ({ path, raw: true })),
     { path: getMiniMaxCookiePath(), envelopePrefix: COOKIE_ENVELOPE_PREFIX, raw: true },
     { path: getZcodePlanApiKeyPath(), envelopePrefix: API_KEY_ENVELOPE_PREFIX },
     miniMaxApiKeyEnvelopeFile(),

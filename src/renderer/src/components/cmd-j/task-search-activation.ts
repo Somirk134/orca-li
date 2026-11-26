@@ -7,37 +7,28 @@ import {
   parseWorkspaceReferenceUrl
 } from '../../../../shared/workspace-attachments/workspace-reference-identity'
 import {
-  getLinearIssueWorkspaceName,
   getLinkedWorkItemWorkspaceName,
   getLinkedWorkItemSuggestedName
 } from '../../../../shared/workspace/naming/workspace-name'
 import '@/lib/workspace/creation/new-workspace'
 import type { LinkedWorkItemSummary } from '@/lib/workspace/creation/new-workspace'
 
-import { buildLinearWorkspaceSource } from '../../../../shared/new-workspace/workspace-source'
 import type { Worktree } from '../../../../shared/worktree/types'
 import {
   haveConflictingTaskSourceAccounts,
+  type StoredTaskSourceContext,
   type TaskSourceContext
 } from '../../../../shared/work-items/task-source-context'
 import type { CmdJTaskSearchResult } from './task-search-results'
 
-function sourceMatches(source: TaskSourceContext, target: TaskSourceContext): boolean {
+function sourceMatches(source: StoredTaskSourceContext, target: TaskSourceContext): boolean {
   if (source.provider !== target.provider || source.hostId !== target.hostId) {
     return false
   }
   if (haveConflictingTaskSourceAccounts(source, target)) {
     return false
   }
-  const left = source.providerIdentity
-  const right = target.providerIdentity
-  return !(
-    left?.provider === 'linear' &&
-    right?.provider === 'linear' &&
-    left.workspaceId &&
-    right.workspaceId &&
-    left.workspaceId !== right.workspaceId
-  )
+  return true
 }
 
 export function findCmdJTaskWorkspace(
@@ -79,21 +70,16 @@ export function openCmdJTask(result: CmdJTaskSearchResult, createWorkspace = fal
   state.closeModal()
   const task = result.task
   if (createWorkspace) {
-    const linkedWorkItem: LinkedWorkItemSummary =
-      task.provider === 'linear'
-        ? buildLinearWorkspaceSource(task.issue)
-        : {
-            provider: task.provider,
-            type: 'issue',
-            number: task.issue.number,
-            title: task.issue.title,
-            url: task.issue.url
-          }
+    const linkedWorkItem: LinkedWorkItemSummary = {
+      provider: task.provider,
+      type: 'issue',
+      number: task.issue.number,
+      title: task.issue.title,
+      url: task.issue.url
+    }
     const prefilledName =
-      task.provider === 'linear'
-        ? getLinearIssueWorkspaceName(task.issue)
-        : (getLinkedWorkItemWorkspaceName(linkedWorkItem)?.seedName ??
-          getLinkedWorkItemSuggestedName(linkedWorkItem))
+      getLinkedWorkItemWorkspaceName(linkedWorkItem)?.seedName ??
+      getLinkedWorkItemSuggestedName(linkedWorkItem)
     queueMicrotask(() =>
       useAppStore.getState().openModal('new-workspace-composer', {
         linkedWorkItem,
@@ -110,13 +96,11 @@ export function openCmdJTask(result: CmdJTaskSearchResult, createWorkspace = fal
     ...(result.initialRepoId ? { preselectedRepoId: result.initialRepoId } : {})
   }
   state.openTaskPage(
-    task.provider === 'linear'
-      ? { ...common, openLinearIssue: task.issue, openLinearSourceContext: result.sourceContext }
-      : {
-          ...common,
-          openGitHubWorkItem: task.issue,
-          openGitHubSourceContext: result.sourceContext
-        },
+    {
+      ...common,
+      openGitHubWorkItem: task.issue,
+      openGitHubSourceContext: result.sourceContext
+    },
     { recordTasksInteraction: false }
   )
 }

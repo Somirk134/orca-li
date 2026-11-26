@@ -16,7 +16,6 @@ export function useSmartWorkspaceNameFieldController(props: SmartWorkspaceNameFi
   const t = useTranslate()
   const search = useWorkItemSourceSearch({
     ...props,
-    defaultLinearWorkspaceId: 'all',
     typedTextEnabled: true
   })
   const focus = useSmartWorkspaceFieldFocusControls({

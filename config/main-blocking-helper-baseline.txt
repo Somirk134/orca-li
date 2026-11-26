@@ -542,7 +542,6 @@
 1 src/main/ipc/filesystem/watchers/filesystem-watcher-wsl.ts
 1 src/main/ipc/filesystem/watchers/wsl-watcher-spawn.ts
 2 src/main/ipc/hooks/register-worktree-hook-file-handlers.ts
-1 src/main/ipc/linear/register-handlers.ts
 1 src/main/ipc/notifications/notification-authorization-status.ts
 2 src/main/ipc/notifications/notifications.ts
 5 src/main/ipc/orca-uninstall.ts
@@ -628,22 +627,6 @@
 6 src/main/kimi/hook-service.ts
 8 src/main/kiro/hook-service.ts
 5 src/main/kiro/standalone-hooks.ts
-17 src/main/linear/accounts/linear-account-client.ts
-1 src/main/linear/accounts/linear-legacy-viewer-store.ts
-10 src/main/linear/accounts/linear-token-store.ts
-10 src/main/linear/accounts/linear-workspace-registry.ts
-1 src/main/linear/custom-views/linear-custom-view-queries.ts
-1 src/main/linear/issues/context/issue-context-resolution.ts
-1 src/main/linear/issues/issue-relation-write.ts
-2 src/main/linear/issues/linear-issue-comments.ts
-1 src/main/linear/issues/linear-issue-listing.ts
-2 src/main/linear/issues/linear-issue-lookups.ts
-2 src/main/linear/issues/linear-issue-mutations.ts
-2 src/main/linear/issues/linear-issue-write-support.ts
-1 src/main/linear/projects/linear-project-collection-read.ts
-3 src/main/linear/projects/linear-project-queries.ts
-1 src/main/linear/projects/linear-project-team-queries.ts
-5 src/main/linear/teams/linear-team-queries.ts
 6 src/main/macos-permissions/macos-tcc-prompt-notice.ts
 7 src/main/managed-data-accounts/credential-capture.ts
 1 src/main/managed-data-accounts/profile-removal.ts
@@ -792,7 +775,7 @@
 3 src/main/orcad/browser-providers/orcad-browser-provider.ts
 1 src/main/orcad/browser-providers/orcad-browser-startup.ts
 1 src/main/orcad/browser-providers/orcad-sidecar-runtime-client.ts
-6 src/main/orcad/credentials/orcad-plaintext-credential-migration.ts
+4 src/main/orcad/credentials/orcad-plaintext-credential-migration.ts
 7 src/main/orcad/credentials/orcad-secret-key-record.ts
 10 src/main/orcad/credentials/orcad-secret-key-resolution.ts
 2 src/main/orcad/credentials/orcad-secret-store-startup.ts
@@ -1042,7 +1025,6 @@
 2 src/main/runtime/hosts/runtime-status.ts
 1 src/main/runtime/integrations/git/runtime-git-command-target.ts
 3 src/main/runtime/integrations/git/runtime-git-generation-commands.ts
-1 src/main/runtime/integrations/linear/runtime-linear-connection-commands.ts
 1 src/main/runtime/orca-runtime.ts
 16 src/main/runtime/orchestration/db/attach-orchestration-db-methods.ts
 1 src/main/runtime/orchestration/db/database-file-permissions.ts

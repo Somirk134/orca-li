@@ -25,7 +25,6 @@ const requireFromProject = createRequire(join(projectDir, 'package.json'))
 
 const PACKAGED_RUNTIME_PACKAGE_ROOTS = [
   '@anthropic-ai/claude-agent-sdk',
-  '@linear/sdk',
   '@orca/process-host',
   '@parcel/watcher',
   'electron-updater',
@@ -469,7 +468,7 @@ function prunePackagedParcelWatcher(resourcesDir, electronPlatformName, electron
   }
 }
 
-// Declarations are compile-only; dependency maps embed unused sources (megabytes for Linear). Orca main maps ship separately.
+// Declarations are compile-only; dependency maps embed unused sources. Orca main maps ship separately.
 function isPrunableTypeOrSourceMapArtifact(filename) {
   return TYPE_DECLARATION_ARTIFACT_RE.test(filename) || JS_SOURCE_MAP_ARTIFACT_RE.test(filename)
 }

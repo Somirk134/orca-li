@@ -22,7 +22,6 @@ import { AGENT_CONVERSATION_COMMAND_SPECS } from './agent-conversations'
 import { DIAGNOSTICS_COMMAND_SPECS } from './diagnostics'
 import { TERMINAL_DAEMON_COMMAND_SPECS } from './terminal-daemon'
 import { INTROSPECTION_COMMAND_SPECS } from './introspection'
-import { LINEAR_COMMAND_SPECS } from './linear'
 import { SKILL_COMMAND_SPECS } from './skills'
 import { SEARCH_COMMAND_SPECS } from './search'
 import { PROFILE_STATE_COMMAND_SPECS } from './profile-state'
@@ -54,7 +53,6 @@ export const COMMAND_SPECS: CommandSpec[] = [
   ...INTROSPECTION_COMMAND_SPECS,
   ...ENVIRONMENT_COMMAND_SPECS,
   ...MANAGED_SERVER_COMMAND_SPECS,
-  ...LINEAR_COMMAND_SPECS,
   ...SKILL_COMMAND_SPECS,
   ...SEARCH_COMMAND_SPECS,
   ...PROFILE_STATE_COMMAND_SPECS,

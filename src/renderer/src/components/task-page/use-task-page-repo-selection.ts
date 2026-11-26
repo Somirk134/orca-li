@@ -10,32 +10,18 @@ import { areStringSetsEqual } from '@/components/task-page/task-page-string-set-
 import { buildSelectedReposKey } from '@/components/task-page/task-page-work-item-pagination'
 import {
   normalizeVisibleTaskProviders,
-  restoreAvailableDefaultTaskProvider,
   resolveVisibleTaskProvider,
   type TaskProvider
 } from '../../../../shared/work-items/task-providers'
 import {
   getSourceOptions,
-  getGitHubModeButtons,
-  getLinearModeOptions,
-  getLinearViewOptions,
-  getLinearGroupOptions,
-  getLinearOrderOptions,
-  getLinearDisplayProperties
+  getGitHubModeButtons
 } from '@/components/task-page/task-page-localized-options'
 import { toast } from 'sonner'
 import { translate } from '@/i18n/i18n'
 import { getTaskPageRepoSourceContext } from '../../lib/work-items/task-repo-source-context'
 export function useTaskPageRepoSelection(model: TaskPageStoreBindingsModel) {
-  const {
-    settings,
-    pageData,
-    repos,
-    updateSettings,
-    linearStatus,
-
-    linearConnected
-  } = model
+  const { settings, pageData, repos, updateSettings } = model
   const eligibleRepos = useMemo(() => getTaskEligibleRepos(repos), [repos])
 
   // Explicit repo preselection overrides saved defaults so repo-scoped entry points stay single-repo.
@@ -99,41 +85,15 @@ export function useTaskPageRepoSelection(model: TaskPageStoreBindingsModel) {
   )
 
   const primaryRepo = selectedRepos[0] ?? null
-  const linearWorkspaces = linearStatus.workspaces ?? []
-  const selectedLinearWorkspaceId =
-    linearStatus.selectedWorkspaceId ??
-    linearStatus.activeWorkspaceId ??
-    linearWorkspaces[0]?.id ??
-    null
-  const selectedLinearWorkspace =
-    selectedLinearWorkspaceId && selectedLinearWorkspaceId !== 'all'
-      ? (linearWorkspaces.find((workspace) => workspace.id === selectedLinearWorkspaceId) ?? null)
-      : null
-
   const preferredVisibleTaskProviders = useMemo(
     () => normalizeVisibleTaskProviders(settings?.visibleTaskProviders),
     [settings?.visibleTaskProviders]
   )
   const defaultTaskSource = settings?.defaultTaskSource ?? 'github'
-  const visibleTaskProviders = useMemo(
-    () =>
-      restoreAvailableDefaultTaskProvider(
-        preferredVisibleTaskProviders,
-        {
-          linearConnected: linearConnected === true
-        },
-        defaultTaskSource
-      ),
-    [defaultTaskSource, linearConnected, preferredVisibleTaskProviders]
-  )
+  const visibleTaskProviders = preferredVisibleTaskProviders
   const sourceOptions = getSourceOptions()
   const githubModeButtons = getGitHubModeButtons()
-  const linearModeOptions = getLinearModeOptions()
 
-  const linearViewOptions = getLinearViewOptions()
-  const linearGroupOptions = getLinearGroupOptions()
-  const linearOrderOptions = getLinearOrderOptions()
-  const linearDisplayPropertyOptions = getLinearDisplayProperties()
   const visibleSourceOptions = useMemo(
     () => sourceOptions.filter((source) => visibleTaskProviders.includes(source.id)),
     [sourceOptions, visibleTaskProviders]
@@ -176,21 +136,13 @@ export function useTaskPageRepoSelection(model: TaskPageStoreBindingsModel) {
     selectedRepos: typeof selectedRepos
     selectedReposKey: typeof selectedReposKey
     primaryRepo: typeof primaryRepo
-    linearWorkspaces: typeof linearWorkspaces
-    selectedLinearWorkspaceId: typeof selectedLinearWorkspaceId
-    selectedLinearWorkspace: typeof selectedLinearWorkspace
 
     preferredVisibleTaskProviders: typeof preferredVisibleTaskProviders
     defaultTaskSource: typeof defaultTaskSource
     visibleTaskProviders: typeof visibleTaskProviders
     sourceOptions: typeof sourceOptions
     githubModeButtons: typeof githubModeButtons
-    linearModeOptions: typeof linearModeOptions
 
-    linearViewOptions: typeof linearViewOptions
-    linearGroupOptions: typeof linearGroupOptions
-    linearOrderOptions: typeof linearOrderOptions
-    linearDisplayPropertyOptions: typeof linearDisplayPropertyOptions
     visibleSourceOptions: typeof visibleSourceOptions
     hideTaskSource: typeof hideTaskSource
   }
@@ -204,21 +156,13 @@ export function useTaskPageRepoSelection(model: TaskPageStoreBindingsModel) {
   nextModel.selectedRepos = selectedRepos
   nextModel.selectedReposKey = selectedReposKey
   nextModel.primaryRepo = primaryRepo
-  nextModel.linearWorkspaces = linearWorkspaces
-  nextModel.selectedLinearWorkspaceId = selectedLinearWorkspaceId
-  nextModel.selectedLinearWorkspace = selectedLinearWorkspace
 
   nextModel.preferredVisibleTaskProviders = preferredVisibleTaskProviders
   nextModel.defaultTaskSource = defaultTaskSource
   nextModel.visibleTaskProviders = visibleTaskProviders
   nextModel.sourceOptions = sourceOptions
   nextModel.githubModeButtons = githubModeButtons
-  nextModel.linearModeOptions = linearModeOptions
 
-  nextModel.linearViewOptions = linearViewOptions
-  nextModel.linearGroupOptions = linearGroupOptions
-  nextModel.linearOrderOptions = linearOrderOptions
-  nextModel.linearDisplayPropertyOptions = linearDisplayPropertyOptions
   nextModel.visibleSourceOptions = visibleSourceOptions
   nextModel.hideTaskSource = hideTaskSource
   return nextModel

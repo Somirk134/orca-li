@@ -1,5 +1,8 @@
 import type { SetupTrustMismatch } from '../../worktree/create-types'
-import type { TaskSourceContext, WorkspaceRunContext } from '../../work-items/task-source-context'
+import type {
+  StoredTaskSourceContext,
+  WorkspaceRunContext
+} from '../../work-items/task-source-context'
 import type { AutomationRunEvent, AutomationTriggeredBy } from './automation-history-facts'
 
 export type AutomationRunStatus =
@@ -113,7 +116,7 @@ export type AutomationRun = {
   id: string
   automationId: string
   runContext?: WorkspaceRunContext | null
-  sourceContext?: TaskSourceContext | null
+  sourceContext?: StoredTaskSourceContext | null
   title: string
   scheduledFor: number
   status: AutomationRunStatus

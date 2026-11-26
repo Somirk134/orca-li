@@ -1,18 +1,8 @@
 import React from 'react'
-import { Github, LayoutGrid, List } from 'lucide-react'
+import { Github } from 'lucide-react'
 
 import { createLocalizedCatalog } from '@/i18n/localized-catalog'
 import { translate } from '@/i18n/i18n'
-import {
-  LINEAR_DISPLAY_PROPERTIES,
-  LINEAR_GROUP_BY_OPTIONS,
-  LINEAR_ORDER_BY_OPTIONS,
-  LINEAR_VIEW_MODES,
-  type LinearDisplayProperty,
-  type LinearGroupBy,
-  type LinearOrderBy,
-  type LinearViewMode
-} from '../../../../shared/linear/issue-view-resume-state'
 import { getTaskPresetQuery } from '../../../../shared/work-items/task-preset-query'
 
 import type { GitHubPRStateChip, GitHubPRWhoChip } from './github/listing/task-page-pr-chips'
@@ -35,16 +25,6 @@ export type SourceOption = {
 }
 
 export type GitHubModeButton = { id: GitHubTaskKind | 'project'; label: string }
-
-export type LinearMode = 'issues' | 'projects' | 'views' | 'in-orca'
-
-export function LinearIcon({ className }: { className?: string }): React.JSX.Element {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden className={className} fill="currentColor">
-      <path d="M2.886 4.18A11.982 11.982 0 0 1 11.99 0C18.624 0 24 5.376 24 12.009c0 3.64-1.62 6.903-4.18 9.105L2.887 4.18ZM1.817 5.626l16.556 16.556c-.524.33-1.075.62-1.65.866L.951 7.277c.247-.575.537-1.126.866-1.65ZM.322 9.163l14.515 14.515c-.71.172-1.443.282-2.195.322L0 11.358a12 12 0 0 1 .322-2.195Zm-.17 4.862 9.823 9.824a12.02 12.02 0 0 1-9.824-9.824Z" />
-    </svg>
-  )
-}
 
 export const getIssueTaskQueryPresets = createLocalizedCatalog((): TaskQueryPreset[] => [
   {
@@ -87,12 +67,6 @@ export const getSourceOptions = createLocalizedCatalog((): SourceOption[] => [
     id: 'github',
     label: translate('auto.components.TaskPage.acef77f7ca', 'GitHub'),
     Icon: ({ className }) => <Github className={className} />
-  },
-
-  {
-    id: 'linear',
-    label: translate('auto.components.TaskPage.8675cd6188', 'Linear'),
-    Icon: ({ className }) => <LinearIcon className={className} />
   }
 ])
 
@@ -101,79 +75,3 @@ export const getGitHubModeButtons = createLocalizedCatalog((): GitHubModeButton[
   { id: 'prs', label: translate('auto.components.TaskPage.137e2a8a01', 'PRs') },
   { id: 'project', label: translate('auto.components.TaskPage.727069bee5', 'Projects') }
 ])
-
-export const getLinearModeOptions = createLocalizedCatalog(
-  (): { id: LinearMode; label: string }[] => [
-    { id: 'issues', label: translate('auto.components.TaskPage.dfc0c79bd8', 'Issues') },
-    { id: 'projects', label: translate('auto.components.TaskPage.727069bee5', 'Projects') },
-    { id: 'views', label: translate('auto.components.TaskPage.e78ec261ed', 'Views') },
-    {
-      id: 'in-orca',
-      label: translate('auto.components.TaskPage.linearModeHasWorktree', 'Has Workspace')
-    }
-  ]
-)
-
-export const getLinearViewOptions = createLocalizedCatalog(
-  (): {
-    id: LinearViewMode
-    label: string
-    Icon: typeof List
-  }[] => {
-    const entries: Record<LinearViewMode, { label: string; Icon: typeof List }> = {
-      list: { label: translate('auto.components.TaskPage.a6f7e93d7f', 'List'), Icon: List },
-      board: { label: translate('auto.components.TaskPage.d747aed72f', 'Board'), Icon: LayoutGrid }
-    }
-    return LINEAR_VIEW_MODES.map((id) => ({ id, ...entries[id] }))
-  }
-)
-
-export const getLinearGroupOptions = createLocalizedCatalog(
-  (): { id: LinearGroupBy; label: string }[] => {
-    const labels: Record<LinearGroupBy, string> = {
-      none: translate('auto.components.TaskPage.50387522d7', 'No grouping'),
-      status: translate('auto.components.TaskPage.154b0fa623', 'Status'),
-      assignee: translate('auto.components.TaskPage.d2a876ca53', 'Assignee'),
-      priority: translate('auto.components.TaskPage.c8d5bec5f7', 'Priority'),
-      team: translate('auto.components.TaskPage.a98cbe7664', 'Team')
-    }
-    return LINEAR_GROUP_BY_OPTIONS.map((id) => ({ id, label: labels[id] }))
-  }
-)
-
-export const getLinearOrderOptions = createLocalizedCatalog(
-  (): { id: LinearOrderBy; label: string }[] => {
-    const labels: Record<LinearOrderBy, string> = {
-      priority: translate('auto.components.TaskPage.c8d5bec5f7', 'Priority'),
-      updated: translate('auto.components.TaskPage.f362667d55', 'Updated'),
-      identifier: translate('auto.components.TaskPage.d8a517ad89', 'Identifier')
-    }
-    return LINEAR_ORDER_BY_OPTIONS.map((id) => ({ id, label: labels[id] }))
-  }
-)
-
-export const getLinearDisplayProperties = createLocalizedCatalog(
-  (): { id: LinearDisplayProperty; label: string }[] => {
-    const labels: Record<LinearDisplayProperty, string> = {
-      state: translate('auto.components.TaskPage.154b0fa623', 'Status'),
-      priority: translate('auto.components.TaskPage.c8d5bec5f7', 'Priority'),
-      assignee: translate('auto.components.TaskPage.d2a876ca53', 'Assignee'),
-      team: translate('auto.components.TaskPage.a98cbe7664', 'Team'),
-      labels: translate('auto.components.TaskPage.d0ca4aa1d0', 'Labels'),
-      updated: translate('auto.components.TaskPage.f362667d55', 'Updated')
-    }
-    return LINEAR_DISPLAY_PROPERTIES.map((id) => ({ id, label: labels[id] }))
-  }
-)
-
-export const getLinearPriorityLabels = createLocalizedCatalog((): Record<number, string> => ({
-  0: translate('auto.components.TaskPage.713179dfdc', 'No priority'),
-  1: translate('auto.components.TaskPage.f373ab1a4f', 'Urgent'),
-  2: translate('auto.components.TaskPage.345b169f1f', 'High'),
-  3: translate('auto.components.TaskPage.7fd59c18d8', 'Medium'),
-  4: translate('auto.components.TaskPage.69591944e7', 'Low')
-}))
-
-export function getLinearPriorityLabel(priority: number): string {
-  return getLinearPriorityLabels()[priority] ?? `P${priority}`
-}

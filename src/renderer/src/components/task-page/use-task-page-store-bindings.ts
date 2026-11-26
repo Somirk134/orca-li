@@ -5,11 +5,7 @@ import { useRepoMap } from '@/store/repos/use-repository-catalog'
 import { useAllWorktrees } from '@/store/slices/worktrees/listing/use-worktree-catalog'
 import { localPreflightContextKey } from '@/runtime/hosts/preflight/local-preflight-context-key'
 import { getLocalPreflightContext } from '@/runtime/hosts/preflight/local-preflight-context'
-import {
-  getProviderRuntimeContextKey,
-  isEnvironmentRuntimeContextKey
-} from '@/runtime/hosts/observations/provider-runtime-context'
-import { useRef } from 'react'
+import { isEnvironmentRuntimeContextKey } from '@/runtime/hosts/observations/provider-runtime-context'
 import { getScreenSubmitShortcutLabel } from '@/lib/keyboard/screen-submit-shortcut'
 import { selectFolderWorkspaces } from '@/store/workspaces/catalog/workspace-record-fields'
 
@@ -38,51 +34,21 @@ export function useTaskPageStoreBindings() {
   const setIssueSourcePreference = useAppStore((s) => s.setIssueSourcePreference)
   // Eviction alone cannot restart fetch because its dependencies exclude workItemsCache.
   const workItemsInvalidationNonce = useAppStore((s) => s.workItemsInvalidationNonce)
-  const linearStatus = useAppStore((s) => s.linearStatus)
-  const linearStatusChecked = useAppStore((s) => s.linearStatusChecked)
-  const linearStatusContextKey = useAppStore((s) => s.linearStatusContextKey)
   const preflightStatus = useAppStore((s) => s.preflightStatus)
   const preflightStatusChecked = useAppStore((s) => s.preflightStatusChecked)
   const preflightStatusContextKey = useAppStore((s) => s.preflightStatusContextKey)
-  const selectLinearWorkspace = useAppStore((s) => s.selectLinearWorkspace)
-  const searchLinearIssues = useAppStore((s) => s.searchLinearIssues)
-  const listLinearIssues = useAppStore((s) => s.listLinearIssues)
   const folderWorkspaces = useAppStore((s) => selectFolderWorkspaces(s))
-  const invalidateLinearIssueLists = useAppStore((s) => s.invalidateLinearIssueLists)
-  const getCachedLinearIssues = useAppStore((s) => s.getCachedLinearIssues)
-  const fetchLinearIssue = useAppStore((s) => s.fetchLinearIssue)
-  const refreshLinearIssue = useAppStore((s) => s.refreshLinearIssue)
-  const getCachedLinearTeams = useAppStore((s) => s.getCachedLinearTeams)
-  const listLinearTeams = useAppStore((s) => s.listLinearTeams)
-  const getCachedLinearProjects = useAppStore((s) => s.getCachedLinearProjects)
-  const listLinearProjectsFromStore = useAppStore((s) => s.listLinearProjects)
-  const fetchLinearProject = useAppStore((s) => s.fetchLinearProject)
-  const listLinearProjectIssues = useAppStore((s) => s.listLinearProjectIssues)
-  const getCachedLinearCustomViews = useAppStore((s) => s.getCachedLinearCustomViews)
-  const listLinearCustomViews = useAppStore((s) => s.listLinearCustomViews)
-  const fetchLinearCustomView = useAppStore((s) => s.fetchLinearCustomView)
-  const listLinearCustomViewIssues = useAppStore((s) => s.listLinearCustomViewIssues)
-  const listLinearCustomViewProjects = useAppStore((s) => s.listLinearCustomViewProjects)
-  const patchLinearIssue = useAppStore((s) => s.patchLinearIssue)
-  const checkLinearConnection = useAppStore((s) => s.checkLinearConnection)
   const refreshPreflightStatus = useAppStore((s) => s.refreshPreflightStatus)
   const expectedPreflightContextKey = useAppStore((s) =>
     localPreflightContextKey(getLocalPreflightContext(s))
   )
 
-  const providerRuntimeContextKey = getProviderRuntimeContextKey(settings)
-  const providerRuntimeContextKeyRef = useRef(providerRuntimeContextKey)
   // Submit handlers must fence against the current provider context immediately.
   // react-doctor-disable-next-line react-doctor/no-ref-current-in-render
-  providerRuntimeContextKeyRef.current = providerRuntimeContextKey
-  const linearStatusCurrent = linearStatusContextKey === providerRuntimeContextKey
 
   const preflightStatusCurrent = preflightStatusContextKey === expectedPreflightContextKey
   // Why: the shared preflight follows the focused host; only a local one answers for desktop-owned repos.
   const preflightDescribesDesktop = !isEnvironmentRuntimeContextKey(expectedPreflightContextKey)
-  const linearStatusReady = linearStatusCurrent && linearStatusChecked
-
-  const linearConnected = linearStatusCurrent && linearStatus.connected
 
   const submitShortcutLabel = getScreenSubmitShortcutLabel()
   return {
@@ -108,45 +74,15 @@ export function useTaskPageStoreBindings() {
     getCachedWorkItems,
     setIssueSourcePreference,
     workItemsInvalidationNonce,
-    linearStatus,
-    linearStatusChecked,
-    linearStatusContextKey,
     preflightStatus,
     preflightStatusChecked,
     preflightStatusContextKey,
-    selectLinearWorkspace,
-    searchLinearIssues,
-    listLinearIssues,
     folderWorkspaces,
-    invalidateLinearIssueLists,
-    getCachedLinearIssues,
-    fetchLinearIssue,
-    refreshLinearIssue,
-    getCachedLinearTeams,
-    listLinearTeams,
-    getCachedLinearProjects,
-    listLinearProjectsFromStore,
-    fetchLinearProject,
-    listLinearProjectIssues,
-    getCachedLinearCustomViews,
-    listLinearCustomViews,
-    fetchLinearCustomView,
-    listLinearCustomViewIssues,
-    listLinearCustomViewProjects,
-    patchLinearIssue,
-    checkLinearConnection,
     refreshPreflightStatus,
     expectedPreflightContextKey,
 
-    providerRuntimeContextKey,
-    providerRuntimeContextKeyRef,
-    linearStatusCurrent,
-
     preflightStatusCurrent,
     preflightDescribesDesktop,
-    linearStatusReady,
-
-    linearConnected,
 
     submitShortcutLabel
   }

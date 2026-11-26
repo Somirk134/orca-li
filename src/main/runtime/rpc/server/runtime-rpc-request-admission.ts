@@ -9,11 +9,7 @@ import { OWNER_RPC_CALLER_SCOPE, type RpcCallerScope } from '../callers/rpc-call
 import { LOCAL_CLI_RPC_CALLER } from '../callers/rpc-caller-identity'
 
 // Short calls that stop on disconnect without long-poll keepalives or admission slots.
-const DISCONNECT_FORWARDED_METHODS = new Set([
-  'browser.eval',
-  'linear.commentEdit',
-  'linear.commentDelete'
-])
+const DISCONNECT_FORWARDED_METHODS = new Set(['browser.eval'])
 
 export class RuntimeRpcRequestAdmission extends RuntimeRpcBinaryRouting {
   // One-shot Unix requests use shared tokens from mode-0600 metadata (design §3.1).
@@ -49,9 +45,7 @@ export class RuntimeRpcRequestAdmission extends RuntimeRpcBinaryRouting {
     try {
       return await this.dispatcher.dispatch(request, {
         signal:
-          longPoll ||
-          request.method.startsWith('linear.') ||
-          DISCONNECT_FORWARDED_METHODS.has(request.method)
+          longPoll || DISCONNECT_FORWARDED_METHODS.has(request.method)
             ? context?.signal
             : undefined,
         connectionSignal: context?.signal,

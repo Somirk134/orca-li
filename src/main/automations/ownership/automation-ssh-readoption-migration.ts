@@ -2,7 +2,7 @@ import type { Automation } from '../../../shared/automations/automation-definiti
 import type { AutomationRun } from '../../../shared/automations/history/automation-run'
 import type { PersistedUIState } from '../../../shared/orca-profiles/persisted-ui-state-types'
 import type {
-  TaskSourceContext,
+  StoredTaskSourceContext,
   WorkspaceRunContext
 } from '../../../shared/work-items/task-source-context'
 import {
@@ -19,7 +19,7 @@ import { sanitizeSshTargetGeneration } from '../../../shared/remote-runtime/ssh/
 
 type HostContextCarrier = {
   runContext?: WorkspaceRunContext | null
-  sourceContext?: TaskSourceContext | null
+  sourceContext?: StoredTaskSourceContext | null
 }
 
 function migrateContextHostIds(

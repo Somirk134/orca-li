@@ -5,7 +5,6 @@ import type {
 import type { StateCreator } from 'zustand'
 import type { AppState } from '../../types'
 import type { GitHubWorkItem } from '../../../../../shared/github/work-items/work-item-types'
-import type { LinearIssue } from '../../../../../shared/linear/issue-types'
 import type { TaskProvider } from '../../../../../shared/work-items/task-providers'
 import type { TuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent'
 import type { LaunchSource } from '../../../../../shared/agent-launch/launch-source'
@@ -80,8 +79,6 @@ export type TaskPageData = {
   openGitHubWorkItem?: GitHubWorkItem
   openGitHubSourceContext?: TaskSourceContext | null
   openGitHubInitialTab?: 'conversation' | 'checks' | 'files'
-  openLinearIssue?: LinearIssue
-  openLinearSourceContext?: TaskSourceContext | null
 }
 
 export type NewWorkspaceDraft = {

@@ -1,5 +1,5 @@
 import type { ExecutionHostId } from '../execution-host/execution-host'
-import type { TaskSourceContext } from '../work-items/task-source-context'
+import type { StoredTaskSourceContext } from '../work-items/task-source-context'
 import type { TuiAgent } from '../agent-launch/catalog/tui-agent'
 import type { DiffComment } from '../file-review/diff-comment-types'
 import type { SmartTier } from '../sidebar-list/sorting/sort-stamps'
@@ -24,7 +24,7 @@ export type FolderWorkspace = {
   creatorProvenance?: WorkspaceCreatorProvenance
   linkedTask: WorkspaceLinkedItem | null
   linkedItems?: WorkspaceAttachment[]
-  linkedTaskSourceContext?: TaskSourceContext | null
+  linkedTaskSourceContext?: StoredTaskSourceContext | null
   comment: string
   isArchived: boolean
   isUnread: boolean

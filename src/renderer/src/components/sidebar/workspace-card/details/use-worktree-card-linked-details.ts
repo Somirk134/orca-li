@@ -1,7 +1,6 @@
 import { useTranslate } from '@/i18n/use-translate'
 import { getWorkspaceAttachments } from '../../../../../../shared/workspace-attachments/workspace-attachments'
 import type { IssueInfo } from '../../../../../../shared/github/pull-requests/pull-request-types'
-import type { LinearIssue } from '../../../../../../shared/linear/issue-types'
 import type { WorktreeCardIssueDisplay } from '../metadata/worktree-card-meta-types'
 import {
   coerceWorktreeCardVisibleTitle,
@@ -21,15 +20,10 @@ export function useWorktreeCardLinkedDetails({
   deleteState,
   branch,
   issueEntry,
-  linearIssueEntry,
-  linearIssueFallbackEntry,
   prDisplay
 }: Pick<WorktreeCardProps, 'worktree'> &
   Pick<Foundation, 'newCardStyle' | 'deleteState'> &
-  Pick<
-    ReviewDetails,
-    'branch' | 'issueEntry' | 'linearIssueEntry' | 'linearIssueFallbackEntry' | 'prDisplay'
-  >) {
+  Pick<ReviewDetails, 'branch' | 'issueEntry' | 'prDisplay'>) {
   const t = useTranslate()
   const issue: IssueInfo | null | undefined = worktree.linkedIssue
     ? issueEntry !== undefined
@@ -54,48 +48,25 @@ export function useWorktreeCardLinkedDetails({
                 )
         }
       : null)
-  const linearIssue: LinearIssue | null | undefined = worktree.linkedLinearIssue
-    ? (linearIssueEntry?.data ?? linearIssueFallbackEntry?.data)
-    : null
-
   const linearReferences = getWorkspaceAttachments(worktree).filter(
     (item) =>
       item.provider === 'linear' &&
       (item.identifier ?? item.linearIdentifier) === worktree.linkedLinearIssue
   )
-  const linearIssueUrlFallback = linearReferences.length === 1 ? linearReferences[0].url : undefined
-
+  const savedLinearIssue = linearReferences.length === 1 ? linearReferences[0] : undefined
   const linearIssueDisplay = worktree.linkedLinearIssue
-    ? linearIssue
-      ? {
-          identifier: linearIssue.identifier,
-          title: linearIssue.title,
-          url: linearIssue.url,
-          stateName: linearIssue.state?.name,
-          stateType: linearIssue.state?.type,
-          labels: linearIssue.labels
-        }
-      : {
-          identifier: worktree.linkedLinearIssue,
-          title:
-            linearIssueEntry || linearIssueFallbackEntry
-              ? t(
-                  'auto.components.sidebar.useWorktreeCardLinkedDetails.linearIssueUnavailable',
-                  'Linear issue details unavailable'
-                )
-              : t(
-                  'auto.components.sidebar.useWorktreeCardLinkedDetails.loadingLinearIssue',
-                  'Loading Linear issue...'
-                ),
-          url: linearIssueUrlFallback
-        }
+    ? {
+        identifier: worktree.linkedLinearIssue,
+        title: savedLinearIssue?.title ?? worktree.linkedLinearIssue,
+        url: savedLinearIssue?.url
+      }
     : null
   const cardTitleDisplay = getWorktreeCardTitleDisplay({
     storedDisplayName: worktree.displayName,
     displayNameMode: worktree.displayNameMode,
     branchName: branch,
     // Fetched titles only: display fallbacks hold localized loading/unavailable placeholders.
-    linearIssueTitle: linearIssue?.title,
+    linearIssueTitle: savedLinearIssue?.title,
     issueTitle: issue?.title,
     reviewTitle: prDisplay?.title
   })
@@ -110,7 +81,6 @@ export function useWorktreeCardLinkedDetails({
 
   return {
     issueDisplay,
-    linearIssue,
     linearIssueDisplay,
     visibleCardTitle,
     isDeleting,

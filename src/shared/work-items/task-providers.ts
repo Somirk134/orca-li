@@ -1,6 +1,6 @@
-export type TaskProvider = 'github' | 'linear'
+export type TaskProvider = 'github'
 
-export const TASK_PROVIDERS: readonly TaskProvider[] = ['github', 'linear']
+export const TASK_PROVIDERS: readonly TaskProvider[] = ['github']
 
 const TASK_PROVIDER_SET = new Set<TaskProvider>(TASK_PROVIDERS)
 
@@ -47,52 +47,6 @@ export function normalizeVisibleTaskProviders(value: unknown): TaskProvider[] {
 
   // Keep a selectable source after hydration or manual settings edits.
   return normalized.length > 0 ? normalized : [...TASK_PROVIDERS]
-}
-
-export type TaskProviderAvailability = {
-  linearConnected: boolean
-}
-
-export function filterAvailableTaskProviders(
-  visibleProviders: readonly TaskProvider[],
-  availability: TaskProviderAvailability
-): TaskProvider[] {
-  const available = visibleProviders.filter((provider) =>
-    isTaskProviderAvailable(provider, availability)
-  )
-
-  return available.length > 0 ? available : ['github']
-}
-
-export function restoreAvailableDefaultTaskProvider(
-  visibleProviders: readonly TaskProvider[],
-  availability: TaskProviderAvailability,
-  preferredProvider: unknown
-): TaskProvider[] {
-  const available = filterAvailableTaskProviders(visibleProviders, availability)
-
-  // Retain access to a saved default even when other providers become available.
-  if (
-    isTaskProvider(preferredProvider) &&
-    isTaskProviderAvailable(preferredProvider, availability) &&
-    !available.includes(preferredProvider)
-  ) {
-    return TASK_PROVIDERS.filter(
-      (provider) => provider === preferredProvider || available.includes(provider)
-    )
-  }
-
-  return available
-}
-
-function isTaskProviderAvailable(
-  provider: TaskProvider,
-  availability: TaskProviderAvailability
-): boolean {
-  if (provider === 'github') {
-    return true
-  }
-  return availability.linearConnected
 }
 
 export function resolveVisibleTaskProvider(

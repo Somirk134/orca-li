@@ -34,7 +34,6 @@ import type { GithubAccountApi } from './api/github/github-account-api'
 import type { GithubPullRequestApi } from './api/github/github-pull-request-api'
 import type { GithubWorkItemApi } from './api/github/github-work-item-api'
 import type { HostedReviewApi } from './api/hosted-review/hosted-review-api'
-import type { LinearApi } from './api/work-items/linear-api'
 import type { RuntimePairingApi } from './api/runtime-pairing/runtime-pairing-api'
 import type { NativeChatApi } from './api/native-chat/native-chat-api'
 import type { OnboardingApi } from './api/onboarding/onboarding-api'
@@ -105,7 +104,6 @@ export type PreloadApi = {
   export: ExportApi
   gh: Merged<GithubPullRequestApi & GithubWorkItemApi & GithubAccountApi>
   hostedReview: HostedReviewApi
-  linear: LinearApi
   diagnostics: DiagnosticsApi
   browserExtensionsAssignBanner: () => Promise<BrowserExtensionsBannerAssignmentReply>
   settings: SettingsApi

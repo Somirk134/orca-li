@@ -38,13 +38,6 @@ function getSetupStatusLabel(status: TaskProviderSetupStatus, t: Translate = tra
         'auto.components.settings.TaskSourceProviderCard.statusConnectRequired',
         'Connect required'
       )
-    case 'skill-required':
-      return t(
-        'auto.components.settings.TaskSourceProviderCard.statusSkillRequired',
-        'Skill required'
-      )
-    case 'skill-unverified':
-      return t('auto.components.settings.TaskSourceProviderCard.statusUnverified', 'Cannot verify')
     case 'unavailable':
       return t(
         'auto.components.settings.TaskSourceProviderCard.statusUnavailable',

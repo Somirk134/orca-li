@@ -1,16 +1,11 @@
-export type SmartWorkspaceCommandRowKind =
-  | 'use-name'
-  | 'create-branch'
-  | 'github'
-  | 'branch'
-  | 'linear'
+export type SmartWorkspaceCommandRowKind = 'use-name' | 'create-branch' | 'github' | 'branch'
 
 export type SmartWorkspaceCommandRow = {
   kind: SmartWorkspaceCommandRowKind
   value: string
 }
 
-export type SmartWorkspaceSourceIntent = 'github' | 'linear' | null
+export type SmartWorkspaceSourceIntent = 'github' | null
 
 export function resolveSmartWorkspaceCommandValue({
   currentValue,
@@ -40,11 +35,6 @@ export function resolveSmartWorkspaceCommandValue({
     const githubRow = rows.find((row) => row.kind === 'github')
     if (githubRow) {
       return githubRow.value
-    }
-  } else if (sourceIntent === 'linear') {
-    const linearRow = rows.find((row) => row.kind === 'linear')
-    if (linearRow) {
-      return linearRow.value
     }
   }
 

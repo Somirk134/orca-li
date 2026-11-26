@@ -1778,13 +1778,6 @@
       "task": "Görev",
       "automationItem": "Otomasyon"
     },
-    "linearIssue": {
-      "createLabel": "{{value0}} numaralı Linear sorunundan worktree oluştur: {{value1}}",
-      "pendingLabel": "{{value0}} numaralı Linear sorunundan worktree oluştur",
-      "loadingLabel": "{{value0}} numaralı Linear sorunu yükleniyor",
-      "createHint": "Linear sorunundan worktree oluştur",
-      "loadingHint": "Linear sorunu yükleniyor…"
-    },
     "renderCapOverflow": "{{value0}} tane daha",
     "seeMore": "Daha fazla gör",
     "filter": {
@@ -2423,34 +2416,6 @@
           }
         }
       },
-      "linear": {
-        "usage": {
-          "examples": {
-            "readTicket": "Bağlı bileti oku",
-            "postUpdate": "İlerleme güncellemesi paylaş",
-            "moveState": "Bileti ileri taşı",
-            "attachPr": "İnceleme bağlantısını ekle",
-            "triageFollowups": "Triyaj yap ve takip bileti oluştur",
-            "readTicketSummary": "İşe başlamadan önce bağlı Linear sorununun tüm bağlamını alın.",
-            "readTicketPrompt": "Bu worktree'ye bağlı Linear sorununu okumak üzere {{value0}} kullanın, ardından başlamadan önce hedefi ve kabul kriterlerini özetleyin.",
-            "postUpdateSummary": "Linear sorununa ilerleme bilgisi veya tamamlanma özeti içeren bir yorum ekleyin.",
-            "postUpdatePrompt": "Neyin değiştiğini ve nasıl doğrulandığını belirten bir tamamlanma güncellemesini bağlı Linear sorununda paylaşmak için {{value0}} kullanın.",
-            "moveStateSummary": "İş ilerledikçe Linear iş akışı durumunu ileri taşıyın.",
-            "moveStatePrompt": "Değişiklik hazır olduğuna göre bağlı Linear sorununu In Review durumuna taşımak için {{value0}} kullanın.",
-            "attachPrSummary": "Pull request veya merge request'i açtığınızda Linear sorununa bağlayın.",
-            "attachPrPrompt": "Bu pull request veya merge request'i bağlı Linear sorununa eklemek için {{value0}} kullanın.",
-            "triageFollowupsSummary": "Atanan kişiyi, önceliği veya tahmini ayarlayın ve üst öğeye bağlı takip biletleri oluşturun.",
-            "triageFollowupsPrompt": "Bağlı Linear sorununu triyaj etmek (öncelik ve tahmini ayarlamak) ve ertelenen temizlik için üst öğeye bağlı bir takip bileti oluşturmak üzere {{value0}} kullanın."
-          }
-        },
-        "issue": {
-          "workspace": {
-            "open": {
-              "4f2c1d8a3b": "Bu soruna bağlı çalışma alanı açılamadı."
-            }
-          }
-        }
-      },
       "codex": {
         "session": {
           "restart": {
@@ -2837,7 +2802,7 @@
         "85f4fd7710": "Görev Kaynakları",
         "ab4b21b58e": "Branch adlandırma, taban referanslar ve Git AI Yazarı.",
         "09607cb0fe": "Git ve Kaynak Kontrolü",
-        "33a5e1d597": "GitHub ve Linear’ı bağlayın.",
+        "33a5e1d597": "GitHub’a bağlanın.",
         "2b043783ef": "Entegrasyonlar",
         "2cd4ea75da": "Çalışma alanı varsayılanları, uygulama kurulumu ve bakım.",
         "13241992bd": "Genel",
@@ -2866,9 +2831,7 @@
         "devSearchKeywordError": "hata",
         "devSearchKeywordNotification": "bildirim",
         "projectHostsSummary": "{{value0}} sunucu",
-        "linearTitle": "Linear",
-        "linearDescription": "Linear'ın Orca'da nasıl çalıştığı, kurulum kontrol listesi, ajan becerisi ve örnek istemler.",
-        "tasksDescription": "Sağlayıcıları bağlayın, Linear becerisini yükleyin ve Görevler bölümünde nelerin görüneceğini seçin.",
+        "tasksDescription": "GitHub’a bağlanın ve Görevler’de nelerin görüneceğini seçin.",
         "automationsTitle": "Otomasyonlar",
         "automationsDescription": "Ajan işini zamanlayın ve Otomasyonlar'ın kenar çubuğunda görünüp görünmeyeceğini seçin.",
         "floatingWorkspaceWebDescription": "Genel terminal ve markdown sekmeleri."
@@ -3147,112 +3110,6 @@
         "installGit": "Git'i yükle",
         "installGitHubCli": "GitHub CLI'yi yükle",
         "learnMore": "Daha fazla bilgi"
-      },
-      "LinearIssueMarkdownDescriptionEditor": {
-        "d9c47069ef": "Markdown",
-        "a7301a11f3": "kaydet",
-        "632096eb1c": "Bağlantı",
-        "340160f4e8": "Bağlantıyı kaldır",
-        "9eaf02ac01": "Alıntı",
-        "e2a0267c8c": "Kontrol listesi",
-        "d6b2f3d35b": "Numaralı liste",
-        "c82917e06e": "Madde işaretli liste",
-        "ad1869bd54": "Satır içi kod",
-        "28fd951b83": "Üstü çizili",
-        "5666b4493d": "İtalik",
-        "caa88f50d0": "Kalın",
-        "dddaa7a0a6": "Başlık 2",
-        "e3f741d258": "Başlık 1",
-        "68a41d5665": "Gövde metni",
-        "7c52151156": "Sorun açıklaması biçimlendirmesi",
-        "5c16ec8f14": "Bağlantı URL'si",
-        "4f2fddc2b7": "Açıklama girilmemiş."
-      },
-      "LinearIssueTextEditor": {
-        "947ba2d6f4": "kaydetmek için",
-        "04d73b72dc": "Sorun başlığı",
-        "1e08a1ec80": "Başlık zorunludur"
-      },
-      "LinearIssueWorkspace": {
-        "ad5dec37b7": "Seçili sorunu önizleyin, düzenleyin ve üzerinde çalışmaya başlayın.",
-        "c23e79e5c0": "İşlemler",
-        "b0eac92d85": "Yeniden dene",
-        "543970c87a": "Etkinlik",
-        "df4c86ed12": "Kapat",
-        "7a4997d8bb": "Linear sorunu önizlemesini kapat",
-        "e1e0a9bca9": "Çalışma alanı başlat",
-        "30a7f56c0a": "Sorundan çalışma alanı başlat",
-        "30c1242f3a": "Tanımlayıcıyı kopyala",
-        "9a9a884236": "URL'yi kopyala",
-        "97c19a84f1": "Linear URL'sini kopyala",
-        "f63ef94ea8": "Sorunlar",
-        "f6c6381593": "İstemi kopyala",
-        "5d670ec8dc": "Önerilen branch adını kopyala",
-        "937ba6ad9a": "Projeler yükleniyor",
-        "db3f269d98": "Projelerde ara",
-        "b51276c8d6": "Proje",
-        "8b5b593053": "Proje güncellenemedi",
-        "f9d4ef9807": "Proje güncellendi",
-        "38b80780c2": "Projeler yüklenemedi",
-        "42589845bc": "Oluştur",
-        "c182e02de5": "Alt sorun başlığı",
-        "8c55d6696a": "Alt sorun ekle",
-        "b25e453c9d": "Alt sorun oluşturulamadı",
-        "aeed19d003": "{{value0}} oluşturuldu",
-        "9a1317cdd3": "Alt sorun yüklenemedi",
-        "61f424f8ca": "Linear sorunu",
-        "ca8778c124": "Bilinmiyor",
-        "65239a714b": "Linear",
-        "76ffd3c937": "Eklemek için bir proje arayın.",
-        "c11b4e3cc2": "Proje bulunamadı.",
-        "519c3587f3": "Projeye ekle",
-        "openAttachedWorkspace": "Soruna bağlı çalışma alanını aç",
-        "openWorkspace": "Çalışma alanını aç",
-        "openOnLinear": "Linear'da aç",
-        "moreWorkspaceActions": "Diğer sorun çalışma alanı işlemleri",
-        "startNewWorkspace": "Yeni çalışma alanı başlat",
-        "workspaceSection": "Çalışma alanı",
-        "noWorkspaceYet": "Henüz yok",
-        "issueDescriptionLabel": "Sorun açıklaması",
-        "namedUserUpdatedIssue": "{{name}} sorunu güncelledi · {{time}}",
-        "someoneUpdatedIssue": "Birisi sorunu güncelledi · {{time}}"
-      },
-      "LinearItemDrawer": {
-        "04008e6c46": "Çalışma alanı başlat",
-        "a4fcc57522": "Henüz yorum yok.",
-        "fde849b2b6": "Yorumlar",
-        "9dc54172db": "Kapat · Esc",
-        "0190b760c1": "Linear'da aç",
-        "04a442f796": "Seçili Linear sorununu önizleyin ve düzenleyin.",
-        "d369841269": "Yorumu gönder",
-        "2fcff829a8": "Yorum ekleyin…",
-        "2820f0f0f0": "Bir yorum bırakın...",
-        "6ab35eafd5": "Yorum eklenemedi",
-        "367f828482": "Etiket bulunamadı",
-        "cddd9b04a7": "Etiketler yükleniyor",
-        "23886c7eec": "Etiket ekle",
-        "7f7b89b631": "Etiketler: {{value0}}",
-        "b2376d0179": "Üyeler yükleniyor",
-        "b5675b0694": "Kaydet",
-        "ceeb8c6153": "Temizle",
-        "fbb90300e2": "Özel tahmin",
-        "780ea6ed89": "Durum bulunamadı",
-        "59b6cd3706": "Durumlar yükleniyor",
-        "64bfffc4dd": "Etiketler",
-        "dd304de85a": "Özellikler",
-        "0be31fef8e": "Tahmin, negatif olmayan bir tam sayı olmalıdır",
-        "48e17e8cbd": "Bilinmiyor",
-        "858d0630da": "Önizlemeyi kapat",
-        "39883467f4": "Linear sorunu",
-        "fda549766e": "Yorum yapmak için {{value0}}",
-        "d71cd3003e": "+ Atanan kişi",
-        "commentTooLarge": "Yorum, güvenli şekilde gönderilemeyecek kadar büyük.",
-        "openAttachedWorkspace": "Soruna bağlı çalışma alanını aç",
-        "openWorkspace": "Çalışma alanını aç",
-        "moreWorkspaceActions": "Diğer sorun çalışma alanı işlemleri",
-        "startNewWorkspace": "Yeni çalışma alanı başlat",
-        "setEstimate": "Tahmin belirle",
-        "estimateValue": "Tahmin {{estimate}}"
       },
       "NewWorkspaceComposerCard": {
         "openExistingWorkspace": "Mevcut çalışma alanını aç",
@@ -3538,69 +3395,16 @@
         "16cba35bee": "Başlık",
         "00022ec0ba": "Proje",
         "d0ca4aa1d0": "Etiketler",
-        "1742eafc14": "Proje Yok",
-        "69591944e7": "Düşük",
-        "7fd59c18d8": "Orta",
-        "345b169f1f": "Yüksek",
-        "f373ab1a4f": "Acil",
-        "713179dfdc": "Öncelik yok",
-        "c8d5bec5f7": "Öncelik",
         "42a9160321": "Atanmamış",
-        "d2a876ca53": "Atanan kişi",
         "154b0fa623": "Durum",
-        "9bc8aea407": "Açıklama ekleyin...",
-        "d9151fd4e9": "Sorun başlığı",
-        "4f3cb99f41": "Takım Değiştir",
-        "c11105dac5": "Yeni sorun",
-        "1b59a07674": "Oluşturuluyor...",
-        "cf72580c04": "Bir açıklama, proje özeti yazın ya da fikirlerinizi toplayın...",
-        "2ea1c701b6": "Hedef tarih",
-        "7da41c9225": "Hedef",
-        "09623359b9": "Başlangıç tarihi",
         "7d08e8be0f": "Başlangıç",
-        "af9e877f30": "Etiket yok",
-        "d6cda23ef1": "Üyeler",
-        "cfaadb6b22": "Sorumlu yok",
-        "34da8ac06c": "Sorumlu",
-        "579f98afcd": "Kısa bir özet ekleyin...",
-        "ecbcc83140": "Proje adı",
-        "b6795e65fd": "Kapat",
-        "a98cbe7664": "Takım",
-        "02f67c0d09": "Yeni Proje",
-        "bdebffcbfe": "Seçili takım için bir Linear projesi oluşturun.",
-        "1361275ec3": "Yeni Linear projesi",
         "7f3f7b4c18": "Açıklama (isteğe bağlı, markdown)",
         "d3d0998b7d": "Yeni GitHub sorunu",
-        "6244a02f46": "Linear'da aç",
         "606a85c774": "Aç",
-        "592a55611b": "Daha fazla takım seçmeyi veya yenilemeyi deneyin; takım filtreleri şu ana kadar yüklenen sorunlara uygulanır.",
-        "618107fab3": "Getirilen sorunlardan hiçbiri seçili takımlarla eşleşmiyor",
-        "903c7af49f": "Linear sorunu bulunamadı",
-        "5ed38a49e5": "Aşağıdaki çalışma alanı hatasını inceleyin, ardından yenileyin.",
-        "cc8795e07c": "Linear sorunları yüklenemedi",
         "f362667d55": "Güncellendi",
         "b1eaa18ace": "Sorun",
-        "37e7ee311e": "Anahtar",
-        "a26a48252e": "Görüntülenecek özellikler",
-        "5d2d835467": "Sıralama",
-        "5659da12fc": "Gruplama",
         "9c57663908": "Görünüm",
-        "af377b13b1": "{{value0}} görünümü",
-        "d47248df4d": "Linear görünüm modu",
-        "f397d513e3": "Geri",
-        "8675cd6188": "Linear",
-        "733b8f2421": "Linear / Görünümler",
-        "bc06ed0fb0": "Görünümlere dön",
-        "b4e10f096e": "Sahip",
-        "a04fe7ba73": "Görünürlük",
-        "0aa8525950": "Model",
         "dfc0c79bd8": "Sorunlar",
-        "8a07f21e76": "Sağlık",
-        "851017590d": "Linear erişimi ekle",
-        "228b25028f": "Size atanan Linear sorunlarına buradan göz atın ve doğrudan çalışmaya başlayın.",
-        "6d56559467": "Linear hesabınızı bağlayın",
-        "linearLoginUnreadableTitle": "Linear'ı yeniden bağla",
-        "linearLoginUnreadableBody": "Kayıtlı Linear oturum açma bilgileri okunamıyor. Ayarlar'dan yeniden bağlayın.",
         "eb10c32872": "ID",
         "c1d1600362": "Tarayıcıda aç",
         "b6329379ca": "Yeni çalışma alanı başlat",
@@ -3614,32 +3418,17 @@
         "5eccb3c841": "Başlık / Bağlam",
         "dfd72673e7": "Proje seçimi kaydedilemedi.",
         "b797bdd7c3": "Aramayı temizle",
-        "0b65d3fb2c": "Linear projelerinde ara...",
-        "eec0c5c079": "Linear sorunlarında ara…",
-        "8964184a8b": "Linear'ı yenile",
-        "3feb524d42": "Yeni Linear sorunu",
-        "0cbf7e5cf3": "Linear görev modu",
         "ff53631e6f": "GitHub işini yenile",
         "6ffa6be99f": "GitHub işi yenileniyor",
         "b15ceb409d": "GitHub sorunlarında ara…",
         "eee4df4c66": "GitHub PR'larında ara...",
-        "8029e2bd4d": "Linear'da açmak için bir Linear takımı seçin",
         "609532fae7": "Varsayılan görev kaynağı kaydedilemedi.",
         "4826fd1ad8": "Kapat · Esc",
         "1a06219d5c": "Görevleri kapat",
-        "3f594861a5": "Takım seçimi kaydedilemedi.",
-        "d0d570b306": "Linear çalışma alanı değiştirilemedi.",
-        "cb98f0350c": "{{value0}} oluşturuldu",
-        "1e1b2ad8f2": "Bu sorunu oluşturmadan önce proje çalışma alanından bir takım seçin.",
-        "3ca9b424a3": "Proje oluşturulamadı.",
         "3f9604efc7": "Sorun #{{value0}} açıldı",
         "585dba2989": "Bu soruna bağlı çalışma alanı açılamıyor.",
         "534a9c6017": "Bu pull request'e bağlı çalışma alanı açılamıyor.",
         "fe380f306c": "Varsayılan görev görünümü kaydedilemedi.",
-        "6775c05483": "Linear durumu güncellenemedi",
-        "745ae567d4": "\"{{value0}}\" {{value1}} için kullanılamıyor",
-        "669e419d65": "Linear görünümünde çalışma alanı bağlamı eksik.",
-        "cba2a2b7fb": "Linear projesinde çalışma alanı bağlamı eksik.",
         "f4374519ae": "Tercih ettiğiniz sorun kaynağı (upstream), {{value0}} için artık yapılandırılmamış. Bunun yerine origin kullanılıyor.",
         "e9139db03f": "{{value0}} gizlenemedi.",
         "b73717af92": "Sonraki",
@@ -3681,14 +3470,6 @@
         "5ebff3a0aa": "Yok",
         "d09bf34db7": "Kapatıldı",
         "1c893195ac": "Durum güncellenemedi",
-        "afc68824ff": "Durum bulunamadı",
-        "cc13109b5d": "Durumlar yükleniyor",
-        "d45a910c4a": "Linear durumunu {{value0}} durumundan değiştir",
-        "d8a517ad89": "Tanımlayıcı",
-        "50387522d7": "Gruplama yok",
-        "d747aed72f": "Pano",
-        "a6f7e93d7f": "Liste",
-        "e78ec261ed": "Görünümler",
         "727069bee5": "Projeler",
         "137e2a8a01": "PR'lar",
         "acef77f7ca": "GitHub",
@@ -3697,12 +3478,6 @@
         "c2268a9982": "Tümü",
         "37a82eaaf8": "Merge Edildi",
         "e15ba2d2eb": "Sorun oluştur",
-        "d7f16d0e32": "Takım Seç",
-        "5301ca0f20": "Proje oluştur",
-        "5af6f0ae5b": "Takım seç",
-        "2bdefbcac3": "Farklı bir arama sorgusu deneyin.",
-        "25ff84769a": "Bu Linear bağlamıyla eşleşen sorun yok.",
-        "60f68a2ef4": "Linear sorunları",
         "66ae7330f6": "Diğer işlemler",
         "e104fa3d3d": "Sorun üzerinden çalışma alanı başlat",
         "2193a99ec1": "Soruna bağlı çalışma alanını aç",
@@ -3715,11 +3490,8 @@
         "31f81cc334": "GitHub işi yenileniyor…",
         "bc46d8204e": "GitHub'da açmak için bir proje seçin",
         "d1132848f8": "GitHub'da açmak için bir GitHub projesi seçin",
-        "2af3ab5c58": "Linear'da açmak için bir takım seçin",
         "7437e340b4": "Sorun oluşturulamadı.",
         "9e03c17847": "Mevcut inceleyenleri görmek için PR ayrıntılarını açın.",
-        "246bd64aed": "{{value0}} öğesini Linear'da aç",
-        "ff90d0abc7": "{{value0}} üzerinden çalışma alanı başlat",
         "8d1e17a3ef": "{{value0}} öğesini GitHub'da aç",
         "closeAsCompleted": "Tamamlandı olarak kapat",
         "closeAsNotPlanned": "Planlanmadı olarak kapat",
@@ -3734,23 +3506,12 @@
         "useIssueNumber": "#{{value0}} numaralı sorunu kullan",
         "noMatchingIssuesLoaded": "Yüklenen sorunlar arasında eşleşme yok.",
         "editReviewersWithCurrent": "İnceleyenleri düzenle: {{value0}}",
-        "linearEmptyAttributeFilter": "Seçili filtrelerle eşleşen sorun yok. Bir filtreyi temizleyin veya farklı ölçütler deneyin.",
-        "linearEmptyUnfilteredScope": "Bu çalışma alanı kapsamında sorun yok. Arama yapmayı veya takımları ayarlamayı deneyin.",
-        "linearFetchMore": "Daha fazla getir",
         "75a38d7df8": "GitHub verileri geçici olarak kullanılamıyor. API'si çökmüş, hız sınırına takılmış veya erişilemez olabilir. Lütfen kısa süre sonra tekrar deneyin.",
         "noGithubSourceDetected": "Şunun için GitHub kaynağı tespit edilemedi:",
         "noGithubSourceDetectedHint": "GitHub remote'u olmayabilir veya kaynak çözümlenemedi.",
         "loadPageUnreachable": "Sayfa {{value0}}, GitHub aramasının döndürebileceği sınırın ötesinde.",
         "loadPageFailed": "Sayfa {{value0}} GitHub'dan yüklenemedi.",
         "loadPageNoMoreResults": "Sayfa {{value0}}'da başka sonuç yok.",
-        "linearHasWorktreeLoadFailed": "Bir Orca çalışma alanına bağlı Linear sorunları yüklenemedi.",
-        "linearHasWorktreePartialLoadFailed": "Bir Orca çalışma alanına bağlı bazı Linear sorunları yüklenemedi. Tekrar denemek için yenileyin.",
-        "linearHasWorktreeSearchPlaceholder": "Bir Orca çalışma alanına bağlı sorunları filtrele…",
-        "linearModeHasWorktree": "Çalışma Alanı Var",
-        "linearModeHasWorktreeTooltip": "Bir Orca çalışma alanına bağlı Linear kayıtları",
-        "linearEmptyHasWorktree": "Henüz bir Orca çalışma alanına bağlı Linear sorunu yok. Burada görmek için bir Linear sorunu üzerinden çalışmaya başlayın.",
-        "linearOpenAttachedWorkspace": "{{value0}} öğesine bağlı çalışma alanını aç",
-        "linearWorktreesColumn": "Çalışma Alanları",
         "backToPullRequests": "Pull request'ler",
         "backToGitHubList": "GitHub listesi",
         "noGitHubRepositoryContext": "Bu sorun için GitHub repository bağlamı yok.",
@@ -3765,24 +3526,8 @@
         "loadGitHubWorkFailed": "GitHub işleri yüklenemedi.",
         "gitlabInvolvementEveryone": "Herkes",
         "gitlabInvolvementReviewing": "İncelemelerim",
-        "shownCount_other": "{{count}} gösteriliyor",
-        "shownCount_one": "{{count}} gösteriliyor",
-        "linearProjectPlaceholder": "Proje",
-        "labelCount_other": "{{count}} etiket",
-        "labelCount_one": "{{count}} etiket",
-        "memberCount_other": "{{count}} üye",
-        "memberCount_one": "{{count}} üye",
-        "groupUnassigned": "Atanmamış",
-        "linearProjectContext": "Proje: {{name}}",
-        "linearViewContext": "Görünüm: {{name}}",
         "changedFileCount_other": "{{count}} dosya",
-        "changedFileCount_one": "{{count}} dosya",
-        "resumeRestoration": {
-          "linearProjectNotFound": "Kaydedilen Linear projesi bulunamadı.",
-          "linearProjectRestoreFailed": "Kaydedilen Linear projesi geri yüklenemedi.",
-          "linearViewNotFound": "Kaydedilen Linear görünümü bulunamadı.",
-          "linearViewRestoreFailed": "Kaydedilen Linear görünümü geri yüklenemedi."
-        }
+        "changedFileCount_one": "{{count}} dosya"
       },
       "Terminal": {
         "73768427cf": "Kapat",
@@ -4239,91 +3984,6 @@
         "IssueSourceIndicator": {
           "issueFromRepo": "<repo/> kaynağından sorun",
           "issuesFromRepo": "<repo/> kaynağından sorunlar"
-        }
-      },
-      "linear": {
-        "api": {
-          "key": {
-            "dialog": {
-              "834a52c084": "Doğrulanıyor...",
-              "f8f704a019": "İptal",
-              "e603ee9156": "Çalışma alanı API ayarları",
-              "dc7ccb0f7c": "Kişisel API anahtarları",
-              "e3100b36b9": "Üye API anahtarları engelliyse, çalışma alanı yöneticisinden çalışma alanı API ayarlarında bunlara izin vermesini isteyin.",
-              "d56d3629f4": "Orca'nın o çalışma alanında hesabın erişebildiği her takımı göstermesini istiyorsanız tam erişimi tercih edin. Kısıtlı anahtarlar yalnızca izin verilen takımları gösterir ve özel takımlar için anahtar sahibinin erişimi olması gerekir.",
-              "af52a6227f": "Account > Security & Access üzerinden bir Kişisel API anahtarı oluşturun.",
-              "edec49dfae": "lin_api_...",
-              "7d498f653c": "Kişisel API anahtarı",
-              "c9889a09f8": "Anahtarı oluşturmadan önce hedeflenen çalışma alanını seçmek için Linear'ı kullanın."
-            }
-          }
-        },
-        "project": {
-          "view": {
-            "surfaces": {
-              "8bbecb2510": "Yok",
-              "e1fa97d21d": "Genel bakışını görmek için bir proje seçin.",
-              "1748d3b9af": "Etiketler",
-              "65bda65159": "Üyeler",
-              "c5f79616c3": "Takımlar",
-              "25a2196732": "Hedef",
-              "3fb6473111": "Başlangıç",
-              "111bef9aa8": "Sorumlu",
-              "3be47aed6f": "Öncelik",
-              "f5ef24cf46": "Sağlık",
-              "9ddb58edbd": "Durum",
-              "0a6a5a7dd6": "Son güncelleme",
-              "c8db98b73b": "Kaynaklar",
-              "bb1405eff8": "Kilometre Taşları",
-              "5d99315fb8": "Planlama",
-              "563501f191": "İlerleme",
-              "bb5664d456": "Proje açıklaması yok.",
-              "7b147907dc": "Linear",
-              "a9785c7158": "Yenile",
-              "ee3d2caabd": "Sorunlar",
-              "5f79bc76b0": "Projelere dön",
-              "aac9a4afc6": "Linear'da aç",
-              "7616c986c6": "{{value0}} projesindeki sorunları aç",
-              "openInLinear": "{{value0}} öğesini Linear'da aç",
-              "93e1f6bfca": "Yükleniyor",
-              "linearLoginUnreadable": "Kayıtlı Linear oturum açma bilgileri okunamıyor. Ayarlar'dan yeniden bağlayın.",
-              "f2cc1e0ff6": "Linear / Projeler",
-              "906b5e4cb8": "Linear / Projeler / {{value0}}",
-              "85607ff793": "Proje",
-              "20b9d09b7d": "Bilinmiyor",
-              "f059181bd9": "Özel",
-              "27d91cb1a6": "Paylaşılan",
-              "9f0f51fd9e": "Linear'da görünümler oluşturun veya kaydedin, ardından yenileyin.",
-              "f4c79cff5f": "Aşağıdaki çalışma alanı hatasını inceleyin, ardından yenileyin.",
-              "ef90b21366": "Görünüm bulunamadı",
-              "c0a50f96a4": "Görünümler yüklenemedi",
-              "30402d2c6e": "Arayın veya yenilemeyi deneyin.",
-              "a2f31c4cd6": "Linear projesi bulunamadı",
-              "c9b6e9f90d": "Linear projeleri yüklenemedi",
-              "scopedIssueCount_other": "Seçili kapsamda {{count}} sorun",
-              "scopedIssueCount_one": "Seçili kapsamda {{count}} sorun",
-              "backlog": "İş birikimi"
-            }
-          }
-        },
-        "scope": {
-          "selector": {
-            "91c8871dad": "Takım erişimi ekle",
-            "7783361266": "Tüm takımlar",
-            "e1ae6bebb0": "Takımlar",
-            "a14ce4df2b": "Tüm çalışma alanları",
-            "05baa5ae90": "Çalışma alanı",
-            "89f6580dbf": "Takım ara...",
-            "b3488fad3c": "Hiçbir takım getirilemedi. Erişim; anahtar kapsamına, özel takım üyeliğine, arşivlenmiş takımlara, izinlere veya bir getirme hatasına bağlı olabilir.",
-            "405b33c378": "Getirilen takımlar aramanızla eşleşmiyor.",
-            "teamCount_other": "{{count}} ekip",
-            "teamCount_one": "{{count}} ekip"
-          }
-        },
-        "priority": {
-          "icon": {
-            "priorityValue": "Öncelik: {{label}}"
-          }
         }
       },
       "notification": {
@@ -6672,7 +6332,6 @@
           "80611a8b10": "Ara",
           "0c3395fd32": "Worktree'lerde ve tarayıcı sekmelerinde ara",
           "f323383e9a": "Otomasyonlar",
-          "c39ab10000": "Linear görevlerini aç",
           "0ccba862b8": "GitHub görevlerini aç",
           "fee535205b": "Görevler",
           "d599269755": "Kenar çubuğundan gizle",
@@ -6812,9 +6471,7 @@
           "8ce44af9a8": "{{value0}} durumunu yeniden adlandır",
           "395e541d5d": "Durumlar",
           "34f03eb0de": "Pano ayarları",
-          "26cbc92150": "Çalışma alanı panosu ayarları",
-          "87d24a0c2f": "Panoyu ve sorun durumunu senkronize et",
-          "4c2eaa78cc": "Bağlı bir çalışma alanını taşımak, eşleşen bir iş akışı durumu varsa ilgili Linear sorununun durumunu günceller."
+          "26cbc92150": "Çalışma alanı panosu ayarları"
         },
         "WorkspaceKanbanStatusLane": {
           "8ad104642b": "Boş",
@@ -7305,48 +6962,9 @@
           "6e7f8a9b0c": "Host'u kaldır…",
           "repair": "Yeniden eşleştir…"
         },
-        "LinearAgentSkillSetupPrompt": {
-          "modalTitle": "Linear ticket erişimini etkinleştir",
-          "modalPrompt": "Ajanların eklenen Linear ticket'ını okumasını ve düzenlemesini etkinleştirin.",
-          "dontShowAgain": "Bir daha gösterme",
-          "missingSkill": "Linear ajan becerisi eksik.",
-          "title": "Linear ajan becerisini kur",
-          "remoteCopy": "Bu, host kurulumunu yükler; uzak ajan ortamlarının ayrı bir kuruluma ihtiyacı olabilir.",
-          "hostCopy": "Bağlı Linear işlerinden host ajanına devir için bunu yükleyin.",
-          "dismiss": "Linear ajan becerisi kurulumunu kapat",
-          "setup": "Kur",
-          "recheck": "Yeniden kontrol et",
-          "successTitle": "Linear ticket erişimi hazır",
-          "successDescription": "Ajanlar artık bu çalışma alanından bağlı Linear ticket'larını okuyup güncelleyebilir.",
-          "successDescriptionWsl": "WSL ajanları artık bu çalışma alanından bağlı Linear ticket'larını kullanabilir.",
-          "successDescriptionRemote": "Host ajanları artık bağlı Linear ticket'larını kullanabilir. Uzak ajan ortamlarının hâlâ kendi kurulumuna ihtiyacı olabilir.",
-          "successStatus": "Linear ticket erişimi hazır",
-          "done": "Tamamlandı",
-          "wslCopy": "Bağlı Linear işlerinden WSL ajanına devir için bunu yükleyin.",
-          "wslLabel": "WSL varsayılanı",
-          "toastMissingSkill": "Linear becerisi eksik",
-          "toastInstallSkillDescription": "Ajanlarınızın Orca CLI aracılığıyla Linear görevlerini okuyup düzenleyebilmesi için Linear becerisini yükleyin.",
-          "toastRemoteDescription": "{{value0}} Uzak ajan ortamlarının kendi kurulumuna ihtiyacı olabilir.",
-          "toastWslDescription": "{{value0}} Bu kurulum, seçili WSL ajan çalışma zamanında çalışır.",
-          "modalInstallDescription": "Ajanlarınız için Linear becerisini yükleyin."
-        },
         "FolderWorkspaceComposerDialog": {
           "title": "Klasör Çalışma Alanı Oluştur",
           "create": "Çalışma alanı oluştur"
-        },
-        "WorkspaceKanbanDrawer": {
-          "1975a4e480": "Görev durumu senkronizasyonu başarısız oldu",
-          "e02b0d92ff": "Görev durumu senkronizasyonu atlandı",
-          "c1d2e3f4a5": "{{value0}} kodlu Linear sorunu okunamadı.",
-          "d2e3f4a5b6": "{{value0}} için eşleşen Linear iş akışı durumu yok.",
-          "e3f4a5b6c7": "{{value0}} ile birden fazla Linear iş akışı durumu eşleşiyor.",
-          "f4a5b6c7d8": "{{value0}} kodlu Linear sorunu güncellenemedi.",
-          "a5b6c7d8e9": "{{value0}} kodlu Linear sorunu senkronize edilemedi.",
-          "b6c7d8e9f0": "Görev durumu senkronizasyonu tamamlanamadı.",
-          "f0a1b2c3d4": "{{value0}} kodlu Linear sorunu atlandı: bu çalışma alanı birden fazla ana makinede bulunuyor.",
-          "c7d8e9f0a1": "{{value0}} güncellendi",
-          "d8e9f0a1b2": "{{value0}} atlandı",
-          "e9f0a1b2c3": "{{value0}} başarısız oldu"
         },
         "WorktreeParentPickerPopover": {
           "failedSetParent": "Üst worktree ayarlanamadı",
@@ -7666,9 +7284,7 @@
         },
         "useWorktreeCardLinkedDetails": {
           "issueUnavailable": "Sorun ayrıntıları kullanılamıyor",
-          "linearIssueUnavailable": "Linear sorun ayrıntıları kullanılamıyor",
-          "loadingIssue": "Sorun yükleniyor…",
-          "loadingLinearIssue": "Linear sorunu yükleniyor…"
+          "loadingIssue": "Sorun yükleniyor…"
         },
         "useWorktreeCardWorkspaceActions": {
           "markRead": "Okundu olarak işaretle",
@@ -8646,8 +8262,6 @@
           "dc26974909": "Orta Tıkla Seçimden Yapıştır"
         },
         "IntegrationsPane": {
-          "3ba07f933b": "Görevlere göz atmak ve bağlı bağlamla çalışma alanları başlatmak için Orca'nın kullanabileceği sorun izleyicileri bağlayın.",
-          "70e885705b": "Görev sağlayıcıları",
           "1683acbac4": "Orca'nın pull request'ler, merge request'ler, kontroller ve inceleme durumu için kullanabileceği kaynak sunucularını bağlayın.",
           "298c65ecac": "İnceleme sağlayıcıları"
         },
@@ -9234,7 +8848,7 @@
           "b79b5b31e9": "Kabuklar, render motoru, oturumlar ve terminal davranışı.",
           "3de4bbb841": "Terminal",
           "cfa34f4465": "Branch adlandırması, taban ref'leri ve Git AI Yazarı.",
-          "b07041697f": "GitHub ve Linear’ı bağlayın.",
+          "b07041697f": "GitHub’a bağlanın.",
           "c9ca101a3b": "Entegrasyonlar",
           "f9b77539fd": "Çalışma alanı varsayılanları, uygulama kurulumu ve bakım.",
           "7807c11c4d": "Genel",
@@ -9258,9 +8872,7 @@
           "23c6874fdf": "AI Özellikleri",
           "65358016ea": "At",
           "devDescription": "UI durumlarını test etmek için yalnızca geliştiricilere yönelik araçlar.",
-          "linearTitle": "Linear",
-          "linearDescription": "Linear'ın Orca'da nasıl çalıştığı, kurulum kontrol listesi, ajan becerisi ve örnek istemler.",
-          "tasksDescription": "Sağlayıcılara bağlanın, Linear becerisini yükleyin ve Görevler bölümünde nelerin görüneceğini seçin.",
+          "tasksDescription": "GitHub’a bağlanın ve Görevler’de nelerin görüneceğini seçin.",
           "remoteServersDescription": "Buradan başka bir bilgisayarda çalışın.",
           "noSettingsFoundForQuery": "\"{{value0}}\" için ayar bulunamadı",
           "045db77e21": "SSH Sunucuları",
@@ -9485,7 +9097,6 @@
           "92ea40234c": "Değişiklikleri Kaydet"
         },
         "TasksPane": {
-          "09ae2d7c51": "Linear",
           "e14063e727": "GitHub",
           "connectProviderTitle": "{{provider}} bağlantısı kur",
           "connectCodeHostDescription": "Orca'nın sorunları yükleyebilmesi için CLI'yi Entegrasyonlar altından kurun ve kimlik doğrulayın.",
@@ -9494,16 +9105,13 @@
           "openIntegrations": "Entegrasyonlar",
           "connectInIntegrations": "Entegrasyonları aç",
           "githubDescription": "GitHub sorunlarına göz atın ve bunlardan çalışma alanları başlatın.",
-          "linearDescription": "Linear bağlantısı kurun, ajan becerisini yükleyin ve Görevler'de gösterin.",
           "setupTitle": "Görev yönetimi kurulumu",
-          "setupDescription": "Her sağlayıcı için bağlantı ve görünürlüğü tek bir yerden tamamlayın. Linear ayrıca, kodlama ajanlarının biletleri okuyup güncelleyebilmesi için ajan becerisine ihtiyaç duyar. En az bir sağlayıcı görünür kalmalıdır.",
+          "setupDescription": "GitHub’a bağlanın ve Görevler’deki görünürlüğünü yönetin.",
           "incompleteBannerTitle": "Bazı görünür sağlayıcılar hâlâ kurulum bekliyor",
           "incompleteBannerBody": "Kullanmadığınız sağlayıcıları gizleyin veya bir kartı genişletip adımlarını tamamlayın.",
-          "providersDescription": "Her kart bağlantı adımlarını (ve Linear için beceriyi) ve Görevler'de görünüp görünmediğini gösterir.",
+          "providersDescription": "GitHub’a bağlanın ve Görevler’de görünüp görünmeyeceğini seçin.",
           "integrationsHint": "Tüm sağlayıcıların kimlik bilgileri de şurada bulunur:",
           "integrationsLink": "Entegrasyonlar",
-          "skillHint": ". Linear bağlandıktan sonra kullanım örnekleri Ayarlar → Linear altında kalır.",
-          "incompleteBannerBodyWithLinear": "Kullanmadığınız sağlayıcıları gizleyin veya bir kartı genişletip adımlarını tamamlayın. Linear için: API erişimi, ajan becerisi ve Görevler'de Göster.",
           "30255b39dc": "Görev Sağlayıcıları"
         },
         "TerminalAppearanceSection": {
@@ -9985,7 +9593,6 @@
             "58f4e22fa2": "otomasyon",
             "b186f3cefb": "otomasyonlar",
             "ae13a0d340": "Sol kenar çubuğunun üstünde Otomasyonlar düğmesini gösterin.",
-            "6b846424cc": "linear",
             "2ee4810f38": "github",
             "0d5a74b606": "görevler",
             "9a248333c7": "Sol kenar çubuğunun üstünde Görevler düğmesini gösterin.",
@@ -10713,17 +10320,11 @@
         },
         "integrations": {
           "search": {
-            "a626990bd2": "bağlantıyı kes",
-            "3c3d3d8ffa": "bağlan",
-            "faa0b5a0d9": "api anahtarı",
             "c450244ad7": "entegrasyon",
-            "7319e3015b": "linear",
-            "16a486a49d": "Issue'lara göz atmak ve bağlamak için Linear'a bağlanın.",
             "41ccade05c": "gh",
             "b79c21bd42": "github",
             "7166b9090c": "gh CLI aracılığıyla GitHub kimlik doğrulaması.",
-            "a17a94d0b0": "GitHub Entegrasyonu",
-            "d905b3ecee": "Linear Entegrasyonu"
+            "a17a94d0b0": "GitHub Entegrasyonu"
           }
         },
         "machine": {
@@ -11059,12 +10660,11 @@
           "search": {
             "58cda6f9c0": "gizle",
             "44083ae418": "görüntüle",
-            "412ec3c702": "linear",
             "c10ac2125e": "github",
             "3d81c26d78": "kaynak",
             "cf0e3e0c2f": "sağlayıcı",
             "2ec54bee51": "görevler",
-            "providersDescription": "Görev sağlayıcılarını bağlayın, Linear ajan becerisini yükleyin ve Görevler'de nelerin görüneceğini seçin.",
+            "providersDescription": "GitHub’a bağlanın ve Görevler’de nelerin görüneceğini seçin.",
             "setup": "kurulum",
             "apiKey": "api anahtarı",
             "skill": "beceri",
@@ -11428,31 +11028,6 @@
             }
           }
         },
-        "task": {
-          "tracker": {
-            "integration": {
-              "cards": {
-                "c90f2ef419": "Yeniden kontrol et",
-                "dd3529015d": "{{value0}} bağlantısını kes",
-                "c24e56c532": "Test et",
-                "3e7c10d286": "Test ediliyor...",
-                "a2c0015fb8": "Doğrulandı",
-                "cef18762a2": "Linear ayarlarınızdan bir Kişisel API anahtarı ile erişim ekleyin. Tam erişimli anahtarlar, anahtar sahibinin erişebildiği her takımı görebilir.",
-                "6224fe9d34": "Bağlı her Linear çalışma alanının, etkin çalışma zamanı tarafından saklanan bir anahtarı vardır. Tam erişimli anahtarlar, anahtar sahibinin erişebildiği tüm takımları kapsayabilir; kısıtlı anahtarlar istenildiğinde değiştirilebilir.",
-                "1a12e33fe5": "Linear Erişimi Ekle",
-                "622c224082": "Çalışma alanı erişimi ekle",
-                "eae4a9f16b": "Sorunları görüntülemek ve bağlamak için Linear erişimi ekleyin.",
-                "fe9231215b": "Kurulum eylemlerini göstermeden önce Linear erişimi kontrol ediliyor.",
-                "account_scope_prefix": "Hesap kapsamı",
-                "statusConnected": "Bağlı",
-                "statusNotConnected": "Bağlı değil",
-                "linearTokenName": "Linear API belirteciniz",
-                "connectedWorkspaceSingular": "{{count}} çalışma alanı bağlı",
-                "connectedWorkspacePlural": "{{count}} çalışma alanı bağlı"
-              }
-            }
-          }
-        },
         "ProviderHostScopeControl": {
           "scope_label": "{{value0}}: {{value1}}",
           "change_host": "Uzak Sunucuları Aç"
@@ -11648,35 +11223,6 @@
           "tooltipTitle": "Repository geçersiz kılmaları",
           "surface": "Sohbet veya CLI"
         },
-        "linear": {
-          "agent": {
-            "skill": {
-              "install": {
-                "cta": {
-                  "skillLabel": "Ajan becerisi:",
-                  "checking": "Kontrol ediliyor...",
-                  "installed": "Yüklü",
-                  "notInstalled": "Yüklü değil",
-                  "recheck": "Yeniden kontrol et",
-                  "description": "Ajanların Linear görevlerini okumasına ve düzenlemesine izin verin. Tam yönlendirmeli kurulum (bağlantı + beceri + görünürlük) Ayarlar → Görev Kaynakları altındadır.",
-                  "copyFailed": "Komut kopyalanamadı.",
-                  "copyCommand": "Komutu kopyala",
-                  "installedDescription": "Ajan becerisi yüklendi. Güncellemek için şunu çalıştırın:",
-                  "copiedCommand": "Komut kopyalandı."
-                }
-              },
-              "search": {
-                "title": "Linear",
-                "description": "Linear becerisinin durumu, kullanım örnekleri ve Görev Kaynakları kurulumuna bağlantılar.",
-                "linear": "linear",
-                "tickets": "biletler",
-                "issues": "issue'lar",
-                "skill": "beceri",
-                "orcaLinear": "orca-linear"
-              }
-            }
-          }
-        },
         "GrokAccountsSection": {
           "a1b2c3d4e5": "Grok (xAI)",
           "f6e5d4c3b2": "Grok CLI oturumunuzdan (oturum dosyası ~/.grok/auth.json) haftalık kredi kullanımını gösterir.",
@@ -11716,15 +11262,6 @@
           "copyExampleAria": "{{value0}} için örnek istemi kopyala",
           "done": "Tamam",
           "copyPrompt": "İstemi kopyala"
-        },
-        "LinearAgentSkillPane": {
-          "title": "Linear",
-          "description": "Linear'ın Orca'daki işleyişi: sorunlara göz atın, bağlantılı çalışma alanları başlatın ve ajanların /orca-linear ile sorunları güncellemesine izin verin.",
-          "skillTitle": "Linear becerisi",
-          "howToUse": "Örnek istemler",
-          "howToUseDescription": "Bir istemi kopyalamak için karta tıklayın. Beceri yüklendikten sonra bunları Linear'a bağlı bir worktree'de kullanın.",
-          "manageConnectionHint": "Bağlı Linear çalışma alanlarını ve API anahtarlarını şurada gözden geçirin:",
-          "manageConnectionLink": "Entegrasyonlar"
         },
         "EditorFontFamilySetting": {
           "description": "Dosya düzenleyicilerinde ve diff görünümlerinde kullanılan yazı tipi. Terminal yazı tipini kullanmak için boş bırakın.",
@@ -11806,56 +11343,14 @@
           "openUrlLabel": "URL'yi Aç",
           "leaveToTerminalLabel": "Terminale bırak"
         },
-        "LinearAgentSkillGuide": {
-          "setupConnectTitle": "1. Linear'ı bağlayın",
-          "setupConnectBody": "Orca'nın sorunları listeleyebilmesi ve bağlı çalışma alanlarını açabilmesi için kişisel API anahtarı.",
-          "manageKeys": "Anahtarları yönet",
-          "addAccess": "Erişim ekle",
-          "setupSkillTitle": "2. Ajan becerisini yükleyin",
-          "setupSkillBody": "Kodlama ajanlarına okuma, güncelleme paylaşma, triyaj yapma ve pull veya merge request ekleme için /orca-linear sağlar.",
-          "setupVisibleTitle": "3. Linear'ı Görevler'de gösterin",
-          "setupVisibleBody": "Linear'ı Görevler kaynak seçicisinde ve kenar çubuğu kısayollarında tutar.",
-          "setupTitle": "Kurulum kontrol listesi",
-          "setupBody": "Tam Görevler + ajan döngüsü için üçü de gereklidir. İlk kurulum yolu da Görev Kaynakları altındadır.",
-          "setupReady": "Hepsi hazır",
-          "setupProgress": "{{total}} adımdan {{done}} tanesi hazır",
-          "notesTitle": "Bilmekte fayda var",
-          "notesIntro": "Linear bağlandıktan ve beceri yüklendikten sonra hızlı hatırlatmalar.",
-          "noteLinkedTitle": "Bir Linear sorunundan başlayın",
-          "noteLinkedBody": "Bilet işlemleri, sorunun bağlam olarak kalması için Görevler'den oluşturulan bir worktree'de en iyi şekilde çalışır.",
-          "noteSlashTitle": "/orca-linear'ı belirtin",
-          "noteSlashBody": "Sohbette /orca-linear kullanın (veya sade bir dille isteyin); böylece ajan o tur için beceriyi yükler.",
-          "noteKeysTitle": "Anahtarlar çalışma zamanını izler",
-          "noteKeysBody": "API anahtarları ve çalışma alanları etkin çalışma zamanı için saklanır.",
-          "noteVisibilityTitle": "Gizlemek bağlantıyı kesmek değildir",
-          "noteVisibilityBody": "Linear'ı Görev Kaynakları bölümünde gizlemek, onu yalnızca seçiciden kaldırır. Anahtarınızı veya becerinizi kaldırmaz.",
-          "setupChecking": "Kontrol ediliyor…",
-          "setupUnverified": "Doğrulanamıyor",
-          "c5cd02806b": "Görev Kaynakları"
-        },
-        "TaskSourceLinearSetup": {
-          "connectTitle": "Linear'ı bağla",
-          "connectDescription": "Orca'nın sorunlara göz atabilmesi ve bilet bağlamıyla çalışma alanları açabilmesi için bir Kişisel API anahtarı ekleyin.",
-          "manageAccess": "Anahtarları yönet",
-          "addAccess": "Linear erişimi ekle",
-          "connectedHint": "Çalışma alanları ve anahtarlar etkin çalışma zamanı için saklanır. İstediğiniz zaman daha fazla erişim ekleyebilirsiniz.",
-          "recheck": "Bağlantıyı yeniden kontrol et",
-          "skillTitle": "Linear ajan becerisini yükle",
-          "skillDescription": "Ajanlara biletleri okuma, güncelleme paylaşma, durum değiştirme ve pull veya merge request ekleme için /orca-linear sağlar.",
-          "skillBlocked": "Önce Linear'ı bağlayın, ardından ajanlar için beceriyi yükleyin.",
-          "skillPanelTitle": "Linear becerisi",
-          "showDescription": "Linear'ı Görevler sayfası kaynak seçicisine ve kenar çubuğu kısayollarına dahil edin."
-        },
         "TaskSourceProviderCard": {
           "statusChecking": "Kontrol ediliyor…",
           "statusReady": "Hazır",
           "statusConnectRequired": "Bağlantı gerekli",
-          "statusSkillRequired": "Beceri gerekli",
           "statusUnavailable": "Durum kullanılamıyor",
           "statusIncomplete": "Kurulum gerekiyor",
           "collapseSetup": "{{provider}} kurulum adımlarını daralt",
           "expandSetup": "{{provider}} kurulum adımlarını göster",
-          "statusUnverified": "Doğrulanamıyor",
           "d2d9e9707b": "Görevler'den gizli"
         },
         "TaskSourceShowInTasksStep": {
@@ -14326,13 +13821,8 @@
           "showMoreAgents": "{{value0}} ajan daha göster →"
         },
         "IntegrationsStep": {
-          "277f30eb34": "Linear, Ayarlar > Entegrasyonlar’da kullanılabilir.",
-          "3a3e360289": "Diğer görev kaynakları",
           "80e3ce0bc9": "Yeniden kontrol et",
-          "04ef416712": "Linear erişimi ekle",
-          "dd9c186a8b": "Çalışma alanı erişimi ekle",
           "c91a5782f1": "Bağlandı",
-          "27743304b1": "Linear",
           "af69f42372": "GitHub CLI kimlik doğrulamasını çalıştırmak için Enter'a basın. Tarayıcı veya cihaz akışı bittikten sonra GitHub'ı yeniden kontrol edin.",
           "f9d2e12d17": "GitHub oturum açma komutu",
           "6d469169f2": "GitHub kurulumu",
@@ -14342,11 +13832,8 @@
           "8405043962": "Oturum açma gerekiyor",
           "5c115cb713": "CLI kurulu değil",
           "217beb0658": "GitHub",
-          "4983ae7433": "Kişisel API anahtarıyla Linear erişimi ekleyin. Tam erişimli anahtarlar, anahtar sahibinin erişebildiği her takımı gösterebilir.",
           "d6e5dba05a": "Oturum aç",
-          "0b4a7d23ab": "Oturum açılıyor",
-          "linearWorkspacesLinkedSingular": "{{count}} çalışma alanı bağlandı. İstediğiniz zaman başka bir çalışma alanı ekleyebilir veya kısıtlı bir anahtarı değiştirebilirsiniz.",
-          "linearWorkspacesLinkedPlural": "{{count}} çalışma alanı bağlandı. İstediğiniz zaman başka bir çalışma alanı ekleyebilir veya kısıtlı bir anahtarı değiştirebilirsiniz."
+          "0b4a7d23ab": "Oturum açılıyor"
         },
         "NotificationStep": {
           "3bede04483": "Test Bildirimi Gönder",
@@ -14484,24 +13971,17 @@
             "2c69728c2a": "Bağlantıyı tarayıcıda aç",
             "6f07a18604": "Ad",
             "2e4c7c95fe": "Branch",
-            "7a47af0565": "Linear",
             "0a180280bd": "GitHub",
             "b3c60c2b7c": "Akıllı",
             "fda67f0b61": "mevcut proje",
-            "3e8bb1176a": "Sorunları aramak için Ayarlar'da Linear'ı bağlayın.",
             "switchTaskSourceTitle": "Görev kaynağı değiştirilsin mi?",
             "currentTaskSource": "mevcut görev kaynağı",
-            "placeholderNameOrLinearUrl": "Bir ad veya Linear URL’si yazın",
             "placeholderWorkspaceName": "Bir çalışma alanı adı yazın",
             "unavailable": "Kullanılamıyor",
             "searchGitHub": "GitHub PR'larında ve sorunlarında ara",
             "searchBranches": "Branch'lerde ara",
-            "searchLinear": "Linear sorunlarında ara",
             "workspaceName": "Çalışma alanı adı",
             "emoji": "Emoji",
-            "loadingLinearIssue": "Linear sorunu yükleniyor…",
-            "linearLoginUnreadableTitle": "Linear'ı yeniden bağla",
-            "linearLoginUnreadableBody": "Kayıtlı Linear oturum açma bilgisi okunamıyor. Ayarlar'dan yeniden bağlayın.",
             "keepRepo": "{{name}} seçimini koru",
             "switchToRepo": "{{name}} seçimine geç",
             "crossRepoDifferentTaskSource": "GitHub URL'si, seçili görev kaynağından farklı olan {{repo}} reposunu gösteriyor.",
@@ -14509,9 +13989,7 @@
             "useAsWorkspaceName": "Çalışma alanı adı olarak <name>\"{{name}}\"</name> kullan",
             "createNewBranchNamed": "<name>{{name}}</name> adlı yeni branch oluştur",
             "placeholderSmartGitHub": "Bir ad, #1234 veya GitHub URL’si yazın",
-            "placeholderSmartGitHubLinear": "Bir ad, #1234, GitHub veya Linear URL’si yazın",
-            "placeholderSmartWithBranchGitHub": "Bir ad, #1234, branch veya GitHub URL’si yazın",
-            "placeholderSmartWithBranchGitHubLinear": "Bir ad, #1234, branch, GitHub veya Linear URL’si yazın"
+            "placeholderSmartWithBranchGitHub": "Bir ad, #1234, branch veya GitHub URL’si yazın"
           },
           "ProjectCombobox": {
             "empty": "Aramanızla eşleşen proje yok.",
@@ -14538,8 +14016,7 @@
                 "hint": {
                   "42997fb707": "Bir ad oluşturmak veya bir kaynak bulmak için yazmaya başlayın.",
                   "b2bc38e7d7": "GitHub’daki çekme isteklerini ve iş kayıtlarını aramak için yazmaya başlayın.",
-                  "80e7791c93": "Eşleşen branch yok.",
-                  "b4e65d98a6": "Linear’daki iş kayıtlarını aramak için yazmaya başlayın."
+                  "80e7791c93": "Eşleşen branch yok."
                 }
               }
             }
@@ -17016,36 +16493,6 @@
           "copy": "Kopyala"
         }
       },
-      "linear-issue-attribute-filter-dropdowns": {
-        "removeFilter": "{{value0}} filtresini kaldır",
-        "teamRequired": "Bu çalışma alanı için durum, atanan kişi ve etiketleri yüklemek üzere bir takım seçin.",
-        "filters": "Filtreler",
-        "allWorkspacesTitle": "Bir çalışma alanı seçin",
-        "allWorkspacesBody": "Durum, atanan kişi ve etiket filtreleri tek bir Linear çalışma alanından gelen id'leri kullanır. Bu özelliklere göre filtrelemek için bir çalışma alanı seçin.",
-        "clearAll": "Tüm filtreleri temizle",
-        "partialCoverage": "kısmi",
-        "partialCoverageTitle": "Bazı takımlar bu filtreye dahil edilmemiş olabilir. Ayrıntılar için Filtreler'i açın."
-      },
-      "linear-issue-attribute-filter-coverage-notice": {
-        "statusPartialTeamCoverage": "{{value1}} takım durumundan {{value0}} tanesi filtreleniyor; kalan takımlardaki sorunlar dahil edilmiyor.",
-        "labelsPartialTeamCoverage": "{{value1}} takım etiketinden {{value0}} tanesi filtreleniyor; kalan takımlardaki sorunlar dahil edilmiyor.",
-        "statusAtIdLimit": "Filtreleme sınırına ulaşıldı: {{value0}} takım durumu filtreleniyor. Bu sınırı aşan seçimler dahil edilmiyor.",
-        "labelsAtIdLimit": "Filtreleme sınırına ulaşıldı: {{value0}} takım etiketi filtreleniyor. Bu sınırı aşan seçimler dahil edilmiyor."
-      },
-      "linear-issue-attribute-filter-sections": {
-        "status": "Durum",
-        "priority": "Öncelik",
-        "assignee": "Atanan kişi",
-        "labels": "Etiketler",
-        "countSelected": "{{count}} seçili",
-        "partialCoverageMarker": "· kısmi",
-        "selected": "seçili",
-        "searchPriority": "Önceliği filtrele…",
-        "searchStatus": "Durumu filtrele…",
-        "searchLabels": "Etiketleri filtrele…",
-        "searchAssignee": "Atanan kişiyi filtrele…",
-        "back": "Geri"
-      },
       "browser-pane": {
         "markup": {
           "cancel": "İptal",
@@ -17254,9 +16701,6 @@
         "unverifiable": "Yakın zamanda güncelleme yok",
         "unconfirmed": "Doğrulanamadı",
         "permission": "Dikkat gerekiyor"
-      },
-      "issueComments": {
-        "you": "Siz"
       },
       "ZoomOverlay": {
         "uiZoom": "Arayüz Yakınlaştırması",
@@ -19980,13 +19424,6 @@
       "installedByOrca": "Orca tarafından kuruldu · {{version}}",
       "updateTo": "{{version}} sürümüne güncelle"
     },
-    "linearWorkspacePicker": {
-      "search": "Linear çalışma alanlarında ara",
-      "empty": "Çalışma alanı bulunamadı.",
-      "label": "Linear çalışma alanı",
-      "all": "Tüm Linear çalışma alanları",
-      "unavailable": "Kullanılamayan Linear çalışma alanı"
-    },
     "orchestration": {
       "workerAutoClose": {
         "keepOpen": "Açık tut",
@@ -21477,8 +20914,7 @@
       "commentHelp": "Markdown desteklenir. Kaydetmek için Enter veya {{shortcut}} · Yeni satır için Shift+Enter.",
       "kind": {
         "github_pr": "GitHub PR",
-        "github_issue": "GitHub sorunu",
-        "linear_task": "Linear görevi"
+        "github_issue": "GitHub sorunu"
       },
       "mrReference": "MR !{{number}}",
       "prReference": "PR #{{number}}",
@@ -21502,11 +20938,6 @@
       "seenIn": "{{label}} içinde görüldü",
       "unavailableTab": "Sekme kullanılamıyor",
       "sessions": "Oturumlar ve terminaller",
-      "linearModeRequired": "Bu sorunu yüklemek için Akıllı veya Linear seçeneğini seçin.",
-      "loadingLinear": "Linear sorunu yükleniyor…",
-      "linearConnectRequired": "Bu sorunu bağlamak için Ayarlar'dan Linear'ı bağlayın.",
-      "linearReadFailed": "Bu Linear sorunu yüklenemedi. URL'yi ve bağlı çalışma alanını kontrol edin.",
-      "retrySource": "Yeniden dene",
       "lastKnownStatus": "Bilinen son durum",
       "reviewTarget": "Hedef: {{branch}}",
       "reviewUrlRequired": "Repo'sunu ve sağlayıcısını doğrulamak için inceleme URL'sini yapıştırın.",
@@ -22220,34 +21651,7 @@
       }
     },
     "linear": {
-      "addAccess": "Linear erişimi ekle",
-      "apiKeyHint": "Orca'nın kullanmasını istediğiniz Linear çalışma alanı için bir Kişisel API anahtarı yapıştırın. Bu çalışma alanı zaten bağlıysa Orca kayıtlı anahtarını değiştirir.",
-      "commentsLoadFailed": "Yorumlar yüklenemedi.",
-      "connect": "Bağlan",
-      "connectionFailed": "Bağlantı kurulamadı",
-      "descriptionUpdateFailed": "Açıklama güncellenemedi",
-      "fetchMore": "Daha fazla getir",
-      "issuesLoadFailed": "Linear sorunları yüklenemedi.",
-      "listLabel": "Linear listesi",
-      "localKeyStorage": "Yerel çalışma zamanı anahtarları bu cihazda saklanır; kullanılabiliyorsa Electron'un şifreli depolaması kullanılır.",
-      "projectNotFound": "Proje bulunamadı.",
-      "remoteKeyStorage": "Bu anahtar etkin uzak çalışma zamanı tarafından saklanır.",
-      "titleUpdateFailed": "Başlık güncellenemedi",
-      "truncated": {
-        "issues_one": "İlk {{count}} sorun gösteriliyor. Tümünü görmek için arama yapın veya Linear'ı açın.",
-        "issues_other": "İlk {{count}} sorun gösteriliyor. Tümünü görmek için arama yapın veya Linear'ı açın.",
-        "projectIssues_one": "İlk {{count}} proje sorunu gösteriliyor. Tümünü görmek için arama yapın veya Linear'ı açın.",
-        "projectIssues_other": "İlk {{count}} proje sorunu gösteriliyor. Tümünü görmek için arama yapın veya Linear'ı açın.",
-        "projects_one": "İlk {{count}} proje gösteriliyor. Tümünü görmek için arama yapın veya Linear'ı açın.",
-        "projects_other": "İlk {{count}} proje gösteriliyor. Tümünü görmek için arama yapın veya Linear'ı açın.",
-        "viewIssues_one": "Görünümdeki ilk {{count}} sorun gösteriliyor. Tümünü görmek için arama yapın veya Linear'ı açın.",
-        "viewIssues_other": "Görünümdeki ilk {{count}} sorun gösteriliyor. Tümünü görmek için arama yapın veya Linear'ı açın.",
-        "views_one": "İlk {{count}} görünüm gösteriliyor. Tümünü görmek için arama yapın veya Linear'ı açın.",
-        "views_other": "İlk {{count}} görünüm gösteriliyor. Tümünü görmek için arama yapın veya Linear'ı açın."
-      },
-      "updateAccess": "Erişimi güncelle",
-      "updateWorkspaceAccess": "{{workspace}} için Linear erişimini güncelle",
-      "workspaceApiKeyHint": "{{workspace}} için bir Kişisel API anahtarı yapıştırın. Bu çalışma alanı zaten bağlıysa Orca kayıtlı anahtarını değiştirir."
+      "issuesLoadFailed": "Linear sorunları yüklenemedi."
     }
   },
   "editorConflicts": {

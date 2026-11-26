@@ -13,7 +13,7 @@ import type {
 } from '../../../../../shared/orcad-migration/orcad-migration-manifest'
 import type { PersistedState } from '../../../../../shared/orca-profiles/persisted-state-types'
 import type {
-  TaskSourceContext,
+  StoredTaskSourceContext,
   WorkspaceRunContext
 } from '../../../../../shared/work-items/task-source-context'
 import {
@@ -167,7 +167,7 @@ function ownerCanTransfer(value: string | null, scope: OrcadMigrationSourceScope
 }
 
 function contextTouchesScope(
-  context: WorkspaceRunContext | TaskSourceContext | null | undefined,
+  context: WorkspaceRunContext | StoredTaskSourceContext | null | undefined,
   scope: OrcadMigrationSourceScope
 ): boolean {
   if (!orcadMigrationScopeOwnsWholeHost(scope)) {
@@ -183,7 +183,7 @@ function contextTouchesScope(
 }
 
 function contextCanTransfer(
-  context: WorkspaceRunContext | TaskSourceContext | null | undefined,
+  context: WorkspaceRunContext | StoredTaskSourceContext | null | undefined,
   scope: OrcadMigrationSourceScope
 ): boolean {
   if (!context) {
@@ -222,7 +222,7 @@ function projectAutomationRunToDestination(source: AutomationRun): AutomationRun
   }
 }
 
-function projectContextToDestination<T extends WorkspaceRunContext | TaskSourceContext>(
+function projectContextToDestination<T extends WorkspaceRunContext | StoredTaskSourceContext>(
   context: T | null | undefined
 ): T | null {
   if (!context) {

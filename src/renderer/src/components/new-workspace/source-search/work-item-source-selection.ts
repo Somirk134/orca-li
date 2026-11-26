@@ -1,13 +1,12 @@
 import type { TaskSourceContext } from '../../../../../shared/work-items/task-source-context'
 import {
   buildGitHubWorkspaceSource,
-  buildLinearWorkspaceSource,
   type WorkspaceSourceLinkedItem
 } from '../../../../../shared/new-workspace/workspace-source'
 import { parseGitHubIssueOrPRLink } from '../../../../../shared/github/repositories/links'
 import type { RowEntry } from '../name-field/smart-workspace-name-field-model'
 
-export type WorkItemSourceContexts = Record<'github' | 'linear', TaskSourceContext | null>
+export type WorkItemSourceContexts = Record<'github', TaskSourceContext | null>
 export function resolveWorkItemSourceRow(
   row: RowEntry,
   contexts: WorkItemSourceContexts
@@ -30,25 +29,6 @@ export function resolveWorkItemSourceRow(
       url,
       repoId,
       taskSourceContext: context ? { ...context, providerIdentity: identity } : undefined
-    }
-  }
-  if (row.kind === 'linear') {
-    const { linearBranchName: _branchName, ...source } = buildLinearWorkspaceSource(row.issue)
-    return {
-      ...source,
-      identifier: row.issue.identifier,
-      taskSourceContext: contexts.linear
-        ? {
-            ...contexts.linear,
-            providerIdentity: {
-              provider: 'linear',
-              workspaceId: row.issue.workspaceId,
-              workspaceName: row.issue.workspaceName,
-              teamId: row.issue.team.id,
-              teamKey: row.issue.team.key
-            }
-          }
-        : undefined
     }
   }
   return null

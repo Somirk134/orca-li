@@ -1,4 +1,4 @@
-import type { TaskPageLinearCreationStateModel } from '../../linear/creation/use-task-page-linear-creation-state'
+import type { TaskPageResumeRestorationModel } from '../../use-task-page-resume-restoration'
 import { getGitHubTaskKind } from '../../../../../../shared/work-items/task-github-search'
 import { useMemo, useLayoutEffect, useEffect, useCallback, useRef } from 'react'
 import { parseTaskQuery } from '../../../../../../shared/work-items/task-query'
@@ -13,7 +13,7 @@ import { useTaskPageGitHubWorkItemMutation } from '@/components/task-page/github
 import { rebuildSoftHiddenKeysFromPendingAndSticky } from '@/components/task-page/github/mutations/task-page-github-work-item-mutation-composition'
 import { getTaskPageRepoSourceContext } from '../../../../lib/work-items/task-repo-source-context'
 import { useTaskPageSourceDisplay } from '../../use-task-page-source-display'
-export function useTaskPageGitHubMutationState(model: TaskPageLinearCreationStateModel) {
+export function useTaskPageGitHubMutationState(model: TaskPageResumeRestorationModel) {
   const {
     selectedRepos,
     taskSource,

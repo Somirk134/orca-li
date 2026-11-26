@@ -9,8 +9,11 @@ import {
 import {
   areTaskProviderIdentitiesEqual,
   isStoredTaskProviderIdentity,
+  normalizeStoredTaskProviderIdentity,
   normalizeTaskProviderIdentity,
   taskProviderIdentityCachePart,
+  type LegacyLinearTaskProviderIdentity,
+  type StoredTaskProviderIdentity,
   type TaskProviderIdentity
 } from './task-provider-identity'
 import { isTaskProvider, type TaskProvider } from './task-providers'
@@ -27,6 +30,17 @@ export type TaskSourceContext = {
   providerIdentity?: TaskProviderIdentity | null
   accountLabel?: string | null
 }
+
+/** Historical provenance is retained without registering a live task provider. */
+export type LegacyLinearTaskSourceContext = Omit<
+  TaskSourceContext,
+  'provider' | 'providerIdentity'
+> & {
+  provider: 'linear'
+  providerIdentity?: LegacyLinearTaskProviderIdentity | null
+}
+
+export type StoredTaskSourceContext = TaskSourceContext | LegacyLinearTaskSourceContext
 
 export type WorkspaceRunContext = {
   kind: 'workspace-run'
@@ -65,12 +79,13 @@ export function normalizeTaskSourceContext(
   }
 }
 
-export function normalizeStoredTaskSourceContext(value: unknown): TaskSourceContext | null {
+export function normalizeStoredTaskSourceContext(value: unknown): StoredTaskSourceContext | null {
   if (!value || typeof value !== 'object') {
     return null
   }
   const input = value as Record<string, unknown>
-  const provider = normalizeTaskProvider(input.provider)
+  const provider =
+    input.provider === 'linear' ? input.provider : normalizeTaskProvider(input.provider)
   if (
     !provider ||
     typeof input.projectId !== 'string' ||
@@ -89,6 +104,25 @@ export function normalizeStoredTaskSourceContext(value: unknown): TaskSourceCont
     normalizeExecutionHostId(input.hostId) === null
   ) {
     return null
+  }
+  if (provider === 'linear') {
+    const projectId = normalizeNonEmptyString(input.projectId)
+    if (!projectId) {
+      return null
+    }
+    const providerIdentity = normalizeStoredTaskProviderIdentity(provider, input.providerIdentity)
+    return {
+      kind: 'task-source',
+      provider,
+      projectId,
+      hostId:
+        normalizeExecutionHostId(typeof input.hostId === 'string' ? input.hostId : null) ??
+        LOCAL_EXECUTION_HOST_ID,
+      projectHostSetupId: normalizeNonEmptyString(input.projectHostSetupId),
+      repoId: normalizeNonEmptyString(input.repoId),
+      providerIdentity: providerIdentity?.provider === 'linear' ? providerIdentity : null,
+      accountLabel: normalizeNonEmptyString(input.accountLabel)
+    }
   }
   return normalizeTaskSourceContext(input as TaskSourceContextInput)
 }
@@ -113,8 +147,8 @@ export function buildTaskSourceContextFromRepo(args: {
 }
 
 export function areTaskSourceContextsEqual(
-  a: TaskSourceContext | null | undefined,
-  b: TaskSourceContext | null | undefined
+  a: StoredTaskSourceContext | null | undefined,
+  b: StoredTaskSourceContext | null | undefined
 ): boolean {
   if (a === b) {
     return true
@@ -134,8 +168,8 @@ export function areTaskSourceContextsEqual(
 }
 
 export function haveConflictingTaskSourceAccounts(
-  a: Pick<TaskSourceContext, 'provider' | 'providerIdentity' | 'accountLabel'>,
-  b: Pick<TaskSourceContext, 'provider' | 'providerIdentity' | 'accountLabel'>
+  a: Pick<StoredTaskSourceContext, 'provider' | 'providerIdentity' | 'accountLabel'>,
+  b: Pick<StoredTaskSourceContext, 'provider' | 'providerIdentity' | 'accountLabel'>
 ): boolean {
   const left = a.accountLabel?.trim()
   const right = b.accountLabel?.trim()
@@ -152,8 +186,11 @@ export function getTaskSourceRuntimeSettings(
 }
 
 export function getTaskSourceCacheScope(
-  context: Pick<TaskSourceContext, 'provider' | 'hostId' | 'projectId' | 'projectHostSetupId'> & {
-    providerIdentity?: TaskProviderIdentity | null
+  context: Pick<
+    StoredTaskSourceContext,
+    'provider' | 'hostId' | 'projectId' | 'projectHostSetupId'
+  > & {
+    providerIdentity?: StoredTaskProviderIdentity | null
     repoId?: string | null
     accountLabel?: string | null
   }
@@ -219,7 +256,6 @@ export function buildWorkspaceRunContext(args: {
 function normalizeTaskProvider(value: unknown): TaskProvider | null {
   switch (value) {
     case 'github':
-    case 'linear':
       return value
     default:
       return null

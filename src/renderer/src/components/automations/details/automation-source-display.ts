@@ -1,7 +1,7 @@
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import { getExecutionHostLabel } from '../../../../../shared/execution-host/execution-host'
-import type { TaskSourceContext } from '../../../../../shared/work-items/task-source-context'
+import type { StoredTaskSourceContext } from '../../../../../shared/work-items/task-source-context'
 
 export type AutomationSourceDisplay = {
   label: string
@@ -9,7 +9,7 @@ export type AutomationSourceDisplay = {
 }
 
 export function getAutomationSourceDisplay(
-  sourceContext: TaskSourceContext | null | undefined,
+  sourceContext: StoredTaskSourceContext | null | undefined,
   hostLabelById?: ReadonlyMap<string, string>,
   t: Translate = translate
 ): AutomationSourceDisplay | null {
@@ -46,23 +46,27 @@ export function getAutomationSourceDisplay(
   return { label, title }
 }
 
-function getProviderLabel(provider: TaskSourceContext['provider']): string {
+function getProviderLabel(provider: StoredTaskSourceContext['provider']): string {
   switch (provider) {
-    case 'github':
-      return 'GitHub'
     case 'linear':
       return 'Linear'
+    case 'github':
+      return 'GitHub'
   }
 }
 
-function getSourceIdentityLabel(sourceContext: TaskSourceContext): string | null {
+function getSourceIdentityLabel(sourceContext: StoredTaskSourceContext): string | null {
   const identity = sourceContext.providerIdentity
   if (identity) {
     switch (identity.provider) {
+      case 'linear':
+        return (
+          [identity.workspaceName ?? identity.workspaceId, identity.teamKey ?? identity.teamId]
+            .filter(Boolean)
+            .join(' / ') || null
+        )
       case 'github':
         return `${identity.owner}/${identity.repo}`
-      case 'linear':
-        return identity.workspaceName ?? identity.workspaceId ?? null
     }
   }
   return sourceContext.accountLabel ?? sourceContext.repoId ?? null

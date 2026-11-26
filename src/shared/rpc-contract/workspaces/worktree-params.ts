@@ -14,7 +14,7 @@ import { RUNTIME_NAVIGATION_TARGETS } from '../../remote-runtime/session-graph/r
 import { WorkspaceLinkedItemSchema } from '../../workspace-attachments/workspace-linked-item-schema'
 import { WorkspaceAttachmentsSchema } from '../../workspace-attachments/workspace-attachment-schema'
 import { DiffCommentSchema, MobileDiffReviewSchema } from '../../file-review/diff-comment-schema'
-import { TaskSourceContextSchema } from '../../work-items/task-source-context-schema'
+import { StoredTaskSourceContextSchema } from '../../work-items/task-source-context-schema'
 import { isWorkspaceLinkedItemSourceContextMatch } from '../../workspace-attachments/workspace-linked-item-source-context'
 import { CrossStoreParentRefSchema } from './cross-store-parent-params'
 
@@ -132,7 +132,7 @@ export const WorktreeActivate = WorktreeSelector.extend({
 export function assertLinkedWorkItemSourceContextMatch(
   params: {
     linkedWorkItem?: z.infer<typeof WorkspaceLinkedItemSchema> | null
-    linkedTaskSourceContext?: z.infer<typeof TaskSourceContextSchema> | null
+    linkedTaskSourceContext?: z.infer<typeof StoredTaskSourceContextSchema> | null
   },
   ctx: z.RefinementCtx
 ): void {
@@ -179,7 +179,7 @@ export const WorktreeSet = WorktreeSelector.extend({
   linkedItems: WorkspaceAttachmentsSchema.optional(),
   linkedItemsBase: WorkspaceAttachmentsSchema.optional(),
   linkedItemsSelectionChanged: z.boolean().optional(),
-  linkedTaskSourceContext: TaskSourceContextSchema.nullable().optional(),
+  linkedTaskSourceContext: StoredTaskSourceContextSchema.nullable().optional(),
   isArchived: OptionalBoolean,
   isUnread: OptionalBoolean,
   // Explicit whole-workspace read intent; older hosts strip this field.

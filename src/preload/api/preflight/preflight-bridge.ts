@@ -10,7 +10,6 @@ export const preflightApi = {
   }): Promise<{
     git: { installed: boolean }
     gh: { installed: boolean; authenticated: boolean }
-    linear: { connected: boolean }
   }> => ipcRenderer.invoke('preflight:check', args),
   detectAgents: (
     args?: PreflightRuntimeContext & {

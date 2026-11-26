@@ -32,7 +32,6 @@ function BranchReusePreview({
         onNameValueChange={setName}
         onSmartGitHubItemSelect={() => {}}
         onSmartBranchSelect={() => {}}
-        onSmartLinearIssueSelect={() => {}}
         smartNameSelection={{ kind: 'branch', label: branchRefLabel(baseBranch) }}
         onClearSmartNameSelection={() => {}}
         selectedRepoRequiresConnection={false}

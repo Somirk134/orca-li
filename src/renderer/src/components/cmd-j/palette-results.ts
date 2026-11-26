@@ -80,7 +80,7 @@ const SETTINGS_ALIASES: Record<string, string[]> = {
   agents: ['ai agents'],
   'quick-commands': ['quick commands', 'quick command'],
   repo: ['repository settings', 'project settings'],
-  integrations: ['github', 'linear'],
+  integrations: ['github'],
   notifications: ['notification settings'],
   'computer-use': ['computer use'],
   stats: ['usage'],

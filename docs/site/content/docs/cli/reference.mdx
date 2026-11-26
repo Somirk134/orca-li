@@ -145,7 +145,7 @@ orca worktree set --worktree active --pr 123 --json
 orca worktree set --worktree active --pr null --json
 ```
 
-`--pr` is a GitHub pull request number and must be a positive safe integer. Omitting the flag leaves its link unchanged. On `set`, literal `null` clears the link. `create` refuses `null`. `--issue` and `--linear-issue` retain their separate fields. Use full GitHub or Linear URLs with `reference add` to attach multiple references.
+`--pr` is a GitHub pull request number and must be a positive safe integer. Omitting the flag leaves its link unchanged. On `set`, literal `null` clears the link. `create` refuses `null`. `--issue` retains its separate field. Use full GitHub URLs with `reference add` to attach multiple references.
 
 ## Ports
 
@@ -163,15 +163,15 @@ A workspace can link multiple reviews and issues, including sources outside its 
 
 ```bash
 orca reference list --worktree name:api --json
-orca reference add https://github.com/acme/api/pull/5123 https://linear.app/acme/issue/STA-1234 --worktree name:api --json
+orca reference add https://github.com/acme/api/pull/5123 --worktree name:api --json
 orca reference remove https://github.com/acme/api/pull/5123 --worktree name:api --json
 orca reference remove --key '<key-from-list>' --worktree name:api --json
-orca worktree create --name fix --reference https://github.com/acme/api/pull/5123 --reference https://linear.app/acme/issue/STA-1234 --json
+orca worktree create --name fix --reference https://github.com/acme/api/pull/5123 --json
 orca reference find STA-1234 --json
 ```
 
-- New references require full GitHub or Linear URLs. `remove --key` supports older entries without URLs. Source-unknown legacy links cannot match an exact URL. Native issue keys remain searchable when stored. Duplicate adds and absent removals are no-ops. Unrelated links and current selection are preserved. Older hosts without safe delta merging refuse writes.
-- Repeat `--reference` during creation to seed references before setup or agent startup. It cannot be combined with `--pr`, `--issue`, or `--linear-issue`.
+- New references require full GitHub URLs. `remove --key` supports older entries without URLs. Source-unknown legacy links cannot match an exact URL. Native issue keys remain searchable when stored. Duplicate adds and absent removals are no-ops. Unrelated links and current selection are preserved. Older hosts without safe delta merging refuse writes.
+- Repeat `--reference` during creation to seed references before setup or agent startup. It cannot be combined with `--pr` or `--issue`.
 - **Find:** a full URL or native issue key; bare numbers are rejected. Keys search all matching sources. Reads stored metadata, without provider requests or conversation searches. Use `orca search` for conversation text.
 - **Scope:** `--worktree` selects a worktree or folder workspace. Find also accepts `--repo` instead, plus `--include-archived` and `--limit` (default 50 workspaces). `truncated: true` means more matched. Remote selectors refer to the execution host; `current` is local only.
 - **Output:** list returns `references` with opaque `key` and `selected`; writes also return `changes`. Worktree show/list/ps retain `linkedItems`. Find returns workspace matches and agents with `linked`, `liveness`, and available `terminal`/`mailbox` addresses. `linked: false` means ownership is unknown; sharing a workspace is insufficient evidence.
@@ -321,68 +321,6 @@ orca computer paste-text --app com.apple.Safari --text "hello" --json
 ```
 
 See [Computer use](/docs/cli/computer-use) for the full workflow and permission setup.
-
-## Linear
-
-The `orca linear` surface is what agents use via the `orca-linear` skill (legacy install name `linear-tickets` still works). Prefer `--json`. Linked worktrees resolve with `--current`.
-
-### Connect
-
-Each Orca host keeps its own Linear connection. Connect a headless server from a shell, with the API key on stdin:
-
-```bash
-printf %s "$LINEAR_API_KEY" | orca linear connect
-printf %s "$LINEAR_API_KEY" | orca linear connect --environment build-server --json
-# PowerShell
-$env:LINEAR_API_KEY | orca linear connect
-```
-
-### Read
-
-```bash
-orca linear issue --current --full --json
-orca linear issue ENG-123 --comments --children --relations --activity --json
-orca linear search "auth bug" --workspace all --json
-orca linear list --filter assigned --limit 10 --json
-orca linear list-issues --team ENG --state started --assignee me --json
-orca linear list-issues --query auth --updated-at -P7D --cursor <cursor> --workspace <id> --json
-orca linear team list --json
-orca linear team states --team ENG --json
-orca linear team labels --team ENG --json
-orca linear project list --query launch --json
-```
-
-`--full` expands comments, children, attachments, relations, and activity. Section flags (`--comments`, `--children`, `--attachments`, `--relations`, `--activity`) work individually.
-
-### MCP-style write
-
-```bash
-# Create or update (omit id/--current to create; requires --team and --title on create)
-orca linear save-issue --team ENG --title "Fix auth" --priority high --json
-orca linear save-issue ENG-123 --state "In Progress" --assignee me --json
-orca linear save-issue --current --project null --due-date null --json
-
-orca linear relation add ENG-1 --related ENG-2 --type blocks --json
-orca linear relation remove ENG-1 --related ENG-2 --type related --json
-```
-
-`save-issue` labels **replace** the full label set (Linear MCP `save_issue` semantics). Literal `null` clears assignee, estimate, due date, project, or parent.
-
-### Field helpers (still valid)
-
-```bash
-orca linear status set --current --to "In Progress" --json
-orca linear assignee set --current --me --json
-orca linear priority set ENG-123 --to high --json
-orca linear estimate set --current --to 3 --json
-orca linear due-date set --current --to 2026-08-01 --json
-orca linear label add --current --label backend --json
-orca linear comment add --current --body "Investigating regression" --json
-orca linear attach --current --url https://example.com/repro --title "Repro" --json
-orca linear create --title "Flaky login test" --team ENG --priority high --json
-```
-
-Run `orca linear --help` or `orca skills get orca-linear` for the version-matched list. Pass an explicit issue id (e.g. `ENG-123`) when a script may run outside an Orca-linked worktree.
 
 ## Skills (local, no runtime required)
 

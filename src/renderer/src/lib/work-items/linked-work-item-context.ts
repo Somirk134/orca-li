@@ -1,7 +1,9 @@
 import type { TaskProvider } from '../../../../shared/work-items/task-providers'
 
+type LinkedContextProvider = TaskProvider | 'linear'
+
 export type LinkedWorkItemContext = {
-  provider: TaskProvider
+  provider: LinkedContextProvider
   version: 1
   renderedText: string
 }
@@ -57,7 +59,7 @@ function formatDraftContextBlock(value: string): string {
 }
 
 export type LinearLaunchContextArgs = {
-  provider?: TaskProvider
+  provider?: LinkedContextProvider
   identifier: string | undefined
   title?: string
   url?: string
@@ -66,7 +68,7 @@ export type LinearLaunchContextArgs = {
 function isLinearWorkItemReference(
   args:
     | {
-        provider?: TaskProvider
+        provider?: LinkedContextProvider
         linearIdentifier?: string
         linkedContext?: LinkedWorkItemContext
       }
@@ -147,7 +149,7 @@ function capLinkedContextSourceLines(args: { sourceLines: string; fixedChars: nu
 }
 
 export function getLaunchableWorkItemDraftContent(args: {
-  provider?: TaskProvider
+  provider?: LinkedContextProvider
   pasteContent?: string
   url: string
   title?: string
@@ -173,7 +175,7 @@ export function resolveQuickCreateLinkedWorkItemPrompt(
   linkedWorkItem:
     | (Pick<
         {
-          provider?: TaskProvider
+          provider?: LinkedContextProvider
           number: number
           url: string
           title?: string

@@ -13,32 +13,18 @@ import {
 const SCRIPT_DIR = import.meta.dirname
 const REPO_ROOT = path.resolve(SCRIPT_DIR, '../../..', '..')
 
-const CANONICAL_GUIDE_NAMES = [
-  'orca-computer-use',
-  'linear-tickets',
-  'orca-cli',
-  'orca-linear',
-  'orchestration'
-]
+const CANONICAL_GUIDE_NAMES = ['orca-computer-use', 'orca-cli', 'orchestration']
 
 // Aliases preserve renamed discovery stubs; append ledger entries, never remove them.
 const GUIDE_ALIASES = {
   'orca-computer-use': skillRenames['orca-computer-use'],
-  'linear-tickets': [],
   'orca-cli': [],
-  'orca-linear': [],
   orchestration: []
 }
 
 // Stubbed topics install thin projections but skills get serves full version-matched guides.
 // Migration is one-way: old fat installs need new stubs to converge, so only add STUB_TOPICS; bodies live in skill-stubs/<topic>.md.
-const STUB_TOPICS = [
-  'orca-computer-use',
-  'linear-tickets',
-  'orca-cli',
-  'orca-linear',
-  'orchestration'
-]
+const STUB_TOPICS = ['orca-computer-use', 'orca-cli', 'orchestration']
 
 function normalizeMarkdown(markdown) {
   return markdown.replace(/\r\n/g, '\n').replace(/\r/g, '\n')

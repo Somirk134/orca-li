@@ -4,7 +4,6 @@ import type {
 } from '../../../../shared/computer/computer-use-permissions-types'
 import {
   COMPUTER_USE_SKILL_NAME,
-  ORCA_LINEAR_SKILL_NAME,
   ORCA_CLI_SKILL_NAME,
   ORCHESTRATION_SKILL_NAME
 } from '@/lib/skills/installation/agent-feature-skill-names'
@@ -16,33 +15,26 @@ import {
   notifyOrchestrationSetupStateChanged
 } from '@/components/orchestration/setup/orchestration-setup-state'
 
-export type OnboardingFeatureSetupId =
-  | 'browserUse'
-  | 'computerUse'
-  | 'orchestration'
-  | 'linearTickets'
+export type OnboardingFeatureSetupId = 'browserUse' | 'computerUse' | 'orchestration'
 
 export type OnboardingFeatureSetupSelection = Record<OnboardingFeatureSetupId, boolean>
 
 export const DEFAULT_ONBOARDING_FEATURE_SETUP_SELECTION: OnboardingFeatureSetupSelection = {
   browserUse: true,
   computerUse: true,
-  orchestration: true,
-  linearTickets: false
+  orchestration: true
 }
 
 export const ONBOARDING_FEATURE_SETUP_IDS: readonly OnboardingFeatureSetupId[] = [
   'browserUse',
   'computerUse',
-  'orchestration',
-  'linearTickets'
+  'orchestration'
 ]
 
 const FEATURE_SKILL_NAMES: Record<OnboardingFeatureSetupId, string> = {
   browserUse: ORCA_CLI_SKILL_NAME,
   computerUse: COMPUTER_USE_SKILL_NAME,
-  orchestration: ORCHESTRATION_SKILL_NAME,
-  linearTickets: ORCA_LINEAR_SKILL_NAME
+  orchestration: ORCHESTRATION_SKILL_NAME
 }
 
 export type OnboardingFeatureSetupWarning = {

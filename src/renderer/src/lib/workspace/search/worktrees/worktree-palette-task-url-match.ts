@@ -13,12 +13,12 @@ import {
 import { githubRepoIdentityKey } from '../../../../../../shared/github/repositories/repository-identity-key'
 import {
   parseLinearIssueUrlIntent,
+  normalizeLinearIdentifier,
   type LinearIssueUrlIntent
 } from '../../../../../../shared/linear/links'
 import type { Repo } from '../../../../../../shared/repository/repo-types'
 import { getWorkspaceAttachments } from '../../../../../../shared/workspace-attachments/workspace-attachments'
 import type { Worktree } from '../../../../../../shared/worktree/types'
-import { normalizeLinearIdentifier } from '../../../work-items/linear/linear-issue-workspace-attachment'
 import { isWorktreePaletteQueryTooLarge } from '../../../../../../shared/palette-match/worktree-palette-query-bounds'
 import { buildWorktreePaletteTaskUrlResult } from './worktree-palette-task-url-result'
 import type { PaletteSearchResult } from './worktree-palette-search'

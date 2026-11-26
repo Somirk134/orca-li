@@ -1,5 +1,5 @@
 import { getWorkspaceSourceProvider } from '../new-workspace/workspace-source'
-import type { TaskSourceContext } from '../work-items/task-source-context'
+import type { StoredTaskSourceContext } from '../work-items/task-source-context'
 import type { WorkspaceLinkedItem } from '../worktree/types'
 
 function resolveLinkedItemProvider(
@@ -25,7 +25,7 @@ export function isWorkspaceLinkedItemSourceContextMatch(
     | (Pick<WorkspaceLinkedItem, 'type' | 'number' | 'url'> & Partial<WorkspaceLinkedItem>)
     | null
     | undefined,
-  context: TaskSourceContext | null | undefined
+  context: StoredTaskSourceContext | null | undefined
 ): boolean {
   if (!item || !context) {
     return false

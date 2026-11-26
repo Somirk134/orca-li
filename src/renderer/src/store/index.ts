@@ -17,7 +17,6 @@ import { createSettingsSlice } from './slices/settings/create-settings-slice'
 import { createKeybindingsSlice } from './slices/keybindings/keybindings'
 import { createGitHubSlice } from './github/github'
 import { createHostedReviewSlice } from './slices/hosted-review/hosted-review'
-import { createLinearSlice } from './slices/linear/linear'
 import { createPreflightSlice } from './slices/preflight/preflight'
 import { createEditorSlice } from './slices/editor/create-editor-slice'
 import { createStatsSlice } from './slices/process-stats/stats'
@@ -51,7 +50,6 @@ import { createRecentlyClosedTabsSlice } from './slices/tabs/recently-closed-tab
 import { createOrcaProfilesSlice } from './slices/orca-profiles/create-orca-profiles-slice'
 import { createNewIssueDraftSlice } from './slices/task-creation/new-issue-draft'
 import { createFeedbackDraftSlice } from './slices/feedback/feedback-draft'
-import { createTaskCreationDraftsSlice } from './slices/task-creation/task-creation-drafts'
 import { createRemoteServerUpdatesSlice } from './slices/runtime-host-updates/remote-server-updates'
 import { createAgentCliUpdatesSlice } from './slices/runtime-host-updates/agent-cli-updates'
 import { createTerminalQuickCommandHostsSlice } from './terminals/quick-commands/terminal-quick-command-hosts'
@@ -119,7 +117,6 @@ export const useAppStore = create<AppState>()(
               ...createKeybindingsSlice(...a),
               ...createGitHubSlice(...a),
               ...createHostedReviewSlice(...a),
-              ...createLinearSlice(...a),
               ...createPreflightSlice(...a),
               ...createEditorSlice(...a),
               ...createStatsSlice(...a),
@@ -151,7 +148,6 @@ export const useAppStore = create<AppState>()(
               ...createOrcaProfilesSlice(...a),
               ...createNewIssueDraftSlice(...a),
               ...createFeedbackDraftSlice(...a),
-              ...createTaskCreationDraftsSlice(...a),
               ...createRemoteServerUpdatesSlice(...a),
               ...createAgentCliUpdatesSlice(...a),
               ...createTerminalQuickCommandHostsSlice(...a),

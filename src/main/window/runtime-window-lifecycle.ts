@@ -243,9 +243,7 @@ export function registerRuntimeWindowLifecycle(
   })
   const detachClientNotices = runtime.onClientEvent(
     (event) => {
-      if (event.type === 'linearLinkedIssueUpdated') {
-        send('linear:linkedIssueUpdated', event)
-      } else if (ORCA_SIDEBAR_INPUTS_IS_MAIN && event.type === 'sidebarInputsChanged') {
+      if (ORCA_SIDEBAR_INPUTS_IS_MAIN && event.type === 'sidebarInputsChanged') {
         send('runtime:sidebarInputsChanged', event)
       }
     },

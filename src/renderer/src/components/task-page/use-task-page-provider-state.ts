@@ -15,8 +15,6 @@ export function useTaskPageProviderState(model: TaskPageSourceAvailabilityModel)
   const lastPageTaskSourceRef = useRef(pageData.taskSource)
   const taskResumeAppliedRef = useRef(false)
   const githubSearchPersistReadyRef = useRef(false)
-  const linearSearchPersistReadyRef = useRef(false)
-  const linearViewPersistReadyRef = useRef(false)
 
   const [taskResumeApplied, setTaskResumeApplied] = useState(false)
 
@@ -57,8 +55,6 @@ export function useTaskPageProviderState(model: TaskPageSourceAvailabilityModel)
     lastPageTaskSourceRef: typeof lastPageTaskSourceRef
     taskResumeAppliedRef: typeof taskResumeAppliedRef
     githubSearchPersistReadyRef: typeof githubSearchPersistReadyRef
-    linearSearchPersistReadyRef: typeof linearSearchPersistReadyRef
-    linearViewPersistReadyRef: typeof linearViewPersistReadyRef
 
     taskResumeApplied: typeof taskResumeApplied
     setTaskResumeApplied: typeof setTaskResumeApplied
@@ -70,8 +66,6 @@ export function useTaskPageProviderState(model: TaskPageSourceAvailabilityModel)
   nextModel.lastPageTaskSourceRef = lastPageTaskSourceRef
   nextModel.taskResumeAppliedRef = taskResumeAppliedRef
   nextModel.githubSearchPersistReadyRef = githubSearchPersistReadyRef
-  nextModel.linearSearchPersistReadyRef = linearSearchPersistReadyRef
-  nextModel.linearViewPersistReadyRef = linearViewPersistReadyRef
 
   nextModel.taskResumeApplied = taskResumeApplied
   nextModel.setTaskResumeApplied = setTaskResumeApplied

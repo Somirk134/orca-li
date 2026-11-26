@@ -12,7 +12,6 @@ export type SettingsNavigationBuildOptions = {
   typedChatPermissions?: boolean
   managedBrowserCreationEnabled: boolean
   isDev: boolean
-  isLinearConnected: boolean
   projectGroups?: readonly ProjectGroupSettingsEntry[]
   repos: readonly Repo[]
   projectGrouping?: ProjectGroupingModel

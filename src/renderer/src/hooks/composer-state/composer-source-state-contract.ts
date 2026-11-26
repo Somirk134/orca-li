@@ -35,9 +35,6 @@ export type ComposerSourceState = {
     ComposerModel,
     'handleSmartBranchSelect' | 'handleReuseSelectedBranchChange'
   >
-  issueSourceActions: Pick<
-    ComposerModel,
-    'handleSmartLinearIssueSelect' | 'handleClearSmartNameSelection' | 'smartNameSelection'
-  >
+  issueSourceActions: Pick<ComposerModel, 'handleClearSmartNameSelection' | 'smartNameSelection'>
   composerNavigationActions: Pick<ComposerModel, 'handleOpenAgentSettings' | 'folderCreateDisabled'>
 }

@@ -172,7 +172,7 @@ Use `repo set --browser-profile <id>` (ids from `tab profile list`, `default` fo
 Selectors:
 
 - `id:<repoId>::<worktreePath>`, `name:<displayName>`, `path:<absolutePath>`, `branch:<branchName>`, `issue:<number>`, `identity:<identityKey>`
-- `folder:<folderId>` names a folder workspace, for commands that take one (`worktree activate` doesn't yet). On a folder workspace, `worktree set` changes `--display-name`, `--comment`, `--workspace-status` and `--unread`/`--read` (GitHub and Linear links go through `reference add`), and `worktree rm` makes Orca forget it while the folder stays on disk. `path:` and `name:` also match folder workspaces, so `--worktree path:<folderPath>` reaches the folder; `branch:`, `issue:` and `identity:` match worktrees only. `ORCA worktree ps --json` lists folder workspaces; `worktree list` does not.
+- `folder:<folderId>` names a folder workspace, for commands that take one (`worktree activate` doesn't yet). On a folder workspace, `worktree set` changes `--display-name`, `--comment`, `--workspace-status` and `--unread`/`--read` (GitHub links go through `reference add`), and `worktree rm` makes Orca forget it while the folder stays on disk. `path:` and `name:` also match folder workspaces, so `--worktree path:<folderPath>` reaches the folder; `branch:`, `issue:` and `identity:` match worktrees only. `ORCA worktree ps --json` lists folder workspaces; `worktree list` does not.
 - Older Orca versions match `path:` and `name:` against worktrees only, and may pick a worktree at the folder's path. If a folder is meant, pass `folder:<folderId>`.
 - When several workspaces match, the error usually lists each choice's kind, host, path and exact selector; pass one of those. If it lists none, find the row with `ORCA worktree ps --json` (if `truncated`, repeat with `--limit <totalCount>`) and pass `identity:<identity.key>`, `folder:<folderId>`, or `id:<worktreeId>` when no other row has that id. A folder id that two folder workspaces share can't be selected; the error says how to repair it.
 - For a workspace in another environment, add `--environment <id>` to the command, as with any other selector.
@@ -215,15 +215,15 @@ ORCA worktree create --name task --parent-worktree active --setup skip --json
 
 ```text
 ORCA reference list --worktree name:api --json
-ORCA reference add https://github.com/acme/api/pull/5123 https://linear.app/acme/issue/STA-1234 --worktree name:api --json
+ORCA reference add https://github.com/acme/api/pull/5123 --worktree name:api --json
 ORCA reference remove https://github.com/acme/api/pull/5123 --worktree name:api --json
 ORCA reference remove --key <key-from-list> --worktree name:api --json
-ORCA worktree create --name fix --parent-worktree active --reference https://github.com/acme/api/pull/5123 --reference https://linear.app/acme/issue/STA-1234 --json
+ORCA worktree create --name fix --parent-worktree active --reference https://github.com/acme/api/pull/5123 --json
 ORCA reference find STA-1234 --json
 ```
 
-- Add/remove require explicit `--worktree`, including `current` or a folder selector. Add and create accept full GitHub or Linear issue or review URLs. Every input must validate before writing. `remove --key` also accepts opaque keys from list for URL-less historical entries. Source-unknown legacy links cannot match exact URLs. Stored native issue keys remain searchable. Duplicate adds and absent removals do nothing. Unrelated links and selection survive concurrent edits. Unsupported older hosts refuse writes.
-- Repeat create `--reference` to seed links before setup/agent startup. Do not combine it with legacy `--pr`, `--issue`, or `--linear-issue` flags. Legacy `worktree set --pr` still appends/selects. `linkedItems` remains the worktree output field.
+- Add/remove require explicit `--worktree`, including `current` or a folder selector. Add and create accept full GitHub issue or review URLs. Every input must validate before writing. `remove --key` also accepts opaque keys from list for URL-less historical entries. Source-unknown legacy links cannot match exact URLs. Stored native issue keys remain searchable. Duplicate adds and absent removals do nothing. Unrelated links and selection survive concurrent edits. Unsupported older hosts refuse writes.
+- Repeat create `--reference` to seed links before setup/agent startup. Do not combine it with legacy `--pr` or `--issue` flags. Legacy `worktree set --pr` still appends/selects. `linkedItems` remains the worktree output field.
 - Find accepts a full URL or native issue key such as `STA-1234`; no bare numbers or custom shorthand. It searches stored links across sources, not conversation text (`ORCA search`). Narrow with `--worktree` or `--repo`; optionally `--include-archived`, `--limit` (default 50 workspaces). Check `truncated` before assuming complete coverage. Remote selectors refer to the execution host; never use local `current` for a paired host.
 - Find returns all known agents in each matching workspace. `linked: true` requires recorded reference/session evidence; `linked: false` means ownership is unknown. Check `liveness` (`live`, `unverifiable`, `exited`) and choose the intended agent; never infer ownership merely from workspace membership.
 - Message the agent with `orchestration send` to the returned `mailbox` (`dispatch:<id>` / `orca_session_id:<id>`) when there is one, otherwise to its exact `terminal` handle. A `dispatch:<id>` mailbox means the agent is a supervised worker. A `run:<id>` targets a coordinator. Find does not send, and adding links from a shell records no agent ownership.
@@ -245,7 +245,7 @@ Update after a repro, fix, validation, handoff, or blocker. Keep it short and cu
 
 Card status uses `--workspace-status <id>`; defaults are `todo`, `in-progress`, `in-review`, `completed`. `--unread` puts the workspace's unread dot in the sidebar to ask for a person's attention; `--read` clears it.
 
-`--pr` writes the GitHub pull request number. Numbers must be positive safe integers. Absent flags leave links unchanged. Literal `null` clears the named link on `set` and is refused on `create`. `--issue` and `--linear-issue` retain their separate fields. Verify links with `worktree show --json` after writing to an older host.
+`--pr` writes the GitHub pull request number. Numbers must be positive safe integers. Absent flags leave links unchanged. Literal `null` clears the named link on `set` and is refused on `create`. `--issue` retains its separate field. Verify links with `worktree show --json` after writing to an older host.
 
 ## Terminals
 

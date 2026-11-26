@@ -974,13 +974,6 @@
       "task": "Tarefa",
       "automationItem": "Automação"
     },
-    "linearIssue": {
-      "createLabel": "Criar worktree a partir da issue do Linear {{value0}}: {{value1}}",
-      "pendingLabel": "Criar worktree a partir da issue do Linear {{value0}}",
-      "loadingLabel": "Carregando issue do Linear {{value0}}",
-      "createHint": "Criar worktree a partir de issue do Linear",
-      "loadingHint": "Carregando issue do Linear…"
-    },
     "renderCapOverflow": "mais {{value0}}",
     "seeMore": "Ver mais",
     "filter": {
@@ -2538,7 +2531,7 @@
         "85f4fd7710": "Origens de Tarefas",
         "ab4b21b58e": "Nomenclatura de branch, refs base e Autor de IA do Git.",
         "09607cb0fe": "Git e Controle de Versão",
-        "33a5e1d597": "Conecte GitHub e Linear.",
+        "33a5e1d597": "Conecte o GitHub.",
         "2b043783ef": "Integrações",
         "2cd4ea75da": "Padrões de espaço de trabalho, configuração do aplicativo e manutenção.",
         "13241992bd": "Geral",
@@ -2567,9 +2560,7 @@
         "devSearchKeywordError": "erro",
         "devSearchKeywordNotification": "notificação",
         "projectHostsSummary": "{{value0}} hosts",
-        "linearTitle": "Linear",
-        "linearDescription": "Como o Linear funciona no Orca, checklist de configuração, skill de agente e exemplos de prompts.",
-        "tasksDescription": "Conecte provedores, instale a skill do Linear e escolha o que aparece em Tarefas.",
+        "tasksDescription": "Conecte o GitHub e escolha o que aparece em Tarefas.",
         "automationsTitle": "Automações",
         "automationsDescription": "Agende o trabalho dos agentes e escolha se Automações aparece na barra lateral.",
         "floatingWorkspaceWebDescription": "Abas globais de terminal e markdown."
@@ -2918,34 +2909,6 @@
           }
         }
       },
-      "linear": {
-        "usage": {
-          "examples": {
-            "readTicket": "Ler o ticket vinculado",
-            "postUpdate": "Publicar uma atualização de progresso",
-            "moveState": "Avançar o ticket",
-            "attachPr": "Anexar o link de revisão",
-            "triageFollowups": "Triar e criar follow-ups",
-            "readTicketSummary": "Obtenha o contexto completo da issue vinculada do Linear antes de começar o trabalho.",
-            "readTicketPrompt": "Use {{value0}} para ler a issue vinculada do Linear desta worktree e depois resuma o objetivo e os critérios de aceitação antes de começar.",
-            "postUpdateSummary": "Comente o progresso ou um resumo de conclusão na issue do Linear.",
-            "postUpdatePrompt": "Use {{value0}} para publicar uma atualização de conclusão na issue vinculada do Linear com o que mudou e como foi verificado.",
-            "moveStateSummary": "Avance o estado do fluxo de trabalho do Linear conforme o trabalho progride.",
-            "moveStatePrompt": "Use {{value0}} para mover a issue vinculada do Linear para Em Revisão agora que a alteração está pronta.",
-            "attachPrSummary": "Vincule o pull ou merge request à issue do Linear quando abri-lo.",
-            "attachPrPrompt": "Use {{value0}} para anexar este pull ou merge request à issue vinculada do Linear.",
-            "triageFollowupsSummary": "Defina responsável, prioridade ou estimativa, e registre tickets de follow-up vinculados.",
-            "triageFollowupsPrompt": "Use {{value0}} para triar a issue vinculada do Linear — defina prioridade e estimativa — e crie um ticket de follow-up vinculado para a limpeza adiada."
-          }
-        },
-        "issue": {
-          "workspace": {
-            "open": {
-              "4f2c1d8a3b": "Não foi possível abrir o espaço de trabalho vinculado a esta issue."
-            }
-          }
-        }
-      },
       "codex": {
         "session": {
           "restart": {
@@ -3187,13 +3150,8 @@
           "agentNotOnPath": "<agent>{{agent}}</agent> ainda não está no seu PATH. O Orca o definirá como padrão e você poderá instalá-lo a qualquer momento."
         },
         "IntegrationsStep": {
-          "277f30eb34": "O Linear está disponível em Configurações > Integrações.",
-          "3a3e360289": "Mais origens de tarefas",
           "80e3ce0bc9": "Verificar novamente",
-          "04ef416712": "Adicionar acesso ao Linear",
-          "dd9c186a8b": "Adicionar acesso ao espaço de trabalho",
           "c91a5782f1": "Conectado",
-          "27743304b1": "Linear",
           "af69f42372": "Pressione Enter para executar a autenticação da CLI do GitHub. Verifique o GitHub novamente após o fluxo do navegador ou dispositivo terminar.",
           "f9d2e12d17": "Comando de login do GitHub",
           "6d469169f2": "Configuração do GitHub",
@@ -3203,11 +3161,8 @@
           "8405043962": "Login necessário",
           "5c115cb713": "CLI não instalada",
           "217beb0658": "GitHub",
-          "4983ae7433": "Adicione acesso ao Linear com uma chave de API pessoal. Chaves com acesso total podem mostrar todas as equipes que o titular da chave pode acessar.",
           "d6e5dba05a": "Entrar",
-          "0b4a7d23ab": "Entrando",
-          "linearWorkspacesLinkedSingular": "{{count}} workspace vinculado. Adicione outro workspace ou substitua uma chave restrita quando quiser.",
-          "linearWorkspacesLinkedPlural": "{{count}} workspaces vinculados. Adicione outro workspace ou substitua uma chave restrita quando quiser."
+          "0b4a7d23ab": "Entrando"
         },
         "NotificationStep": {
           "3bede04483": "Enviar Notificação de Teste",
@@ -4546,7 +4501,6 @@
             "58f4e22fa2": "automação",
             "b186f3cefb": "automações",
             "ae13a0d340": "Mostra o botão Automações no topo da barra lateral esquerda.",
-            "6b846424cc": "linear",
             "2ee4810f38": "github",
             "0d5a74b606": "tarefas",
             "9a248333c7": "Mostra o botão Tarefas no topo da barra lateral esquerda.",
@@ -5310,7 +5264,7 @@
           "b79b5b31e9": "Shells, renderização, sessões e comportamento do terminal.",
           "3de4bbb841": "Terminal",
           "cfa34f4465": "Nomenclatura de branch, refs base e Autor de IA do Git.",
-          "b07041697f": "Conecte GitHub e Linear.",
+          "b07041697f": "Conecte o GitHub.",
           "c9ca101a3b": "Integrações",
           "f9b77539fd": "Padrões de espaço de trabalho, configuração do aplicativo e manutenção.",
           "7807c11c4d": "Geral",
@@ -5334,9 +5288,7 @@
           "23c6874fdf": "Capacidades de IA",
           "65358016ea": "Descartar",
           "devDescription": "Ferramentas exclusivas para desenvolvedores testarem estados de UI.",
-          "linearTitle": "Linear",
-          "linearDescription": "Como o Linear funciona no Orca, checklist de configuração, skill de agente e exemplos de prompts.",
-          "tasksDescription": "Conecte provedores, instale a skill do Linear e escolha o que aparece em Tarefas.",
+          "tasksDescription": "Conecte o GitHub e escolha o que aparece em Tarefas.",
           "remoteServersDescription": "Execute o Orca em outra máquina e trabalhe nela por aqui.",
           "noSettingsFoundForQuery": "Nenhuma configuração encontrada para \"{{value0}}\"",
           "045db77e21": "Hosts SSH",
@@ -5404,8 +5356,6 @@
           }
         },
         "IntegrationsPane": {
-          "3ba07f933b": "Conecte rastreadores de issue que o Orca pode usar para navegar por tarefas e iniciar espaços de trabalho com contexto vinculado.",
-          "70e885705b": "Provedores de tarefas",
           "1683acbac4": "Conecte os hosts de código que o Orca pode usar para pull requests, merge requests, verificações e status de revisão.",
           "298c65ecac": "Provedores de revisão"
         },
@@ -6151,17 +6101,11 @@
         },
         "integrations": {
           "search": {
-            "a626990bd2": "desconectar",
-            "3c3d3d8ffa": "conectar",
-            "faa0b5a0d9": "chave de api",
             "c450244ad7": "integração",
-            "7319e3015b": "linear",
-            "16a486a49d": "Conecte o Linear para navegar e vincular issues.",
             "41ccade05c": "gh",
             "b79c21bd42": "github",
             "7166b9090c": "Autenticação do GitHub via a CLI gh.",
-            "a17a94d0b0": "Integração com o GitHub",
-            "d905b3ecee": "Integração com o Linear"
+            "a17a94d0b0": "Integração com o GitHub"
           }
         },
         "SshTargetForm": {
@@ -6414,7 +6358,6 @@
           "683e781027": "Novo Preset"
         },
         "TasksPane": {
-          "09ae2d7c51": "Linear",
           "e14063e727": "GitHub",
           "connectProviderTitle": "Conectar {{provider}}",
           "connectCodeHostDescription": "Instale e autentique a CLI em Integrações para que o Orca possa carregar issues.",
@@ -6423,16 +6366,13 @@
           "openIntegrations": "Integrações",
           "connectInIntegrations": "Abrir integrações",
           "githubDescription": "Navegue por issues do GitHub e inicie espaços de trabalho a partir delas.",
-          "linearDescription": "Conecte o Linear, instale a skill de agente e mostre-o em Tarefas.",
           "setupTitle": "Configuração de gerenciamento de tarefas",
-          "setupDescription": "Conclua a conexão e a visibilidade de cada provedor em um só lugar. O Linear também precisa da skill de agente para que agentes de código possam ler e atualizar tickets. Pelo menos um provedor deve permanecer visível.",
+          "setupDescription": "Conecte o GitHub e gerencie sua visibilidade em Tarefas.",
           "incompleteBannerTitle": "Alguns provedores visíveis ainda precisam de configuração",
           "incompleteBannerBody": "Oculte provedores que você não usa, ou expanda um cartão e conclua suas etapas.",
-          "providersDescription": "Cada cartão guia pela conexão (e pela skill, no caso do Linear) e se ele aparece em Tarefas.",
+          "providersDescription": "Conecte o GitHub e escolha se ele aparece em Tarefas.",
           "integrationsHint": "As credenciais de todos os provedores também estão em",
           "integrationsLink": "Integrações",
-          "skillHint": ". Depois que o Linear estiver conectado, os exemplos de uso permanecem em Configurações → Linear.",
-          "incompleteBannerBodyWithLinear": "Oculte provedores que você não usa, ou expanda um cartão e conclua suas etapas. Para o Linear: acesso à API, a skill de agente e Mostrar em Tarefas.",
           "30255b39dc": "Provedores de Tarefas"
         },
         "privacy": {
@@ -6468,31 +6408,6 @@
           "7aa456a460": "Registra `orca-ide` em ~/.local/bin dentro do WSL.",
           "0307677bb9": "Verificando registro da CLI no WSL..."
         },
-        "task": {
-          "tracker": {
-            "integration": {
-              "cards": {
-                "c90f2ef419": "Verificar novamente",
-                "dd3529015d": "Desconectar {{value0}}",
-                "c24e56c532": "Testar",
-                "3e7c10d286": "Testando...",
-                "a2c0015fb8": "Verificado",
-                "cef18762a2": "Adicione acesso com uma chave de API pessoal das suas configurações do Linear. Chaves com acesso total podem ver todas as equipes que o titular da chave pode acessar.",
-                "6224fe9d34": "Cada espaço de trabalho do Linear conectado tem uma chave armazenada pelo runtime ativo. Chaves com acesso total podem cobrir todas as equipes que o titular da chave pode acessar; chaves restritas podem ser substituídas a qualquer momento.",
-                "1a12e33fe5": "Adicionar acesso ao Linear",
-                "622c224082": "Adicionar acesso ao espaço de trabalho",
-                "eae4a9f16b": "Adicione acesso ao Linear para navegar e vincular issues.",
-                "fe9231215b": "Verificando o acesso ao Linear antes de mostrar as ações de configuração.",
-                "account_scope_prefix": "Escopo da conta",
-                "statusConnected": "Conectado",
-                "statusNotConnected": "Não conectado",
-                "linearTokenName": "Seu token de API do Linear",
-                "connectedWorkspaceSingular": "{{count}} espaço de trabalho conectado",
-                "connectedWorkspacePlural": "{{count}} espaços de trabalho conectados"
-              }
-            }
-          }
-        },
         "RepositoryForkSyncSection": {
           "defaultBranch": "branch padrão",
           "synced": "Fork atualizado",
@@ -6519,33 +6434,6 @@
           "7a1ea2076d": "Automático Seguro",
           "c64463b5fc": "Sincronizar Agora",
           "1b00dcc746": "Manter o Fork Atualizado"
-        },
-        "LinearAgentSkillGuide": {
-          "setupConnectTitle": "1. Conectar o Linear",
-          "setupConnectBody": "Chave de API pessoal para que o Orca possa listar issues e abrir espaços de trabalho vinculados.",
-          "manageKeys": "Gerenciar chaves",
-          "addAccess": "Adicionar acesso",
-          "setupSkillTitle": "2. Instalar a skill de agente",
-          "setupSkillBody": "Dá aos agentes de código o /orca-linear para leitura, atualizações, triagem e anexação de pull ou merge requests.",
-          "setupVisibleTitle": "3. Mostrar o Linear em Tarefas",
-          "setupVisibleBody": "Mantém o Linear no seletor de origens de Tarefas e nos atalhos da barra lateral.",
-          "setupTitle": "Checklist de configuração",
-          "setupBody": "As três etapas são necessárias para o ciclo completo de Tarefas + agente. O caminho da primeira vez também está em Origens de Tarefas.",
-          "setupReady": "Tudo pronto",
-          "setupProgress": "{{done}} de {{total}} pronto(s)",
-          "notesTitle": "Bom saber",
-          "notesIntro": "Lembretes rápidos depois que o Linear estiver conectado e a skill instalada.",
-          "noteLinkedTitle": "Comece a partir de uma issue do Linear",
-          "noteLinkedBody": "As ações de ticket funcionam melhor em uma worktree criada a partir de Tarefas, para que a issue permaneça vinculada como contexto.",
-          "noteSlashTitle": "Mencione /orca-linear",
-          "noteSlashBody": "No chat, use /orca-linear (ou peça em linguagem natural) para que o agente carregue a skill naquele turno.",
-          "noteKeysTitle": "As chaves seguem o runtime",
-          "noteKeysBody": "As chaves de API e os espaços de trabalho são armazenados para o runtime ativo.",
-          "noteVisibilityTitle": "Ocultar ≠ desconectar",
-          "noteVisibilityBody": "Ocultar o Linear em Origens de Tarefas apenas o remove do seletor. Isso não remove sua chave ou skill.",
-          "setupChecking": "Verificando…",
-          "setupUnverified": "Não é possível verificar",
-          "c5cd02806b": "Origens de Tarefas"
         },
         "WarpThemeImportModal": {
           "title": "Importar do Warp",
@@ -7106,35 +6994,6 @@
             }
           }
         },
-        "linear": {
-          "agent": {
-            "skill": {
-              "install": {
-                "cta": {
-                  "skillLabel": "Skill de agente:",
-                  "checking": "Verificando...",
-                  "installed": "Instalado",
-                  "notInstalled": "Não instalado",
-                  "recheck": "Verificar novamente",
-                  "description": "Permita que agentes leiam e editem tarefas do Linear. A configuração guiada completa (conectar + skill + visibilidade) está em Configurações → Origens de Tarefas.",
-                  "copyFailed": "Falha ao copiar o comando.",
-                  "copyCommand": "Copiar comando",
-                  "installedDescription": "Skill de agente instalada. Para atualizá-la, execute:",
-                  "copiedCommand": "Comando copiado."
-                }
-              },
-              "search": {
-                "title": "Linear",
-                "description": "Status da skill do Linear, exemplos de uso e links para a configuração de Origens de Tarefas.",
-                "linear": "linear",
-                "tickets": "tickets",
-                "issues": "issues",
-                "skill": "skill",
-                "orcaLinear": "orca-linear"
-              }
-            }
-          }
-        },
         "RepositoryGitHubAccountSection": {
           "unsupported": "A CLI do GitHub deste runtime é muito antiga para vinculação de conta (precisa de gh ≥ 2.40).",
           "capabilityUnknown": "Não foi possível determinar se a CLI do GitHub deste runtime suporta vinculação de conta. Tente novamente.",
@@ -7171,12 +7030,11 @@
           "search": {
             "58cda6f9c0": "ocultar",
             "44083ae418": "exibir",
-            "412ec3c702": "linear",
             "c10ac2125e": "github",
             "3d81c26d78": "origem",
             "cf0e3e0c2f": "provedor",
             "2ec54bee51": "tarefas",
-            "providersDescription": "Conecte provedores de tarefas, instale a skill de agente do Linear e escolha o que aparece em Tarefas.",
+            "providersDescription": "Conecte o GitHub e escolha o que aparece em Tarefas.",
             "setup": "configuração",
             "apiKey": "chave de api",
             "skill": "skill",
@@ -7385,19 +7243,6 @@
           "providerAccounts": "Credenciais e verificações de conta pertencem ao cliente local ou servidor remoto selecionado que possui a integração do provedor.",
           "hostCollectionProjectScopes": "Coleção de hosts + escopos de projeto",
           "terminalQuickCommandHostCollections": "Os comandos são salvos no host Orca selecionado e depois têm escopo global ou de uma configuração de projeto. Comandos deste dispositivo também permanecem disponíveis em espaços de trabalho remotos."
-        },
-        "TaskSourceLinearSetup": {
-          "connectTitle": "Conectar Linear",
-          "connectDescription": "Adicione uma chave de API pessoal para que o Orca possa navegar por issues e abrir espaços de trabalho com contexto de ticket.",
-          "manageAccess": "Gerenciar chaves",
-          "addAccess": "Adicionar acesso ao Linear",
-          "connectedHint": "Espaços de trabalho e chaves são armazenados para o runtime ativo. Você pode adicionar mais acesso quando quiser.",
-          "recheck": "Verificar conexão novamente",
-          "skillTitle": "Instalar skill de agente do Linear",
-          "skillDescription": "Dá aos agentes o /orca-linear para ler tickets, publicar atualizações, mover estados e anexar pull ou merge requests.",
-          "skillBlocked": "Conecte o Linear primeiro e depois instale a skill para os agentes.",
-          "skillPanelTitle": "Skill do Linear",
-          "showDescription": "Inclui o Linear no seletor de origens da página Tarefas e nos atalhos da barra lateral."
         },
         "CliSkillRuntimeSetup": {
           "c47127f222": "Padrão do WSL"
@@ -7623,12 +7468,10 @@
           "statusChecking": "Verificando…",
           "statusReady": "Pronto",
           "statusConnectRequired": "Conexão necessária",
-          "statusSkillRequired": "Skill necessária",
           "statusUnavailable": "Status indisponível",
           "statusIncomplete": "Precisa de configuração",
           "collapseSetup": "Recolher etapas de configuração de {{provider}}",
           "expandSetup": "Mostrar etapas de configuração de {{provider}}",
-          "statusUnverified": "Não é possível verificar",
           "d2d9e9707b": "Oculto em Tarefas"
         },
         "OrchestrationSkillAgentCoverage": {
@@ -7672,15 +7515,6 @@
           "permissionsRequired_one": "{{value0}} permissão é necessária antes que os agentes possam operar janelas de apps.",
           "permissionsRequired_other": "{{value0}} permissões são necessárias antes que os agentes possam operar janelas de apps.",
           "permissionsRequired_many": "{{value0}} permissões são necessárias antes que os agentes possam operar janelas de apps."
-        },
-        "LinearAgentSkillPane": {
-          "title": "Linear",
-          "description": "Como o Linear funciona no Orca: navegue por issues, inicie espaços de trabalho vinculados e permita que agentes atualizem tickets com /orca-linear.",
-          "skillTitle": "Skill do Linear",
-          "howToUse": "Exemplos de prompts",
-          "howToUseDescription": "Clique em um cartão para copiar um prompt. Use-os em uma worktree vinculada ao Linear depois que a skill for instalada.",
-          "manageConnectionHint": "Revise os espaços de trabalho do Linear conectados e as chaves de API em",
-          "manageConnectionLink": "Integrações"
         },
         "TaskSourceShowInTasksStep": {
           "shown": "Exibido",
@@ -10547,31 +10381,6 @@
           "cliStartupAgent": "Iniciado com {{value0}}",
           "cliCreated": "Criado pela CLI do Orca"
         },
-        "LinearAgentSkillSetupPrompt": {
-          "modalTitle": "Ativar acesso a tickets do Linear",
-          "modalPrompt": "Permita que os agentes leiam e editem o ticket do Linear anexado.",
-          "dontShowAgain": "Não mostrar novamente",
-          "missingSkill": "A skill de agente do Linear está faltando.",
-          "title": "Configurar skill de agente do Linear",
-          "remoteCopy": "Isso instala a configuração do host; ambientes de agente remotos podem precisar de configuração separada.",
-          "hostCopy": "Instale para transferências de agente do host a partir do trabalho vinculado do Linear.",
-          "dismiss": "Descartar configuração da skill de agente do Linear",
-          "setup": "Configurar",
-          "recheck": "Verificar novamente",
-          "successTitle": "O acesso a tickets do Linear está pronto",
-          "successDescription": "Os agentes agora podem ler e atualizar tickets do Linear vinculados a partir deste espaço de trabalho.",
-          "successDescriptionWsl": "Os agentes WSL agora podem usar tickets do Linear vinculados a partir deste espaço de trabalho.",
-          "successDescriptionRemote": "Os agentes do host agora podem usar tickets do Linear vinculados. Ambientes de agente remotos ainda podem precisar de sua própria configuração.",
-          "successStatus": "Acesso a tickets do Linear pronto",
-          "done": "Concluído",
-          "wslCopy": "Instale para transferências de agente WSL a partir do trabalho vinculado do Linear.",
-          "wslLabel": "Padrão do WSL",
-          "toastMissingSkill": "A skill do Linear está faltando",
-          "toastInstallSkillDescription": "Instale a skill do Linear para permitir que seus agentes leiam e editem tarefas do Linear através da CLI do Orca.",
-          "toastRemoteDescription": "{{value0}} Ambientes de agente remotos podem precisar de sua própria configuração.",
-          "toastWslDescription": "{{value0}} Esta configuração é executada no runtime de agente WSL selecionado.",
-          "modalInstallDescription": "Instale a skill do Linear para seus agentes."
-        },
         "WorktreeContextMenu": {
           "c39c37676a": "Crie um grupo e mova este projeto para dentro dele.",
           "6664418e98": "Novo Grupo de Projeto",
@@ -11005,7 +10814,6 @@
           "80611a8b10": "Buscar",
           "0c3395fd32": "Buscar worktrees e abas do navegador",
           "f323383e9a": "Automações",
-          "c39ab10000": "Abrir tarefas do Linear",
           "0ccba862b8": "Abrir tarefas do GitHub",
           "fee535205b": "Tarefas",
           "d599269755": "Ocultar da barra lateral",
@@ -11109,20 +10917,6 @@
           "livePorts_one": "{{count}} porta ativa",
           "livePorts_other": "{{count}} portas ativas",
           "livePorts_many": "{{count}} portas ativas"
-        },
-        "WorkspaceKanbanDrawer": {
-          "1975a4e480": "Falha na sincronização do status da tarefa",
-          "e02b0d92ff": "Sincronização do status da tarefa ignorada",
-          "c1d2e3f4a5": "Não foi possível ler a issue {{value0}} do Linear.",
-          "d2e3f4a5b6": "Nenhum estado de workflow do Linear correspondente a {{value0}}.",
-          "e3f4a5b6c7": "Vários estados de workflow do Linear correspondem a {{value0}}.",
-          "f4a5b6c7d8": "Não foi possível atualizar a issue {{value0}} do Linear.",
-          "a5b6c7d8e9": "Não foi possível sincronizar a issue {{value0}} do Linear.",
-          "b6c7d8e9f0": "A sincronização do status da tarefa não pôde ser concluída.",
-          "c7d8e9f0a1": "{{value0}} atualizado",
-          "d8e9f0a1b2": "{{value0}} ignorado",
-          "e9f0a1b2c3": "{{value0}} falhou",
-          "f0a1b2c3d4": "Issue do Linear {{value0}} ignorada: este espaço de trabalho está em mais de um host."
         },
         "WorktreeCardSshHostControl": {
           "connectFailed": "Falha na conexão SSH",
@@ -11248,9 +11042,7 @@
           "8ce44af9a8": "Renomear {{value0}}",
           "395e541d5d": "Status",
           "34f03eb0de": "Configurações do quadro",
-          "26cbc92150": "Configurações do quadro do espaço de trabalho",
-          "87d24a0c2f": "Sincronizar quadro e status da issue",
-          "4c2eaa78cc": "Mover um espaço de trabalho vinculado atualiza o status da sua issue do Linear quando existe um estado de workflow correspondente."
+          "26cbc92150": "Configurações do quadro do espaço de trabalho"
         },
         "worktree": {
           "card": {
@@ -11742,9 +11534,7 @@
         },
         "useWorktreeCardLinkedDetails": {
           "issueUnavailable": "Detalhes da issue indisponíveis",
-          "linearIssueUnavailable": "Detalhes da issue do Linear indisponíveis",
-          "loadingIssue": "Carregando issue...",
-          "loadingLinearIssue": "Carregando issue do Linear..."
+          "loadingIssue": "Carregando issue..."
         },
         "useWorktreeCardWorkspaceActions": {
           "markRead": "Marcar como lido",
@@ -13508,67 +13298,16 @@
         "16cba35bee": "Título",
         "00022ec0ba": "Projeto",
         "d0ca4aa1d0": "Rótulos",
-        "1742eafc14": "Sem Projeto",
-        "69591944e7": "Baixa",
-        "7fd59c18d8": "Média",
-        "345b169f1f": "Alta",
-        "f373ab1a4f": "Urgente",
-        "713179dfdc": "Sem prioridade",
-        "c8d5bec5f7": "Prioridade",
         "42a9160321": "Não atribuído",
-        "d2a876ca53": "Responsável",
         "154b0fa623": "Status",
-        "9bc8aea407": "Adicionar descrição...",
-        "d9151fd4e9": "Título da issue",
-        "4f3cb99f41": "Mudar de Equipe",
-        "c11105dac5": "Nova Issue",
-        "1b59a07674": "Criando...",
-        "cf72580c04": "Escreva uma descrição, um briefing do projeto, ou reúna ideias...",
-        "2ea1c701b6": "Data-alvo",
-        "7da41c9225": "Alvo",
-        "09623359b9": "Data de início",
         "7d08e8be0f": "Início",
-        "af9e877f30": "Sem rótulos",
-        "d6cda23ef1": "Membros",
-        "cfaadb6b22": "Sem líder",
-        "34da8ac06c": "Líder",
-        "579f98afcd": "Adicione um resumo curto...",
-        "ecbcc83140": "Nome do projeto",
-        "b6795e65fd": "Fechar",
-        "a98cbe7664": "Equipe",
-        "02f67c0d09": "Novo Projeto",
-        "bdebffcbfe": "Crie um projeto do Linear para a equipe selecionada.",
-        "1361275ec3": "Novo projeto do Linear",
         "7f3f7b4c18": "Descrição (opcional, markdown)",
         "d3d0998b7d": "Nova issue do GitHub",
-        "6244a02f46": "Abrir no Linear",
         "606a85c774": "Abrir",
-        "592a55611b": "Tente selecionar mais equipes ou atualizar; os filtros de equipe se aplicam ao conjunto de issues já buscado.",
-        "618107fab3": "Nenhuma issue buscada corresponde às equipes selecionadas",
-        "903c7af49f": "Nenhuma issue do Linear encontrada",
-        "5ed38a49e5": "Revise o erro do espaço de trabalho abaixo e atualize.",
-        "cc8795e07c": "Não foi possível carregar as issues do Linear",
         "f362667d55": "Atualizado",
         "b1eaa18ace": "Issue",
-        "37e7ee311e": "Chave",
-        "a26a48252e": "Propriedades de exibição",
-        "5d2d835467": "Ordenação",
-        "5659da12fc": "Agrupamento",
         "9c57663908": "Visualização",
-        "af377b13b1": "Visualização de {{value0}}",
-        "d47248df4d": "Modo de visualização do Linear",
-        "f397d513e3": "Voltar",
-        "8675cd6188": "Linear",
-        "733b8f2421": "Linear / Visualizações",
-        "bc06ed0fb0": "Voltar para visualizações",
-        "b4e10f096e": "Proprietário",
-        "a04fe7ba73": "Visibilidade",
-        "0aa8525950": "Modelo",
         "dfc0c79bd8": "Issues",
-        "8a07f21e76": "Saúde",
-        "851017590d": "Adicionar acesso ao Linear",
-        "228b25028f": "Navegue e comece a trabalhar nas issues do Linear atribuídas a você diretamente daqui.",
-        "6d56559467": "Conecte sua conta do Linear",
         "eb10c32872": "ID",
         "c1d1600362": "Abrir no navegador",
         "b6329379ca": "Iniciar novo espaço de trabalho",
@@ -13582,32 +13321,17 @@
         "5eccb3c841": "Título / Contexto",
         "dfd72673e7": "Falha ao salvar a seleção de projeto.",
         "b797bdd7c3": "Limpar busca",
-        "0b65d3fb2c": "Buscar projetos do Linear...",
-        "eec0c5c079": "Buscar issues do Linear...",
-        "8964184a8b": "Atualizar Linear",
-        "3feb524d42": "Nova issue do Linear",
-        "0cbf7e5cf3": "Modo de tarefa do Linear",
         "ff53631e6f": "Atualizar trabalho do GitHub",
         "6ffa6be99f": "Atualizando trabalho do GitHub",
         "b15ceb409d": "Buscar issues do GitHub...",
         "eee4df4c66": "Buscar PRs do GitHub...",
-        "8029e2bd4d": "Selecione uma equipe do Linear para abrir no Linear",
         "609532fae7": "Falha ao salvar a origem de tarefa padrão.",
         "4826fd1ad8": "Fechar · Esc",
         "1a06219d5c": "Fechar tarefas",
-        "3f594861a5": "Falha ao salvar a seleção de equipe.",
-        "d0d570b306": "Falha ao mudar de espaço de trabalho do Linear.",
-        "cb98f0350c": "{{value0}} criado(a)",
-        "1e1b2ad8f2": "Selecione uma equipe do espaço de trabalho do projeto antes de registrar esta issue.",
-        "3ca9b424a3": "Falha ao criar o projeto.",
         "3f9604efc7": "Issue #{{value0}} aberta",
         "585dba2989": "Não foi possível abrir o espaço de trabalho anexado a esta issue.",
         "534a9c6017": "Não foi possível abrir o espaço de trabalho anexado a este pull request.",
         "fe380f306c": "Falha ao salvar a visualização de tarefa padrão.",
-        "6775c05483": "Falha ao atualizar o estado do Linear",
-        "745ae567d4": "\"{{value0}}\" não está disponível para {{value1}}",
-        "669e419d65": "A visualização do Linear está sem o contexto do espaço de trabalho.",
-        "cba2a2b7fb": "O projeto do Linear está sem o contexto do espaço de trabalho.",
         "f4374519ae": "Sua origem de issue preferida (upstream) não está mais configurada para {{value0}}. Usando origin.",
         "e9139db03f": "Falha ao ocultar {{value0}}.",
         "b73717af92": "Próximo",
@@ -13649,14 +13373,6 @@
         "5ebff3a0aa": "Nenhum",
         "d09bf34db7": "Fechada",
         "1c893195ac": "Falha ao atualizar o estado",
-        "afc68824ff": "Nenhum estado encontrado",
-        "cc13109b5d": "Carregando estados",
-        "d45a910c4a": "Alterar o estado do Linear a partir de {{value0}}",
-        "d8a517ad89": "Identificador",
-        "50387522d7": "Sem agrupamento",
-        "d747aed72f": "Quadro",
-        "a6f7e93d7f": "Lista",
-        "e78ec261ed": "Visualizações",
         "727069bee5": "Projetos",
         "137e2a8a01": "PRs",
         "acef77f7ca": "GitHub",
@@ -13665,12 +13381,6 @@
         "c2268a9982": "Todos",
         "37a82eaaf8": "Mergeado",
         "e15ba2d2eb": "Criar issue",
-        "d7f16d0e32": "Selecionar Equipe",
-        "5301ca0f20": "Criar projeto",
-        "5af6f0ae5b": "Selecionar equipe",
-        "2bdefbcac3": "Tente uma consulta de busca diferente.",
-        "25ff84769a": "Nenhuma issue corresponde a este contexto do Linear.",
-        "60f68a2ef4": "Issues do Linear",
         "66ae7330f6": "Mais ações",
         "e104fa3d3d": "Iniciar espaço de trabalho a partir da issue",
         "2193a99ec1": "Abrir espaço de trabalho anexado à issue",
@@ -13683,11 +13393,8 @@
         "31f81cc334": "Atualizando trabalho do GitHub…",
         "bc46d8204e": "Selecione um projeto para abrir no GitHub",
         "d1132848f8": "Selecione um projeto do GitHub para abrir no GitHub",
-        "2af3ab5c58": "Selecione uma equipe para abrir no Linear",
         "7437e340b4": "Falha ao criar a issue.",
         "9e03c17847": "Abra os detalhes do PR para ver os revisores atuais.",
-        "246bd64aed": "Abrir {{value0}} no Linear",
-        "ff90d0abc7": "Iniciar espaço de trabalho a partir de {{value0}}",
         "8d1e17a3ef": "Abrir {{value0}} no GitHub",
         "closeAsCompleted": "Fechar como concluída",
         "closeAsNotPlanned": "Fechar como não planejada",
@@ -13702,25 +13409,12 @@
         "useIssueNumber": "Usar issue #{{value0}}",
         "noMatchingIssuesLoaded": "Nenhuma issue correspondente carregada.",
         "editReviewersWithCurrent": "Editar revisores: {{value0}}",
-        "linearEmptyAttributeFilter": "Nenhuma issue corresponde aos filtros selecionados. Limpe um filtro ou tente outros critérios.",
-        "linearEmptyUnfilteredScope": "Nenhuma issue neste escopo de espaço de trabalho. Tente buscar ou ajustar as equipes.",
-        "linearFetchMore": "Buscar mais",
         "75a38d7df8": "Os dados do GitHub estão temporariamente indisponíveis. A API pode estar fora do ar, com limite de taxa, ou inacessível. Tente novamente em breve.",
         "noGithubSourceDetected": "Nenhuma origem do GitHub detectada para",
         "noGithubSourceDetectedHint": "pode não ter um remote do GitHub, ou a origem não pôde ser resolvida.",
         "loadPageUnreachable": "A página {{value0}} está além do que a busca do GitHub pode retornar.",
         "loadPageFailed": "A página {{value0}} não pôde ser carregada do GitHub.",
         "loadPageNoMoreResults": "Não há mais resultados na página {{value0}}.",
-        "linearHasWorktreeLoadFailed": "Não foi possível carregar as issues do Linear vinculadas a um espaço de trabalho do Orca.",
-        "linearHasWorktreePartialLoadFailed": "Algumas issues do Linear vinculadas a um espaço de trabalho do Orca não puderam ser carregadas. Atualize para tentar novamente.",
-        "linearHasWorktreeSearchPlaceholder": "Filtrar issues vinculadas a um espaço de trabalho do Orca...",
-        "linearModeHasWorktree": "Tem Espaço de Trabalho",
-        "linearModeHasWorktreeTooltip": "Tickets do Linear vinculados a um espaço de trabalho do Orca",
-        "linearEmptyHasWorktree": "Ainda não há tickets do Linear vinculados a um espaço de trabalho do Orca. Comece a trabalhar a partir de uma issue do Linear para vê-la aqui.",
-        "linearOpenAttachedWorkspace": "Abrir espaço de trabalho anexado a {{value0}}",
-        "linearWorktreesColumn": "Espaços de Trabalho",
-        "linearLoginUnreadableTitle": "Reconectar Linear",
-        "linearLoginUnreadableBody": "Não foi possível ler o login salvo do Linear. Reconecte-o nas Configurações.",
         "backToPullRequests": "Pull requests",
         "backToGitHubList": "Lista do GitHub",
         "noGitHubRepositoryContext": "Nenhum contexto de repositório do GitHub disponível para esta issue.",
@@ -13736,28 +13430,9 @@
         "loadGitHubWorkFailed": "Falha ao carregar o trabalho do GitHub.",
         "gitlabInvolvementEveryone": "Todos",
         "gitlabInvolvementReviewing": "Revisando",
-        "shownCount_one": "{{count}} exibido",
-        "shownCount_other": "{{count}} exibidos",
-        "shownCount_many": "{{count}} exibidos",
-        "linearProjectPlaceholder": "Projeto",
-        "labelCount_one": "{{count}} rótulo",
-        "labelCount_other": "{{count}} rótulos",
-        "labelCount_many": "{{count}} rótulos",
-        "memberCount_one": "{{count}} membro",
-        "memberCount_other": "{{count}} membros",
-        "memberCount_many": "{{count}} membros",
-        "groupUnassigned": "Não atribuído",
-        "linearProjectContext": "Projeto: {{name}}",
-        "linearViewContext": "Visualização: {{name}}",
         "changedFileCount_one": "{{count}} arquivo",
         "changedFileCount_other": "{{count}} arquivos",
-        "changedFileCount_many": "{{count}} arquivos",
-        "resumeRestoration": {
-          "linearProjectNotFound": "O projeto do Linear salvo não foi encontrado.",
-          "linearProjectRestoreFailed": "Falha ao restaurar o projeto do Linear salvo.",
-          "linearViewNotFound": "A visualização do Linear salva não foi encontrada.",
-          "linearViewRestoreFailed": "Falha ao restaurar a visualização do Linear salva."
-        }
+        "changedFileCount_many": "{{count}} arquivos"
       },
       "feature": {
         "wall": {
@@ -15918,24 +15593,17 @@
             "2c69728c2a": "Abrir link no navegador",
             "6f07a18604": "Nome",
             "2e4c7c95fe": "Branch",
-            "7a47af0565": "Linear",
             "0a180280bd": "GitHub",
             "b3c60c2b7c": "Inteligente",
             "fda67f0b61": "projeto atual",
-            "3e8bb1176a": "Conecte o Linear em Configurações para buscar issues.",
             "switchTaskSourceTitle": "Mudar a origem da tarefa?",
             "currentTaskSource": "origem de tarefa atual",
-            "placeholderNameOrLinearUrl": "Digite um nome ou URL do Linear",
             "placeholderWorkspaceName": "Digite um nome de espaço de trabalho",
             "unavailable": "Indisponível",
             "searchGitHub": "Buscar PRs e issues do GitHub",
             "searchBranches": "Buscar branches",
-            "searchLinear": "Buscar issues do Linear",
             "workspaceName": "Nome do espaço de trabalho",
             "emoji": "Emoji",
-            "loadingLinearIssue": "Carregando issue do Linear…",
-            "linearLoginUnreadableTitle": "Reconectar Linear",
-            "linearLoginUnreadableBody": "Não foi possível ler o login salvo do Linear. Reconecte-o nas Configurações.",
             "keepRepo": "Manter {{name}}",
             "switchToRepo": "Mudar para {{name}}",
             "crossRepoDifferentTaskSource": "A URL do GitHub aponta para {{repo}}, que é diferente da origem de tarefas selecionada.",
@@ -15943,9 +15611,7 @@
             "useAsWorkspaceName": "Usar <name>“{{name}}”</name> como nome do espaço de trabalho",
             "createNewBranchNamed": "Criar nova branch <name>{{name}}</name>",
             "placeholderSmartGitHub": "Digite um nome, #1234 ou URL do GitHub",
-            "placeholderSmartGitHubLinear": "Digite um nome, #1234, GitHub ou URL do Linear",
-            "placeholderSmartWithBranchGitHub": "Digite um nome, #1234, branch ou URL do GitHub",
-            "placeholderSmartWithBranchGitHubLinear": "Digite um nome, #1234, branch, GitHub ou URL do Linear"
+            "placeholderSmartWithBranchGitHub": "Digite um nome, #1234, branch ou URL do GitHub"
           },
           "ProjectCombobox": {
             "empty": "Nenhum projeto corresponde à sua busca.",
@@ -15964,93 +15630,6 @@
             "recentHeading": "Recentes",
             "projectsHeading": "Projetos",
             "foldersHeading": "Pastas"
-          }
-        }
-      },
-      "linear": {
-        "api": {
-          "key": {
-            "dialog": {
-              "834a52c084": "Verificando...",
-              "f8f704a019": "Cancelar",
-              "e603ee9156": "Configurações de API do espaço de trabalho",
-              "dc7ccb0f7c": "Chaves de API pessoais",
-              "e3100b36b9": "Se as chaves de API de membro estiverem bloqueadas, peça a um administrador do espaço de trabalho para permiti-las nas configurações de API do espaço de trabalho.",
-              "d56d3629f4": "Prefira acesso total quando o Orca deve mostrar todas as equipes que a conta pode acessar nesse espaço de trabalho. Chaves restritas só expõem as equipes permitidas, e equipes privadas exigem que o proprietário da chave tenha acesso.",
-              "af52a6227f": "Crie uma chave de API pessoal em Conta > Segurança e Acesso.",
-              "edec49dfae": "lin_api_...",
-              "7d498f653c": "Chave de API pessoal",
-              "c9889a09f8": "Use o Linear para escolher o espaço de trabalho pretendido antes de criar a chave."
-            }
-          }
-        },
-        "project": {
-          "view": {
-            "surfaces": {
-              "8bbecb2510": "Nenhum",
-              "e1fa97d21d": "Selecione um projeto para ver sua visão geral.",
-              "1748d3b9af": "Rótulos",
-              "65bda65159": "Membros",
-              "c5f79616c3": "Equipes",
-              "25a2196732": "Alvo",
-              "3fb6473111": "Início",
-              "111bef9aa8": "Líder",
-              "3be47aed6f": "Prioridade",
-              "f5ef24cf46": "Saúde",
-              "9ddb58edbd": "Status",
-              "0a6a5a7dd6": "Última atualização",
-              "c8db98b73b": "Recursos",
-              "bb1405eff8": "Marcos",
-              "5d99315fb8": "Planejamento",
-              "563501f191": "Progresso",
-              "bb5664d456": "Sem descrição do projeto.",
-              "7b147907dc": "Linear",
-              "a9785c7158": "Atualizar",
-              "ee3d2caabd": "Issues",
-              "5f79bc76b0": "Voltar para projetos",
-              "aac9a4afc6": "Abrir no Linear",
-              "7616c986c6": "Abrir {{value0}} issues",
-              "openInLinear": "Abrir {{value0}} no Linear",
-              "93e1f6bfca": "Carregando",
-              "f2cc1e0ff6": "Linear / Projetos",
-              "906b5e4cb8": "Linear / Projetos / {{value0}}",
-              "85607ff793": "Projeto",
-              "20b9d09b7d": "Desconhecido",
-              "f059181bd9": "Privado",
-              "27d91cb1a6": "Compartilhado",
-              "9f0f51fd9e": "Crie ou salve visualizações no Linear, e depois atualize.",
-              "f4c79cff5f": "Revise o erro do espaço de trabalho abaixo e atualize.",
-              "ef90b21366": "Nenhuma visualização encontrada",
-              "c0a50f96a4": "Não foi possível carregar as visualizações",
-              "30402d2c6e": "Tente buscar ou atualizar.",
-              "a2f31c4cd6": "Nenhum projeto do Linear encontrado",
-              "c9b6e9f90d": "Não foi possível carregar os projetos do Linear",
-              "linearLoginUnreadable": "Não foi possível ler o login salvo do Linear. Reconecte-o nas Configurações.",
-              "scopedIssueCount_one": "{{count}} issue no escopo",
-              "scopedIssueCount_other": "{{count}} issues no escopo",
-              "scopedIssueCount_many": "{{count}} issues no escopo",
-              "backlog": "Backlog"
-            }
-          }
-        },
-        "scope": {
-          "selector": {
-            "91c8871dad": "Adicionar acesso de equipe",
-            "7783361266": "Todas as equipes",
-            "e1ae6bebb0": "Equipes",
-            "a14ce4df2b": "Todos os espaços de trabalho",
-            "05baa5ae90": "Espaço de Trabalho",
-            "89f6580dbf": "Buscar equipes...",
-            "b3488fad3c": "Nenhuma equipe foi buscada. O acesso pode depender do escopo da chave, membresia em equipe privada, equipes arquivadas, permissões, ou uma falha na busca.",
-            "405b33c378": "Nenhuma equipe buscada corresponde à sua busca.",
-            "teamCount_one": "{{count}} equipe",
-            "teamCount_other": "{{count}} equipes",
-            "teamCount_many": "{{count}} equipes"
-          }
-        },
-        "priority": {
-          "icon": {
-            "priorityValue": "Prioridade: {{label}}"
           }
         }
       },
@@ -16350,50 +15929,6 @@
         },
         "b3b02a9d84": "Tentar Novamente"
       },
-      "LinearIssueWorkspace": {
-        "ad5dec37b7": "Pré-visualize, edite e comece a trabalhar a partir da issue selecionada.",
-        "c23e79e5c0": "Ações",
-        "b0eac92d85": "Tentar novamente",
-        "543970c87a": "Atividade",
-        "df4c86ed12": "Fechar",
-        "7a4997d8bb": "Fechar pré-visualização de issue do Linear",
-        "e1e0a9bca9": "Iniciar espaço de trabalho",
-        "30a7f56c0a": "Iniciar espaço de trabalho a partir da issue",
-        "30c1242f3a": "Copiar identificador",
-        "9a9a884236": "Copiar URL",
-        "97c19a84f1": "Copiar URL do Linear",
-        "f63ef94ea8": "Issues",
-        "f6c6381593": "Copiar prompt",
-        "5d670ec8dc": "Copiar nome de branch sugerido",
-        "937ba6ad9a": "Carregando projetos",
-        "db3f269d98": "Buscar projetos",
-        "b51276c8d6": "Projeto",
-        "8b5b593053": "Falha ao atualizar o projeto",
-        "f9d4ef9807": "Projeto atualizado",
-        "38b80780c2": "Falha ao carregar os projetos",
-        "42589845bc": "Criar",
-        "c182e02de5": "Título da sub-issue",
-        "8c55d6696a": "Adicionar sub-issues",
-        "b25e453c9d": "Falha ao criar a sub-issue",
-        "aeed19d003": "{{value0}} criada",
-        "9a1317cdd3": "Falha ao carregar a sub-issue",
-        "61f424f8ca": "Issue do Linear",
-        "ca8778c124": "Desconhecido",
-        "65239a714b": "Linear",
-        "76ffd3c937": "Busque um projeto para adicionar.",
-        "c11b4e3cc2": "Nenhum projeto encontrado.",
-        "519c3587f3": "Adicionar ao projeto",
-        "openAttachedWorkspace": "Abrir espaço de trabalho anexado à issue",
-        "openWorkspace": "Abrir espaço de trabalho",
-        "openOnLinear": "Abrir no Linear",
-        "moreWorkspaceActions": "Mais ações de espaço de trabalho da issue",
-        "startNewWorkspace": "Iniciar novo espaço de trabalho",
-        "workspaceSection": "Espaço de Trabalho",
-        "noWorkspaceYet": "Nenhum ainda",
-        "issueDescriptionLabel": "Descrição da issue",
-        "namedUserUpdatedIssue": "{{name}} atualizou a issue · {{time}}",
-        "someoneUpdatedIssue": "Alguém atualizou a issue · {{time}}"
-      },
       "WorktreeJumpPalette": {
         "ac037cfac2": "Mover",
         "75499e01d9": "Fechar",
@@ -16502,43 +16037,6 @@
         "activityMonitorCount_one": "Monitorando {{count}} tarefa em segundo plano",
         "activityMonitorCount_other": "Monitorando {{count}} tarefas em segundo plano",
         "activityMonitorCount_many": "Monitorando {{count}} tarefas em segundo plano"
-      },
-      "LinearItemDrawer": {
-        "04008e6c46": "Iniciar espaço de trabalho",
-        "a4fcc57522": "Ainda sem comentários.",
-        "fde849b2b6": "Comentários",
-        "9dc54172db": "Fechar · Esc",
-        "0190b760c1": "Abrir no Linear",
-        "04a442f796": "Pré-visualize e edite a issue do Linear selecionada.",
-        "d369841269": "Enviar comentário",
-        "2fcff829a8": "Adicione um comentário…",
-        "2820f0f0f0": "Deixe um comentário...",
-        "6ab35eafd5": "Falha ao adicionar o comentário",
-        "367f828482": "Nenhum rótulo encontrado",
-        "cddd9b04a7": "Carregando rótulos",
-        "23886c7eec": "Adicionar rótulo",
-        "7f7b89b631": "Rótulos: {{value0}}",
-        "b2376d0179": "Carregando membros",
-        "b5675b0694": "Salvar",
-        "ceeb8c6153": "Limpar",
-        "fbb90300e2": "Estimativa personalizada",
-        "780ea6ed89": "Nenhum estado encontrado",
-        "59b6cd3706": "Carregando estados",
-        "64bfffc4dd": "Rótulos",
-        "dd304de85a": "Propriedades",
-        "0be31fef8e": "A estimativa deve ser um número inteiro não negativo",
-        "48e17e8cbd": "Desconhecido",
-        "858d0630da": "Fechar pré-visualização",
-        "39883467f4": "Issue do Linear",
-        "fda549766e": "{{value0}} para comentar",
-        "d71cd3003e": "+ Responsável",
-        "commentTooLarge": "O comentário é muito grande para ser enviado com segurança.",
-        "openAttachedWorkspace": "Abrir espaço de trabalho anexado à issue",
-        "openWorkspace": "Abrir espaço de trabalho",
-        "moreWorkspaceActions": "Mais ações de espaço de trabalho da issue",
-        "startNewWorkspace": "Iniciar novo espaço de trabalho",
-        "setEstimate": "Definir estimativa",
-        "estimateValue": "Estimativa {{estimate}}"
       },
       "repo": {
         "NestedRepoChecklist": {
@@ -16777,26 +16275,6 @@
         "hostCouldNotOpenPath": "O host não conseguiu abrir este caminho de arquivo.",
         "chooseFileNotDirectory": "Escolha um arquivo em vez de um diretório."
       },
-      "LinearIssueMarkdownDescriptionEditor": {
-        "d9c47069ef": "Markdown",
-        "a7301a11f3": "salvar",
-        "632096eb1c": "Link",
-        "340160f4e8": "Remover link",
-        "9eaf02ac01": "Citação",
-        "e2a0267c8c": "Lista de Verificação",
-        "d6b2f3d35b": "Lista numerada",
-        "c82917e06e": "Lista com marcadores",
-        "ad1869bd54": "Código inline",
-        "28fd951b83": "Tachado",
-        "5666b4493d": "Itálico",
-        "caa88f50d0": "Negrito",
-        "dddaa7a0a6": "Título 2",
-        "e3f741d258": "Título 1",
-        "68a41d5665": "Texto do corpo",
-        "7c52151156": "Formatação da descrição da issue",
-        "5c16ec8f14": "URL do link",
-        "4f2fddc2b7": "Nenhuma descrição fornecida."
-      },
       "Terminal": {
         "73768427cf": "Fechar",
         "f82e9f02df": "Cancelar",
@@ -16986,20 +16464,6 @@
           }
         }
       },
-      "linear-issue-attribute-filter-sections": {
-        "status": "Status",
-        "priority": "Prioridade",
-        "assignee": "Responsável",
-        "labels": "Rótulos",
-        "countSelected": "{{count}} selecionado(s)",
-        "partialCoverageMarker": "· parcial",
-        "selected": "selecionado",
-        "searchPriority": "Filtrar prioridade…",
-        "searchStatus": "Filtrar status…",
-        "searchLabels": "Filtrar rótulos…",
-        "searchAssignee": "Filtrar responsável…",
-        "back": "Voltar"
-      },
       "diff": {
         "comments": {
           "DiffCommentCard": {
@@ -17139,16 +16603,6 @@
           }
         }
       },
-      "linear-issue-attribute-filter-dropdowns": {
-        "removeFilter": "Remover filtro de {{value0}}",
-        "teamRequired": "Selecione uma equipe para carregar status, responsáveis e rótulos para este espaço de trabalho.",
-        "filters": "Filtros",
-        "allWorkspacesTitle": "Selecione um espaço de trabalho",
-        "allWorkspacesBody": "Os filtros de status, responsável e rótulo usam IDs de um único espaço de trabalho do Linear. Escolha um espaço de trabalho para filtrar por esses atributos.",
-        "clearAll": "Limpar todos os filtros",
-        "partialCoverage": "parcial",
-        "partialCoverageTitle": "Algumas equipes podem ser deixadas de fora deste filtro. Abra Filtros para detalhes."
-      },
       "LinuxPackageInstallRecoveryCard": {
         "e3de29c86a": "Mostrar Pacote",
         "55c86654b7": "Copiar Comando de Instalação",
@@ -17197,11 +16651,6 @@
           }
         }
       },
-      "LinearIssueTextEditor": {
-        "947ba2d6f4": "para salvar",
-        "04d73b72dc": "Título da issue",
-        "1e08a1ec80": "O título é obrigatório"
-      },
       "native": {
         "chat": {
           "NativeChatLaunchRetry": {
@@ -17248,12 +16697,6 @@
             "7377483644": "Este espaço de trabalho"
           }
         }
-      },
-      "linear-issue-attribute-filter-coverage-notice": {
-        "statusPartialTeamCoverage": "Filtrando {{value0}} de {{value1}} status de equipe — as issues das equipes restantes não estão incluídas.",
-        "labelsPartialTeamCoverage": "Filtrando {{value0}} de {{value1}} rótulos de equipe — as issues das equipes restantes não estão incluídas.",
-        "statusAtIdLimit": "Filtrando o máximo que isso pode suportar: {{value0}} status de equipe. Linhas escolhidas além disso são deixadas de fora.",
-        "labelsAtIdLimit": "Filtrando o máximo que isso pode suportar: {{value0}} rótulos de equipe. Linhas escolhidas além disso são deixadas de fora."
       },
       "BrowserPane": {
         "streamConnectionLost": "Conexão perdida com o servidor remoto.",
@@ -17456,9 +16899,6 @@
         "unverifiable": "Sem atualização recente",
         "unconfirmed": "Não foi possível confirmar",
         "permission": "Requer atenção"
-      },
-      "issueComments": {
-        "you": "Você"
       },
       "ZoomOverlay": {
         "uiZoom": "Zoom da interface",
@@ -19823,13 +19263,6 @@
       "stepUnpack": "Descompactar",
       "stepCheck": "Verificar"
     },
-    "linearWorkspacePicker": {
-      "search": "Pesquisar espaços de trabalho do Linear",
-      "empty": "Nenhum espaço de trabalho encontrado.",
-      "label": "Espaço de trabalho do Linear",
-      "all": "Todos os espaços de trabalho do Linear",
-      "unavailable": "Espaço de trabalho do Linear indisponível"
-    },
     "orchestration": {
       "workerAutoClose": {
         "keepOpen": "Manter aberto",
@@ -20564,8 +19997,7 @@
       "commentHelp": "Aceita Markdown. Enter ou {{shortcut}} para salvar · Shift+Enter para uma nova linha.",
       "kind": {
         "github_pr": "PR do GitHub",
-        "github_issue": "Issue do GitHub",
-        "linear_task": "Tarefa do Linear"
+        "github_issue": "Issue do GitHub"
       },
       "mrReference": "MR !{{number}}",
       "prReference": "PR #{{number}}",
@@ -20589,11 +20021,6 @@
       "seenIn": "Visto em {{label}}",
       "unavailableTab": "Aba indisponível",
       "sessions": "Sessões e terminais",
-      "linearModeRequired": "Selecione Inteligente ou Linear para carregar esta issue.",
-      "loadingLinear": "Carregando issue do Linear…",
-      "linearConnectRequired": "Conecte o Linear nas Configurações para vincular esta issue.",
-      "linearReadFailed": "Não foi possível carregar esta issue do Linear. Verifique a URL e o espaço de trabalho conectado.",
-      "retrySource": "Tentar novamente",
       "lastKnownStatus": "Último status conhecido",
       "reviewTarget": "Destino: {{branch}}",
       "reviewUrlRequired": "Cole a URL da revisão para verificar seu repositório e provedor.",
@@ -21269,39 +20696,7 @@
   },
   "taskProviders": {
     "linear": {
-      "updateAccess": "Atualizar acesso",
-      "addAccess": "Adicionar acesso ao Linear",
-      "fetchMore": "Buscar mais",
-      "connectionFailed": "Falha na conexão",
-      "listLabel": "Lista do Linear",
-      "projectNotFound": "O projeto não foi encontrado.",
-      "issuesLoadFailed": "Não foi possível carregar as issues do Linear.",
-      "apiKeyHint": "Cole uma chave de API pessoal do espaço de trabalho do Linear que deseja usar no Orca. Se ele já estiver conectado, o Orca substituirá a chave armazenada.",
-      "remoteKeyStorage": "Esta chave é armazenada pelo ambiente de execução remoto ativo.",
-      "localKeyStorage": "As chaves do ambiente de execução local são armazenadas neste dispositivo com o armazenamento criptografado do Electron quando disponível.",
-      "commentsLoadFailed": "Não foi possível carregar os comentários.",
-      "updateWorkspaceAccess": "Atualizar acesso ao Linear para {{workspace}}",
-      "workspaceApiKeyHint": "Cole uma chave de API pessoal de {{workspace}}. Se ele já estiver conectado, o Orca substituirá a chave armazenada.",
-      "connect": "Conectar",
-      "descriptionUpdateFailed": "Falha ao atualizar a descrição",
-      "titleUpdateFailed": "Falha ao atualizar o título",
-      "truncated": {
-        "issues_one": "Mostrando {{count}} issue do início da lista. Pesquise ou abra o Linear para ver a lista completa.",
-        "issues_other": "Mostrando as primeiras {{count}} issues. Pesquise ou abra o Linear para ver a lista completa.",
-        "issues_many": "Mostrando as primeiras {{count}} issues. Pesquise ou abra o Linear para ver a lista completa.",
-        "projectIssues_one": "Mostrando {{count}} issue do início da lista do projeto. Pesquise ou abra o Linear para ver a lista completa.",
-        "projectIssues_other": "Mostrando as primeiras {{count}} issues do projeto. Pesquise ou abra o Linear para ver a lista completa.",
-        "projectIssues_many": "Mostrando as primeiras {{count}} issues do projeto. Pesquise ou abra o Linear para ver a lista completa.",
-        "projects_one": "Mostrando {{count}} projeto do início da lista. Pesquise ou abra o Linear para ver a lista completa.",
-        "projects_other": "Mostrando os primeiros {{count}} projetos. Pesquise ou abra o Linear para ver a lista completa.",
-        "projects_many": "Mostrando os primeiros {{count}} projetos. Pesquise ou abra o Linear para ver a lista completa.",
-        "viewIssues_one": "Mostrando {{count}} issue do início da lista da visualização. Pesquise ou abra o Linear para ver a lista completa.",
-        "viewIssues_other": "Mostrando as primeiras {{count}} issues da visualização. Pesquise ou abra o Linear para ver a lista completa.",
-        "viewIssues_many": "Mostrando as primeiras {{count}} issues da visualização. Pesquise ou abra o Linear para ver a lista completa.",
-        "views_one": "Mostrando {{count}} visualização do início da lista. Pesquise ou abra o Linear para ver a lista completa.",
-        "views_other": "Mostrando as primeiras {{count}} visualizações. Pesquise ou abra o Linear para ver a lista completa.",
-        "views_many": "Mostrando as primeiras {{count}} visualizações. Pesquise ou abra o Linear para ver a lista completa."
-      }
+      "issuesLoadFailed": "Não foi possível carregar as issues do Linear."
     },
     "errors": {
       "linear": {

@@ -1,8 +1,7 @@
 import { resolveWorkItemSourceRow } from './work-item-source-selection'
-import { useCallback, useEffect, useMemo } from 'react'
+import { useCallback, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { isSmartWorkspaceSourceQueryWithinLimit } from '../../../../../shared/new-workspace/smart-workspace-source-query'
-import { parseBoundedSmartWorkspaceLinearIssueUrlIntent } from '../../../../../shared/new-workspace/smart-workspace-linear-intent'
 import {
   EMPTY_REPO_SEARCH_REPOS,
   type NormalizedWorkItemSourceSearchProps,
@@ -34,74 +33,34 @@ export function useWorkItemSourceSearch({
     crossRepoSwitchTarget
   }
   const foundation = useWorkItemSourceFoundation(normalizedProps)
-  const { linearLoading, setLinearUrlLoadingFeedbackQuery } = foundation
-  const linearUrlIntent = useMemo(
-    () => parseBoundedSmartWorkspaceLinearIssueUrlIntent(foundation.value),
-    [foundation.value]
-  )
-  const linearUrlIntentOwnsInput =
-    linearUrlIntent !== null && (foundation.mode === 'smart' || foundation.mode === 'linear')
-  const linearQuery = linearUrlIntentOwnsInput ? foundation.value : foundation.debouncedQuery
   const sourceQueryWithinLimit = useMemo(
     () => isSmartWorkspaceSourceQueryWithinLimit(foundation.debouncedQuery),
     [foundation.debouncedQuery]
   )
-  const linearQueryWithinLimit = useMemo(
-    () => isSmartWorkspaceSourceQueryWithinLimit(linearQuery),
-    [linearQuery]
-  )
-  useEffect(() => {
-    if (!linearUrlIntentOwnsInput || !linearLoading) {
-      setLinearUrlLoadingFeedbackQuery(null)
-      return
-    }
-    setLinearUrlLoadingFeedbackQuery(null)
-    const timer = window.setTimeout(() => setLinearUrlLoadingFeedbackQuery(linearQuery), 200)
-    return () => window.clearTimeout(timer)
-  }, [linearLoading, setLinearUrlLoadingFeedbackQuery, linearQuery, linearUrlIntentOwnsInput])
   const shouldQueryGithub =
     sourceQueryWithinLimit &&
     !repoBackedSourcesDisabled &&
-    !linearUrlIntentOwnsInput &&
     !textOnly &&
     foundation.repoBackedSearchTargets.length > 0 &&
     (foundation.mode === 'smart' || foundation.mode === 'github')
-  const shouldQueryLinear =
-    linearQueryWithinLimit &&
-    !textOnly &&
-    foundation.linearAvailable &&
-    (foundation.mode === 'smart' || foundation.mode === 'linear')
-
   useSmartWorkspaceGithubSearch({
     foundation,
     sourceQueryWithinLimit,
     shouldQueryGithub
   })
-  useSmartWorkspaceSecondarySearches({
-    foundation,
-    shouldQueryLinear,
-    linearQuery,
-    linearUrlIntent,
-    linearUrlIntentOwnsInput
-  })
-  const presentation = useWorkItemSourcePresentation(foundation, {
-    linearUrlIntent,
-    linearUrlIntentOwnsInput,
-    linearQuery
-  })
+  useSmartWorkspaceSecondarySearches({ foundation })
+  const presentation = useWorkItemSourcePresentation(foundation)
   const resolveRow = useCallback(
     (row: (typeof presentation.rows)[number]) =>
       resolveWorkItemSourceRow(row, {
-        github: foundation.githubSourceContext,
-        linear: foundation.linearSourceContext
+        github: foundation.githubSourceContext
       }),
-    [foundation.githubSourceContext, foundation.linearSourceContext]
+    [foundation.githubSourceContext]
   )
   return {
     ...foundation,
     ...presentation,
-    resolveRow,
-    linearStatusId: foundation.linearStatusId
+    resolveRow
   }
 }
 

@@ -30,19 +30,9 @@ type IssueSourceActionsInput = Pick<
 >
 
 import { useCallback, useMemo } from 'react'
-import type { LinearIssue } from '../../../../../shared/linear/issue-types'
 import '@/components/sidebar/workspace-creation/folder/folder-workspace-source-repos'
-import {
-  buildLinearWorkspaceSource as toLinearLinkedWorkItem,
-  buildWorkspaceSourceSelection,
-  shouldApplyWorkspaceSourceAutoName
-} from '../../../../../shared/new-workspace/workspace-source'
-import {
-  getLinkedItemDisplayName,
-  getSmartNameSelection as getFolderSmartNameSelection
-} from '@/components/sidebar/workspace-creation/folder/folder-workspace-source-selection'
-import { getLinearLinkedWorkItemBranchName } from '@/lib/work-items/linear/linear-linked-work-item'
-import { getLinearIssueWorkspaceName } from '../../../../../shared/workspace/naming/workspace-name'
+import { buildWorkspaceSourceSelection } from '../../../../../shared/new-workspace/workspace-source'
+import { getSmartNameSelection as getFolderSmartNameSelection } from '@/components/sidebar/workspace-creation/folder/folder-workspace-source-selection'
 import '@/lib/workspace/creation/new-workspace'
 import type { SmartWorkspaceNameSelection } from '@/components/new-workspace/name-field/smart-workspace-name-field-model'
 
@@ -74,73 +64,6 @@ export function useIssueSourceActions(input: IssueSourceActionsInput) {
     setStartFromResetHint,
     smartSourceSelectionRef
   } = input
-
-  const handleSmartLinearIssueSelect = useCallback(
-    (issue: LinearIssue): void => {
-      smartSourceSelectionRef.current = null
-      if (isProjectGroupTarget) {
-        const linkedItem = toLinearLinkedWorkItem(issue)
-        setLinkedIssue('')
-        setLinkedPR(null)
-        setLinkedTaskSourceContext(null)
-        setLinkedWorkItem(linkedItem)
-        const suggestedName =
-          getLinkedItemDisplayName(linkedItem) ?? getLinearIssueWorkspaceName(issue)
-        if (
-          shouldApplyWorkspaceSourceAutoName({
-            currentName: name,
-            lastAutoName: lastAutoNameRef.current,
-            lookupTextIsQuery: !linkedWorkItem
-          }) ||
-          (!linkedWorkItem && name.trim().toLowerCase() === issue.identifier.toLowerCase())
-        ) {
-          setName(suggestedName)
-          lastAutoNameRef.current = suggestedName
-        }
-        return
-      }
-      setLinkedIssue('')
-      setLinkedPR(null)
-      setLinkedTaskSourceContext(null)
-      const linkedLinearIssue = toLinearLinkedWorkItem(issue)
-      setLinkedWorkItem(linkedLinearIssue)
-      const suggestedName = getLinearIssueWorkspaceName(issue)
-      // Treat typed Linear identifiers as lookup text too, rather than user-owned names.
-      if (
-        shouldApplyWorkspaceSourceAutoName({
-          currentName: name,
-          lastAutoName: lastAutoNameRef.current,
-          lookupTextIsQuery: !linkedWorkItem
-        }) ||
-        (!linkedWorkItem && name.trim().toLowerCase() === issue.identifier.toLowerCase())
-      ) {
-        setName(suggestedName)
-        lastAutoNameRef.current = suggestedName
-      }
-      const linearBranchName = getLinearLinkedWorkItemBranchName(linkedLinearIssue)
-      setBranchNameOverride(linearBranchName)
-      setBranchNameOverridePreservesNameEdits(Boolean(linearBranchName))
-      setForkPushWarning(null)
-      branchAutoNameRef.current = linearBranchName ?? ''
-      // Source selection must not inject user instructions through note prefill; match GitHub behavior.
-    },
-    [
-      isProjectGroupTarget,
-      name,
-      linkedWorkItem,
-      branchAutoNameRef,
-      lastAutoNameRef,
-      setBranchNameOverride,
-      setBranchNameOverridePreservesNameEdits,
-      setForkPushWarning,
-      setLinkedIssue,
-      setLinkedPR,
-      setLinkedTaskSourceContext,
-      setLinkedWorkItem,
-      setName,
-      smartSourceSelectionRef
-    ]
-  )
 
   const handleClearSmartNameSelection = useCallback((): void => {
     smartSourceSelectionRef.current = null
@@ -206,7 +129,6 @@ export function useIssueSourceActions(input: IssueSourceActionsInput) {
   }, [baseBranch, baseBranchNamesWorkspace, isProjectGroupTarget, linkedWorkItem])
 
   return {
-    handleSmartLinearIssueSelect,
     handleClearSmartNameSelection,
     smartNameSelection
   }

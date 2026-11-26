@@ -1,5 +1,3 @@
-import '@/store/slices/linear/linear-issue-read'
-import { consumeLinearIssueRead } from '@/store/slices/linear/linear-issue-read-lifecycle'
 import { useEffect, useMemo } from 'react'
 import { getRepoExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
 import {
@@ -32,11 +30,7 @@ export function useWorktreeCardLifecycleEffects({
   hoverDetailsOpen,
   showIssue,
   issueCacheKey,
-  fetchIssue,
-  showLinearIssue,
-  linearSourceContext,
-  linearWorkspaceId,
-  fetchLinearIssue
+  fetchIssue
 }: Pick<WorktreeCardProps, 'worktree' | 'repo'> &
   Pick<
     ReviewDetails,
@@ -45,17 +39,11 @@ export function useWorktreeCardLifecycleEffects({
     | 'cachedBranchFallbackGitHubPRNumber'
     | 'branch'
     | 'issueCacheKey'
-    | 'linearSourceContext'
-    | 'linearWorkspaceId'
   > &
-  Pick<
-    Foundation,
-    'fetchHostedReviewForBranch' | 'newCardStyle' | 'fetchIssue' | 'fetchLinearIssue'
-  > & {
+  Pick<Foundation, 'fetchHostedReviewForBranch' | 'newCardStyle' | 'fetchIssue'> & {
     shouldRefreshHostedReview: boolean
     hoverDetailsOpen: boolean
     showIssue: boolean
-    showLinearIssue: boolean
   }): void {
   const { linkedIssue } = worktree
   // Keyed on the URL string so worktree refreshes don't restart the issue poll.
@@ -153,51 +141,5 @@ export function useWorktreeCardLifecycleEffects({
     issueRepository,
     fetchIssue,
     issueCacheKey
-  ])
-
-  useEffect(() => {
-    if (!worktree.linkedLinearIssue || !showLinearIssue) {
-      return
-    }
-    const controller = new AbortController()
-    void consumeLinearIssueRead(
-      fetchLinearIssue(worktree.linkedLinearIssue, linearWorkspaceId, {
-        sourceContext: linearSourceContext
-      }),
-      () => !controller.signal.aborted,
-      undefined,
-      controller.signal
-    ).catch(() => {})
-    return () => controller.abort()
-  }, [
-    worktree.linkedLinearIssue,
-    fetchLinearIssue,
-    showLinearIssue,
-    linearSourceContext,
-    linearWorkspaceId
-  ])
-
-  useEffect(() => {
-    if (!newCardStyle || !hoverDetailsOpen || showLinearIssue || !worktree.linkedLinearIssue) {
-      return
-    }
-    const controller = new AbortController()
-    void consumeLinearIssueRead(
-      fetchLinearIssue(worktree.linkedLinearIssue, linearWorkspaceId, {
-        sourceContext: linearSourceContext
-      }),
-      () => !controller.signal.aborted,
-      undefined,
-      controller.signal
-    ).catch(() => {})
-    return () => controller.abort()
-  }, [
-    newCardStyle,
-    hoverDetailsOpen,
-    showLinearIssue,
-    worktree.linkedLinearIssue,
-    linearSourceContext,
-    linearWorkspaceId,
-    fetchLinearIssue
   ])
 }

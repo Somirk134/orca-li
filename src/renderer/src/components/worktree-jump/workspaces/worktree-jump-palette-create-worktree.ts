@@ -19,7 +19,6 @@ import { getIndexedRepoMap } from '@/store/repos/repository-catalog-index'
 import { useAppStore } from '@/store/index'
 import { isGitRepoKind } from '../../../../../shared/repository/repo-kind'
 import { buildTaskSourceContextFromRepo } from '../../../../../shared/work-items/task-source-context'
-import { buildLinearIssueComposerData } from '@/lib/work-items/linear/linear-linked-work-item'
 import { isWorktreePaletteCreateActivationAllowed } from '@/lib/workspace/search/worktrees/worktree-palette-create-action'
 
 export function createWorktreeJumpPaletteWorktreeHandler({
@@ -31,8 +30,6 @@ export function createWorktreeJumpPaletteWorktreeHandler({
   focusFallbackSurface,
   githubLookupRef,
   liveQueryRef,
-  linearIssueUrlIntent,
-  linearLookupRef,
   openModal,
   prefetchCreateWorkspaceBaseForComposer,
   preserveCreateLookupOnCloseRef,
@@ -69,57 +66,6 @@ export function createWorktreeJumpPaletteWorktreeHandler({
       queueMicrotask(() =>
         openModal('new-workspace-composer', { ...data, creationSource: 'command_palette' })
       )
-    }
-
-    if (linearIssueUrlIntent) {
-      const lookup = linearLookupRef.current
-      if (!lookup || lookup.query !== trimmed) {
-        return
-      }
-      const lease = lookup.lease
-      let unsubscribe = () => {}
-      const schedule = () => {
-        const view = lease.currentView()
-        if (view.kind === 'abandoned') {
-          unsubscribe()
-          return
-        }
-        if (view.kind === 'loading') {
-          return
-        }
-        queueMicrotask(() => {
-          lease.commit(view, false, (_, preview) => {
-            if (
-              !preview ||
-              linearLookupRef.current !== lookup ||
-              liveQueryRef.current.trim() !== trimmed ||
-              useAppStore.getState().activeModal !== 'worktree-palette'
-            ) {
-              return false
-            }
-            const data = preview.issue
-              ? {
-                  ...buildLinearIssueComposerData(preview.issue, preview.sourceContext),
-                  ...(preview.initialRepoId ? { initialRepoId: preview.initialRepoId } : {})
-                }
-              : preview.initialRepoId
-                ? { prefilledName: trimmed, initialRepoId: preview.initialRepoId }
-                : { prefilledName: trimmed }
-            unsubscribe()
-            skipRestoreFocusRef.current = true
-            prefetchCreateWorkspaceBaseForComposer(
-              typeof data.initialRepoId === 'string' ? data.initialRepoId : undefined
-            )
-            closeModal()
-            recordFeatureInteraction('cmd-j-create-workspace')
-            openModal('new-workspace-composer', { ...data, creationSource: 'command_palette' })
-            return true
-          })
-        })
-      }
-      unsubscribe = lease.subscribe(schedule)
-      schedule()
-      return
     }
 
     if (ghLink) {

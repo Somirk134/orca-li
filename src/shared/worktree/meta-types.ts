@@ -1,5 +1,5 @@
 import type { ExecutionHostId } from '../execution-host/execution-host'
-import type { TaskSourceContext } from '../work-items/task-source-context'
+import type { StoredTaskSourceContext } from '../work-items/task-source-context'
 import type { EphemeralVmCheckoutMode } from '../workspace-setup/orca-yaml-hook-types'
 import type {
   AutomationWorkspaceProvenance,
@@ -58,7 +58,7 @@ export type WorktreeMeta = {
   linkedGiteaPR?: number | null
   linkedWorkItem?: WorkspaceLinkedItem | null
   linkedItems?: WorkspaceAttachment[]
-  linkedTaskSourceContext?: TaskSourceContext | null
+  linkedTaskSourceContext?: StoredTaskSourceContext | null
   isArchived: boolean
   /** Set while archived with the checkout removed from disk; restore recreates it from this branch. */
   archivedCheckout?: ArchivedCheckout

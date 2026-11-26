@@ -1,8 +1,6 @@
 import React from 'react'
-import { isIntegrationCredentialDecryptionError } from '../../../../../shared/secure-storage/integration-credential-errors'
 import { CommandGroup, CommandItem, CommandList } from '@/components/ui/command'
 import { useTranslate } from '@/i18n/use-translate'
-import { cn } from '@/lib/class-names'
 import { translateSmartWorkspaceEmptyHint } from './smart-workspace-empty-hint'
 import { RowIcon, RowLabel } from './smart-workspace-source-row-content'
 import type { RowEntry } from '../name-field/smart-workspace-name-field-model'
@@ -17,18 +15,7 @@ export function SmartWorkspaceSourceResultList({
   isRowDisabled,
   focusBehavior
 }: {
-  model: Pick<
-    WorkItemSourceSearch,
-    | 'mode'
-    | 'typedTextActionRow'
-    | 'loading'
-    | 'searchResultRows'
-    | 'linearStatusChecked'
-    | 'linearStatus'
-    | 'linearReadError'
-    | 'reserveLinearLoadingResults'
-    | 'showLinearUrlLoadingFeedback'
-  >
+  model: Pick<WorkItemSourceSearch, 'mode' | 'typedTextActionRow' | 'loading' | 'searchResultRows'>
   onSelect: (row: RowEntry) => void
   isLinked?: (row: RowEntry) => boolean
   beforeResults?: React.ReactNode
@@ -37,21 +24,7 @@ export function SmartWorkspaceSourceResultList({
   focusBehavior?: 'page'
 }): React.JSX.Element {
   const t = useTranslate()
-  const {
-    mode,
-    typedTextActionRow,
-    loading,
-    searchResultRows,
-    linearStatusChecked,
-    linearStatus,
-    reserveLinearLoadingResults,
-    showLinearUrlLoadingFeedback,
-    linearReadError
-  } = model
-  // Why: only the Linear tab speaks for Linear; Smart lists what the other sources return.
-  const visibleLinearReadError = mode === 'linear' ? linearReadError : null
-  const credentialError =
-    visibleLinearReadError && isIntegrationCredentialDecryptionError(visibleLinearReadError)
+  const { mode, typedTextActionRow, loading, searchResultRows } = model
   return (
     <CommandList className="!max-h-none min-h-0 flex-1" data-focus-behavior={focusBehavior}>
       {beforeResults}
@@ -77,57 +50,15 @@ export function SmartWorkspaceSourceResultList({
           </CommandItem>
         </div>
       ) : null}
-      {visibleLinearReadError && !loading ? (
-        <div role="status" aria-live="polite" className="px-3 py-6 text-center text-xs">
-          {credentialError ? (
-            <>
-              <p className="font-medium text-foreground">
-                {t(
-                  'auto.components.new.workspace.SmartWorkspaceNameField.linearLoginUnreadableTitle',
-                  'Reconnect Linear'
-                )}
-              </p>
-              <p className="mt-0.5 text-muted-foreground">
-                {t(
-                  'auto.components.new.workspace.SmartWorkspaceNameField.linearLoginUnreadableBody',
-                  'Unable to read saved Linear login. Reconnect it in Settings.'
-                )}
-              </p>
-            </>
-          ) : (
-            <p className="text-muted-foreground">{visibleLinearReadError}</p>
-          )}
-        </div>
-      ) : null}
-      {reserveLinearLoadingResults ? (
-        <div
-          aria-hidden="true"
-          className={cn('space-y-1 p-1', !showLinearUrlLoadingFeedback && 'invisible')}
-        >
-          {[0, 1, 2].map((index) => (
-            <div
-              key={index}
-              className={cn(
-                'h-8 rounded bg-muted/40',
-                showLinearUrlLoadingFeedback && 'animate-pulse'
-              )}
-            />
-          ))}
-        </div>
-      ) : loading && searchResultRows.length === 0 ? (
+      {loading && searchResultRows.length === 0 ? (
         <div className="space-y-1 p-1">
           {[0, 1, 2].map((index) => (
             <div key={index} className="h-8 animate-pulse rounded bg-muted/40" />
           ))}
         </div>
-      ) : searchResultRows.length === 0 && !typedTextActionRow && !visibleLinearReadError ? (
+      ) : searchResultRows.length === 0 && !typedTextActionRow ? (
         <div className="px-3 py-6 text-center text-xs text-muted-foreground">
-          {mode === 'linear' && linearStatusChecked && !linearStatus.connected
-            ? t(
-                'auto.components.new.workspace.SmartWorkspaceNameField.3e8bb1176a',
-                'Connect Linear in Settings to search issues.'
-              )
-            : (emptyHint ?? translateSmartWorkspaceEmptyHint(mode))}
+          {emptyHint ?? translateSmartWorkspaceEmptyHint(mode)}
         </div>
       ) : searchResultRows.length > 0 ? (
         <CommandGroup>

@@ -264,14 +264,12 @@ function NotificationAction(): React.JSX.Element {
 
 function TaskSourcesAction(): React.JSX.Element {
   const refreshPreflightStatus = useAppStore((s) => s.refreshPreflightStatus)
-  const checkLinearConnection = useAppStore((s) => s.checkLinearConnection)
   const settings = useAppStore((s) => s.settings)
   const providerRuntimeContextKey = getProviderRuntimeContextKey(settings)
 
   useEffect(() => {
     void refreshPreflightStatus()
-    void checkLinearConnection()
-  }, [refreshPreflightStatus, checkLinearConnection, providerRuntimeContextKey])
+  }, [refreshPreflightStatus, providerRuntimeContextKey])
 
   return (
     <div className="space-y-5">

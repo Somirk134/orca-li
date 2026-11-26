@@ -28,40 +28,20 @@ export function applyWorktreeNavViewEntry(entry: WorktreeNavHistoryViewEntry): v
         ...state.taskPageData,
         openGitHubWorkItem: undefined,
         openGitHubSourceContext: undefined,
-        openGitHubInitialTab: undefined,
-        openLinearIssue: undefined,
-        openLinearSourceContext: undefined
-      }
-    }))
-    return
-  }
-  if (entry.source === 'github') {
-    useAppStore.setState((state) => ({
-      activeView: 'tasks',
-      taskPageData: {
-        ...state.taskPageData,
-        taskSource: 'github',
-        preselectedRepoId: entry.workItem.repoId,
-        openGitHubWorkItem: entry.workItem,
-        openGitHubSourceContext: entry.sourceContext,
-        openGitHubInitialTab: entry.initialTab,
-        openLinearIssue: undefined,
-        openLinearSourceContext: undefined
+        openGitHubInitialTab: undefined
       }
     }))
     return
   }
   useAppStore.setState((state) => ({
     activeView: 'tasks',
-    githubTaskDrawerWorkItem: null,
     taskPageData: {
       ...state.taskPageData,
-      taskSource: 'linear',
-      openGitHubWorkItem: undefined,
-      openGitHubSourceContext: undefined,
-      openGitHubInitialTab: undefined,
-      openLinearIssue: entry.issue,
-      openLinearSourceContext: entry.sourceContext
+      taskSource: 'github',
+      preselectedRepoId: entry.workItem.repoId,
+      openGitHubWorkItem: entry.workItem,
+      openGitHubSourceContext: entry.sourceContext,
+      openGitHubInitialTab: entry.initialTab
     }
   }))
 }

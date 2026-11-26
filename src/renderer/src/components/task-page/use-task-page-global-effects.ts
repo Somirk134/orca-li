@@ -1,4 +1,4 @@
-import type { TaskPageLinearIssueCreationModel } from './linear/creation/use-task-page-linear-issue-creation'
+import type { TaskPageGitHubIssueCreationModel } from './github/issue-creation/use-task-page-github-issue-creation'
 import { useEffect } from 'react'
 import { addAppKeyListener, removeAppKeyListener } from '@/lib/keyboard/app-keyboard-router'
 import { hasVisibleOverlay } from '@/lib/overlay-interaction/visible-overlay'
@@ -12,39 +12,29 @@ function isTextEntryTarget(target: HTMLElement): boolean {
   )
 }
 
-export function useTaskPageGlobalEffects(model: TaskPageLinearIssueCreationModel) {
+export function useTaskPageGlobalEffects(model: TaskPageGitHubIssueCreationModel) {
   const {
     closeTaskPage,
     closeTaskDetailPage,
-    taskSource,
     activeModal,
-    linearStatusContextKey,
     preflightStatusChecked,
     preflightStatusContextKey,
-    checkLinearConnection,
     refreshPreflightStatus,
     expectedPreflightContextKey,
 
-    providerRuntimeContextKey,
     preflightStatusCurrent,
-    linearStatusReady,
 
     githubListPending,
     tasksRefreshing,
     tasksFiltering,
     dialogWorkItem,
-    newIssueOpen,
-    selectedLinearIssue,
-
-    newLinearIssueOpen
+    newIssueOpen
   } = model
   const githubTasksBusy = githubListPending || tasksRefreshing || tasksFiltering
-  const detailPageOpen =
-    (taskSource === 'github' && Boolean(dialogWorkItem)) ||
-    (taskSource === 'linear' && Boolean(selectedLinearIssue))
+  const detailPageOpen = Boolean(dialogWorkItem)
   useEffect(() => {
     // Why: when a modal is open, let it own Esc dismissal.
-    if (newIssueOpen || newLinearIssueOpen || activeModal !== 'none') {
+    if (newIssueOpen || activeModal !== 'none') {
       return
     }
     const onKeyDown = (event: KeyboardEvent): void => {
@@ -83,28 +73,14 @@ export function useTaskPageGlobalEffects(model: TaskPageLinearIssueCreationModel
     }
     addAppKeyListener('keydown', onKeyDown)
     return () => removeAppKeyListener('keydown', onKeyDown)
-  }, [
-    activeModal,
-    closeTaskDetailPage,
-    closeTaskPage,
-    detailPageOpen,
-    newIssueOpen,
-    newLinearIssueOpen
-  ])
+  }, [activeModal, closeTaskDetailPage, closeTaskPage, detailPageOpen, newIssueOpen])
   useEffect(() => {
     if (!preflightStatusCurrent || !preflightStatusChecked) {
       void refreshPreflightStatus()
     }
-    if (!linearStatusReady) {
-      void checkLinearConnection()
-    }
   }, [
-    checkLinearConnection,
     expectedPreflightContextKey,
 
-    linearStatusContextKey,
-    linearStatusReady,
-    providerRuntimeContextKey,
     preflightStatusContextKey,
     preflightStatusChecked,
     preflightStatusCurrent,

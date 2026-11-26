@@ -19,7 +19,6 @@ type NewWorkspaceComposerNameSectionProps = Pick<
   | 'onNameValueChange'
   | 'onSmartGitHubItemSelect'
   | 'onSmartBranchSelect'
-  | 'onSmartLinearIssueSelect'
   | 'smartNameSelection'
   | 'onClearSmartNameSelection'
   | 'smartNameGitHubSourceContext'
@@ -57,7 +56,6 @@ export function NewWorkspaceComposerNameSection({
   onNameValueChange,
   onSmartGitHubItemSelect,
   onSmartBranchSelect,
-  onSmartLinearIssueSelect,
   smartNameSelection,
   onClearSmartNameSelection,
   smartNameGitHubSourceContext,
@@ -123,7 +121,6 @@ export function NewWorkspaceComposerNameSection({
         onValueChange={onNameValueChange}
         onGitHubItemSelect={onSmartGitHubItemSelect}
         onBranchSelect={onSmartBranchSelect}
-        onLinearIssueSelect={onSmartLinearIssueSelect}
         selectedSource={smartNameSelection}
         onClearSelectedSource={onClearSmartNameSelection}
         githubSourceContext={smartNameGitHubSourceContext}

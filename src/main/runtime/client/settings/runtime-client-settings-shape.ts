@@ -24,7 +24,6 @@ export type RuntimeClientSettings = Pick<
   | 'defaultTaskViewPreset'
   | 'visibleTaskProviders'
   | 'defaultRepoSelection'
-  | 'defaultLinearTeamSelection'
   | 'githubProjects'
   | 'experimentalNewWorktreeCardStyle'
   | 'worktreeCardDetailsRow'
@@ -52,8 +51,7 @@ export type RuntimeClientSettings = Pick<
   nativeChatDefaults: NativeChatDefaultSettings | null
   /** Not `notifications`: older paired browsers merge that key over their own switches. */
   hostNotifications: HostNotificationSettings
-  /** Where a phone's Linear account setup goes (the "New projects open on" host); the phone reads it once
-   *  when setup starts so a later change cannot move the key. Absent on older hosts. */
+  /** Default host for account-backed task sources. Absent on older hosts. */
   trackerAccountHost: ExecutionHostId
 } & HostOwnedSettings
 
@@ -81,7 +79,6 @@ export type RuntimeClientSettingsUpdate = Pick<
   | 'defaultTaskViewPreset'
   | 'visibleTaskProviders'
   | 'defaultRepoSelection'
-  | 'defaultLinearTeamSelection'
   | 'githubProjects'
   | 'experimentalNewWorktreeCardStyle'
   | 'worktreeCardDetailsRow'

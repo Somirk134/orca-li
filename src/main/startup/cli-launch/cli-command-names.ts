@@ -49,7 +49,6 @@ export const CLI_COMMAND_NAMES = [
   'intercept',
   'is',
   'keypress',
-  'linear',
   'mouse',
   'network',
   'open',

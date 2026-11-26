@@ -35,7 +35,6 @@ export const ZH_VALUE_OVERRIDES = {
   'Enter a reviewer': '输入评审人',
   'Open the PR details to view current reviewers.': '打开 PR 详情以查看当前评审人',
   'Review comment added.': '已添加评审评论',
-  'Loading labels': '加载标签',
   // Why: MT rendered the "Pin Tab" action as "引脚标签" (noun reading of "pin"); pair it with 取消固定标签.
   'Pin Tab': '固定标签',
   // Why: MT read "Duplicate" as the adjective (重复); it is the action, and the menu is already on 选项卡.
@@ -110,11 +109,6 @@ export const ZH_VALUE_OVERRIDES = {
   'Detecting agents...': '正在检测智能体...',
   'Agents spawned': '已启动智能体',
   'floating terminal': '浮动终端',
-  'New Issue': '新建议题',
-  'No issues match the selected filters. Clear a filter or try different criteria.':
-    '没有议题符合所选筛选条件。请清除筛选条件或尝试其他条件',
-  'No issues in this workspace scope. Try searching or adjusting teams.':
-    '此工作区范围内没有议题。请尝试搜索或调整团队',
   'Close as duplicate': '作为重复议题关闭',
   'Reply in this review thread': '在此评审线程中回复',
   'Failed to add review comment.': '添加评审评论失败',
@@ -190,16 +184,7 @@ export const ZH_VALUE_OVERRIDES = {
   'You have unsaved Git AI Author changes. Leaving will discard them.':
     '您有未保存的 Git AI Author 更改。离开将丢弃它们',
   'Discard unsaved Git AI Author changes?': '放弃未保存的 Git AI Author 更改？',
-  'Create a Linear project for the selected team.': '为所选团队创建 Linear 项目',
-  'Linear task mode': 'Linear 任务模式',
-  'Failed to switch Linear workspace.': '无法切换 Linear 工作区',
-  'Linear project is missing workspace context.': 'Linear 项目缺少工作区上下文',
-  'No Linear projects found': '未找到 Linear 项目',
-  'Unable to load Linear projects': '无法加载 Linear 项目',
-  'Change Linear state from {{value0}}': '将 Linear 状态从 {{value0}} 更改为',
   'GitHub & Linear tasks': 'GitHub 和 Linear 任务',
-  'Each connected Linear workspace has one key stored by the active runtime. Full-access keys can cover all teams the key owner can access; restricted keys can be replaced any time.':
-    '每个已连接的 Linear 工作区都有一个由活动运行时存储的密钥。全权限密钥可覆盖密钥所有者可访问的所有团队；受限密钥可随时更换',
   'Show Linear in the Tasks source picker and sidebar shortcuts.':
     '在任务源选择器和侧边栏快捷方式中显示 Linear',
   'Local project, Git repo, or folder with many repos': '本地项目、Git 仓库或包含多个仓库的文件夹',

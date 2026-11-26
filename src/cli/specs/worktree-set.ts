@@ -5,14 +5,13 @@ export const WORKTREE_SET_COMMAND_SPEC: CommandSpec = {
   path: ['worktree', 'set'],
   summary: 'Update Orca metadata for a worktree',
   usage:
-    'orca worktree set --worktree <selector> [--display-name <name>] [--issue <number|null>] [--pr <number|null>] [--linear-issue <identifier-or-url|null>] [--comment <text>] [--workspace-status <id>] [--unread|--read] [--parent-worktree <selector> [--parent-environment <environment>]|--no-parent] [--json]',
+    'orca worktree set --worktree <selector> [--display-name <name>] [--issue <number|null>] [--pr <number|null>] [--comment <text>] [--workspace-status <id>] [--unread|--read] [--parent-worktree <selector> [--parent-environment <environment>]|--no-parent] [--json]',
   allowedFlags: [
     ...GLOBAL_FLAGS,
     'worktree',
     'display-name',
     'issue',
     'pr',
-    'linear-issue',
     'comment',
     'workspace-status',
     'unread',
@@ -24,15 +23,12 @@ export const WORKTREE_SET_COMMAND_SPEC: CommandSpec = {
   notes: [
     'Workspace status ids match the board columns (defaults: todo, in-progress, in-review, completed); custom statuses use their configured id.',
     'Pass --comment "" (or --comment=) to clear the comment.',
-    'Pass --linear-issue null to clear the Linear issue link.',
     "--parent-worktree is looked up in the worktree's own environment; add --parent-environment <local|environment-id> for a parent in another environment. No other environment is searched.",
     'Pass --pr null to clear its link.',
     'Each link flag updates its own field and leaves unrelated links unchanged.',
     'On a folder workspace (folder:<id>, or a path:/name: selector that matches one), only --display-name, --comment, --workspace-status and --unread/--read apply. Parent and link flags are refused; link it with orca reference add.'
   ],
   examples: [
-    'orca worktree set --worktree active --linear-issue STA-335 --json',
-    'orca worktree set --worktree active --linear-issue null --json',
     'orca worktree set --worktree active --comment "" --json',
     'orca worktree set --worktree active --workspace-status in-review --unread --json'
   ]

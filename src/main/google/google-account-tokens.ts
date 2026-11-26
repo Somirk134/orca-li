@@ -1,5 +1,5 @@
 // Keeps each Google account's access token fresh on this host (Google's last an hour), with no Orca
-// Cloud involvement, through the same host login refresh Linear uses. Google's refresh needs the
+// Cloud involvement, through the host login refresh. Google's refresh needs the
 // client secret, so each saved account keeps its own. A grant Google ended moves the account to
 // Reconnect instead of failing each call.
 import { createHostOAuthRefresher } from '../host-oauth/host-oauth-refresh'

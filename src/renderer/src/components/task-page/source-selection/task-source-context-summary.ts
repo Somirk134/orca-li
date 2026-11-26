@@ -59,33 +59,10 @@ type RepoBackedTaskSourceSummaryArgs = {
 }
 
 export function getTaskSourceContextSummary(
-  args:
-    | ({ provider: Extract<TaskProvider, 'github'> } & RepoBackedTaskSourceSummaryArgs)
-    | {
-        provider: Extract<TaskProvider, 'linear'>
-        providerLabel: string
-        hostAvailability?: readonly TaskSourceHostAvailability[]
-        hostLabelById?: HostLabelLookup
-        accountHostId?: ExecutionHostScope | null
-        linearWorkspaceName?: string | null
-      },
+  args: { provider: TaskProvider } & RepoBackedTaskSourceSummaryArgs,
   t?: Translate
 ): TaskSourceContextSummary {
-  switch (args.provider) {
-    case 'github':
-      return getRepoBackedTaskSourceSummary(args, t)
-    case 'linear':
-      return getAccountBackedTaskSourceSummary(
-        args.providerLabel,
-        {
-          accountLabel: args.linearWorkspaceName,
-          accountHostId: args.accountHostId,
-          hostLabelById: args.hostLabelById,
-          hostAvailability: args.hostAvailability
-        },
-        t
-      )
-  }
+  return getRepoBackedTaskSourceSummary(args, t)
 }
 
 export function getTaskSourceAvailabilityNotice(
@@ -218,9 +195,6 @@ function getProviderIdentityLabel(
   switch (identity.provider) {
     case 'github':
       return `${identity.owner}/${identity.repo}`
-
-    case 'linear':
-      return identity.workspaceName ?? identity.workspaceId ?? null
   }
 }
 

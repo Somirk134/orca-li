@@ -8,7 +8,6 @@ import {
 } from '@/components/settings/runtime-environments/catalog/runtime-environments-search'
 import { getTerminalPaneSearchEntries } from '@/components/settings/terminal/terminal-search'
 import { isMacUserAgent, isWindowsUserAgent } from '@/app-shell/platform/user-agent-platform'
-import { useLinearProviderConnected } from '@/lib/work-items/linear/useLinearProviderConnected'
 import { getClientCreationActionPolicy } from '@/lib/workspace/creation/surface-policy/client-creation-action-policy'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import {
@@ -55,7 +54,6 @@ export function buildSettingsNavigationMetadata(
     typedChatPermissions = false,
     managedBrowserCreationEnabled = !isWebClient,
     isDev = import.meta.env.DEV,
-    isLinearConnected = false,
     repos,
     projectGroups,
     projectGrouping
@@ -69,7 +67,6 @@ export function buildSettingsNavigationMetadata(
     typedChatPermissions?: boolean
     managedBrowserCreationEnabled?: boolean
     isDev?: boolean
-    isLinearConnected?: boolean
     projectGroups?: readonly ProjectGroupSettingsEntry[]
     repos: readonly Repo[]
     projectGrouping?: ProjectGroupingModel
@@ -103,7 +100,6 @@ export function buildSettingsNavigationMetadata(
     typedChatPermissions,
     managedBrowserCreationEnabled,
     isDev,
-    isLinearConnected,
     repos,
     projectGroups,
     projectGrouping
@@ -137,7 +133,6 @@ export function useSettingsNavigationMetadata(): SettingsNavSection[] {
   const isMac = isMacUserAgent()
   const isWindows = isWindowsUserAgent()
   const isWebClient = isWebClientLocation()
-  const isLinearConnected = useLinearProviderConnected()
   const windowsTerminalCapabilityOwnerKey = useWindowsTerminalCapabilityOwnerKey(
     settings?.activeRuntimeEnvironmentId
   )
@@ -179,7 +174,6 @@ export function useSettingsNavigationMetadata(): SettingsNavSection[] {
           typedChatPermissions,
           managedBrowserCreationEnabled,
           isDev: import.meta.env.DEV,
-          isLinearConnected,
           repos,
           projectGroups,
           projectGrouping: {
@@ -199,7 +193,6 @@ export function useSettingsNavigationMetadata(): SettingsNavSection[] {
       hostQueuesMessages,
       typedChatPermissions,
       managedBrowserCreationEnabled,
-      isLinearConnected,
       repos,
       projectGroups,
       projectHostSetupProjection,

@@ -29,10 +29,9 @@ function ForkSourceBar(): React.JSX.Element {
       ],
       repoIdentities: [{ provider: 'github', ...fork }],
       selectedRepoCount: 1
-    }),
-    linearConnected: false
+    })
   }
-  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: SourceBar's render reads only these fields with Linear disconnected; the rest are event handlers this static fixture never fires.
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: SourceBar's render reads only these fields; the rest are event handlers this static fixture never fires.
   const model = fields as unknown as TaskPageComposerActionsModel
   return (
     <TooltipProvider>

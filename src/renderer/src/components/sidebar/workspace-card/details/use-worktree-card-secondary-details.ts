@@ -30,7 +30,6 @@ export function useWorktreeCardSecondaryDetails({
   showComment,
   showPorts,
   issueDisplay,
-  linearIssue,
   linearIssueDisplay,
   prDisplay,
   newCardStyle,
@@ -157,16 +156,6 @@ export function useWorktreeCardSecondaryDetails({
     },
     [hoverReview, updateWorktreeMeta, worktree]
   )
-  const handleOpenLinearIssueInOrca = useCallback(
-    (e: React.MouseEvent) => {
-      e.stopPropagation()
-      if (!linearIssue) {
-        return
-      }
-      openTaskPage({ taskSource: 'linear', openLinearIssue: linearIssue })
-    },
-    [linearIssue, openTaskPage]
-  )
   // The experimental card draws the PR in its status lane; Classic lists it with the other details.
   const reviewInStatusLane = newCardStyle
   const hasDetails =
@@ -206,7 +195,6 @@ export function useWorktreeCardSecondaryDetails({
     handleOpenReviewInBrowser,
     hasExplicitLinkedReview,
     handleUnlinkReview,
-    handleOpenLinearIssueInOrca,
     reviewInStatusLane,
     hasDetails,
     hasPorts,

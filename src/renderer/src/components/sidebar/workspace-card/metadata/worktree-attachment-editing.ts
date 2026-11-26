@@ -14,7 +14,6 @@ import {
   getWorkspaceAttachmentUrlScope
 } from '../../../../../../shared/workspace-attachments/workspace-attachment-normalization'
 import { parseGitHubIssueOrPRLink } from '../../../../../../shared/github/repositories/links'
-import { parseLinearIssueInput } from '../../../../../../shared/linear/links'
 import { isWorkItemLinkQueryTooLarge } from '../../../../../../shared/new-workspace/work-item-link-query-bounds'
 
 export const ATTACHMENT_INPUT_KINDS = [
@@ -22,10 +21,6 @@ export const ATTACHMENT_INPUT_KINDS = [
   {
     value: 'github-issue',
     label: () => translate('workspace.links.kind.github_issue', 'GitHub issue')
-  },
-  {
-    value: 'linear-issue',
-    label: () => translate('workspace.links.kind.linear_task', 'Linear task')
   }
 ] as const
 export type AttachmentInputKind = (typeof ATTACHMENT_INPUT_KINDS)[number]['value']
@@ -64,34 +59,11 @@ export function parseWorkspaceAttachmentInput(
     return null
   }
   const github = parseGitHubIssueOrPRLink(value)
-  const linear = parseLinearIssueInput(value)
   if (/^https?:\/\//i.test(value)) {
     if (github) {
       return { provider: 'github', type: github.type, number: github.number, url: value }
     }
-    if (linear) {
-      return {
-        provider: 'linear',
-        type: 'issue',
-        number: 0,
-        identifier: linear.identifier,
-        linearIdentifier: linear.identifier,
-        url: value,
-        linearOrganizationUrlKey: linear.organizationUrlKey
-      }
-    }
     return null
-  }
-  if (kind === 'linear-issue') {
-    return linear
-      ? {
-          provider: 'linear',
-          type: 'issue',
-          number: 0,
-          identifier: linear.identifier,
-          linearIdentifier: linear.identifier
-        }
-      : null
   }
   const number = Number(value.replace(/^[#!]/, ''))
   if (!/^[#!]?\d+$/.test(value) || !Number.isSafeInteger(number) || number <= 0) {

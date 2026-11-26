@@ -15,11 +15,7 @@ export function useSmartWorkspaceFieldAvailability({
   preflightStatusChecked,
   preflightStatusContextKey,
   expectedPreflightContextKey,
-  refreshPreflightStatus,
-  linearStatus,
-  linearStatusChecked,
-  linearStatusPending,
-  checkLinearConnection
+  refreshPreflightStatus
 }: {
   props: NormalizedWorkItemSourceSearchProps
   state: FieldState
@@ -27,17 +23,11 @@ export function useSmartWorkspaceFieldAvailability({
   preflightStatusContextKey: string | null
   expectedPreflightContextKey: string
   refreshPreflightStatus: () => Promise<void>
-  linearStatus: { connected?: boolean }
-  linearStatusChecked: boolean
-  /** The searched host's Linear status is still loading. */
-  linearStatusPending: boolean
-  checkLinearConnection: () => Promise<void>
 }) {
   const t = useTranslate()
   const { disabled, textOnly, repoBackedSourcesDisabled, branchesEnabled, value } = props
   const { mode: storedMode, setMode, setDebouncedQuery } = state
   const preflightStatusCurrent = preflightStatusContextKey === expectedPreflightContextKey
-  const linearAvailable = linearStatus.connected === true
   const availableModes = getSmartWorkspaceNameModes(t).filter((item) => {
     if (textOnly) {
       return item.id === 'text'
@@ -45,20 +35,14 @@ export function useSmartWorkspaceFieldAvailability({
     if (item.id === 'github') {
       return !repoBackedSourcesDisabled
     }
-    if (item.id === 'linear') {
-      return linearAvailable
-    }
     if (item.id === 'branches') {
       return branchesEnabled && !repoBackedSourcesDisabled
     }
     return item.id !== 'text' || props.typedTextEnabled === true
   })
-  // Why: an unknown status is not a disconnect; keep a chosen Linear tab until it settles.
-  const mode =
-    availableModes.some((item) => item.id === storedMode) ||
-    (storedMode === 'linear' && linearStatusPending && !textOnly)
-      ? storedMode
-      : (availableModes[0]?.id ?? 'text')
+  const mode = availableModes.some((item) => item.id === storedMode)
+    ? storedMode
+    : (availableModes[0]?.id ?? 'text')
   useEffect(() => {
     if (storedMode !== mode) {
       setMode(mode)
@@ -72,18 +56,7 @@ export function useSmartWorkspaceFieldAvailability({
     if (!preflightStatusChecked || !preflightStatusCurrent) {
       void refreshPreflightStatus()
     }
-    if (!linearStatusChecked) {
-      void checkLinearConnection()
-    }
-  }, [
-    checkLinearConnection,
-    disabled,
-    linearStatusChecked,
-    preflightStatusChecked,
-    preflightStatusCurrent,
-    refreshPreflightStatus,
-    textOnly
-  ])
+  }, [disabled, preflightStatusChecked, preflightStatusCurrent, refreshPreflightStatus, textOnly])
 
   useEffect(() => {
     const timer = window.setTimeout(() => setDebouncedQuery(value), SEARCH_DEBOUNCE_MS)
@@ -92,7 +65,6 @@ export function useSmartWorkspaceFieldAvailability({
 
   return {
     mode,
-    linearAvailable,
     availableModes
   }
 }

@@ -29,11 +29,8 @@ export function parseReferenceUrls(urls: string[]): WorkspaceAttachment[] {
 
 export function parseReferenceInputs(values: string[]): ReferenceInput[] {
   return parseReferenceUrls(values).map((item) => {
-    if (item.provider !== 'github' && item.provider !== 'linear') {
-      throw new RuntimeClientError(
-        'invalid_argument',
-        'Attach a GitHub or Linear issue or review URL.'
-      )
+    if (item.provider !== 'github') {
+      throw new RuntimeClientError('invalid_argument', 'Attach a GitHub issue or review URL.')
     }
     return { item }
   })
@@ -64,7 +61,7 @@ export function getCreateReferenceInputs(
   if (!flags.has('reference')) {
     return undefined
   }
-  const legacy = ['issue', 'pr', 'linear-issue'].find((name) => flags.has(name))
+  const legacy = ['issue', 'pr'].find((name) => flags.has(name))
   if (legacy) {
     throw new RuntimeClientError('invalid_argument', `Cannot combine --reference with --${legacy}.`)
   }
@@ -72,7 +69,7 @@ export function getCreateReferenceInputs(
   if (urls.length === 0) {
     throw new RuntimeClientError(
       'invalid_argument',
-      '--reference requires a full GitHub or Linear issue or review URL.'
+      '--reference requires a full GitHub issue or review URL.'
     )
   }
   return parseReferenceInputs(urls)

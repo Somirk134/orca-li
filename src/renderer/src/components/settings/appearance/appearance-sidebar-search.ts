@@ -132,8 +132,7 @@ export const getSidebarEntries = createLocalizedCatalog((): SettingsSearchEntry[
       ...translateSearchKeyword('auto.components.settings.appearance.search.6cf5f54ce1', 'button'),
       ...translateSearchKeyword('auto.components.settings.appearance.search.648eeada79', 'hide'),
       ...translateSearchKeyword('auto.components.settings.appearance.search.ac79fe4a04', 'show'),
-      ...translateSearchKeyword('auto.components.settings.appearance.search.2ee4810f38', 'github'),
-      ...translateSearchKeyword('auto.components.settings.appearance.search.6b846424cc', 'linear')
+      ...translateSearchKeyword('auto.components.settings.appearance.search.2ee4810f38', 'github')
     ]
   },
   {

@@ -12,10 +12,6 @@ import {
   parseExecutionHostId
 } from '../../../../shared/execution-host/execution-host'
 import { isRuntimeHostKnownUnreachable } from '@/runtime/hosts/connections/runtime-host-connection-state'
-import {
-  type TaskSourceContext,
-  normalizeTaskSourceContext
-} from '../../../../shared/work-items/task-source-context'
 import { useTaskPageSourceSummary } from './use-task-page-source-summary'
 export type TaskPageSourceAvailabilityPreludeModel = ReturnType<
   typeof useTaskPageSourceAvailabilityPrelude
@@ -27,9 +23,6 @@ export function useTaskPageSourceAvailabilityPrelude(model: TaskPageRuntimeHosts
     preflightStatusChecked,
     preflightStatusCurrent,
     preflightDescribesDesktop,
-    selectedRepos,
-    selectedLinearWorkspaceId,
-    selectedLinearWorkspace,
 
     taskSource,
     runtimePreflightStatusByHostId,
@@ -111,59 +104,13 @@ export function useTaskPageSourceAvailabilityPrelude(model: TaskPageRuntimeHosts
     () => getSettingsFocusedExecutionHostId(settings),
     [settings]
   )
-  const fallbackTaskSourceProjectId = useMemo(() => {
-    const firstRepoContext = selectedRepos
-      .map((repo) => getTaskPageRepoSourceContext(repo, 'github'))
-      .find((context): context is TaskSourceContext => context !== null)
-    return firstRepoContext?.projectId ?? 'account-backed-task-source'
-  }, [selectedRepos])
-  const linearTaskSourceContext = useMemo(
-    () =>
-      normalizeTaskSourceContext({
-        provider: 'linear',
-        projectId: fallbackTaskSourceProjectId,
-        hostId: accountBackedTaskSourceHostId,
-        providerIdentity: {
-          provider: 'linear',
-          workspaceId:
-            selectedLinearWorkspaceId && selectedLinearWorkspaceId !== 'all'
-              ? selectedLinearWorkspaceId
-              : null,
-          workspaceName:
-            selectedLinearWorkspace?.organizationName ??
-            selectedLinearWorkspace?.displayName ??
-            null
-        },
-        accountLabel:
-          selectedLinearWorkspace?.organizationName ?? selectedLinearWorkspace?.displayName ?? null
-      }),
-    [
-      accountBackedTaskSourceHostId,
-      fallbackTaskSourceProjectId,
-      selectedLinearWorkspace,
-      selectedLinearWorkspaceId
-    ]
-  )
-
-  const accountBackedTaskSourceHostAvailability = useMemo<TaskSourceHostAvailability[]>(() => {
-    if (taskSource !== 'linear') {
-      return []
-    }
-    const host = hostRegistryById.get(accountBackedTaskSourceHostId)
-    const availability = getTaskSourceHostAvailabilityForHost(host, accountBackedTaskSourceHostId)
-    return availability ? [availability] : []
-  }, [accountBackedTaskSourceHostId, hostRegistryById, taskSource])
   return Object.assign(model, {
     getTaskPickerRepoHostLabel,
     taskSourceHostAvailability,
     unreachableTaskSourceHostIds,
     unreachableTaskSourceHostKey,
     recheckUnreachableTaskSourceHosts,
-    accountBackedTaskSourceHostId,
-    fallbackTaskSourceProjectId,
-    linearTaskSourceContext,
-
-    accountBackedTaskSourceHostAvailability
+    accountBackedTaskSourceHostId
   })
 }
 export function useTaskPageSourceAvailability(model: TaskPageRuntimeHostsModel) {

@@ -1,7 +1,7 @@
 import type { WorkspaceAttachment, Worktree } from '../../../../../../shared/worktree/types'
 import type { Repo } from '../../../../../../shared/repository/repo-types'
 import {
-  type TaskSourceContext,
+  type StoredTaskSourceContext,
   getTaskSourceCacheScope,
   buildTaskSourceContextFromRepo
 } from '../../../../../../shared/work-items/task-source-context'
@@ -41,15 +41,7 @@ export type WorkspaceReferenceRequest = {
   item: WorkspaceAttachment
   workspace: Worktree
   repo?: Repo
-  sourceContext: TaskSourceContext | null
-}
-
-export function getWorkspaceReferenceLinearWorkspaceId(
-  workspaceId?: string | null,
-  source?: TaskSourceContext | null
-): string {
-  const identity = source?.providerIdentity
-  return workspaceId ?? (identity?.provider === 'linear' ? identity.workspaceId : null) ?? 'all'
+  sourceContext: StoredTaskSourceContext | null
 }
 
 export function getWorkspaceReferenceRequest(
@@ -66,7 +58,7 @@ export function getWorkspaceReferenceRequest(
           projectId: workspace.projectId ?? repo.id,
           repo
         })
-      : item.provider === 'github' || item.provider === 'linear'
+      : item.provider === 'github'
         ? getWorkspaceAttachmentSourceContext(item.provider, repo, workspace)
         : null)
   return {

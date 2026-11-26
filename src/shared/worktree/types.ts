@@ -1,7 +1,7 @@
 import type { ExecutionHostId } from '../execution-host/execution-host'
 import type { WorktreeCatalogVersion } from './catalog/catalog-version'
 import type { AutomationExecutionTargetType } from '../automations/automation-definition'
-import type { TaskSourceContext } from '../work-items/task-source-context'
+import type { StoredTaskSourceContext } from '../work-items/task-source-context'
 import type { TuiAgent } from '../agent-launch/catalog/tui-agent'
 import type { DiffComment, MobileDiffReviewState } from '../file-review/diff-comment-types'
 import type { EphemeralVmCheckoutMode } from '../workspace-setup/orca-yaml-hook-types'
@@ -32,7 +32,7 @@ export type WorkspaceAttachment = {
   jiraIdentifier?: string
   linearWorkspaceId?: string
   linearOrganizationUrlKey?: string
-  taskSourceContext?: TaskSourceContext
+  taskSourceContext?: StoredTaskSourceContext
   origins?: WorkspaceAttachmentOrigin[]
 }
 
@@ -129,7 +129,7 @@ export type Worktree = {
   linkedWorkItem?: WorkspaceLinkedItem | null
   /** All attachments; singular fields select the active review/task for older readers. */
   linkedItems?: WorkspaceAttachment[]
-  linkedTaskSourceContext?: TaskSourceContext | null
+  linkedTaskSourceContext?: StoredTaskSourceContext | null
   isArchived: boolean
   isUnread: boolean
   isPinned: boolean

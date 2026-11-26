@@ -102,20 +102,6 @@ export function createMobileRpcSurfaceRuntime() {
   })
   const updateGitHubIssueCommentBySlug: MobileRpcMock = vi.fn().mockResolvedValue({ ok: true })
   const deleteGitHubIssueCommentBySlug: MobileRpcMock = vi.fn().mockResolvedValue({ ok: true })
-  const linearSearchIssues: MobileRpcMock = vi.fn().mockResolvedValue([])
-  const linearSelectWorkspace: MobileRpcMock = vi.fn().mockReturnValue({
-    connected: true,
-    selectedWorkspaceId: 'workspace-1'
-  })
-  const linearTeamLabels: MobileRpcMock = vi
-    .fn()
-    .mockResolvedValue([{ id: 'label-1', name: 'bug' }])
-  const linearTeamMembers: MobileRpcMock = vi
-    .fn()
-    .mockResolvedValue([{ id: 'member-1', displayName: 'Alex' }])
-  const linearAddIssueComment: MobileRpcMock = vi
-    .fn()
-    .mockResolvedValue({ ok: true, id: 'comment-1' })
   const runtime = {
     configureNotificationDismissalStore: () => {},
     getRuntimeId: () => 'test-runtime',
@@ -169,13 +155,8 @@ export function createMobileRpcSurfaceRuntime() {
     addGitHubIssueCommentBySlug,
     updateGitHubIssueCommentBySlug,
     deleteGitHubIssueCommentBySlug,
-    linearSearchIssues,
-    linearSelectWorkspace,
-    linearTeamLabels,
-    linearTeamMembers,
-    linearAddIssueComment,
     getClientSettings: vi.fn(() => ({ defaultTuiAgent: 'codex', agentCmdOverrides: {} })),
-    updateClientSettings: vi.fn(() => ({ defaultTaskSource: 'linear' }))
+    updateClientSettings: vi.fn(() => ({ defaultTaskSource: 'github' }))
   }
   return {
     runtime: runtime as unknown as OrcaRuntimeService,

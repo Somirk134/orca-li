@@ -44,7 +44,6 @@ const SETTINGS_NAV_TARGETS = [
   'orchestration',
   'session-history',
   'automations',
-  'linear',
   'setup-guide',
   'servers',
   'repo'

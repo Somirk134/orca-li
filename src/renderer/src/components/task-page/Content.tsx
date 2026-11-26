@@ -1,4 +1,3 @@
-import { TaskPageLinearContent } from './linear/Content'
 import type { TaskPageComposerActionsModel } from './use-task-page-composer-actions'
 import '../github-item-dialog/load-item-details/work-item-details-cache'
 import PullRequestPage from '@/components/pull-request-page/page/surface'
@@ -67,10 +66,8 @@ export function TaskPageContent({
         sourceHostId={accountBackedTaskSourceHostId}
       />
     </div>
-  ) : taskSource === 'github' ? (
+  ) : (
     // Join the table shell to the filter chrome without a doubled seam.
     <TaskPageGitHubList model={model} />
-  ) : (
-    <TaskPageLinearContent model={model} />
   )
 }

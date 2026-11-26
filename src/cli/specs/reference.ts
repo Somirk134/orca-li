@@ -17,11 +17,9 @@ export const REFERENCE_COMMAND_SPECS: CommandSpec[] = [
     variadicPositional: true,
     repeatableFlags: ['url'],
     notes: [
-      'All inputs must be full GitHub or Linear issue or review URLs and are validated before writing.'
+      'All inputs must be full GitHub issue or review URLs and are validated before writing.'
     ],
-    examples: [
-      'orca reference add https://github.com/acme/api/pull/5123 https://linear.app/acme/issue/STA-1234 --worktree name:api'
-    ]
+    examples: ['orca reference add https://github.com/acme/api/pull/5123 --worktree name:api']
   },
   {
     path: ['reference', 'remove'],

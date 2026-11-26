@@ -47,7 +47,6 @@ export function useSmartWorkspaceNameFieldActions(
   const {
     onBranchSelect,
     onGitHubItemSelect,
-    onLinearIssueSelect,
     onValueChange,
     setOpen,
     selectedSource,
@@ -78,12 +77,10 @@ export function useSmartWorkspaceNameFieldActions(
         onGitHubItemSelect(row.item)
       } else if (row.kind === 'branch') {
         onBranchSelect(row.refName, row.localBranchName)
-      } else {
-        onLinearIssueSelect(row.issue)
       }
       setOpen(false)
     },
-    [onBranchSelect, onGitHubItemSelect, onLinearIssueSelect, onValueChange, setOpen]
+    [onBranchSelect, onGitHubItemSelect, onValueChange, setOpen]
   )
   const openSelectedSource = useCallback((): void => {
     if (selectedSource?.url) {

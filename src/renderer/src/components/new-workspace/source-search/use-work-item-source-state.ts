@@ -18,9 +18,6 @@ export function useWorkItemSourceState(textOnly: boolean, value: string) {
   } | null>(null)
   const [githubLoading, setGithubLoading] = useState(false)
   const [branchesLoading, setBranchesLoading] = useState(false)
-  const [linearUrlLoadingFeedbackQuery, setLinearUrlLoadingFeedbackQuery] = useState<string | null>(
-    null
-  )
   const [commandValue, setCommandValue] = useState('')
   const repoSlugCacheRef = useRef<Map<string, RepoSlug>>(new Map())
   const handledCrossRepoUrlRef = useRef<string | null>(null)
@@ -41,8 +38,6 @@ export function useWorkItemSourceState(textOnly: boolean, value: string) {
     setGithubLoading,
     branchesLoading,
     setBranchesLoading,
-    linearUrlLoadingFeedbackQuery,
-    setLinearUrlLoadingFeedbackQuery,
     commandValue,
     setCommandValue,
     repoSlugCacheRef,

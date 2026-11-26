@@ -1,11 +1,11 @@
-import type { TaskPageLinearCreationStateModel } from './linear/creation/use-task-page-linear-creation-state'
+import type { TaskPageResumeRestorationModel } from './use-task-page-resume-restoration'
 import { useMemo } from 'react'
 import type { GitHubTaskKind } from '../../../../shared/work-items/task-github-search'
 import { buildGitHubRepoUrl } from '../../../../shared/github/repositories/links'
 import { getTaskSourceContextSummary } from './source-selection/task-source-context-summary'
 import { getGitHubProjectSourceSummary } from './task-page-source-context'
 
-type TaskPageSourceDisplayInput = TaskPageLinearCreationStateModel & {
+type TaskPageSourceDisplayInput = TaskPageResumeRestorationModel & {
   activeGithubTaskKind: GitHubTaskKind
 }
 
@@ -21,10 +21,8 @@ export function useTaskPageSourceDisplay<Model extends TaskPageSourceDisplayInpu
     taskSourceRepoContexts,
     taskSourceHostAvailability,
     accountBackedTaskSourceHostId,
-    accountBackedTaskSourceHostAvailability,
     hostRegistryById,
     hostLabelById,
-    selectedLinearWorkspace,
 
     activeGithubTaskKind
   } = model
@@ -36,9 +34,6 @@ export function useTaskPageSourceDisplay<Model extends TaskPageSourceDisplayInpu
       ),
     [activeGithubTaskKind, githubSourceDisplayState]
   )
-  const linearWorkspaceName =
-    selectedLinearWorkspace?.organizationName ?? selectedLinearWorkspace?.id ?? null
-
   // Why the catalog dep: it changes with the language, and the summary's own copy is translated too.
   const taskSourceContextSummary = useMemo(() => {
     const providerLabel =
@@ -49,16 +44,6 @@ export function useTaskPageSourceDisplay<Model extends TaskPageSourceDisplayInpu
         hostId: accountBackedTaskSourceHostId,
         host: hostRegistryById.get(accountBackedTaskSourceHostId),
         hostLabelById
-      })
-    }
-    if (taskSource === 'linear') {
-      return getTaskSourceContextSummary({
-        provider: taskSource,
-        providerLabel,
-        hostAvailability: accountBackedTaskSourceHostAvailability,
-        accountHostId: accountBackedTaskSourceHostId,
-        hostLabelById,
-        linearWorkspaceName
       })
     }
     return getTaskSourceContextSummary({
@@ -76,14 +61,12 @@ export function useTaskPageSourceDisplay<Model extends TaskPageSourceDisplayInpu
       selectedRepoCount: selectedRepos.length
     })
   }, [
-    accountBackedTaskSourceHostAvailability,
     accountBackedTaskSourceHostId,
     githubActiveSources,
     githubMode,
     hostLabelById,
     hostRegistryById,
 
-    linearWorkspaceName,
     selectedRepos.length,
     sourceOptions,
     taskSource,

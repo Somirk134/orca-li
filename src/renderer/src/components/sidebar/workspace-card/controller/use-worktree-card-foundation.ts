@@ -43,7 +43,6 @@ export function useWorktreeCardFoundation({
   const fetchHostedReviewForBranch = useAppStore((s) => s.fetchHostedReviewForBranch)
   const settings = useAppStore((s) => s.settings)
   const fetchIssue = useAppStore((s) => s.fetchIssue)
-  const fetchLinearIssue = useAppStore((s) => s.fetchLinearIssue)
   const cardProps = useAppStore((s) => s.worktreeCardProperties)
   const agentActivityDisplayMode =
     useAppStore((s) => s.agentActivityDisplayMode) ?? DEFAULT_AGENT_ACTIVITY_DISPLAY_MODE
@@ -228,7 +227,6 @@ export function useWorktreeCardFoundation({
     fetchHostedReviewForBranch,
     settings,
     fetchIssue,
-    fetchLinearIssue,
     cardProps,
     agentActivityDisplayMode,
     projectGroups,

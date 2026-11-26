@@ -144,11 +144,6 @@ const BASE_LOCALE_KEY_OVERRIDES = {
     zh: '启动智能体',
     ja: 'Agent を起動'
   },
-  'auto.components.sidebar.SidebarNav.c39ab10000': {
-    ko: 'Linear 작업 열기',
-    zh: '打开 Linear 任务',
-    ja: 'Linear タスクを開く'
-  },
   // The worktree cards notice badge marks a new feature too.
   'sidebar.worktreeCardsUpdateNotice.newLabel': { zh: '新功能' },
   // Automation status: "Active" means enabled, not the generic "current" (当前).
@@ -265,11 +260,6 @@ const BASE_LOCALE_KEY_OVERRIDES = {
     zh: '搜索块',
     ja: 'ブロックを検索'
   },
-  'auto.components.TaskPage.eec0c5c079': {
-    ko: 'Linear 이슈 검색...',
-    zh: '搜索 Linear 议题...',
-    ja: 'Linear イシューを検索...'
-  },
   'auto.web.WebConnect.e3bcd082ac': {
     ko: 'Orca에 연결',
     zh: '连接到 Orca',
@@ -300,35 +290,15 @@ const BASE_LOCALE_KEY_OVERRIDES = {
     zh: '拉取请求已合并',
     ja: 'PR がマージされました'
   },
-  'auto.components.LinearIssueWorkspace.ad5dec37b7': {
-    ko: '선택한 이슈를 미리보기하고, 편집하고, 작업을 시작하세요.',
-    zh: '预览、编辑并从选定的议题开始工作',
-    ja: '選択したイシューをプレビュー・編集し、そこから作業を開始します。'
-  },
   'auto.components.TaskPage.67662ade50': {
     ko: '프로젝트 이슈',
     zh: '项目议题',
     ja: 'プロジェクトのイシュー'
   },
-  'auto.components.TaskPage.618107fab3': {
-    ko: '선택한 팀과 일치하는 가져온 이슈가 없습니다',
-    zh: '没有获取到与所选团队匹配的议题',
-    ja: '選択したチームと一致する取得済みイシューはありません'
-  },
-  'auto.components.TaskPage.1e1b2ad8f2': {
-    ko: '이 이슈를 등록하기 전에 프로젝트 워크스페이스에서 팀을 선택하세요.',
-    zh: '在提交此议题之前，请从项目工作区选择一个团队',
-    ja: 'このイシューを登録する前に、プロジェクトワークスペースからチームを選択してください。'
-  },
   'auto.components.linear.project.view.surfaces.3ad562bdf4': {
     ko: '범위가 지정된 이슈',
     zh: '范围议题',
     ja: 'スコープされたイシュー'
-  },
-  'auto.components.linear.project.view.surfaces.7616c986c6': {
-    ko: '{{value0}} 이슈 열기',
-    zh: '打开 {{value0}} 议题',
-    ja: '{{value0}} イシューを開く'
   },
   'auto.components.sidebar.SidebarFeedbackDialog.d245c4ef6c': {
     ko: 'GitHub 이슈',
@@ -360,11 +330,6 @@ const BASE_LOCALE_KEY_OVERRIDES = {
     zh: '没有可提交的内容。PR 已合并',
     ja: 'コミットするものはありません。PR はすでにマージされています。'
   },
-  'auto.components.settings.integrations.search.16a486a49d': {
-    ko: 'Linear에 연결해 이슈를 탐색하고 연결합니다.',
-    zh: '连接 Linear 以浏览和链接议题',
-    ja: 'Linear に接続してイシューを参照し、リンクします。'
-  },
   'menu.showTitlebarAppName': {
     ko: '제목 표시줄 앱 이름 표시',
     zh: '显示标题栏应用名称',
@@ -379,26 +344,6 @@ const BASE_LOCALE_KEY_OVERRIDES = {
     ko: '검사 프롬프트가 비어 있습니다. 소스 제어 AI 설정을 업데이트하세요.',
     zh: '检查提示为空。请更新源代码管理 AI 设置',
     ja: 'チェック プロンプトが空です。ソース管理 AI 設定を更新してください。'
-  },
-  'auto.components.TaskPage.2af3ab5c58': {
-    ko: 'Linear에서 열 팀을 하나 선택하세요',
-    zh: '选择一个团队在 Linear 中打开',
-    ja: 'Linear で開くチームを 1 つ選択'
-  },
-  'auto.components.TaskPage.8964184a8b': {
-    ko: 'Linear 새로고침',
-    zh: '刷新 Linear',
-    ja: 'Linear を更新'
-  },
-  'auto.components.TaskPage.6775c05483': {
-    ko: 'Linear 상태를 업데이트할 수 없습니다',
-    zh: '无法更新 Linear 状态',
-    ja: 'Linear の状態を更新できません'
-  },
-  'auto.components.TaskPage.25ff84769a': {
-    ko: '이 Linear 컨텍스트와 일치하는 이슈가 없습니다.',
-    zh: '没有议题与此 Linear 上下文匹配',
-    ja: 'この Linear コンテキストに一致するイシューはありません。'
   },
   'auto.components.GitHubItemDialog.8c45901789': {
     ko: '리뷰어 요청 {{value0}}',

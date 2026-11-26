@@ -25,7 +25,7 @@ const COMMAND_SCOPED_FLAG_HELP: Record<string, Record<string, string>> = {
     path: '--path <folder>        Source folder of exactly one installed unpacked extension'
   },
   'reference add': {
-    url: '--url <url> Full GitHub or Linear review/issue URL; use positionals or repeated --url'
+    url: '--url <url> Full GitHub review/issue URL; use positionals or repeated --url'
   },
   'reference remove': {
     url: '--url <url>            Full review or issue URL; pass all URLs positionally or all as repeated --url',
@@ -56,7 +56,7 @@ const COMMAND_SCOPED_FLAG_HELP: Record<string, Record<string, string>> = {
   },
   'worktree create': {
     branch: '--branch <name>        Git branch name to use instead of the prefixed default',
-    reference: '--reference <url> Attach a GitHub or Linear issue/review URL; repeat for several',
+    reference: '--reference <url> Attach a GitHub issue/review URL; repeat for several',
     pr: '--pr <number>          Linked GitHub pull request number'
   },
   'skills get': {

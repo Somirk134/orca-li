@@ -5,7 +5,6 @@ import { Input } from '@/components/ui/input'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { WorkspaceEmojiPickerButton } from '@/components/workspace-emoji/WorkspaceEmojiPickerButton'
 import { isImeCompositionKeyDown } from '@/lib/text-input/ime/ime-composition-keyboard-event'
-import { isBlockingLinearUrlIntent } from '../../../../../shared/new-workspace/smart-workspace-linear-intent'
 import { isComposerFieldToFieldFocus } from './smart-workspace-source-popover-focus'
 import { replaceCompletedWorkspaceEmojiShortcode } from '@/lib/workspace/display/workspace-emoji-shortcodes'
 import { cn } from '@/lib/class-names'
@@ -51,8 +50,6 @@ export function renderSmartWorkspaceNameInput(
     resolvedCommandValue,
     handleSelect,
     placeholder,
-    linearStatusId,
-    unresolvedLinearUrlIntent,
     blockingTaskUrlResolution,
     handleEmojiPickerOpenChange,
     handleEmojiPickerValueChange
@@ -204,19 +201,6 @@ export function renderSmartWorkspaceNameInput(
             setOpen(true)
           }
         }}
-        onPaste={(event) => {
-          // Pasted issue URLs replace naming intent instead of extending a name fragment.
-          const pasted = event.clipboardData.getData('text')
-          if (!pasted || !isBlockingLinearUrlIntent(mode, pasted)) {
-            return
-          }
-          event.preventDefault()
-          onValueChange(pasted)
-          if (!disabled && mode !== 'text') {
-            markSourcePopoverUserEngaged()
-            setOpen(true)
-          }
-        }}
         onFocus={(event) => {
           // Open results only for field-to-field moves; keep dialog autofocus suppressed.
           if (!isComposerFieldToFieldFocus(event)) {
@@ -261,7 +245,7 @@ export function renderSmartWorkspaceNameInput(
               handleEmojiSelect(selectedEmojiSuggestion)
               return
             }
-            if (unresolvedLinearUrlIntent || blockingTaskUrlResolution) {
+            if (blockingTaskUrlResolution) {
               event.preventDefault()
               return
             }
@@ -293,8 +277,6 @@ export function renderSmartWorkspaceNameInput(
         }}
         placeholder={placeholder}
         disabled={disabled}
-        aria-busy={unresolvedLinearUrlIntent}
-        aria-describedby={unresolvedLinearUrlIntent ? linearStatusId : undefined}
         adornment={showEmojiPickerButton ? 'trailing' : 'none'}
         className="h-9 bg-background pl-8 text-sm"
       />
