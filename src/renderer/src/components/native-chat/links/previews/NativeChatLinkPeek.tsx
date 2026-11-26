@@ -1,5 +1,8 @@
 import { useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card'
+import { Eye } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { NativeChatGitHubPeekBody, resolveGitHubPeekLink } from './NativeChatGitHubLinkPeek'
@@ -7,15 +10,13 @@ import { NativeChatWebPeekBody } from './NativeChatWebLinkPeek'
 import { NativeChatLinkPeekContext } from './native-chat-link-peek-context'
 import { previewableWebUrl } from './native-chat-web-link-preview'
 import { CARD_OFFSET, sideWithRoom, WINDOW_MARGIN, type PeekSide } from './link-peek-side'
-import { LinkPeekRetryContext, type LinkPeekRetryState } from './link-peek-retry-context'
 import { parseGitHubIssueOrPRLink } from '../../../../../../shared/github/repositories/links'
 
-/** Hover or focus a link to preview it: PRs and issues on its repo's GitHub host, or what a web page says about itself. */
+/** Preview a link on request, using its repo's GitHub host or the web page's metadata. */
 export function NativeChatLinkPeek({
   href,
   githubFallback,
   githubFailedFallback,
-  retryKey,
   overPopover = false,
   side = 'top',
   children
@@ -30,10 +31,6 @@ export function NativeChatLinkPeek({
   /** What a GitHub card shows above its failure line if the lookup fails, instead of `githubFallback`:
    *  only what stays true, so a failed card never passes off a known state as current. */
   githubFailedFallback?: ReactNode
-  /** A key that retries a failed GitHub lookup while the link has focus and its card is open: a
-   *  card's Retry is out of Tab's reach, as everything in a hover card is. Shown beside Retry and
-   *  announced with the failure. Lowercase. */
-  retryKey?: string
   /** The link sits in a popover: its card opens above it rather than under it. */
   overPopover?: boolean
   children: ReactNode
@@ -88,7 +85,7 @@ export function NativeChatLinkPeek({
     return children
   }
   return (
-    <LinkPeekCard body={body} side={side} retryKey={retryKey} overPopover={overPopover}>
+    <LinkPeekCard body={body} side={side} overPopover={overPopover}>
       {children}
     </LinkPeekCard>
   )
@@ -97,13 +94,11 @@ export function NativeChatLinkPeek({
 function LinkPeekCard({
   body,
   side,
-  retryKey,
   overPopover,
   children
 }: {
   body: ReactNode
   side: 'top' | 'bottom' | 'left'
-  retryKey: string | undefined
   overPopover: boolean
   children: ReactNode
 }): ReactNode {
@@ -111,22 +106,7 @@ function LinkPeekCard({
   const [open, setOpen] = useState(false)
   const [placed, setPlaced] = useState<PeekSide>(side)
   const trigger = useRef<HTMLSpanElement>(null)
-  const lookup = useRef<LinkPeekRetryState>({ status: 'idle' })
-  const retryKeyHeld = useRef(false)
-  const [failed, setFailed] = useState(false)
-  const retryContext = useMemo(
-    () =>
-      retryKey
-        ? {
-            key: retryKey,
-            report: (next: LinkPeekRetryState) => {
-              lookup.current = next
-              setFailed(next.status === 'failed')
-            }
-          }
-        : null,
-    [retryKey]
-  )
+  const previewLabel = t('components.native-chat.webPeek.open', 'Preview link')
   // A window resized under an open card can leave the side it opened on without room.
   useEffect(() => {
     if (!open || side !== 'left') {
@@ -144,134 +124,51 @@ function LinkPeekCard({
       window.removeEventListener('resize', place)
     }
   }, [open, side])
-  const pendingOpen = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
-  const cancelPendingOpen = () => clearTimeout(pendingOpen.current)
-  useEffect(() => () => clearTimeout(pendingOpen.current), [])
-  const scheduleOpen = () => {
-    cancelPendingOpen()
-    pendingOpen.current = setTimeout(() => {
-      setPlaced(sideWithRoom(side, trigger.current))
-      setOpen(true)
-    }, 350)
-  }
-  const dismiss = () => {
-    cancelPendingOpen()
-    setOpen(false)
-  }
   return (
-    <HoverCard
+    <Popover
       open={open}
       onOpenChange={(next) => {
-        // Only our cancelable intent may open; Radix retains closing and card traversal.
-        if (!next && open) {
-          dismiss()
+        if (next) {
+          setPlaced(sideWithRoom(side, trigger.current))
         }
+        setOpen(next)
       }}
-      openDelay={0}
-      closeDelay={120}
     >
-      <HoverCardTrigger
-        asChild
-        onPointerEnter={(event) => {
-          if (!open) {
-            event.preventDefault()
-            if (event.pointerType !== 'touch' && event.buttons === 0) {
-              scheduleOpen()
-            }
-          }
-        }}
-        onPointerLeave={cancelPendingOpen}
-        onPointerDown={dismiss}
-        onContextMenu={dismiss}
-        onFocus={(event) => {
-          const keyboardFocus =
-            event.target instanceof Element && event.target.matches(':focus-visible')
-          if (!open || !keyboardFocus) {
-            event.preventDefault()
-          }
-          if (!open && keyboardFocus) {
-            scheduleOpen()
-          }
-        }}
-        onBlur={cancelPendingOpen}
-      >
-        {/* A click opens the link (or its action popover); the peek must not sit on top of it. */}
-        <span
-          ref={trigger}
-          onClickCapture={dismiss}
-          onAuxClickCapture={(event) => {
-            if (event.button === 1) {
-              dismiss()
-            }
-          }}
-          onKeyDown={(event) => {
-            const state = lookup.current
-            if (
-              !retryKey ||
-              event.key.toLowerCase() !== retryKey ||
-              event.altKey ||
-              event.ctrlKey ||
-              event.metaKey
-            ) {
-              return
-            }
-            // A press the card took stays the card's through its last repeat, even once the retry
-            // has answered; otherwise the repeats would type into the item's draft.
-            const held = retryKeyHeld.current && event.repeat
-            if (state.status === 'idle' && !held) {
-              return
-            }
-            // The key is the card's while it has failed or is retrying: it must not reach the page
-            // (the item pane types it into its draft). A held key retries once, not on every repeat.
-            event.preventDefault()
-            event.stopPropagation()
-            if (!event.repeat) {
-              retryKeyHeld.current = true
-            }
-            if (state.status === 'failed' && !event.repeat) {
-              state.retry()
-            }
-          }}
-          onKeyUp={(event) => {
-            if (retryKey && event.key.toLowerCase() === retryKey) {
-              retryKeyHeld.current = false
-            }
-          }}
-          onBlur={() => {
-            retryKeyHeld.current = false
-          }}
-        >
+      <PopoverAnchor asChild>
+        <span ref={trigger}>
           {children}
-          {retryKey ? (
-            <span className="sr-only" aria-live="polite">
-              {failed
-                ? t(
-                    'components.native-chat.githubPeek.retryKeyHint',
-                    'Preview unavailable. Press {{key}} to retry.',
-                    { key: retryKey.toUpperCase() }
-                  )
-                : ''}
-            </span>
-          ) : null}
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <PopoverTrigger asChild>
+                <Button
+                  variant="chat-tool"
+                  size="inlineText"
+                  className="ml-0.5 align-middle"
+                  aria-label={previewLabel}
+                >
+                  <Eye className="size-3.5" aria-hidden />
+                </Button>
+              </PopoverTrigger>
+            </TooltipTrigger>
+            <TooltipContent side="top" sideOffset={4}>
+              {previewLabel}
+            </TooltipContent>
+          </Tooltip>
         </span>
-      </HoverCardTrigger>
-      {/* Never wider or taller than the window, with a margin, even at the largest zoom: what does not
-          fit scrolls. */}
-      <HoverCardContent
+      </PopoverAnchor>
+      <PopoverContent
+        aria-label={previewLabel}
         side={placed}
         align="start"
         sideOffset={CARD_OFFSET}
         collisionPadding={WINDOW_MARGIN}
         className={cn(
-          'flex max-h-(--radix-hover-card-content-available-height) w-96 max-w-[calc(100vw-1rem)] flex-col',
-          // Over the popover the link is listed in (popovers sit at 60).
+          'flex max-h-(--radix-popover-content-available-height) w-96 max-w-[calc(100vw-1rem)] flex-col',
           overPopover && 'z-[70]'
         )}
       >
-        <div className="scrollbar-sleek min-h-0 overflow-y-auto">
-          <LinkPeekRetryContext value={retryContext}>{body}</LinkPeekRetryContext>
-        </div>
-      </HoverCardContent>
-    </HoverCard>
+        <div className="scrollbar-sleek min-h-0 overflow-y-auto p-4">{body}</div>
+      </PopoverContent>
+    </Popover>
   )
 }

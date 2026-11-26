@@ -17664,11 +17664,11 @@
         "oneComment": "1 comment",
         "comments": "{{count}} comments",
         "unavailable": "Preview unavailable.",
-        "retry": "Retry",
-        "retryKeyHint": "Preview unavailable. Press {{key}} to retry."
+        "retry": "Retry"
       },
       "webPeek": {
-        "unavailable": "No preview for this page."
+        "unavailable": "No preview for this page.",
+        "open": "Preview link"
       },
       "workers": {
         "stopUnconfirmed": "Orca couldn’t confirm the worker stopped."
@@ -18654,9 +18654,8 @@
         "shellEnvSearchProxy": "proxy",
         "linkPreviewsToggleLabel": "Toggle link previews",
         "linkPreviewsTitle": "Link previews",
-        "linkPreviewsCopy": "Hovering a web link shows a preview card. Orca fetches the page to build it, so the site can see the request.",
+        "linkPreviewsCopy": "Click the preview button beside a web link to load its card. Orca fetches the page, so the site can see the request.",
         "linkPreviewsSearchUnfurl": "unfurl",
-        "linkPreviewsSearchHover": "hover card",
         "composerSpellcheckTitle": "Spellcheck and autocorrect",
         "composerSpellcheckCopy": "Underlines misspelled words and applies system text replacements in the message box. Turn off to stop both here without changing them system-wide.",
         "composerSpellcheckSearchSpelling": "spellcheck",
@@ -18690,7 +18689,8 @@
         "promptSuggestionsTitle": "Suggested prompts",
         "promptSuggestionsCopy": "After Claude or Codex replies, its guess at your next message shows in the empty message box. Press Tab to use it. Each guess is an extra request that counts toward that agent's usage.",
         "promptSuggestionsSearchNext": "next prompt",
-        "promptSuggestionsSearchGhost": "ghost text"
+        "promptSuggestionsSearchGhost": "ghost text",
+        "linkPreviewsSearchClick": "preview button"
       },
       "repositoryHooks": {
         "availableEnvVars": "Available environment variables"

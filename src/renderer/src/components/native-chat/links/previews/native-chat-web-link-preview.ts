@@ -16,7 +16,7 @@ const previews = createHoverPreviewCache<LinkPreview>({
 // Hosts only reachable on the user's own network never get a card; main refuses them anyway.
 const PRIVATE_SUFFIXES = ['.localhost', '.local', '.internal', '.lan', '.home.arpa']
 
-/** The http(s) URL a hover card may preview, without its fragment; null for anything else. */
+/** The http(s) URL a link card may preview, without its fragment; null for anything else. */
 export function previewableWebUrl(href: string | undefined): string | null {
   if (!href) {
     return null

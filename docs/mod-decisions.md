@@ -18,6 +18,8 @@ Decisions confirmed on November 25, 2026.
 - On November 26, simplify repository icons by removing automatic file, homepage, and GitHub-avatar discovery and background avatar rewriting. New projects use name initials. Keep built-in icon choices, explicit user customization, and saved icon compatibility.
 - Keep AI-generated conversation titles, branch names, commit messages, and pull request text.
 
+- On November 26, make rich link previews explicit. Hovering or focusing links does not fetch cards. Keep the preview setting, existing URL safety checks, and ordinary link navigation.
+
 Further feature removals require a separate user decision.
 
 The November 26 macOS arm64 planning estimate is 630–680 MB installed and 245–285 MB compressed. The current package-matcher inventory is approximately 632.9 MB, including a stale 57.8 MB single-target remote template. The range accounts for a fresh eight-target template with shared ripgrep, omitted duplicate browser drivers, native helpers, and packaging overhead. A qualified release application and DMG have not been packaged or measured.

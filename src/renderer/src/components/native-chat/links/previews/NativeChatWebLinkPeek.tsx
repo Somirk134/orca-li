@@ -1,7 +1,7 @@
 import { Globe } from 'lucide-react'
 import { useTranslate } from '@/i18n/use-translate'
 import { loadWebLinkPreview, readCachedWebLinkPreview } from './native-chat-web-link-preview'
-import { useNativeChatHoverPreview } from './use-native-chat-hover-preview'
+import { useNativeChatLinkPreview } from './use-native-chat-link-preview'
 
 /** Title, description and image a page declares about itself, fetched by the chat's host. */
 export function NativeChatWebPeekBody({
@@ -12,7 +12,7 @@ export function NativeChatWebPeekBody({
   runtimeEnvironmentId: string | null
 }): React.JSX.Element {
   const t = useTranslate()
-  const { state } = useNativeChatHoverPreview(
+  const { state } = useNativeChatLinkPreview(
     `${runtimeEnvironmentId ?? 'local'}:${url}`,
     () => readCachedWebLinkPreview(url, runtimeEnvironmentId),
     () => loadWebLinkPreview(url, runtimeEnvironmentId)

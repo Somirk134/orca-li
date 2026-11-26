@@ -1,12 +1,4 @@
-import {
-  useContext,
-  useEffect,
-  useEffectEvent,
-  useMemo,
-  useState,
-  useSyncExternalStore,
-  type ReactNode
-} from 'react'
+import { useMemo, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { useAppStore } from '@/store/index'
 import { Button } from '@/components/ui/button'
 import { GitHubIcon } from '@/components/icons/GitHubIcon'
@@ -36,8 +28,7 @@ import {
   type NativeChatGitHubRepo
 } from './native-chat-github-repo'
 import type { NativeChatLinkPeek as NativeChatLinkPeekValue } from './native-chat-link-peek-context'
-import { useNativeChatHoverPreview } from './use-native-chat-hover-preview'
-import { LinkPeekRetryContext } from './link-peek-retry-context'
+import { useNativeChatLinkPreview } from './use-native-chat-link-preview'
 import {
   createGitHubPreviewRouteStore,
   type GitHubPreviewRouteStore
@@ -175,10 +166,8 @@ function GitHubPeekContent({
   failedFallback?: ReactNode
 }): ReactNode {
   const t = useTranslate()
-  const { state, retry } = useNativeChatHoverPreview(lookup.key, lookup.read, lookup.load)
-  const retryKey = useContext(LinkPeekRetryContext)
-  // A retry keeps the failed card's layout until it answers: the card must not shrink or lose its
-  // focused Retry from under the pointer or the key that asked, or another link's card takes over.
+  const { state, retry } = useNativeChatLinkPreview(lookup.key, lookup.read, lookup.load)
+  // Keep Retry in place while its request is pending.
   const [retrying, setRetrying] = useState(false)
   if (retrying && state.status !== 'loading') {
     setRetrying(false)
@@ -188,19 +177,6 @@ function GitHubPeekContent({
     setRetrying(true)
     retry()
   }
-  const reportRetry = useEffectEvent((status: typeof state.status, pending: boolean) =>
-    retryKey?.report(
-      status === 'failed'
-        ? { status: 'failed', retry: startRetry }
-        : pending
-          ? { status: 'retrying' }
-          : { status: 'idle' }
-    )
-  )
-  useEffect(() => {
-    reportRetry(state.status, pendingRetry)
-  }, [state.status, pendingRetry])
-  useEffect(() => () => reportRetry('ready', false), [])
   const failed = (state.status === 'failed' || pendingRetry) && failedFallback !== undefined
   if (otherRepoFallback && state.status !== 'ready' && !failed) {
     return otherRepoFallback
@@ -218,15 +194,6 @@ function GitHubPeekContent({
       >
         {t('components.native-chat.githubPeek.retry', 'Retry')}
       </Button>
-      {/* The link announces the key with the failure; this shows it. */}
-      {retryKey ? (
-        <kbd
-          aria-hidden
-          className="rounded border border-border px-1 font-mono text-3xs text-muted-foreground"
-        >
-          {retryKey.key.toUpperCase()}
-        </kbd>
-      ) : null}
     </div>
   )
   return (

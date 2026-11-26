@@ -46,7 +46,7 @@ function LinkPreview() {
   )
 }
 
-export const opened = defineFixture({
+const previewFixture = {
   width: 640,
   setup: () => {
     window.api.linkPreview.get = async ({ url }) => ({
@@ -61,15 +61,30 @@ export const opened = defineFixture({
       }
     })
   },
-  render: () => <LinkPreview />,
+  render: () => <LinkPreview />
+}
+
+export const idle = defineFixture(previewFixture)
+
+export const opened = defineFixture({
+  ...previewFixture,
+  interact: async (frame) => {
+    const button = frame.querySelector<HTMLButtonElement>('button[aria-haspopup="dialog"]')
+    if (!button) {
+      throw new Error('Missing preview button')
+    }
+    button.click()
+    await new Promise((resolve) => setTimeout(resolve, 0))
+  }
+})
+
+export const linkActionsOpened = defineFixture({
+  ...previewFixture,
   interact: async (frame) => {
     const link = frame.querySelector('a')
     if (!link) {
       throw new Error('Missing preview link')
     }
-    link.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'mouse' }))
-    link.focus()
     link.click()
-    await new Promise((resolve) => setTimeout(resolve, 500))
   }
 })
